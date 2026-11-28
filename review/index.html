@@ -206,7 +206,30 @@ td.dim { white-space: nowrap; }
   .m-more { display: block; margin: 10px 0 0; }
   .m-more button { min-height: 44px; padding: 0 14px; border: 1px solid rgba(157,162,171,.5); border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 700; }
 }
-@media print { .topbar, .pn { display: none; } body { background: #fff; color: #111; } }
+@media print { .topbar, .pn, .scr { display: none; } body { background: #fff; color: #111; } }
+/* The shared page frame (Nov 28, 2026; rhyman7.github.io's DESIGN.md). On screen every page sits
+   at the site's width and opens with its title block: the breadcrumb as the section label, the
+   heading, one sentence. The review's own links and week strip (.topbar) are the controls row
+   under it, without the "Weekly Review" name; the page functions place it after the lede. The
+   landing page is left aligned. Print is as before: .topbar and the screen-only title (.scr) are
+   left out. */
+@media screen {
+  .page, .hub main { max-width: 1280px; padding: 40px 22px 64px; }
+  .crumb { margin-bottom: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
+  h2.pg, .hub-title { margin: 6px 0 8px; font-size: 48px; line-height: 1.08; font-stretch: normal; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+  .page > .lede, .hub-sub { margin: 0; max-width: 640px; }
+  .hub-head { text-align: left; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 0; margin: 24px 0; padding: 0 0 12px; border-bottom: 1px solid rgba(53,58,66,.55); }
+  .topbar h1 { display: none; }
+  .topbar .topnav { flex: 1 1 auto; min-height: 44px; flex-wrap: wrap; }
+  .topbar .topnav > a { font-size: .9375rem; font-weight: 600; }
+}
+@media screen and (max-width: 760px) {
+  .page, .hub main { padding: 24px 16px 48px; }
+  h2.pg, .hub-title { font-size: 28px; }
+  .topbar { margin: 16px 0; }
+}
 
 </style>
 </head>
@@ -348,7 +371,7 @@ async function landing() {
         <li><a href="${href(lg, "patterns")}">Season patterns</a></li>
         <li><a href="#${lg}">All weeks</a></li></ul></section></div>`;
   };
-  return `<main><section class="hub-head"><h1 class="hub-title">Weekly Review</h1>
+  return `<main><section class="hub-head"><div class="crumb scr">Results</div><h1 class="hub-title">Weekly Review</h1>
     <p class="hub-sub">Every finished game looked back on: what the model got right, what it got wrong, what came down to chance, and what's worth testing next.</p></section>
     <div class="leagues">${card("cfb", c, "ncaa")}${card("nfl", n, "nfl")}</div>
     <p class="cross-link"><a href="../">Weekly Value Boards &rarr;</a> <a href="/">Weekly Gridiron Board &rarr;</a></p></main>`;
@@ -370,9 +393,10 @@ async function weekPage(lg, w) {
       <div><div class="chips">${chips(x, reads)}</div>${rd ? `<div class="hl">${esc(rd.headline)}</div>` : ""}</div></a>`;
   }).join("");
   const m = s.mae;
-  return weekStrip(lg, i, w) + `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
+  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
   <h2 class="pg">Week ${w} review</h2>
   <p class="lede">${n} games${s.graded_of > n ? ` of ${s.graded_of} on the board` : ""}. The model's own number is compared with the market at kickoff and the result. A lean is whichever side of the line the model's number sat on, staked or not. "Chance" means the chance items alone flipped it.</p>
+  ${weekStrip(lg, i, w)}
   <div class="tiles">
    <div class="tile"><div class="tag">Leans</div><div class="big">${rec(s.lean_spread)} · ${rec(s.lean_total)}</div><div class="sm">sides · totals</div></div>
    <div class="tile"><div class="tag">Closer to the result</div><div class="big">${s.model_closer_margin} of ${n}</div><div class="sm">margins the model beat the market on (totals ${s.model_closer_total} of ${n})</div></div>
@@ -488,7 +512,9 @@ async function gamePage(lg, w, slug) {
   }).join("");
   const up = g.unprojected.map(u => `<tr><td>${esc(u.name)} <span class="dim">${esc(u.pos)} ${esc(u.team)}</span><span class="ex">not projected</span></td><td class="dim">yds</td><td>–</td><td>${Math.round(u.yds)}</td><td></td></tr>`).join("");
   const idxG = W.facts.games.indexOf(g), prev = W.facts.games[idxG - 1], next = W.facts.games[idxG + 1];
-  return weekStrip(lg, i, w) + `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
+  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
+  <h2 class="pg scr">${esc(g.away)} at ${esc(g.home)}, Week ${w}</h2>
+  ${weekStrip(lg, i, w)}
   <div class="ghead">
     <div class="gside" style="${teamVars(g.away)}"><div><div class="ab">${esc(g.away)}</div><div class="fn">${esc(g.away_name)}${g.away_qb ? " · " + esc(g.away_qb) : ""}</div></div><div class="fs" style="margin-left:auto">${as}</div></div>
     <div class="gmid">${esc(g.date || "")}<br>FINAL${g.neutral ? "<br>neutral" : ""}</div>
@@ -556,9 +582,10 @@ async function patterns(lg) {
   }).join("");
   const real = ws.flatMap(w => (w.real_misses || []).map(x => ({ ...x, week: w.week }))).sort((a, b) => Math.abs(b.miss) - Math.abs(a.miss)).slice(0, 12);
   const v = tot.v;
-  return weekStrip(lg, i, "patterns") + `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
+  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
   <h2 class="pg">Season patterns</h2>
   <p class="lede">Every reviewed week together. Leans that won or lost on the merits are counted apart from the ones chance decided, so a lucky week doesn't look like a good read.</p>
+  ${weekStrip(lg, i, "patterns")}
   <div class="tiles">
    <div class="tile"><div class="tag">Side leans</div><div class="big">${v.spread.W}-${v.spread.L}</div><div class="sm">on the merits (all: ${rec(tot.s)}; ${v.spread.chance} decided by chance)</div></div>
    <div class="tile"><div class="tag">Total leans</div><div class="big">${v.total.W}-${v.total.L}</div><div class="sm">on the merits (all: ${rec(tot.t)}; ${v.total.chance} decided by chance)</div></div>
@@ -643,9 +670,10 @@ async function playersPage(lg, w, best) {
   const season = i.weeks.filter(pk).reduce((s, x) => ({ met: s.met + pk(x).all.met, n: s.n + pk(x).all.n, tm: s.tm + pk(x).all.typ_met, tn: s.tn + pk(x).all.typ_n, b: s.b + ((pk(x).beat_avg || {}).beat || 0), bn: s.bn + ((pk(x).beat_avg || {}).n || 0) }), { met: 0, n: 0, tm: 0, tn: 0, b: 0, bn: 0 });
   const byWeek = i.weeks.filter(pk).map(x => { const P = pk(x); return `<tr><td><a href="${href(lg, mode, x.week)}">Week ${x.week}</a></td><td>${P.all.met}</td><td>${P.all.short}</td><td>${pctOf(P.all.met, P.all.n)}</td><td>${P.all.typ_n ? pctOf(P.all.typ_met, P.all.typ_n) : "–"}</td>${best ? `<td>${P.beat_avg ? P.beat_avg.beat + " of " + P.beat_avg.n : "–"}</td><td>${P.rungs && P.rungs.ou.n ? P.rungs.ou.hit + " of " + P.rungs.ou.n : "–"}</td><td>${P.rungs && P.rungs.n ? P.rungs.hit[3] + " of " + P.rungs.n : "–"}</td>` : ["pass_yds", "rush_yds", "rec_yds"].map(s => `<td>${pctOf(P.by_stat[s].met, P.by_stat[s].n)}</td>`).join("")}<td>${sgn(P.all.avg_miss)}</td><td>${P.left.players}</td><td>${P.dnp.players}</td></tr>`; }).join("");
   const ba = c.beat_avg;
-  return weekStrip(lg, i, w, mode) + `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
+  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
   <h2 class="pg">Week ${w} ${best ? "best matchups" : "players"}</h2>
   <p class="lede">${best ? `Only the players on the matchup report's Best Overall Matchups list that week (each team's pick as the list stood at its kickoff, ${d.best.picks.length} in all), scored the same way as the Players page: a quarterback's passing yards, a back's rushing and receiving, a receiver's or tight end's receiving. Two players can share a list number, because the list is redrawn as games finish.` : "Every projection the board froze at kickoff against what the player did: quarterbacks' passing and rushing yards, backs' rushing and receiving, receivers' and tight ends' receiving."} Met means the actual was at or above the projection.</p>
+  ${weekStrip(lg, i, w, mode)}
   <div class="tag" style="margin-bottom:8px">Scorecard: players who played their usual game</div>
   <div class="tiles">${tile("All projections", a, "average miss " + sgn(a.avg_miss) + " yds")}${["pass_yds", "rush_yds", "rec_yds"].map(s => tile(PSTAT[s], c.by_stat[s], "avg " + sgn(c.by_stat[s].avg_miss))).join("")}</div>
   <div class="tiles">${["QB", "RB", "WR", "TE"].map(p => tile(p, c.by_pos[p], "avg " + sgn(c.by_pos[p].avg_miss))).join("")}</div>
