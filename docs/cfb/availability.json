@@ -1,6 +1,6 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-11-28T22:12Z",
+ "fetched": "2026-11-28T22:44Z",
  "today": "2026-11-28",
  "teams": {
   "Arkansas": {
@@ -534,6 +534,116 @@
      "number": "84",
      "status": "Out",
      "season_out": true
+    }
+   ]
+  },
+  "California": {
+   "conf": "ACC",
+   "abbr": "CAL",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "17:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "19:30:00",
+   "opponent": "Pittsburgh",
+   "players": [
+    {
+     "name": "Dorian Thomas",
+     "pos": "TE",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Carter Vargas",
+     "pos": "RB",
+     "number": "1",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jordan King",
+     "pos": "WR",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Daniel Harris",
+     "pos": "DB",
+     "number": "7",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Rico Walker",
+     "pos": "TE",
+     "number": "8",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "AJ Tuitele",
+     "pos": "ILB",
+     "number": "9",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Aiden Manutai",
+     "pos": "DB",
+     "number": "14",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Cam Sidney",
+     "pos": "DB",
+     "number": "20",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Taimane Purcell",
+     "pos": "TE",
+     "number": "22",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Isaiah Crosby",
+     "pos": "DB",
+     "number": "23",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Khamani Hudson",
+     "pos": "DB",
+     "number": "25",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kahlee Tafai",
+     "pos": "OL",
+     "number": "51",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nate Burrell",
+     "pos": "DL",
+     "number": "98",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ashun Shepphard",
+     "pos": "DL",
+     "number": "99",
+     "status": "Out",
+     "season_out": false
     }
    ]
   },
@@ -2667,6 +2777,81 @@
     }
    ]
   },
+  "Oregon": {
+   "conf": "Big Ten",
+   "abbr": "ORE",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "16:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:30:00",
+   "opponent": "Washington",
+   "players": [
+    {
+     "name": "Jordon Davison",
+     "pos": "RB",
+     "number": "0",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Dante Moore",
+     "pos": "QB",
+     "number": "5",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dierre Hill Jr.",
+     "pos": "RB",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Aaron Flowers",
+     "pos": "DB",
+     "number": "21",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Brayden Platt",
+     "pos": "ILB",
+     "number": "23",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Teitum Tuioti",
+     "pos": "OLB",
+     "number": "44",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Matthew Johnson",
+     "pos": "DL",
+     "number": "55",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Trent Ferguson",
+     "pos": "OL",
+     "number": "56",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dave Iuli",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Penn State": {
    "conf": "Big Ten",
    "abbr": "PSU",
@@ -2788,6 +2973,116 @@
      "number": "96",
      "status": "Out",
      "season_out": false
+    }
+   ]
+  },
+  "Pittsburgh": {
+   "conf": "ACC",
+   "abbr": "PITT",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "17:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "19:30:00",
+   "opponent": "California",
+   "players": [
+    {
+     "name": "Mason Heintschel",
+     "pos": "QB",
+     "number": "6",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Raion Strader",
+     "pos": "DB",
+     "number": "6",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "La’Vell Wright",
+     "pos": "RB",
+     "number": "11",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Elijah Lagg",
+     "pos": "TE",
+     "number": "17",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Max Hunt",
+     "pos": "TE",
+     "number": "18",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Shadarian Harrison",
+     "pos": "DB",
+     "number": "21",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Cameron Lindsey",
+     "pos": "LB",
+     "number": "24",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Tyreek Robinson",
+     "pos": "WR",
+     "number": "24",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Allen Bryant",
+     "pos": "DB",
+     "number": "26",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Damon Ferguson Jr.",
+     "pos": "RB",
+     "number": "26",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Isaac Patterson",
+     "pos": "DB",
+     "number": "41",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Jordan Fields",
+     "pos": "TE",
+     "number": "49",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Sean FitzSimmons",
+     "pos": "DL",
+     "number": "55",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Rodney Dunbar",
+     "pos": "WR",
+     "number": "81",
+     "status": "Out",
+     "season_out": true
     }
    ]
   },
@@ -3325,6 +3620,95 @@
     }
    ]
   },
+  "Tennessee": {
+   "conf": "SEC",
+   "abbr": "TENN",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "16:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:00:00",
+   "opponent": "Vanderbilt",
+   "players": [
+    {
+     "name": "Ethan Davis",
+     "pos": "TE",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Mike Matthews",
+     "pos": "WR",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Joakim Dodson",
+     "pos": "WR",
+     "number": "9",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jaedon Harmon",
+     "pos": "LB",
+     "number": "12",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Edrees Farooq",
+     "pos": "DB",
+     "number": "15",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Daune Morris",
+     "pos": "RB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "DeSean Bishop",
+     "pos": "RB",
+     "number": "18",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Tyree Weathersby",
+     "pos": "DL",
+     "number": "18",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dylan Lewis",
+     "pos": "DB",
+     "number": "24",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nic Moore",
+     "pos": "OL",
+     "number": "58",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Wendell Moe Jr.",
+     "pos": "OL",
+     "number": "75",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Tulane": {
    "conf": "American",
    "abbr": "TULN",
@@ -3763,6 +4147,81 @@
     }
    ]
   },
+  "Vanderbilt": {
+   "conf": "SEC",
+   "abbr": "VAN",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "16:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:00:00",
+   "opponent": "Tennessee",
+   "players": [
+    {
+     "name": "Cobey Sellers",
+     "pos": "CB",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Blaze Berlowitz",
+     "pos": "QB",
+     "number": "1",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Edwin Kolenge",
+     "pos": "EDG",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Josiah Broxton",
+     "pos": "LB",
+     "number": "18",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Evan Hampton",
+     "pos": "RB",
+     "number": "23",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Daniel Vollmer Jr.",
+     "pos": "LB",
+     "number": "34",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Gunner Givens",
+     "pos": "OL",
+     "number": "50",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Clinton Azubuike",
+     "pos": "OL",
+     "number": "51",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Aaron Bryant",
+     "pos": "DL",
+     "number": "55",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  },
   "Virginia": {
    "conf": "ACC",
    "abbr": "UVA",
@@ -3999,6 +4458,74 @@
      "number": "81",
      "status": "Out",
      "season_out": false
+    }
+   ]
+  },
+  "Washington": {
+   "conf": "Big Ten",
+   "abbr": "WASH",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "16:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:30:00",
+   "opponent": "Oregon",
+   "players": [
+    {
+     "name": "Jordan Washington",
+     "pos": "RB",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Christian Moss",
+     "pos": "WR",
+     "number": "5",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Quaid Carr",
+     "pos": "RB",
+     "number": "21",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Trey Cooley",
+     "pos": "RB",
+     "number": "22",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Hunter McKee",
+     "pos": "K",
+     "number": "38",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Devin Hyde",
+     "pos": "EDG",
+     "number": "52",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Landen Hatchett",
+     "pos": "OL",
+     "number": "66",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "S CJ Christian",
+     "pos": "",
+     "number": "",
+     "status": "Out",
+     "season_out": true
     }
    ]
   }
