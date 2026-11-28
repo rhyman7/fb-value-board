@@ -9,6 +9,7 @@
 <!--PAGE-->
 <title>College Football Value Board</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261128">
 <style>
 /* Layout: one left-aligned column. The single loud element is the slate drawn as a
    football field: turf, chalk yard lines at the key numbers, the market as the chalk
@@ -89,16 +90,57 @@ header.top .words { display: grid; gap: 8px; padding-bottom: 6px; }
    (td[data-label], set by table()); a bet's three long columns open from a button on its card.
    Nothing here changes what is shown, only how. Wider screens and print are not touched. */
 .lede-stats, .lede-short, .lede-toggle, .jump, .more-cell, .fold-more, .clamp-more, .m-hint { display: none; }
+/* The shared page frame (step 4 of the one-page-frame plan, Nov 28, 2026; rules in rhyman7.github.io's
+   DESIGN.md, styles in /site.css). On screen the page sits at the site's width; the Games page opens
+   with the title block, one controls row and the summary as three numbers and one line at every
+   size (the paragraph opens from "Read the full summary"); the section buttons are a row of tabs;
+   each other view's first heading is its title block. Print is not touched: every rule is screen only. */
+@media screen {
+  :root { --gutter: 22px; }
+  .wrap { max-width: 1280px; }
+  header.top { display: block; padding-block: 40px 0; }
+  .wgb-h1 { font: 800 48px/1.08 var(--sans); letter-spacing: -0.01em; text-wrap: balance; }
+  .wgb-how { color: var(--ink); }
+  .hero-controls { align-items: flex-end; }
+  .hero-controls .seg button { padding: 0 14px; height: 38px; }
+  .hero-controls input.money { height: 40px; }
+  .hero-controls .btn { height: 40px; padding: 0 16px; border-radius: 6px; font-size: 15px; }
+  .hero-links { margin: 0; }
+  header.top .words { display: block; margin-top: 24px; padding-bottom: 0; }
+  .lede-stats { display: flex; flex-wrap: wrap; gap: 16px; }
+  .lede-stats > div { flex: 1 1 180px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--raised); border-radius: 6px; }
+  .lede-stats span, .lede-stats small { display: block; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+  .lede-stats b { display: block; font: 800 32px/1.25 var(--sans); }
+  .lede-stats b.good { color: #5fd38d; }
+  .lede-short { display: block; margin-top: 16px; max-width: 760px; }
+  .lede-toggle { display: block; margin-top: 4px; }
+  .lede-toggle button { font-weight: 600; }
+  #hero:not(.lede-open) .lede { display: none; }
+  #hero.lede-open .lede { margin-top: 8px; font-size: 15px; max-width: 760px; }
+  header.top .stamp { margin-top: 8px; }
+  .jump { display: flex; gap: 0 4px; margin-bottom: -28px; border-bottom: 1px solid var(--rule); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump button { flex: none; padding: 12px 14px; border: 0; background: none; color: var(--ink-3); font: 600 15px/1.45 var(--sans); cursor: pointer; }
+  .jump button:hover { color: var(--ink); }
+  .page-head { gap: 6px; }
+  .page-head .wgb-h1 { margin: 0 0 2px; }
+  .page-head .note { font-size: 15px; color: var(--ink-3); }
+}
 table.sheet td.end { padding-right: 0; }
 @media screen and (max-width: 760px) {
   #view-games > section, .sheet-tier, #sheet, #moves { min-width: 0; }
   h1 { font-size: clamp(48px, 15vw, 64px); }
+  :root { --gutter: 16px; }
+  header.top { padding-block: 24px 0; }
+  .wgb-h1 { font-size: 28px; }
+  .hero-controls { gap: 12px; }
+  .hero-controls .wgb-spacer { display: none; }
+  .hero-controls .seg button, .hero-controls input.money, .hero-controls .btn { height: 44px; }
   .lede-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .lede-stats > div { padding: 10px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
-  .lede-stats span { display: block; font-size: 12px; line-height: 1.25; color: var(--ink-2); }
-  .lede-stats b { display: block; font: 800 extra-condensed 26px/1.15 var(--display); }
-  .lede-short { display: block; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
-  .lede-toggle { display: block; }
+  .lede-stats > div { padding: 12px; }
+  .lede-stats span, .lede-stats small { font-size: 12.5px; line-height: 1.3; }
+  .lede-stats b { font-size: 24px; }
+  .lede-short { font-size: 15px; line-height: 1.45; }
   .lede-toggle button, .sheet-more { min-height: 44px; font-weight: 700; text-decoration: none; }
   #hero:not(.lede-open) .lede { display: none; }
   #hero.lede-open .lede { font-size: 15px; }
@@ -750,7 +792,23 @@ td .act { font-weight: 700; }
   </div>
 
   <header class="top" id="hero">
-    <h1 id="title">Week</h1>
+    <div class="wgb-title">
+      <div>
+        <div class="wgb-eyebrow">Value Boards · College</div>
+        <h1 class="wgb-h1" id="title">College value board</h1>
+        <p class="wgb-lede">What the model makes of each game's betting line, and the bets worth making this week.</p>
+      </div>
+      <a class="wgb-how" href="#manual">New here? How to read this page</a>
+    </div>
+    <div class="wgb-controls hero-controls">
+      <div class="filters" role="group" aria-label="Filters">
+        <div class="field-label"><span id="f-week">Week</span><div class="seg" id="seg-week" role="group" aria-labelledby="f-week"></div></div>
+        <div class="field-label"><span id="f-basis">Price bets from</span><div class="seg" id="seg-basis" role="group" aria-labelledby="f-basis"></div></div>
+        <label class="field-label" for="bankroll">Bankroll ($)<input class="money" id="bankroll" type="number" min="0" step="50" value="1000" inputmode="numeric"></label>
+      </div>
+      <span class="wgb-spacer"></span>
+      <p class="bb-links hero-links"><a class="btn" id="sheet-pdf" href="best-bets.pdf" download>Download the best bets (PDF)</a><a class="btn" href="#bestbets">Print view</a></p>
+    </div>
     <div class="words">
       <div class="lede-stats" id="lede-stats"></div>
       <p class="lede-short" id="lede-short"></p>
@@ -764,19 +822,11 @@ td .act { font-weight: 700; }
     <!-- ============ games ============ -->
     <div class="view" id="view-games">
       <div class="jump" id="jump" role="group" aria-label="Jump to a section"></div>
-      <section aria-label="Filters">
-        <div class="filters" role="group" aria-label="Filters">
-          <div class="field-label"><span id="f-week">Week</span><div class="seg" id="seg-week" role="group" aria-labelledby="f-week"></div></div>
-          <div class="field-label"><span id="f-basis">Price bets from</span><div class="seg" id="seg-basis" role="group" aria-labelledby="f-basis"></div></div>
-          <label class="field-label" for="bankroll">Bankroll ($)<input class="money" id="bankroll" type="number" min="0" step="50" value="1000" inputmode="numeric"></label>
-        </div>
-      </section>
-
       <section aria-labelledby="sheet-h" id="sheet-sec">
         <div class="section-head">
           <h2 id="sheet-h">Bet sheet</h2>
           <p class="note" id="sheet-note"></p>
-          <p class="bb-links"><a class="btn" id="sheet-pdf" href="best-bets.pdf" download>Download the best bets (PDF)</a><a class="btn" href="#bestbets">Print view</a><a class="btn" id="leans-pdf" href="model-leans.pdf" download>Model leans, not bets (PDF)</a><a class="btn" href="#leans">Print the leans</a></p>
+          <p class="bb-links"><a class="btn" id="leans-pdf" href="model-leans.pdf" download>Model leans, not bets (PDF)</a><a class="btn" href="#leans">Print the leans</a></p>
         </div>
         <p class="note asof" id="sheet-asof"></p>
         <div id="sheet"></div>
@@ -867,8 +917,9 @@ td .act { font-weight: 700; }
     <!-- ============ the manual: docs/manual/ (shared by both boards), shown in a frame sized to its content ============ -->
     <div class="view" id="view-manual" hidden>
       <section aria-labelledby="manual-h">
-        <div class="section-head">
-          <h2 id="manual-h">The Value Boards manual</h2>
+        <div class="section-head page-head">
+          <div class="wgb-eyebrow">Learn · College</div>
+          <h1 id="manual-h" class="wgb-h1">The Value Boards manual</h1>
           <p class="note">A professional's manual for both boards: what every page shows, how to read every number, and what to do with it. Third edition, October 31, 2026. The numbers in it are that day's; the explanations hold until the boards change.</p>
           <p class="bb-links"><a class="btn" href="../manual/Value_Boards_Manual.pdf" download>Download the manual (PDF)</a><a class="btn" href="../manual/" target="_blank" rel="noopener">Open on its own page</a></p>
         </div>
@@ -884,8 +935,9 @@ td .act { font-weight: 700; }
     <!-- ============ players ============ -->
     <div class="view" id="view-players" hidden>
       <section aria-labelledby="players-h">
-        <div class="section-head">
-          <h2 id="players-h">Player projections</h2>
+        <div class="section-head page-head">
+          <div class="wgb-eyebrow">Value Boards · College</div>
+          <h1 id="players-h" class="wgb-h1">College player projections</h1>
           <p class="note" id="players-note"></p>
         </div>
         <div class="filters" role="group" aria-label="Player filters">
@@ -909,8 +961,9 @@ td .act { font-weight: 700; }
     <!-- ============ player props (both boards; college from Nov 7, 2026) ============ -->
     <div class="view" id="view-props" hidden>
       <section aria-labelledby="props-h">
-        <div class="section-head">
-          <h2 id="props-h">Player props</h2>
+        <div class="section-head page-head">
+          <div class="wgb-eyebrow">Value Boards · College</div>
+          <h1 id="props-h" class="wgb-h1">College player props</h1>
           <p class="note" id="props-note"></p>
         </div>
         <p class="props-banner" id="props-banner" hidden></p>
@@ -949,8 +1002,9 @@ td .act { font-weight: 700; }
     <!-- ============ past weeks ============ -->
     <div class="view" id="view-history" hidden>
       <section aria-labelledby="hist-h">
-        <div class="section-head">
-          <h2 id="hist-h">Past weeks</h2>
+        <div class="section-head page-head">
+          <div class="wgb-eyebrow">Results · College</div>
+          <h1 id="hist-h" class="wgb-h1">College past weeks</h1>
           <p class="note" id="hist-note">Every game's prediction as the board showed it at the last update before kickoff, next to how it turned out.</p>
         </div>
         <div class="filters" role="group" aria-label="Week">
@@ -994,8 +1048,9 @@ td .act { font-weight: 700; }
     <!-- ============ ratings ============ -->
     <div class="view" id="view-ratings" hidden>
       <section aria-labelledby="ratings-h">
-        <div class="section-head">
-          <h2 id="ratings-h">Team ratings</h2>
+        <div class="section-head page-head">
+          <div class="wgb-eyebrow">Value Boards · College</div>
+          <h1 id="ratings-h" class="wgb-h1">College team ratings</h1>
           <p class="note" id="ratings-note"></p>
         </div>
         <div class="ratings-grid">
@@ -1011,6 +1066,11 @@ td .act { font-weight: 700; }
 
     <!-- ============ model record ============ -->
     <div class="view" id="view-model" hidden>
+      <div class="section-head page-head">
+        <div class="wgb-eyebrow">Results · College</div>
+        <h1 class="wgb-h1">College model record</h1>
+        <p class="wgb-lede">How the model's bets and projections have done: this season's live record, then the backtests behind it.</p>
+      </div>
       <section id="live" aria-labelledby="live-h">
         <div class="section-head">
           <h2 id="live-h">Live record</h2>
@@ -1445,7 +1505,7 @@ const fairOf = p => p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 *
 /* ---------------- hero ---------------- */
 function renderHero() {
   const all = games();
-  $("#title").textContent = "Week " + state.week;
+  $("#title").textContent = (LG === "nfl" ? "NFL" : "College") + " value board, Week " + state.week;
   const bets = all.flatMap(g => g.bets.map(b => ({ g, b }))).sort((a, b) => evOf(b.b) - evOf(a.b));
   const plus = bets.filter(x => evOf(x.b) > 0), lede = $("#lede");
   lede.replaceChildren();
@@ -1454,8 +1514,11 @@ function renderHero() {
   stats.replaceChildren(); short.textContent = "";
   if (all.length && bets.length) {
     const top = bets[0], onSheet = all.flatMap(sheetBets).filter(b => ON_CARD(b.tier)).length;
-    const stat = (label, value) => H("div", {}, H("span", { text: label }), H("b", { text: String(value) }));
-    stats.append(stat("On the bet sheet", onSheet), stat("Clear break-even", plus.length), stat(state.basis === "adj" ? "Best, model's claim" : "Best, raw model", spct(evOf(top.b))));
+    const stat = (label, value, note, cls) => H("div", {}, H("span", { text: label }), H("b", { class: cls || "", text: String(value) }), H("small", { text: note }));
+    const nGames = new Set(plus.map(x => x.g.id)).size;
+    stats.append(stat("On the bet sheet", onSheet, onSheet === 1 ? "bet this week" : "bets this week"),
+      stat("Clear break-even", plus.length, plus.length ? "across " + nGames + (nGames === 1 ? " game" : " games") : "on the model's own claim"),
+      stat(state.basis === "adj" ? "Best, model's claim" : "Best, raw model", spct(evOf(top.b)), pickOf(top.b) + (bookOf(top.b) ? ", " + bookOf(top.b) : ""), evOf(top.b) > 0 ? "good" : ""));
     short.textContent = (plus.length ? "Best is " : "Closest is ") + pickOf(top.b) + " at " + odds(oddsOf(top.b)) + (bookOf(top.b) ? " (" + bookOf(top.b) + ")" : "") + "."
       + (evRecOf(top.b) != null ? " Record-adjusted, " + (n => n ? n + (n === 1 ? " clears" : " clear") : "none clears")(bets.filter(x => evRecOf(x.b) > 0).length) + "; the best is " + spct(Math.max(...bets.map(x => evRecOf(x.b)))) + "." : "");
   }
