@@ -845,6 +845,22 @@ were compared page by page before and after and are identical).
   screen only; the print rule hides it with `.topbar`.
 
 
+### The sweep (step 7, Nov 28, 2026)
+
+- **Browser tab titles: "Page · Weekly Gridiron Board"**, sentence case. The boards are
+  "NFL value board · Weekly Gridiron Board" and "College value board · …"; a game is
+  "AWAY at HOME · NFL value board · …"; best bets is "NFL best bets, Week N · …". The strings
+  are in `site/template.html` and `make_cfb_template.py` swaps each one for the college board,
+  so **a title changed in the template must be changed in its `sub(...)` line too**. Parlays,
+  the manual, the Weekly Review and this repo's landing page follow the same pattern.
+- **Every page has a main landmark.** Parlays, What's live and the manual carry `role="main"`
+  on their wrapper; the Weekly Review's `.page` divs do too, and its page heading (`h2.pg`) is
+  marked `role="heading" aria-level="1"` (the tag stays `h2` so the print rules still match).
+- The Weekly Review's small labels (`.tag`, `.league-tag`, `.wk-label`) are 13px in the lighter
+  grey on screen; print is as before. Its landing page links to the two boards by name, not to
+  "Weekly Value Boards".
+
+
 ## Site structure
 
 - `docs/index.html` and `docs/cfb/index.html` are **generated**. Don't edit them by hand;

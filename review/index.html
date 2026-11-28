@@ -6,7 +6,7 @@
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<title>Weekly Review</title>
+<title>Weekly Review · Weekly Gridiron Board</title>
 <meta name="description" content="Every finished college football and NFL game looked back on: what the model got right, what it got wrong, what came down to chance, and what is worth testing next.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Weekly Review">
@@ -224,6 +224,8 @@ td.dim { white-space: nowrap; }
   .topbar h1 { display: none; }
   .topbar .topnav { flex: 1 1 auto; min-height: 44px; flex-wrap: wrap; }
   .topbar .topnav > a { font-size: .9375rem; font-weight: 600; }
+  /* the sweep (step 7): no label under 13px, and none in the faint grey */
+  .tag, .league-tag, .wk-label { font-size: 13px; color: var(--text-dim); }
 }
 @media screen and (max-width: 760px) {
   .page, .hub main { padding: 24px 16px 48px; }
@@ -374,13 +376,13 @@ async function landing() {
   return `<main><section class="hub-head"><div class="crumb scr">Results</div><h1 class="hub-title">Weekly Review</h1>
     <p class="hub-sub">Every finished game looked back on: what the model got right, what it got wrong, what came down to chance, and what's worth testing next.</p></section>
     <div class="leagues">${card("cfb", c, "ncaa")}${card("nfl", n, "nfl")}</div>
-    <p class="cross-link"><a href="../">Weekly Value Boards &rarr;</a> <a href="/">Weekly Gridiron Board &rarr;</a></p></main>`;
+    <p class="cross-link"><a href="../docs/">NFL value board &rarr;</a> <a href="../docs/cfb/">College value board &rarr;</a> <a href="/">Weekly Gridiron Board &rarr;</a></p></main>`;
 }
 
 async function weekPage(lg, w) {
   document.body.className = "";
   const i = await idx(lg), W = await week(lg, w);
-  if (!W) return weekStrip(lg, i, w) + `<div class="page"><p class="lede">No review for week ${w} yet.</p></div>`;
+  if (!W) return weekStrip(lg, i, w) + `<div class="page" role="main"><p class="lede">No review for week ${w} yet.</p></div>`;
   const { facts, reads } = W, s = facts.summary, g = facts.games, n = g.length;
   const rows = g.map(x => {
     const [as, hs] = x.score, rd = reads.games[x.id];
@@ -393,8 +395,8 @@ async function weekPage(lg, w) {
       <div><div class="chips">${chips(x, reads)}</div>${rd ? `<div class="hl">${esc(rd.headline)}</div>` : ""}</div></a>`;
   }).join("");
   const m = s.mae;
-  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
-  <h2 class="pg">Week ${w} review</h2>
+  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
+  <h2 class="pg" role="heading" aria-level="1">Week ${w} review</h2>
   <p class="lede">${n} games${s.graded_of > n ? ` of ${s.graded_of} on the board` : ""}. The model's own number is compared with the market at kickoff and the result. A lean is whichever side of the line the model's number sat on, staked or not. "Chance" means the chance items alone flipped it.</p>
   ${weekStrip(lg, i, w)}
   <div class="tiles">
@@ -512,8 +514,8 @@ async function gamePage(lg, w, slug) {
   }).join("");
   const up = g.unprojected.map(u => `<tr><td>${esc(u.name)} <span class="dim">${esc(u.pos)} ${esc(u.team)}</span><span class="ex">not projected</span></td><td class="dim">yds</td><td>–</td><td>${Math.round(u.yds)}</td><td></td></tr>`).join("");
   const idxG = W.facts.games.indexOf(g), prev = W.facts.games[idxG - 1], next = W.facts.games[idxG + 1];
-  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
-  <h2 class="pg scr">${esc(g.away)} at ${esc(g.home)}, Week ${w}</h2>
+  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
+  <h2 class="pg scr" role="heading" aria-level="1">${esc(g.away)} at ${esc(g.home)}, Week ${w}</h2>
   ${weekStrip(lg, i, w)}
   <div class="ghead">
     <div class="gside" style="${teamVars(g.away)}"><div><div class="ab">${esc(g.away)}</div><div class="fn">${esc(g.away_name)}${g.away_qb ? " · " + esc(g.away_qb) : ""}</div></div><div class="fs" style="margin-left:auto">${as}</div></div>
@@ -582,8 +584,8 @@ async function patterns(lg) {
   }).join("");
   const real = ws.flatMap(w => (w.real_misses || []).map(x => ({ ...x, week: w.week }))).sort((a, b) => Math.abs(b.miss) - Math.abs(a.miss)).slice(0, 12);
   const v = tot.v;
-  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
-  <h2 class="pg">Season patterns</h2>
+  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
+  <h2 class="pg" role="heading" aria-level="1">Season patterns</h2>
   <p class="lede">Every reviewed week together. Leans that won or lost on the merits are counted apart from the ones chance decided, so a lucky week doesn't look like a good read.</p>
   ${weekStrip(lg, i, "patterns")}
   <div class="tiles">
@@ -662,7 +664,7 @@ async function playersPage(lg, w, best) {
   if (!w) { const have = i.weeks.filter(x => pk(x)); w = have.length ? have[have.length - 1].week : null; }
   const e = i.weeks.find(x => x.week === w);
   const d = e && await get(`data/${lg}/${e.file.replace(".json", ".players.json")}`);
-  if (!d || (best && !d.best)) return weekStrip(lg, i, w, mode) + `<div class="page"><h2 class="pg">Week ${w ?? ""} ${best ? "best matchups" : "players"}</h2><p class="lede">${best ? `No Best Overall Matchups list is on record for week ${w ?? ""}. The record starts in week ${(i.weeks.find(x => x.best) || {}).week ?? "–"}.` : `No player results for week ${w ?? ""} yet.`}</p></div>`;
+  if (!d || (best && !d.best)) return weekStrip(lg, i, w, mode) + `<div class="page" role="main"><h2 class="pg" role="heading" aria-level="1">Week ${w ?? ""} ${best ? "best matchups" : "players"}</h2><p class="lede">${best ? `No Best Overall Matchups list is on record for week ${w ?? ""}. The record starts in week ${(i.weeks.find(x => x.best) || {}).week ?? "–"}.` : `No player results for week ${w ?? ""} yet.`}</p></div>`;
   if (PV.lg !== lg || PV.w !== w || PV.best !== !!best) Object.assign(PV, { lg, w, best: !!best, pos: "All", show: "counted", q: "", sort: best ? "rk" : "diff", dir: 1 });
   PV.data = d;
   const c = best ? d.best.card : d.card, a = c.all;
@@ -670,8 +672,8 @@ async function playersPage(lg, w, best) {
   const season = i.weeks.filter(pk).reduce((s, x) => ({ met: s.met + pk(x).all.met, n: s.n + pk(x).all.n, tm: s.tm + pk(x).all.typ_met, tn: s.tn + pk(x).all.typ_n, b: s.b + ((pk(x).beat_avg || {}).beat || 0), bn: s.bn + ((pk(x).beat_avg || {}).n || 0) }), { met: 0, n: 0, tm: 0, tn: 0, b: 0, bn: 0 });
   const byWeek = i.weeks.filter(pk).map(x => { const P = pk(x); return `<tr><td><a href="${href(lg, mode, x.week)}">Week ${x.week}</a></td><td>${P.all.met}</td><td>${P.all.short}</td><td>${pctOf(P.all.met, P.all.n)}</td><td>${P.all.typ_n ? pctOf(P.all.typ_met, P.all.typ_n) : "–"}</td>${best ? `<td>${P.beat_avg ? P.beat_avg.beat + " of " + P.beat_avg.n : "–"}</td><td>${P.rungs && P.rungs.ou.n ? P.rungs.ou.hit + " of " + P.rungs.ou.n : "–"}</td><td>${P.rungs && P.rungs.n ? P.rungs.hit[3] + " of " + P.rungs.n : "–"}</td>` : ["pass_yds", "rush_yds", "rec_yds"].map(s => `<td>${pctOf(P.by_stat[s].met, P.by_stat[s].n)}</td>`).join("")}<td>${sgn(P.all.avg_miss)}</td><td>${P.left.players}</td><td>${P.dnp.players}</td></tr>`; }).join("");
   const ba = c.beat_avg;
-  return `<div class="page"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
-  <h2 class="pg">Week ${w} ${best ? "best matchups" : "players"}</h2>
+  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
+  <h2 class="pg" role="heading" aria-level="1">Week ${w} ${best ? "best matchups" : "players"}</h2>
   <p class="lede">${best ? `Only the players on the matchup report's Best Overall Matchups list that week (each team's pick as the list stood at its kickoff, ${d.best.picks.length} in all), scored the same way as the Players page: a quarterback's passing yards, a back's rushing and receiving, a receiver's or tight end's receiving. Two players can share a list number, because the list is redrawn as games finish.` : "Every projection the board froze at kickoff against what the player did: quarterbacks' passing and rushing yards, backs' rushing and receiving, receivers' and tight ends' receiving."} Met means the actual was at or above the projection.</p>
   ${weekStrip(lg, i, w, mode)}
   <div class="tag" style="margin-bottom:8px">Scorecard: players who played their usual game</div>
@@ -724,10 +726,10 @@ async function route() {
     else {
       const i = await idx(lg);
       const w = i && i.weeks.length ? i.weeks[i.weeks.length - 1].week : null;
-      html = w ? await weekPage(lg, w) : `<div class="page"><p class="lede">No reviews yet.</p></div>`;
+      html = w ? await weekPage(lg, w) : `<div class="page" role="main"><p class="lede">No reviews yet.</p></div>`;
     }
   } catch (e) {
-    html = `<div class="page"><p class="lede">The review couldn't load (${esc(e.message)}). It reads its files from the published site.</p></div>`;
+    html = `<div class="page" role="main"><p class="lede">The review couldn't load (${esc(e.message)}). It reads its files from the published site.</p></div>`;
   }
   $("#app").innerHTML = html;
   window.scrollTo(0, 0);
