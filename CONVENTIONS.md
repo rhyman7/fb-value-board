@@ -820,6 +820,31 @@ order.** Built in three pull requests; this section covers the first.
 - A browser print of a game's own page is not one of those: its charts are drawn for the
   screen's width, so on the wider frame they print a little shorter.
 
+### The side pages (step 5, Nov 28, 2026)
+
+Recommended, Parlays, What's live, the manual and the Weekly Review sit on the same frame.
+**Display only, and screen only: every rule is inside `@media screen`, so nothing printed
+changes** (the manual PDF, the Recommended weekly report and the Weekly Review's printed pages
+were compared page by page before and after and are identical).
+
+- **Recommended** (`docs/recommended/index.html`), **Parlays** (`site/parlays.html`, copied to
+  `docs/parlays.html`; keep the two identical) and **What's live** (`scripts/whats_live.py`,
+  which writes `docs/whats-live/index.html`; change the script, not the page) link `/site.css`
+  before their own `<style>` and open with the title block (`wgb-title`, `wgb-eyebrow`, `wgb-h1`,
+  `wgb-lede`, `wgb-how`). Recommended's rules are scoped `body:not(.report)` so the weekly report
+  view is untouched. Parlays' "How this works" link goes to its own How tab (`#how`; the page
+  listens for the address changing). What's live headings are sentence case.
+- **The manual** (`docs/manual/index.html`) keeps its reading column (760px) inside the site
+  width, left aligned; its cover is the title block, and the "Learn" label is hidden in print.
+- **The Weekly Review** (`review/index.html`) uses its own rules rather than `/site.css`. Each
+  page function returns the breadcrumb (the section label), the heading and the one-sentence
+  lede first, then `weekStrip()` as the controls row (the review's links and the week strip,
+  without the "Weekly Review" name, which the site bar and breadcrumb already carry). A game
+  page gets a screen-only heading (`h2.pg.scr`, "AWAY at HOME, Week N") above the scorebug.
+  The landing page is left aligned with a "Results" label. `.scr` marks anything shown on
+  screen only; the print rule hides it with `.topbar`.
+
+
 ## Site structure
 
 - `docs/index.html` and `docs/cfb/index.html` are **generated**. Don't edit them by hand;
