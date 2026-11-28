@@ -141,7 +141,7 @@ table.sheet td.end { padding-right: 0; }
   .lede-stats span, .lede-stats small { font-size: 12.5px; line-height: 1.3; }
   .lede-stats b { font-size: 24px; }
   .lede-short { font-size: 15px; line-height: 1.45; }
-  .lede-toggle button, .sheet-more { min-height: 44px; font-weight: 700; text-decoration: none; }
+  .lede-toggle button { min-height: 44px; font-weight: 700; text-decoration: none; }
   #hero:not(.lede-open) .lede { display: none; }
   #hero.lede-open .lede { font-size: 15px; }
   .jump { display: flex; gap: 6px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 0px)); z-index: 4; margin: 0 calc(-1 * var(--gutter)) -36px; padding: 8px var(--gutter); overflow-x: auto; background: var(--raised); border-block: 1px solid var(--rule); }
@@ -159,22 +159,26 @@ table.sheet td.end { padding-right: 0; }
   table.sheet td:first-child a { font: 800 extra-condensed 22px/1.1 var(--display); }
   table.sheet td .ko { display: block; margin: 2px 0 0; font-size: 13px; white-space: normal; }
   table.sheet td:first-child br { display: none; }
-  /* the bet sheet's card: pick and EV, where and stake, the timing line, then the long columns */
-  table.sheet:not(.moves) td:nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; font-size: 18px; }
+  /* the bet sheet's card: pick and verdict; where, EV and stake; Details opens the three long columns */
+  table.sheet:not(.moves) tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  table.sheet:not(.moves) td:first-child { grid-column: 1 / span 2; }
+  table.sheet:not(.moves) td:nth-child(5) { grid-row: 1; grid-column: 3; text-align: right; }
+  table.sheet:not(.moves) td:nth-child(5)::before { content: none; }
   table.sheet:not(.moves) td:nth-child(2) { grid-row: 2; grid-column: 1; }
-  table.sheet:not(.moves) td:nth-child(7) { grid-row: 2; grid-column: 2; }
-  table.sheet:not(.moves) td:nth-child(n+4):not(:nth-child(7)) { grid-column: 1 / -1; }
+  table.sheet:not(.moves) td:nth-child(3) { grid-row: 2; grid-column: 2; }
+  table.sheet:not(.moves) td:nth-child(8) { grid-row: 2; grid-column: 3; }
+  table.sheet:not(.moves) td:nth-child(4), table.sheet:not(.moves) td:nth-child(6), table.sheet:not(.moves) td:nth-child(7), table.sheet td.more-cell { grid-column: 1 / -1; }
   table.sheet td.why, table.sheet td.when { font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--ink-2); }
-  table.sheet:not(.moves) tr:not(.open) td.why { display: none; }
-  table.sheet:not(.moves) tr:not(.open) td.when { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  table.sheet:not(.moves) tr:not(.open) td.when::before { content: none; }
-  table.sheet td.more-cell { display: block; margin: -6px 0 -8px; }
-  /* line movement's card: side and status, the four numbers, then teaser leg and record */
+  table.sheet:not(.moves) tr:not(.open) td.why, table.sheet:not(.moves) tr:not(.open) td.when { display: none; }
+  table.sheet td.more-cell { display: block; }
+  table.sheet td.more-cell .btn { width: 100%; height: 44px; justify-content: center; font-size: 15px; }
+  /* line movement's card: side and status, the four numbers; Details opens teaser leg and record */
   table.sheet.moves tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   table.sheet.moves td:first-child { grid-column: 1 / span 3; }
   table.sheet.moves td:nth-child(6) { grid-row: 1; grid-column: 4; text-align: right; }
   table.sheet.moves td:nth-child(6)::before { content: none; }
   table.sheet.moves td:nth-child(n+7) { grid-column: 1 / -1; }
+  table.sheet.moves tr:not(.open) td:nth-child(7), table.sheet.moves tr:not(.open) td:nth-child(8) { display: none; }
   table.sheet td:nth-child(3) br { display: none; }
   .fold:not(.all) > .fold-x { display: none; }
   .fold-more, .clamp-more { display: block; }
@@ -448,6 +452,52 @@ table.sheet .verdict { display: inline-block; font-weight: 800; color: var(--ink
 table.sheet .verdict.wait { color: var(--s2); }
 table.sheet .ko { white-space: nowrap; font-weight: 500; font-size: 11.5px; }
 .sheet-empty { padding: 12px 0; }
+/* One line per bet (step 4 of the one-page-frame plan, Nov 28, 2026). On a computer each row of the
+   bet sheet shows pick, where, EV, the timing verdict, the stake and a Details button; the three
+   long columns open under the row (tr.open). Line movement does the same with its teaser leg and
+   record. The cells are the table's own, laid out as a grid: nothing is added or left out, and
+   the placing is by position, so a column added, removed or reordered means updating these rules
+   and the phone's. Screen only; print keeps the plain table. */
+table.sheet td.v .verdict { display: inline-block; padding: 4px 10px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--ink-3); color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
+table.sheet td.v .verdict.go { background: #173524; box-shadow: none; color: #7be0a3; }   /* green is for "Bet now" only */
+table.sheet td.v .verdict.wait { color: var(--s2); }
+.tier-more { display: none; }
+@media screen {
+  .tier-note:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; flex: 1 1 320px; }
+  .tier-more { display: inline; font-size: 13.5px; }
+  #sheet-sec .clamp-more, #moves-sec .clamp-more { display: block; }
+  #sheet-note.clamp:not(.open), #moves-note.clamp:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+@media screen and (min-width: 761px) {
+  table.sheet, table.sheet > thead, table.sheet > tbody { display: block; }
+  table.sheet > thead > tr, table.sheet > tbody > tr { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr) minmax(0, 1fr) 124px minmax(0, 0.9fr) 96px; column-gap: 24px; align-items: center; }
+  table.sheet.moves > thead > tr, table.sheet.moves > tbody > tr { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 0.8fr)) minmax(0, 1.2fr) 96px; }
+  table.sheet > thead > tr { padding: 10px 0; border-bottom: 1px solid var(--ink); }
+  table.sheet > tbody > tr { min-height: 76px; padding: 12px 0; border-bottom: 1px solid var(--raised); }
+  table.sheet > thead > tr > th, table.sheet > tbody > tr > td { display: block; min-width: 0; max-width: none; padding: 0; border: 0; text-align: left; white-space: normal; background: none; position: static; }
+  table.sheet > thead > tr > th { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+  table.sheet > tbody > tr > td { font-size: 15px; }
+  table.sheet > tbody > tr > td:first-child a { font: 800 20px/1.2 var(--sans); }
+  table.sheet > tbody > tr > td:first-child br, table.sheet > tbody > tr > td:nth-child(3) br { display: none; }
+  table.sheet .ko { display: block; font-size: 13px; font-weight: 400; white-space: normal; color: var(--ink-3); }
+  table.sheet > tbody > tr > td.more-cell { display: block; grid-row: 1; grid-column: -2 / -1; text-align: right; }
+  table.sheet .sheet-more { height: 40px; padding: 0 16px; border-radius: 6px; font-size: 15px; }
+  /* the bet sheet: 1 pick, 2 where, 3 EV, 5 verdict, 8 stake on the line; 4, 6, 7 open under it */
+  table.sheet:not(.moves) > * > tr > :nth-child(1) { grid-column: 1; }
+  table.sheet:not(.moves) > * > tr > :nth-child(2) { grid-column: 2; }
+  table.sheet:not(.moves) > * > tr > :nth-child(3) { grid-column: 3; }
+  table.sheet:not(.moves) > * > tr > :nth-child(5) { grid-column: 4; grid-row: 1; }
+  table.sheet:not(.moves) > * > tr > :nth-child(8) { grid-column: 5; grid-row: 1; padding-right: 0; }
+  table.sheet:not(.moves) > * > tr > :nth-child(4), table.sheet:not(.moves) > * > tr > :nth-child(6), table.sheet:not(.moves) > * > tr > :nth-child(7),
+  table.sheet.moves > * > tr > :nth-child(7), table.sheet.moves > * > tr > :nth-child(8) { display: none; }
+  table.sheet > tbody > tr.open > td.why, table.sheet > tbody > tr.open > td.when { display: block; min-width: 0; max-width: none; grid-row: 2; align-self: stretch; margin-top: 12px; padding: 16px 20px; background: var(--surface); font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  table.sheet > tbody > tr.open > td.why[data-label]::before, table.sheet > tbody > tr.open > td.when[data-label]::before, table.sheet.moves > tbody > tr.open > td:nth-child(7)::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 13px; color: var(--ink-3); }
+  table.sheet:not(.moves) > tbody > tr.open > td:nth-child(4) { grid-column: 1 / span 2; border-radius: 6px 0 0 6px; margin-right: -24px; }
+  table.sheet:not(.moves) > tbody > tr.open > td:nth-child(6) { grid-column: 3 / span 2; margin-right: -24px; }
+  table.sheet:not(.moves) > tbody > tr.open > td:nth-child(7) { grid-column: 5 / span 2; border-radius: 0 6px 6px 0; }
+  table.sheet.moves > tbody > tr.open > td:nth-child(7) { display: block; grid-row: 2; grid-column: 1 / span 3; margin: 12px -24px 0 0; padding: 16px 20px; background: var(--surface); border-radius: 6px 0 0 6px; font-size: 14px; color: var(--ink-2); }
+  table.sheet.moves > tbody > tr.open > td:nth-child(8) { grid-column: 4 / -1; border-radius: 0 6px 6px 0; }
+}
 tr.stale td { opacity: .55; }
 tr.stale td.when, tr.stale td.when * { opacity: 1; }
 /* line movement (sheet.line_moves): how much of the model's gap off the opener the market has closed */
@@ -1813,6 +1863,12 @@ function bucketText(b) {
    week was scaled down by one factor; the stakes shown are after it */
 const weekCapText = () => { const c = (M.week_cap || {})[String(state.week)]; return c && c.scale < 1 ? ` This week's bets added up to ${pct(c.stake)} of bankroll, over the ${pct(M.max_week_stake, 0)} weekly cap, so every stake is scaled to ${pct(c.scale, 0)} of its size.` : (M.max_week_stake ? ` Weekly cap ${pct(M.max_week_stake, 0)} of bankroll` + (c ? `; this week ${pct(c.stake)}.` : ".") : ""); };
 const sheetStake = (b, q) => { const s = q ? (q.stake || 0) : bestStake(b); return s > 0 ? s : (b.bucket_stake || 0); };
+/* A row's Details button (bet sheet, line movement): it opens the row's long columns (tr.open). */
+const moreBtn = () => H("button", { class: "btn sheet-more", type: "button", "aria-expanded": "false", text: "Details", onclick: e => {
+  const open = e.currentTarget.closest("tr").classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", String(open));
+  e.currentTarget.textContent = open ? "Hide" : "Details";
+} });
 function renderSheet() {
   const host = $("#sheet"), gs = games();
   const inp = M.inputs || {};
@@ -1832,9 +1888,14 @@ function renderSheet() {
   ["price", "opener", "wind", "model"].forEach(t => {
     const xs = (byTier[t] || []).sort((a, b) => evOf(b.b) - evOf(a.b));
     if (!xs.length) return;
-    const tier = H("div", { class: "sheet-tier" }, H("div", { class: "th" }, H("h3", { text: TIER[t].h + " (" + xs.length + ")" }), H("p", { class: "note", text: TIER[t].d })));
+    const tier = H("div", { class: "sheet-tier" }, H("div", { class: "th" }, H("h3", { text: TIER[t].h + " (" + xs.length + ")" }), H("p", { class: "note tier-note", text: TIER[t].d }),
+      H("button", { class: "link tier-more", type: "button", "aria-expanded": "false", text: "Read more", onclick: e => {
+        const open = e.currentTarget.previousElementSibling.classList.toggle("open");
+        e.currentTarget.setAttribute("aria-expanded", String(open));
+        e.currentTarget.textContent = open ? "Show less" : "Read more";
+      } })));
     const tb = H("table", { class: "sheet" });
-    table(tb, [{ t: "Pick", l: 1 }, { t: "Where", l: 1 }, { t: "EV per $1" }, { t: "What the model's number is made of", l: 1 }, { t: "Line and timing", l: 1 }, { t: "Record of this kind", l: 1 }, { t: "Stake" }],
+    table(tb, [{ t: "Pick", l: 1 }, { t: "Where", l: 1 }, { t: "EV per $1" }, { t: "What the model's number is made of", l: 1 }, { t: "When", l: 1 }, { t: "Line and timing", l: 1 }, { t: "Record of this kind", l: 1 }, { t: "Stake" }],
       xs.map(({ g, b }) => {
         const tm = timing(g, b), bk = b.best ? b.books.find(x => x.book === b.best) : null;
         const q = tierOf(b) === "price" && b.beats_sharp ? (b.books.find(x => x.book === b.beats_sharp) || bk)
@@ -1846,14 +1907,11 @@ function renderSheet() {
           { v: postText(q) ? H("span", {}, document.createTextNode(where), H("br"), postNode(q)) : where },
           tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"),   // opener and wind rows lead with the Record column
           { v: whyNode(g, b), cls: "why" },
-          { v: H("span", {}, H("span", { class: "verdict " + tm.cls, text: tm.t + "." }), document.createTextNode(" " + [tm.d, moveText(g, b)].filter(Boolean).join(" "))), cls: "when" },
+          { v: H("span", { class: "verdict " + tm.cls + (tm.t === "Bet now" ? " go" : ""), text: tm.t + "." }), cls: "v" },
+          { v: [tm.d, moveText(g, b)].filter(Boolean).join(" "), cls: "when" },
           { v: bucketText(b), cls: "why" },
           { v: sheetStake(b, q) > 0 ? stakeText({ stake: sheetStake(b, q) }) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "") : "—", cls: "end" },   // the last column on screen: the cell after it is the phone's button
-          { v: H("button", { class: "link sheet-more", type: "button", "aria-expanded": "false", text: "Why, timing and record", onclick: e => {
-            const open = e.currentTarget.closest("tr").classList.toggle("open");
-            e.currentTarget.setAttribute("aria-expanded", String(open));
-            e.currentTarget.textContent = open ? "Hide the detail" : "Why, timing and record";
-          } }), cls: "more-cell" },
+          { v: moreBtn(), cls: "more-cell" },
         ] };
       }));
     const wrap = H("div", { class: "scroll" }, tb);
@@ -1901,6 +1959,7 @@ function renderMoves() {
             cls: "st " + (r.status === "Partly gone" ? "partly" : r.status === "Missed" ? "missed" : "") },
           tz ? H("span", {}, document.createTextNode((r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.clears ? ", clears" : ", short of 73.9%")), tz.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null) : "—",
           { v: r.bucket ? `${r.market === "Total" ? "Totals" : "Spreads"} ${r.bucket.threshold}+ off the opener: ${pct(r.bucket.win_pct)}, ${spct(r.bucket.roi)} on ${comma(r.bucket.n)}.` : "No backtested edge at this gap.", cls: "why" },
+          { v: moreBtn(), cls: "more-cell" },
         ] };
       }));
     const wrap = H("div", { class: "scroll" }, tb);
