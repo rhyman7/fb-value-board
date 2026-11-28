@@ -793,6 +793,23 @@ order.** Built in three pull requests; this section covers the first.
   first heading as the title block: a `wgb-eyebrow` and the heading as `h1.wgb-h1` inside
   `.section-head.page-head`; ids are unchanged. Model record has a title block of its own above
   Live record. A game's own page, Best bets, Model leans and the matchup views are unchanged.
+- **One line per bet (pull request 2, Nov 28, 2026; Ryan chose to keep Stake on the line and to
+  keep the sheet's groups).** On screen each bet sheet row shows pick, where, EV per $1, the
+  timing verdict as a pill (`td.v`; green only for "Bet now", `.verdict.go`), Stake and a
+  **Details** button (`moreBtn()`, `td.more-cell`); Details opens the row's three long columns
+  (`tr.open`) under it. Line movement does the same with its teaser leg and record. Rules:
+  - **The cells are the table's own, laid out as a grid, on a computer and on a phone.** Nothing
+    is added or left out; the print table is the plain table. The verdict used to open the
+    "Line and timing" cell and is now its own cell before it, so the sheet has eight columns
+    (Pick, Where, EV per $1, What the model's number is made of, When, Line and timing, Record of
+    this kind, Stake) plus the button cell.
+  - **Placing is by position** (`:nth-child(n)`), in two blocks of `site/template.html`: the
+    phone block near the top and "One line per bet" (761px and up) after the sheet's base rules.
+    **A column added, removed or reordered in the bet sheet or line movement means updating both.**
+  - Each group keeps its heading and order; its note folds to one line with "Read more"
+    (`.tier-note`, `.tier-more`). The Bet sheet's and Line movement's own notes fold to two lines.
+  - The check for a change here: dump every row's cell text (hidden cells too, without the
+    button) from the page built from `main` and from the branch; the rows must match exactly.
 - **College:** the eyebrows and titles are swapped by `site/make_cfb_template.py` ("the shared
   page frame's title blocks").
 - **Checks for a frame change** (besides "Checks before merging"): read the text of the bet
@@ -1189,9 +1206,9 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
   or reordering a column in one of those three tables means updating its card rules** in the
   phone block of `site/template.html`.
 - **Bet sheet detail.** Each row ends with a cell that has no column (`td.more-cell`, hidden
-  except on phones) holding the "Why, timing and record" button; it opens the three long
-  columns (`tr.open`). The Stake cell carries `class="end"` so it stays the last column on
-  wider screens.
+  in print) holding the **Details** button; it opens the three long columns (`tr.open`). Since
+  Nov 28, 2026 the same button and layout are used on a computer (see "The shared page frame on
+  the boards"): a phone's card is pick and verdict, then Where, EV per $1 and Stake, then Details.
 - **Long lists.** `foldLong()` shows the first 5 bets of a tier, the first 5 line-movement
   sides and the first 16 game cards, then a "Show all N" button. Long section notes show three
   lines and "Read more" (`.note.clamp`). All of these buttons are hidden on wider screens.
