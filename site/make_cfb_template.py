@@ -36,6 +36,16 @@ sub(' | NFL Value Board`;', ' | College Value Board`;')              # one match
 sub('document.title = "NFL Value Board";', 'document.title = "College Value Board";')
 sub('"NFL Value Board: best bets, Week "', '"College Value Board: best bets, Week "')
 sub('"nflvb.bankroll"', '"cfbvb.bankroll"', None)
+# the shared page frame's title blocks (Nov 28, 2026)
+sub("Value Boards · NFL</div>", "Value Boards · College</div>", 4)
+sub("Results · NFL</div>", "Results · College</div>", 2)
+sub("Learn · NFL</div>", "Learn · College</div>")
+sub('id="title">NFL value board</h1>', 'id="title">College value board</h1>')
+sub('class="wgb-h1">NFL player projections</h1>', 'class="wgb-h1">College player projections</h1>')
+sub('class="wgb-h1">NFL player props</h1>', 'class="wgb-h1">College player props</h1>')
+sub('class="wgb-h1">NFL past weeks</h1>', 'class="wgb-h1">College past weeks</h1>')
+sub('class="wgb-h1">NFL team ratings</h1>', 'class="wgb-h1">College team ratings</h1>')
+sub('class="wgb-h1">NFL model record</h1>', 'class="wgb-h1">College model record</h1>')
 sub("No data yet. Run python run.py to build the board.", "No data yet. Run python run_cfb.py to build the board.")
 
 # ---- this week's matchups: college names, conferences and no targets ---------------------------

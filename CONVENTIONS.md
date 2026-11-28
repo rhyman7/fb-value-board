@@ -764,6 +764,45 @@ boards in detail; this file is the rules.
   colour tokens to light inside those.
 - Parlays' own green header with links to the boards is gone: the shared bar does that job.
 
+## The shared page frame on the boards (Nov 28, 2026)
+
+Step 4 of the one-page-frame plan (Project docs `claude/plan-one-page-frame-2026-11-28.md` and
+`claude/plan-value-boards-frame-2026-11-28.md`; Ryan approved the mockups and chose to keep Stake
+on the bet line and to keep the sheet's groups). The rules are rhyman7.github.io's `DESIGN.md`
+and the styles `/site.css`, which the template links before its own `<style>` so its own rules
+can adjust them. **Display only: nothing here changes a number, a pick, what is listed or its
+order.** Built in three pull requests; this section covers the first.
+
+- **The frame.** On screen `.wrap` is the site's width (1280px, 22px sides; 16px on a phone,
+  `--gutter`). Every rule of the frame sits in one `@media screen` block right after the line that
+  hides the phone-only pieces, above the phone block, so the phone block can still override it.
+  **Print is not touched.**
+- **Games (`#hero`).** The title block (`wgb-title`: "Value Boards · NFL", the `h1#title` that
+  `renderHero()` sets to "NFL value board, Week N", one sentence, the link to the manual), then
+  one controls row (`.hero-controls`: Week, Price bets from, Bankroll, and on the right Download
+  the best bets and Print view), then the summary (`.words`).
+- **The summary is the same at every size:** three numbers (`#lede-stats`, each with a line under
+  it: how many bets, across how many games, which pick and book) and one line (`#lede-short`);
+  the paragraph (`#lede`) opens from "Read the full summary". `renderHero()` fills all of them
+  from the same values.
+- **The section buttons (`#jump`) are a row of tabs on a computer** and the sticky strip on a
+  phone, as before. They are built from each section's heading, so a new section still gets one.
+- **Week, Price bets from and Bankroll moved from the Games view into `#hero`.** Their ids are
+  unchanged. The two Model leans buttons stay in the Bet sheet's head.
+- **The other views** (Players, Props, Past weeks, Team ratings, the manual) open with their
+  first heading as the title block: a `wgb-eyebrow` and the heading as `h1.wgb-h1` inside
+  `.section-head.page-head`; ids are unchanged. Model record has a title block of its own above
+  Live record. A game's own page, Best bets, Model leans and the matchup views are unchanged.
+- **College:** the eyebrows and titles are swapped by `site/make_cfb_template.py` ("the shared
+  page frame's title blocks").
+- **Checks for a frame change** (besides "Checks before merging"): read the text of the bet
+  sheet, line movement, best prices, the game cards and the players, props and ratings tables
+  off the old page and the new one and compare them (they must match exactly, on both boards);
+  render `best-bets.pdf`, `model-leans.pdf` and the matchup views the game packets print from,
+  from `main` and from the branch, and compare page by page (identical).
+- A browser print of a game's own page is not one of those: its charts are drawn for the
+  screen's width, so on the wider frame they print a little shorter.
+
 ## Site structure
 
 - `docs/index.html` and `docs/cfb/index.html` are **generated**. Don't edit them by hand;
