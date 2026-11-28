@@ -1,6 +1,6 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-11-28T19:47Z",
+ "fetched": "2026-11-28T22:12Z",
  "today": "2026-11-28",
  "teams": {
   "Arkansas": {
@@ -1186,6 +1186,60 @@
     }
    ]
   },
+  "Indiana": {
+   "conf": "Big Ten",
+   "abbr": "IU",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "16:00:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:00:00",
+   "opponent": "Purdue",
+   "players": [
+    {
+     "name": "A.J. Harris",
+     "pos": "DB",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kellan Wyatt",
+     "pos": "DL",
+     "number": "18",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Khobie Martin",
+     "pos": "RB",
+     "number": "28",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Drew Clausen",
+     "pos": "LS",
+     "number": "49",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Joe Brunner",
+     "pos": "OL",
+     "number": "56",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bray Lynch",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Iowa State": {
    "conf": "Big 12",
    "abbr": "ISU",
@@ -1214,6 +1268,60 @@
      "name": "Ka'Mori Moore",
      "pos": "DT",
      "number": "95",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Kansas": {
+   "conf": "Big 12",
+   "abbr": "KU",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "15:45:00",
+   "game_date": "2026-11-28",
+   "game_time": "17:15:00",
+   "opponent": "Oklahoma State",
+   "players": [
+    {
+     "name": "Jalen Dupree",
+     "pos": "RB",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bam Crouch",
+     "pos": "LB",
+     "number": "7",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jack Utz",
+     "pos": "TE",
+     "number": "35",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kasen Carpenter",
+     "pos": "OL",
+     "number": "51",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Grady Seyfert",
+     "pos": "DT",
+     "number": "71",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nakwaine Carter",
+     "pos": "DT",
+     "number": "92",
      "status": "Out",
      "season_out": false
     }
@@ -2519,6 +2627,46 @@
     }
    ]
   },
+  "Oklahoma State": {
+   "conf": "Big 12",
+   "abbr": "OKST",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "15:45:00",
+   "game_date": "2026-11-28",
+   "game_time": "17:15:00",
+   "opponent": "Kansas",
+   "players": [
+    {
+     "name": "Tate Romney",
+     "pos": "LB",
+     "number": "3",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Carson Kolb",
+     "pos": "TE",
+     "number": "44",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Harrison Dempsey",
+     "pos": "S",
+     "number": "47",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Landon Dean",
+     "pos": "DT",
+     "number": "88",
+     "status": "Game Time Decision",
+     "season_out": false
+    }
+   ]
+  },
   "Penn State": {
    "conf": "Big Ten",
    "abbr": "PSU",
@@ -2638,6 +2786,39 @@
      "name": "Lucas Tenbrock",
      "pos": "P",
      "number": "96",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Purdue": {
+   "conf": "Big Ten",
+   "abbr": "PUR",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "16:00:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:00:00",
+   "opponent": "Indiana",
+   "players": [
+    {
+     "name": "Kylan Fox",
+     "pos": "TE",
+     "number": "16",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Raderrion Daniels",
+     "pos": "DB",
+     "number": "24",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Rodney Lora",
+     "pos": "DL",
+     "number": "94",
      "status": "Out",
      "season_out": false
     }
