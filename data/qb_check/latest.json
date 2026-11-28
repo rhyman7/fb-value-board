@@ -1,9 +1,19 @@
 {
- "checked_utc": "2026-11-28T00:03:00Z",
- "games": 19,
- "compared": 23,
+ "checked_utc": "2026-11-28T22:26:25Z",
+ "games": 18,
+ "compared": 21,
  "not_in_nfelo": 9,
- "disagree": [],
- "changed": false,
- "key": []
+ "disagree": [
+  {
+   "game_id": "2026_12_SEA_SF",
+   "team": "SF",
+   "board": "Mac Jones",
+   "nfelo": "Brock Purdy",
+   "kickoff": "2026-11-29T21:25Z"
+  }
+ ],
+ "changed": true,
+ "key": [
+  "2026_12_SEA_SF|SF|Mac Jones|Brock Purdy"
+ ]
 }
