@@ -1257,7 +1257,15 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
     Column sorting is desktop-only.
   - `scripts/whats_live.py`: the waiting-changes table is `table.m-cards`, labels by column
     position in the script's style block.
-- Not reworked for phones yet: the Best bets and Model leans print views.
+- **Best bets and Model leans on a phone (Nov 28, 2026; pull request 3 of the boards' frame).**
+  Every table in `.bb-doc` shows one card per row, each number named from its column
+  (`td[data-label]`); a long text cell (`.wrap`) takes the card's full width. The card itself
+  (`table.bb-card`) shows the bet's number beside the pick, then Take it at, EV and Stake, then Why
+  and When. The rules are one `@media screen and (max-width: 760px)` block right after the
+  `.bb-doc` base rules. **Screen only:** `scripts/build_pdf.py` and the Print button use print
+  rules at full width, so `best-bets.pdf`, `model-leans.pdf` and the printed view do not change;
+  compare them page by page with `main` after any change here. A new table built with `table()`
+  in either document needs nothing extra.
 
 ## Landing page (`index.html`)
 
