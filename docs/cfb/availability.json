@@ -1,8 +1,83 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-11-28T22:44Z",
+ "fetched": "2026-11-28T23:38Z",
  "today": "2026-11-28",
  "teams": {
+  "Alabama": {
+   "conf": "SEC",
+   "abbr": "ALA",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "17:00:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:30:00",
+   "opponent": "Auburn",
+   "players": [
+    {
+     "name": "Devan Thompkins",
+     "pos": "DL",
+     "number": "1",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Caleb Woodson",
+     "pos": "LB",
+     "number": "7",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Jireh Edwards",
+     "pos": "DB",
+     "number": "10",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Cayden Jones",
+     "pos": "LB",
+     "number": "23",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Mhari Johnson",
+     "pos": "DL",
+     "number": "26",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nick Sherman",
+     "pos": "DB",
+     "number": "29",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Josh Ford",
+     "pos": "TE",
+     "number": "40",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Casey Poe",
+     "pos": "OL",
+     "number": "50",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Jeremiah Beaman",
+     "pos": "DL",
+     "number": "92",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  },
   "Arkansas": {
    "conf": "SEC",
    "abbr": "ARK",
@@ -156,6 +231,39 @@
      "pos": "DL",
      "number": "95",
      "status": "Questionable",
+     "season_out": false
+    }
+   ]
+  },
+  "Auburn": {
+   "conf": "SEC",
+   "abbr": "AUB",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "17:00:00",
+   "game_date": "2026-11-28",
+   "game_time": "18:30:00",
+   "opponent": "Alabama",
+   "players": [
+    {
+     "name": "De'marcus Riddick",
+     "pos": "LB",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bryce Deas",
+     "pos": "LB",
+     "number": "16",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Gavin Jenkins",
+     "pos": "CB",
+     "number": "21",
+     "status": "Out",
      "season_out": false
     }
    ]
