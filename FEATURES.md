@@ -3477,3 +3477,8 @@ Pulled: Pinnacle/DK/FD game lines for NFL 2020-2022 and 2026 and college 2021-20
 - **Every-game floor rungs (adjusted floor, best tagged rung):** 2023 170 bets, 68.2% cleared at an implied 85.9%, −21.1% ± 4.2%; 2024 540 bets, 78.7% at 83.5%, −6.8% ± 2.5%. Floor rungs lose on both seasons.
 - **Anytime TD, the ten highest board chances a week with a posted price:** 235 of 440 scored (53.4%; board 51.5%, price 54.6%), −1.8% ± 4.9% at the better DK/FD price. The chance is well calibrated and there is no edge at the price. (The live list's eligibility rules were not rebuilt.)
 - **Not run:** the college PFF pairs and quarterback rushing rescore on 2023 (needs the private PFF data).
+
+**T10 finished, same day: two provisional college prop changes on the 2023 lines** (`experiments/backfill_5m/cfb_t10_pff_qbrush_2023.py`, `experiments/out/cfb_t10_pff_qbrush_2023.json`, aggregate numbers only; run with the private PFF data). Rule: removal recommended only if worse than the version without by 1+ SE. Neither is; both stay provisional for January.
+
+- **PFF skill pairs (Nov 13):** Brier with minus without, all four stats: +0.00008 ± 0.00037 game-day (4,121 props), −0.00005 ± 0.00041 bet-time. Passing yards +0.0002 ± 0.0011, receiving yards +0.0001 ± 0.0006. No measurable difference on 2023.
+- **QB rushing chance shift (0.30):** −0.0204 ± 0.0055 game-day (216 props), −0.0195 ± 0.0055 bet-time: better by about 3.6 SE. The overs cleared 51.9%; the model said 39.9% with the shift and 33.1% without.
