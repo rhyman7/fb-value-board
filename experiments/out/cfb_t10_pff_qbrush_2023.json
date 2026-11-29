@@ -1,0 +1,135 @@
+{
+ "season": 2023,
+ "pff_columns_filled_2023": {
+  "pff_yprr": 1.0,
+  "pff_pass_grade": 1.0,
+  "pff_opp_cov": 1.0
+ },
+ "chance_shift": {
+  "rush_yds|QB": 0.3
+ },
+ "game_day": {
+  "pff_pairs": {
+   "all": {
+    "props": 4121,
+    "games": 454,
+    "with_minus_without": 8.1e-05,
+    "se": 0.000368,
+    "z": 0.22,
+    "brier_with": 0.25506,
+    "brier_without": 0.25498
+   },
+   "pass_yds": {
+    "props": 696,
+    "games": 396,
+    "with_minus_without": 0.000243,
+    "se": 0.001051,
+    "z": 0.23,
+    "brier_with": 0.26318,
+    "brier_without": 0.26294
+   },
+   "pass_td": {
+    "props": 585,
+    "games": 390,
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "z": null,
+    "brier_with": 0.2457,
+    "brier_without": 0.2457
+   },
+   "rush_yds": {
+    "props": 980,
+    "games": 386,
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "z": null,
+    "brier_with": 0.26175,
+    "brier_without": 0.26175
+   },
+   "rec_yds": {
+    "props": 1860,
+    "games": 416,
+    "with_minus_without": 9e-05,
+    "se": 0.000612,
+    "z": 0.15,
+    "brier_with": 0.25145,
+    "brier_without": 0.25136
+   }
+  },
+  "qb_rush_shift": {
+   "props": 216,
+   "games": 163,
+   "with_minus_without": -0.020449,
+   "se": 0.005477,
+   "z": -3.73,
+   "brier_with": 0.27028,
+   "brier_without": 0.29073,
+   "cleared": 0.5185,
+   "says_with": 0.3992,
+   "says_without": 0.3313,
+   "books_say": 0.5
+  }
+ },
+ "bet_time": {
+  "pff_pairs": {
+   "all": {
+    "props": 4003,
+    "games": 452,
+    "with_minus_without": -4.7e-05,
+    "se": 0.000414,
+    "z": -0.11,
+    "brier_with": 0.25412,
+    "brier_without": 0.25416
+   },
+   "pass_yds": {
+    "props": 689,
+    "games": 391,
+    "with_minus_without": 9e-06,
+    "se": 0.001131,
+    "z": 0.01,
+    "brier_with": 0.26141,
+    "brier_without": 0.2614
+   },
+   "pass_td": {
+    "props": 580,
+    "games": 385,
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "z": null,
+    "brier_with": 0.24501,
+    "brier_without": 0.24501
+   },
+   "rush_yds": {
+    "props": 962,
+    "games": 385,
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "z": null,
+    "brier_with": 0.26084,
+    "brier_without": 0.26084
+   },
+   "rec_yds": {
+    "props": 1772,
+    "games": 415,
+    "with_minus_without": -0.000109,
+    "se": 0.000711,
+    "z": -0.15,
+    "brier_with": 0.25061,
+    "brier_without": 0.25072
+   }
+  },
+  "qb_rush_shift": {
+   "props": 214,
+   "games": 162,
+   "with_minus_without": -0.01952,
+   "se": 0.005471,
+   "z": -3.57,
+   "brier_with": 0.26794,
+   "brier_without": 0.28746,
+   "cleared": 0.5187,
+   "says_with": 0.4087,
+   "says_without": 0.3399,
+   "books_say": 0.4998
+  }
+ }
+}
