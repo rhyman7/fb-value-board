@@ -80,6 +80,14 @@ th { font-size: 12px; text-transform: uppercase; color: var(--ink-2); letter-spa
 .explain { font-size: 14px; color: var(--ink-2); }
 .explain li { margin: 4px 0; }
 [hidden] { display: none !important; }
+/* The sweep, round 2 (Nov 28, 2026): on screen no label or note is under 13px, and on a phone
+   buttons and controls are 44px tall. Print is not touched. */
+@media screen {
+  form label, label, th, .hint, .note { font-size: 13px !important; }
+}
+@media screen and (max-width: 760px) {
+  select, input:not([type=checkbox]):not([type=radio]), button.btn, .tabs button { min-height: 44px; }
+}
 </style>
 </head>
 <body>

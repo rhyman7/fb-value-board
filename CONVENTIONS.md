@@ -861,6 +861,24 @@ were compared page by page before and after and are identical).
   "Weekly Value Boards".
 
 
+### The sweep, round 2 (step 7, Nov 28, 2026)
+
+Ryan's choices: labels and notes up to 13px, buttons and controls to 44px on a phone, filters
+that stay in view, and a Back to top button (which comes from the shared `site-bar.js`).
+**Display only and screen only: every printed view and PDF was compared and is unchanged, and
+the document views (`.bb-doc`: best bets, model leans) are not touched.**
+
+- **Boards (`site/template.html`, block "The sweep, round 2"):** column heads, the "typical" and
+  "floor" lines, tags, result chips, game-card labels and notes are 13px (`!important`, because
+  their own rules are spread through the file; add a new small label class to that list).
+  Numbers keep their size. On a phone the switches, sort buttons, section tabs, boost and teaser
+  boxes, "Read more" buttons and fold-out summaries are 44px tall. On a computer the Players
+  and Props filter rows stick to the top while the table scrolls.
+- **Side pages:** Recommended (not the weekly report), What's live (in `scripts/whats_live.py`),
+  the manual, the Weekly Review and Parlays each carry a short block doing the same for their
+  own small labels; Parlays' selects, inputs, tabs and button are 44px on a phone.
+
+
 ## Site structure
 
 - `docs/index.html` and `docs/cfb/index.html` are **generated**. Don't edit them by hand;
