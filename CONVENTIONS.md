@@ -1307,9 +1307,9 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
   under; wider screens and print are unchanged.
   - `docs/recommended/index.html`: its four tables carry `m-cards` plus `m-open`, `m-tracks`,
     `m-weeks` or `m-graded`. The labels are written in the page's style block by column
-    position, so **a column added, removed or reordered there means updating that block**. Open
-    picks shows the first 10 and "Every pick ever published" the first 15, each with a "Show
-    all" button (`.m-more`).
+    position, so **a column added, removed or reordered there means updating that block**.
+    "Every pick ever published" shows the first 15 with a "Show all" button (`.m-more`). Open
+    picks changed on Nov 28, 2026: see "The Picks record page" below.
   - `review/index.html`: `phoneCards()` runs after every redraw and labels each too-wide table
     in a `.scroll` box from its own heading row, so a new column or table needs nothing. More
     than 20 rows fold behind "Show all N", which stays open through a re-sort or filter.
@@ -1375,3 +1375,34 @@ Small links that carry a game or a player from one page to its counterpart. None
 - **Recommended -> board game:** an open pick's game links to `../#<game id>` (the id is inside the
   pick's id). A game not yet on the board opens the board's Games page. Graded picks stay plain
   text, and in the weekly report the links print as plain text.
+
+## The Picks record page (Nov 28, 2026)
+
+Ryan found the Recommended page hard to follow and approved a clearer layout (Design canvas
+"Picks record page mockup"). `docs/recommended/index.html`'s record view (`recordPage()`) was
+rebuilt; **the weekly reports (`reportPage()`), their PDFs, the data files and every number are
+unchanged.** The address, the folder and the code names stay "recommended".
+
+- **Title: "Picks record"** (page heading and browser tab). The weekly reports still say
+  "Recommended: NFL week 12", and the site bar's menu still lists the page as "Recommended"
+  until Ryan says otherwise.
+- **Order of the page:** the title block; a status box that says in plain words whether anything
+  has earned "Recommended" (`.verdict`); three tiles (record, $10 on every pick with the return,
+  closing line value); one "What this means" sentence; the tracks as cards; open picks; week by
+  week; then three rows that open (`details.row`): how the record is kept, what each status
+  means, every pick ever published with the CSV files.
+- **"What this means" is written by the page from the live figures** (ahead or behind, closing
+  line value above or below zero, and "a small sample" under 300 graded picks). It keeps to the
+  Project doc's rule on what may be said about the record: counts and ranges, never "accurate" or
+  "winning". Change its wording only with Ryan.
+- **Track cards (`.track`):** name, status, the rule as the data file gives it, record, the
+  $10-a-pick total and a bar toward 100 graded picks. Return, closing line value, picks to 100
+  and the backtest note are in the table behind "Return, closing line value and backtest for each
+  track" (the old `m-tracks` table, unchanged).
+- **Open picks** show five rows with an All / College / NFL switch and a "Show all" button, on
+  every screen size (`drawOpen()`). Columns are now Pick, Game, Book, Price, Track, Published; the
+  phone card rules for `m-open` were rewritten for that order. The switch counts rows, so a bet on
+  two tracks shows twice there and once in the tiles.
+- **Every rule added for this is inside `@media screen` and never applies to `body.report`.** The
+  NFL week 12 report was compared before and after: same text, same print rendering, same PDF.
+
