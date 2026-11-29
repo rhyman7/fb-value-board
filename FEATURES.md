@@ -3450,3 +3450,16 @@ A lead found on the tuning seasons, not a result: the holdout was not read, so i
 with a rule written first.
 
 Both tests were run twice with identical output. No error was found in a judged measure.
+
+## The Nov 29, 2026 backfills (5M plan; Ryan's 2.5M cap)
+
+Pulled: Pinnacle/DK/FD game lines for NFL 2020-2022 and 2026 and college 2021-2023 and 2026; NFL props 2023-2024 receptions, rush attempts, anytime TD and the three yardage ladders; college props 2023. Rules written before the data was read: Project doc `claude/plan-5m-backfill-tests-2026-11-29.md`; results: `claude/backfill-5m-results-2026-11-29.md`. Nothing on the boards changed.
+
+- **NFL totals 3+ off the opener at Pinnacle's price, 2020-2022 (unseen):** 145 bets, 79-60, +9.9% ± 7.9%, closing line value +3.6% ± 1.0% against Pinnacle's close (+1.09 points). With 2023-2025 (127 bets, CLV +1.4% ± 0.7%) it is the one NFL rule that beats the sharp close on six seasons. Spreads 2+: +5.1% ± 6.5%, CLV −0.6% ± 0.7%.
+- **NFL price tier at the Monday open, 2020-2022:** 62 bets, −5.8% ± 12.7%, CLV +3.0% ± 1.1%.
+- **College weeks 5+ opener spreads at Pinnacle's price, 2021-2023 + 2026** (`experiments/out/cfb_opener_split_2021_23_26.json`): 2+ off 547-475, +2.8% ± 2.9%; 3+ off 376-322, +3.5% ± 3.6%; weeks 1-4 −10.7% and −13.2%. Holds under the Nov 20 reading: a lead for January and the 2027 prediction. College totals 3+ off the opener: −4.4% ± 3.2% on these seasons.
+- **Frozen rung re-reading map (Nov 18) on 2023 and 2024 rungs** (`experiments/backfill_5m/rung_rescore_2023_24.json`): Brier better than the raw model chance by 0.0046 ± 0.0024 (2023, 1,903 rungs) and 0.0080 ± 0.0014 (2024, 7,643). The books' reading is still better than both.
+- **Hit-rate rungs (not kept Nov 2) with 2023-24 ladders:** 2023 −2.8% ± 4.1%, 2024 −6.3% ± 2.8%. Closed.
+- **Model ladder bets** (`props_ladders.py --season 2023/2024`): nothing passes; closing line value in EV terms −14% to −22%.
+- **Model-agreed unders (strategy 4) with 2023-24 receptions and carries:** pricing snapshot 2023 +4.8% ± 3.2%, 2024 −1.6% ± 2.3%, 2025 +9.0% ± 3.2%. Still decided on the 2026 live rows in January.
+- **College props nudge on 2023 lines** (`experiments/backfill_5m/cfb_props_nudge_2023.json`): all stats −0.00045 ± 0.00031 against the books (game day), −0.00036 ± 0.00031 (bet time); passing yards worse (+0.00085 ± 0.00077). Not worse overall: the provisional nudge stays for its January recheck.
