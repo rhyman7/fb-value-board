@@ -1,6 +1,6 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-11-28T23:38Z",
+ "fetched": "2026-11-29T01:04Z",
  "today": "2026-11-28",
  "teams": {
   "Alabama": {
@@ -75,6 +75,93 @@
      "number": "92",
      "status": "Out",
      "season_out": true
+    }
+   ]
+  },
+  "Arizona": {
+   "conf": "Big 12",
+   "abbr": "ARIZ",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "18:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "20:00:00",
+   "opponent": "Arizona State",
+   "players": [
+    {
+     "name": "Max Harris",
+     "pos": "LB",
+     "number": "5",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ismail Mahdi",
+     "pos": "RB",
+     "number": "21",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Keytrin Harris",
+     "pos": "DL",
+     "number": "27",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Arizona State": {
+   "conf": "Big 12",
+   "abbr": "ASU",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "18:30:00",
+   "game_date": "2026-11-28",
+   "game_time": "20:00:00",
+   "opponent": "Arizona",
+   "players": [
+    {
+     "name": "Reed Harris",
+     "pos": "WR",
+     "number": "3",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Omarion Miller",
+     "pos": "WR",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Xavier Skowron",
+     "pos": "S",
+     "number": "14",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Zeth Thues",
+     "pos": "DB",
+     "number": "31",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Wade Helton",
+     "pos": "OL",
+     "number": "64",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Harry Hassmann",
+     "pos": "WR",
+     "number": "89",
+     "status": "Out",
+     "season_out": false
     }
    ]
   },
@@ -420,6 +507,67 @@
      "name": "Mason Holbrook",
      "pos": "DT",
      "number": "93",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Baylor": {
+   "conf": "Big 12",
+   "abbr": "BAY",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "19:00:00",
+   "game_date": "2026-11-28",
+   "game_time": "20:30:00",
+   "opponent": "Houston",
+   "players": [
+    {
+     "name": "Jacob Redding",
+     "pos": "S",
+     "number": "8",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Quinn Murphy",
+     "pos": "QB",
+     "number": "13",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Colin Peacock",
+     "pos": "S",
+     "number": "26",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Jamarion Richardson",
+     "pos": "CB",
+     "number": "38",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Devonte Tezino",
+     "pos": "DL",
+     "number": "59",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Cayden Tone",
+     "pos": "OL",
+     "number": "61",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ashton Jones",
+     "pos": "WR",
+     "number": "87",
      "status": "Out",
      "season_out": false
     }
@@ -1283,6 +1431,39 @@
      "pos": "DL",
      "number": "98",
      "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Houston": {
+   "conf": "Big 12",
+   "abbr": "HOU",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "19:00:00",
+   "game_date": "2026-11-28",
+   "game_time": "20:30:00",
+   "opponent": "Baylor",
+   "players": [
+    {
+     "name": "Harvey Broussard III",
+     "pos": "WR",
+     "number": "3",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jamaal Shaw",
+     "pos": "DB",
+     "number": "26",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Aaron Wolford",
+     "pos": "OL",
+     "number": "50",
+     "status": "Game Time Decision",
      "season_out": false
     }
    ]
