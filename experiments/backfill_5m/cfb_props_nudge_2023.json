@@ -1,0 +1,238 @@
+{
+ "rule": "Brier, nudged minus books, clustered by game, for each stat and all four together, on 2025\nand 2024, game-day and bet-time (20 measures). Kept only if nudged is below the books on all 20,\nand on the 2024 all-stats measure by at least 1 standard error for both kinds. 2026 live is\nreported; worse than the books by more than 1 SE overall goes to Ryan with the result. Props\ncheck, reported: the legs the nudge makes +EV at the better DK/FD price, record and return. Mixed\nresults go to Ryan. Reported only, not adoptable from this run: the same nudge at the NFL's\ncurrent 7.5-point cap.",
+ "params": "data/cfb/prop_params.json",
+ "game_day": {
+  "2023": {
+   "all": {
+    "nudge": {
+     "minus_books": -0.000445,
+     "se": 0.000311,
+     "z": -1.43
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.000462,
+     "se": 0.000341,
+     "z": -1.35
+    },
+    "model_alone": {
+     "minus_books": 0.006884,
+     "se": 0.002035
+    },
+    "props": 4122,
+    "games": 454,
+    "moved": 0.968
+   },
+   "pass_yds": {
+    "nudge": {
+     "minus_books": 0.000849,
+     "se": 0.000767,
+     "z": 1.11
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": 0.001019,
+     "se": 0.000839,
+     "z": 1.21
+    },
+    "model_alone": {
+     "minus_books": 0.013373,
+     "se": 0.004389
+    },
+    "props": 696,
+    "games": 396,
+    "moved": 0.993
+   },
+   "pass_td": {
+    "nudge": {
+     "minus_books": -0.00092,
+     "se": 0.000639,
+     "z": -1.44
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.000926,
+     "se": 0.000679,
+     "z": -1.36
+    },
+    "model_alone": {
+     "minus_books": 0.001542,
+     "se": 0.003598
+    },
+    "props": 585,
+    "games": 390,
+    "moved": 0.993
+   },
+   "rush_yds": {
+    "nudge": {
+     "minus_books": -0.000141,
+     "se": 0.000636,
+     "z": -0.22
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.00032,
+     "se": 0.000721,
+     "z": -0.44
+    },
+    "model_alone": {
+     "minus_books": 0.011937,
+     "se": 0.00509
+    },
+    "props": 980,
+    "games": 386,
+    "moved": 0.931
+   },
+   "rec_yds": {
+    "nudge": {
+     "minus_books": -0.00094,
+     "se": 0.000453,
+     "z": -2.08
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.000944,
+     "se": 0.000504,
+     "z": -1.88
+    },
+    "model_alone": {
+     "minus_books": 0.003475,
+     "se": 0.002862
+    },
+    "props": 1861,
+    "games": 416,
+    "moved": 0.972
+   },
+   "ev_legs": {
+    "nudged": {
+     "bets": 62,
+     "won": 31,
+     "lost": 31,
+     "return": -0.0176,
+     "return_se": 0.1287,
+     "ev_claimed": 0.0172
+    },
+    "books_alone": {
+     "bets": 8,
+     "won": 3,
+     "lost": 5,
+     "return": -0.3229,
+     "return_se": 0.332,
+     "ev_claimed": 0.0227
+    }
+   }
+  }
+ },
+ "bet_time": {
+  "2023": {
+   "all": {
+    "nudge": {
+     "minus_books": -0.000357,
+     "se": 0.00031,
+     "z": -1.15
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.000417,
+     "se": 0.000338,
+     "z": -1.24
+    },
+    "model_alone": {
+     "minus_books": 0.005926,
+     "se": 0.001827
+    },
+    "props": 4004,
+    "games": 452,
+    "moved": 0.983
+   },
+   "pass_yds": {
+    "nudge": {
+     "minus_books": 0.000852,
+     "se": 0.000746,
+     "z": 1.14
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": 0.000956,
+     "se": 0.000814,
+     "z": 1.17
+    },
+    "model_alone": {
+     "minus_books": 0.011827,
+     "se": 0.00421
+    },
+    "props": 689,
+    "games": 391,
+    "moved": 0.994
+   },
+   "pass_td": {
+    "nudge": {
+     "minus_books": -0.000935,
+     "se": 0.000645,
+     "z": -1.45
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.000941,
+     "se": 0.000687,
+     "z": -1.37
+    },
+    "model_alone": {
+     "minus_books": 0.001534,
+     "se": 0.003638
+    },
+    "props": 580,
+    "games": 385,
+    "moved": 0.993
+   },
+   "rush_yds": {
+    "nudge": {
+     "minus_books": 2.9e-05,
+     "se": 0.00064,
+     "z": 0.04
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.000165,
+     "se": 0.000728,
+     "z": -0.23
+    },
+    "model_alone": {
+     "minus_books": 0.011012,
+     "se": 0.004666
+    },
+    "props": 962,
+    "games": 385,
+    "moved": 0.957
+   },
+   "rec_yds": {
+    "nudge": {
+     "minus_books": -0.000847,
+     "se": 0.000447,
+     "z": -1.9
+    },
+    "nudge_cap_7_5_reported_only": {
+     "minus_books": -0.000916,
+     "se": 0.000486,
+     "z": -1.89
+    },
+    "model_alone": {
+     "minus_books": 0.002311,
+     "se": 0.002578
+    },
+    "props": 1773,
+    "games": 415,
+    "moved": 0.99
+   },
+   "ev_legs": {
+    "nudged": {
+     "bets": 59,
+     "won": 28,
+     "lost": 31,
+     "return": -0.0605,
+     "return_se": 0.1329,
+     "ev_claimed": 0.0178
+    },
+    "books_alone": {
+     "bets": 8,
+     "won": 3,
+     "lost": 5,
+     "return": -0.3229,
+     "return_se": 0.332,
+     "ev_claimed": 0.0227
+    }
+   }
+  }
+ }
+}
