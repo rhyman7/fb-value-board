@@ -71,6 +71,11 @@
   }
   @media screen and (max-width: 760px) { .page { padding: 24px 16px 48px; } .cover h1 { font-size: 28px; } }
   @media screen and (max-width: 600px) { html { font-size: 14px; } table { display: block; overflow-x: auto; } }
+/* The sweep, round 2 (Nov 28, 2026): on screen no label or note is under 13px, and on a phone
+   buttons and controls are 44px tall. Print is not touched. */
+@media screen {
+  p.cap, code, .new, p.small { font-size: 13px !important; }
+}
 </style>
 </head>
 <body>

@@ -233,6 +233,11 @@ td.dim { white-space: nowrap; }
   .topbar { margin: 16px 0; }
 }
 
+/* The sweep, round 2 (Nov 28, 2026): on screen no label or note is under 13px, and on a phone
+   buttons and controls are 44px tall. Print is not touched. */
+@media screen {
+  .num .s, p.note, footer p, .chip, .cols span, .tag .by, .page th { font-size: 13px !important; }
+}
 </style>
 </head>
 <body class="hub">

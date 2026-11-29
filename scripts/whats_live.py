@@ -228,6 +228,11 @@ th, td {{ padding: 10px 12px 10px 0; text-align: left; vertical-align: top; bord
 th {{ font-weight: 600; color: var(--ink-2); font-size: 12.5px; border-bottom: 2px solid var(--ink); }}
 td.t {{ min-width: 200px; }} td .set {{ min-width: 250px; }} td.w {{ min-width: 230px; color: var(--ink-2); font-size: 13.5px; }}
 footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
+/* The sweep, round 2 (Nov 28, 2026): on screen no label or note is under 13px, and on a phone
+   buttons and controls are 44px tall. Print is not touched. */
+@media screen {{
+  .doc, dd.where, code, h4, .prs, .prs a, .area, .chip, footer p {{ font-size: 13px !important; }}
+}}
 </style>
 </head>
 <body>

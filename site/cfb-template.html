@@ -809,6 +809,27 @@ td .act { font-weight: 700; }
    (like the matchup dashboards' Print matchup). Only applies while a matchup is open; the
    landscape page size is the #mx-page style below, switched on by route(). Print all on the
    board prints every game the same way, one per page. */
+/* The sweep, round 2 (step 7 of the one-page-frame plan, Nov 28, 2026; Ryan's choices 1B, 2B and
+   filters that stay in view). Screen only: the printed documents and the document views
+   (.bb-doc) are not touched.
+   1B. Labels and notes are never under 13px: column heads, the "typical" and "floor" lines under
+       a projection, tags, result chips, game-card labels, notes. Numbers keep their size.
+   2B. On a phone, buttons and controls are 44px tall: the switches, sort buttons, the section
+       tabs, the boost and teaser boxes, "Read more" and "Show all" buttons, fold-out summaries.
+   3.  On a computer the Players and Props filters stay in view while the table scrolls. */
+@media screen {
+  main :not(.bb-doc) > table th, main :not(.bb-doc) > table th button, main th .wgb-term,
+  td .fl, .fl, td .tag, .tag, .early, .res, .status, td.dnp, .post, .leg-wong,
+  .bug-top span, .bug-lines .h, main p.note, .counts { font-size: 13px !important; }
+}
+@media screen and (min-width: 761px) {
+  .filters[aria-label="Player filters"], .filters[aria-label="Prop filters"] { position: sticky; top: 0; z-index: 4; background: var(--page); padding: 8px 0; margin-top: -8px; }
+}
+@media screen and (max-width: 760px) {
+  .seg button, th button, .jump button, select.money, input.money { min-height: 44px; }
+  button.link { min-height: 44px; display: inline-flex; align-items: center; }
+  main summary { min-height: 44px; display: flex; align-items: center; }
+}
 @media print {
   :root[data-mx] { --page: #ffffff; --ink: #111318; color-scheme: light; }
   :root[data-mx] body { background: #ffffff; }
