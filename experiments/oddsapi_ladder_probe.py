@@ -2,6 +2,11 @@
 as deep, if the page pulled player props from The Odds API instead of SportsGameOdds?
 
     python experiments/oddsapi_ladder_probe.py [--hours 30] [--max-credits 1000]
+    python experiments/oddsapi_ladder_probe.py --books pinnacle --sports nfl \
+        --markets player_pass_yds,player_rush_yds,player_reception_yds --max-credits 40
+
+The second form checks whether one book (Pinnacle) posts player props at all: one credit per
+market that comes back, nothing when the book has none.
 
 For every NFL and NBA game kicking off in the next --hours, asks for all the player-prop markets
 Prop Ladder shows (standard and alternate) from ten books named in one request (ten named books
@@ -46,14 +51,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=int, default=30)
     ap.add_argument("--max-credits", type=int, default=1000)
+    ap.add_argument("--books", default="", help="comma-separated books (default: the ten above)")
+    ap.add_argument("--sports", default="nfl,nba", help="nfl, nba or both")
+    ap.add_argument("--markets", default="", help="comma-separated markets (default: every Prop Ladder market)")
     a = ap.parse_args()
+    books = [b for b in a.books.split(",") if b] or BOOKS
+    keep = {"nfl": "americanfootball_nfl", "nba": "basketball_nba"}
+    sports = [keep[x] for x in a.sports.split(",") if x in keep]
     c = oddsapi.Client()
     if not c.ready:
         sys.exit("ODDS_API_KEY is not set")
     now = datetime.now(timezone.utc)
-    out = {"pulledAt": now.isoformat(timespec="seconds"), "books": BOOKS, "games": []}
+    out = {"pulledAt": now.isoformat(timespec="seconds"), "books": books, "games": []}
     spent = 0
-    for sport, markets in MARKETS.items():
+    for sport in sports:
+        markets = [m for m in a.markets.split(",") if m] or MARKETS[sport]
         evs = [e for e in c.events(sport)
                if now < datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) < now + timedelta(hours=a.hours)]
         print(f"{sport}: {len(evs)} games in the next {a.hours} hours, {len(markets)} markets asked")
@@ -62,7 +74,7 @@ def main():
                 print(f"stopping: the next game could take the run past {a.max_credits} credits")
                 break
             try:
-                body = c.event_odds(e["id"], markets, books=BOOKS, sport=sport)
+                body = c.event_odds(e["id"], markets, books=books, sport=sport)
             except (oddsapi.BudgetError, oddsapi.ApiError) as err:
                 print(f"skipped {e['id']}: {err}")
                 continue
@@ -72,7 +84,8 @@ def main():
     out["credits"] = spent
     out["remaining"] = c.remaining
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / (now.strftime("%Y%m%dT%H%MZ") + ".json.gz")
+    tag = "" if books == BOOKS else "_" + "-".join(books)
+    path = OUT / (now.strftime("%Y%m%dT%H%MZ") + tag + ".json.gz")
     with gzip.open(path, "wt") as f:
         json.dump(out, f)
     print(f"{spent} credits, {c.remaining} left; wrote {path.relative_to(OUT.parent.parent.parent)}")

@@ -15,6 +15,15 @@ on:
       max_credits:
         description: "Most credits this run may spend"
         default: "1000"
+      books:
+        description: "Books, comma-separated (blank = the ten in the script)"
+        default: ""
+      sports:
+        description: "nfl, nba or nfl,nba"
+        default: "nfl,nba"
+      markets:
+        description: "Markets, comma-separated (blank = every Prop Ladder market)"
+        default: ""
 
 permissions:
   contents: write
@@ -43,7 +52,8 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          python experiments/oddsapi_ladder_probe.py --hours "${{ inputs.hours }}" --max-credits "${{ inputs.max_credits }}"
+          python experiments/oddsapi_ladder_probe.py --hours "${{ inputs.hours }}" --max-credits "${{ inputs.max_credits }}" \
+            --books "${{ inputs.books }}" --sports "${{ inputs.sports }}" --markets "${{ inputs.markets }}"
       - name: Commit
         if: always()
         run: |
