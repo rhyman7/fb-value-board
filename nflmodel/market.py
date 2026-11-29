@@ -81,7 +81,7 @@ LINE_COL = {("spreads", "home"): "home_spread_odds", ("spreads", "away"): "away_
             ("h2h_h1", "home"): "h1_home_moneyline", ("h2h_h1", "away"): "h1_away_moneyline",
             ("team_totals", "home_over"): "tt_home_over_odds", ("team_totals", "home_under"): "tt_home_under_odds",
             ("team_totals", "away_over"): "tt_away_over_odds", ("team_totals", "away_under"): "tt_away_under_odds"}
-TOTAL_MARKETS = {"totals", "totals_h1", "alternate_totals"}
+TOTAL_MARKETS = {"totals", "totals_h1", "totals_q1", "alternate_totals"}
 
 NFL_NAME_TO_ABBR = {v: k for k, v in C.TEAM_NAMES.items()}
 # College names The Odds API spells differently from ESPN's display names.
