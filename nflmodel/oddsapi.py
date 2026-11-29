@@ -1,4 +1,5 @@
-"""The Odds API client for NFL player props, careful with credits (20,000 a month).
+"""The Odds API client for NFL player props, careful with credits (5M a month from Nov 29, 2026, shared
+with Prop Ladder; 20,000 before).
 
   GET /v4/sports/americanfootball_nfl/events                            free
   GET /v4/sports/americanfootball_nfl/events/{id}/odds                  (markets returned) x (regions)
