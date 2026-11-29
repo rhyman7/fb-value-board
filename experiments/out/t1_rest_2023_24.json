@@ -1,0 +1,205 @@
+{
+ "a": {
+  "2023": {
+   "rungs": 1903,
+   "games": 137,
+   "cleared": 0.7746,
+   "rung_cal_says": 0.7563,
+   "raw_devig_says": 0.791,
+   "implied_says": 0.8164,
+   "rung_cal_vs_raw_devig": {
+    "brier": {
+     "raw": 0.16984,
+     "re_read": 0.1698,
+     "gain": 4e-05,
+     "se": 0.00106
+    },
+    "log_loss": {
+     "raw": 0.52007,
+     "re_read": 0.51899,
+     "gain": 0.00108,
+     "se": 0.00366
+    }
+   },
+   "rung_cal_vs_implied": {
+    "brier": {
+     "raw": 0.17122,
+     "re_read": 0.1698,
+     "gain": 0.00142,
+     "se": 0.00187
+    },
+    "log_loss": {
+     "raw": 0.52487,
+     "re_read": 0.51899,
+     "gain": 0.00588,
+     "se": 0.00616
+    }
+   },
+   "curve_vs_rung_cal": {
+    "rungs": 1894,
+    "games": 137,
+    "brier_curve": 0.17019,
+    "brier_books": 0.16999,
+    "gain": -0.0002,
+    "se": 0.00052,
+    "curve_says": 0.7571,
+    "books_say": 0.7564,
+    "cleared": 0.774
+   },
+   "curve_flagged_ev3": {
+    "n": 23,
+    "return": -0.1083,
+    "se": 0.1153
+   }
+  },
+  "2024": {
+   "rungs": 7643,
+   "games": 277,
+   "cleared": 0.7648,
+   "rung_cal_says": 0.7685,
+   "raw_devig_says": 0.8041,
+   "implied_says": 0.8281,
+   "rung_cal_vs_raw_devig": {
+    "brier": {
+     "raw": 0.17551,
+     "re_read": 0.174,
+     "gain": 0.00152,
+     "se": 0.00072
+    },
+    "log_loss": {
+     "raw": 0.53536,
+     "re_read": 0.52859,
+     "gain": 0.00677,
+     "se": 0.0026
+    }
+   },
+   "rung_cal_vs_implied": {
+    "brier": {
+     "raw": 0.17791,
+     "re_read": 0.174,
+     "gain": 0.00392,
+     "se": 0.00124
+    },
+    "log_loss": {
+     "raw": 0.54379,
+     "re_read": 0.52859,
+     "gain": 0.0152,
+     "se": 0.00428
+    }
+   },
+   "curve_vs_rung_cal": {
+    "rungs": 7636,
+    "games": 277,
+    "brier_curve": 0.17408,
+    "brier_books": 0.17389,
+    "gain": -0.00018,
+    "se": 0.00036,
+    "curve_says": 0.7605,
+    "books_say": 0.7685,
+    "cleared": 0.7651
+   },
+   "curve_flagged_ev3": {
+    "n": 55,
+    "return": -0.0577,
+    "se": 0.0796
+   }
+  }
+ },
+ "c": {
+  "2023": {
+   "rungs": 10387,
+   "best_rung_raw": {
+    "bets": 180,
+    "games": 98,
+    "won": 0.65,
+    "implied": 0.8692,
+    "fair": 0.8508,
+    "median_price": -725.0,
+    "avg_line_minus_floor": -6.3,
+    "return": -0.2516,
+    "return_se": 0.0514
+   },
+   "best_rung_adjusted": {
+    "bets": 170,
+    "games": 95,
+    "won": 0.6824,
+    "implied": 0.8591,
+    "fair": 0.8397,
+    "median_price": -725.0,
+    "avg_line_minus_floor": -6.5,
+    "return": -0.2112,
+    "return_se": 0.0424
+   },
+   "tagged_adjusted": {
+    "rungs": 236,
+    "cleared": 0.6864,
+    "cleared_se": 0.0386,
+    "implied": 0.86,
+    "fair": 0.8406
+   }
+  },
+  "2024": {
+   "rungs": 22587,
+   "best_rung_raw": {
+    "bets": 533,
+    "games": 197,
+    "won": 0.7786,
+    "implied": 0.8415,
+    "fair": 0.8207,
+    "median_price": -780.0,
+    "avg_line_minus_floor": -5.2,
+    "return": -0.0816,
+    "return_se": 0.0266
+   },
+   "best_rung_adjusted": {
+    "bets": 540,
+    "games": 197,
+    "won": 0.787,
+    "implied": 0.8348,
+    "fair": 0.8132,
+    "median_price": -700.0,
+    "avg_line_minus_floor": -5.5,
+    "return": -0.0683,
+    "return_se": 0.0247
+   },
+   "tagged_adjusted": {
+    "rungs": 1041,
+    "cleared": 0.7598,
+    "cleared_se": 0.0288,
+    "implied": 0.827,
+    "fair": 0.8042
+   }
+  }
+ },
+ "d": {
+  "2023": {
+   "picks": 220,
+   "weeks": 22,
+   "scored": 112,
+   "hit_rate": 0.5091,
+   "board_chance": 0.4957,
+   "price_implied": 0.5281,
+   "return": -0.0355,
+   "se": 0.0776
+  },
+  "2024": {
+   "picks": 220,
+   "weeks": 22,
+   "scored": 123,
+   "hit_rate": 0.5591,
+   "board_chance": 0.5346,
+   "price_implied": 0.564,
+   "return": 0.0001,
+   "se": 0.0605
+  },
+  "both": {
+   "picks": 440,
+   "scored": 235,
+   "hit_rate": 0.5341,
+   "board_chance": 0.5151,
+   "price_implied": 0.546,
+   "return": -0.0177,
+   "se": 0.0491
+  }
+ }
+}
