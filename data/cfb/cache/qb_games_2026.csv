@@ -2639,30 +2639,64 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401864541,home,4819250,AJ Bianco,Nevada,20,-7.259,20
 2026,401864541,home,5265060,Reeve Slone,Nevada,1,-0.1824,1
 2026,401864541,away,5211117,Bjorn Jurgensen,Hawai'i,16,-9.5994,16
-2026,401860926,home,5079443,Hauss Hejny,Colorado State,21,7.3095,21
-2026,401860926,away,4870513,Maddux Madsen,Boise State,19,11.1655,19
-2026,401860926,away,5239556,Cash Herrera,Boise State,1,-0.4804,1
-2026,401856877,away,5079604,Isaiah Marshall,Kansas,14,-2.8964,14
-2026,401856877,home,5219834,Drew Mestemaker,Oklahoma State,20,7.8536,20
-2026,401860929,home,5263246,Owen Eshelman,Washington State,2,-3.2661,2
-2026,401860929,away,5141664,Stone Saunders,San Diego State,9,-4.0087,9
-2026,401860929,home,5155864,Julian Dugger,Washington State,8,-0.1342,8
-2026,401856765,away,5141571,George MacIntyre,Tennessee,13,0.5784,13
-2026,401856765,home,5158948,Jared Curtis,Vanderbilt,14,-8.0563,14
-2026,401858538,away,5104738,Ryan Browne,Purdue,16,-3.0795,16
-2026,401858538,home,4685401,Josh Hoover,Indiana,7,-2.9263,7
-2026,401858541,away,5079653,Demond Williams Jr.,Washington,6,-0.8768,6
-2026,401858541,away,5166797,Dezmen Roebuck,Washington,1,1.8249,1
-2026,401858541,home,5079572,Dylan Raiola,Oregon,5,-1.1193,5
-2026,401858315,home,5164313,Jaron-Keawe Sagapolutele,California,9,3.1244,9
-2026,401858315,away,5207640,Corey Dailey,Pittsburgh,4,4.6372,4
-2026,401858315,home,5296106,Dominic Ingrassia,California,3,1.2085,3
+2026,401866470,home,5094040,Brogan McCaughey,Eastern Michigan,30,-14.4074,30
+2026,401866470,away,5388310,Ethan Thanthanavong,Kent State,30,-10.6335,30
+2026,401866471,away,5280838,Drew Bellisari,Miami (OH),27,3.3499,27
+2026,401866471,home,5074245,Broc Lowry,Western Michigan,24,-12.3291,24
+2026,401866471,home,5155273,Egypt Nelson,Western Michigan,1,-0.5256,1
+2026,401856879,away,5141643,Adam Schobel,TCU,39,9.9404,26
+2026,401856879,home,4773919,Thomas Castellanos,Texas Tech,28,21.3099,23
+2026,401856879,home,5086393,J'Koby Williams,Texas Tech,1,-1.6106,1
+2026,401856879,home,5126468,Will Hammond,Texas Tech,1,-0.5683,0
+2026,401856880,away,5164314,Scotty Fox Jr.,West Virginia,29,14.0686,15
+2026,401856880,home,5105849,Devon Dampier,Utah,22,27.2328,17
+2026,401856880,home,5294263,Byrd Ficklin,Utah,10,-5.2619,0
+2026,401856880,away,5161828,Jyron Hughley,West Virginia,1,-0.9576,0
+2026,401856880,home,4804885,Brandon Rose,Utah,1,-1.6608,0
+2026,401856756,home,5295969,Brady Hart,Texas A&M,37,-8.4992,37
+2026,401856756,away,4870906,Arch Manning,Texas,36,-8.3851,36
+2026,401858536,home,5089314,Hank Brown,Iowa,21,3.4451,21
+2026,401858536,away,5044387,Anthony Colandrea,Nebraska,31,-5.3876,29
+2026,401856759,home,4838679,Ashton Daniels,Florida State,39,-17.8314,39
+2026,401856759,away,5132812,Aaron Philo,Florida,13,2.8561,13
+2026,401856759,home,5141661,Kevin Sperry,Florida State,2,3.5066,2
+2026,401856759,away,5295814,Tramell Jones Jr.,Florida,5,-6.5579,5
+2026,401856762,away,5294646,Parker Puckett,Mississippi State,34,-9.4731,31
+2026,401856762,home,4911529,Trinidad Chambliss,Ole Miss,38,6.4041,38
+2026,401862840,home,4775136,Owen McCown,UTSA,33,9.4306,33
+2026,401862840,away,5224011,Baylor Hayes,Tulsa,30,9.3575,30
+2026,401862840,home,5124002,Joel Rogers,UTSA,1,3.2738,1
+2026,401866472,home,5198324,Cibastian Broughton,Akron,26,0.2692,26
+2026,401866472,away,5222591,Jason Wright,Buffalo,19,-0.1319,19
+2026,401866473,home,5228762,Nick Poulos,Ohio,8,-0.9273,8
+2026,401866473,away,5082330,John Alan Richter,Toledo,32,2.1878,32
+2026,401866473,home,5244755,Levi Davis,Ohio,29,17.9576,29
+2026,401869930,away,4870999,Malachi Singleton,App State,31,6.873,31
+2026,401869930,home,4869553,Bishop Davenport,South Alabama,25,5.9951,25
+2026,401869930,away,5146664,Henry Hasselbeck,App State,2,-0.8158,2
+2026,401869930,away,5092352,Chris Lofton,App State,1,-0.5099,1
+2026,401862838,away,5077787,Jaxon Smolik,Temple,36,-0.1355,36
+2026,401862838,home,5165807,Marcus Stokes,Memphis,21,3.5976,21
+2026,401864549,home,5295238,Luke Weaver,San José State,52,0.1762,52
+2026,401864549,away,5297927,Preston Brown,North Dakota State,24,3.7367,24
+2026,401864546,away,5306440,Evan Medders,Air Force,22,9.8173,22
+2026,401864546,home,5122887,Luke Moga,New Mexico,26,15.8759,26
+2026,401864546,away,5295010,Gage LaDue,Air Force,1,0.3999,1
+2026,401864546,home,5326947,Bailen George,New Mexico,1,-0.5187,1
+2026,401864546,away,5449066,Howard Fisher IV,Air Force,2,1.8484,0
+2026,401864546,away,5223108,Josh Johnson,Air Force,4,-3.5554,0
+2026,401858544,home,5125715,Colton Joseph,Wisconsin,18,6.2998,17
+2026,401858544,away,5144959,Drake Lindsey,Minnesota,30,-12.6191,24
 2026,401856760,home,4685578,Gunner Stockton,Georgia,27,16.2912,25
 2026,401856760,away,5146575,Graham Knowles,Georgia Tech,12,-7.5494,9
 2026,401856760,home,5079679,Ryan Puglisi,Georgia,11,5.0724,0
 2026,401858314,home,4870928,Malachi Nelson,Syracuse,25,-2.332,10
 2026,401858314,away,5079369,CJ Carr,Notre Dame,23,17.0494,14
 2026,401858314,away,5159115,Noah Grubbs,Notre Dame,4,-0.4554,0
+2026,401856765,away,5141571,George MacIntyre,Tennessee,29,-0.6705,27
+2026,401856765,home,5158948,Jared Curtis,Vanderbilt,40,-17.9714,38
+2026,401856757,away,4880272,Byrum Brown,Auburn,13,0.1755,13
+2026,401856757,home,5141629,Keelon Russell,Alabama,36,-1.7472,36
 2026,401858311,home,5121169,Darian Mensah,Miami,41,28.5454,32
 2026,401858311,away,5307005,Mason McKenzie,Boston College,24,-14.4121,19
 2026,401858311,away,5276589,Femi Babalola,Boston College,2,-0.151,0
@@ -2674,8 +2708,20 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858543,away,5161854,Jonas Williams,USC,1,-0.615,0
 2026,401856876,home,5141367,Bear Bachmeier,BYU,30,14.3498,30
 2026,401856876,away,4685345,JC French IV,Cincinnati,25,-5.0651,17
+2026,401858541,away,5079653,Demond Williams Jr.,Washington,45,6.086,45
+2026,401858541,away,5166797,Dezmen Roebuck,Washington,1,1.8249,1
+2026,401858541,home,5079572,Dylan Raiola,Oregon,36,6.4648,36
+2026,401858541,home,4922988,Jamari Johnson,Oregon,1,2.6286,1
+2026,401858538,away,5104738,Ryan Browne,Purdue,26,-6.8573,24
+2026,401858538,home,4685401,Josh Hoover,Indiana,24,12.5383,19
+2026,401858538,away,5149006,Evans Chuba,Purdue,7,6.3842,0
+2026,401856873,home,4801717,Noah Fifita,Arizona,21,5.606,15
+2026,401856873,away,5209295,Jake Fette,Arizona State,59,-16.155,32
+2026,401856873,away,5219054,Nick McLarty,Arizona State,1,-5.0,1
 2026,401856763,home,5141684,Austin Simmons,Missouri,28,10.4657,28
 2026,401856763,away,4915980,John Mateer,Oklahoma,33,2.7785,33
+2026,401856874,away,5079555,DJ Lagway,Baylor,41,0.2539,41
+2026,401856874,home,5159035,Keisean Henderson,Houston,34,1.6972,34
 2026,401856761,away,5078278,Lincoln Kienholz,Louisville,37,-5.0807,37
 2026,401856761,home,4918099,Kenny Minchey,Kentucky,18,-3.4644,18
 2026,401858540,home,5214646,Luke Fahey,Ohio State,36,14.8525,28
@@ -2779,53 +2825,31 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401862843,home,5238020,Brendon Haygood,North Texas,1,3.173,1
 2026,401858542,home,5079717,AJ Surace,Rutgers,27,1.6783,27
 2026,401858542,away,5266583,Kayd Coffman,Michigan State,35,10.8027,35
-2026,401856757,away,4880272,Byrum Brown,Auburn,3,3.5579,3
-2026,401856757,home,5141629,Keelon Russell,Alabama,6,-5.0482,6
-2026,401866470,home,5094040,Brogan McCaughey,Eastern Michigan,30,-14.4074,30
-2026,401866470,away,5388310,Ethan Thanthanavong,Kent State,30,-10.6335,30
-2026,401866471,away,5280838,Drew Bellisari,Miami (OH),27,3.3499,27
-2026,401866471,home,5074245,Broc Lowry,Western Michigan,24,-12.3291,24
-2026,401866471,home,5155273,Egypt Nelson,Western Michigan,1,-0.5256,1
-2026,401856879,away,5141643,Adam Schobel,TCU,39,9.9404,26
-2026,401856879,home,4773919,Thomas Castellanos,Texas Tech,28,21.3099,23
-2026,401856879,home,5086393,J'Koby Williams,Texas Tech,1,-1.6106,1
-2026,401856879,home,5126468,Will Hammond,Texas Tech,1,-0.5683,0
-2026,401856880,away,5164314,Scotty Fox Jr.,West Virginia,29,14.0686,15
-2026,401856880,home,5105849,Devon Dampier,Utah,22,27.2328,17
-2026,401856880,home,5294263,Byrd Ficklin,Utah,10,-5.2619,0
-2026,401856880,away,5161828,Jyron Hughley,West Virginia,1,-0.9576,0
-2026,401856880,home,4804885,Brandon Rose,Utah,1,-1.6608,0
-2026,401856756,home,5295969,Brady Hart,Texas A&M,37,-8.4992,37
-2026,401856756,away,4870906,Arch Manning,Texas,36,-8.3851,36
-2026,401858536,home,5089314,Hank Brown,Iowa,21,3.4451,21
-2026,401858536,away,5044387,Anthony Colandrea,Nebraska,31,-5.3876,29
-2026,401856759,home,4838679,Ashton Daniels,Florida State,39,-17.8314,39
-2026,401856759,away,5132812,Aaron Philo,Florida,13,2.8561,13
-2026,401856759,home,5141661,Kevin Sperry,Florida State,2,3.5066,2
-2026,401856759,away,5295814,Tramell Jones Jr.,Florida,5,-6.5579,5
-2026,401856762,away,5294646,Parker Puckett,Mississippi State,34,-9.4731,31
-2026,401856762,home,4911529,Trinidad Chambliss,Ole Miss,38,6.4041,38
-2026,401862840,home,4775136,Owen McCown,UTSA,33,9.4306,33
-2026,401862840,away,5224011,Baylor Hayes,Tulsa,30,9.3575,30
-2026,401862840,home,5124002,Joel Rogers,UTSA,1,3.2738,1
-2026,401866472,home,5198324,Cibastian Broughton,Akron,26,0.2692,26
-2026,401866472,away,5222591,Jason Wright,Buffalo,19,-0.1319,19
-2026,401866473,home,5228762,Nick Poulos,Ohio,8,-0.9273,8
-2026,401866473,away,5082330,John Alan Richter,Toledo,32,2.1878,32
-2026,401866473,home,5244755,Levi Davis,Ohio,29,17.9576,29
-2026,401869930,away,4870999,Malachi Singleton,App State,31,6.873,31
-2026,401869930,home,4869553,Bishop Davenport,South Alabama,25,5.9951,25
-2026,401869930,away,5146664,Henry Hasselbeck,App State,2,-0.8158,2
-2026,401869930,away,5092352,Chris Lofton,App State,1,-0.5099,1
-2026,401862838,away,5077787,Jaxon Smolik,Temple,36,-0.1355,36
-2026,401862838,home,5165807,Marcus Stokes,Memphis,21,3.5976,21
-2026,401864549,home,5295238,Luke Weaver,San José State,52,0.1762,52
-2026,401864549,away,5297927,Preston Brown,North Dakota State,24,3.7367,24
-2026,401864546,away,5306440,Evan Medders,Air Force,22,9.8173,22
-2026,401864546,home,5122887,Luke Moga,New Mexico,26,15.8759,26
-2026,401864546,away,5295010,Gage LaDue,Air Force,1,0.3999,1
-2026,401864546,home,5326947,Bailen George,New Mexico,1,-0.5187,1
-2026,401864546,away,5449066,Howard Fisher IV,Air Force,2,1.8484,0
-2026,401864546,away,5223108,Josh Johnson,Air Force,4,-3.5554,0
-2026,401858544,home,5125715,Colton Joseph,Wisconsin,18,6.2998,17
-2026,401858544,away,5144959,Drake Lindsey,Minnesota,30,-12.6191,24
+2026,401860926,home,5079443,Hauss Hejny,Colorado State,40,4.5101,40
+2026,401860926,away,4870513,Maddux Madsen,Boise State,27,14.6792,27
+2026,401860926,away,5239556,Cash Herrera,Boise State,1,-0.4804,1
+2026,401860926,home,5193168,Terrence Smith Jr.,Colorado State,1,-0.1341,1
+2026,401860926,home,5077803,Jackson Harper,Colorado State,1,-0.3166,1
+2026,401856877,away,5079604,Isaiah Marshall,Kansas,28,-5.3144,28
+2026,401856877,home,5219834,Drew Mestemaker,Oklahoma State,45,22.0845,45
+2026,401856877,away,5216559,Tate Nagy,Kansas,1,-0.7933,1
+2026,401860929,home,5263246,Owen Eshelman,Washington State,2,-3.2661,2
+2026,401860929,away,5141664,Stone Saunders,San Diego State,25,-8.5427,25
+2026,401860929,home,5155864,Julian Dugger,Washington State,8,-0.1342,8
+2026,401858315,home,5164313,Jaron-Keawe Sagapolutele,California,43,11.4568,43
+2026,401858315,away,5207640,Corey Dailey,Pittsburgh,31,-13.042,27
+2026,401858315,home,5296106,Dominic Ingrassia,California,4,2.6395,4
+2026,401858315,home,5147861,Adam Mohammed,California,1,1.2779,1
+2026,401858315,home,5054036,Jackson Brousseau,California,3,-3.6653,3
+2026,401864548,away,4819250,AJ Bianco,Nevada,27,2.8414,27
+2026,401864548,home,4870607,Jackson Arnold,UNLV,24,8.8938,24
+2026,401860928,home,4923285,McCae Hillstead,Utah State,32,9.2144,32
+2026,401860928,away,5148803,Brad Jackson,Texas State,46,16.4702,46
+2026,401860928,home,5151339,Anthony Garcia,Utah State,1,-3.0488,1
+2026,401860927,away,4685497,Maalik Murphy,Oregon State,27,10.0645,27
+2026,401860927,home,5010409,Jayden Mandal,Fresno State,34,-2.1361,34
+2026,401860927,home,5146667,Khristian Martin,Fresno State,17,-4.6821,0
+2026,401864547,home,5211117,Bjorn Jurgensen,Hawai'i,47,12.6026,47
+2026,401864547,away,5401458,Brian Salazar Jr.,Sacramento State,21,-5.4891,21
+2026,401864547,away,5225866,Luke Slater,Sacramento State,1,4.5393,1
+2026,401864547,home,5218881,Tama Uiliata,Hawai'i,3,-1.0373,3

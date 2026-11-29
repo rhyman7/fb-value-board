@@ -1,820 +1,122 @@
 {
  "_about": "This week's starting QB for every FBS team playing, checked on every daily run (WEEKLY_PROMPT.md step 7e). scripts/build_data.py uses it for the game header (this week and later unplayed weeks) and the EPA page, only while 'week' matches the build's current week. status: confirmed / reported (a change from the last game's starter), uncertain (open question; the listed QB is the default and the note names the alternative), no change.",
  "season": 2026,
- "week": 13,
- "checked": "2026-11-28",
+ "week": 14,
+ "checked": "2026-11-29",
  "starters": {
-  "Air Force": {
-   "qb": "Evan Medders",
-   "status": "reported",
-   "source": "Colorado Springs Gazette, Nov 26 2026",
-   "note": "Medders starter; Liam Szarka out (leg); co-QB Kemper Hodges out (foot)"
-  },
-  "Akron": {
-   "qb": "Cibastian Broughton",
-   "status": "reported",
-   "source": "Akron Zipped Up preview, Nov 25 2026",
-   "note": "Broughton started last 3 since knee injury return, not full mobility; questionable tag"
-  },
-  "Alabama": {
-   "qb": "Keelon Russell",
-   "status": "confirmed",
-   "source": "Particle/DeBoer comments, Nov 2026",
-   "note": "Russell (ankle) expected to play after resting last week"
-  },
-  "App State": {
-   "qb": "Malachi Singleton",
-   "status": "reported",
-   "source": "Predictem preview, Nov 2026",
-   "note": "Singleton started vs ULM; no injury news; Out (ankle) tag appears stale"
-  },
-  "Arizona": {
-   "qb": "Noah Fifita",
-   "status": "reported",
-   "source": "Arizona Sports / SI, Nov 2026",
-   "note": "Fifita previewed as starter"
-  },
-  "Arizona State": {
-   "qb": "Jake Fette",
-   "status": "reported",
-   "source": "Arizona Sports, Nov 2026",
-   "note": "Fette previewed as starter vs Fifita; Keene (knee) out"
-  },
-  "Arkansas": {
-   "qb": "KJ Jackson",
-   "status": "no change",
-   "source": "Last Word on College Football, Nov 27 2026 (preview)",
-   "note": "No QB injury news"
-  },
-  "Arkansas State": {
-   "qb": "Trey Owens",
-   "status": "no change",
-   "source": "Troy Athletics preview, Nov 26 2026",
-   "note": "Owens starter; no injury news"
-  },
-  "Army": {
-   "qb": "Cale Hellums",
-   "status": "no change",
-   "source": "BVM Sports, Nov 24 2026",
-   "note": "Hellums starter; no QB injury news"
-  },
-  "Auburn": {
-   "qb": "Byrum Brown",
-   "status": "reported",
-   "source": "Yahoo Sports (On3/Pete Nakos), Nov 28 2026",
-   "note": "Upgraded questionable to probable Fri night, expected to start; Tristan Ti'a if not"
-  },
-  "BYU": {
-   "qb": "Bear Bachmeier",
-   "status": "no change",
-   "note": "No 2026 QB injury news"
-  },
-  "Ball State": {
-   "qb": "Keldric Luster",
-   "status": "no change",
-   "source": "Ball State Daily News, Nov 25 2026 (preview)",
-   "note": "No QB news"
-  },
-  "Baylor": {
-   "qb": "DJ Lagway",
-   "status": "reported",
-   "source": "CBS Sports gametracker preview, Nov 2026",
-   "note": "Hamstring tweak last week; Klanderman expects him back"
-  },
-  "Boise State": {
-   "qb": "Maddux Madsen",
-   "status": "reported",
-   "source": "Coloradoan/Yahoo preview, Nov 2026",
-   "note": "Madsen likely starts over Max Cutforth; missed Nov 7 game with knee"
-  },
-  "Boston College": {
-   "qb": "Mason McKenzie",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "McKenzie starter"
-  },
-  "Bowling Green": {
-   "qb": "Austin Novosad",
-   "status": "reported",
-   "source": "Yesterday's check",
-   "note": "No new news; Novosad played last game, Kastantin out"
-  },
-  "Buffalo": {
-   "qb": "Jason Wright",
-   "status": "reported",
-   "source": "Akron Zipped Up preview, Nov 25 2026",
-   "note": "Wright starter since Elijah Holmes season-ending injury"
-  },
-  "California": {
-   "qb": "Jaron-Keawe Sagapolutele",
-   "status": "reported",
-   "source": "SI (Cal On SI), Nov 27 2026",
-   "note": "Expected to start; not on injury report"
-  },
-  "Central Michigan": {
-   "qb": "Jadyn Glasser",
-   "status": "reported",
-   "source": "cfbanalytics QB tracker, Nov 24 2026",
-   "note": "Angel Flores out for season (ankle); Glasser starts"
-  },
-  "Charlotte": {
-   "qb": "Conner Harrell",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Harrell starter"
-  },
-  "Cincinnati": {
-   "qb": "JC French IV",
-   "status": "no change",
-   "note": "No 2026 QB news found"
-  },
-  "Clemson": {
-   "qb": "Trent Pearman",
-   "status": "confirmed",
-   "source": "Particle News, Nov 28 2026",
-   "note": "Walk-on Pearman starts; Vizzina out (concussion), Reynolds out"
-  },
-  "Coastal Carolina": {
-   "qb": "Deuce Bailey",
-   "status": "no change",
-   "source": "RotoWire, Nov 25 2026",
-   "note": "Bailey probable (undisclosed); may split time with Osiris Lopez"
-  },
-  "Colorado": {
-   "qb": "Isaac Wilson",
-   "status": "no change",
-   "source": "SI (Colorado), Nov 28 2026",
-   "note": "Wilson remains QB; no injury news"
-  },
-  "Colorado State": {
-   "qb": "Hauss Hejny",
-   "status": "reported",
-   "source": "Yahoo game-day guide, Nov 28 2026",
-   "note": "Hejny featured as QB; hamstring questionable tag is stale (Oct 15), no current designation found"
-  },
-  "Delaware": {
-   "qb": "Nick Minicucci",
-   "status": "no change",
-   "note": "No QB news"
-  },
-  "Duke": {
-   "qb": "Walker Eget",
-   "status": "no change",
-   "note": "No QB news; Terry Walker III out"
-  },
-  "East Carolina": {
-   "qb": "Emory Williams",
-   "status": "reported",
-   "source": "cfbanalytics QB tracker, Nov 24 2026",
-   "note": "Griffis questionable/out (concussion); Williams expected to start"
-  },
-  "Eastern Michigan": {
-   "qb": "Brogan McCaughey",
-   "status": "reported",
-   "source": "Fox Sports box score, Nov 17 2026",
-   "note": "McCaughey started vs WMU Nov 17 (12/16, 135, TD); Jace Stuckey also threw; Noah Kim questionable (undisclosed), out since Oct 17"
-  },
-  "Florida": {
-   "qb": "Aaron Philo",
-   "status": "reported",
-   "source": "National Football Post, Nov 24 2026",
-   "note": "Philo regained job before Kentucky; no current injury"
-  },
-  "Florida Atlantic": {
-   "qb": "Caden Veltkamp",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Veltkamp starter"
-  },
-  "Florida International": {
-   "qb": "JJ Kohl",
-   "status": "no change",
-   "source": "Sam Houston game preview, Nov 25 2026",
-   "note": "No injury news"
-  },
-  "Florida State": {
-   "qb": "Ashton Daniels",
-   "status": "confirmed",
-   "source": "Yahoo Sports, Nov 23 2026",
-   "note": "Interim coach Stockstill: 'Ashton's our starter'"
-  },
-  "Fresno State": {
-   "qb": "Jayden Mandal",
-   "status": "no change",
-   "source": "WagerTalk preview, Nov 2026",
-   "note": "Primary QB; no injury news"
-  },
-  "Georgia": {
-   "qb": "Gunner Stockton",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "Stockton healthy"
-  },
-  "Georgia Southern": {
-   "qb": "Max Johnson",
-   "status": "no change",
-   "source": "ESPN recap, Nov 21 2026",
-   "note": "Started and played well vs Troy; questionable tag stale (Oct injury)"
-  },
-  "Georgia State": {
-   "qb": "Ayden Pereira",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "Cameran Brown out (lower body)"
-  },
-  "Georgia Tech": {
-   "qb": "Alberto Mendoza",
-   "status": "uncertain",
-   "source": "Athens Banner-Herald via Yahoo, Nov 28 2026",
-   "note": "Mendoza questionable (undisclosed) game-time decision; Graham Knowles (not on list) next if he can't go; Adamson out (collarbone)"
-  },
-  "Hawai'i": {
-   "qb": "Bjorn Jurgensen",
-   "status": "confirmed",
-   "source": "Yahoo Sports (Star-Advertiser), Nov 2026",
-   "note": "Jurgensen named starter for finale; Alejado (knee) out"
-  },
-  "Houston": {
-   "qb": "Keisean Henderson",
-   "status": "uncertain",
-   "source": "Yahoo Sports, Nov 28 2026; RotoWire, Nov 27 2026",
-   "note": "No starter named; alt Conner Weigman (right shoulder) upgraded to probable, trending to play; Henderson started last week"
-  },
-  "Illinois": {
-   "qb": "Carson Boyd",
-   "status": "confirmed",
-   "source": "News-Gazette / On3 Orange & Blue News / RotoWire (via Rivals), Nov 27-28 2026",
-   "note": "Houser ruled out (re-injured throwing hand); Boyd makes first start; Clayton out"
-  },
-  "Indiana": {
-   "qb": "Grant Wilson",
-   "status": "uncertain",
-   "source": "Yahoo Sports, Nov 27 2026",
-   "note": "Cignetti hasn't named starter; split first-team reps; alt Josh Hoover (throwing shoulder); no QB on IU injury report"
-  },
-  "Iowa": {
-   "qb": "Hank Brown",
-   "status": "no change",
-   "source": "On3 (Hank Brown ready to face Nebraska), Nov 2026",
-   "note": "Brown ready for Nebraska; no injury news"
-  },
-  "Iowa State": {
-   "qb": "Jaylen Raynor",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "Connor Moberly out"
-  },
   "Jacksonville State": {
    "qb": "Caden Creel",
    "status": "no change",
-   "note": "No QB news"
-  },
-  "James Madison": {
-   "qb": "JC Evans",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "No QB news"
-  },
-  "Kansas": {
-   "qb": "Isaiah Marshall",
-   "status": "reported",
-   "source": "BVM Sports/Pistols Firing previews, Nov 25-27 2026",
-   "note": "Marshall previewed as starter; managing lower-leg injury, no designation"
-  },
-  "Kansas State": {
-   "qb": "Blake Barnett",
-   "status": "reported",
-   "source": "Yahoo Sports / RotoWire, Nov 27 2026",
-   "note": "Dillon Duff doubtful (undisclosed, hurt vs Arizona), unlikely to play; Barnett likely starts; Avery Johnson out"
-  },
-  "Kennesaw State": {
-   "qb": "Landon Varnes",
-   "status": "reported",
-   "source": "cfbanalytics QB tracker, Nov 24 2026",
-   "note": "Rickie Collins questionable (injured Nov 7); Varnes expected to start"
-  },
-  "Kent State": {
-   "qb": "Dru DeShields",
-   "status": "no change",
-   "note": "No QB news found"
-  },
-  "Kentucky": {
-   "qb": "Kenny Minchey",
-   "status": "no change",
-   "source": "Cardinal Sports Zone, Nov 26 2026 (preview)",
-   "note": "No QB injury or benching news"
-  },
-  "LSU": {
-   "qb": "Sam Leavitt",
-   "status": "no change",
-   "source": "Last Word on College Football, Nov 27 2026 (preview)",
-   "note": "No QB injury news"
-  },
-  "Liberty": {
-   "qb": "Deshawn Purdie",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "No QB news"
-  },
-  "Louisiana": {
-   "qb": "Lunch Winfield",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "No QB news"
-  },
-  "Louisiana Tech": {
-   "qb": "Blake Baker",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Probable (leg); played fully last week"
-  },
-  "Louisville": {
-   "qb": "Lincoln Kienholz",
-   "status": "no change",
-   "source": "WDRB, Nov 27 2026 (game preview)",
-   "note": "Kienholz starter; earlier-season injury resolved, no new news"
-  },
-  "Marshall": {
-   "qb": "Carlos Del Rio-Wilson",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Del Rio-Wilson starter"
-  },
-  "Maryland": {
-   "qb": "Malik Washington",
-   "status": "reported",
-   "source": "Last Word on Sports, Nov 26 2026",
-   "note": "Washington expected starter, no injury listed; backup Cardell Williams doubtful"
-  },
-  "Massachusetts": {
-   "qb": "Logan Inagawa",
-   "status": "confirmed",
-   "source": "Yesterday's check (coach quote)",
-   "note": "Coach said Logan starts; Watson (ankle) questionable"
-  },
-  "Memphis": {
-   "qb": "Marcus Stokes",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Stokes remains starter; no injury news"
-  },
-  "Miami": {
-   "qb": "Darian Mensah",
-   "status": "no change",
-   "source": "Yahoo Sports, Nov 2026 (preview)",
-   "note": "Mensah starter; no injury news"
-  },
-  "Miami (OH)": {
-   "qb": "Drew Bellisari",
-   "status": "reported",
-   "source": "Ourlads game log, Nov 17 2026",
-   "note": "Bellisari started last 2 (W at Kent State Nov 17); David McComb out (upper body); alt Caleb Heavner"
-  },
-  "Michigan": {
-   "qb": "Bryce Underwood",
-   "status": "confirmed",
-   "source": "Athlon Sports, Nov 28 2026 (Fox's Jenny Taft via Michigan medical staff)",
-   "note": "Was questionable (hamstring); confirmed available and starting"
-  },
-  "Michigan State": {
-   "qb": "Kayd Coffman",
-   "status": "uncertain",
-   "source": "RotoWire, Nov 25 2026; Yahoo/Lansing State Journal, Nov 26 2026",
-   "note": "No starter named; Cam Fancher (knee) questionable and starts if healthy, else Coffman; Milivojevic (arm) out"
-  },
-  "Middle Tennessee": {
-   "qb": "Roman Gagliano",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "No QB news"
-  },
-  "Minnesota": {
-   "qb": "Drake Lindsey",
-   "status": "no change",
-   "source": "Field Level Media preview, Nov 24 2026",
-   "note": "Lindsey starter; no injury news"
-  },
-  "Mississippi State": {
-   "qb": "Parker Puckett",
-   "status": "reported",
-   "source": "SI (Mississippi State), Nov 25 2026",
-   "note": "Lebby hasn't formally named starter; AJ Swann doubtful (foot/boot), Puckett expected; Kamario Taylor out for season"
-  },
-  "Missouri": {
-   "qb": "Austin Simmons",
-   "status": "no change",
-   "note": "No QB news"
-  },
-  "Missouri State": {
-   "qb": "Henry Belin IV",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "No QB news"
-  },
-  "NC State": {
-   "qb": "CJ Bailey",
-   "status": "confirmed",
-   "source": "ACC Sports, Nov 26 2026 (Thursday availability report)",
-   "note": "Bailey starter; Will Wilson not on report"
-  },
-  "Navy": {
-   "qb": "Jackson Gutierrez",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Gutierrez starter"
-  },
-  "Nebraska": {
-   "qb": "Anthony Colandrea",
-   "status": "no change",
-   "source": "CounterRead game day guide, Nov 27 2026",
-   "note": "Colandrea starter; no injury news"
-  },
-  "Nevada": {
-   "qb": "AJ Bianco",
-   "status": "no change",
-   "source": "KOLO preview, Nov 28 2026 (no QB news)",
-   "note": "Bianco questionable (ankle) but expected; Carter Jones (arm) out"
-  },
-  "New Mexico": {
-   "qb": "Luke Moga",
-   "status": "confirmed",
-   "source": "Albuquerque Journal, Nov 26 2026",
-   "note": "Moga makes second straight start; Toa Fa'avae backup"
-  },
-  "New Mexico State": {
-   "qb": "Trey Hedden",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "No QB news"
-  },
-  "North Carolina": {
-   "qb": "Travis Burgess",
-   "status": "uncertain",
-   "source": "Tar Heel Times, Nov 27 2026; ACC Sports, Nov 26 2026",
-   "note": "No starter named; alt Billy Edwards Jr. questionable (undisclosed), expected to start if healthy; Burgess starts if not. No game-day report found"
-  },
-  "North Dakota State": {
-   "qb": "Nathan Hayes",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "No QB news found"
-  },
-  "North Texas": {
-   "qb": "James Tyre",
-   "status": "reported",
-   "source": "Denton Record-Chronicle, Nov 26 2026",
-   "note": "Brown hasn't named starter but Tyre very likely; Tayven Jackson (shoulder, posted broken-bone x-ray) unlikely; Jimerson out for season, Ditta out"
-  },
-  "Northern Illinois": {
-   "qb": "Taron Dickens",
-   "status": "no change",
-   "note": "No QB news"
-  },
-  "Northwestern": {
-   "qb": "Nicco Marchiol",
-   "status": "reported",
-   "source": "Yahoo Sports / cfbanalytics QB tracker, Nov 24-27 2026",
-   "note": "Chiles remains sidelined (upper body); Marchiol starts"
-  },
-  "Notre Dame": {
-   "qb": "CJ Carr",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Carr starter"
-  },
-  "Ohio": {
-   "qb": "Nick Poulos",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Poulos back since October concussion absence; no new news"
-  },
-  "Ohio State": {
-   "qb": "Luke Fahey",
-   "status": "reported",
-   "source": "cfbanalytics QB tracker, Nov 24 2026; Eleven Warriors, Nov 2026",
-   "note": "Sayin out indefinitely (fractured elbow); Fahey starts"
-  },
-  "Oklahoma": {
-   "qb": "John Mateer",
-   "status": "no change",
-   "note": "No QB news"
-  },
-  "Oklahoma State": {
-   "qb": "Drew Mestemaker",
-   "status": "reported",
-   "source": "Yardbarker/FLM, Nov 27 2026; SSBCrack",
-   "note": "Off injury report (shoulder last week); previewed as starter"
-  },
-  "Old Dominion": {
-   "qb": "Jaxon Potter",
-   "status": "uncertain",
-   "source": "RotoWire, Nov 25 2026",
-   "note": "Two-QB rotation; Quinn Henicle probable (undisclosed), RotoWire says Henicle starts if healthy; alt Quinn Henicle"
-  },
-  "Ole Miss": {
-   "qb": "Trinidad Chambliss",
-   "status": "no change",
-   "source": "News Usa Today (Egg Bowl injury report), Nov 2026",
-   "note": "No QB change; backup Deuce Knight questionable"
-  },
-  "Oregon": {
-   "qb": "Dylan Raiola",
-   "status": "confirmed",
-   "source": "Spokesman-Review, Nov 27 2026",
-   "note": "Dante Moore out for season (concussion)"
-  },
-  "Oregon State": {
-   "qb": "Maalik Murphy",
-   "status": "reported",
-   "source": "WagerTalk preview, Nov 2026",
-   "note": "Murphy playing; Atkinson (hand) out"
-  },
-  "Penn State": {
-   "qb": "Rocco Becht",
-   "status": "no change",
-   "source": "Last Word on Sports, Nov 26 2026",
-   "note": "No QB on injury report"
-  },
-  "Pittsburgh": {
-   "qb": "Corey Dailey",
-   "status": "uncertain",
-   "source": "SI (Cal On SI), Nov 27 2026",
-   "note": "No starter named; Holden Geriner seen as likely starter in previews, Dailey replaced him in 3Q vs Louisville; Heintschel out for season"
-  },
-  "Purdue": {
-   "qb": "Ryan Browne",
-   "status": "no change",
-   "source": "Inside the Hall preview, Nov 27 2026",
-   "note": "Browne at QB; not on injury report"
-  },
-  "Rice": {
-   "qb": "Gael Ochoa",
-   "status": "no change",
-   "source": "no new reports found, Nov 28 2026",
-   "note": "No QB injury news"
-  },
-  "Rutgers": {
-   "qb": "AJ Surace",
-   "status": "uncertain",
-   "source": "247Sports (Tuesday practice report); Yahoo, Nov 26 2026",
-   "note": "Schiano hasn't named starter; Surace (broken ribs) questionable, started last week; alt Dylan Lonergan (probable)"
-  },
-  "SMU": {
-   "qb": "Kevin Jennings",
-   "status": "no change",
-   "note": "No QB injury news"
-  },
-  "Sacramento State": {
-   "qb": "Brian Salazar Jr.",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "No QB news"
-  },
-  "Sam Houston": {
-   "qb": "Mason Holtzclaw",
-   "status": "confirmed",
-   "source": "Fobbs Talks Ball (Substack), week of Nov 28 2026",
-   "note": "Holtzclaw named starter for FIU after relief win of CUSA freshman of week"
-  },
-  "San Diego State": {
-   "qb": "Stone Saunders",
-   "status": "reported",
-   "source": "Pac-12.com Week 13 preview, Nov 25 2026",
-   "note": "Saunders starter (3-1 as starter); Denegal (ankle) doubtful"
-  },
-  "San José State": {
-   "qb": "Luke Weaver",
-   "status": "reported",
-   "source": "Press Democrat, Nov 26 2026",
-   "note": "Headline: SJSU rides with Weaver vs NDSU; questionable tag likely stale"
-  },
-  "South Alabama": {
-   "qb": "Bishop Davenport",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "No QB news found"
-  },
-  "South Carolina": {
-   "qb": "LaNorris Sellers",
-   "status": "reported",
-   "source": "Particle/game previews, Nov 28 2026",
-   "note": "Sellers (ankle, Nov 7) playing since Georgia game; no new setback found; Cutter Woods if needed"
-  },
-  "South Florida": {
-   "qb": "Luke Kromenhoek",
-   "status": "reported",
-   "source": "Heavy, Nov 6 2026",
-   "note": "Kromenhoek starting since Van Buren injury (ruled out Nov 6); no newer Van Buren return news"
-  },
-  "Southern Miss": {
-   "qb": "John White",
-   "status": "no change",
-   "source": "Yahoo Sports (Hattiesburg American), Nov 28 2026",
-   "note": "White starter since Week 10; Ethan Hampton out (hand)"
-  },
-  "Stanford": {
-   "qb": "Davis Warren",
-   "status": "no change",
-   "note": "No QB news"
-  },
-  "Syracuse": {
-   "qb": "Malachi Nelson",
-   "status": "confirmed",
-   "source": "Nunes Magician / cfbanalytics QB tracker, Nov 23-24 2026",
-   "note": "Angeli out (right shoulder); Nelson starts"
-  },
-  "TCU": {
-   "qb": "Adam Schobel",
-   "status": "reported",
-   "source": "carried from prior check (Nov 25, 2026)",
-   "note": "Jaden Craig out (undisclosed injury); Schobel expected to start; no new news found"
-  },
-  "Temple": {
-   "qb": "Jaxon Smolik",
-   "status": "reported",
-   "source": "Philadelphia Inquirer, Nov 16 2026",
-   "note": "Keeler went back to Smolik vs Rice; Ajani Sheppard questionable (ankle); no newer news"
-  },
-  "Tennessee": {
-   "qb": "George MacIntyre",
-   "status": "confirmed",
-   "source": "Yahoo Sports / On3, Nov 28 2026",
-   "note": "MacIntyre expected to start; Faizon Brandon expected to play"
-  },
-  "Texas": {
-   "qb": "Arch Manning",
-   "status": "no change",
-   "source": "Yahoo Sports injury preview, Nov 2026",
-   "note": "Not on Nov 25 injury report"
-  },
-  "Texas A&M": {
-   "qb": "Brady Hart",
-   "status": "reported",
-   "source": "Yahoo Sports / SI (Texas), Nov 22-26 2026",
-   "note": "Reed benched; Hart started vs Oklahoma and took first-team reps; Elko hasn't named starter, Reed could play"
-  },
-  "Texas State": {
-   "qb": "Brad Jackson",
-   "status": "no change",
-   "source": "Pac-12.com Week 13 preview, Nov 25 2026",
-   "note": "No QB news"
+   "source": "Anniston Star / AP, Nov 28 2026",
+   "note": "Creel led 28-14 win over Delaware with career-high 3 rush TDs; no injury reported"
   },
   "Texas Tech": {
    "qb": "Thomas Castellanos",
    "status": "reported",
-   "source": "ClutchPoints, Nov 15, 2026",
-   "note": "QB1; rib scare vs Oklahoma State, X-rays fine; no new injury news"
+   "source": "AP via News4JAX, Nov 26-27 2026",
+   "note": "Career-high 374 yds, 3 TD vs TCU; Will Hammond took over early 4th qtr of a rout, no injury reported"
   },
-  "Toledo": {
-   "qb": "John Alan Richter",
-   "status": "no change",
-   "source": "WOUB preview, Nov 26 2026",
-   "note": "Richter named as Toledo QB; no injury news"
-  },
-  "Troy": {
-   "qb": "Goose Crowder",
+  "New Mexico": {
+   "qb": "Luke Moga",
    "status": "reported",
-   "source": "Troy Athletics preview, Nov 26 2026",
-   "note": "Crowder probable (shoulder), expected to play; Tucker Kilcrease also used"
+   "source": "Albuquerque Journal, Nov 28 2026",
+   "note": "Moga 19/26, 248 yds, 3 TD in 42-19 win over Air Force (2nd start); no injury; Toa Fa'avae backup; MWC title-game starter not formally named"
   },
-  "Tulane": {
-   "qb": "Trace Johnson",
-   "status": "no change",
-   "note": "No QB news"
-  },
-  "Tulsa": {
-   "qb": "Baylor Hayes",
-   "status": "no change",
-   "source": "UTSA Athletics preview, Nov 25 2026",
-   "note": "Hayes listed as Tulsa QB; no injury news"
-  },
-  "UAB": {
-   "qb": "Ryder Burton",
-   "status": "no change",
-   "note": "No QB news"
-  },
-  "UCF": {
-   "qb": "Alonza Barnett III",
-   "status": "no change",
-   "source": "SI (Colorado), Nov 28 2026",
-   "note": "No QB injury news"
-  },
-  "UCLA": {
-   "qb": "Ty Dieffenbach",
-   "status": "uncertain",
-   "source": "wire.report, Nov 28 2026; ClutchPoints/Yahoo, Nov 25-26 2026",
-   "note": "Dieffenbach (hip) questionable, decided in pregame warmups; Madden Iamaleava (first-team reps) projected to start if he can't go"
-  },
-  "UConn": {
-   "qb": "Kalieb Osborne",
-   "status": "no change",
-   "source": "no new reporting found",
-   "note": "Osborne starter"
-  },
-  "UL Monroe": {
-   "qb": "Austin Carlisle",
-   "status": "no change",
-   "source": "WV MetroNews, Nov 28 2026",
-   "note": "Carlisle elevated to starter last week; Armenta used in passing situations"
-  },
-  "UNLV": {
-   "qb": "Jackson Arnold",
+  "Buffalo": {
+   "qb": "Jason Wright",
    "status": "reported",
-   "source": "KOLO preview, Nov 28 2026",
-   "note": "Offense led by Arnold; no injury news"
-  },
-  "USC": {
-   "qb": "Jayden Maiava",
-   "status": "no change",
-   "note": "Maiava not reported injured"
-  },
-  "UTEP": {
-   "qb": "Raymond Moore III",
-   "status": "no change",
-   "note": "No QB news; EJ Colson Jr. out"
+   "source": "CBS Sports gametracker, Nov 27 2026",
+   "note": "Wright played the full 17-9 win at Akron; no injury; Elijah Holmes out for season (knee)"
   },
   "UTSA": {
    "qb": "Owen McCown",
    "status": "no change",
-   "source": "UTSA Athletics preview, Nov 25 2026",
-   "note": "McCown starter; no injury news"
+   "source": "GoUTSA.com, Nov 27 2026",
+   "note": "McCown 22/32, 353 yds, 2 TD in 28-22 win over Tulsa; no injury reported"
+  },
+  "Liberty": {
+   "qb": "Deshawn Purdie",
+   "status": "no change",
+   "source": "AP via Boston 25 News, Nov 28 2026",
+   "note": "Purdie 361 pass yds, 4 total TDs in 52-29 win at Missouri State; no injury reported"
   },
   "Utah": {
    "qb": "Devon Dampier",
    "status": "no change",
-   "source": "Yahoo Sports fantasy rankings, Nov 2026",
-   "note": "Dampier starter; no injury news"
-  },
-  "Utah State": {
-   "qb": "McCae Hillstead",
-   "status": "reported",
-   "source": "Pac-12.com Week 13 preview, Nov 25 2026",
-   "note": "Started last 4 games; no injury mentioned"
-  },
-  "Vanderbilt": {
-   "qb": "Jared Curtis",
-   "status": "confirmed",
-   "source": "Yahoo Sports (Tennessean), Nov 26 2026",
-   "note": "Curtis good to go on injury report; Berlowitz out"
-  },
-  "Virginia": {
-   "qb": "Beau Pribula",
-   "status": "no change",
-   "source": "Yahoo Sports preview, Nov 28 2026",
-   "note": "No injury news"
-  },
-  "Virginia Tech": {
-   "qb": "Ethan Grunkemeyer",
-   "status": "no change",
-   "source": "Yahoo Sports preview, Nov 28 2026",
-   "note": "No injury news"
+   "source": "US News/AP, Nov 28 2026; Deseret News, Nov 28 2026",
+   "note": "Dampier 393 yds, 5 TD vs West Virginia (Nov 27); no injury reported"
   },
   "Wake Forest": {
    "qb": "Gio Lopez",
    "status": "no change",
-   "note": "No QB news"
+   "source": "AP via WRAL, Nov 28 2026",
+   "note": "Lopez played in 31-7 win over Duke, threw 4th-qtr TD; no injury reported"
   },
-  "Washington": {
-   "qb": "Demond Williams Jr.",
-   "status": "reported",
-   "source": "Spokesman-Review, Nov 27 2026",
-   "note": "Expected starter; no injury"
-  },
-  "Washington State": {
-   "qb": "Owen Eshelman",
-   "status": "reported",
-   "source": "Pac-12.com Week 13 preview, Nov 25 2026",
-   "note": "Started last 5 games"
-  },
-  "West Virginia": {
-   "qb": "Scotty Fox Jr.",
-   "status": "reported",
-   "source": "Rotowire / Yahoo Sports, Nov 2026",
-   "note": "Michael Hawkins Jr. doubtful (ankle), held out of practice; Fox in line to start"
-  },
-  "Western Kentucky": {
-   "qb": "Brock Glenn",
+  "Texas": {
+   "qb": "Arch Manning",
    "status": "no change",
-   "source": "ABC News/AP recap, Nov 2026",
-   "note": "Glenn back from earlier injury and starting"
+   "source": "AP via ABC News, Nov 27 2026",
+   "note": "Manning 18/34, 143 yds in 16-6 win at Texas A&M; no injury reported"
   },
-  "Western Michigan": {
-   "qb": "Broc Lowry",
+  "Indiana": {
+   "qb": "Josh Hoover",
+   "status": "reported",
+   "source": "Inside the Hall, Nov 29 2026",
+   "note": "Hoover started vs Purdue (17/22, 284 yds, 3 TD), first start since Oct 31; says shoulder is healthy again; Cignetti hasn't formally named a starter for UCLA; alt Grant Wilson"
+  },
+  "Louisiana Tech": {
+   "qb": "Blake Baker",
    "status": "no change",
-   "source": "Fox Sports box score, Nov 17 2026",
-   "note": "Lowry started vs EMU Nov 17; no injury news"
+   "source": "LA Tech Athletics / Press-Herald, Nov 28 2026",
+   "note": "Baker started 41-3 loss at GaSo (10/13, 3 TOs, 12 sacks allowed); Kukuk threw 8 passes, no injury reported; leg tag Probable"
   },
-  "Wisconsin": {
-   "qb": "Colton Joseph",
+  "San Diego State": {
+   "qb": "Stone Saunders",
+   "status": "reported",
+   "source": "ESPN game page, Nov 28 2026",
+   "note": "Saunders still SDSU QB leader in 20-14 loss at Wash St; no new injury news; Denegal (ankle) doubtful"
+  },
+  "Miami": {
+   "qb": "Darian Mensah",
+   "status": "no change",
+   "source": "AJC/AP, Nov 2026",
+   "note": "Mensah starter; no injury news"
+  },
+  "Georgia": {
+   "qb": "Gunner Stockton",
+   "status": "confirmed",
+   "source": "AP via US News, Nov 28 2026",
+   "note": "Stockton accounted for 5 TDs in 63-0 win over Georgia Tech; healthy"
+  },
+  "UCLA": {
+   "qb": "Ty Dieffenbach",
+   "status": "reported",
+   "source": "NBC Los Angeles / AP, Nov 28 2026",
+   "note": "Dieffenbach (hip) started and played all of 45-10 loss to USC, limping, not 100%; Madden Iamaleava is backup; no starter named yet for Indiana"
+  },
+  "Georgia Southern": {
+   "qb": "Max Johnson",
+   "status": "no change",
+   "source": "Fox Sports pregame box, Nov 28 2026",
+   "note": "Listed QB1 vs La Tech Nov 28; no injury news after the game; Oct questionable tag stale"
+  },
+  "Boise State": {
+   "qb": "Maddux Madsen",
+   "status": "reported",
+   "source": "SI Boise State, Nov 22 2026",
+   "note": "Healthy since Oct knee injury; 371 yds vs Oregon State; not on availability report; Cutforth backup; no Nov 28 flex-game QB news found"
+  },
+  "Toledo": {
+   "qb": "John Alan Richter",
+   "status": "no change",
+   "source": "no new reporting found, Nov 29 2026",
+   "note": "Season starter; no injury or QB change reported"
+  },
+  "North Texas": {
+   "qb": "James Tyre",
    "status": "uncertain",
-   "source": "Field Level Media, Nov 24 2026; SI, Nov 22 2026",
-   "note": "Joseph regained job, started Purdue win; no starter named; alt Ryan Hopkins (concussion protocol, status unclear)"
-  },
-  "Wyoming": {
-   "qb": "Landon Sims",
-   "status": "reported",
-   "source": "cfbanalytics QB tracker, Nov 24 2026",
-   "note": "Tyler Hughes out (forearm fracture); Sims expected to start"
+   "source": "ESPN, Nov 28 2026",
+   "note": "WR-turned-QB started and won vs UAB 23-8 (9/10, 122 yds, 78 rush). No starter named. Tayven Jackson (broken collarbone, questionable) warmed up and could return, decision up to medical staff. Jimerson, Ditta out"
   }
  }
 }
