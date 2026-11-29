@@ -8,8 +8,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <!--PAGE-->
 <title>NFL value board · Weekly Gridiron Board</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261128">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@600;700&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261129">
 <style>
 /* Layout: one left-aligned column. The single loud element is the slate drawn as a
    football field: turf, chalk yard lines at the key numbers, the market as the chalk
@@ -863,6 +863,190 @@ td .act { font-weight: 700; }
   .mx-print-all .mx-game { break-after: page; page-break-after: always; break-inside: avoid; page-break-inside: avoid; }
   .mx-print-all .mx-game:last-child { break-after: auto; page-break-after: auto; }
 }
+/* ---------------- The +EDGE look (Nov 29, 2026) ----------------
+   On when the site bar's script tag carries data-look="edge" (it sets html.edge-look). Screen only:
+   print, the best-bets and leans PDFs and the matchup views the game packets print from are not
+   touched. Display only: every number comes from the functions the tables use. The navy colours
+   are the page's own tokens remapped; the bet cards, the line tracks, the bet details sheet, the
+   game cards' win bar and the folds are drawn by edgeGames() / edgeMoves() (script, same name). */
+.eg-bets, .eg-moves, .eg-tog, .eg-winbar, .eg-modal, .eg-name { display: none; }
+@media screen {
+  html.edge-look {
+    --page: #0a0f1e;  --surface: #111830;  --raised: #1a2340;
+    --ink: #f4f5f7;   --ink-2: #c3c8d6;    --ink-3: #9ba3b8;
+    --grid: rgba(40, 50, 79, 0.65);  --axis: #3a4569;  --rule: #28324f;
+    --turf: #111830;  --turf-2: #141d3a;   --chalk: #f4f5f7;  --chalk-2: #8f98b0;
+    --flag: #81f393;  --flag-ink: #0a0f1e; --link: #f4f5f7;  --focus: #81f393;
+    --eg-edge: #81f393; --eg-loss: #ff6b6b; --eg-warn: #f2b45a;
+    --eg-narrow: "Archivo Narrow", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  }
+  html.edge-look body { background: var(--page); }
+  html.edge-look .lede-stats > div { background: var(--surface); border-color: var(--rule); border-radius: 14px; }
+  html.edge-look .lede-stats b { font-family: var(--eg-narrow); font-weight: 700; }
+  html.edge-look .lede-stats b.good { color: var(--eg-edge); }
+  html.edge-look .btn, html.edge-look .hero-controls .btn { border-radius: 999px; background: var(--raised); border-color: var(--rule); }
+  html.edge-look .seg { border-radius: 999px; padding: 3px; gap: 2px; background: var(--page); border: 1px solid var(--rule); }
+  html.edge-look .seg button { border-radius: 999px; border: 0; }
+  html.edge-look .seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+  html.edge-look input.money, html.edge-look select.money { border-radius: 10px; background: var(--page); border-color: var(--rule); }
+  html.edge-look h2 { font: 800 26px/1.1 var(--sans); letter-spacing: -0.005em; }
+  html.edge-look .field { border-radius: 16px; border: 1px solid var(--rule); }
+
+  /* the section strip: pills that stay in view */
+  html.edge-look #view-games .jump { display: flex; gap: 8px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 0px)); z-index: 4;
+    margin: 0 calc(-1 * var(--gutter)) -36px; padding: 10px var(--gutter); background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(8px); border-block: 1px solid var(--rule); }
+  html.edge-look #view-games .jump button { height: 38px; padding: 0 15px; border: 1px solid var(--rule); border-radius: 999px; background: var(--raised); color: var(--ink); font: 600 14px/1 var(--sans); }
+  html.edge-look #view-games .jump button:hover { border-color: #3a4569; }
+  html.edge-look #view-games .jump button:active { background: var(--eg-edge); color: var(--flag-ink); }
+
+  /* the Games view's order: bet sheet, line movement, the chart, the games, then the tools */
+  html.edge-look #view-games { gap: 40px; }
+  html.edge-look #view-games > .jump { order: 0; }
+  html.edge-look .eg-a-sheet { order: 1; } html.edge-look .eg-a-moves { order: 2; } html.edge-look .eg-a-slate { order: 3; }
+  html.edge-look .eg-a-games { order: 4; } html.edge-look .eg-a-tease { order: 5; } html.edge-look .eg-a-boost { order: 6; } html.edge-look .eg-a-bets { order: 7; }
+  html.edge-look .eg-a-moves, html.edge-look .eg-fold { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; }
+  html.edge-look .eg-a-moves h2, html.edge-look .eg-fold h2 { font-size: 20px; }
+
+  /* the bet sheet as cards (the table stays for print) */
+  html.edge-look #sheet { display: none; }
+  html.edge-look .eg-bets { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  html.edge-look .eg-tier { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: 4px; }
+  .eg-bet { display: grid; padding: 0; text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; cursor: pointer; color: var(--ink); font: inherit; }
+  .eg-bet:hover { border-color: #3a4569; }
+  .eg-bet.stale { opacity: .6; }
+  .eg-bet-top { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px 14px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--tc, #3a4569) 32%, transparent), transparent 60%); }
+  .eg-bet-top b { display: block; font: 700 22px/1.05 var(--eg-narrow); }
+  .eg-bet-top span.sub { display: block; font-size: 12.5px; color: var(--ink-3); }
+  .eg-chip { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 11px; background: var(--tc); color: var(--tc-on);
+    font: 700 13px/1 var(--eg-narrow); letter-spacing: .02em; overflow: hidden; }
+  .eg-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    background: var(--raised); color: var(--ink); border: 1px solid var(--rule); }
+  .eg-tag.good { background: rgba(129, 243, 147, .14); color: var(--eg-edge); border-color: rgba(129, 243, 147, .35); }
+  .eg-tag.warn { background: rgba(242, 180, 90, .14); color: var(--eg-warn); border-color: rgba(242, 180, 90, .35); }
+  .eg-tag.bad { background: rgba(255, 107, 107, .14); color: var(--eg-loss); border-color: rgba(255, 107, 107, .35); }
+  .eg-kvs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 14px 4px; }
+  .eg-kv span { display: block; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .eg-kv b { display: block; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .eg-kv em { display: block; font-style: normal; font-size: 12px; color: var(--ink-3); }
+  .eg-pos { color: var(--eg-edge) !important; } .eg-neg { color: var(--eg-loss) !important; }
+  .eg-prob { position: relative; height: 6px; margin: 6px 14px 12px; border-radius: 99px; background: var(--rule); }
+  .eg-prob i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--eg-edge); }
+  .eg-prob u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
+  .eg-bet-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); }
+  .eg-bet-foot b { color: var(--ink); }
+  .eg-stake { white-space: nowrap; color: var(--ink); font-weight: 800; }
+  .eg-stake small { font-weight: 500; color: var(--ink-3); }
+
+  /* line movement as tracks: opener -> now -> model */
+  html.edge-look #moves.eg-on > .scroll { display: none; }
+  html.edge-look .eg-moves { display: grid; }
+  .eg-mv { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--rule); }
+  .eg-mv:first-child { border-top: 0; padding-top: 0; }
+  .eg-mv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .eg-mv-top a { font: 700 19px/1.1 var(--eg-narrow); text-decoration: none; color: var(--ink); }
+  .eg-mv-top .g { font-size: 12.5px; color: var(--ink-3); margin-left: 6px; }
+  .eg-track { position: relative; height: 36px; margin: 2px 8px 0; }
+  .eg-track .rail, .eg-track .done { position: absolute; top: 11px; height: 4px; border-radius: 4px; background: var(--rule); }
+  .eg-track .rail { left: 0; right: 0; }
+  .eg-track .done { background: var(--eg-edge); }
+  .eg-track .done.bad { background: var(--eg-loss); }
+  .eg-track .pt { position: absolute; top: 6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--ink-3); background: var(--surface); }
+  .eg-track .pt.now { border-color: var(--eg-edge); background: var(--eg-edge); }
+  .eg-track .pt.now.bad { border-color: var(--eg-loss); background: var(--eg-loss); }
+  .eg-track .pt.model { border-color: var(--ink); border-radius: 3px; }
+  .eg-track .lab { position: absolute; top: 23px; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; transform: translateX(-50%); }
+  .eg-track .lab.l { left: -8px !important; transform: none; } .eg-track .lab.r { right: -8px; transform: none; }
+  .eg-mv-note { font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
+
+  /* game cards */
+  html.edge-look .bug { border-radius: 16px; border-color: var(--rule); background: var(--surface); }
+  html.edge-look .bug:hover { border-color: #3a4569; }
+  html.edge-look .bug-team { grid-template-columns: 34px auto 1fr auto; background: linear-gradient(90deg, color-mix(in srgb, var(--tc, transparent) 26%, transparent), transparent 55%); }
+  html.edge-look .bug-team .tc { display: none; }
+  html.edge-look .bug-team .code { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--tc, var(--raised)); color: var(--tc-on, var(--ink)); font: 700 12.5px/1 var(--eg-narrow); grid-column: 1; overflow: hidden; }
+  html.edge-look .bug-team .rec { grid-column: 2; font-size: 13px; }
+  html.edge-look .bug-team .win { font-family: var(--eg-narrow); font-size: 24px; }
+  html.edge-look .bug-team .eg-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; grid-column: 2; font: 700 17px/1.1 var(--eg-narrow); color: var(--ink); }
+  html.edge-look .bug-team:has(.eg-name) .rec { grid-column: 3; justify-self: start; }
+  html.edge-look .eg-winbar { display: flex; height: 6px; gap: 2px; margin: 4px 14px 10px; border-radius: 99px; overflow: hidden; }
+  .eg-winbar i { display: block; height: 100%; }
+  html.edge-look .bug-lines { background: transparent; }
+  html.edge-look .bug-foot .chip { background: rgba(129, 243, 147, .14); color: var(--eg-edge); border-radius: 999px; }
+
+  /* folds: teasers, the boost pricer and best prices open from their heading */
+  html.edge-look .eg-tog { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; text-align: left; }
+  html.edge-look .eg-tog::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(-135deg); transition: transform .15s; }
+  html.edge-look .eg-shut .eg-tog::after { transform: rotate(45deg); }
+  html.edge-look .eg-fold.eg-shut > :not(.section-head), html.edge-look .eg-fold.eg-shut .section-head > :not(.eg-tog) { display: none !important; }
+  html.edge-look .eg-fold.eg-shut { gap: 0; }
+  html.edge-look .eg-fold .section-head > h2.eg-h { display: none; }
+
+  /* a bet's details */
+  html.edge-look .eg-modal { display: grid; position: fixed; inset: 0; z-index: 50; background: rgba(5, 8, 18, .72); place-items: end center; padding-top: max(24px, env(safe-area-inset-top, 0px)); }
+  html.edge-look .eg-modal[hidden] { display: none; }
+  .eg-panel { width: min(100%, 980px); max-height: 100%; overflow-y: auto; background: var(--page); border: 1px solid var(--rule); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, .5); overscroll-behavior: contain; }
+  .eg-dhead { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 16px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--tc, #3a4569) 36%, var(--page)), var(--page) 60%); border-bottom: 1px solid var(--rule); }
+  .eg-dhead .eg-chip { width: 52px; height: 52px; border-radius: 14px; font-size: 17px; }
+  .eg-dhead b { display: block; font: 700 28px/1 var(--eg-narrow); }
+  .eg-dhead span.sub { display: block; font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+  .eg-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: var(--raised); color: var(--ink); font-size: 18px; cursor: pointer; }
+  .eg-dbody { display: grid; gap: 14px; padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .eg-dcol { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .eg-card { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 16px; min-width: 0; }
+  .eg-card h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; font-size: 16px; font-weight: 800; }
+  .eg-card h3 small { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+  .eg-big4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .eg-big4 .eg-kv { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; }
+  .eg-big4 .eg-kv b { font-size: 22px; }
+  .eg-verdict { padding: 12px 14px; border-radius: 12px; background: var(--raised); font-size: 13.5px; color: var(--ink-2); }
+  .eg-verdict b { color: var(--ink); }
+  .eg-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .eg-tbl th { padding: 0 4px 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: right; white-space: nowrap; }
+  .eg-tbl td { padding: 8px 4px; border-top: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  .eg-tbl th:first-child, .eg-tbl td:first-child { text-align: left; padding-left: 0; }
+  .eg-tbl th:last-child, .eg-tbl td:last-child { padding-right: 0; }
+  .eg-tbl tr.on td { color: var(--eg-edge); font-weight: 700; }
+  .eg-ladder { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 10px; }
+  .eg-ladder::-webkit-scrollbar { display: none; }
+  .eg-ladder button { flex: 0 0 auto; min-width: 56px; min-height: 44px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--ink-3); font: 700 14px/1 var(--sans); cursor: pointer; }
+  .eg-ladder button[aria-pressed="true"] { background: var(--raised); border-color: var(--rule); color: var(--ink); }
+  .eg-ladder button.posted { box-shadow: inset 0 -2px 0 var(--eg-edge); }
+  .eg-why-h, .eg-why { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 48px; gap: 6px 8px; align-items: center; font-size: 13px; }
+  .eg-why-h { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  .eg-why-h span:nth-child(2) { text-align: right; }
+  .eg-why .bl, .eg-why .br { position: relative; height: 8px; }
+  .eg-why .bl i, .eg-why .br i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+  .eg-why .bl i { right: 0; } .eg-why .br i { left: 0; }
+  .eg-why .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .eg-dlinks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .eg-dlinks a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--raised); color: var(--ink); font-weight: 600; text-decoration: none; }
+  html.eg-modal-open, html.eg-modal-open body { overflow: hidden; }
+}
+@media screen and (min-width: 820px) {
+  html.edge-look .eg-modal { place-items: center; padding: 32px; }
+  .eg-panel { border-radius: 20px; }
+  .eg-dhead { padding: 20px 24px; }
+  .eg-dbody { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 20px 24px 28px; gap: 18px; }
+}
+/* a computer: line movement as a rail beside the bet sheet, the chart and the games */
+@media screen and (min-width: 1100px) {
+  html.edge-look #view-games { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 28px; row-gap: 40px; align-items: start; }
+  html.edge-look #view-games > .jump { grid-column: 1 / -1; }
+  html.edge-look #view-games > section { grid-column: 1; }
+  html.edge-look #view-games > .eg-a-moves { grid-column: 2; grid-row: 2 / span 4; position: sticky; top: calc(var(--bar-h, 0px) + 76px); max-height: calc(100vh - var(--bar-h, 0px) - 96px); overflow-y: auto; }
+  html.edge-look .eg-bets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 760px) {
+  html.edge-look #view-games { gap: 28px; }
+  html.edge-look .eg-a-moves, html.edge-look .eg-fold { padding: 14px; }
+  .eg-kv b { font-size: 17px; }
+}
+@media print {
+  .eg-bets, .eg-moves, .eg-tog, .eg-winbar, .eg-modal, .eg-name { display: none !important; }
+  html.edge-look, html.edge-look body { background: #fff !important; color-scheme: normal; }
+}
 </style>
 <!-- landscape paper for Print matchup: route() sets media="print" only while a matchup is open.
      Not a named @page: Chrome adds a blank page on each side of a named page. -->
@@ -872,7 +1056,7 @@ td .act { font-weight: 700; }
 <!--/PAGE-->
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <!--PAGE-->
 <div class="wrap">
   <div class="bar">
@@ -2016,6 +2200,7 @@ function renderMoves() {
   else { const w = tbl(edge); host.append(w); w._fold(); }
   if (other.length) host.append(H("details", {}, H("summary", { text: `Other sides off the opener, no backtested edge (${other.length})` }),
     H("p", { class: "note", text: LG === "nfl" ? "NFL totals off the opener have no graded record yet: the data has no opening totals before this season's own log." : "College spreads less than 5 points off the opener have lost on the holdout seasons; they are here for what the market is doing, not as bets." }), tbl(other)));
+  edgeMoves();
 }
 movesReady.then(() => { try { renderMoves(); } catch (e) { console.error(e); } });
 
@@ -2218,7 +2403,7 @@ $("#tease-odds").addEventListener("input", e => { const v = parseFloat(e.target.
   place(); window.addEventListener("resize", place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
-function renderGames() { renderHero(); renderSheet(); renderMoves(); renderCards(); redrawBoard(); renderBets(); renderBoost(); renderTeasers(); }
+function renderGames() { renderHero(); renderSheet(); renderMoves(); renderCards(); redrawBoard(); renderBets(); renderBoost(); renderTeasers(); edgeGames(); }
 seg($("#seg-week"), DATA.slate.weeks.map(w => ({ v: w, t: "Week " + w })), () => state.week, v => { state.week = Number(v); renderGames(); });
 seg($("#seg-market"), ["Spread", "Total", "Moneyline"].map(m => ({ v: m, t: m })), () => state.market, v => { state.market = v; redrawBoard(); });
 seg($("#seg-basis"), [{ v: "adj", t: "Market-adjusted" }, { v: "raw", t: "Raw model" }], () => state.basis, v => { state.basis = v; renderGames(); if (shownGame) renderGame(shownGame); });
@@ -4050,6 +4235,244 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
+/* ---------------- The +EDGE look (Nov 29, 2026) ----------------
+   On only when the site bar's tag carries data-look="edge" (html.edge-look). Screen only and display
+   only: the bet sheet's cards, line movement's tracks and a bet's details sheet are drawn from the
+   same functions and fields the tables use (sheetBets, ON_CARD, tierOf, evOf, evRecOf, probOf,
+   sheetStake, timing, MOVES); the tables stay in the page for print and are hidden on screen. */
+function egOn() { return document.documentElement.classList.contains("edge-look"); }
+function egLum(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return 0.5;
+  const n = parseInt(m[1], 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+/* a team's block: the primary, lettered in the secondary (white where the secondary is too dark to read) */
+function egTeam(t) {
+  const c = (M.colors || {})[t] || ["#3a4569", "#f4f5f7"];
+  const fill = egLum(c[0]) < 0.03 && egLum(c[1]) > 0.06 ? c[1] : c[0];   // a near-black primary vanishes on navy: the block takes the secondary
+  const letter = fill === c[0] ? c[1] : c[0];
+  const on = egLum(letter) < 0.06 || Math.abs(egLum(letter) - egLum(fill)) < 0.08 ? (egLum(fill) > 0.4 ? "#0a0f1e" : "#ffffff") : letter;
+  const bar = egLum(fill) < 0.03 ? "#9ba3b8" : fill;
+  return { fill, on, bar };
+}
+function egChip(t) { const c = egTeam(t); return H("span", { class: "eg-chip", style: "--tc:" + c.fill + ";--tc-on:" + c.on, text: t }); }
+function egFair(p) { return p == null || p <= 0 || p >= 1 ? "n/a" : odds(p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p)); }
+function egCls(v) { return v > 0 ? "eg-pos" : v < 0 ? "eg-neg" : ""; }
+/* the book a bet is taken at: the same choice as the bet sheet's Where column */
+function egQuote(b) {
+  const bs = b.books || [], bk = b.best ? bs.find(x => x.book === b.best) : null;
+  return tierOf(b) === "price" && b.beats_sharp ? (bs.find(x => x.book === b.beats_sharp) || bk)
+    : b.bucket_book ? (bs.find(x => x.book === b.bucket_book) || bk) : bk;
+}
+/* EV per $1 as the sheet shows it: vs sharp for a price bet, record-adjusted (the model's own claim under it) otherwise */
+function egEv(b) {
+  if (tierOf(b) === "price" && b.sharp_ev != null) return { v: b.sharp_ev, lab: "vs sharp", sub: evOf(b) > 0 ? "model " + spct(evOf(b)) : "" };
+  const r = evRecOf(b), m = evOf(b);
+  return r != null ? { v: r, lab: "record-adjusted", sub: "model " + spct(m) } : { v: m, lab: "", sub: "" };
+}
+function egWhere(g, b, q) {
+  return q ? bookName(q.book) + " " + qLine(b, q) + odds(q.odds) + (q.odds_net !== q.odds ? " (" + odds(Math.round(q.odds_net)) + " after fee)" : "")
+    : "No book quote; " + (g.anchor && g.anchor !== "consensus" ? bookName(g.anchor) : "consensus") + " " + odds(b.odds);
+}
+function egProb(b, q) { return state.basis === "adj" && q && q.prob != null ? q.prob : probOf(b); }
+function egWhen(g) { return kickoff(g).replace(" ET", "").replace(/^(\w{3}) \w{3} \d+, /, "$1 "); }
+function egSideTeam(g, b) { return b.side === "home" ? g.home : b.side === "away" ? g.away : null; }
+function egStake(b, q) { const s = sheetStake(b, q); return s > 0 ? { t: "$" + comma(Math.round(s * state.bankroll)), p: pct(s), bucket: (q ? q.stake : bestStake(b)) <= 0 } : null; }
+
+/* the bet sheet: one card per bet, in the sheet's own groups and order */
+function egSheet() {
+  const sec = $("#sheet-sec"); if (!sec) return;
+  let host = $("#eg-bets");
+  if (!host) { host = H("div", { id: "eg-bets", class: "eg-bets" }); $("#sheet").before(host); }
+  host.replaceChildren();
+  const rows = games().flatMap(g => sheetBets(g).filter(b => ON_CARD(tierOf(b))).map(b => ({ g, b })));
+  if (!rows.length) { host.append(H("p", { class: "note", text: "Nothing to bet this week: no price beats the sharp line and the model is not far enough off any opener." })); return; }
+  const tiers = ["price", "opener", "wind", "model"].filter(t => rows.some(x => tierOf(x.b) === t));
+  tiers.forEach(t => {
+    const xs = rows.filter(x => tierOf(x.b) === t).sort((a, b) => evOf(b.b) - evOf(a.b));
+    if (tiers.length > 1 || t !== "opener") host.append(H("div", { class: "eg-tier", text: TIER[t].h + " (" + xs.length + ")" }));
+    xs.forEach(({ g, b }) => host.append(egBetCard(g, b)));
+  });
+}
+function egBetCard(g, b) {
+  const q = egQuote(b), p = egProb(b, q), ev = egEv(b), tm = timing(g, b), st = egStake(b, q), side = egSideTeam(g, b);
+  const be = q ? 1 / toDec(q.odds_net != null ? q.odds_net : q.odds) : b.breakeven;
+  const chip = side ? egChip(side) : H("span", { class: "eg-chip", style: "--tc:#28324f;--tc-on:#f4f5f7", text: "O/U" });
+  const tagCls = tm.t === "Bet now" || tm.t === "Now or never" ? "good" : tm.cls === "wait" || tm.t === "Missed" ? "warn" : "";
+  const card = H("button", { type: "button", class: "eg-bet" + (isStale(b) ? " stale" : ""), style: "--tc:" + (side ? egTeam(side).fill : "#3a4569"), "aria-label": pickOf(b) + ", details", onclick: () => egDetails(g, b) },
+    H("div", { class: "eg-bet-top" }, chip, H("div", {}, H("b", { text: pickOf(b) }), H("span", { class: "sub", text: g.away + " @ " + g.home + " · " + egWhen(g) })), H("span", { class: "eg-tag " + tagCls, text: tm.t })),
+    H("div", { class: "eg-kvs" },
+      H("div", { class: "eg-kv" }, H("span", { text: "True prob" }), H("b", { text: pct(p) })),
+      H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) })),
+      H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), ev.lab || ev.sub ? H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") }) : null)),
+    p != null ? H("div", { class: "eg-prob", title: "True prob, with the break-even mark" }, H("i", { style: "width:" + (p * 100).toFixed(1) + "%" }), be ? H("u", { style: "left:" + (be * 100).toFixed(1) + "%" }) : null) : null,
+    H("div", { class: "eg-bet-foot" }, H("span", {}, q ? H("b", { text: bookName(q.book) + " " + qLine(b, q) + odds(q.odds) }) : null, q ? document.createTextNode(q.odds_net !== q.odds ? " (" + odds(Math.round(q.odds_net)) + " after fee)" : "") : document.createTextNode(egWhere(g, b, q)), postText(q) ? document.createTextNode(" · " + postText(q)) : null),
+      H("span", { class: "eg-stake" }, st ? st.t + " " : "—", st ? H("small", { text: st.p + (st.bucket ? " · bucket" : "") }) : null)));
+  return card;
+}
+
+/* line movement: each side as a track from the opener, through where the line is now, to the model */
+function egTrack(r) {
+  let f = r.gap_open && r.move != null ? r.move / Math.abs(r.gap_open) : (r.closed || 0);   // the share of the opener's gap the line has moved (below 0: against the model)
+  if (r.status === "Missed" && f < 1) f = 1;
+  f = Math.max(-0.5, Math.min(1.25, f));
+  const lo = Math.min(0, f), hi = Math.max(1, f), at = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const bad = f < 0 || r.status === "Missed";
+  return H("div", { class: "eg-track", "aria-hidden": "true" }, H("div", { class: "rail" }),
+    H("div", { class: "done" + (bad ? " bad" : ""), style: "left:" + at(Math.min(0, f)) + ";width:calc(" + at(Math.max(0, f)) + " - " + at(Math.min(0, f)) + ")" }),
+    H("span", { class: "pt", style: "left:" + at(0) }), H("span", { class: "pt model", style: "left:" + at(1) }), H("span", { class: "pt now" + (bad ? " bad" : ""), style: "left:" + at(f) }),
+    H("span", { class: "lab l", text: "Open " + moveSv(r, r.opener) }), H("span", { class: "lab", style: "left:" + Math.max(30, Math.min(66, parseFloat(at(f)))) + "%", text: "Now " + moveSv(r, r.now) }), H("span", { class: "lab r", text: "Model " + moveSv(r, r.model) }));
+}
+function egMoveNote(r) {
+  const mv = r.move ? Math.abs(r.move) + (Math.abs(r.move) === 1 ? " point " : " points ") + (r.move > 0 ? "toward" : "against") + " the model" : "Unmoved";
+  return r.status === "Missed" ? "The line has reached the model: nothing left." : mv + ", " + snum(r.left, 1).replace("+", "") + " left.";
+}
+function edgeMoves() {
+  if (!egOn()) return;
+  const host = $("#moves"); if (!host) return;
+  const wk = new Set(games().map(g => g.id)), gi = Object.fromEntries(games().map(g => [g.id, g]));
+  const edge = MOVES.rows.filter(r => wk.has(r.game) && !(r.kickoff && Date.parse(r.kickoff) < Date.now()) && r.bucket);
+  host.classList.toggle("eg-on", edge.length > 0);
+  const box = H("div", { class: "eg-moves" });
+  edge.forEach(r => {
+    const g = gi[r.game], tz = r.tease;
+    const st = r.status === "Missed" ? "bad" : r.status === "Partly gone" ? "warn" : "good";
+    box.append(H("div", { class: "eg-mv" },
+      H("div", { class: "eg-mv-top" }, H("span", {}, g ? H("a", { href: "#" + g.id, text: r.pick.replace("-", "−") }) : document.createTextNode(r.pick), H("span", { class: "g", text: r.away + " @ " + r.home + (g ? " · " + egWhen(g) : "") })), H("span", { class: "eg-tag " + st, text: r.status })),
+      egTrack(r),
+      H("div", { class: "eg-mv-note", text: egMoveNote(r) + (tz ? " Teaser leg " + (r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.clears ? ", clears 73.9%." : ", short of 73.9%.") : "") }),
+      H("div", { class: "eg-mv-note", text: `${r.market === "Total" ? "Totals" : "Spreads"} ${r.bucket.threshold}+ off the opener: ${pct(r.bucket.win_pct)}, ${spct(r.bucket.roi)} on ${comma(r.bucket.n)}.` })));
+  });
+  host.prepend(box);
+}
+
+/* game cards: the team block in its colours with the name, and a win-chance bar */
+function egCards() {
+  const gi = Object.fromEntries(games().map(g => [g.id, g]));
+  document.querySelectorAll("#cards a.bug").forEach(a => {
+    const g = gi[(a.getAttribute("href") || "").slice(1)]; if (!g || a.querySelector(".eg-winbar")) return;
+    const teams = a.querySelectorAll(".bug-team"); if (teams.length < 2) return;
+    [[teams[0], g.away, g.away_name], [teams[1], g.home, g.home_name]].forEach(([el, t, nm]) => {
+      const c = egTeam(t); el.style.setProperty("--tc", c.fill); el.style.setProperty("--tc-on", c.on);
+      const code = el.querySelector(".code");
+      if (code && nm) code.after(H("span", { class: "eg-name", text: LG === "nfl" ? String(nm).split(" ").pop() : nm }));
+    });
+    const pa = 1 - g.win.adj;
+    teams[1].after(H("div", { class: "eg-winbar", "aria-hidden": "true" }, H("i", { style: "width:" + (pa * 100).toFixed(1) + "%;background:" + egTeam(g.away).bar }), H("i", { style: "flex:1;background:" + egTeam(g.home).bar })));
+  });
+}
+
+/* the Games view's sections: tagged for the screen order, and the tools fold under their headings */
+var egLaidOut = false;
+function egLayout() {
+  if (egLaidOut) return; egLaidOut = true;
+  const tag = { "sheet-h": "sheet", "moves-h": "moves", "boost-h": "boost", "tease-h": "tease", "slate-h": "slate", "games-h": "games", "bets-h": "bets" };
+  const ORDER = { sheet: 1, moves: 2, slate: 3, games: 4, tease: 5, boost: 6, bets: 7 };
+  const secs = [...document.querySelectorAll("#view-games > section[aria-labelledby]")];
+  const btns = [...document.querySelectorAll("#jump button")];
+  secs.forEach((sec, i) => {
+    const k = tag[sec.getAttribute("aria-labelledby")]; if (!k) return;
+    sec.classList.add("eg-a-" + k);
+    if (btns[i]) { btns[i].style.order = ORDER[k]; btns[i].addEventListener("click", () => sec.classList.remove("eg-shut")); }
+    if (k === "boost" || k === "tease" || k === "bets") {
+      const head = sec.querySelector(".section-head"), h2 = head && head.querySelector("h2"); if (!h2) return;
+      sec.classList.add("eg-fold", "eg-shut");
+      const tog = H("button", { type: "button", class: "eg-tog", "aria-expanded": "false", onclick: () => { const shut = sec.classList.toggle("eg-shut"); tog.setAttribute("aria-expanded", String(!shut)); } });
+      h2.before(tog); tog.append(h2.cloneNode(true)); tog.firstChild.removeAttribute("id");
+      h2.classList.add("eg-h");   // the real heading stays for the section's label and for print (hidden on screen)
+    }
+  });
+}
+function edgeGames() {
+  if (!egOn()) return;
+  egLayout(); egSheet(); egCards(); egDot(true);
+}
+/* the chart's dot is green on screen in this look and yellow on paper: the note says which */
+function egDot(screen) { const n = $("#slate-note"); if (n) n.textContent = n.textContent.replace(screen ? /\bThe yellow dot\b/g : /\bThe green dot\b/g, screen ? "The green dot" : "The yellow dot"); }
+addEventListener("beforeprint", () => egDot(false));
+addEventListener("afterprint", () => { if (egOn()) egDot(true); });
+
+/* a bet's details: every book, the line's path, the alternate lines and why the model has it */
+var egModal = null;
+function egClose() { if (egModal) { egModal.hidden = true; egModal.replaceChildren(); document.documentElement.classList.remove("eg-modal-open"); } }
+function egDetails(g, b) {
+  if (!egModal) {
+    egModal = H("div", { class: "eg-modal", role: "dialog", "aria-modal": "true", hidden: "", onclick: e => { if (e.target === egModal) egClose(); } });
+    document.body.append(egModal);
+    addEventListener("keydown", e => { if (e.key === "Escape") egClose(); });
+    addEventListener("hashchange", egClose);
+  }
+  const q = egQuote(b), p = egProb(b, q), ev = egEv(b), tm = timing(g, b), st = egStake(b, q), side = egSideTeam(g, b), isTot = b.market === "Total";
+  const panel = H("div", { class: "eg-panel" });
+  panel.append(H("div", { class: "eg-dhead", style: "--tc:" + (side ? egTeam(side).fill : "#3a4569") },
+    side ? egChip(side) : H("span", { class: "eg-chip", style: "--tc:#28324f;--tc-on:#f4f5f7", text: "O/U" }),
+    H("div", {}, H("b", { text: pickOf(b) }), H("span", { class: "sub", text: g.away_name + " at " + g.home_name + " · " + egWhen(g) + (hoursTo(g) != null && hoursTo(g) > 0 ? " (" + hoursText(hoursTo(g)) + ")" : "") })),
+    H("button", { type: "button", class: "eg-x", "aria-label": "Close", text: "✕", onclick: egClose })));
+  const left = H("div", { class: "eg-dcol" }), right = H("div", { class: "eg-dcol" });
+  left.append(H("div", { class: "eg-big4" },
+    H("div", { class: "eg-kv" }, H("span", { text: "True prob" }), H("b", { text: pct(p) }), H("em", { text: state.basis === "adj" ? "market-adjusted" : "raw model" })),
+    H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) }), H("em", { text: "no vig" })),
+    H("div", { class: "eg-kv" }, H("span", { text: "Price" }), H("b", { text: q ? odds(q.odds) : odds(b.odds) }), H("em", { text: q ? bookName(q.book) + " " + qLine(b, q).trim() + (q.odds_net !== q.odds ? ", " + odds(Math.round(q.odds_net)) + " after fee" : "") : "no book quote" })),
+    H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") || " " }))));
+  left.append(H("div", { class: "eg-verdict" }, H("b", { text: TIER[tierOf(b)] ? TIER[tierOf(b)].h + ". " : "" }), document.createTextNode(st ? "Stake " + st.t + " (" + st.p + (st.bucket ? ", sized from its bucket's own record" : "") + "). " : "No stake. "),
+    H("b", { text: tm.t + ". " }), document.createTextNode([tm.d, moveText(g, b)].filter(Boolean).join(" ")), postText(q) ? H("span", {}, H("br"), document.createTextNode(postText(q))) : null));
+  if ((b.books || []).length) {
+    const tb = H("table", { class: "eg-tbl" }, H("thead", {}, H("tr", {}, ...["Book", "Line", "Price", "After fee", "EV per $1"].map(t => H("th", { text: t })))));
+    const body = H("tbody");
+    b.books.slice().sort((x, y) => y.ev - x.ev).forEach(x => body.append(H("tr", { class: q && x.book === q.book ? "on" : "" },
+      H("td", { text: bookName(x.book) }), H("td", { text: isTot ? String(x.line) : line(x.line) }), H("td", { text: odds(x.odds) }), H("td", { text: x.odds_net != null ? odds(Math.round(x.odds_net)) : "" }),
+      H("td", { class: q && x.book === q.book ? "" : egCls(x.ev), text: spct(x.ev) }))));
+    tb.append(body);
+    left.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("Every book"), H("small", { text: "model's EV per $1 at each price" })), H("div", { style: "overflow-x:auto" }, tb)));
+  }
+  const mvr = MOVES.rows.find(r => r.game === g.id && r.market === b.market && r.side === b.side);
+  if (mvr) left.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("How the line has moved"), H("span", { class: "eg-tag " + (mvr.status === "Missed" ? "bad" : mvr.status === "Partly gone" ? "warn" : "good"), text: mvr.status })), egTrack(mvr), H("p", { class: "eg-mv-note", text: egMoveNote(mvr) })));
+  // alternate lines: the market-adjusted chance at each line near the posted one (the board's own alt table)
+  const alts = isTot ? (g.alts || {}).total : b.market === "Spread" ? (g.alts || {}).spread : null;
+  const L = q && q.line != null ? q.line : parseFloat(String(b.pick).split(" ").pop().replace("PK", "0").replace("−", "-"));
+  if (alts && alts.length && !isNaN(L)) {
+    const key = isTot ? b.side + "_proj" : b.side + "_proj";
+    const rowAt = h => alts.find(r => Math.abs(r.line - (isTot ? h : b.side === "home" ? -h : h)) < 1e-6);
+    const steps = []; for (let h = L - 4; h <= L + 4 + 1e-9; h += 0.5) { const r = rowAt(Math.round(h * 2) / 2); if (r && r[key] != null) steps.push([Math.round(h * 2) / 2, r[key]]); }
+    if (steps.length > 1) {
+      const lab = h => isTot ? (b.side === "over" ? "O " : "U ") + h : line(h);
+      const lad = H("div", { class: "eg-ladder", role: "group", "aria-label": "Line" }), out = H("div", { class: "eg-big4" }), note = H("p", { class: "eg-mv-note", style: "margin-top:10px" });
+      const show = i => {
+        [...lad.children].forEach((x, j) => x.setAttribute("aria-pressed", String(j === i)));
+        const [h, pr] = steps[i], posted = Math.abs(h - L) < 1e-6;
+        out.replaceChildren(H("div", { class: "eg-kv" }, H("span", { text: "True prob" }), H("b", { text: pct(pr) }), H("em", { text: (isTot ? (b.side === "over" ? "Over " : "Under ") + h : (side || "") + " " + line(h)) })),
+          H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(pr) }), H("em", { text: "no vig" })));
+        note.textContent = posted ? "The posted line" + (q ? ": " + bookName(q.book) + " " + odds(q.odds) + "." : ".") : "An alternate line: a book has to beat " + egFair(pr) + " here for it to be worth it.";
+      };
+      steps.forEach(([h], i) => lad.append(H("button", { type: "button", class: Math.abs(h - L) < 1e-6 ? "posted" : "", text: lab(h), onclick: () => show(i) })));
+      right.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("Alternate lines"), H("small", { text: "market-adjusted" })), lad, out, note));
+      const i0 = steps.findIndex(([h]) => Math.abs(h - L) < 1e-6); show(i0 < 0 ? 0 : i0);
+      setTimeout(() => { const on = lad.querySelector('[aria-pressed="true"]'); if (on) lad.scrollLeft = on.offsetLeft - lad.clientWidth / 2 + on.clientWidth / 2; }, 0);
+    }
+  }
+  const why = (b.why || []).filter(w => w && w.value != null).slice(0, 8);
+  if (why.length) {
+    const mx = Math.max(...why.map(w => Math.abs(w.value)), 0.5);
+    const hl = isTot ? ["lower", "higher"] : ["toward " + g.away, "toward " + g.home];
+    const grid = H("div", { class: "eg-why" });
+    why.forEach(w => {
+      const wd = (Math.abs(w.value) / mx * 100).toFixed(0) + "%";
+      grid.append(H("span", { text: w.label }),
+        H("span", { class: "bl" }, w.value < 0 ? H("i", { style: "width:" + wd + ";background:" + (isTot ? "#9ba3b8" : egTeam(g.away).bar) }) : null),
+        H("span", { class: "br" }, w.value > 0 ? H("i", { style: "width:" + wd + ";background:" + (isTot ? "#81f393" : egTeam(g.home).bar) }) : null),
+        H("span", { class: "v", text: snum(w.value, 2) }));
+    });
+    right.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("What moves the model"), H("small", { text: isTot ? "points on the total" : "points on the spread" })),
+      H("div", { class: "eg-why-h" }, H("span"), H("span", { text: hl[0] }), H("span", { text: hl[1] }), H("span")), grid));
+  }
+  right.append(H("div", { class: "eg-dlinks" }, H("a", { href: "#" + g.id, text: "Open the game page" })));
+  panel.append(H("div", { class: "eg-dbody" }, left, right));
+  egModal.replaceChildren(panel);
+  egModal.hidden = false;
+  document.documentElement.classList.add("eg-modal-open");
+  panel.querySelector(".eg-x").focus();
+}
+
 /* The bankroll and pricing basis also apply on a game page. */
 const rerenderGames = renderGames;
 // first paint waits (briefly) for the injury designations, so names don't change after load

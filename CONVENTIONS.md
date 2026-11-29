@@ -884,6 +884,48 @@ the document views (`.bb-doc`: best bets, model leans) are not touched.**
   own small labels; Parlays' selects, inputs, tabs and button are 44px on a phone.
 
 
+## The +EDGE look (Nov 29, 2026)
+
+Step 4 of the site redesign (Ryan approved the value board mockup on Nov 29, 2026). Both boards opt
+in with `data-look="edge"` on the site bar's tag in `site/template.html` (the hub's `site-bar.js`
+then sets `html.edge-look` and `/site.css` brings the navy tokens), the same switch the matchup
+dashboards use. **Display only and screen only.** Nothing changes a number, a pick, what is on the
+bet sheet or its order, a stake, the generator, `data.json` or any Action.
+
+- **Where it lives.** One CSS block ("The +EDGE look") at the end of the template's main `<style>`,
+  and one script block of the same name just above `rerenderGames` at the end of the page script.
+  `renderGames()` ends with `edgeGames()` and `renderMoves()` ends with `edgeMoves()`. Every function
+  in the block is named `eg...`, uses `var` or `function` (not `let`/`const`, because `renderGames`
+  can run before the end of the script), and returns at once when `html.edge-look` is not set. The
+  college template gets it through `make_cfb_template.py` as usual.
+- **Colours.** On screen, `html.edge-look` remaps the page's own tokens (`--page`, `--surface`,
+  `--raised`, `--rule`, `--ink*`, the field's `--turf*`, and `--flag` to the logo green). Print keeps
+  the light tokens from the general `@media print` block. The chart note says "green dot" on screen
+  and goes back to "yellow dot" for print (`egDot`, on `beforeprint`/`afterprint`).
+- **Games view.** On screen the sections run: bet sheet, line movement, Model against the market,
+  Games, then Teasers, Price a boost and Best prices as folds that open from their heading (the
+  `#jump` pills follow the same order and open a fold). On a computer (1100px and up) line movement
+  is a sticky rail beside the rest. The DOM order is unchanged, so print is too.
+  - **Bet sheet:** one card per bet (`#eg-bets`), in the sheet's groups and order, with True prob,
+    Fair odds, EV per $1 as the sheet shows it (vs sharp for a price bet; record-adjusted first with
+    the model's own claim under it otherwise), the book it is taken at (the sheet's Where column),
+    the timing verdict and the stake. `#sheet` (the table) is hidden on screen and still prints.
+  - **A bet's details** open from its card: the four numbers, the verdict and stake, every book's
+    price, how the line has moved (the bet's `slate.moves` row), the alternate lines from the game's
+    `alts` (`*_proj`, market-adjusted; price and EV only at the posted line) and the model's
+    inputs (`why`), with a link to the game's own page.
+  - **Line movement:** each bucket side as a track from the opener through now to the model, with
+    the teaser leg and the bucket's record under it. The edge table is hidden on screen; "Other
+    sides" stays as it was.
+  - **Game cards:** the team block in its colours with the nickname, and a win-chance bar.
+- **Team blocks** come from `meta.colors`: the primary lettered in the secondary; a near-black
+  primary (NE, SEA, LV) shows the secondary instead, because it vanishes on navy.
+- **Checks for a change here:** print `#games`, `#bestbets`, `#leans`, `#matchups` (Print all) and
+  `#ratings` from the page built from `main` and from the branch with the same `data.json`, and
+  compare page by page. The documents and the matchup views must be identical. A browser print of
+  the Games view differs only in the field chart's size, which is drawn for the screen's column
+  width (as on a game's own page).
+
 ## Site structure
 
 - `docs/index.html` and `docs/cfb/index.html` are **generated**. Don't edit them by hand;
