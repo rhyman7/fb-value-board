@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
-<title>Recommended · Weekly Gridiron Board</title>
+<title>Picks record · Weekly Gridiron Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Big+Shoulders+Display:wght@700;800&display=swap">
@@ -126,16 +126,16 @@ body:not(.report) h1 { font-size: clamp(36px, 8vw, 64px); line-height: 0.95; }
   table.m-cards > tbody > tr > td::before { display: block; font-size: 12px; font-weight: 400; line-height: 1.3; color: var(--ink-2); }
   table.m-cards > tbody > tr > td:empty { display: none; }
   .m-more { display: block; margin: 10px 0 0; }
-  /* open picks: the pick, the game, then book, price and status; track and time under them */
-  .m-open > tbody > tr > td:nth-child(4) { order: -3; grid-column: 1 / -1; font-size: 19px; }
-  .m-open > tbody > tr > td:nth-child(3) { order: -2; grid-column: 1 / -1; font-weight: 400; }
-  .m-open > tbody > tr > td:nth-child(n+5) { order: -1; }
-  .m-open > tbody > tr > td:nth-child(2) { grid-column: span 2; font-size: 13px; font-weight: 400; }
-  .m-open > tbody > tr > td:nth-child(1) { order: 1; font-size: 13px; font-weight: 400; color: var(--ink-2); text-align: right; }
-  .m-open:not(.all) > tbody > tr:nth-child(n+11), .m-graded:not(.all) > tbody > tr:nth-child(n+16) { display: none; }
-  .m-open > tbody > tr > td:nth-child(5)::before { content: "Book"; }
-  .m-open > tbody > tr > td:nth-child(6)::before { content: "Price"; }
-  .m-open > tbody > tr > td:nth-child(7)::before { content: "Status"; }
+  /* open picks: the pick, the game, then book and price; track and time under them */
+  .m-open > tbody > tr > td:nth-child(1) { order: -3; grid-column: 1 / -1; font-size: 19px; }
+  .m-open > tbody > tr > td:nth-child(2) { order: -2; grid-column: 1 / -1; font-weight: 400; }
+  .m-open > tbody > tr > td:nth-child(3) { order: -1; grid-column: span 2; }
+  .m-open > tbody > tr > td:nth-child(4) { order: -1; }
+  .m-open > tbody > tr > td:nth-child(5) { grid-column: span 2; font-size: 13px; font-weight: 400; }
+  .m-open > tbody > tr > td:nth-child(6) { font-size: 13px; font-weight: 400; text-align: right; }
+  .m-graded:not(.all) > tbody > tr:nth-child(n+16) { display: none; }
+  .m-open > tbody > tr > td:nth-child(3)::before { content: "Book"; }
+  .m-open > tbody > tr > td:nth-child(4)::before { content: "Price"; }
   .m-tracks > tbody > tr > td:first-child, .m-tracks > tbody > tr > td:last-child, .m-weeks > tbody > tr > td:first-child { grid-column: 1 / -1; }
   .m-tracks > tbody > tr > td:first-child { font-size: 16px; }
   .m-tracks > tbody > tr > td:first-child span { font-weight: 400; }
@@ -178,6 +178,49 @@ body:not(.report) h1 { font-size: clamp(36px, 8vw, 64px); line-height: 0.95; }
    buttons and controls are 44px tall. Print is not touched. */
 @media screen {
   body:not(.report) .chip, body:not(.report) .res, body:not(.report) th, body:not(.report) p.small, body:not(.report) .new { font-size: 13px !important; }
+}
+/* The record page's own pieces (Nov 28, 2026, the "Picks record page mockup"). Screen only and never
+   a week's report, so nothing printed changes. */
+@media screen {
+  body:not(.report) .wrap { gap: 44px; }
+  body:not(.report) h2.wgb-h2 { margin: 0; font: 800 24px/1.2 var(--sans); font-stretch: 100%; letter-spacing: 0; }
+  .h-sub { margin-top: 4px; max-width: 76ch; color: var(--ink-2); }
+  .verdict { display: grid; gap: 6px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+  .verdict p { max-width: 820px; color: #c9ccd2; }
+  body:not(.report) .wgb-tiles { margin-top: 0; }
+  .means { max-width: 820px; }
+  .tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .track { display: flex; flex-direction: column; gap: 0; padding: 20px; background: var(--surface); border: 1px solid var(--raised); border-radius: 6px; }
+  .track-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .track h3 { font-size: 18px; line-height: 1.25; font-weight: 800; }
+  .track .chip { flex: none; }
+  .track .rule { flex: 1; margin: 8px 0 14px; font-size: 14px; color: var(--ink-2); }
+  .track .rec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .track .rec b { font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .track .rec .usd { font-size: 15px; font-weight: 700; }
+  .track .rec .usd.up { color: #5fd38d; }
+  .track .rec small, .track .prog { font-size: 13px; color: var(--ink-2); }
+  .track .bar { margin-top: 14px; height: 6px; border-radius: 3px; background: #2a2d33; }
+  .track .bar i { display: block; height: 6px; border-radius: 3px; background: var(--ink); }
+  .track .prog { margin-top: 6px; }
+  #open-box { display: grid; gap: 14px; justify-items: start; }
+  #open-box .scroll { width: 100%; }
+  #open-box td.dim { color: var(--ink-2); }
+  .rows { gap: 0; border-top: 1px solid var(--rule); }
+  details.row { border-bottom: 1px solid var(--raised); }
+  .tracks + details.row { border-top: 1px solid var(--raised); }
+  details.row > summary { justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 0; list-style: none; }
+  details.row > summary::-webkit-details-marker { display: none; }
+  details.row > summary strong { display: block; font-size: 16px; }
+  details.row > summary small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+  details.row > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
+  details.row[open] > summary::after { transform: rotate(-135deg); }
+  details.row > .in { display: grid; gap: 18px; padding: 8px 0 28px; min-width: 0; }
+}
+@media screen and (max-width: 760px) {
+  body:not(.report) .wrap { gap: 36px; }
+  .verdict { padding: 16px; }
+  .tracks { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 </style>
 </head>
@@ -233,56 +276,88 @@ const game = (p) => (boardHref(p) ? `<a href="${boardHref(p)}" title="This game 
 const reportHref = (lg, s, w) => `#${lg}/${s}/${w}`;
 const pdfName = (lg, s, w) => `${lg}_${s}_w${String(w).padStart(2, "0")}.pdf`;
 
+/* The record page (rebuilt Nov 28, 2026 from the "Picks record page mockup" Ryan approved): the
+   status in plain words, three numbers and what they mean, the tracks as cards, five open picks
+   with the rest behind a button, the weeks, then the fine print behind three rows. The numbers
+   are the same ones as before; only the layout and wording changed. */
+let OPEN = [], openLg = "all", openAll = false;
+function drawOpen() {
+  const box = document.getElementById("open-box");
+  if (!box) return;
+  if (!OPEN.length) { box.innerHTML = `<p class="note">Nothing open right now.</p>`; return; }
+  const rows = OPEN.filter((p) => openLg === "all" || p.league === openLg), shown = openAll ? rows : rows.slice(0, 5);
+  const n = (lg) => OPEN.filter((p) => p.league === lg).length;
+  const seg = [["all", "All " + OPEN.length], ["cfb", "College " + n("cfb")], ["nfl", "NFL " + n("nfl")]]
+    .map(([k, t]) => `<button type="button" aria-pressed="${k === openLg}" onclick="openLg='${k}';openAll=false;drawOpen()">${t}</button>`).join("");
+  box.innerHTML = `<div class="wgb-seg" role="group" aria-label="League">${seg}</div>` + (rows.length ? `<div class="scroll"><table class="m-cards m-open">
+<thead><tr><th class="l">Pick</th><th class="l">Game</th><th class="l">Book</th><th class="l">Price</th><th class="l">Track</th><th class="l">Published</th></tr></thead><tbody>
+${shown.map((p) => `<tr><td class="l"><strong>${esc(minus(p.pick))}</strong></td><td class="l">${game(p)}</td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td class="l"><strong>${price(p.odds)}</strong></td><td class="l"><a href="${reportHref(p.league, p.season, p.week)}">${esc(trackName(p.league, p.track))}</a></td><td class="l dim">${when(p.at)}</td></tr>`).join("\n")}
+</tbody></table></div>${rows.length > shown.length ? `<p><button type="button" class="btn" onclick="openAll=true;drawOpen()">Show all ${rows.length} open picks</button></p>` : ""}` : `<p class="note">Nothing open here right now.</p>`);
+}
 function recordPage() {
   document.body.className = "";
-  document.title = "Recommended · Weekly Gridiron Board";
+  document.title = "Picks record · Weekly Gridiron Board";
   const ps = allPicks(), all = rec(ps);
   const tracks = LEAGUES.flatMap(([lg]) => tracksOf(lg).map((t) => ({ ...t, league: lg })));
   const nRec = tracks.filter((t) => t.status === "recommended" || t.status === "proven").length;
-  const open = ps.filter((p) => !p.result).sort((a, b) => a.kickoff < b.kickoff ? -1 : a.kickoff > b.kickoff ? 1 : a.at < b.at ? -1 : 1);
+  OPEN = ps.filter((p) => !p.result).sort((a, b) => a.kickoff < b.kickoff ? -1 : a.kickoff > b.kickoff ? 1 : a.at < b.at ? -1 : 1);
   const weeks = LEAGUES.flatMap(([lg]) => ((R[lg] && R[lg].weeks) || []).map((w) => ({ ...w, league: lg })))
     .sort((a, b) => b.season - a.season || (a.league < b.league ? 1 : -1) || b.week - a.week);
   const built = LEAGUES.map(([lg]) => R[lg] && R[lg].built).filter(Boolean).sort().pop();
   const since = LEAGUES.map(([lg]) => R[lg] && R[lg].since).filter(Boolean).sort()[0];
+  const day = (d) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(d)); return m ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : String(d); };
+  const nOpen = all.n - all.graded, words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+  const count = words[tracks.length] || String(tracks.length);
+  const verdict = nRec
+    ? `<h2 class="wgb-h2">${nRec} of ${tracks.length} tracks ${nRec === 1 ? "has" : "have"} earned “Recommended”.</h2><p>The others are still on trial: published and graded in the open, but not yet a recommendation. ${since ? "The record began " + esc(day(since)) + "." : ""}</p>`
+    : `<h2 class="wgb-h2">Nothing here is a recommendation yet.</h2><p>${count} kinds of pick are being tested in the open. Each needs 100 graded picks across a full season before it can earn “Recommended”, so the earliest is after the 2027 season. ${since ? "The record began " + esc(day(since)) + "; nothing before that is counted." : "No picks have been published yet. The first appear with the next board update."}</p>`;
+  const ahead = all.dollars > 0, clvDown = all.clv != null && all.clv < 0, small = all.graded < 300;
+  const sample = all.graded + " graded " + (all.graded === 1 ? "pick" : "picks") + " is a small sample";
+  const means = !all.graded ? "" : `<p class="means"><strong>What this means:</strong> ` + (
+    ahead && clvDown ? `the picks are ahead so far, but ${small ? sample + " and " : ""}closing line value is below zero, so the wins could still be luck.`
+    : ahead ? `the picks are ahead so far and have beaten the closing line${small ? ", but " + sample : ""}.`
+    : clvDown ? `the picks are behind so far, and closing line value is below zero.`
+    : `the picks are behind so far, though they have beaten the closing line${small ? "; " + sample : ""}.`) + `</p>`;
+  const t3 = (label, value, note, good) => `<div class="wgb-tile"><div class="wgb-tile-label">${label}</div><div class="wgb-tile-value${good ? " wgb-good" : ""}">${value}</div><div class="wgb-tile-note">${note}</div></div>`;
+  const card = (t) => `<section class="track"><div class="track-head"><h3>${esc(t.name)}</h3>${chip(t.status)}</div>
+<p class="rule">${esc(minus(t.rule))}</p>
+<div class="rec"><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b>${t.graded ? `<span class="usd${t.dollars > 0 ? " up" : ""}">${money(t.dollars)}</span><small>at $10 a pick</small>` : `<small>no graded picks yet</small>`}</div>
+${t.status === "held" ? `<p class="prog">No new picks. ${t.graded} graded.</p>` : `<div class="bar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, t.graded))}%"></i></div><p class="prog">${t.graded >= 100 ? "100 graded picks reached; needs a full season" : t.graded + " of 100 graded picks"}</p>`}</section>`;
   let h = `<div class="wrap">
 <header class="top wgb-title">
 <div>
 <div class="wgb-eyebrow">Picks</div>
-<h1 class="wgb-h1">Recommended picks</h1>
-<p class="wgb-lede">The picks this site stands behind. <strong>Every pick is published before kickoff and graded at the price shown.</strong> Rules are fixed before each season. Nothing is edited or removed afterward.</p>
+<h1 class="wgb-h1">Picks record</h1>
+<p class="wgb-lede">Every pick the model publishes under ${count.toLowerCase()} fixed rules, with the price it was published at and how it turned out. Nothing is edited or removed afterward.</p>
 </div>
 <a class="wgb-how" href="../manual/">New here? How to read this page</a>
 </header>
-<section aria-labelledby="where-h">
-<h2 id="where-h">Where it stands</h2>
-<p class="note">${nRec ? "" : "<strong>No track has earned “Recommended” yet.</strong> Every track starts on trial. The earliest one can be promoted is after the 2027 season, once it has 100 graded picks across a full season. "}${since ? "The record began " + esc(since) + "; nothing before that is counted." : "No picks have been published yet. The first appear with the next board update."}</p>
-<div class="tiles">
-${tile("Tracks recommended", nRec + " of " + tracks.length, tracks.filter((t) => t.status === "trial").length + " on trial" + (tracks.some((t) => t.status === "held") ? ", " + tracks.filter((t) => t.status === "held").length + " stopped" : ""))}
-${tile("Rolling total, $10 a pick", all.graded ? money(all.dollars) : "$0.00", all.graded + " graded " + (all.graded === 1 ? "pick" : "picks") + (all.n - all.graded ? ", " + (all.n - all.graded) + " open" : ""))}
-${tile("Live record, all tracks", all.graded ? wl(all) : "0-0", all.win == null ? "No graded picks yet" : pct(all.win) + " of decided picks")}
-${tile("Return at the published price", all.roi == null ? "—" : spct(all.roi), all.se == null ? "one unit a pick" : "± " + (all.se * 100).toFixed(1) + "%, one unit a pick")}
-${tile("Closing line value", all.clv == null ? "—" : spct(all.clv), all.cse == null ? "against the sharp close" : "± " + (all.cse * 100).toFixed(1) + "%, against the sharp close")}
+<section aria-label="Where it stands">
+<div class="verdict">${verdict}</div>
+<div class="wgb-tiles">
+${t3("Record so far", all.graded ? wl(all) : "0-0", all.win == null ? "No graded picks yet." : pct(all.win) + " won. " + all.graded + " graded" + (nOpen ? ", " + nOpen + " still open." : "."))}
+${t3("If you bet $10 on every pick", all.graded ? money(all.dollars) : "$0.00", all.roi == null ? "At the published price." : "Return " + pm(all.roi, all.se), all.dollars > 0)}
+${t3("Closing line value", all.clv == null ? "—" : spct(all.clv), all.clv == null ? "Against the sharp book’s final price." : (all.cse == null ? "" : "± " + (all.cse * 100).toFixed(1) + "%. ") + "The picks got " + (all.clv < 0 ? "worse" : "better") + " prices than the market’s final price.")}
 </div>
+${means}
+</section>
+<section aria-labelledby="tracks-h">
+<div><h2 class="wgb-h2" id="tracks-h">The ${count.toLowerCase()} tracks</h2><p class="h-sub">A track is one kind of pick with one rule, fixed for the season.</p></div>
+<div class="tracks">
+${tracks.map(card).join("\n")}
+</div>
+<details class="row"><summary><span><strong>Return, closing line value and backtest for each track</strong><small>The live record counts only picks published here before kickoff. Backtests are kept apart and never added in.</small></span></summary>
+<div class="in"><div class="scroll"><table class="m-cards m-tracks">
+<thead><tr><th class="l">Track</th><th class="l">Status</th><th>Live record</th><th>Win rate</th><th>$10 a pick</th><th>Return</th><th>Closing line value</th><th>Picks to 100</th><th class="l">Before going live (not part of the record)</th></tr></thead><tbody>
+${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong><br><span style="color:var(--ink-2);font-size:13px">${esc(t.rule)}</span></td><td class="l">${chip(t.status)}</td><td>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</td><td>${t.win_pct == null ? "" : pct(t.win_pct)}</td><td>${t.graded ? money(t.dollars) : ""}</td><td>${t.graded ? pm(t.roi, t.roi_se) : ""}</td><td>${t.clv == null ? "" : pm(t.clv, t.clv_se)}</td><td>${t.status === "held" ? "Stopped: no new picks" : t.to_go ? t.to_go : "0, needs a full season"}</td><td class="w">${esc(minus(t.before))}</td></tr>`).join("\n")}
+</tbody></table></div></div></details>
 </section>
 <section aria-labelledby="week-h">
-<h2 id="week-h">Open picks</h2>
-<p class="note">Published and not yet graded. Book and price are the best of DraftKings, FanDuel and Kalshi when the pick was published; check the price before betting. Kalshi joined on Nov 26, 2026 and is shown at its price after the exchange’s fee; teasers and props are DraftKings and FanDuel only. Times are Eastern.</p>`;
-  h += open.length ? `<div class="scroll"><table class="m-cards m-open">
-<thead><tr><th class="l">Published</th><th class="l">Track</th><th class="l">Game</th><th class="l">Pick</th><th class="l">Book</th><th>Price</th><th class="l">Status</th></tr></thead><tbody>
-${open.map((p) => `<tr><td class="l">${when(p.at)}</td><td class="l"><a href="${reportHref(p.league, p.season, p.week)}">${esc(trackName(p.league, p.track))}</a></td><td class="l">${game(p)}</td><td class="l"><strong>${esc(minus(p.pick))}</strong></td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td>${price(p.odds)}</td><td class="l">${chip((tracks.find((t) => t.key === p.track) || {}).status || "trial")}</td></tr>`).join("\n")}
-</tbody></table></div>${open.length > 10 ? `<p class="m-more"><button type="button" class="btn" onclick="this.parentElement.previousElementSibling.querySelector('table').classList.add('all'); this.parentElement.remove()">Show all ${open.length} open picks</button></p>` : ""}` : `<p class="note">Nothing open right now.</p>`;
-  h += `</section>
-<section aria-labelledby="tracks-h">
-<h2 id="tracks-h">The tracks</h2>
-<p class="note">One kind of pick, one fixed rule, one record. The live record counts only picks published here before kickoff. Backtests are kept apart in the last column and never added in.</p>
-<div class="scroll"><table class="m-cards m-tracks">
-<thead><tr><th class="l">Track</th><th class="l">Status</th><th>Live record</th><th>Win rate</th><th>$10 a pick</th><th>Return</th><th>Closing line value</th><th>Picks to 100</th><th class="l">Before going live (not part of the record)</th></tr></thead><tbody>
-${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong><br><span style="color:var(--ink-2);font-size:12.5px">${esc(t.rule)}</span></td><td class="l">${chip(t.status)}</td><td>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</td><td>${t.win_pct == null ? "" : pct(t.win_pct)}</td><td>${t.graded ? money(t.dollars) : ""}</td><td>${t.graded ? pm(t.roi, t.roi_se) : ""}</td><td>${t.clv == null ? "" : pm(t.clv, t.clv_se)}</td><td>${t.status === "held" ? "Stopped: no new picks" : t.to_go ? t.to_go : "0, needs a full season"}</td><td class="w">${esc(minus(t.before))}</td></tr>`).join("\n")}
-</tbody></table></div>
+<div><h2 class="wgb-h2" id="week-h">Open picks</h2><p class="h-sub">Published and not yet graded. Book and price are the best of DraftKings, FanDuel and Kalshi when the pick was published; check the price before betting. Kalshi is shown at its price after the exchange’s fee; teasers and props are DraftKings and FanDuel only. Times are Eastern.</p></div>
+<div id="open-box"></div>
 </section>
 <section aria-labelledby="weeks-h">
-<h2 id="weeks-h">Week by week</h2>
-<p class="note">Each week has its own report for each league: the picks as they were published, then the results. Every past week stays available as a page and a PDF. The running total is $10 on every pick, by league.</p>`;
+<div><h2 class="wgb-h2" id="weeks-h">Week by week</h2><p class="h-sub">Each week’s picks as they were published, then the results. Every past week stays available as a page and a PDF. The running total is $10 on every pick, by league.</p></div>`;
   h += weeks.length ? `<div class="scroll"><table class="narrow m-cards m-weeks">
 <thead><tr><th class="l">Week</th><th>Picks</th><th>Record</th><th>Week, $10 a pick</th><th>Running total</th><th>Closing line value</th><th class="l">PDF</th></tr></thead><tbody>
 ${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, w.week)}" style="font-weight:600">${NAME[w.league]}, week ${w.week} report</a></td><td>${w.n}</td><td>${w.w}-${w.l}${w.p ? "-" + w.p : ""}</td><td>${w.graded ? money(w.dollars) : ""}</td><td>${money(w.running)}</td><td>${w.clv == null ? "" : spct(w.clv)}</td><td class="l"><a href="${pdfName(w.league, w.season, w.week)}">PDF</a></td></tr>`).join("\n")}
@@ -292,35 +367,34 @@ ${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, 
   const runBy = {};
   ps.filter((p) => !p.dup && ["W", "L", "P"].includes(p.result)).sort((a, b) => a.kickoff < b.kickoff ? -1 : a.kickoff > b.kickoff ? 1 : a.at < b.at ? -1 : 1)
     .forEach((p) => { run += p.dollars || 0; runBy[p.id] = run; });
-  h += `<details><summary>Every pick ever published (${ps.length})</summary>
-<div class="scroll"><table class="m-cards m-graded">
-<thead><tr><th class="l">Published</th><th class="l">Week</th><th class="l">Track</th><th class="l">Game</th><th class="l">Pick</th><th class="l">Book</th><th>Price</th><th class="l">Result</th><th>$10</th><th>Rolling total</th></tr></thead><tbody>
-${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l">${NAME[p.league]} ${p.week}</td><td class="l">${esc(trackName(p.league, p.track))}</td><td class="l">${game(p)}</td><td class="l">${esc(minus(p.pick))}</td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td>${price(p.odds)}</td><td class="l">${result(p)}</td><td>${p.dup ? "counted once" : money(p.dollars)}</td><td>${runBy[p.id] == null ? "" : money(runBy[p.id])}</td></tr>`).join("\n")}
-</tbody></table></div>${every.length > 15 ? `<p class="m-more"><button type="button" class="btn" onclick="this.parentElement.previousElementSibling.querySelector('table').classList.add('all'); this.parentElement.remove()">Show all ${every.length} picks</button></p>` : ""}</details>
-<div class="btns"><a class="btn" href="../../data/recommended/nfl_picks.csv">NFL pick file (CSV)</a><a class="btn" href="../../data/recommended/cfb_picks.csv">College pick file (CSV)</a></div>
-</section>
-<section aria-labelledby="rules-h">
-<h2 id="rules-h">How the record is kept</h2>
-<div class="rules">
+  h += `</section>
+<section class="rows" aria-label="More about the record">
+<details class="row"><summary><span><strong>How the record is kept</strong><small>Published before kickoff, graded at the published price, never edited.</small></span></summary>
+<div class="in"><div class="rules">
 <div><h3>Published before kickoff</h3><p>Each pick is written once, with the time, book, line and price. The file’s public history shows when.</p></div>
 <div><h3>Graded at the published price</h3><p>One flat unit a pick, $10 in the rolling total. Each report also shows the pick at the closing line, for anyone betting late.</p></div>
 <div><h3>Never edited or removed</h3><p>A pick that goes bad before kickoff still counts. Only a bet the book itself would void is void.</p></div>
 <div><h3>Rules fixed for the season</h3><p>A rule change waits for the next season and starts a new line. The old record stays on the page.</p></div>
-</div>
-</section>
-<section aria-labelledby="status-h">
-<h2 id="status-h">What each status means</h2>
-<div class="status">
+</div></div></details>
+<details class="row"><summary><span><strong>What each status means</strong><small>On trial, Recommended, Proven, Stopped and Paused.</small></span></summary>
+<div class="in"><div class="status">
 <div><span class="k">${chip("trial")}</span><p>Published and graded in the open. Not yet a recommendation.</p></div>
 <div><span class="k">${chip("recommended")}</span><p>100+ graded picks across a full season, return above zero by at least one standard error, closing line value not below zero. Rechecked the next season.</p></div>
 <div><span class="k">${chip("proven")}</span><p>The same, with the return above zero by at least two standard errors.</p></div>
 <div><span class="k">${chip("held")}</span><p>Stopped by hand because its rule did not hold up in testing. It publishes no new picks; the ones already published stay on the record and in the totals.</p></div>
 <div><span class="k">${chip("paused")}</span><p>After 100+ picks the return or the closing line value is clearly below zero. Off the list until the next season’s review.</p></div>
-</div>
+</div></div></details>
+<details class="row"><summary><span><strong>Every pick ever published (${ps.length})</strong><small>The full list, and the pick files to download.</small></span></summary>
+<div class="in"><div class="scroll"><table class="m-cards m-graded">
+<thead><tr><th class="l">Published</th><th class="l">Week</th><th class="l">Track</th><th class="l">Game</th><th class="l">Pick</th><th class="l">Book</th><th>Price</th><th class="l">Result</th><th>$10</th><th>Rolling total</th></tr></thead><tbody>
+${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l">${NAME[p.league]} ${p.week}</td><td class="l">${esc(trackName(p.league, p.track))}</td><td class="l">${game(p)}</td><td class="l">${esc(minus(p.pick))}</td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td>${price(p.odds)}</td><td class="l">${result(p)}</td><td>${p.dup ? "counted once" : money(p.dollars)}</td><td>${runBy[p.id] == null ? "" : money(runBy[p.id])}</td></tr>`).join("\n")}
+</tbody></table></div>${every.length > 15 ? `<p class="m-more"><button type="button" class="btn" onclick="this.parentElement.previousElementSibling.querySelector('table').classList.add('all'); this.parentElement.remove()">Show all ${every.length} picks</button></p>` : ""}
+<div class="btns"><a class="btn" href="../../data/recommended/nfl_picks.csv">NFL pick file (CSV)</a><a class="btn" href="../../data/recommended/cfb_picks.csv">College pick file (CSV)</a></div></div></details>
 </section>
 <footer>${built ? "Updated " + ETD.format(utc(built)) + " ET. " : ""}For research and entertainment. Past results do not predict future results, and nothing here is betting advice.</footer>
 </div>`;
   document.getElementById("app").innerHTML = h;
+  openLg = "all"; openAll = false; drawOpen();
 }
 
 function reportPage(lg, season, week) {
