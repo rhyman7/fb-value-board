@@ -1,6 +1,6 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-11-29T01:04Z",
+ "fetched": "2026-11-29T03:41Z",
  "today": "2026-11-28",
  "teams": {
   "Alabama": {
@@ -3678,6 +3678,151 @@
      "pos": "OL",
      "number": "63",
      "status": "Game Time Decision",
+     "season_out": false
+    }
+   ]
+  },
+  "Sacramento State": {
+   "conf": "MAC",
+   "abbr": "SAC",
+   "report": "Game Day",
+   "published": "2026-11-28",
+   "posted": "22:00:00",
+   "game_date": "2026-11-28",
+   "game_time": "23:00:00",
+   "opponent": "",
+   "players": [
+    {
+     "name": "Jackson Sharman",
+     "pos": "QB",
+     "number": "8",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ajon Bryant",
+     "pos": "WR",
+     "number": "9",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Derek Houston",
+     "pos": "ILB",
+     "number": "10",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Curron Borders",
+     "pos": "RB",
+     "number": "14",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jordan Williams",
+     "pos": "TE",
+     "number": "16",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Carson Conklin",
+     "pos": "QB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dylan Gooden",
+     "pos": "OLB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Naytel Mitchell",
+     "pos": "S",
+     "number": "25",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jiah Walls",
+     "pos": "ILB",
+     "number": "28",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Xavier Williams",
+     "pos": "DL",
+     "number": "45",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Davis May",
+     "pos": "OL",
+     "number": "68",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bryson Summers",
+     "pos": "OL",
+     "number": "71",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Richard McKay",
+     "pos": "OL",
+     "number": "78",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dylan Spencer",
+     "pos": "OL",
+     "number": "79",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kyle Koontz",
+     "pos": "TE",
+     "number": "82",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jack Hodge",
+     "pos": "TE",
+     "number": "86",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Austin Aten",
+     "pos": "DL",
+     "number": "94",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Will Weber",
+     "pos": "DL",
+     "number": "95",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jadakiss Vaokakala",
+     "pos": "DL",
+     "number": "96",
+     "status": "Out",
      "season_out": false
     }
    ]
