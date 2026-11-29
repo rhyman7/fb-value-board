@@ -435,7 +435,7 @@ not in The Odds API's free data, so none are flagged.
 ## Market prices (The Odds API)
 
 - Key: the `ODDS_API_KEY` repository secret. Never written to a file or a log.
-- Plan: 20,000 credits a month (Oct 2026). Cost per call: (markets returned) x (regions)
+- Plan: 5,000,000 credits a month from Nov 29, 2026 (20,000 before), shared with Prop Ladder, the basketball board and the NFL dashboard. Cost per call: (markets returned) x (regions)
   for live odds; 10 x that for historical odds; one to ten named books count as one region,
   so DraftKings and FanDuel cost the same as ten books; an empty response costs nothing;
   the live events list is free, the historical one 1 credit. Every call's cost and the

@@ -237,7 +237,7 @@ boards in detail; this file is the rules.
   wording still match the site structure.
 - **Player props (NFL) and The Odds API** ([PROPS.md](PROPS.md)). The key is the
   `ODDS_API_KEY` repository secret; never print it or write it to a file. The account has
-  20,000 credits a month (Oct 2026; 100,000 for one month from Oct 30, 2026 for the backfills). Live logging (DraftKings and FanDuel, ten markets plus
+  5,000,000 credits a month from Nov 29, 2026 (the 5M plan; 20,000 a month before, with 100,000 for one month from Oct 30, 2026 for the backfills), shared with rhyman7/prop-ladder (about 200,000-450,000 a month), rhyman7/bb-value-board and the NFL dashboard. Live logging (DraftKings and FanDuel, ten markets plus
   the three yardage ladders, open, pricing and closing snapshots) runs about 2,500 a month; every call's cost is in
   `data/props/api_usage.csv`. **Ask Ryan before** anything that would use most of the
   month's credits (a backfill), changes what the board shows, or can't be undone.
@@ -303,7 +303,7 @@ boards in detail; this file is the rules.
   Friday, three markets): about 1,500 credits a month, so the whole market run stays under
   about 3,000. `run_market.py derivatives` runs it by hand (the workflow's `derivatives`
   input does both leagues). Don't raise the budgets or add derivative days without checking
-  `data/props/api_usage.csv` against the month's 20,000.
+  `data/props/api_usage.csv` against the month's credits (5M plan since Nov 29, 2026, shared with Prop Ladder).
   **On the boards:** where Pinnacle quotes a game, its line and two-way prices are the anchor
   the projection is blended from (`slate.with_market`, both boards; the game's `anchor` says
   which) and the consensus line is only the fallback; a game Pinnacle quotes before the
