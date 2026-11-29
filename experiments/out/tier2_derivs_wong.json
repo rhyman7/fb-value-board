@@ -1,0 +1,935 @@
+{
+ "T8": {
+  "close": {
+   "all": {
+    "n": 651,
+    "w": 326,
+    "l": 325,
+    "p": 0,
+    "return": -0.0339,
+    "return_se": 0.036,
+    "claimed": 0.0343,
+    "clv": null,
+    "clv_se": null,
+    "beat_close": null,
+    "by_season": {
+     "2023": {
+      "n": 213,
+      "w": 91,
+      "l": 122,
+      "p": 0,
+      "return": -0.1782,
+      "return_se": 0.0619,
+      "claimed": 0.0375,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2024": {
+      "n": 223,
+      "w": 115,
+      "l": 108,
+      "p": 0,
+      "return": 0.0045,
+      "return_se": 0.0615,
+      "claimed": 0.034,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2025": {
+      "n": 215,
+      "w": 120,
+      "l": 95,
+      "p": 0,
+      "return": 0.0692,
+      "return_se": 0.0623,
+      "claimed": 0.0314,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 650,
+     "w": 326,
+     "l": 324,
+     "p": 0,
+     "return": -0.0324,
+     "return_se": 0.036,
+     "claimed": 0.0343,
+     "clv": null,
+     "clv_se": null,
+     "beat_close": null
+    },
+    "curve_only": {
+     "n": 1,
+     "w": 0,
+     "l": 1,
+     "p": 0,
+     "return": -1.0,
+     "return_se": NaN,
+     "claimed": 0.0559,
+     "clv": null,
+     "clv_se": null,
+     "beat_close": null
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 156,
+      "w": 72,
+      "l": 84,
+      "p": 0,
+      "return": -0.1229,
+      "return_se": 0.0747,
+      "claimed": 0.0282,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "fanduel": {
+      "n": 495,
+      "w": 254,
+      "l": 241,
+      "p": 0,
+      "return": -0.0058,
+      "return_se": 0.043,
+      "claimed": 0.0362,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    }
+   },
+   "1H Spread": {
+    "n": 91,
+    "w": 43,
+    "l": 48,
+    "p": 0,
+    "return": -0.0734,
+    "return_se": 0.1025,
+    "claimed": 0.0227,
+    "clv": null,
+    "clv_se": null,
+    "beat_close": null,
+    "by_season": {
+     "2023": {
+      "n": 21,
+      "w": 9,
+      "l": 12,
+      "p": 0,
+      "return": -0.1529,
+      "return_se": 0.2197,
+      "claimed": 0.0213,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2024": {
+      "n": 24,
+      "w": 8,
+      "l": 16,
+      "p": 0,
+      "return": -0.3333,
+      "return_se": 0.1973,
+      "claimed": 0.025,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2025": {
+      "n": 46,
+      "w": 26,
+      "l": 20,
+      "p": 0,
+      "return": 0.0984,
+      "return_se": 0.1409,
+      "claimed": 0.0222,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 91,
+     "w": 43,
+     "l": 48,
+     "p": 0,
+     "return": -0.0734,
+     "return_se": 0.1025,
+     "claimed": 0.0227,
+     "clv": null,
+     "clv_se": null,
+     "beat_close": null
+    },
+    "curve_only": {
+     "n": 0
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 42,
+      "w": 20,
+      "l": 22,
+      "p": 0,
+      "return": -0.0773,
+      "return_se": 0.1515,
+      "claimed": 0.0217,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "fanduel": {
+      "n": 49,
+      "w": 23,
+      "l": 26,
+      "p": 0,
+      "return": -0.0701,
+      "return_se": 0.1432,
+      "claimed": 0.0235,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    }
+   },
+   "1H Total": {
+    "n": 117,
+    "w": 64,
+    "l": 53,
+    "p": 0,
+    "return": 0.0502,
+    "return_se": 0.0882,
+    "claimed": 0.0245,
+    "clv": null,
+    "clv_se": null,
+    "beat_close": null,
+    "by_season": {
+     "2023": {
+      "n": 15,
+      "w": 9,
+      "l": 6,
+      "p": 0,
+      "return": 0.1738,
+      "return_se": 0.2567,
+      "claimed": 0.0261,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2024": {
+      "n": 46,
+      "w": 24,
+      "l": 22,
+      "p": 0,
+      "return": 0.0006,
+      "return_se": 0.143,
+      "claimed": 0.0219,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2025": {
+      "n": 56,
+      "w": 31,
+      "l": 25,
+      "p": 0,
+      "return": 0.0579,
+      "return_se": 0.1261,
+      "claimed": 0.0262,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 116,
+     "w": 64,
+     "l": 52,
+     "p": 0,
+     "return": 0.0593,
+     "return_se": 0.0885,
+     "claimed": 0.0242,
+     "clv": null,
+     "clv_se": null,
+     "beat_close": null
+    },
+    "curve_only": {
+     "n": 1,
+     "w": 0,
+     "l": 1,
+     "p": 0,
+     "return": -1.0,
+     "return_se": NaN,
+     "claimed": 0.0559,
+     "clv": null,
+     "clv_se": null,
+     "beat_close": null
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 58,
+      "w": 33,
+      "l": 25,
+      "p": 0,
+      "return": 0.0879,
+      "return_se": 0.1256,
+      "claimed": 0.026,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "fanduel": {
+      "n": 59,
+      "w": 31,
+      "l": 28,
+      "p": 0,
+      "return": 0.0132,
+      "return_se": 0.1267,
+      "claimed": 0.023,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    }
+   },
+   "Team total": {
+    "n": 443,
+    "w": 219,
+    "l": 224,
+    "p": 0,
+    "return": -0.048,
+    "return_se": 0.044,
+    "claimed": 0.0393,
+    "clv": null,
+    "clv_se": null,
+    "beat_close": null,
+    "by_season": {
+     "2023": {
+      "n": 177,
+      "w": 73,
+      "l": 104,
+      "p": 0,
+      "return": -0.211,
+      "return_se": 0.0682,
+      "claimed": 0.0404,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2024": {
+      "n": 153,
+      "w": 83,
+      "l": 70,
+      "p": 0,
+      "return": 0.0587,
+      "return_se": 0.0751,
+      "claimed": 0.0391,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "2025": {
+      "n": 113,
+      "w": 63,
+      "l": 50,
+      "p": 0,
+      "return": 0.063,
+      "return_se": 0.086,
+      "claimed": 0.0378,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 443,
+     "w": 219,
+     "l": 224,
+     "p": 0,
+     "return": -0.048,
+     "return_se": 0.044,
+     "claimed": 0.0393,
+     "clv": null,
+     "clv_se": null,
+     "beat_close": null
+    },
+    "curve_only": {
+     "n": 0
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 56,
+      "w": 19,
+      "l": 37,
+      "p": 0,
+      "return": -0.3753,
+      "return_se": 0.1173,
+      "claimed": 0.0352,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     },
+     "fanduel": {
+      "n": 387,
+      "w": 200,
+      "l": 187,
+      "p": 0,
+      "return": -0.0006,
+      "return_se": 0.0474,
+      "claimed": 0.0399,
+      "clv": null,
+      "clv_se": null,
+      "beat_close": null
+     }
+    }
+   }
+  },
+  "open": {
+   "all": {
+    "n": 96,
+    "w": 54,
+    "l": 42,
+    "p": 0,
+    "return": 0.077,
+    "return_se": 0.087,
+    "claimed": 0.0322,
+    "clv": 0.0152,
+    "clv_se": 0.0063,
+    "beat_close": 0.611,
+    "by_season": {
+     "2023": {
+      "n": 20,
+      "w": 13,
+      "l": 7,
+      "p": 0,
+      "return": 0.2419,
+      "return_se": 0.1955,
+      "claimed": 0.0368,
+      "clv": 0.0192,
+      "clv_se": 0.0163,
+      "beat_close": 0.6
+     },
+     "2024": {
+      "n": 39,
+      "w": 19,
+      "l": 20,
+      "p": 0,
+      "return": -0.0657,
+      "return_se": 0.1283,
+      "claimed": 0.0369,
+      "clv": 0.0173,
+      "clv_se": 0.009,
+      "beat_close": 0.615
+     },
+     "2025": {
+      "n": 37,
+      "w": 22,
+      "l": 15,
+      "p": 0,
+      "return": 0.1382,
+      "return_se": 0.1468,
+      "claimed": 0.0248,
+      "clv": 0.0107,
+      "clv_se": 0.0103,
+      "beat_close": 0.611
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 86,
+     "w": 48,
+     "l": 38,
+     "p": 0,
+     "return": 0.0685,
+     "return_se": 0.0883,
+     "claimed": 0.0335,
+     "clv": 0.0171,
+     "clv_se": 0.0063,
+     "beat_close": 0.64
+    },
+    "curve_only": {
+     "n": 10,
+     "w": 6,
+     "l": 4,
+     "p": 0,
+     "return": 0.1498,
+     "return_se": 0.3415,
+     "claimed": 0.0216,
+     "clv": -0.0031,
+     "clv_se": 0.0206,
+     "beat_close": 0.333
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 24,
+      "w": 16,
+      "l": 8,
+      "p": 0,
+      "return": 0.2917,
+      "return_se": 0.1792,
+      "claimed": 0.0267,
+      "clv": 0.011,
+      "clv_se": 0.0147,
+      "beat_close": 0.522
+     },
+     "fanduel": {
+      "n": 72,
+      "w": 38,
+      "l": 34,
+      "p": 0,
+      "return": 0.0054,
+      "return_se": 0.0966,
+      "claimed": 0.0341,
+      "clv": 0.0166,
+      "clv_se": 0.0065,
+      "beat_close": 0.639
+     }
+    },
+    "passes_bar": false
+   },
+   "1H Spread": {
+    "n": 16,
+    "w": 11,
+    "l": 5,
+    "p": 0,
+    "return": 0.329,
+    "return_se": 0.2317,
+    "claimed": 0.0223,
+    "clv": 0.0115,
+    "clv_se": 0.0131,
+    "beat_close": 0.562,
+    "by_season": {
+     "2023": {
+      "n": 3,
+      "w": 1,
+      "l": 2,
+      "p": 0,
+      "return": -0.358,
+      "return_se": 0.642,
+      "claimed": 0.0238,
+      "clv": -0.0032,
+      "clv_se": 0.0207,
+      "beat_close": 0.333
+     },
+     "2024": {
+      "n": 6,
+      "w": 4,
+      "l": 2,
+      "p": 0,
+      "return": 0.278,
+      "return_se": 0.4054,
+      "claimed": 0.02,
+      "clv": 0.0256,
+      "clv_se": 0.0157,
+      "beat_close": 0.667
+     },
+     "2025": {
+      "n": 7,
+      "w": 6,
+      "l": 1,
+      "p": 0,
+      "return": 0.6671,
+      "return_se": 0.2783,
+      "claimed": 0.0237,
+      "clv": 0.0056,
+      "clv_se": 0.0263,
+      "beat_close": 0.571
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 13,
+     "w": 9,
+     "l": 4,
+     "p": 0,
+     "return": 0.3394,
+     "return_se": 0.2583,
+     "claimed": 0.0229,
+     "clv": 0.0095,
+     "clv_se": 0.0114,
+     "beat_close": 0.615
+    },
+    "curve_only": {
+     "n": 3,
+     "w": 2,
+     "l": 1,
+     "p": 0,
+     "return": 0.284,
+     "return_se": 0.642,
+     "claimed": 0.0195,
+     "clv": 0.0201,
+     "clv_se": 0.0587,
+     "beat_close": 0.333
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 5,
+      "w": 4,
+      "l": 1,
+      "p": 0,
+      "return": 0.5556,
+      "return_se": 0.3892,
+      "claimed": 0.0159,
+      "clv": 0.0019,
+      "clv_se": 0.035,
+      "beat_close": 0.4
+     },
+     "fanduel": {
+      "n": 11,
+      "w": 7,
+      "l": 4,
+      "p": 0,
+      "return": 0.226,
+      "return_se": 0.2937,
+      "claimed": 0.0252,
+      "clv": 0.0158,
+      "clv_se": 0.0121,
+      "beat_close": 0.636
+     }
+    },
+    "passes_bar": false
+   },
+   "1H Total": {
+    "n": 27,
+    "w": 16,
+    "l": 11,
+    "p": 0,
+    "return": 0.1381,
+    "return_se": 0.1854,
+    "claimed": 0.0235,
+    "clv": 0.0057,
+    "clv_se": 0.0107,
+    "beat_close": 0.577,
+    "by_season": {
+     "2023": {
+      "n": 2,
+      "w": 1,
+      "l": 1,
+      "p": 0,
+      "return": -0.0652,
+      "return_se": 0.9348,
+      "claimed": 0.0304,
+      "clv": 0.0993,
+      "clv_se": 0.0268,
+      "beat_close": 1.0
+     },
+     "2024": {
+      "n": 7,
+      "w": 5,
+      "l": 2,
+      "p": 0,
+      "return": 0.3792,
+      "return_se": 0.3577,
+      "claimed": 0.0244,
+      "clv": -0.0121,
+      "clv_se": 0.0217,
+      "beat_close": 0.286
+     },
+     "2025": {
+      "n": 18,
+      "w": 10,
+      "l": 8,
+      "p": 0,
+      "return": 0.0669,
+      "return_se": 0.2318,
+      "claimed": 0.0223,
+      "clv": 0.002,
+      "clv_se": 0.0111,
+      "beat_close": 0.647
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 20,
+     "w": 12,
+     "l": 8,
+     "p": 0,
+     "return": 0.1541,
+     "return_se": 0.2167,
+     "claimed": 0.0238,
+     "clv": 0.0118,
+     "clv_se": 0.0134,
+     "beat_close": 0.65
+    },
+    "curve_only": {
+     "n": 7,
+     "w": 4,
+     "l": 3,
+     "p": 0,
+     "return": 0.0923,
+     "return_se": 0.3865,
+     "claimed": 0.0225,
+     "clv": -0.0146,
+     "clv_se": 0.0101,
+     "beat_close": 0.333
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 15,
+      "w": 9,
+      "l": 6,
+      "p": 0,
+      "return": 0.1627,
+      "return_se": 0.2542,
+      "claimed": 0.0243,
+      "clv": -0.0035,
+      "clv_se": 0.0159,
+      "beat_close": 0.429
+     },
+     "fanduel": {
+      "n": 12,
+      "w": 7,
+      "l": 5,
+      "p": 0,
+      "return": 0.1073,
+      "return_se": 0.2828,
+      "claimed": 0.0223,
+      "clv": 0.0164,
+      "clv_se": 0.0141,
+      "beat_close": 0.75
+     }
+    },
+    "passes_bar": false
+   },
+   "Team total": {
+    "n": 53,
+    "w": 27,
+    "l": 26,
+    "p": 0,
+    "return": -0.0303,
+    "return_se": 0.1216,
+    "claimed": 0.0397,
+    "clv": 0.021,
+    "clv_se": 0.0083,
+    "beat_close": 0.642,
+    "by_season": {
+     "2023": {
+      "n": 15,
+      "w": 11,
+      "l": 4,
+      "p": 0,
+      "return": 0.4028,
+      "return_se": 0.1965,
+      "claimed": 0.0403,
+      "clv": 0.013,
+      "clv_se": 0.0196,
+      "beat_close": 0.6
+     },
+     "2024": {
+      "n": 26,
+      "w": 10,
+      "l": 16,
+      "p": 0,
+      "return": -0.2648,
+      "return_se": 0.1617,
+      "claimed": 0.0442,
+      "clv": 0.0232,
+      "clv_se": 0.0105,
+      "beat_close": 0.692
+     },
+     "2025": {
+      "n": 12,
+      "w": 6,
+      "l": 6,
+      "p": 0,
+      "return": -0.0634,
+      "return_se": 0.2827,
+      "claimed": 0.0291,
+      "clv": 0.0261,
+      "clv_se": 0.0167,
+      "beat_close": 0.583
+     }
+    },
+    "pinnacle_quotes_it": {
+     "n": 53,
+     "w": 27,
+     "l": 26,
+     "p": 0,
+     "return": -0.0303,
+     "return_se": 0.1216,
+     "claimed": 0.0397,
+     "clv": 0.021,
+     "clv_se": 0.0083,
+     "beat_close": 0.642
+    },
+    "curve_only": {
+     "n": 0
+    },
+    "by_book": {
+     "draftkings": {
+      "n": 4,
+      "w": 3,
+      "l": 1,
+      "p": 0,
+      "return": 0.4456,
+      "return_se": 0.2302,
+      "claimed": 0.0491,
+      "clv": 0.073,
+      "clv_se": 0.0221,
+      "beat_close": 1.0
+     },
+     "fanduel": {
+      "n": 49,
+      "w": 24,
+      "l": 25,
+      "p": 0,
+      "return": -0.0691,
+      "return_se": 0.1286,
+      "claimed": 0.0389,
+      "clv": 0.0168,
+      "clv_se": 0.0084,
+      "beat_close": 0.612
+     }
+    },
+    "passes_bar": false
+   }
+  }
+ },
+ "T9": {
+  "all_in_range": {
+   "legs": {
+    "legs": 231,
+    "cleared": 0.7143,
+    "priced": 222,
+    "avg_alt_price_decimal": 1.31,
+    "alt_breakeven": 0.7636,
+    "cleared_priced": 0.7207,
+    "single_return": -0.0557,
+    "single_return_se": 0.0396
+   },
+   "dogs": {
+    "legs": 152,
+    "cleared": 0.7697,
+    "priced": 149,
+    "avg_alt_price_decimal": 1.3128,
+    "alt_breakeven": 0.762,
+    "cleared_priced": 0.7651,
+    "single_return": 0.0041,
+    "single_return_se": 0.0458
+   },
+   "favs": {
+    "legs": 79,
+    "cleared": 0.6076,
+    "priced": 73,
+    "avg_alt_price_decimal": 1.3041,
+    "alt_breakeven": 0.767,
+    "cleared_priced": 0.6301,
+    "single_return": -0.1777,
+    "single_return_se": 0.0743
+   },
+   "by_season": {
+    "2023": {
+     "legs": 65,
+     "cleared": 0.7538,
+     "priced": 65,
+     "avg_alt_price_decimal": 1.3012,
+     "alt_breakeven": 0.7687,
+     "cleared_priced": 0.7538,
+     "single_return": -0.0191,
+     "single_return_se": 0.0701
+    },
+    "2024": {
+     "legs": 84,
+     "cleared": 0.7024,
+     "priced": 82,
+     "avg_alt_price_decimal": 1.3187,
+     "alt_breakeven": 0.7585,
+     "cleared_priced": 0.7195,
+     "single_return": -0.0508,
+     "single_return_se": 0.0659
+    },
+    "2025": {
+     "legs": 82,
+     "cleared": 0.6951,
+     "priced": 75,
+     "avg_alt_price_decimal": 1.3079,
+     "alt_breakeven": 0.7648,
+     "cleared_priced": 0.6933,
+     "single_return": -0.0927,
+     "single_return_se": 0.0702
+    }
+   },
+   "pairs_same_week": {
+    "pairs": 385,
+    "weeks": 53,
+    "avg_alt_parlay_decimal": 1.7209,
+    "teaser_decimal": 1.8333,
+    "alt_parlay_return": -0.0641,
+    "alt_parlay_se": 0.0985,
+    "teaser_minus120_return": 0.0,
+    "teaser_se": 0.1087
+   }
+  },
+  "qualifies_total_49.5_or_less": {
+   "legs": {
+    "legs": 212,
+    "cleared": 0.7311,
+    "priced": 205,
+    "avg_alt_price_decimal": 1.3106,
+    "alt_breakeven": 0.7633,
+    "cleared_priced": 0.7317,
+    "single_return": -0.0407,
+    "single_return_se": 0.0407
+   },
+   "dogs": {
+    "legs": 142,
+    "cleared": 0.7817,
+    "priced": 139,
+    "avg_alt_price_decimal": 1.3135,
+    "alt_breakeven": 0.7616,
+    "cleared_priced": 0.777,
+    "single_return": 0.0205,
+    "single_return_se": 0.0466
+   },
+   "favs": {
+    "legs": 70,
+    "cleared": 0.6286,
+    "priced": 66,
+    "avg_alt_price_decimal": 1.3044,
+    "alt_breakeven": 0.7669,
+    "cleared_priced": 0.6364,
+    "single_return": -0.1695,
+    "single_return_se": 0.0779
+   },
+   "by_season": {
+    "2023": {
+     "legs": 61,
+     "cleared": 0.7541,
+     "priced": 61,
+     "avg_alt_price_decimal": 1.302,
+     "alt_breakeven": 0.7682,
+     "cleared_priced": 0.7541,
+     "single_return": -0.0181,
+     "single_return_se": 0.0724
+    },
+    "2024": {
+     "legs": 80,
+     "cleared": 0.725,
+     "priced": 79,
+     "avg_alt_price_decimal": 1.3188,
+     "alt_breakeven": 0.7585,
+     "cleared_priced": 0.7342,
+     "single_return": -0.0314,
+     "single_return_se": 0.066
+    },
+    "2025": {
+     "legs": 71,
+     "cleared": 0.7183,
+     "priced": 65,
+     "avg_alt_price_decimal": 1.3086,
+     "alt_breakeven": 0.7644,
+     "cleared_priced": 0.7077,
+     "single_return": -0.0731,
+     "single_return_se": 0.0745
+    }
+   },
+   "pairs_same_week": {
+    "pairs": 336,
+    "weeks": 50,
+    "avg_alt_parlay_decimal": 1.7228,
+    "teaser_decimal": 1.8333,
+    "alt_parlay_return": -0.0186,
+    "alt_parlay_se": 0.106,
+    "teaser_minus120_return": 0.0476,
+    "teaser_se": 0.1177
+   }
+  }
+ }
+}
