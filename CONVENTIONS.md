@@ -187,6 +187,11 @@ boards in detail; this file is the rules.
   FanDuel game lines for one league-season per run, an "open" snapshot each Monday 12:00 UTC
   and a "close" before each cluster of kickoffs. Its `plan` input (on by default) prints the
   snapshots and their cost and spends nothing; **ask Ryan before a run that spends credits**.
+  From Nov 29, 2026 its `kinds` input also takes `wed` and `fri` (sport-wide 16:00 UTC mid-week
+  snapshots) and `dopen` and `dclose` (per-game calls at the open and close moments for team
+  totals, first-half and first-quarter lines and alternate spreads and totals,
+  `marketbackfill.DERIV_MARKETS`; cost 10 x markets per game). `load()` still returns only open
+  and close, so existing graders are unchanged; `load_kinds()` reads the new kinds.
   One file per snapshot, never edited; a header-only file is a snapshot the API had nothing
   for. Resume a stopped run with a new run and the same inputs, never **Re-run**. The boards
   never read these files; `experiments/pinnacle_grade.py` does.

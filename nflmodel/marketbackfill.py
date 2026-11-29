@@ -18,6 +18,16 @@ moneylines. Two kinds of snapshot per league-season:
           CLOSE_WINDOW minutes of each other (NFL 30: the Sunday 4:05 and 4:25 games share one;
           college 120, so a college "close" is 10 minutes to two hours before kickoff).
 
+Added Nov 29, 2026 (the 5M plan; Ryan's 2.5M cap for that month's backfills):
+
+  wed, fri  Wednesday / Friday 16:00 UTC before each game (the latest one at least OPEN_LEAD
+            before kickoff and after that game's Monday open): what the board sees mid-week.
+            One sport-wide call each, like open.
+  dopen, dclose  Per-game calls (historical event odds) at the open and close moments for the
+            markets the bulk endpoint lacks: team totals, first-half and first-quarter lines and
+            alternate spreads and totals (DERIV_MARKETS). Cost 10 x markets returned per game,
+            plus 1 for the events list of each moment. Saved one file per moment, as above.
+
 `plan` lists the snapshots and `estimate` their cost before anything is spent.
 
 Saved as data/market/history/<league>/<season>/<kind>_<YYYYMMDDTHHMM>.csv (the requested
@@ -44,6 +54,11 @@ OPEN_HOUR = 12                                   # Monday, UTC
 OPEN_LEAD = pd.Timedelta(hours=6)                # the open snapshot is at least this long before kickoff
 CLOSE_BEFORE = pd.Timedelta(minutes=10)
 CLOSE_WINDOW = {"nfl": 30, "cfb": 120}           # minutes; see the module docstring
+MIDWEEK = {"wed": 2, "fri": 4}                    # weekday (Mon = 0) of the 16:00 UTC mid-week snapshots
+MIDWEEK_HOUR = 16
+EVENT_KINDS = {"dopen": "open", "dclose": "close"}   # per-game kinds and the moment they share
+DERIV_MARKETS = ["team_totals", "spreads_h1", "totals_h1", "h2h_h1", "spreads_q1", "totals_q1",
+                 "alternate_spreads", "alternate_totals"]
 FIRST_SEASON = 2020                              # the historical game odds start in June 2020
 
 
@@ -66,6 +81,17 @@ def open_time(kickoff: pd.Timestamp) -> pd.Timestamp:
     return t if t <= k - OPEN_LEAD else t - pd.Timedelta(days=7)
 
 
+def midweek_time(kickoff: pd.Timestamp, weekday: int) -> pd.Timestamp | None:
+    """The latest `weekday` MIDWEEK_HOUR:00 UTC at least OPEN_LEAD before kickoff, if it falls
+    after the game's Monday open (a Thursday game has no Friday snapshot that week)."""
+    k = pd.Timestamp(kickoff).tz_convert("UTC")
+    t = (k - OPEN_LEAD).normalize()
+    t = t - pd.Timedelta(days=(t.weekday() - weekday) % 7) + pd.Timedelta(hours=MIDWEEK_HOUR)
+    if t > k - OPEN_LEAD:
+        t -= pd.Timedelta(days=7)
+    return t if t > open_time(k) else None
+
+
 def close_times(kickoffs, window_min: int) -> list[pd.Timestamp]:
     """One close per cluster of kickoffs within `window_min` minutes of the cluster's first."""
     k = sorted(pd.to_datetime(pd.Series(list(kickoffs)), utc=True).dropna().unique())
@@ -86,6 +112,13 @@ def plan(games: pd.DataFrame, league: str, window_min: int | None = None, kinds=
         rows += [("open", t) for t in sorted({open_time(k) for k in games["kickoff"]})]
     if "close" in kinds:
         rows += [("close", t) for t in close_times(games["kickoff"], window_min or CLOSE_WINDOW[league])]
+    for kind, wd in MIDWEEK.items():
+        if kind in kinds:
+            rows += [(kind, t) for t in sorted({midweek_time(k, wd) for k in games["kickoff"]} - {None})]
+    if "dopen" in kinds:
+        rows += [("dopen", t) for t in sorted({open_time(k) for k in games["kickoff"]})]
+    if "dclose" in kinds:
+        rows += [("dclose", t) for t in close_times(games["kickoff"], window_min or CLOSE_WINDOW[league])]
     p = pd.DataFrame(rows, columns=["kind", "at"])
     return p.sort_values(["at", "kind"]).reset_index(drop=True)
 
@@ -118,10 +151,22 @@ def target(d, kind: str, at: pd.Timestamp, todo: list[str]):
 
 def estimate(league: str, season: int, markets=MARKETS, window_min: int | None = None, kinds=("open", "close")) -> dict:
     """Snapshots still to fetch and their worst-case cost (every market returned)."""
-    p = plan(schedule(league, season), league, window_min, kinds)
+    g = schedule(league, season)
+    p = plan(g, league, window_min, kinds)
     d = HIST / league / str(season)
     miss = [missing_markets(d, r.kind, r.at, markets) for r in p.itertuples()]
     todo = p[[bool(m) for m in miss]]
+    if any(k in EVENT_KINDS for k in kinds):      # per-game moments: 10 x markets per game covered, plus the events list
+        ko = pd.to_datetime(g["kickoff"], utc=True)
+        def games_at(kind, at):
+            at = pd.Timestamp(at)
+            lo, hi = ((at + OPEN_LEAD, at + pd.Timedelta(days=7)) if EVENT_KINDS[kind] == "open" else
+                      (at, at + CLOSE_BEFORE + pd.Timedelta(minutes=window_min or CLOSE_WINDOW[league])))
+            return int(((ko >= lo) & (ko <= hi)).sum())
+        cred = sum((10 * len(m) * games_at(r.kind, r.at) + 1) if r.kind in EVENT_KINDS else 10 * len(m)
+                   for r, m in zip(p.itertuples(), miss) if m)
+        return {"league": league, "season": season, "snapshots": int(len(p)), "to_fetch": int(len(todo)),
+                "kinds": {k: int((todo.kind == k).sum()) for k in kinds}, "credits": int(cred)}
     return {"league": league, "season": season, "snapshots": int(len(p)), "to_fetch": int(len(todo)),
             "open": int((todo.kind == "open").sum()), "close": int((todo.kind == "close").sum()),
             "credits_per_snapshot": 10 * len(markets), "credits": int(10 * sum(len(m) for m in miss))}
@@ -158,6 +203,17 @@ def run(client, league: str, season: int, max_credits: int, markets=MARKETS, boo
         if spent + per > max_credits:
             say(f"  stopping: {spent} credits spent, cap {max_credits}")
             return {"spent": spent, "snapshots": fetched, "skipped": skipped, "complete": False}
+        if r.kind in EVENT_KINDS:
+            got = _event_moment(client, league, r.kind, r.at, list(todo), list(books), window_min, max_credits - spent, say)
+            if got is None:
+                return {"spent": spent, "snapshots": fetched, "skipped": skipped, "complete": False}
+            rows, cost = got
+            spent += cost
+            _write(path, rows)
+            fetched += 1
+            say(f"  {r.kind} {_iso(r.at)}: {rows['event_id'].nunique() if len(rows) else 0} games, {len(rows)} prices, "
+                f"{cost} credits (total {spent}, left {client.remaining})")
+            continue
         try:
             body = client.historical_sport_odds(M.SPORTS[league], list(todo), _iso(r.at), list(books))
         except oddsapi.BudgetError as e:
@@ -188,6 +244,57 @@ def run(client, league: str, season: int, max_credits: int, markets=MARKETS, boo
     if skipped:
         say(f"  {skipped} snapshot(s) skipped (see above)")
     return {"spent": spent, "snapshots": fetched, "skipped": skipped, "complete": True}
+
+
+def _event_moment(client, league, kind, at, markets, books, window_min, budget, say):
+    """Per-game odds at one moment for the games it covers: an open covers the week's games
+    (kickoff from OPEN_LEAD after the open to the next Monday); a close covers the cluster of
+    kickoffs starting at it. Returns (rows, credits) or None when the budget would run out."""
+    at = pd.Timestamp(at)
+    if EVENT_KINDS[kind] == "open":
+        lo, hi = at + OPEN_LEAD, at + pd.Timedelta(days=7)
+    else:
+        lo, hi = at, at + CLOSE_BEFORE + pd.Timedelta(minutes=window_min or CLOSE_WINDOW[league])
+    spent = 0
+    evs = client.historical_events(_iso(at), _iso(lo), _iso(hi), sport=M.SPORTS[league])
+    spent += client.last_cost or 0
+    parts = []
+    for e in evs:
+        if spent + 10 * len(markets) > budget:
+            say(f"  stopping inside {kind} {_iso(at)}: budget")
+            return None
+        try:
+            ev = client.historical_event_odds(e["id"], markets, _iso(at), books, sport=M.SPORTS[league])
+        except oddsapi.BudgetError as ex:
+            say(f"  {ex}")
+            return None
+        except oddsapi.ApiError as ex:
+            say(f"  {kind} {_iso(at)} {e.get('home_team')}: {ex}; skipped")
+            continue
+        spent += client.last_cost or 0
+        if ev:
+            parts.append(M.flatten([ev], league, ev.get("_snapshot") or _iso(at)))
+    rows = pd.concat(parts, ignore_index=True) if parts else None
+    return rows, spent
+
+
+def load_kinds(league: str, season: int, kinds=("wed", "fri", "dopen", "dclose")) -> pd.DataFrame:
+    """Like load, for the snapshot kinds added Nov 29, 2026 (load itself keeps open and close only)."""
+    d = HIST / league / str(season)
+    parts = []
+    for f in sorted(d.glob("*_*.csv")):
+        kind, stamp = f.stem.split("_", 1)
+        if kind not in kinds:
+            continue
+        x = pd.read_csv(f)
+        if len(x):
+            parts.append(x.assign(kind=kind, requested=pd.to_datetime(stamp.split("_", 1)[0], format="%Y%m%dT%H%M", utc=True)))
+    if not parts:
+        return pd.DataFrame(columns=M.COLS + ["kind", "requested"])
+    x = pd.concat(parts, ignore_index=True)
+    snap = pd.to_datetime(x["snapshot"], utc=True, errors="coerce")
+    start = pd.to_datetime(x["commence"], utc=True, errors="coerce")
+    return x[start > snap].reset_index(drop=True)
 
 
 def load(league: str, season: int) -> pd.DataFrame:
