@@ -7,8 +7,8 @@
 <title>Parlays · Weekly Gridiron Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Big+Shoulders+Display:wght@700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261128">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@600;700&family=Big+Shoulders+Display:wght@700;800&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261129">
 <style>
 :root {
   /* One site (Nov 26, 2026): dark, with the dashboards' graphite and Archivo. */
@@ -88,10 +88,84 @@ th { font-size: 12px; text-transform: uppercase; color: var(--ink-2); letter-spa
 @media screen and (max-width: 760px) {
   select, input:not([type=checkbox]):not([type=radio]), button.btn, .tabs button { min-height: 44px; }
 }
+/* The +EDGE look (Nov 30, 2026; "Picks" mockup approved by Ryan). Screen only: the tabs as chips, the
+   finder's main filters as chips (they set the same controls), the rest behind "More filters", and
+   each parlay as a card with True prob, Fair odds, the price against what it needs, and EV per $1.
+   The new pieces are .eg-only (never printed); print is as before. */
+.eg-only { display: none; }
+@media screen {
+  html.edge-look { --page: #0a0f1e; --surface: #111830; --raised: #1a2340; --ink: #f4f5f7; --ink-2: #9ba3b8; --ink-3: #9ba3b8; --rule: #28324f; --link: #f4f5f7; --good: #81f393; --bad: #ff6b6b; --warn: #f2b45a; }
+  html.edge-look body { background: #0a0f1e; }
+  html.edge-look .eg-only { display: revert; }
+  html.edge-look div.eg-only, html.edge-look .eg-qf, html.edge-look .eg-pl { display: grid; }
+  html.edge-look .tabs { border-bottom: 0; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  html.edge-look .tabs::-webkit-scrollbar { display: none; }
+  html.edge-look .tabs button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid #28324f; border-radius: 999px; background: #1a2340; color: var(--ink); margin: 0; font-weight: 600; white-space: nowrap; }
+  html.edge-look .tabs button[aria-selected="true"] { background: #81f393; border-color: #81f393; color: #0a0f1e; }
+  html.edge-look .panel, html.edge-look .card { border-radius: 16px; border-color: #28324f; }
+  html.edge-look .card.pos, html.edge-look .card.neg { border-left-width: 1px; }
+  html.edge-look .card.neg { border-color: rgba(255,107,107,.45); }
+  html.edge-look input, html.edge-look select { border-radius: 10px; border-color: #28324f; background: #0a0f1e; }
+  html.edge-look .btn { border-radius: 999px; background: #81f393; color: #0a0f1e; }
+  html.edge-look .btn.ghost { background: #1a2340; color: var(--ink); border: 1px solid #28324f; }
+  html.edge-look .tag { border-radius: 999px; }
+  html.edge-look .tag.good, html.edge-look .tag.good { background: rgba(129,243,147,.14); color: #81f393; }
+  html.edge-look #finder .panel:not(.eg-more) .form > .eg-fold { display: none !important; }
+  html.edge-look .eg-mirror { display: none !important; }
+  .eg-qf { gap: 14px; margin-bottom: 14px; }
+  .eg-qrow { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; }
+  .eg-q { display: grid; gap: 6px; }
+  .eg-q > span { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .eg-seg { display: flex; width: max-content; max-width: 100%; overflow-x: auto; background: #0a0f1e; border: 1px solid #28324f; border-radius: 999px; padding: 3px; gap: 2px; }
+  .eg-seg button { flex: none; min-height: 36px; padding: 0 14px; border: 0; background: none; border-radius: 999px; color: var(--ink-2); font: 600 14px var(--sans); cursor: pointer; white-space: nowrap; }
+  .eg-seg button[aria-pressed="true"] { background: #1a2340; color: var(--ink); box-shadow: inset 0 0 0 1px #28324f; }
+  .eg-legs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .eg-legs button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #28324f; background: #0a0f1e; color: var(--ink-2); font: 700 14px var(--sans); cursor: pointer; }
+  .eg-legs button[aria-pressed="true"] { background: #81f393; color: #0a0f1e; border-color: #81f393; }
+  .eg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .eg-chips button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #28324f; background: #0a0f1e; color: var(--ink-2); font: 600 13.5px var(--sans); cursor: pointer; }
+  .eg-chips button[aria-pressed="true"] { border-color: rgba(129,243,147,.5); color: #81f393; background: rgba(129,243,147,.08); }
+  .eg-morebtn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #28324f; background: #1a2340; color: var(--ink); font: 600 14px var(--sans); cursor: pointer; }
+  .eg-morebtn small { color: var(--ink-2); font-weight: 500; }
+  html.edge-look #results.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); align-items: start; }
+  html.edge-look #results .card { padding: 0; overflow: hidden; }
+  html.edge-look #results .card > h3 { padding: 14px 16px 0; margin: 0 0 10px; align-items: center; }
+  html.edge-look #results .card > .stats { display: none; }
+  html.edge-look #results .card .legs { border-top: 1px solid #28324f; }
+  html.edge-look #results .card .legs li { grid-template-columns: minmax(0, 1fr) auto auto auto; padding: 10px 16px; row-gap: 6px; }
+  html.edge-look #results .card > .note { padding: 10px 16px 14px; margin: 0; border-top: 1px solid #28324f; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .eg-pl { gap: 12px; padding: 0 16px 14px; }
+  .eg-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .eg-nums div { background: #0a0f1e; border: 1px solid #28324f; border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .eg-nums span { display: block; font-size: 12px; color: var(--ink-2); }
+  .eg-nums b { display: block; font: 700 22px/1.15 "Archivo Narrow", "Arial Narrow", var(--sans); }
+  .eg-nums small { font-size: 12px; color: var(--ink-2); }
+  .eg-trk { position: relative; height: 36px; margin: 4px 12px 0; }
+  .eg-trk .ln { position: absolute; left: -12px; right: -12px; top: 12px; height: 4px; border-radius: 4px; background: #28324f; }
+  .eg-trk .sp { position: absolute; top: 12px; height: 4px; border-radius: 4px; }
+  .eg-trk .mk { position: absolute; top: 6px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; background: var(--ink-2); }
+  .eg-trk .dot { position: absolute; top: 6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2px solid #111830; }
+  .eg-trk .lb { position: absolute; top: 24px; transform: translateX(-50%); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+  .eg-trk .lb.hi { top: -10px; font-weight: 700; }
+  .eg-bar { grid-column: 1 / -1; position: relative; height: 6px; border-radius: 99px; background: #28324f; }
+  .eg-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: #81f393; }
+  .eg-bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
+  .eg-slip { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px -22px -64px; padding: 12px 22px;
+    background: color-mix(in srgb, #1a2340 94%, transparent); backdrop-filter: blur(8px); border-top: 1px solid #28324f; }
+  html.edge-look div.eg-slip { display: flex; }
+  html.edge-look div.eg-slip[hidden] { display: none; }
+  .eg-slip b { font-size: 14px; } .eg-slip small { display: block; color: var(--ink-2); font-size: 13px; }
+}
+@media screen and (max-width: 760px) {
+  .eg-morebtn small { display: none; }
+  .eg-slip { margin: 16px -16px -48px; padding: 12px 16px; }
+  html.edge-look .legs li { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  html.edge-look .legs li > span:first-child { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <div class="wrap" role="main">
   <div class="wgb-title">
     <div>
@@ -577,7 +651,7 @@ function legRow(l, pr) {
   return `<li><span>${esc(l.lab)} ${legTags(l, pr)}<span class="gm">${esc(gameLabel(l))}</span></span>
     <span class="num" title="Chance this leg wins">${pct(l.w)}${l.h ? ` <span class="muted">(push ${pct(l.h, 0)})</span>` : ""}</span>
     <span class="num" title="Price${pr && pr.book ? " at " + pr.book.toUpperCase() : ""}">${pr ? (pr.est ? "~" : "") + fmtA(pr.a) + (pr.book ? ` <span class="muted">${pr.book.toUpperCase()}</span>` : "") : "—"}</span>
-    <span class="num ${ev == null ? "" : ev >= 0 ? "good" : "bad"}" title="Value of this leg alone">${ev == null ? "" : sgn(ev)}</span></li>`;
+    <span class="num ${ev == null ? "" : ev >= 0 ? "good" : "bad"}" title="Value of this leg alone">${ev == null ? "" : sgn(ev)}</span>${egLegBar(l, pr)}</li>`;
 }
 function card(x, o, n) {
   const r = x.r, units = stakeUnits(r, o.boost, o.maxBet), neg = r.ev <= 0;
@@ -587,13 +661,87 @@ function card(x, o, n) {
   if (r.sameGame) flags.push(`<span class="tag">same game${r.known ? "" : ": some correlations unknown"}</span>`);
   if (r.est) flags.push(`<span class="tag warn">uses estimated prices</span>`);
   if (neg) flags.push(`<span class="tag bad">negative value</span>`);
-  return `<div class="card ${neg ? "neg" : "pos"}"><h3><span>#${n} · ${x.legs.length} legs</span>${flags.join("")}</h3>
+  return `<div class="card ${neg ? "neg" : "pos"}"><h3><span>#${n} · ${x.legs.length} legs</span>${flags.join("")}${egEvTag(r)}</h3>${egCardTop(r, o, units)}
     <div class="stats"><span>Chance <b>${pct(r.P)}</b></span><span>Price <b>${priceTxt}</b></span>
     ${o.boost ? `<span>Boosted <b>${fmtA(amer(1 + (r.D - 1) * (1 + o.boost)))}</b></span>` : ""}
     <span>Value <b class="${neg ? "bad" : "good"}">${sgn(r.ev)}</b></span><span>Needs <b>${fmtA(amer(r.need))}</b>${o.boost ? " before the boost" : ""}</span>
     <span>Fair <b>${fmtA(amer(r.fair))}</b></span><span>Stake <b>${units ? units + " u ($" + (units * UNIT).toFixed(0) + ")" : "0 u"}</b></span></div>
     <ul class="legs">${x.legs.map((l, i) => legRow(l, x.prices[i])).join("")}</ul>
     <p class="note"><button class="btn small ghost" data-load='${JSON.stringify(x.legs.map(l => l.lg + ":" + l.i))}'>Open in the builder</button></p></div>`;
+}
+// ---------------------------------------------------------------- the +EDGE look (Nov 30, 2026)
+// Screen only (.eg-only is never printed). The cards' numbers are the ones in their stats line:
+// True prob is the chance, EV per $1 is the value, and the track sets the price against Needs.
+const EG = document.documentElement.classList.contains("edge-look");
+// printing takes the look off, so the printed page is as before
+window.addEventListener("beforeprint", () => document.documentElement.classList.remove("edge-look"));
+window.addEventListener("afterprint", () => { if (EG) document.documentElement.classList.add("edge-look"); });
+const egMoney = x => (x >= 0 ? "+$" : "−$") + Math.abs(x).toFixed(2);
+function egEvTag(r) { return EG ? `<span class="tag eg-only ${r.ev > 0 ? "good" : "bad"}" title="Expected return on each $1 at the book's price">EV per $1 ${egMoney(r.ev)}</span>` : ""; }
+function egLegBar(l, pr) {
+  if (!EG) return "";
+  const p = l.w, imp = pr && pr.d ? 1 / pr.d : null;
+  return `<span class="eg-bar eg-only" aria-hidden="true"><i style="width:${(100 * p).toFixed(1)}%"></i>${imp ? `<b style="left:${(100 * imp).toFixed(1)}%" title="The price's chance"></b>` : ""}</span>`;
+}
+function egCardTop(r, o, units) {
+  if (!EG) return "";
+  const bookName = r.sameGame ? "Same-game est." : o.book === "best" ? "Best price" : o.book === "dk" ? "DraftKings" : "FanDuel";
+  const price = amer(r.D), need = amer(r.need), fair = amer(r.fair);
+  const boosted = o.boost ? amer(1 + (r.D - 1) * (1 + o.boost)) : null;
+  // the track runs on decimal odds: Needs (break-even at the book) against the book's price
+  const lo = Math.min(r.D, r.need) * 0.9, hi = Math.max(r.D, r.need) * 1.1, X = d => (100 * (d - lo) / (hi - lo)).toFixed(1) + "%";
+  const good = r.D >= r.need, col = good ? "#81f393" : "#ff6b6b";
+  const a = Math.min(r.D, r.need), b = Math.max(r.D, r.need);
+  return `<div class="eg-pl eg-only">
+<div class="eg-nums"><div><span>True prob</span><b>${pct(r.P)}</b></div><div><span>Fair odds</span><b>${fmtA(fair)}</b></div><div><span>${bookName}</span><b style="color:${col}">${r.sameGame ? "~" : ""}${fmtA(price)}</b>${boosted != null ? `<small>Boosted ${fmtA(boosted)}</small>` : ""}</div></div>
+<div class="eg-trk" aria-label="The price against what it needs to break even"><span class="ln"></span><span class="sp" style="left:${X(a)};width:calc(${X(b)} - ${X(a)});background:${good ? "rgba(129,243,147,.6)" : "rgba(255,107,107,.6)"}"></span>
+<span class="mk" style="left:${X(r.need)}"></span><span class="lb" style="left:${X(r.need)}">Needs ${fmtA(need)}${o.boost ? " before the boost" : ""}</span>
+<span class="dot" style="left:${X(r.D)};background:${col}"></span><span class="lb hi" style="left:${X(r.D)};color:${col}">${fmtA(price)}</span></div>
+<small class="muted">Stake ${units ? units + " u ($" + (units * UNIT).toFixed(0) + ")" : "0 u"}</small></div>`;
+}
+// the finder's main filters as chips; each one sets the same control the form already has
+const EG_Q = [
+  ["League", "seg", "#f-league", [["both", "Both"], ["nfl", "NFL"], ["cfb", "College"]]],
+  ["Legs", "legs", "#f-legs", [2, 3, 4, 5, 6, 7, 8].map(n => [String(n), String(n)])],
+  ["Book", "seg", "#f-book", [["dk", "DraftKings"], ["fd", "FanDuel"], ["best", "Best of the two"]]],
+  ["Rank by", "seg", "#f-rank", [["value", "EV per $1"], ["hit", "True prob"]]],
+];
+const EG_CHK = [["#m-spread", "Spreads"], ["#m-total", "Totals"], ["#m-ml", "Moneylines"], ["#m-prop", "Player props"], ["#f-untested", "College props the books don't post"], ["#f-fair", "Legs with no book price"]];
+function egSync() {
+  if (!EG) return;
+  document.querySelectorAll("[data-egq]").forEach(g => { const v = $(g.dataset.egq).value; g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); });
+  document.querySelectorAll("[data-egc]").forEach(b => b.setAttribute("aria-pressed", String($(b.dataset.egc).checked)));
+  const lq = document.querySelector('[data-egq="#f-legs"]'); if (lq) lq.parentElement.hidden = $("#lab-legs").hidden;
+  const slip = $("#eg-slip");
+  if (slip) { slip.hidden = !SLIP.length || $("#finder").hidden; slip.querySelector("b").textContent = `Your slip: ${SLIP.length} ${SLIP.length === 1 ? "leg" : "legs"}`; }
+}
+function egSetup() {
+  if (!EG) return;
+  const panel = $("#finder .panel"), form = panel.querySelector(".form");
+  const q = document.createElement("div");
+  q.className = "eg-qf eg-only";
+  q.innerHTML = `<div class="eg-qrow">${EG_Q.map(([lab, kind, sel, opts]) => `<div class="eg-q"><span>${lab}</span><div class="${kind === "legs" ? "eg-legs" : "eg-seg"}" role="group" aria-label="${lab}" data-egq="${sel}">${opts.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("")}</div></div>`).join("")}</div>
+<div class="eg-q"><span>Legs from</span><div class="eg-chips">${EG_CHK.map(([sel, t]) => `<button type="button" data-egc="${sel}">${t}</button>`).join("")}</div></div>
+<button type="button" class="eg-morebtn" aria-expanded="false">More filters <small>which week, one game, same game, minimum odds and chance</small></button>`;
+  panel.insertBefore(q, form);
+  // the mirrored controls hide on screen; the rest fold behind "More filters" (boost settings stay out)
+  EG_Q.forEach(([, , sel]) => $(sel).closest("label").classList.add("eg-mirror"));
+  EG_CHK.forEach(([sel]) => $(sel).closest("label").classList.add("eg-mirror"));
+  form.querySelectorAll(":scope > label:not(.eg-mirror):not(.boost-only)").forEach(l => l.classList.add("eg-fold"));
+  q.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("eg-morebtn")) { const open = !panel.classList.contains("eg-more"); panel.classList.toggle("eg-more", open); b.setAttribute("aria-expanded", String(open)); return; }
+    const g = b.closest("[data-egq]");
+    if (g) { const el = $(g.dataset.egq); el.value = b.dataset.v; el.dispatchEvent(new Event("change", { bubbles: true })); }
+    else if (b.dataset.egc) { const el = $(b.dataset.egc); el.checked = !el.checked; el.dispatchEvent(new Event("change", { bubbles: true })); }
+    egSync();
+  });
+  form.addEventListener("change", egSync);
+  const slip = document.createElement("div");
+  slip.id = "eg-slip"; slip.className = "eg-slip eg-only"; slip.hidden = true;
+  slip.innerHTML = `<div><b></b><small>Open it to price the slip at your book</small></div><button type="button" class="btn" data-tab="build">Open slip</button>`;
+  document.querySelector(".wrap").appendChild(slip);
+  egSync();
 }
 function runFinder() {
   const mode = $("#tab-mode").value, o = readForm(mode);
@@ -624,6 +772,7 @@ function drawSearch() {
     (hits.length === 150 ? `<p class="muted">First 150 shown; add words to narrow it.</p>` : "");
 }
 function drawSlip() {
+  egSync();
   const book = $("#s-book").value, boost = Math.max(0, +$("#s-boost").value || 0) / 100, stake = +$("#s-stake").value || 0;
   if (!SLIP.length) { $("#slip").innerHTML = `<p class="muted">Add legs from the search above, or open a parlay from the finders.</p>`; $("#slip-out").innerHTML = ""; return; }
   const prices = SLIP.map(l => legPrice(l, book) || estPrice(l));
@@ -685,6 +834,8 @@ function setTab(t) {
   $("#results").innerHTML = ""; $("#finder-note").textContent = "";
   if (t === "boost") { $("#f-rank").value = "value"; $("#f-fair").checked = false; }
   history.replaceState(null, "", "#" + t);
+  if (t === "build") drawSlip();
+  egSync();
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) return setTab(t.dataset.tab);
@@ -698,6 +849,7 @@ $("#go").addEventListener("click", runFinder);
 $("#s-clear").addEventListener("click", () => { SLIP = []; drawSlip(); });
 
 const hidden = document.createElement("input"); hidden.type = "hidden"; hidden.id = "tab-mode"; hidden.value = "suggest"; document.body.appendChild(hidden);
+egSetup();
 
 Promise.all(["nfl", "cfb"].map(lg => fetch(`parlays/${lg}.json`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)))
   .then(([nfl, cfb]) => {
