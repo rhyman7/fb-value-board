@@ -76,10 +76,61 @@
 @media screen {
   p.cap, code, .new, p.small { font-size: 13px !important; }
 }
+/* ---- The +EDGE look (Nov 30, 2026; Learn mockup approved by Ryan). Screen only: the navy palette,
+   the cover as tiles, the contents as chapter cards grouped by topic (built from the contents list
+   and the chapter headings), and the earlier editions' notes folded. The contents list, every box
+   and every word stay in the page; print and the PDF never see any of this. */
+.mx-screen { display: none; }
+@media screen {
+  html.edge-look { background: #0a0f1e; }
+  html.edge-look body { background: #0a0f1e; color: #f4f5f7; }
+  html.edge-look h2 { border-bottom-color: #28324f; }
+  html.edge-look a { color: #f4f5f7; }
+  html.edge-look .cover .sub, html.edge-look .cover .meta, html.edge-look .cap, html.edge-look .small { color: #9ba3b8; }
+  html.edge-look .shot { border-color: #28324f; border-radius: 12px; }
+  html.edge-look th, html.edge-look td { border-bottom-color: #28324f; }
+  html.edge-look th, html.edge-look code { background: #1a2340; }
+  html.edge-look .box { border-radius: 12px; }
+  html.edge-look .box.green { background: #111830; border: 1px solid #28324f; border-left: 4px solid #81f393; }
+  html.edge-look .new { color: #0a0f1e; background: #81f393; border-radius: 999px; padding: 0 7px; }
+  html.edge-look .page > .mx-screen, html.edge-look .page > .mx-fold { max-width: none; }
+  html.edge-look .mx-screen { display: grid; }
+  html.edge-look .cover .meta { margin-top: 16px; font-size: 13.5px; }
+  html.edge-look .mx-toc-list { display: none; }
+  .mx-tiles { gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0 0; }
+  @media (max-width: 600px) { .mx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mx-ch { min-height: 52px; } }
+  .mx-tile { display: grid; align-content: start; gap: 2px; padding: 12px 14px; background: #111830; border: 1px solid #28324f; border-radius: 16px; color: #f4f5f7; text-decoration: none; }
+  .mx-tile span { font-size: 13px; color: #9ba3b8; }
+  .mx-tile b { font: 700 26px/1.15 "Archivo Narrow", "Arial Narrow", "Archivo", sans-serif; }
+  .mx-tile small { font-size: 13px; color: #9ba3b8; }
+  a.mx-tile:hover { border-color: #3a4569; }
+  .mx-chapters { gap: 18px; margin: 4px 0 20px; }
+  .mx-chapters h3 { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9ba3b8; }
+  .mx-cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .mx-ch { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 10px 14px; background: #111830; border: 1px solid #28324f;
+    border-radius: 16px; color: #f4f5f7; text-decoration: none; font-size: 14.5px; font-weight: 650; line-height: 1.35; }
+  .mx-ch:hover { border-color: #3a4569; }
+  .mx-ch i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #1a2340; font: 700 13px "Archivo Narrow", "Archivo", sans-serif; font-style: normal; }
+  .mx-ch .new { margin: 0; }
+  .mx-fold { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; width: 100%; min-height: 56px; padding: 10px 16px; margin: 0 0 12px; text-align: left; cursor: pointer;
+    background: #111830; border: 1px solid #28324f; border-radius: 16px; color: #f4f5f7; font: inherit; align-items: center; }
+  .mx-fold span { font-weight: 700; font-size: 15px; }
+  .mx-fold small { grid-row: 2; font-size: 13px; color: #9ba3b8; }
+  .mx-fold::after { content: ""; grid-row: 1 / 3; grid-column: 2; width: 8px; height: 8px; margin: 0 6px; border-right: 2px solid #9ba3b8; border-bottom: 2px solid #9ba3b8; transform: rotate(45deg); }
+  .mx-fold[aria-expanded="true"]::after { transform: rotate(-135deg); }
+  html.edge-look .mx-shut { display: none !important; }
+  html:not(.edge-look) .mx-fold { display: none; }
+  html.edge-look h2[id] { scroll-margin-top: 12px; }
+}
+@media print {
+  .mx-screen, .mx-fold { display: none !important; }
+  html.edge-look, html.edge-look body { background: none !important; color-scheme: normal; }
+}
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<!-- data-look="edge": the +EDGE look on screen (Learn mockup approved by Ryan Nov 30, 2026) -->
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <div class="page" role="main">
 
 <div class="cover">
@@ -95,7 +146,8 @@
 
 <div class="pb"></div>
 <h2>Contents</h2>
-<ol class="toc">
+<div class="mx-screen mx-chapters" id="mx-chapters"></div>
+<ol class="toc mx-toc-list">
   <li>Read this first: how a professional thinks about this board</li>
   <li>The arithmetic: odds, vig, probability, EV, Kelly, teasers</li>
   <li>The Games page, part one: the Bet sheet</li>
@@ -716,5 +768,50 @@ Across 151 NFL bets the board is level with the close: +0.0% ± 1.1%, and 76 of 
 
 <p class="small" style="margin-top:24pt">Sixth edition, November 26, 2026 (fifth edition November 11, fourth November 4, third October 31). The screenshots are from November 26, re-shot with <code>scripts/manual_shots.py</code>. Numbers change every day; the explanations do not. For research and entertainment; nothing here is betting advice.</p>
 </div>
+<script>
+// The +EDGE look on screen (see the note at the end of the <style>): tiles under the cover, the
+// contents as grouped chapter cards that link to each chapter, and the earlier editions folded.
+(function () {
+  "use strict";
+  if (!document.documentElement.classList.contains("edge-look")) return;
+  const page = document.querySelector(".page");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // the chapters: every heading that starts with its number gets an id to link to
+  const heads = [...page.querySelectorAll("h2")].map(h => { const m = /^(\d+)\.\s*/.exec(h.textContent); if (!m) return null; h.id = h.id || "ch-" + m[1]; return { n: +m[1], h }; }).filter(Boolean);
+  const toc = [...document.querySelectorAll("ol.toc > li")];
+  const GROUPS = [["Start here", 1, 2], ["The Games page and the documents", 3, 8], ["Matchups, players and props", 9, 13], ["Records and the other pages", 14, 16], ["Behind the scenes and the long view", 17, Infinity]];
+  const card = c => { const li = toc[c.n - 1]; const isNew = li && li.querySelector(".new");
+    const name = li ? li.cloneNode(true) : null; if (name) name.querySelectorAll(".new").forEach(x => x.remove());
+    return `<a class="mx-ch" href="#${c.h.id}"><i>${c.n}</i><span>${esc(name ? name.textContent.trim() : c.h.textContent.replace(/^\d+\.\s*/, ""))}</span>${isNew ? '<span class="new">New</span>' : ""}</a>`; };
+  const host = document.getElementById("mx-chapters");
+  host.innerHTML = GROUPS.map(([label, a, b]) => { const cs = heads.filter(c => c.n >= a && c.n <= b); return cs.length ? `<div><h3>${label}</h3><div class="mx-cards">${cs.map(card).join("")}</div></div>` : ""; }).join("");
+  const contents = [...page.querySelectorAll("h2")].find(h => h.textContent.trim() === "Contents");
+  if (contents) contents.textContent = "Chapters";   // on screen only; print keeps "Contents" (restored before printing)
+  addEventListener("beforeprint", () => { if (contents) contents.textContent = "Contents"; });
+  addEventListener("afterprint", () => { if (contents) contents.textContent = "Chapters"; });
+  // tiles under the cover, from the page's own words
+  const meta = document.querySelector(".cover .meta"), boxes = [...page.querySelectorAll(".box.green")];
+  const ed = meta && /^(\w+) edition, (\w+), (\w+ \d+, \d{4})/.exec(meta.textContent.trim());
+  const shots = boxes[0] && /All (\d+) screenshots were re-shot on (\w+ \d+)/.exec(boxes[0].textContent);
+  const nNew = toc.filter(li => li.querySelector(".new")).length;
+  const tiles = [];
+  if (ed) tiles.push(`<div class="mx-tile"><span>Edition</span><b>${esc(ed[1])}</b><small>${esc(ed[2])}, ${esc(ed[3])}</small></div>`);
+  tiles.push(`<a class="mx-tile" href="#mx-chapters"><span>Chapters</span><b>${heads.length}</b><small>${nNew} marked new</small></a>`);
+  if (shots) tiles.push(`<div class="mx-tile"><span>Screenshots</span><b>${shots[1]}</b><small>all re-shot ${esc(shots[2].replace(/^(\w{3})\w*/, "$1"))}</small></div>`);
+  tiles.push(`<a class="mx-tile" href="Value_Boards_Manual.pdf"><span>Also as</span><b>PDF</b><small>the same text, for print</small></a>`);
+  const tl = document.createElement("div"); tl.className = "mx-screen mx-tiles"; tl.innerHTML = tiles.join("");
+  document.querySelector(".cover").append(tl);
+  // the earlier editions' notes fold behind one header
+  const old = boxes.slice(1);
+  if (old.length) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "mx-fold"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML = `<span>Earlier editions</span><small>What was new in each of the ${old.length} earlier notes, kept as written</small>`;
+    old[0].before(b);
+    const set = o => { b.setAttribute("aria-expanded", String(o)); old.forEach(x => x.classList.toggle("mx-shut", !o)); };
+    b.addEventListener("click", () => set(b.getAttribute("aria-expanded") !== "true"));
+    set(false);
+  }
+})();
+</script>
 </body>
 </html>
