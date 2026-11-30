@@ -1439,8 +1439,9 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
 
 ## Landing page (`index.html`)
 
-- Titled **Weekly Value Boards**. Same layout, tokens, Archivo type and NCAA/NFL logos as
-  the Weekly Gridiron Board (rhyman7.github.io); keep it styled consistently with it.
+- Titled **Weekly Value Boards**. Same layout, tokens and Archivo type as the Weekly Gridiron
+  Board (rhyman7.github.io); keep it styled consistently with it. No league or team logos
+  (Ryan's rule; the NCAA and NFL logos were removed Nov 30, 2026).
 - A second cross-link goes to the Recommended list (`docs/recommended/`, Nov 20, 2026).
 - A cross-link under the cards goes to the Weekly Review (`review/`), and each card lists
   **Weekly Review** after Past Weeks.
@@ -1448,8 +1449,7 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
   sections above (Props included on both cards since Nov 7, 2026); if a section is added, renamed or reordered,
   update both cards. Each card's first link is its board's **Best Bets (PDF)**
   (`docs/best-bets.pdf`, `docs/cfb/best-bets.pdf`), which the Update Actions write.
-- Logos live in `img/` (copies of rhyman7.github.io's `img/ncaa.png` and `img/nfl.png`).
-- All links are relative (`docs/`, `docs/cfb/`, `img/`) so the page works at
+- All links are relative (`docs/`, `docs/cfb/`) so the page works at
   `/fb-value-board/`.
 - A URL with a hash (e.g. `/fb-value-board/#games`) forwards to the NFL board, so links
   from when the root redirected there keep working. Keep that script.
