@@ -7,7 +7,7 @@
 <link rel="icon" href="../../favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <!--PAGE-->
-<title>College value board · Weekly Gridiron Board</title>
+<title>College value board · +EDGE</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@600;700&display=swap">
 <link rel="stylesheet" href="/site.css?v=20261129">
 <style>
@@ -4282,7 +4282,7 @@ const matchups = (() => {
       host.innerHTML = `<div class="mx-actions"><a class="back-link" href="#matchups${C.tok ? "/" + C.tok : ""}">← ${C.tok ? "Week " + C.week + " matchups" : "This week's matchups"}</a>
           <button class="print-btn" id="mx-print" type="button">Print matchup</button></div>${gameBlock(gm)}`;
       $("#mx-print").addEventListener("click", () => window.print());
-      document.title = `${gm.away} at ${gm.home}, ${result(gm) ? "projected and actual" : "projected"}${C.tok ? ", week " + C.week : ""} · College value board · Weekly Gridiron Board`;
+      document.title = `${gm.away} at ${gm.home}, ${result(gm) ? "projected and actual" : "projected"}${C.tok ? ", week " + C.week : ""} · College value board · +EDGE`;
     };
     if (!tok) { C = LIVE; paint(g); return; }
     const want = "#matchups/" + tok + "/" + encodeURIComponent(g);
@@ -4360,11 +4360,11 @@ function route() {
     if (a.dataset.view === (g ? "games" : name === "matchup" ? "matchups" : name === "leans" || name === "bestbets" ? "games" : name)) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
   });
   $("#hero").hidden = name !== "games";
-  if (g) { shownGame = g; renderGame(g); document.title = g.away + " at " + g.home + " · College value board · Weekly Gridiron Board"; }
+  if (g) { shownGame = g; renderGame(g); document.title = g.away + " at " + g.home + " · College value board · +EDGE"; }
   else if (name === "matchup") { shownGame = null; }   // matchups.game sets the title
-  else if (name === "matchups") { shownGame = null; document.title = (tok ? "Past Matchups" : "This Week's Matchups") + " · College value board · Weekly Gridiron Board"; }
-  else if (name === "bestbets") { shownGame = null; document.title = "College best bets, Week " + state.week + " · Weekly Gridiron Board"; }
-  else { shownGame = null; document.title = "College value board · Weekly Gridiron Board"; }
+  else if (name === "matchups") { shownGame = null; document.title = (tok ? "Past Matchups" : "This Week's Matchups") + " · College value board · +EDGE"; }
+  else if (name === "bestbets") { shownGame = null; document.title = "College best bets, Week " + state.week + " · +EDGE"; }
+  else { shownGame = null; document.title = "College value board · +EDGE"; }
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
