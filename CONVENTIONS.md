@@ -926,6 +926,28 @@ bet sheet or its order, a stake, the generator, `data.json` or any Action.
   the Games view differs only in the field chart's size, which is drawn for the screen's column
   width (as on a game's own page).
 
+### Picks record and Parlays (Nov 30, 2026)
+
+Ryan approved the "Picks" mockup on Nov 30 ("Go"). Both pages opt in the same way (`data-look="edge"`
+on the site bar's tag). **Display only and screen only**: no number, rule, track or price changes.
+Both take `edge-look` off `<html>` on `beforeprint` and put it back on `afterprint`, so every
+printed page is as before (checked page by page against `main`).
+
+- **Picks record** (`docs/recommended/index.html`): the record view only. `reportPage()` takes the
+  look off (a week's report is a print document), and `recordPage()` puts it back. `egRecord()` adds
+  a running-total chart ($10 on every graded pick in kickoff order, a bet on two tracks once; Both,
+  NFL, College), the tracks as cards (a ring toward 100 graded picks and the track's own running
+  total) and the weeks as bars with their report and PDF; `drawOpen()` adds open picks as cards by
+  day. The tables they stand in for stay in the page as `.eg-print-only` (hidden on screen, printed).
+  The weekly report PDFs are rendered from the file, where the site bar does not load, so they are
+  never in the look.
+- **Parlays** (`site/parlays.html`, copied to `docs/parlays.html`; keep them identical): the tabs as
+  chips; League, Legs, Book, Rank by and the leg kinds as chips that set the form's own controls
+  (`egSetup()`, `egSync()`), the rest of the form behind "More filters" (boost settings always
+  show); each parlay card gets True prob, Fair odds and the price (`egCardTop()`), a track of the
+  price against Needs, "EV per $1" (the card's Value) and a True prob bar on each leg; a slip bar
+  opens the Builder. New pieces are `.eg-only` (never printed).
+
 ## Site structure
 
 - `docs/index.html` and `docs/cfb/index.html` are **generated**. Don't edit them by hand;
@@ -1278,7 +1300,8 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   changes page code; data-only commits don't start it. A red run on a pull request means don't
   merge. If a page is added, renamed or removed, or an element it checks is renamed, update
   `smoke.json` in the same change. The counts are set for the season; out of season, lower any
-  that an empty schedule would trip. `scripts/smoke.py` is the same file in rhyman7/nfl,
+  that an empty schedule would trip. A week with no bets is not a failure: the boards' bet-sheet checks also
+  accept the "Nothing to bet this week" note (`#sheet .sheet-empty`, Nov 30, 2026). `scripts/smoke.py` is the same file in rhyman7/nfl,
   rhyman7/cfb, rhyman7/fb-value-board and rhyman7.github.io: change it in all four.
   The two boards are tested as `site/template.html` and `site/cfb-template.html` with the
   current `docs/data.json` inlined, the same way the build does it, so a template change is
