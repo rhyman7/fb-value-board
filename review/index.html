@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://rhyman7.github.io/fb-value-board/review/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@500;600;700&display=swap">
 <style>
 /* Same tokens, type and landing layout as Weekly Value Boards and the Weekly Gridiron Board;
    the week strip, team blocks and game rows copy the matchup dashboards. */
@@ -238,10 +238,101 @@ td.dim { white-space: nowrap; }
 @media screen {
   .num .s, p.note, footer p, .chip, .cols span, .tag .by, .page th { font-size: 13px !important; }
 }
+
+/* The +EDGE look (Nov 30, 2026; the Results mockup Ryan approved). The page opts in with
+   data-look="edge" on the site bar's tag, which puts "edge-look" on <html>. Screen only: the script
+   takes the class off before printing, the new pieces are .eg-only and the old ones they replace on
+   screen are .eg-print-only, so print is as before. */
+.eg-only { display: none; }
+@media print { .eg-only { display: none !important; } }
+@media screen {
+  html.edge-look {
+    --bg: #0a0f1e; --panel: #111830; --panel-alt: #1a2340; --border: #28324f;
+    --text: #f4f5f7; --text-dim: #9ba3b8; --mute: #8a93a8; --accent: #81f393;
+    --good: #81f393; --neg: #ff6b6b; --good-bg: rgba(129,243,147,.14); --neg-bg: rgba(255,107,107,.14);
+    --luck: #f2b45a; --luck-bg: rgba(242,180,90,.15); --radius: 16px;
+    --narrow: "Archivo Narrow", "Arial Narrow", Archivo, sans-serif;
+  }
+  html.edge-look .eg-only { display: block; }
+  html.edge-look .eg-print-only { display: none !important; }
+  html.edge-look .tile, html.edge-look .card, html.edge-look .takeaways, html.edge-look .league { border-radius: 16px; }
+  html.edge-look .chip { border-radius: 999px; }
+  html.edge-look .weeknav a.sel { color: #0a0f1e; }
+  html.edge-look .weeknav a.wk-g::after, html.edge-look .weeknav a.wk-r::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 1px; height: 3px; border-radius: 99px; background: var(--good); }
+  html.edge-look .weeknav a.wk-r::after { background: var(--neg); }
+  html.edge-look .weeknav a.sel::after { background: #0a0f1e; }
+  /* landing: the league cards with each season's trend */
+  .eg-spark { margin: 14px 0 0; }
+  .eg-spark .h { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-dim); }
+  .eg-spark svg { display: block; width: 100%; height: 56px; margin-top: 4px; }
+  .eg-spark .mid { stroke: var(--text-dim); stroke-dasharray: 3 4; opacity: .6; }
+  .eg-spark .ln { fill: none; stroke: var(--text); stroke-width: 2; }
+  .eg-spark .w { fill: var(--good); } .eg-spark .l { fill: var(--neg); }
+  html.edge-look .league-name .eg-badge { display: inline-grid; }
+  .eg-badge { display: none; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: var(--panel-alt); border: 1px solid var(--border); color: var(--good); font: 700 16px var(--narrow); font-stretch: normal; }
+  html.edge-look .league-arrow { display: none; }
+  html.edge-look .league-main:hover { background: var(--panel-alt); }
+  html.edge-look .league-links a:hover { background: var(--panel-alt); }
+  /* a week */
+  .eg-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+  html.edge-look div.eg-tiles { display: grid; }
+  .eg-tiles .big { font-family: var(--narrow); font-stretch: normal; }
+  .eg-wl { display: flex; gap: 2px; height: 8px; border-radius: 99px; overflow: hidden; background: var(--border); margin-top: 8px; }
+  .eg-wl i { display: block; height: 100%; } .eg-wl .w { background: var(--good); } .eg-wl .l { background: var(--neg); } .eg-wl .p { background: var(--text-dim); }
+  .eg-dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .eg-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); } .eg-dots i.on { background: var(--good); }
+  .eg-cols { display: grid; gap: 22px; }
+  html.edge-look div.eg-cols { display: grid; }
+  .eg-cols > div { display: grid; gap: 18px; align-content: start; min-width: 0; }
+  .eg-notes li:nth-child(n+3) { display: none; }
+  .eg-notes.all li { display: list-item; }
+  .eg-more { margin-top: 10px; background: none; border: 0; padding: 6px 0; color: var(--good); font: 700 14px var(--font); cursor: pointer; min-height: 44px; }
+  .eg-gh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .eg-gh h3 { margin: 0; font-size: 1.35rem; font-stretch: 68%; font-weight: 800; }
+  .eg-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); }
+  .eg-seg button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--text-dim); font: 600 14px var(--font); cursor: pointer; }
+  .eg-seg button[aria-pressed="true"] { background: var(--panel-alt); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+  .eg-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--text-dim); margin: 10px 0 12px; }
+  .eg-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .eg-key i { display: inline-block; }
+  .eg-key .mo { width: 8px; height: 8px; background: var(--good); transform: rotate(45deg); }
+  .eg-key .mk { width: 3px; height: 12px; border-radius: 2px; background: var(--text); }
+  .eg-key .rs { width: 10px; height: 10px; border-radius: 50%; background: var(--luck); }
+  .eg-games { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .eg-gc { display: grid; gap: 10px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; color: var(--text); text-decoration: none; }
+  .eg-gc:hover { border-color: var(--good); }
+  .eg-gc[hidden] { display: none; }
+  .eg-gc .gt .nm { display: block; }
+  .eg-gc .gt .sc { font-family: var(--narrow); font-stretch: normal; margin-left: auto !important; }
+  .eg-nl svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .eg-nl text { font: 11px var(--font); fill: var(--text-dim); }
+  .eg-nl text.res { fill: var(--text); font-weight: 700; }
+  .eg-nl .axis { stroke: var(--border); stroke-width: 6; stroke-linecap: round; }
+  .eg-nl .tie { stroke: var(--text-dim); }
+  .eg-nl .gap { stroke: var(--good); stroke-opacity: .35; stroke-width: 6; }
+  .eg-nl .mk { fill: var(--text); } .eg-nl .mo { fill: var(--good); } .eg-nl .rs { fill: var(--luck); stroke: var(--panel); stroke-width: 2; }
+  .eg-gc .ln { font-size: 13px; color: var(--text-dim); }
+  .eg-gc .hl { display: block; margin: 0; font-size: 13.5px; }
+  .eg-gc .go { font-size: 13px; font-weight: 700; color: var(--good); }
+  .eg-sb { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 6px; align-items: end; height: 120px; margin-top: 8px; }
+  .eg-sb .bar { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 4px; align-self: stretch; }
+  .eg-sb .col { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; align-self: end; }
+  .eg-sb .col.g { background: var(--good); } .eg-sb .col.r { background: var(--neg); opacity: .85; }
+  .eg-sb small { font-size: 12px; color: var(--text-dim); }
+  .eg-sb .half { position: absolute; left: 0; right: 0; bottom: calc(20px + (100% - 20px) * .5); border-top: 1px dashed var(--text-dim); opacity: .6; }
+  .eg-vs { display: grid; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--text-dim); }
+  .eg-vs div { display: grid; grid-template-columns: 56px 1fr 40px; gap: 8px; align-items: center; }
+  .eg-vs em { display: block; height: 6px; border-radius: 99px; background: var(--text-dim); }
+  .eg-vs em.me { background: var(--good); }
+  .eg-vs b { font: 700 14px var(--narrow); color: var(--text); text-align: right; }
+  .eg-lab { font-size: 13px; color: var(--text-dim); margin-top: 12px; }
+  @media (min-width: 1000px) { html.edge-look div.eg-cols { grid-template-columns: minmax(0,1fr) 340px; align-items: start; } .eg-cols > div.eg-rail { position: sticky; top: 64px; } }
+  @media (max-width: 860px) { .eg-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+}
 </style>
 </head>
 <body class="hub">
-<script src="/site-bar.js" data-shell="2"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <div id="app"></div>
 <footer><p>Play-by-play: nflverse and cfbfastR. Predictions: the value boards' archive, frozen at kickoff.</p>
 <p>For research and entertainment. Past results do not predict future results, and nothing here is betting advice.</p></footer>
@@ -257,6 +348,12 @@ const LEAGUES = {
   cfb: { name: "CFB", tag: "College Football", when: "Mondays, once Saturday's games are in" },
 };
 const $ = s => document.querySelector(s);
+/* The +EDGE look is screen only: print the page as it was before it (Nov 30, 2026). */
+const EG = document.documentElement.classList.contains("edge-look");
+if (EG) {
+  addEventListener("beforeprint", () => document.documentElement.classList.remove("edge-look"));
+  addEventListener("afterprint", () => document.documentElement.classList.add("edge-look"));
+}
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const MINUS = "−";
 const sgn = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : x < 0 ? MINUS : "") + Math.abs(x).toFixed(d);
@@ -329,11 +426,12 @@ async function week(lg, w) {
 function weekStrip(lg, i, sel, mode) {
   const wk = w => mode ? href(lg, mode, w) : href(lg, w);
   const done = new Set(i.weeks.map(w => w.week));
+  const mark = w => { const e = i.weeks.find(x => x.week === w), a = e && e.summary && e.summary.lean_spread; return a && a[0] + a[1] ? (a[0] >= a[1] ? " wk-g" : " wk-r") : ""; };
   const last = i.weeks.length ? i.weeks[i.weeks.length - 1].week : 0;
   const top = lg === "nfl" ? 18 : 15;
   let ws = "";
   for (let w = 1; w <= top; w++) {
-    if (done.has(w)) ws += `<a class="wk${w === sel ? " sel" : ""}" href="${wk(w)}"${w === sel ? ' aria-current="page"' : ""} title="Week ${w}: reviewed">${w}</a>`;
+    if (done.has(w)) ws += `<a class="wk${w === sel ? " sel" : ""}${mark(w)}" href="${wk(w)}"${w === sel ? ' aria-current="page"' : ""} title="Week ${w}: reviewed">${w}</a>`;
     else if (w < last) ws += `<span class="wk next" title="Week ${w}: not on the board's archive">${w}</span>`;
     else if (w === last + 1) ws += `<span class="wk grading" title="Week ${w}: reviewed ${LEAGUES[lg].when}">${w}</span>`;
     else ws += `<span class="wk next" title="Week ${w}: not played yet">${w}</span>`;
@@ -363,16 +461,93 @@ function chips(g, reads) {
 }
 const byTag = by => by === "claude" ? `<span class="by claude">Written by Claude</span>` : `<span class="by draft" title="Written from the numbers by the review script; the weekly review replaces it with a full read">First draft from the numbers</span>`;
 
+/* ---------- The +EDGE look (Nov 30, 2026): screen-only pieces ---------- */
+const egRec = a => a[0] + a[1] + (a[2] || 0) || 1;
+const egWL = a => `<div class="eg-wl" aria-hidden="true"><i class="w" style="width:${100 * a[0] / egRec(a)}%"></i><i class="l" style="width:${100 * a[1] / egRec(a)}%"></i>${a[2] ? `<i class="p" style="width:${100 * a[2] / egRec(a)}%"></i>` : ""}</div>`;
+// each reviewed week's side leans won, as a line around 50%
+function egSpark(i) {
+  if (!EG || !i || !i.weeks.length) return "";
+  const ws = i.weeks.filter(x => x.summary && x.summary.lean_spread), n = ws.length;
+  if (!n) return "";
+  const w = 300, h = 56, x = k => 6 + (w - 12) * k / Math.max(1, n - 1), y = p => 6 + (h - 12) * (1 - (Math.max(.25, Math.min(.75, p)) - .25) / .5);
+  const pts = ws.map((e, k) => { const a = e.summary.lean_spread, p = a[0] / Math.max(1, a[0] + a[1]); return [x(k), y(p), p]; });
+  const tot = ws.reduce((a, e) => a.map((v, j) => v + (e.summary.lean_spread[j] || 0)), [0, 0, 0]);
+  return `<span class="eg-only eg-spark"><span class="h"><span>Side leans won, week by week</span><span>${rec(tot)} season</span></span>
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><line class="mid" x1="0" x2="${w}" y1="${y(.5)}" y2="${y(.5)}"/>
+    <path class="ln" d="${pts.map((p, k) => (k ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("")}"/>
+    ${pts.map(p => `<circle class="${p[2] >= .5 ? "w" : "l"}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2"/>`).join("")}</svg></span>`;
+}
+// the model, the market at kickoff and the result on one line: the home team's margin, left to right
+function egLine(g) {
+  const W = 340, vals = [g.model.margin, g.market.spread, g.margin, 0];
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max(4, (hi - lo) * .12); lo -= pad; hi += pad;
+  if (-lo < (hi - lo) * .3) lo = -(hi * .3 / .7);
+  if (hi < (hi - lo) * .3) hi = -lo * .3 / .7;
+  const x = v => 14 + (W - 28) * (v - lo) / (hi - lo), y = 40, m = g.model.margin, k = g.market.spread;
+  return `<div class="eg-nl"><svg viewBox="0 0 ${W} 70" role="img" aria-label="Model ${fav(g, m)}, market ${fav(g, k)}, result ${fav(g, g.margin)}">
+    <line class="axis" x1="14" x2="${W - 14}" y1="${y}" y2="${y}"/><line class="tie" x1="${x(0)}" x2="${x(0)}" y1="${y - 9}" y2="${y + 9}"/>
+    <text x="${x(0)}" y="${y + 24}" text-anchor="middle">Tie</text><text x="14" y="${y + 24}">${esc(g.away)} wins</text><text x="${W - 14}" y="${y + 24}" text-anchor="end">${esc(g.home)} wins</text>
+    <line class="gap" x1="${x(m)}" x2="${x(k)}" y1="${y}" y2="${y}"/><rect class="mk" x="${x(k) - 1.5}" y="${y - 12}" width="3" height="24" rx="1.5"/>
+    <rect class="mo" x="${x(m) - 5}" y="${y - 5}" width="10" height="10" transform="rotate(45 ${x(m)} ${y})"/>
+    <circle class="rs" cx="${x(g.margin)}" cy="${y}" r="6.5"/><text class="res" x="${x(g.margin)}" y="${y - 16}" text-anchor="middle">${fav(g, g.margin)}</text></svg></div>`;
+}
+function egWeek(lg, i, facts, reads, w) {
+  if (!EG) return "";
+  const s = facts.summary, g = facts.games, n = g.length;
+  let dots = ""; for (let k = 0; k < n; k++) dots += `<i class="${k < s.model_closer_margin ? "on" : ""}"></i>`;
+  const tiles = `<div class="eg-only eg-tiles">
+    <div class="tile"><div class="tag">Side leans</div><div class="big">${rec(s.lean_spread)}</div><div class="sm">won-lost${s.lean_spread[2] ? "-push" : ""}</div>${egWL(s.lean_spread)}</div>
+    <div class="tile"><div class="tag">Total leans</div><div class="big">${rec(s.lean_total)}</div><div class="sm">won-lost${s.lean_total[2] ? "-push" : ""}</div>${egWL(s.lean_total)}</div>
+    <div class="tile"><div class="tag">Model closer than the market</div><div class="big">${s.model_closer_margin} of ${n}</div><div class="sm">on the margin (totals ${s.model_closer_total} of ${n})</div><div class="eg-dots" aria-hidden="true">${dots}</div></div>
+    <div class="tile"><div class="tag">Chance played a big part</div><div class="big">${s.chance_games} game${s.chance_games === 1 ? "" : "s"}</div><div class="sm">a QB left early, 4+ points of bounces, or 14+ points from defense or returns</div></div></div>`;
+  const notes = reads.week_notes || [];
+  const games = g.map(x => {
+    const [as, hs] = x.score, rd = reads.games[x.id], v = verdictOf(reads, x);
+    const kind = (x.leans.spread ? x.leans.spread.result : "") + "|" + (v.spread === "chance" || v.total === "chance" ? "c" : "");
+    return `<a class="eg-gc" href="${href(lg, w, x.slug)}" data-k="${kind}">
+      <div class="gteams"><div class="gt${as < hs ? " lost" : ""}">${slab(x.away)}<span class="nm">${esc(x.away_name)}</span><span class="sc">${as}</span></div>
+      <div class="gt${hs < as ? " lost" : ""}">${slab(x.home)}<span class="nm">${esc(x.home_name)}</span><span class="sc">${hs}</span></div></div>
+      ${egLine(x)}
+      <div class="ln">Model ${fav(x, x.model.margin)} · Market ${fav(x, x.market.spread)} · Total: model ${f1(x.model.total)}, line ${f1(x.market.total)}, final ${x.total}</div>
+      <div class="chips">${chips(x, reads)}</div>${rd ? `<p class="hl">${esc(rd.headline)}</p>` : ""}<span class="go">Full review →</span></a>`;
+  }).join("");
+  const season = i.weeks.filter(e => e.summary && e.summary.lean_spread);
+  const bars = season.map(e => { const a = e.summary.lean_spread, p = a[0] / Math.max(1, a[0] + a[1]); return `<div class="bar" title="Week ${e.week}: ${rec(a)}"><div class="col ${p >= .5 ? "g" : "r"}" style="height:${Math.round(100 * p)}%"></div><small>${e.week}</small></div>`; }).join("");
+  const tot = season.reduce((a, e) => a.map((q, j) => q + (e.summary.lean_spread[j] || 0)), [0, 0, 0]);
+  let gn = 0, mm = 0, km = 0; season.forEach(e => { const q = e.summary; if (q.mae && q.mae.model_margin != null) { gn += q.games; mm += q.mae.model_margin * q.games; km += q.mae.market_margin * q.games; } });
+  const pair = (lab, a, b) => { const mx = Math.max(a, b) * 1.15; return `<div class="eg-lab">${lab}</div><div class="eg-vs"><div><span>Model</span><em class="me" style="width:${100 * a / mx}%"></em><b>${f1(a)}</b></div><div><span>Market</span><em style="width:${100 * b / mx}%"></em><b>${f1(b)}</b></div></div>`; };
+  const first = season.length ? season[0].week : w, last = season.length ? season[season.length - 1].week : w;
+  return tiles + `<div class="eg-only eg-cols"><div>
+    <div class="takeaways"><div class="tag">The week in short ${byTag(reads.week_by)}</div><ul class="eg-notes">${notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${notes.length > 2 ? `<button type="button" class="eg-more" onclick="this.previousElementSibling.classList.add('all');this.remove()">Read the rest of the notes</button>` : ""}</div>
+    <section><div class="eg-gh"><h3>Every game</h3><div class="eg-seg" role="group" aria-label="Show games" onclick="egFilter(event)">
+      <button type="button" aria-pressed="true" data-f="">All ${n}</button><button type="button" aria-pressed="false" data-f="W">Side won</button><button type="button" aria-pressed="false" data-f="L">Side lost</button><button type="button" aria-pressed="false" data-f="c">Chance</button></div></div>
+      <div class="eg-key"><span><i class="mo"></i>Model</span><span><i class="mk"></i>Market at kickoff</span><span><i class="rs"></i>Result</span><span>Home team's margin, left to right</span></div>
+      <div class="eg-games">${games}</div></section></div>
+   <div class="eg-rail">
+    <section class="card"><h3>Season so far</h3><div class="sm dim">Side leans won, by week</div><div class="eg-sb">${season.length ? '<div class="half"></div>' : ""}${bars}</div>
+      <p class="note">Weeks ${first} to ${last}: side leans ${rec(tot)}${tot[0] + tot[1] ? ", " + Math.round(100 * tot[0] / (tot[0] + tot[1])) + "%" : ""}. Leans are the model's opinions, not bets.</p></section>
+    <section class="card"><h3>Who was closer</h3><div class="sm dim">Average miss on the margin, points (shorter is better)</div>
+      ${s.mae ? pair("This week", s.mae.model_margin, s.mae.market_margin) : ""}${gn ? pair(`Weeks ${first} to ${last}`, mm / gn, km / gn) : ""}</section>
+   </div></div>`;
+}
+function egFilter(ev) {
+  const b = ev.target.closest("button"); if (!b) return;
+  const seg = b.parentElement, f = b.dataset.f;
+  seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll(".eg-gc").forEach(a => { const [r, c] = a.dataset.k.split("|"); a.hidden = !!f && (f === "c" ? c !== "c" : r !== f); });
+}
+
 /* ---------- pages ---------- */
 async function landing() {
   document.body.className = "hub";
   const [n, c] = await Promise.all([idx("nfl"), idx("cfb")]);
-  const card = (lg, i, logo) => {
+  const card = (lg, i) => {
     const L = LEAGUES[lg], w = i && i.weeks[i.weeks.length - 1];
-    return `<div class="league-col"><img class="league-logo" src="../img/${logo}.png" width="${logo === "ncaa" ? 232 : 242}" height="320" alt="${logo.toUpperCase()}">
+    return `<div class="league-col">
       <section class="league ${lg}"><a class="league-main" href="#${lg}"><span class="league-tag">${L.tag}</span>
-       <span class="league-name">${L.name} Review <span class="league-arrow" aria-hidden="true">&rarr;</span></span>
-       <p class="league-desc">Every ${lg === "nfl" ? "NFL game" : "FBS game on the college board"}, looked back on with the result in hand. Reviewed ${L.when}.</p></a>
+       <span class="league-name">${L.name} Review <span class="league-arrow" aria-hidden="true">&rarr;</span><span class="eg-badge" aria-hidden="true">${L.name}</span></span>
+       <p class="league-desc">Every ${lg === "nfl" ? "NFL game" : "FBS game on the college board"}, looked back on with the result in hand. Reviewed ${L.when}.</p>${egSpark(i)}</a>
        <ul class="league-links">
         ${w ? `<li><a href="${href(lg, w.week)}">Week ${w.week} <span class="stat">sides ${rec(w.summary.lean_spread)} · totals ${rec(w.summary.lean_total)}</span></a></li>` : ""}
         <li><a href="${href(lg, "patterns")}">Season patterns</a></li>
@@ -380,7 +555,7 @@ async function landing() {
   };
   return `<main><section class="hub-head"><div class="crumb scr">Results</div><h1 class="hub-title">Weekly Review</h1>
     <p class="hub-sub">Every finished game looked back on: what the model got right, what it got wrong, what came down to chance, and what's worth testing next.</p></section>
-    <div class="leagues">${card("cfb", c, "ncaa")}${card("nfl", n, "nfl")}</div>
+    <div class="leagues">${card("cfb", c)}${card("nfl", n)}</div>
     <p class="cross-link"><a href="../docs/">NFL value board &rarr;</a> <a href="../docs/cfb/">College value board &rarr;</a> <a href="/">Weekly Gridiron Board &rarr;</a></p></main>`;
 }
 
@@ -404,6 +579,7 @@ async function weekPage(lg, w) {
   <h2 class="pg" role="heading" aria-level="1">Week ${w} review</h2>
   <p class="lede">${n} games${s.graded_of > n ? ` of ${s.graded_of} on the board` : ""}. The model's own number is compared with the market at kickoff and the result. A lean is whichever side of the line the model's number sat on, staked or not. "Chance" means the chance items alone flipped it.</p>
   ${weekStrip(lg, i, w)}
+  ${egWeek(lg, i, facts, reads, w)}<div class="eg-print-only">
   <div class="tiles">
    <div class="tile"><div class="tag">Leans</div><div class="big">${rec(s.lean_spread)} · ${rec(s.lean_total)}</div><div class="sm">sides · totals</div></div>
    <div class="tile"><div class="tag">Closer to the result</div><div class="big">${s.model_closer_margin} of ${n}</div><div class="sm">margins the model beat the market on (totals ${s.model_closer_total} of ${n})</div></div>
@@ -411,7 +587,7 @@ async function weekPage(lg, w) {
    <div class="tile"><div class="tag">Chance played a big part</div><div class="big">${s.chance_games} game${s.chance_games === 1 ? "" : "s"}</div><div class="sm">a QB left early, 4+ points of bounces, or 14+ points from defense or returns</div></div>
   </div>
   <div class="takeaways"><div class="tag">The week in short ${byTag(reads.week_by)}</div><ul>${(reads.week_notes || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
-  <div class="cols"><span>Game</span><span>Model</span><span>Market</span><span>Result</span><span>Review</span></div>${rows}</div>`;
+  <div class="cols"><span>Game</span><span>Model</span><span>Market</span><span>Result</span><span>Review</span></div>${rows}</div></div>`;
 }
 
 

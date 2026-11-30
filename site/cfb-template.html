@@ -1043,7 +1043,110 @@ td .act { font-weight: 700; }
   html.edge-look .eg-a-moves, html.edge-look .eg-fold { padding: 14px; }
   .eg-kv b { font-size: 17px; }
 }
+/* Results (Nov 30, 2026): the Model record and Past weeks views. #eg-model, #eg-hist and #eg-hp are
+   drawn by egModel() / egHistWeek() / egHistPlayers(); the tables they stand in for are hidden on
+   screen behind "Show ... as a table" and still print. */
+.eg-res, .eg-more { display: none; }
+@media screen {
+  html.edge-look .eg-res { display: grid; gap: 16px; margin-bottom: 28px; }
+  html.edge-look .eg-more { display: inline-flex; align-items: center; justify-self: start; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule);
+    background: var(--raised); color: var(--ink); font: 600 13.5px/1 var(--sans); cursor: pointer; margin: 4px 0 12px; }
+  html.edge-look .eg-more:hover { border-color: var(--axis); }
+  html.edge-look .eg-tblwrap:not(.eg-open) { display: none !important; }
+  .eg-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 16px; min-width: 0; }
+  .eg-card h2, .eg-sh h2 { font: 800 20px/1.15 var(--sans) !important; margin: 0; }
+  .eg-sh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .eg-sh small, .eg-note { font-size: 13px; color: var(--ink-3); }
+  .eg-note { margin: 4px 0 10px; line-height: 1.45; max-width: 70ch; }
+  .eg-verdict2 { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px; border-radius: 16px; background: var(--raised); border: 1px solid var(--rule); }
+  .eg-verdict2 .ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(242, 180, 90, .16); color: var(--eg-warn); font: 800 17px/1 var(--sans); }
+  .eg-verdict2.good .ic { background: rgba(129, 243, 147, .16); color: var(--eg-edge); } .eg-verdict2.bad .ic { background: rgba(255, 107, 107, .16); color: var(--eg-loss); }
+  .eg-verdict2 b { display: block; font-size: 16px; } .eg-verdict2 p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+  .eg-rtiles { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .eg-rtiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eg-rtile { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+  .eg-rtiles.two .eg-rtile { background: var(--raised); }
+  .eg-rtile span { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+  .eg-rtile b { font: 700 28px/1.05 var(--eg-narrow); font-variant-numeric: tabular-nums; }
+  .eg-rtile small { font-size: 12.5px; color: var(--ink-3); }
+  .eg-wlbar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--rule); margin-top: 6px; }
+  .eg-wlbar i { display: block; } .eg-wlbar .w { background: var(--eg-edge); } .eg-wlbar .l { background: var(--eg-loss); } .eg-wlbar .p { background: var(--ink-3); }
+  .eg-rcols { display: grid; gap: 16px; align-items: start; }
+  .eg-rcols > div { display: grid; gap: 16px; min-width: 0; align-content: start; }
+  .eg-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .eg-big { font: 700 30px/1 var(--eg-narrow); } .eg-big small { display: block; font: 500 12.5px/1.4 var(--sans); color: var(--ink-3); margin-top: 4px; }
+  .eg-run svg { display: block; width: 100%; }
+  .eg-run text { font-size: 11px; fill: var(--ink-3); font-family: var(--sans); }
+  .eg-kinds { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .eg-kind .kh { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .eg-kind .kh b { display: block; font-size: 15.5px; } .eg-kind .kh small { display: block; font-size: 12.5px; color: var(--ink-3); }
+  .eg-kind .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 10px; }
+  .eg-kind .nums span { display: block; font-size: 12px; color: var(--ink-3); } .eg-kind .nums b { font: 700 19px/1.1 var(--eg-narrow); font-variant-numeric: tabular-nums; }
+  .eg-ci .lab { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); margin-bottom: 2px; gap: 8px; }
+  .eg-citr { position: relative; display: block; height: 26px; margin: 0 6px; }
+  .eg-citr::before { content: ""; position: absolute; left: -6px; right: -6px; top: 10px; height: 6px; border-radius: 3px; background: var(--rule); }
+  .eg-citr .z { position: absolute; left: 50%; top: 1px; bottom: 1px; border-left: 1px dashed var(--ink-3); }
+  .eg-citr .sp { position: absolute; top: 7px; height: 12px; box-sizing: border-box; border: 2px solid var(--k, var(--ink)); border-top: 0; border-bottom: 0; }
+  .eg-citr .sp::after { content: ""; position: absolute; left: 0; right: 0; top: 4.5px; height: 3px; background: var(--k, var(--ink)); }
+  .eg-citr .pt { position: absolute; top: 6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--k, var(--ink)); box-shadow: 0 0 0 2px var(--surface); }
+  .eg-citr.up { --k: var(--eg-edge); } .eg-citr.dn { --k: var(--eg-loss); }
+  .eg-wbars { display: grid; gap: 6px; }
+  .eg-wbar { display: grid; grid-template-columns: 64px minmax(0, 1fr) 58px; gap: 8px; align-items: center; font-size: 13px; }
+  .eg-wbar .tr { position: relative; height: 10px; border-radius: 5px; background: var(--page); }
+  .eg-wbar .tr::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--axis); }
+  .eg-wbar .tr i { position: absolute; top: 0; bottom: 0; border-radius: 5px; }
+  .eg-wbar b { text-align: right; font-variant-numeric: tabular-nums; }
+  .eg-vbars { display: grid; gap: 8px; margin-top: 8px; }
+  .eg-vbars > div { display: grid; grid-template-columns: 58px minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-size: 13px; }
+  .eg-vbars em { display: block; height: 10px; border-radius: 5px; background: var(--ink-3); } .eg-vbars em.me { background: var(--ink); }
+  .eg-vbars b { text-align: right; font-variant-numeric: tabular-nums; }
+  /* Past weeks */
+  html.edge-look #seg-hweek button.wk-g, html.edge-look #seg-hweek button.wk-r { position: relative; }
+  html.edge-look #seg-hweek button.wk-g::after, html.edge-look #seg-hweek button.wk-r::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--eg-edge); }
+  html.edge-look #seg-hweek button.wk-r::after { background: var(--eg-loss); }
+  html.edge-look #seg-hweek { flex-wrap: wrap; border-radius: 16px; }
+  html.edge-look .hist-rec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 18px; }
+  html.edge-look .hist-rec > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+  html.edge-look .hist-rec b { font: 700 28px/1.05 var(--eg-narrow); }
+  .eg-pgs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .eg-pgs .sub { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: 6px; }
+  .eg-pg { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; }
+  .eg-pg[hidden] { display: none; }
+  .eg-pg .mid { min-width: 0; } .eg-pg .mid > a { color: var(--ink); font-weight: 700; text-decoration: none; } .eg-pg .mid > a:hover { text-decoration: underline; }
+  .eg-pg .mid small { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
+  .eg-pg .rt { display: grid; gap: 4px; justify-items: end; text-align: right; }
+  .eg-pg .rt .sc { font: 700 20px/1 var(--eg-narrow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .eg-pg .rt .dim { font-size: 12.5px; color: var(--ink-3); }
+  .eg-pg .rt a { font-size: 12.5px; color: var(--ink-3); }
+  .eg-pkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink-3); margin: 4px 0 8px; }
+  .eg-pkey i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; background: var(--eg-edge); }
+  .eg-pkey i.p { width: 3px; height: 12px; border-radius: 1.5px; background: var(--ink); } .eg-pkey i.b { background: var(--eg-loss); }
+  #eg-hp { max-width: 860px; }
+  .eg-prow { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 48px; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--rule); }
+  .eg-prow .who b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .eg-prow .who small { display: block; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eg-prow .tr { position: relative; display: block; height: 22px; margin: 0 7px; }
+  .eg-prow .tr::before { content: ""; position: absolute; left: -7px; right: -7px; top: 9px; height: 4px; border-radius: 2px; background: var(--rule); }
+  .eg-prow .tr .sp { position: absolute; top: 9px; height: 4px; background: var(--eg-edge); opacity: .5; }
+  .eg-prow .tr .pj { position: absolute; top: 2px; width: 3px; height: 18px; margin-left: -1.5px; border-radius: 1.5px; background: var(--ink); }
+  .eg-prow .tr .ac { position: absolute; top: 5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--eg-edge); box-shadow: 0 0 0 2px var(--surface); }
+  .eg-prow.dn .tr .sp, .eg-prow.dn .tr .ac { background: var(--eg-loss); }
+  .eg-prow .d { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+}
+@media screen and (min-width: 1000px) {
+  html.edge-look .eg-rcols { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+@media screen and (max-width: 760px) {
+  .eg-rtiles, html.edge-look .hist-rec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eg-rtile b, html.edge-look .hist-rec b { font-size: 23px; }
+  .eg-pg { grid-template-columns: 34px minmax(0, 1fr); }
+  .eg-pg .eg-chip { width: 34px; height: 34px; font-size: 12px; }
+  .eg-pg .rt { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; align-items: center; justify-items: start; gap: 8px; }
+  .eg-pg .rt .sc { margin-right: 4px; }
+  .eg-prow { grid-template-columns: minmax(0, 112px) minmax(0, 1fr) 42px; gap: 8px; }
+}
 @media print {
+  .eg-res, .eg-more { display: none !important; }
   .eg-bets, .eg-moves, .eg-tog, .eg-winbar, .eg-modal, .eg-name { display: none !important; }
   html.edge-look, html.edge-look body { background: #fff !important; color-scheme: normal; }
 }
@@ -1294,7 +1397,9 @@ td .act { font-weight: 700; }
           <div class="field-label"><span id="hf-week">Week</span><div class="seg" id="seg-hweek" role="group" aria-labelledby="hf-week"></div></div>
         </div>
         <div class="hist-rec" id="hist-rec"></div>
-        <div class="scroll"><table id="hist-games" class="compact" aria-labelledby="hist-h"></table></div>
+        <div class="eg-res" id="eg-hist"></div>
+        <button type="button" class="eg-more" data-eg-tbl="hist-games-wrap" aria-expanded="false">Show the games as a table</button>
+        <div class="scroll eg-tblwrap" id="hist-games-wrap"><table id="hist-games" class="compact" aria-labelledby="hist-h"></table></div>
         <p class="note" id="hist-foot"></p>
       </section>
       <section aria-labelledby="hp-h">
@@ -1307,7 +1412,9 @@ td .act { font-weight: 700; }
           <label class="field-label" for="hp-team">Team<select class="money" id="hp-team"></select></label>
           <label class="field-label" for="hp-search">Player<input class="money p-search" id="hp-search" type="search" placeholder="Search" autocomplete="off"></label>
         </div>
-        <div class="scroll"><table id="hist-players" class="compact players" aria-labelledby="hp-h"></table></div>
+        <div class="eg-res" id="eg-hp"></div>
+        <button type="button" class="eg-more" data-eg-tbl="hist-players-wrap" aria-expanded="false">Show every player as a table</button>
+        <div class="scroll eg-tblwrap" id="hist-players-wrap"><table id="hist-players" class="compact players" aria-labelledby="hp-h"></table></div>
         <p class="note" id="hp-foot"></p>
       </section>
       <section aria-labelledby="sw-h" id="season-games" hidden>
@@ -1354,6 +1461,7 @@ td .act { font-weight: 700; }
         <h1 class="wgb-h1">College model record</h1>
         <p class="wgb-lede">How the model's bets and projections have done: this season's live record, then the backtests behind it.</p>
       </div>
+      <div class="eg-res" id="eg-model"></div>
       <section id="live" aria-labelledby="live-h">
         <div class="section-head">
           <h2 id="live-h">Live record</h2>
@@ -2835,10 +2943,19 @@ function diagChart(node, o) {
    bet: how many have a closing value, its average with a standard error, how often the bet beat
    the close, and what the stake rule (sheet.clv_guard) is doing with it. The chart is each kind's
    running average in the order the bets kicked off. */
+/* the stake rule's verdict on one kind of bet ({n, m, se} of its closing line values); the +EDGE
+   Model record's kind cards use it too */
+var CLV_N = 50, CLV_Z = 2;
+function clvStakeRule(t, st) {
+  const N = CLV_N, Z = CLV_Z, muted = M.muted_tiers || {};
+  return muted[t] ? { v: "No stake: losing to the close", cls: "dim" }
+    : t === "model" ? "Recorded, never staked"     // since Nov 26, 2026 (sheet.model_no_stake): the row is kept to see whether the kind beats the close
+    : st.n < N ? `Watching (${st.n} of ${N})` : (st.m - Z * st.se < 0 && st.m < 0 ? "Close to the line" : "Staked") + (t === "wind" && LG === "nfl" ? ", half stake" : "");
+}
 (function clvDash() {
   const L = DATA.ledger;
   if (!L || !L.rows || !L.rows.length) { $("#clvdash").hidden = true; return; }
-  const N = 50, Z = 2, muted = M.muted_tiers || {};
+  const N = CLV_N, Z = CLV_Z;
   const rows = L.rows.filter(r => r.clv != null).slice().sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
   const stat = xs => {
     const n = xs.length, m = n ? xs.reduce((a, b) => a + b, 0) / n : null;
@@ -2856,9 +2973,7 @@ function diagChart(node, o) {
     tile("Average closing line value", all.n ? spct(all.m) : "—", all.se ? "± " + pct(all.se, 1) + " (one standard error)" : "—"),
     tile("Beat the close", all.n ? pct(all.beat / all.n, 0) : "—", all.n ? all.beat + " of " + all.n : "—"));
   const kinds = ["price", "opener", "wind", "model"].filter(t => L.rows.some(r => r.tier === t));
-  const status = (t, st) => muted[t] ? { v: "No stake: losing to the close", cls: "dim" }
-    : t === "model" ? "Recorded, never staked"     // since Nov 26, 2026 (sheet.model_no_stake): the row is kept to see whether the kind beats the close
-    : st.n < N ? `Watching (${st.n} of ${N})` : (st.m - Z * st.se < 0 && st.m < 0 ? "Close to the line" : "Staked") + (t === "wind" && LG === "nfl" ? ", half stake" : "");
+  const status = clvStakeRule;
   table($("#clvdash-kinds"), [{ t: "Kind", l: 1 }, { t: "With closing value" }, { t: "Average" }, { t: "± 1 s.e." }, { t: "Beat the close" }, { t: "Stake rule", l: 1 }],
     [...kinds.map(t => { const st = stat(rows.filter(r => r.tier === t).map(r => r.clv));
         return [TIER[t] ? TIER[t].h : t, st.n, st.n ? spct(st.m) : "—", st.se ? pct(st.se, 1) : "—", st.n ? pct(st.beat / st.n, 0) : "—", status(t, st)]; }),
@@ -3257,6 +3372,7 @@ const historyView = (function () {
       // cross-link (Nov 26, 2026): weeks the Weekly Review has written up get a "Review" link on each graded game
       fetch(REVIEW_DIR + "/data/" + LG + "/index.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.weeks) { j.weeks.forEach(x => reviewed.add(x.season + "_" + x.week)); show(); } }).catch(() => {});
       seg($("#seg-hweek"), index.map(w => ({ v: w.file, t: "Week " + w.week + (w.backfilled ? "*" : "") })), () => cur, v => { cur = v; show(); });
+      egWeekMarks(index);
       seg($("#seg-hpos"), ["All", "QB", "RB", "WR", "TE"].map(v => ({ v, t: v })), () => hs.pos, v => { hs.pos = v; drawPlayers(); });
       $("#hp-team").addEventListener("change", e => { hs.team = e.target.value; drawPlayers(); });
       $("#hp-search").addEventListener("input", e => { hs.q = e.target.value.trim().toLowerCase(); drawPlayers(); });
@@ -3364,6 +3480,7 @@ const historyView = (function () {
           `${fav}, ${g.market.total}`, projTxt, pick(side("Spread")), pick(side("Total")), fl];
       }));
     foldTable($("#hist-games"), 6, "games");
+    egHistWeek(d, w, rows, cur, reviewed.has(w.season + "_" + w.week));
     const fz = [...new Set(rows.map(g => g.frozen_at))].filter(Boolean).sort();
     const replay = rows.some(g => g.backfilled);
     $("#hist-foot").textContent = `"Side" is whichever side the board's market-adjusted chance favours, with that chance; most are close to 50%, so a week's record is mostly noise. Flagged bets are the ones the board staked. ` + (replay
@@ -3390,7 +3507,7 @@ const historyView = (function () {
     $("#hp-team").replaceChildren(H("option", { value: "", text: "All teams" }), ...teams.map(t => H("option", { value: t, text: t, ...(t === hs.team ? { selected: "" } : {}) })));
     if (!all.length) {
       $("#hp-note").textContent = "No player projections were archived for this week.";
-      $("#hist-players").replaceChildren(); $("#hp-foot").textContent = ""; return;
+      $("#hist-players").replaceChildren(); $("#hp-foot").textContent = ""; egHistPlayers([]); return;
     }
     // average miss on yards, for players who played
     const miss = YDS.map(k => {
@@ -3450,6 +3567,7 @@ const historyView = (function () {
     });
     $("#hist-players").replaceChildren(H("thead", {}, top, sub2), tbody);
     $("#hist-players").classList.add("m-cards"); foldTable($("#hist-players"), 20, "players");
+    egHistPlayers(rows);
     $("#hp-foot").textContent = `${rows.length} players. Quarterback lines assume he starts. Touchdown: the projected anytime-TD chance and whether he scored a rushing or receiving touchdown. DNP: no box score (did not play).`;
   }
   return { open };
@@ -4487,6 +4605,179 @@ function egDetails(g, b) {
   document.documentElement.classList.add("eg-modal-open");
   panel.querySelector(".eg-x").focus();
 }
+
+/* ---- Results (Nov 30, 2026): the Model record and Past weeks views ----
+   Drawn from the same DATA.ledger, DATA.best_record, DATA.backtest and archive weeks the tables use.
+   The tables stay below (folded, or behind "Show ... as a table") and print as before. */
+function egFold(sec) {
+  const head = sec && sec.querySelector(".section-head"), h2 = head && head.querySelector("h2"); if (!h2 || sec.classList.contains("eg-fold")) return;
+  sec.classList.add("eg-fold", "eg-shut");
+  const tog = H("button", { type: "button", class: "eg-tog", "aria-expanded": "false", onclick: () => { const shut = sec.classList.toggle("eg-shut"); tog.setAttribute("aria-expanded", String(!shut)); } });
+  h2.before(tog); tog.append(h2.cloneNode(true)); tog.firstChild.removeAttribute("id");
+  h2.classList.add("eg-h");
+}
+function egEsc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+function egRecTxt(r) { return r.w + "-" + r.l + (r.p ? "-" + r.p : ""); }
+function egWLBar(w, l, p) { const t = (w + l + (p || 0)) || 1; return '<div class="eg-wlbar" aria-hidden="true"><i class="w" style="width:' + (100 * w / t).toFixed(1) + '%"></i><i class="l" style="width:' + (100 * l / t).toFixed(1) + '%"></i>' + (p ? '<i class="p" style="width:' + (100 * p / t).toFixed(1) + '%"></i>' : "") + "</div>"; }
+function egRTile(lab, big, small, extra, cls) { return '<div class="eg-rtile"><span>' + lab + '</span><b class="' + (cls || "") + '">' + big + "</b>" + (small ? "<small>" + small + "</small>" : "") + (extra || "") + "</div>"; }
+function egStat(xs) {
+  const n = xs.length, m = n ? xs.reduce((a, b) => a + b, 0) / n : null;
+  const se = n > 1 ? Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1) / n) : null;
+  return { n, m, se, beat: xs.filter(x => x > 0).length };
+}
+var egRunKept = false;
+function egRun(node) {
+  const L = DATA.ledger;
+  const rows = L.rows.filter(r => r.result && r.units != null && (!egRunKept || r.kept === true)).slice().sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
+  const big = $("#eg-run-big");
+  if (rows.length < 2) { node.replaceChildren(H("p", { class: "eg-note", text: "The running total appears once a few bets are graded." })); big.innerHTML = ""; return; }
+  let acc = 0; const pts = rows.map(r => (acc += r.units, [acc, r.week]));
+  const last = pts[pts.length - 1][0], col = last >= 0 ? "var(--eg-edge)" : "var(--eg-loss)";
+  big.innerHTML = '<span class="' + (last >= 0 ? "eg-pos" : "eg-neg") + '">' + snum(last, 1) + " units</span><small>" + rows.length + " graded bets, one unit each, in kickoff order</small>";
+  responsive(node, w => {
+    const h = w > 600 ? 240 : 190, pl = 36, pr = 10, pt = 10, pb = 22;
+    let lo = Math.min(0, ...pts.map(p => p[0])), hi = Math.max(1, ...pts.map(p => p[0])); const sp = (hi - lo) * 0.1; lo -= sp; hi += sp;
+    const x = i => pl + (w - pl - pr) * i / (pts.length - 1), y = v => pt + (h - pt - pb) * (1 - (v - lo) / (hi - lo));
+    const step = hi - lo > 40 ? 10 : hi - lo > 16 ? 5 : 2;
+    let g = "";
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="' + (v === 0 ? "var(--axis)" : "var(--grid)") + '"/><text x="' + (pl - 6) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + (v === 0 ? "0" : snum(v, 0)) + "</text>";
+    let wk = null, lastX = -99;
+    pts.forEach((p, i) => { if (p[1] !== wk) { wk = p[1]; if (x(i) - lastX > 34) { g += '<text x="' + x(i).toFixed(1) + '" y="' + (h - 6) + '">Wk ' + wk + "</text>"; lastX = x(i); } } });
+    const path = pts.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[0]).toFixed(1)).join("");
+    const d = H("div");
+    d.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Running units, ' + snum(last, 1) + ' after ' + rows.length + ' bets">' + g +
+      '<path d="' + path + " L" + x(pts.length - 1).toFixed(1) + " " + y(0).toFixed(1) + " L" + pl + " " + y(0).toFixed(1) + 'Z" fill="' + col + '" fill-opacity=".08"/>' +
+      '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="' + x(pts.length - 1).toFixed(1) + '" cy="' + y(last).toFixed(1) + '" r="4.5" fill="' + col + '"/></svg>';
+    return d.firstChild;
+  });
+}
+function egCI(c, se) {
+  const R = 0.08, x = v => (100 * (Math.max(-R, Math.min(R, v)) + R) / (2 * R)).toFixed(1);
+  const k = c - se > 0 ? "up" : c + se < 0 ? "dn" : "";
+  return '<span class="eg-citr ' + k + '" aria-hidden="true"><i class="z"></i>' + (se ? '<i class="sp" style="left:' + x(c - se) + "%;width:" + (x(c + se) - x(c - se)).toFixed(1) + '%"></i>' : "") + '<i class="pt" style="left:' + x(c) + '%"></i></span>';
+}
+function egModel() {
+  if (!egOn()) return;
+  const box = $("#eg-model"), L = DATA.ledger; if (!box || !L || !L.rows || !L.rows.length) return;
+  const a = L.all, cl = egStat(L.rows.filter(r => r.clv != null).map(r => r.clv));
+  const KD = { price: "A book's price beats the sharp no-vig line", opener: LG === "nfl" ? "The model sits 2 or more points off the opening line" : "The model sits 3 or more points off the opening total",
+    wind: "Unders with 10 to 19 mph of wind forecast", model: "The model's own number against the price" };
+  const kinds = ["price", "opener", "wind", "model"].filter(t => L.rows.some(r => r.tier === t)).map(t => {
+    const st = egStat(L.rows.filter(r => r.tier === t && r.clv != null).map(r => r.clv)); return { t, st, rec: L.by_tier[t] || {} }; });
+  // the verdict: closing line value against two standard errors, as the stake rule reads it
+  let vk = "warn", vh = "No edge shown yet, either way";
+  if (cl.n < 30 || !cl.se) vh = "Too early to tell";
+  else if (cl.m - CLV_Z * cl.se > 0) { vk = "good"; vh = "Beating the close"; }
+  else if (cl.m + CLV_Z * cl.se < 0) { vk = "bad"; vh = "Losing to the close"; }
+  const clear = kinds.filter(k => k.st.n >= 10 && k.st.se && k.st.m - k.st.se > 0);
+  const vp = (a.graded ? egRecTxt(a) + " on " + a.graded + " graded bets, " + spct(a.roi) + " a unit. " : "") +
+    (cl.n ? "The prices taken beat the close by " + spct(cl.m) + " on average, give or take " + pct(cl.se || 0) + (vk === "good" ? ": more than two standard errors above zero." : vk === "bad" ? ": more than two standard errors below zero." : ": inside the noise.") : "") +
+    (cl.n >= 30 ? (clear.length ? " " + (clear.length > 1 ? clear.map(k => TIER[k.t].h).join(" and ") + " are the only kinds" : TIER[clear[0].t].h + " is the only kind") + " more than one standard error above zero, on " + clear.map(k => k.st.n).join(" and ") + " bets." : " No kind of bet sits clearly above zero yet.") : "");
+  const kept = L.kept, wd = L.withdrawn;
+  const B = DATA.best_record, acc = BT && BT.accuracy && BT.accuracy.margin_mae;
+  const bw = B && B.by_week ? B.by_week.filter(w => w.graded) : [], bmx = Math.max(0.01, ...bw.map(w => Math.abs(w.units)));
+  const sp = BT && BT.records && BT.records.model.Spread.rows[0];
+  box.innerHTML =
+    '<div class="eg-verdict2 ' + vk + '"><span class="ic" aria-hidden="true">' + (vk === "good" ? "✓" : "!") + "</span><div><b>" + vh + "</b><p>" + vp + "</p></div></div>" +
+    '<div class="eg-rtiles">' +
+      egRTile("Record", a.graded ? egRecTxt(a) : "—", a.graded ? pct(a.win_pct) + " of " + a.graded + " graded" : "Nothing graded yet", a.graded ? egWLBar(a.w, a.l, a.p) : "") +
+      egRTile("Return, one unit a bet", a.graded ? spct(a.roi) : "—", a.graded ? snum(a.units, 1) + " units" : "", "", a.roi >= 0 ? "eg-pos" : "eg-neg") +
+      egRTile("Closing line value", a.clv != null ? spct(a.clv) : "—", a.clv_n ? "beat the close on " + a.beat_close + " of " + a.clv_n : "needs the closing quote") +
+      (kept ? egRTile("On the sheet at kickoff", kept.graded ? egRecTxt(kept) : kept.n + " bets", kept.graded ? spct(kept.roi) + " a unit; " + (wd ? wd.n : 0) + " withdrawn" : "", kept.graded ? egWLBar(kept.w, kept.l, kept.p) : "") : "") +
+    "</div>" +
+    '<div class="eg-rcols"><div>' +
+      '<section class="eg-card eg-run"><div class="eg-top"><div class="eg-big" id="eg-run-big"></div>' +
+        (kept ? '<div class="seg" role="group" aria-label="Which bets" id="eg-run-seg"><button type="button" aria-pressed="true" data-k="0">Every flagged bet</button><button type="button" aria-pressed="false" data-k="1">On the sheet at kickoff</button></div>' : "") +
+        '</div><div id="eg-run"></div></section>' +
+      '<section><div class="eg-sh"><h2>By kind of bet</h2><small>since ' + new Date(L.since + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) + "</small></div>" +
+        '<p class="eg-note">Closing line value is the expected return of the price taken, measured at the close. The bar is its average with one standard error each side; clear of the dotted zero line on the right means the board is beating the close.</p>' +
+        '<div class="eg-kinds">' + kinds.map(k => {
+          const r = k.rec, st = k.st, rule = clvStakeRule(k.t, st), rv = typeof rule === "string" ? rule : rule.v;
+          const tg = /^Staked/.test(rv) ? "good" : /^Watching|Close/.test(rv) ? "warn" : /^No stake/.test(rv) ? "bad" : "";
+          return '<article class="eg-card eg-kind"><div class="kh"><div><b>' + TIER[k.t].h + "</b><small>" + KD[k.t] + '</small></div><span class="eg-tag ' + tg + '">' + rv + "</span></div>" +
+            '<div class="nums"><div><span>Record</span><b>' + (r.graded ? egRecTxt(r) : "—") + '</b></div><div><span>Return</span><b class="' + (r.roi >= 0 ? "eg-pos" : "eg-neg") + '">' + (r.graded ? spct(r.roi) : "—") + "</b></div><div><span>Beat the close</span><b>" + (st.n ? st.beat + " of " + st.n : "—") + "</b></div></div>" +
+            (st.n ? '<div class="eg-ci"><div class="lab"><span>Closing line value ' + spct(st.m) + (st.se ? " ± " + pct(st.se) : "") + "</span><span>−8% · 0 · +8%</span></div>" + egCI(st.m, st.se || 0) + "</div>" : "") + "</article>";
+        }).join("") + "</div></section>" +
+    "</div><div>" +
+      (B ? '<section class="eg-card"><div class="eg-sh"><h2>Best Bets record</h2><small>the card as it stood</small></div>' +
+        '<div class="eg-rtiles two" style="margin:8px 0 12px">' + egRTile("Record", B.all.graded ? egRecTxt(B.all) : "—", B.all.graded ? pct(B.all.win_pct) + " of " + B.all.graded : "") +
+          egRTile("Return, one unit a bet", B.all.graded ? spct(B.all.roi) : "—", B.all.graded ? snum(B.all.units, 2) + " units" : "", "", B.all.roi >= 0 ? "eg-pos" : "eg-neg") + "</div>" +
+        '<div class="eg-wbars">' + bw.map(w => { const f = 50 * Math.abs(w.units) / bmx;
+          return '<div class="eg-wbar"><span>Week ' + w.week + '</span><span class="tr"><i style="' + (w.units >= 0 ? "left:50%" : "right:50%") + ";width:" + f.toFixed(1) + "%;background:" + (w.units >= 0 ? "var(--eg-edge)" : "var(--eg-loss)") + '"></i></span><b class="' + (w.units >= 0 ? "eg-pos" : "eg-neg") + '">' + snum(w.units, 2) + "u</b></div>"; }).join("") + "</div>" +
+        (B.all.clv_n ? '<p class="eg-note" style="margin:8px 0 0">Beat the close on ' + B.all.beat_close + " of " + B.all.clv_n + " (" + spct(B.all.clv) + ").</p>" : "") + "</section>" : "") +
+      (acc ? '<section class="eg-card"><div class="eg-sh"><h2>Backtest, ' + BT.first_season + " to " + BT.last_season + "</h2></div>" +
+        '<p class="eg-note" style="margin:0">Average miss on the final margin, in points. Shorter is better.</p><div class="eg-vbars">' +
+        [["Model", acc.model, true], ["Market", acc.market], ["Blend", acc.blend]].map(r => { const lo = Math.min(acc.model, acc.market, acc.blend) * 0.9, hi = Math.max(acc.model, acc.market, acc.blend);
+          return "<div><span>" + r[0] + '</span><em class="' + (r[2] ? "me" : "") + '" style="width:' + (100 * (r[1] - lo) / (hi - lo)).toFixed(1) + '%"></em><b>' + r[1].toFixed(2) + "</b></div>"; }).join("") + "</div>" +
+        (sp ? '<p class="eg-note" style="margin:10px 0 0">' + comma(BT.games) + " games, each projected using only earlier seasons. Spread picks on every game went " + pct(sp.win_pct) + ", against 52.4% to break even at −110.</p>" : "") + "</section>" : "") +
+    "</div></div>";
+  egRun($("#eg-run"));
+  const sg = $("#eg-run-seg");
+  if (sg) sg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; [...sg.children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); egRunKept = b.dataset.k === "1"; egRun($("#eg-run")); });
+  ["#live", "#clvdash", "#bbrec"].forEach(s => { const sec = $(s); if (sec && !sec.hidden) egFold(sec); });
+}
+
+/* Past weeks: a dot on each graded week (green when the board's spread side won the week), the games as cards, players as a chart */
+function egWeekMarks(index) {
+  if (!egOn()) return;
+  const by = Object.fromEntries(index.map(w => [w.file, w]));
+  document.querySelectorAll("#seg-hweek button").forEach(b => { const w = by[b.dataset.v]; if (w && w.graded > 0 && w.spread) b.classList.add(w.spread[0] >= w.spread[1] ? "wk-g" : "wk-r"); });
+  ["#season-games", "#season-players-sec"].forEach(s => egFold($(s)));
+}
+function egHistWeek(d, w, rows, file, reviewed) {
+  if (!egOn()) return;
+  const box = $("#eg-hist"); if (!box) return;
+  const hc = v => v === 0 ? "PK" : line(v);
+  const tag = (r, lab) => r ? '<span class="eg-tag ' + (r === "W" ? "good" : r === "L" ? "bad" : "") + '">' + lab + " " + (r === "W" ? "won" : r === "L" ? "lost" : "push") + "</span>" : "";
+  const card = g => {
+    const r = d.results[g.id], res = {};
+    if (r) r.bets.forEach(b => { res[b.market + "|" + b.side] = b; });
+    const side = mk => { const s = (g.bets || []).filter(b => b.market === mk); return s.length ? s.reduce((x, b) => (b.prob || 0) > (x.prob || 0) ? b : x) : null; };
+    const sS = side("Spread"), sT = side("Total"), rr = b => b && r ? (res[b.market + "|" + b.side] || {}).result : null;
+    const fav = g.market.spread >= 0 ? g.home + " " + hc(-g.market.spread) : g.away + " " + hc(g.market.spread);
+    const pm = g.proj.margin, flagged = (g.bets || []).filter(b => (b.stake || 0) > 0);
+    const href = "#matchups/" + archive.token(file) + "/" + encodeURIComponent(g.id);
+    const rv = r && reviewed ? '<a href="' + REVIEW_DIR + "/#" + LG + "-" + w.week + "-" + encodeURIComponent((g.away + "-" + g.home).toLowerCase()) + '">Review</a>' : "";
+    const c = egTeam(pm >= 0 ? g.home : g.away);
+    return '<article class="eg-card eg-pg"><span class="eg-chip" style="--tc:' + c.fill + ";--tc-on:" + c.on + '">' + (pm >= 0 ? g.home : g.away) + '</span><div class="mid"><a href="' + href + '">' + g.away + " at " + g.home + "</a>" +
+      "<small>Line " + fav + ", " + g.market.total + " · Board " + (pm >= 0 ? g.home : g.away) + " by " + Math.abs(pm).toFixed(1) + ", " + g.proj.total.toFixed(1) + "</small>" +
+      "<small>Side " + (sS ? sS.pick + " (" + Math.round(sS.prob * 100) + "%)" : "–") + " · " + (sT ? sT.pick + " (" + Math.round(sT.prob * 100) + "%)" : "–") + "</small>" +
+      (flagged.length ? "<small>Flagged: " + flagged.map(b => b.pick + " " + odds(b.odds) + (rr(b) ? " (" + (rr(b) === "W" ? "won" : rr(b) === "L" ? "lost" : "push") + ")" : "")).join("; ") + "</small>" : "") +
+      '</div><div class="rt">' + (r ? '<span class="sc">' + g.away + " " + r.away_score + " – " + r.home_score + " " + g.home + "</span>" + tag(rr(sS), "Side") + tag(rr(sT), "Total") + rv
+        : '<span class="dim">' + (g.date ? g.date + "<br>" : "") + "not played yet</span>") + "</div></article>";
+  };
+  const done = rows.filter(g => d.results[g.id]), todo = rows.filter(g => !d.results[g.id]);
+  box.innerHTML = '<div class="eg-sh"><h2>The games</h2><small>' + done.length + " graded" + (todo.length ? ", " + todo.length + " not yet" : "") + "</small></div>" +
+    '<div class="eg-pgs">' + (done.length ? '<div class="sub">Played</div>' + done.map(card).join("") : "") +
+    (todo.length ? '<div class="sub">Not played yet</div>' + todo.map(card).join("") : "") + "</div>";
+}
+var egPMax = 14;
+function egHistPlayers(rows) {
+  if (!egOn()) return;
+  const box = $("#eg-hp"); if (!box) return;
+  const ST = { pass_yds: "pass yds", rush_yds: "rush yds", rec_yds: "rec yds" };
+  const main = p => p.pos === "QB" ? "pass_yds" : p.pos === "RB" || p.pos === "FB" ? "rush_yds" : "rec_yds";
+  const ps = rows.filter(p => p.act && (p.proj[main(p)] || 0) >= 20).map(p => { const k = main(p); return { p, k, pr: Math.round(p.proj[k]), ac: Math.round(p.act[k] || 0) }; })
+    .sort((a, b) => Math.abs(b.ac - b.pr) - Math.abs(a.ac - a.pr));
+  if (!ps.length) { box.innerHTML = rows.length ? '<p class="eg-note">The chart fills in once these players’ games are played.</p>' : ""; return; }
+  const show = ps.slice(0, egPMax), mx = Math.max(...show.map(q => Math.max(q.pr, q.ac))) * 1.05 || 1, x = v => (100 * Math.max(0, v) / mx).toFixed(1);
+  box.innerHTML = '<div class="eg-pkey"><span><i class="p"></i>Projection</span><span><i></i>Beat it</span><span><i class="b"></i>Fell short</span></div>' +
+    show.map(q => { const up = q.ac >= q.pr, p = q.p, lo = Math.min(q.pr, q.ac), hi = Math.max(q.pr, q.ac);
+      return '<div class="eg-prow' + (up ? "" : " dn") + '"><div class="who"><b>' + egEsc(p.name) + "</b><small>" + p.pos + " · " + p.team + " · " + ST[q.k] + " " + q.ac + ", proj " + q.pr + "</small></div>" +
+        '<span class="tr" aria-hidden="true"><i class="sp" style="left:' + x(lo) + "%;width:" + (x(hi) - x(lo)).toFixed(1) + '%"></i><i class="pj" style="left:' + x(q.pr) + '%"></i><i class="ac" style="left:' + x(q.ac) + '%"></i></span>' +
+        '<span class="d ' + (up ? "eg-pos" : "eg-neg") + '">' + snum(q.ac - q.pr, 0) + "</span></div>"; }).join("") +
+    '<p class="eg-note" style="margin:8px 0 0">Each player’s main yardage projection, frozen at kickoff, against what he gained: the ' + show.length + " biggest misses either way of " + ps.length + " players projected for 20 or more" +
+      (ps.length > egPMax ? '. <button type="button" class="eg-more" style="display:inline-flex;margin:6px 0 0" id="eg-hp-all">Show all ' + ps.length + "</button>" : ".") + "</p>";
+  const all = $("#eg-hp-all"); if (all) all.addEventListener("click", () => { egPMax = 1e9; egHistPlayers(rows); });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".eg-more[data-eg-tbl]"); if (!b) return;
+  const t = document.getElementById(b.dataset.egTbl); if (!t) return;
+  const open = t.classList.toggle("eg-open"); b.setAttribute("aria-expanded", String(open));
+  b.textContent = b.textContent.replace(open ? /^Show/ : /^Hide/, open ? "Hide" : "Show");
+});
+egModel();
 
 /* The bankroll and pricing basis also apply on a game page. */
 const rerenderGames = renderGames;
