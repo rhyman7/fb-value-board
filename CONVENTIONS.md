@@ -850,6 +850,13 @@ were compared page by page before and after and are identical).
   listens for the address changing). What's live headings are sentence case.
 - **The manual** (`docs/manual/index.html`) keeps its reading column (760px) inside the site
   width, left aligned; its cover is the title block, and the "Learn" label is hidden in print.
+  Since Nov 30, 2026 it is in the +EDGE look (`data-look="edge"`; Learn mockup approved by Ryan),
+  screen only: navy colours, tiles under the cover (edition, chapters, screenshots, the PDF; read
+  from the cover and the first "What is new" box), the contents as chapter cards grouped by topic
+  that link to each chapter (chapter headings get ids `ch-N` on screen), and the earlier editions'
+  notes folded. The contents list stays in the page for print; "Contents" reads "Chapters" on
+  screen only. Print is pixel-identical (all 66 pages compared against main). A new chapter needs
+  no change unless it should go in a different group (`GROUPS` in the page's last script).
 - **The Weekly Review** (`review/index.html`) uses its own rules rather than `/site.css`. Each
   page function returns the breadcrumb (the section label), the heading and the one-sentence
   lede first, then `weekStrip()` as the controls row (the review's links and the week strip,
