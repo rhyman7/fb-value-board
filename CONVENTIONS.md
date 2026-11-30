@@ -195,6 +195,11 @@ boards in detail; this file is the rules.
   One file per snapshot, never edited; a header-only file is a snapshot the API had nothing
   for. Resume a stopped run with a new run and the same inputs, never **Re-run**. The boards
   never read these files; `experiments/pinnacle_grade.py` does.
+- The **Polymarket history probe** Action (`polymarket-history-probe.yml`, by hand only, Nov 30,
+  2026; `experiments/polymarket_history_probe.py`) commits only
+  `experiments/out/polymarket_history_probe/` and `data/props/api_usage.csv`: when Polymarket US
+  (and Kalshi) first appear in The Odds API's history for NFL and college lines and props. Step 1
+  of the Polymarket look-back; nothing feeds the boards.
 - **Frozen test fits: `experiments/frozen/`.** A pre-set test that is scored on weeks still to
   be played freezes its fit here before those weeks are scored (first: the NFL floor-rung
   re-reading, `rung_recalibration_map.json`, Nov 18, 2026, fitted on data through 2026 week 10
