@@ -734,6 +734,10 @@ boards in detail; this file is the rules.
   reads each setting's current value from the code and writes `docs/whats-live/index.html`
   (`/fb-value-board/docs/whats-live/`, not linked from the boards, `noindex`). The page is
   generated: never edit it by hand.
+- **In the +EDGE look (Nov 30, 2026; mockup approved by Ryan).** The script writes the page with
+  `data-look="edge"`. On screen only: navy cards, league tags, each change's setting and rule as two
+  boxes, a "When each went live" timeline up to the recheck date and a league filter over the cards
+  (both `.wl-x`, built in `edge_extras()`, hidden in print). Print is the page as before.
 - **Applying a provisional change means adding its row in the same pull request**, with the rule
   as written before the test, then running the script and committing the page. When a recheck
   decides a change, remove its row (or move a setting to "waiting") in the pull request that acts
@@ -1442,6 +1446,12 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
 - Titled **Weekly Value Boards**. Same layout, tokens and Archivo type as the Weekly Gridiron
   Board (rhyman7.github.io); keep it styled consistently with it. No league or team logos
   (Ryan's rule; the NCAA and NFL logos were removed Nov 30, 2026).
+- **In the +EDGE look (Nov 30, 2026; mockup approved by Ryan).** The page loads the one-site bar with
+  `data-shell="2" data-look="edge"` and `/site.css`. On screen only, a small script builds each
+  card's `.lx` block from the card's own link list: a line of this week's numbers from
+  `docs/feed/{cfb,nfl}.json` (week, games, updated), an "Open the board" button, and the links
+  grouped as This week, Printable and Track record (by the link text, so a new link lands in a
+  group if its name fits; check it does). The plain lists stay for print, which is as before.
 - A second cross-link goes to the Recommended list (`docs/recommended/`, Nov 20, 2026).
 - A cross-link under the cards goes to the Weekly Review (`review/`), and each card lists
   **Weekly Review** after Past Weeks.

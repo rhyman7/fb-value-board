@@ -15,7 +15,8 @@
 <meta property="og:url" content="https://rhyman7.github.io/fb-value-board/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@600;700&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261129">
 <style>
   /* Same tokens, type and layout as the Weekly Gridiron Board (rhyman7.github.io). */
   :root {
@@ -132,10 +133,54 @@
     .league-main { padding: 20px 16px 16px; }
     .league-links a { padding: 0 16px; }
   }
+  /* The +EDGE look (Nov 30, 2026; mockup approved by Ryan): screen only. Each league card gets a
+     line of this week's numbers from docs/feed, an "Open the board" button and its links grouped as
+     This week, Printable and Track record (.lx pieces, built by the script below). The plain link
+     lists stay in the page for print, which is as before. */
+  .lx { display: none; }
+  @media screen {
+    html.edge-look { --bg: var(--wgb-bg); --panel: var(--wgb-panel); --panel-alt: var(--wgb-raised); --border: var(--wgb-border); --text: var(--wgb-text); --text-dim: var(--wgb-dim); --mute: var(--wgb-dim); }
+    html.edge-look main { max-width: 1240px; padding: 34px 24px 48px; }
+    html.edge-look .hub-head { text-align: left; }
+    html.edge-look .hub-head::before { content: "Football"; display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--wgb-dim); margin-bottom: 6px; }
+    html.edge-look .hub-title { font-size: 44px; font-stretch: 100%; line-height: 1.08; letter-spacing: -.01em; }
+    html.edge-look .hub-sub { margin: 8px 0 0; max-width: 640px; }
+    html.edge-look .leagues { gap: 16px; }
+    html.edge-look .league { border-radius: var(--wgb-radius-card); }
+    html.edge-look .league-main { padding: 20px 20px 6px; }
+    html.edge-look .league-main:hover { background: none; }
+    html.edge-look .league-main:hover .league-tag, html.edge-look .league-main:hover .league-desc { color: var(--wgb-dim); }
+    html.edge-look .league-tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--wgb-dim); }
+    html.edge-look .league-name { font-size: 32px; font-stretch: 100%; line-height: 1.05; margin: 4px 0 8px; }
+    html.edge-look .league-arrow { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 14px; background: var(--wgb-raised); border: 1px solid var(--wgb-border);
+      font-family: var(--wgb-narrow); font-size: 15px; font-weight: 700; color: var(--wgb-text); }
+    html.edge-look .league-arrow::before { content: attr(data-badge); }
+    html.edge-look .league-arrow { font-size: 0; } html.edge-look .league-arrow::before { font-size: 15px; }
+    html.edge-look .league-main:hover .league-arrow { transform: none; color: var(--wgb-text); }
+    html.edge-look .league-links { display: none; }
+    html.edge-look .lx { display: grid; gap: 14px; padding: 8px 20px 20px; }
+    html.edge-look .lx-stat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    html.edge-look .lx-stat div { background: var(--wgb-bg); border: 1px solid var(--wgb-border); border-radius: 12px; padding: 8px 10px; }
+    html.edge-look .lx-stat span { display: block; font-size: 12px; color: var(--wgb-dim); }
+    html.edge-look .lx-stat b { font-family: var(--wgb-narrow); font-size: 20px; }
+    html.edge-look .lx-go { justify-self: start; display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--wgb-accent); color: var(--wgb-accent-ink); font-weight: 700; text-decoration: none; }
+    html.edge-look .lx h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wgb-dim); }
+    html.edge-look .lx-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    html.edge-look .lx-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border-radius: 999px; background: var(--wgb-raised); border: 1px solid var(--wgb-border); color: var(--wgb-text); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    html.edge-look .lx-links a:hover { border-color: var(--wgb-dim); }
+    html.edge-look .cross-link { margin: 12px 0 0; text-align: left; }
+    html.edge-look .cross-links { display: grid; gap: 10px; margin-top: 16px; }
+    html.edge-look .cross-link a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius-card); background: var(--wgb-panel); color: var(--wgb-text); font-size: 15px; }
+    html.edge-look .cross-link a:hover { border-color: var(--wgb-dim); }
+    html.edge-look footer { text-align: left; max-width: 1240px; margin: 0 auto; padding: 16px 24px 28px; border-top: 1px solid var(--wgb-border); }
+    @media (min-width: 821px) { html.edge-look .cross-links { grid-template-columns: 1fr 1fr; } html.edge-look .cross-link { margin: 0; } }
+    @media (max-width: 480px) { html.edge-look .lx-stat b { font-size: 16px; white-space: nowrap; } html.edge-look .hub-title { font-size: 32px; } html.edge-look main { padding: 22px 16px 36px; } html.edge-look .league-name { font-size: 26px; } }
+  }
+  @media print { html.edge-look { background: none; color-scheme: normal; } html.edge-look body { background: var(--bg); } }
 </style>
 </head>
 <body>
-<script src="/site-bar.js"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <script>
   // This page used to forward straight to the NFL board. Keep old links such
   // as /fb-value-board/#games working by sending any hashed URL there.
@@ -152,7 +197,7 @@
     <section class="league cfb">
       <a class="league-main" href="docs/cfb/">
         <span class="league-tag">College Football</span>
-        <span class="league-name">CFB Value Board <span class="league-arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="league-name">CFB Value Board <span class="league-arrow" aria-hidden="true" data-badge="CFB">&rarr;</span></span>
         <p class="league-desc">Every FBS game this week, with the model's spread, total and win probability next to the market's and the best price if one clears break-even.</p>
       </a>
       <ul class="league-links">
@@ -175,7 +220,7 @@
     <section class="league nfl">
       <a class="league-main" href="docs/">
         <span class="league-tag">NFL</span>
-        <span class="league-name">NFL Value Board <span class="league-arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="league-name">NFL Value Board <span class="league-arrow" aria-hidden="true" data-badge="NFL">&rarr;</span></span>
         <p class="league-desc">Every game this week, with the model's spread, total and win probability next to the market's and the best price if one clears break-even.</p>
       </a>
       <ul class="league-links">
@@ -194,9 +239,38 @@
     </section>
     </div>
   </div>
+  <div class="cross-links">
   <p class="cross-link"><a href="review/">Weekly Review: every game looked back on &rarr;</a></p>
   <p class="cross-link"><a href="docs/recommended/">Recommended: picks under fixed rules, with the live record &rarr;</a></p>
+  </div>
 </main>
+<script>
+  // +EDGE look, screen only: build each league card's grouped links from its own list (so a link
+  // added to the list shows here too) and a line of this week's numbers from the board's feed.
+  (function () {
+    if (!document.documentElement.classList.contains("edge-look")) return;
+    var GROUPS = [["This week", /matchups|games|parlays|players|props/i], ["Printable", /pdf/i], ["Track record", /past|review|ratings|record/i]];
+    document.querySelectorAll(".league").forEach(function (lg) {
+      var main = lg.querySelector(".league-main"), links = [].slice.call(lg.querySelectorAll(".league-links a"));
+      var nfl = lg.classList.contains("nfl"), box = document.createElement("div");
+      box.className = "lx";
+      box.innerHTML = '<div class="lx-stat"><div><span>Week</span><b data-k="week">&nbsp;</b></div><div><span>Games</span><b data-k="games">&nbsp;</b></div><div><span>Updated</span><b data-k="when">&nbsp;</b></div></div>' +
+        '<a class="lx-go" href="' + main.getAttribute("href") + '">Open the ' + (nfl ? "NFL" : "college") + ' board \u203A</a>' +
+        GROUPS.map(function (g) {
+          var a = links.filter(function (x) { return g[1].test(x.textContent); });
+          return a.length ? "<div><h3>" + g[0] + '</h3><div class="lx-links">' + a.map(function (x) { return x.outerHTML; }).join("") + "</div></div>" : "";
+        }).join("");
+      lg.appendChild(box);
+      fetch("docs/feed/" + (nfl ? "nfl" : "cfb") + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (f) {
+        if (!f) { box.querySelector(".lx-stat").remove(); return; }
+        var t = new Date(String(f.generated || "").replace(" UTC", "Z").replace(" ", "T"));
+        var set = function (k, v) { box.querySelector('[data-k="' + k + '"]').textContent = v; };
+        set("week", f.week); set("games", Object.keys(f.games || {}).length);
+        set("when", isNaN(t) ? "" : t.toLocaleDateString(undefined, { weekday: "short" }) + " " + t.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }));
+      }).catch(function () { var s = box.querySelector(".lx-stat"); if (s) s.remove(); });
+    });
+  })();
+</script>
 
 <footer>
   <p>Lines and prices: ESPN. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
