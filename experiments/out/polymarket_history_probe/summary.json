@@ -1,0 +1,192 @@
+{
+ "books": [
+  "polymarket_us",
+  "kalshi",
+  "polymarket"
+ ],
+ "lines": [
+  {
+   "league": "nfl",
+   "date": "2025-12-07T17:00:00Z",
+   "snapshot": "2025-12-07T16:55:37Z",
+   "games": 12,
+   "polymarket_us": 0,
+   "kalshi": 12,
+   "polymarket": 0
+  },
+  {
+   "league": "nfl",
+   "date": "2025-12-21T17:00:00Z",
+   "snapshot": "2025-12-21T16:55:37Z",
+   "games": 12,
+   "polymarket_us": 0,
+   "kalshi": 11,
+   "polymarket": 0
+  },
+  {
+   "league": "nfl",
+   "date": "2026-01-11T17:00:00Z",
+   "snapshot": "2026-01-11T16:55:37Z",
+   "games": 3,
+   "polymarket_us": 0,
+   "kalshi": 2,
+   "polymarket": 3
+  },
+  {
+   "league": "nfl",
+   "date": "2026-02-08T17:00:00Z",
+   "snapshot": "2026-02-08T16:55:37Z",
+   "games": 1,
+   "polymarket_us": 0,
+   "kalshi": 1,
+   "polymarket": 0
+  },
+  {
+   "league": "nfl",
+   "date": "2026-09-13T17:00:00Z",
+   "snapshot": "2026-09-13T16:55:36Z",
+   "games": 13,
+   "polymarket_us": 0,
+   "kalshi": 12,
+   "polymarket": 13
+  },
+  {
+   "league": "nfl",
+   "date": "2026-10-04T17:00:00Z",
+   "snapshot": "2026-10-04T16:55:36Z",
+   "games": 13,
+   "polymarket_us": 0,
+   "kalshi": 12,
+   "polymarket": 13
+  },
+  {
+   "league": "nfl",
+   "date": "2026-10-25T17:00:00Z",
+   "snapshot": "2026-10-25T16:55:36Z",
+   "games": 11,
+   "polymarket_us": 11,
+   "kalshi": 11,
+   "polymarket": 11
+  },
+  {
+   "league": "nfl",
+   "date": "2026-11-15T17:00:00Z",
+   "snapshot": "2026-11-15T16:55:36Z",
+   "games": 11,
+   "polymarket_us": 10,
+   "kalshi": 11,
+   "polymarket": 11
+  },
+  {
+   "league": "nfl",
+   "date": "2026-11-29T17:00:00Z",
+   "snapshot": "2026-11-29T16:55:36Z",
+   "games": 10,
+   "polymarket_us": 10,
+   "kalshi": 9,
+   "polymarket": 10
+  },
+  {
+   "league": "cfb",
+   "date": "2025-12-06T16:00:00Z",
+   "snapshot": "2025-12-06T15:55:38Z",
+   "games": 5,
+   "polymarket_us": 0,
+   "kalshi": 0,
+   "polymarket": 0
+  },
+  {
+   "league": "cfb",
+   "date": "2026-01-01T15:00:00Z",
+   "snapshot": "2026-01-01T14:55:37Z",
+   "games": 3,
+   "polymarket_us": 0,
+   "kalshi": 3,
+   "polymarket": 0
+  },
+  {
+   "league": "cfb",
+   "date": "2026-01-19T20:00:00Z",
+   "snapshot": "2026-01-19T19:55:37Z",
+   "games": 1,
+   "polymarket_us": 0,
+   "kalshi": 0,
+   "polymarket": 1
+  },
+  {
+   "league": "cfb",
+   "date": "2026-08-29T16:00:00Z",
+   "snapshot": "2026-08-29T15:55:38Z",
+   "games": 8,
+   "polymarket_us": 0,
+   "kalshi": 3,
+   "polymarket": 0
+  },
+  {
+   "league": "cfb",
+   "date": "2026-09-19T16:00:00Z",
+   "snapshot": "2026-09-19T15:55:36Z",
+   "games": 69,
+   "polymarket_us": 0,
+   "kalshi": 41,
+   "polymarket": 0
+  },
+  {
+   "league": "cfb",
+   "date": "2026-10-10T16:00:00Z",
+   "snapshot": "2026-10-10T15:55:36Z",
+   "games": 46,
+   "polymarket_us": 0,
+   "kalshi": 46,
+   "polymarket": 46
+  },
+  {
+   "league": "cfb",
+   "date": "2026-10-31T16:00:00Z",
+   "snapshot": "2026-10-31T15:55:36Z",
+   "games": 47,
+   "polymarket_us": 0,
+   "kalshi": 47,
+   "polymarket": 47
+  },
+  {
+   "league": "cfb",
+   "date": "2026-11-14T16:00:00Z",
+   "snapshot": "2026-11-14T15:55:36Z",
+   "games": 55,
+   "polymarket_us": 0,
+   "kalshi": 54,
+   "polymarket": 53
+  },
+  {
+   "league": "cfb",
+   "date": "2026-11-28T16:00:00Z",
+   "snapshot": "2026-11-28T15:55:36Z",
+   "games": 53,
+   "polymarket_us": 0,
+   "kalshi": 52,
+   "polymarket": 51
+  }
+ ],
+ "props": [
+  {
+   "league": "nfl",
+   "date": "2026-11-29T17:00:00Z",
+   "game": "Atlanta Falcons @ Minnesota Vikings",
+   "outcomes_by_book_market": {
+    "kalshi": {
+     "player_pass_yds_alternate": 20,
+     "player_reception_yds_alternate": 200,
+     "player_rush_yds_alternate": 92
+    },
+    "polymarket": {
+     "player_anytime_td": 42,
+     "player_pass_yds_alternate": 19,
+     "player_reception_yds_alternate": 64,
+     "player_rush_yds_alternate": 23
+    }
+   }
+  }
+ ],
+ "credits_estimated": 220
+}
