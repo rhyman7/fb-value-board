@@ -704,6 +704,15 @@ boards in detail; this file is the rules.
   since Nov 4, 2026 on the 2026 season alone.
 - A mixed result (better on one measure, worse on another), or better everywhere but under 1 standard
   error on the holdout, is not kept. It goes to Ryan as a trade-off for him to decide.
+- **Judge each piece on its own when the change splits (Nov 29, 2026, Ryan).** If a change can be
+  switched on for one stat, position or league without the others (it has a per-piece switch, or
+  can be given one), the plan says so before the run, lists the pieces, and gives each piece its own
+  measures. Each piece is then kept or not under the rule above on its own measures: a piece that
+  passes is a clean keep (provisional like any other), not a trade-off, even if another piece fails.
+  The props check counts for the piece it touches. A change that cannot split (one weight, one
+  setting that moves everything) is judged whole. Splitting after the results are seen is still
+  allowed, but only as a trade-off for Ryan: the seasons that picked the piece cannot also confirm it
+  (the Nov 17 role-change pieces and the Nov 29 RB rushing-yards lead are examples).
 - Every model test includes a props check where relevant.
 - **Player-projection tests are scored at bet time too (Nov 11, 2026).** Any change whose input is
   who is expected to play (shares, team sums, usage handed to teammates, availability) is scored on
