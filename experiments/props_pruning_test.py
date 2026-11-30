@@ -198,11 +198,15 @@ NFL_ITEMS = {
 
 def judge(ms: dict, league: str) -> str:
     """ms: name -> measure dict with diff, se (diff = without - with; lower is better)."""
-    hold = {n: m for n, m in ms.items() if m.get("n") and "holdout" in n}
-    if any(m["diff"] >= m["se"] for m in hold.values()):
+    # an item that changes nothing on these seasons (diff and se both 0) is not scorable here
+    scored = {n: m for n, m in ms.items() if m.get("n") and "2026" not in n and (m["diff"] != 0 or m["se"] != 0)}
+    if not scored:
+        return "NOT SCORABLE on the tuning and holdout seasons (it changes nothing there); judged by its January recheck"
+    hold = {n: m for n, m in scored.items() if "holdout" in n}
+    if any(m["diff"] > 0 and m["diff"] >= m["se"] for m in hold.values()):
         return "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
-    lines_hold = [m for n, m in ms.items() if m.get("n") and ("lines" in n or "rungs" in n)]
-    worse_1se = any(m["diff"] >= m["se"] for m in ms.values() if m.get("n") and "2026" not in n)
+    lines_hold = [m for n, m in scored.items() if "lines" in n or "rungs" in n]
+    worse_1se = any(m["diff"] > 0 and m["diff"] >= m["se"] for m in scored.values())
     if not worse_1se and all(m["diff"] <= 0 for m in lines_hold):
         return "COMES OFF (proposal): not worse by 1 SE anywhere and not worse at any lines measure"
     return "EARNS LITTLE: stays on (no holdout measure 1 SE worse without it, but not clean enough to come off)"
@@ -363,9 +367,23 @@ def OUT(league: str) -> Path:
     return HERE / "out" / f"props_pruning_test_{league}.json"
 
 
+def rejudge(league: str) -> dict:
+    """Re-read the verdicts from the saved scores (after the Nov 29 judge fix: a measure that does not
+    move, diff = se = 0, no longer counts as "worse by 1 SE")."""
+    r = json.loads(OUT(league).read_text())
+    for v in r["items"].values():
+        v["verdict"] = judge(v["measures"], league)
+    for v in (r.get("overlap") or {}).values() if isinstance(r.get("overlap"), dict) else []:
+        v["verdict"] = judge(v["measures"], league)
+    OUT(league).write_text(json.dumps(r, indent=1, default=str))
+    return r
+
+
 if __name__ == "__main__":
     lg = sys.argv[1] if len(sys.argv) > 1 else "nfl"
-    if lg == "nfl-build":
+    if lg.startswith("rejudge-"):
+        rejudge(lg.split("-", 1)[1])
+    elif lg == "nfl-build":
         nfl_tables()
     elif lg == "nfl":
         run_nfl()
