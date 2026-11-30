@@ -3482,3 +3482,39 @@ Pulled: Pinnacle/DK/FD game lines for NFL 2020-2022 and 2026 and college 2021-20
 
 - **PFF skill pairs (Nov 13):** Brier with minus without, all four stats: +0.00008 ± 0.00037 game-day (4,121 props), −0.00005 ± 0.00041 bet-time. Passing yards +0.0002 ± 0.0011, receiving yards +0.0001 ± 0.0006. No measurable difference on 2023.
 - **QB rushing chance shift (0.30):** −0.0204 ± 0.0055 game-day (216 props), −0.0195 ± 0.0055 bet-time: better by about 3.6 SE. The overs cleared 51.9%; the model said 39.9% with the shift and 33.1% without.
+
+## Elastic net in the game model, and the props pruning test (Nov 29, 2026): nothing changes
+
+Ryan asked whether Lasso is worth trying. Two pre-set tests, rules written first (Project docs
+`claude/plan-elastic-net-game-model-test-2026-11-29.md`, `claude/plan-props-pruning-test-2026-11-29.md`;
+results `claude/elastic-net-and-props-pruning-results-2026-11-29.md`). No board change, no credits.
+
+**Elastic net in place of ridge** (`experiments/elastic_net_game_test.py`, `experiments/out/elastic_net_game_test.json`).
+15 settings per fit (Lasso share 0.25/0.5/0.75 x penalty 0.25-64 times the board's), chosen on tuning alone.
+At share 0 it reproduces the board's ridge exactly (checked to 1e-10).
+- NFL margin, college margin (the market-residual stack), college total: no setting better than the board
+  on every tuning measure; nothing carried to the holdout. Best NFL margin setting: average miss -0.0008 on
+  tuning, side win rate worse.
+- NFL total: a "trade-off" in name only. The 0.05 weight cap leaves the board's total where it was:
+  average and RMS miss equal to four decimals, 1 side changed of 1,280 tuning games and 3 of 1,871
+  holdout games (holdout over/under win rate 51.62% to 51.56%). Not kept.
+- The chosen NFL total setting zeroed no input. Ridge stays everywhere.
+
+**Props pruning: each addition switched off alone on today's full board** (`experiments/props_pruning_test.py`,
+`experiments/props_pruning_cfb_qbrush.py`; scores in `experiments/out/props_pruning_test_*.json` and
+`props_pruning_rerun_*.json`). "Without minus with": positive = the board is worse without it.
+Every item that could be scored stays: switching it off makes at least one holdout measure worse by 1+ SE.
+- NFL PFF route share: bet-time receptions +0.0045 ± 0.0018, receiving yards +0.046 ± 0.022, main lines at the close +0.00074 ± 0.00036.
+- NFL PFF passing pair: passing-yards RMSE +0.33 ± 0.11 (game-day holdout); main lines slightly better without (-0.0003 ± 0.0009, noise).
+- NFL WOPR standing: receiving yards +0.072 ± 0.022 (bet-time holdout), floor rungs +0.0010 ± 0.0003. Its constants were fitted on 2014-25, so this favours it.
+- NFL per-start QB rushing: carries +0.084 ± 0.020, main lines +0.0052 ± 0.0025 (game-day).
+- NFL boosted step: carries, receptions and receiving yards 3.8-5.7 SE worse without it on the holdout. **RB rushing yards is the exception**: better without it on tuning and holdout (holdout -0.24 ± 0.12 game-day, -0.16 ± 0.13 bet-time) and on the RB rushing floor rungs (-0.0042 ± 0.0018). Found by looking at every season, so it is a lead only; 2026 so far goes the other way (+0.08 ± 0.34).
+- NFL role change, receiving (rerun of `role_change_spread_test.py --league nfl` on today's tables): receiving-yards log-likelihood worse without by 3.2 SE (holdout); receptions under 1 SE; pooled 2025 floor rungs better without (2.5 SE, includes the rushing pieces that are not applied).
+- NFL over-lean shade: not re-run. It uses only the books' prices, nothing else on the board, so its with/without numbers are the Nov 9 test's.
+- College PFF skill pairs: passing yards +0.26 ± 0.06, receiving yards +0.041 ± 0.009 (game-day holdout); 2026 passing slightly better without (-0.17 ± 0.16, reported).
+- College QB rushing shift: main lines +0.013 to +0.016 (3.2-3.7 SE) and rungs +0.005 to +0.007 (2.8-3.5 SE) worse without. Even with it the model reads these lines worse than the books.
+- College role change, rushing: carries and rushing-yards log-likelihood worse without by 5.8 and 9.3 SE (holdout); pooled 2024 main lines better without (2.1 SE).
+- College props nudge: the books alone are worse than the nudge on 19 of 20 measures, 2024 all-stats by 3.2-3.3 SE.
+- Not scorable on 2017-25: the college big-underdog QB term (applies from 2026; 2026 reported, 1.6-1.8 yards RMSE worse without, 3.5-3.7 SE) and the college Questionable/GTD shading (the official reports start in 2026). Both stay with their January rechecks.
+- No two items qualified to come off, so no overlap runs.
+- Disclosed: the first verdict pass counted a measure that did not move (difference and SE both 0) as "worse by 1 SE"; fixed before any verdict was reported and re-read from the saved scores. The plan named `cfb_qb_rush_calibration_test.py` for the college QB rushing shift, but on today's code its baseline already carries the shift, so the shift was switched off directly instead.

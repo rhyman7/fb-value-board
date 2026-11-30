@@ -607,3 +607,10 @@ parts of the season, while the line still moved the model's way (+0.7 to +0.9 po
 nearly all of it came from unders (2+: 334-222, 60.1%, against overs 652-607); in 2026 unders are 38-45.
 One bad season does not cancel five, but it is the only season the lead had not been fitted around,
 and it is the reason these stay unstaked.
+
+## Elastic net and the props pruning test (Nov 29, 2026): nothing changes
+
+Both leagues; written up in FEATURES.md under the same heading. College: the elastic net market-residual
+margin and total failed on tuning; every college props addition that could be scored stays (PFF skill
+pairs, QB rushing shift, role change in rushing, Parlays nudge). The big-underdog QB term and the
+Questionable/GTD shading cannot be switched off on 2017-25 and stay with their January rechecks.

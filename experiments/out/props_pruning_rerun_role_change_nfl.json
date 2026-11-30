@@ -1,0 +1,367 @@
+{
+ "plan": "claude/plan-role-change-spread-test-2026-11-17.md",
+ "league": "nfl",
+ "u_share": {
+  "carries u >= 0.15": 0.0438,
+  "catch u >= 0.15": 0.0077
+ },
+ "loglik": {
+  "receptions tuning": {
+   "all": {
+    "rows": 18720,
+    "ll_base": -1.96528,
+    "ll_u": -1.96518,
+    "gain": 0.0001,
+    "se": 0.000301,
+    "z": 0.33
+   },
+   "u >= 0.15": {
+    "rows": 288,
+    "ll_base": -2.12353,
+    "ll_u": -2.11641,
+    "gain": 0.007125,
+    "se": 0.005473,
+    "z": 1.3
+   }
+  },
+  "receptions holdout": {
+   "all": {
+    "rows": 29365,
+    "ll_base": -1.93674,
+    "ll_u": -1.93662,
+    "gain": 0.000121,
+    "se": 0.000169,
+    "z": 0.72
+   },
+   "u >= 0.15": {
+    "rows": 585,
+    "ll_base": -2.2127,
+    "ll_u": -2.21498,
+    "gain": -0.00228,
+    "se": 0.003801,
+    "z": -0.6
+   }
+  },
+  "carries tuning": {
+   "all": {
+    "rows": 5651,
+    "ll_base": -3.0128,
+    "ll_u": -3.00997,
+    "gain": 0.002824,
+    "se": 0.000991,
+    "z": 2.85
+   },
+   "u >= 0.15": {
+    "rows": 1596,
+    "ll_base": -3.08025,
+    "ll_u": -3.07324,
+    "gain": 0.007006,
+    "se": 0.002902,
+    "z": 2.41
+   }
+  },
+  "carries holdout": {
+   "all": {
+    "rows": 8615,
+    "ll_base": -2.94095,
+    "ll_u": -2.93767,
+    "gain": 0.003285,
+    "se": 0.000842,
+    "z": 3.9
+   },
+   "u >= 0.15": {
+    "rows": 2230,
+    "ll_base": -2.9979,
+    "ll_u": -3.00164,
+    "gain": -0.003741,
+    "se": 0.002476,
+    "z": -1.51
+   }
+  },
+  "rec_yds tuning": {
+   "all": {
+    "rows": 18721,
+    "ll_base": -4.04646,
+    "ll_u": -4.04509,
+    "gain": 0.001366,
+    "se": 0.000293,
+    "z": 4.66
+   },
+   "u >= 0.15": {
+    "rows": 283,
+    "ll_base": -4.38343,
+    "ll_u": -4.37296,
+    "gain": 0.010478,
+    "se": 0.005647,
+    "z": 1.86
+   }
+  },
+  "rec_yds holdout": {
+   "all": {
+    "rows": 29285,
+    "ll_base": -4.02743,
+    "ll_u": -4.02678,
+    "gain": 0.000654,
+    "se": 0.000206,
+    "z": 3.18
+   },
+   "u >= 0.15": {
+    "rows": 590,
+    "ll_base": -4.56428,
+    "ll_u": -4.56497,
+    "gain": -0.000686,
+    "se": 0.003657,
+    "z": -0.19
+   }
+  },
+  "rush_yds tuning": {
+   "all": {
+    "rows": 6046,
+    "ll_base": -4.33553,
+    "ll_u": -4.33245,
+    "gain": 0.003082,
+    "se": 0.000871,
+    "z": 3.54
+   },
+   "u >= 0.15": {
+    "rows": 1649,
+    "ll_base": -4.39315,
+    "ll_u": -4.38369,
+    "gain": 0.009461,
+    "se": 0.002704,
+    "z": 3.5
+   }
+  },
+  "rush_yds holdout": {
+   "all": {
+    "rows": 9362,
+    "ll_base": -4.35974,
+    "ll_u": -4.35802,
+    "gain": 0.001728,
+    "se": 0.000642,
+    "z": 2.69
+   },
+   "u >= 0.15": {
+    "rows": 2321,
+    "ll_base": -4.44376,
+    "ll_u": -4.44869,
+    "gain": -0.004926,
+    "se": 0.001949,
+    "z": -2.53
+   }
+  }
+ },
+ "coef": {
+  "tune 2014": {
+   "receptions|WR": 5.14,
+   "receptions|TE": 1.257,
+   "receptions|RB": 3.271,
+   "carries|RB": 1.71,
+   "rec_yds|WR": 0.002,
+   "rec_yds|TE": -2.509,
+   "rec_yds|RB": -1.942,
+   "rush_yds|RB": -0.583
+  },
+  "tune 2015": {
+   "receptions|WR": 3.584,
+   "receptions|TE": -1.248,
+   "receptions|RB": 3.181,
+   "carries|RB": 1.709,
+   "rec_yds|WR": 1.304,
+   "rec_yds|TE": -3.528,
+   "rec_yds|RB": -3.505,
+   "rush_yds|RB": -0.43
+  },
+  "tune 2016": {
+   "receptions|WR": 3.118,
+   "receptions|TE": -0.747,
+   "receptions|RB": 2.693,
+   "carries|RB": 1.585,
+   "rec_yds|WR": 0.474,
+   "rec_yds|TE": -4.288,
+   "rec_yds|RB": -2.543,
+   "rush_yds|RB": -0.22
+  },
+  "tune 2017": {
+   "receptions|WR": 4.533,
+   "receptions|TE": -2.47,
+   "receptions|RB": 2.987,
+   "carries|RB": 1.901,
+   "rec_yds|WR": 1.419,
+   "rec_yds|TE": -0.958,
+   "rec_yds|RB": -0.899,
+   "rush_yds|RB": -0.278
+  },
+  "tune 2018": {
+   "receptions|WR": 4.227,
+   "receptions|TE": 0.376,
+   "receptions|RB": 3.417,
+   "carries|RB": 1.93,
+   "rec_yds|WR": 0.004,
+   "rec_yds|TE": -5.657,
+   "rec_yds|RB": -1.219,
+   "rush_yds|RB": -0.415
+  },
+  "hold 2019": {
+   "receptions|WR": 4.139,
+   "receptions|TE": -0.589,
+   "receptions|RB": 3.101,
+   "carries|RB": 1.778,
+   "rec_yds|WR": 0.009,
+   "rec_yds|TE": -3.454,
+   "rec_yds|RB": -1.969,
+   "rush_yds|RB": -0.382
+  },
+  "hold 2020": {
+   "receptions|WR": 3.238,
+   "receptions|TE": 1.738,
+   "receptions|RB": 2.153,
+   "carries|RB": 1.834,
+   "rec_yds|WR": 0.002,
+   "rec_yds|TE": -2.389,
+   "rec_yds|RB": -2.55,
+   "rush_yds|RB": -0.373
+  },
+  "hold 2021": {
+   "receptions|WR": 4.192,
+   "receptions|TE": 2.527,
+   "receptions|RB": 3.381,
+   "carries|RB": 1.728,
+   "rec_yds|WR": 0.004,
+   "rec_yds|TE": -2.796,
+   "rec_yds|RB": -3.487,
+   "rush_yds|RB": -0.531
+  },
+  "hold 2022": {
+   "receptions|WR": 3.719,
+   "receptions|TE": 4.274,
+   "receptions|RB": 3.345,
+   "carries|RB": 1.671,
+   "rec_yds|WR": -0.199,
+   "rec_yds|TE": -2.663,
+   "rec_yds|RB": -3.104,
+   "rush_yds|RB": -0.633
+  },
+  "hold 2023": {
+   "receptions|WR": 3.272,
+   "receptions|TE": 4.272,
+   "receptions|RB": 3.718,
+   "carries|RB": 1.625,
+   "rec_yds|WR": -0.416,
+   "rec_yds|TE": -2.071,
+   "rec_yds|RB": -3.068,
+   "rush_yds|RB": -0.719
+  },
+  "hold 2024": {
+   "receptions|WR": 3.235,
+   "receptions|TE": 4.014,
+   "receptions|RB": 3.515,
+   "carries|RB": 1.634,
+   "rec_yds|WR": 0.0,
+   "rec_yds|TE": -1.975,
+   "rec_yds|RB": -2.563,
+   "rush_yds|RB": -0.751
+  },
+  "hold 2025": {
+   "receptions|WR": 2.727,
+   "receptions|TE": 3.09,
+   "receptions|RB": 3.914,
+   "carries|RB": 1.653,
+   "rec_yds|WR": -0.532,
+   "rec_yds|TE": -2.253,
+   "rec_yds|RB": -2.404,
+   "rush_yds|RB": -0.774
+  },
+  "hold 2026": {
+   "receptions|WR": 1.898,
+   "receptions|TE": 3.046,
+   "receptions|RB": 4.327,
+   "carries|RB": 1.696,
+   "rec_yds|WR": -2.208,
+   "rec_yds|TE": -2.209,
+   "rec_yds|RB": -2.277,
+   "rush_yds|RB": -0.8
+  }
+ },
+ "lines": {
+  "2023-25 main lines game-day (close)": {
+   "props": 23203,
+   "games": 848,
+   "brier_base": 0.25816,
+   "brier_u": 0.2581,
+   "u_minus_base": -5.8e-05,
+   "se": 5.4e-05,
+   "z": -1.07,
+   "base_minus_books": 0.00824,
+   "u_minus_books": 0.00818,
+   "books_se": 0.00099,
+   "mean_abs_move": 0.0034,
+   "rec_yds": {
+    "props": 17747,
+    "u_minus_base": -4.6e-05,
+    "se": 5.1e-05
+   },
+   "rush_yds": {
+    "props": 5456,
+    "u_minus_base": -9.8e-05,
+    "se": 0.000161
+   }
+  },
+  "2023-25 main lines bet-time (flag)": {
+   "props": 13354,
+   "games": 815,
+   "brier_base": 0.25501,
+   "brier_u": 0.25499,
+   "u_minus_base": -1.9e-05,
+   "se": 6.2e-05,
+   "z": -0.31,
+   "base_minus_books": 0.00499,
+   "u_minus_books": 0.00497,
+   "books_se": 0.00119,
+   "mean_abs_move": 0.0031,
+   "rec_yds": {
+    "props": 10021,
+    "u_minus_base": 1.1e-05,
+    "se": 6e-05
+   },
+   "rush_yds": {
+    "props": 3333,
+    "u_minus_base": -0.00011,
+    "se": 0.000176
+   }
+  }
+ },
+ "rungs": {
+  "2025 floor rungs game-day": {
+   "props": 10500,
+   "games": 285,
+   "brier_base": 0.16744,
+   "brier_u": 0.16771,
+   "u_minus_base": 0.000274,
+   "se": 0.000112,
+   "z": 2.45,
+   "base_minus_books": 0.00921,
+   "u_minus_books": 0.00948,
+   "books_se": 0.00143,
+   "mean_abs_move": 0.0057,
+   "rec_yds": {
+    "props": 7707,
+    "u_minus_base": 5.7e-05,
+    "se": 9.5e-05
+   },
+   "rush_yds": {
+    "props": 2793,
+    "u_minus_base": 0.000874,
+    "se": 0.000319
+   }
+  }
+ },
+ "measures": {
+  "loglik": 8,
+  "lines": 2,
+  "rungs": 1
+ },
+ "kept": false,
+ "loglik_pass": false,
+ "lines_pass": false
+}

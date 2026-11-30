@@ -1,0 +1,349 @@
+{
+ "plan": "claude/plan-props-pruning-test-2026-11-29.md",
+ "items": {
+  "C1": {
+   "name": "PFF skill and matchup inputs",
+   "measures": {
+    "pass_yds QB RMSE gameday tuning": {
+     "n": 4095,
+     "with": 93.856,
+     "without": 93.911,
+     "diff": 0.05506,
+     "se": 0.03775
+    },
+    "pass_yds QB RMSE gameday holdout": {
+     "n": 6960,
+     "with": 89.0599,
+     "without": 89.3162,
+     "diff": 0.25631,
+     "se": 0.0587
+    },
+    "pass_yds QB RMSE gameday 2026": {
+     "n": 1333,
+     "with": 80.7486,
+     "without": 80.5777,
+     "diff": -0.17094,
+     "se": 0.15839
+    },
+    "pass_yds QB RMSE bettime tuning": {
+     "n": 4062,
+     "with": 93.6254,
+     "without": 93.6759,
+     "diff": 0.05049,
+     "se": 0.03774
+    },
+    "pass_yds QB RMSE bettime holdout": {
+     "n": 6864,
+     "with": 88.6176,
+     "without": 88.8689,
+     "diff": 0.25125,
+     "se": 0.05895
+    },
+    "pass_yds QB RMSE bettime 2026": {
+     "n": 1318,
+     "with": 81.4843,
+     "without": 81.271,
+     "diff": -0.21325,
+     "se": 0.1602
+    },
+    "pass_yds QB main lines 2024 gameday holdout": {
+     "n": 615,
+     "with": 0.25409,
+     "without": 0.25594,
+     "books": 0.25003,
+     "diff": 0.001856,
+     "se": 0.00087
+    },
+    "pass_yds QB main lines 2024 bettime holdout": {
+     "n": 614,
+     "with": 0.2534,
+     "without": 0.25509,
+     "books": 0.25003,
+     "diff": 0.001693,
+     "se": 0.000878
+    },
+    "pass_yds QB main lines 2025 gameday holdout": {
+     "n": 629,
+     "with": 0.24936,
+     "without": 0.24998,
+     "books": 0.24996,
+     "diff": 0.000623,
+     "se": 0.000915
+    },
+    "pass_yds QB main lines 2025 bettime holdout": {
+     "n": 624,
+     "with": 0.2498,
+     "without": 0.25054,
+     "books": 0.24996,
+     "diff": 0.000743,
+     "se": 0.000912
+    },
+    "rec_yds WR/TE/RB RMSE gameday tuning": {
+     "n": 26884,
+     "with": 31.0641,
+     "without": 31.0886,
+     "diff": 0.02448,
+     "se": 0.01279
+    },
+    "rec_yds WR/TE/RB RMSE gameday holdout": {
+     "n": 47233,
+     "with": 29.6198,
+     "without": 29.6607,
+     "diff": 0.04082,
+     "se": 0.00916
+    },
+    "rec_yds WR/TE/RB RMSE gameday 2026": {
+     "n": 9175,
+     "with": 28.372,
+     "without": 28.37,
+     "diff": -0.00206,
+     "se": 0.02467
+    },
+    "rec_yds WR/TE/RB RMSE bettime tuning": {
+     "n": 26317,
+     "with": 31.2598,
+     "without": 31.2784,
+     "diff": 0.01864,
+     "se": 0.01088
+    },
+    "rec_yds WR/TE/RB RMSE bettime holdout": {
+     "n": 46566,
+     "with": 29.6762,
+     "without": 29.7116,
+     "diff": 0.03541,
+     "se": 0.00826
+    },
+    "rec_yds WR/TE/RB RMSE bettime 2026": {
+     "n": 9024,
+     "with": 28.53,
+     "without": 28.5337,
+     "diff": 0.00367,
+     "se": 0.02425
+    },
+    "rec_yds WR main lines 2024 gameday holdout": {
+     "n": 1341,
+     "with": 0.25572,
+     "without": 0.25642,
+     "books": 0.25001,
+     "diff": 0.0007,
+     "se": 0.000496
+    },
+    "rec_yds WR main lines 2024 bettime holdout": {
+     "n": 1295,
+     "with": 0.25493,
+     "without": 0.25579,
+     "books": 0.25001,
+     "diff": 0.000867,
+     "se": 0.00049
+    },
+    "rec_yds WR main lines 2025 gameday holdout": {
+     "n": 1506,
+     "with": 0.25399,
+     "without": 0.25433,
+     "books": 0.24995,
+     "diff": 0.000334,
+     "se": 0.000514
+    },
+    "rec_yds WR main lines 2025 bettime holdout": {
+     "n": 1452,
+     "with": 0.25483,
+     "without": 0.25511,
+     "books": 0.24995,
+     "diff": 0.000281,
+     "se": 0.000507
+    },
+    "rec_yds TE main lines 2024 gameday holdout": {
+     "n": 263,
+     "with": 0.24144,
+     "without": 0.24191,
+     "books": 0.25024,
+     "diff": 0.000468,
+     "se": 0.000468
+    },
+    "rec_yds TE main lines 2024 bettime holdout": {
+     "n": 253,
+     "with": 0.24112,
+     "without": 0.24196,
+     "books": 0.25025,
+     "diff": 0.000844,
+     "se": 0.000586
+    },
+    "rec_yds TE main lines 2025 gameday holdout": {
+     "n": 309,
+     "with": 0.25238,
+     "without": 0.25294,
+     "books": 0.25,
+     "diff": 0.000563,
+     "se": 0.000698
+    },
+    "rec_yds TE main lines 2025 bettime holdout": {
+     "n": 288,
+     "with": 0.25039,
+     "without": 0.25077,
+     "books": 0.25,
+     "diff": 0.000373,
+     "se": 0.000852
+    },
+    "rec_yds RB main lines 2024 gameday holdout": {
+     "n": 166,
+     "with": 0.23006,
+     "without": 0.23197,
+     "books": 0.25017,
+     "diff": 0.001907,
+     "se": 0.001403
+    },
+    "rec_yds RB main lines 2024 bettime holdout": {
+     "n": 167,
+     "with": 0.23215,
+     "without": 0.23366,
+     "books": 0.25017,
+     "diff": 0.001507,
+     "se": 0.001454
+    },
+    "rec_yds RB main lines 2025 gameday holdout": {
+     "n": 129,
+     "with": 0.25868,
+     "without": 0.26125,
+     "books": 0.24976,
+     "diff": 0.00257,
+     "se": 0.001845
+    },
+    "rec_yds RB main lines 2025 bettime holdout": {
+     "n": 129,
+     "with": 0.25458,
+     "without": 0.25741,
+     "books": 0.24976,
+     "diff": 0.002834,
+     "se": 0.002278
+    },
+    "receptions WR/TE/RB RMSE gameday tuning": {
+     "n": 26884,
+     "with": 1.8709,
+     "without": 1.8711,
+     "diff": 0.00028,
+     "se": 0.00024
+    },
+    "receptions WR/TE/RB RMSE gameday holdout": {
+     "n": 47233,
+     "with": 1.8109,
+     "without": 1.8115,
+     "diff": 0.00061,
+     "se": 0.00025
+    },
+    "receptions WR/TE/RB RMSE gameday 2026": {
+     "n": 9175,
+     "with": 1.7642,
+     "without": 1.7645,
+     "diff": 0.00032,
+     "se": 0.00071
+    },
+    "receptions WR/TE/RB RMSE bettime tuning": {
+     "n": 26317,
+     "with": 1.8791,
+     "without": 1.8793,
+     "diff": 0.00018,
+     "se": 0.00019
+    },
+    "receptions WR/TE/RB RMSE bettime holdout": {
+     "n": 46566,
+     "with": 1.8156,
+     "without": 1.816,
+     "diff": 0.00037,
+     "se": 0.00018
+    },
+    "receptions WR/TE/RB RMSE bettime 2026": {
+     "n": 9024,
+     "with": 1.7679,
+     "without": 1.7682,
+     "diff": 0.00031,
+     "se": 0.00061
+    }
+   },
+   "verdict": "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
+  },
+  "C4": {
+   "name": "Quarterbacks on big underdogs",
+   "measures": {
+    "pass_yds QB RMSE gameday tuning": {
+     "n": 4127,
+     "with": 92.8791,
+     "without": 92.8791,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "pass_yds QB RMSE gameday holdout": {
+     "n": 7026,
+     "with": 88.3138,
+     "without": 88.3138,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "pass_yds QB RMSE gameday 2026": {
+     "n": 1357,
+     "with": 80.0122,
+     "without": 81.644,
+     "diff": 1.63181,
+     "se": 0.46771
+    },
+    "pass_yds QB RMSE bettime tuning": {
+     "n": 4091,
+     "with": 92.7225,
+     "without": 92.7225,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "pass_yds QB RMSE bettime holdout": {
+     "n": 6927,
+     "with": 87.8529,
+     "without": 87.8529,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "pass_yds QB RMSE bettime 2026": {
+     "n": 1342,
+     "with": 80.6759,
+     "without": 82.4382,
+     "diff": 1.76228,
+     "se": 0.47361
+    },
+    "pass_yds QB main lines 2024 gameday holdout": {
+     "n": 615,
+     "with": 0.25409,
+     "without": 0.25409,
+     "books": 0.25003,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "pass_yds QB main lines 2024 bettime holdout": {
+     "n": 614,
+     "with": 0.2534,
+     "without": 0.2534,
+     "books": 0.25003,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "pass_yds QB main lines 2025 gameday holdout": {
+     "n": 629,
+     "with": 0.24936,
+     "without": 0.24936,
+     "books": 0.24996,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "pass_yds QB main lines 2025 bettime holdout": {
+     "n": 624,
+     "with": 0.2498,
+     "without": 0.2498,
+     "books": 0.24996,
+     "diff": 0.0,
+     "se": 0.0
+    }
+   },
+   "verdict": "NOT SCORABLE on the tuning and holdout seasons (it changes nothing there); judged by its January recheck"
+  }
+ },
+ "not scored here": {
+  "C5 Questionable / GTD shading": "the official availability reports exist only from 2026, so the tuning and holdout seasons have nothing to switch off; it stays with its January recheck",
+  "college floor rungs": "not scored in this pass (the measure was built for NFL alternate lines); main lines only"
+ }
+}

@@ -1,0 +1,584 @@
+{
+ "plan": "claude/plan-props-pruning-test-2026-11-29.md",
+ "items": {
+  "N1": {
+   "name": "PFF route share in the boosted step",
+   "measures": {
+    "receptions WR/RB RMSE gameday tuning": {
+     "n": 14493,
+     "with": 2.0957,
+     "without": 2.1013,
+     "diff": 0.00563,
+     "se": 0.00262
+    },
+    "receptions WR/RB RMSE gameday holdout": {
+     "n": 20783,
+     "with": 1.9987,
+     "without": 2.0001,
+     "diff": 0.0014,
+     "se": 0.0017
+    },
+    "receptions WR/RB RMSE gameday 2026": {
+     "n": 1708,
+     "with": 2.027,
+     "without": 2.0263,
+     "diff": -0.00073,
+     "se": 0.00429
+    },
+    "receptions WR/RB RMSE bettime tuning": {
+     "n": 14479,
+     "with": 2.1014,
+     "without": 2.1065,
+     "diff": 0.00506,
+     "se": 0.00281
+    },
+    "receptions WR/RB RMSE bettime holdout": {
+     "n": 20700,
+     "with": 2.0061,
+     "without": 2.0107,
+     "diff": 0.00454,
+     "se": 0.00176
+    },
+    "receptions WR/RB RMSE bettime 2026": {
+     "n": 1716,
+     "with": 2.0362,
+     "without": 2.0346,
+     "diff": -0.00163,
+     "se": 0.00572
+    },
+    "rec_yds WR/RB RMSE gameday tuning": {
+     "n": 14493,
+     "with": 29.5678,
+     "without": 29.6334,
+     "diff": 0.06556,
+     "se": 0.03157
+    },
+    "rec_yds WR/RB RMSE gameday holdout": {
+     "n": 20783,
+     "with": 28.0947,
+     "without": 28.1202,
+     "diff": 0.02546,
+     "se": 0.02112
+    },
+    "rec_yds WR/RB RMSE gameday 2026": {
+     "n": 1708,
+     "with": 28.8984,
+     "without": 28.9295,
+     "diff": 0.03117,
+     "se": 0.06505
+    },
+    "rec_yds WR/RB RMSE bettime tuning": {
+     "n": 14479,
+     "with": 29.5905,
+     "without": 29.6678,
+     "diff": 0.07729,
+     "se": 0.03378
+    },
+    "rec_yds WR/RB RMSE bettime holdout": {
+     "n": 20700,
+     "with": 28.1366,
+     "without": 28.1829,
+     "diff": 0.04624,
+     "se": 0.02183
+    },
+    "rec_yds WR/RB RMSE bettime 2026": {
+     "n": 1716,
+     "with": 29.0869,
+     "without": 29.1351,
+     "diff": 0.04818,
+     "se": 0.05568
+    },
+    "main lines close game-day 2023-25 holdout": {
+     "n": 30568,
+     "with": 0.24887,
+     "without": 0.24961,
+     "books": 0.24175,
+     "diff": 0.000735,
+     "se": 0.000359
+    },
+    "main lines pricing bet-time 2023-25 holdout": {
+     "n": 17468,
+     "with": 0.24495,
+     "without": 0.24557,
+     "books": 0.24103,
+     "diff": 0.000624,
+     "se": 0.00044
+    },
+    "rec_yds floor rungs 65-95% bet-time 2023-25 holdout": {
+     "n": 9309,
+     "with": 0.1731,
+     "without": 0.17369,
+     "books": 0.16718,
+     "diff": 0.000589,
+     "se": 0.000352
+    }
+   },
+   "verdict": "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
+  },
+  "N2": {
+   "name": "PFF passing grade + opponent coverage in passing yards",
+   "measures": {
+    "pass_yds QB RMSE gameday tuning": {
+     "n": 2670,
+     "with": 88.0507,
+     "without": 88.5224,
+     "diff": 0.4717,
+     "se": 0.16875
+    },
+    "pass_yds QB RMSE gameday holdout": {
+     "n": 3920,
+     "with": 88.2734,
+     "without": 88.6033,
+     "diff": 0.32992,
+     "se": 0.11213
+    },
+    "pass_yds QB RMSE gameday 2026": {
+     "n": 348,
+     "with": 91.7255,
+     "without": 92.0078,
+     "diff": 0.28234,
+     "se": 0.33648
+    },
+    "pass_yds QB RMSE bettime tuning": {
+     "n": 2563,
+     "with": 89.26,
+     "without": 89.7238,
+     "diff": 0.46388,
+     "se": 0.15492
+    },
+    "pass_yds QB RMSE bettime holdout": {
+     "n": 3658,
+     "with": 86.2178,
+     "without": 86.3715,
+     "diff": 0.15365,
+     "se": 0.10464
+    },
+    "pass_yds QB RMSE bettime 2026": {
+     "n": 323,
+     "with": 89.6868,
+     "without": 90.0373,
+     "diff": 0.35058,
+     "se": 0.29959
+    },
+    "main lines close game-day 2023-25 holdout": {
+     "n": 4583,
+     "with": 0.23973,
+     "without": 0.2394,
+     "books": 0.2368,
+     "diff": -0.000327,
+     "se": 0.000904
+    },
+    "main lines pricing bet-time 2023-25 holdout": {
+     "n": 3962,
+     "with": 0.2369,
+     "without": 0.23653,
+     "books": 0.23656,
+     "diff": -0.000375,
+     "se": 0.000864
+    },
+    "pass_yds floor rungs 65-95% bet-time 2023-25 holdout": {
+     "n": 5535,
+     "with": 0.16587,
+     "without": 0.16626,
+     "books": 0.16502,
+     "diff": 0.000385,
+     "se": 0.000552
+    }
+   },
+   "verdict": "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
+  },
+  "N3": {
+   "name": "WOPR standing in WR/TE receiving yards",
+   "measures": {
+    "rec_yds WR/TE RMSE gameday tuning": {
+     "n": 13728,
+     "with": 31.3149,
+     "without": 31.4763,
+     "diff": 0.1614,
+     "se": 0.0269
+    },
+    "rec_yds WR/TE RMSE gameday holdout": {
+     "n": 20118,
+     "with": 29.6813,
+     "without": 29.7267,
+     "diff": 0.04538,
+     "se": 0.02193
+    },
+    "rec_yds WR/TE RMSE gameday 2026": {
+     "n": 1718,
+     "with": 30.2096,
+     "without": 30.2163,
+     "diff": 0.00663,
+     "se": 0.07065
+    },
+    "rec_yds WR/TE RMSE bettime tuning": {
+     "n": 13757,
+     "with": 31.3053,
+     "without": 31.5156,
+     "diff": 0.21035,
+     "se": 0.02932
+    },
+    "rec_yds WR/TE RMSE bettime holdout": {
+     "n": 20170,
+     "with": 29.6566,
+     "without": 29.7288,
+     "diff": 0.07218,
+     "se": 0.0222
+    },
+    "rec_yds WR/TE RMSE bettime 2026": {
+     "n": 1735,
+     "with": 30.2893,
+     "without": 30.368,
+     "diff": 0.07867,
+     "se": 0.07052
+    },
+    "main lines close game-day 2023-25 holdout": {
+     "n": 18628,
+     "with": 0.24661,
+     "without": 0.24663,
+     "books": 0.23883,
+     "diff": 1.7e-05,
+     "se": 0.00033
+    },
+    "main lines pricing bet-time 2023-25 holdout": {
+     "n": 11683,
+     "with": 0.24275,
+     "without": 0.2433,
+     "books": 0.23821,
+     "diff": 0.000543,
+     "se": 0.000467
+    },
+    "rec_yds floor rungs 65-95% bet-time 2023-25 holdout": {
+     "n": 10894,
+     "with": 0.17225,
+     "without": 0.17323,
+     "books": 0.16637,
+     "diff": 0.000982,
+     "se": 0.000331
+    }
+   },
+   "verdict": "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
+  },
+  "N5": {
+   "name": "Per-start QB rushing projections",
+   "measures": {
+    "rush_yds QB RMSE gameday tuning": {
+     "n": 2670,
+     "with": 14.3121,
+     "without": 14.4641,
+     "diff": 0.15194,
+     "se": 0.12717
+    },
+    "rush_yds QB RMSE gameday holdout": {
+     "n": 3920,
+     "with": 16.9036,
+     "without": 17.1692,
+     "diff": 0.26556,
+     "se": 0.1054
+    },
+    "rush_yds QB RMSE gameday 2026": {
+     "n": 348,
+     "with": 15.2746,
+     "without": 15.1964,
+     "diff": -0.07823,
+     "se": 0.28494
+    },
+    "rush_yds QB RMSE bettime tuning": {
+     "n": 2563,
+     "with": 14.4337,
+     "without": 14.3814,
+     "diff": -0.05227,
+     "se": 0.10596
+    },
+    "rush_yds QB RMSE bettime holdout": {
+     "n": 3658,
+     "with": 16.8984,
+     "without": 16.9435,
+     "diff": 0.04502,
+     "se": 0.08715
+    },
+    "rush_yds QB RMSE bettime 2026": {
+     "n": 323,
+     "with": 15.3013,
+     "without": 15.131,
+     "diff": -0.17038,
+     "se": 0.2402
+    },
+    "carries QB RMSE gameday tuning": {
+     "n": 2670,
+     "with": 1.802,
+     "without": 1.8487,
+     "diff": 0.04674,
+     "se": 0.02315
+    },
+    "carries QB RMSE gameday holdout": {
+     "n": 3920,
+     "with": 2.2012,
+     "without": 2.2847,
+     "diff": 0.08355,
+     "se": 0.02029
+    },
+    "carries QB RMSE gameday 2026": {
+     "n": 348,
+     "with": 2.019,
+     "without": 2.0163,
+     "diff": -0.0027,
+     "se": 0.05326
+    },
+    "carries QB RMSE bettime tuning": {
+     "n": 2563,
+     "with": 1.7973,
+     "without": 1.7903,
+     "diff": -0.007,
+     "se": 0.01655
+    },
+    "carries QB RMSE bettime holdout": {
+     "n": 3658,
+     "with": 2.1708,
+     "without": 2.1961,
+     "diff": 0.0253,
+     "se": 0.0163
+    },
+    "carries QB RMSE bettime 2026": {
+     "n": 323,
+     "with": 1.9739,
+     "without": 1.9369,
+     "diff": -0.03702,
+     "se": 0.04035
+    },
+    "main lines close game-day 2023-25 holdout": {
+     "n": 2672,
+     "with": 0.24302,
+     "without": 0.24825,
+     "books": 0.23883,
+     "diff": 0.005228,
+     "se": 0.002477
+    },
+    "main lines pricing bet-time 2023-25 holdout": {
+     "n": 1891,
+     "with": 0.24099,
+     "without": 0.24249,
+     "books": 0.2378,
+     "diff": 0.001495,
+     "se": 0.002181
+    },
+    "rush_yds floor rungs 65-95% bet-time 2023-25 holdout": {
+     "n": 920,
+     "with": 0.17383,
+     "without": 0.17683,
+     "books": 0.17336,
+     "diff": 0.003003,
+     "se": 0.005118
+    }
+   },
+   "verdict": "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
+  },
+  "N7": {
+   "name": "The boosted step",
+   "measures": {
+    "carries RB RMSE gameday tuning": {
+     "n": 6046,
+     "with": 5.7714,
+     "without": 5.7685,
+     "diff": -0.00296,
+     "se": 0.03313
+    },
+    "carries RB RMSE gameday holdout": {
+     "n": 8631,
+     "with": 5.003,
+     "without": 5.1071,
+     "diff": 0.10414,
+     "se": 0.0233
+    },
+    "carries RB RMSE gameday 2026": {
+     "n": 731,
+     "with": 5.3263,
+     "without": 5.5158,
+     "diff": 0.18944,
+     "se": 0.07191
+    },
+    "carries RB RMSE bettime tuning": {
+     "n": 5983,
+     "with": 5.8384,
+     "without": 5.9045,
+     "diff": 0.06612,
+     "se": 0.03709
+    },
+    "carries RB RMSE bettime holdout": {
+     "n": 8622,
+     "with": 5.0888,
+     "without": 5.2185,
+     "diff": 0.12975,
+     "se": 0.02451
+    },
+    "carries RB RMSE bettime 2026": {
+     "n": 722,
+     "with": 5.4769,
+     "without": 5.6904,
+     "diff": 0.21343,
+     "se": 0.07127
+    },
+    "rush_yds RB RMSE gameday tuning": {
+     "n": 6046,
+     "with": 32.2923,
+     "without": 32.0464,
+     "diff": -0.24586,
+     "se": 0.15817
+    },
+    "rush_yds RB RMSE gameday holdout": {
+     "n": 8631,
+     "with": 30.4129,
+     "without": 30.1742,
+     "diff": -0.23871,
+     "se": 0.11671
+    },
+    "rush_yds RB RMSE gameday 2026": {
+     "n": 731,
+     "with": 30.6454,
+     "without": 30.7255,
+     "diff": 0.08006,
+     "se": 0.33698
+    },
+    "rush_yds RB RMSE bettime tuning": {
+     "n": 5983,
+     "with": 32.5642,
+     "without": 32.4994,
+     "diff": -0.06487,
+     "se": 0.1652
+    },
+    "rush_yds RB RMSE bettime holdout": {
+     "n": 8622,
+     "with": 30.7413,
+     "without": 30.581,
+     "diff": -0.16027,
+     "se": 0.12584
+    },
+    "rush_yds RB RMSE bettime 2026": {
+     "n": 722,
+     "with": 30.8305,
+     "without": 31.1444,
+     "diff": 0.31392,
+     "se": 0.36922
+    },
+    "receptions WR/RB RMSE gameday tuning": {
+     "n": 14493,
+     "with": 2.0957,
+     "without": 2.0892,
+     "diff": -0.0065,
+     "se": 0.00518
+    },
+    "receptions WR/RB RMSE gameday holdout": {
+     "n": 20783,
+     "with": 1.9987,
+     "without": 2.0131,
+     "diff": 0.01438,
+     "se": 0.0038
+    },
+    "receptions WR/RB RMSE gameday 2026": {
+     "n": 1708,
+     "with": 2.027,
+     "without": 2.0422,
+     "diff": 0.01518,
+     "se": 0.01037
+    },
+    "receptions WR/RB RMSE bettime tuning": {
+     "n": 14479,
+     "with": 2.1014,
+     "without": 2.1016,
+     "diff": 0.00016,
+     "se": 0.0054
+    },
+    "receptions WR/RB RMSE bettime holdout": {
+     "n": 20700,
+     "with": 2.0061,
+     "without": 2.024,
+     "diff": 0.01789,
+     "se": 0.00412
+    },
+    "receptions WR/RB RMSE bettime 2026": {
+     "n": 1716,
+     "with": 2.0362,
+     "without": 2.0559,
+     "diff": 0.01976,
+     "se": 0.01296
+    },
+    "rec_yds WR/RB RMSE gameday tuning": {
+     "n": 14493,
+     "with": 29.5678,
+     "without": 29.5483,
+     "diff": -0.01956,
+     "se": 0.05735
+    },
+    "rec_yds WR/RB RMSE gameday holdout": {
+     "n": 20783,
+     "with": 28.0947,
+     "without": 28.2966,
+     "diff": 0.20181,
+     "se": 0.04562
+    },
+    "rec_yds WR/RB RMSE gameday 2026": {
+     "n": 1708,
+     "with": 28.8984,
+     "without": 29.0999,
+     "diff": 0.20158,
+     "se": 0.12731
+    },
+    "rec_yds WR/RB RMSE bettime tuning": {
+     "n": 14479,
+     "with": 29.5905,
+     "without": 29.668,
+     "diff": 0.07755,
+     "se": 0.06224
+    },
+    "rec_yds WR/RB RMSE bettime holdout": {
+     "n": 20700,
+     "with": 28.1366,
+     "without": 28.411,
+     "diff": 0.27436,
+     "se": 0.04777
+    },
+    "rec_yds WR/RB RMSE bettime 2026": {
+     "n": 1716,
+     "with": 29.0869,
+     "without": 29.2467,
+     "diff": 0.15978,
+     "se": 0.15299
+    },
+    "main lines close game-day 2023-25 holdout": {
+     "n": 38307,
+     "with": 0.24904,
+     "without": 0.25155,
+     "books": 0.24131,
+     "diff": 0.002515,
+     "se": 0.000731
+    },
+    "main lines pricing bet-time 2023-25 holdout": {
+     "n": 22311,
+     "with": 0.24503,
+     "without": 0.24634,
+     "books": 0.24059,
+     "diff": 0.001311,
+     "se": 0.00091
+    },
+    "rush_yds floor rungs 65-95% bet-time 2023-25 holdout": {
+     "n": 5704,
+     "with": 0.17952,
+     "without": 0.17533,
+     "books": 0.16355,
+     "diff": -0.004198,
+     "se": 0.001793
+    },
+    "rec_yds floor rungs 65-95% bet-time 2023-25 holdout": {
+     "n": 9256,
+     "with": 0.17224,
+     "without": 0.17413,
+     "books": 0.16673,
+     "diff": 0.001888,
+     "se": 0.000993
+    }
+   },
+   "verdict": "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
+  }
+ },
+ "overlap": {}
+}

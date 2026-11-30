@@ -1,0 +1,57 @@
+{
+ "plan": "claude/plan-props-pruning-test-2026-11-29.md",
+ "shift": {
+  "rush_yds|QB": 0.3
+ },
+ "measures": {
+  "rush_yds QB main lines 2024 game-day holdout": {
+   "n": 257,
+   "with": 0.26086,
+   "without": 0.27668,
+   "books": 0.24995,
+   "diff": 0.015813,
+   "se": 0.00426
+  },
+  "rush_yds QB alternate rungs 2024 game-day holdout": {
+   "n": 3149,
+   "with": 0.15478,
+   "without": 0.16006,
+   "books": null,
+   "diff": 0.005281,
+   "se": 0.001919
+  },
+  "rush_yds QB main lines 2025 game-day holdout": {
+   "n": 309,
+   "with": 0.25497,
+   "without": 0.2678,
+   "books": 0.25009,
+   "diff": 0.012832,
+   "se": 0.003944
+  },
+  "rush_yds QB alternate rungs 2025 game-day holdout": {
+   "n": 4792,
+   "with": 0.16053,
+   "without": 0.1671,
+   "books": null,
+   "diff": 0.006569,
+   "se": 0.001854
+  },
+  "rush_yds QB main lines 2024 bet-time holdout": {
+   "n": 260,
+   "with": 0.25837,
+   "without": 0.27418,
+   "books": 0.24994,
+   "diff": 0.015814,
+   "se": 0.004262
+  },
+  "rush_yds QB main lines 2025 bet-time holdout": {
+   "n": 306,
+   "with": 0.25588,
+   "without": 0.26859,
+   "books": 0.25009,
+   "diff": 0.012711,
+   "se": 0.004013
+  }
+ },
+ "verdict": "STAYS: the board is worse without it by 1 SE or more on a holdout measure"
+}

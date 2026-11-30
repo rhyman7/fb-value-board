@@ -113,7 +113,7 @@ def patched(module, real, role: str, lam_mult: float, rho: float):
 # ---------------------------------------------------------------------------------------------
 
 def nfl_frames():
-    cache = HERE / "out" / "elastic_net_nfl_frames.pkl"
+    cache = HERE.parent / "data" / "raw" / "elastic_net_nfl_frames.pkl"   # not committed
     if cache.exists():
         return pickle.load(open(cache, "rb"))
     from nflmodel import data, extra, game_roles, injuries, model, overrides, pff_qb, players, players_data, roles, weather
@@ -141,7 +141,7 @@ def nfl_frames():
 
 
 def cfb_frames():
-    cache = HERE / "out" / "elastic_net_cfb_frames.pkl"
+    cache = HERE.parent / "data" / "raw" / "elastic_net_cfb_frames.pkl"   # not committed
     if cache.exists():
         return pickle.load(open(cache, "rb"))
     import cfb_outside_ratings_test as T
