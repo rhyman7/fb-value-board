@@ -1,0 +1,1841 @@
+{
+ "plan": "claude/plan-elastic-net-game-model-test-2026-11-29.md",
+ "E1 NFL margin": {
+  "grid": {
+   "rho=0.25, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.08848889545224,
+      "d_mae": -0.0007767081590956607,
+      "se_d_mae": 0.0012433382940656428,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.055783146935033,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5329581993569131,
+      "sides_changed": 12
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.13146984263457,
+      "d_mae": -6.592521600325263e-05,
+      "se_d_mae": 0.0010797107838109224,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.117619579170842,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5265273311897106,
+      "sides_changed": 10
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.25, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.089364071054263,
+      "d_mae": 9.846744292802472e-05,
+      "se_d_mae": 0.00021522781743184283,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.056138224593658,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5377813504823151,
+      "sides_changed": 4
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.1316456071075,
+      "d_mae": 0.00010983925692513181,
+      "se_d_mae": 0.00014195871801530002,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.117465449384877,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5281350482315113,
+      "sides_changed": 2
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": true,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.25, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.092688179514541,
+      "d_mae": 0.003422575903205556,
+      "se_d_mae": 0.005068664093583404,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.058747899876774,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5361736334405145,
+      "sides_changed": 32
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.13144951092445,
+      "d_mae": -8.625692612466706e-05,
+      "se_d_mae": 0.004158174281239747,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.11679429813607,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5144694533762058,
+      "sides_changed": 45
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.25, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.103097321709201,
+      "d_mae": 0.013831718097866857,
+      "se_d_mae": 0.020004366109891238,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.074276679171273,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5313504823151125,
+      "sides_changed": 136
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.127797916177283,
+      "d_mae": -0.0037378516732922847,
+      "se_d_mae": 0.014292176589421762,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.1150575069048,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5176848874598071,
+      "sides_changed": 153
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.25, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.125473466083472,
+      "d_mae": 0.036207862472136074,
+      "se_d_mae": 0.04027346030679059,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.111648710310732,
+      "n_side": 746,
+      "win_board": 0.5241286863270778,
+      "win_cand": 0.5013404825737265,
+      "sides_changed": 221
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.121875,
+      "d_mae": -0.00966076785057407,
+      "se_d_mae": 0.018853874435099408,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.110602222056773,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.5, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.088587910381339,
+      "d_mae": -0.0006776932299954028,
+      "se_d_mae": 0.0011913178282266501,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.055767032646235,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5329581993569131,
+      "sides_changed": 12
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.131537442454615,
+      "d_mae": 1.6746040397013634e-06,
+      "se_d_mae": 0.001022280256593471,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.11763799374768,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5281350482315113,
+      "sides_changed": 8
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.5, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.089616938839757,
+      "d_mae": 0.00035133522842353316,
+      "se_d_mae": 0.0006312956196960531,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.05600032895258,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5385852090032154,
+      "sides_changed": 9
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.131764689863749,
+      "d_mae": 0.00022892201317595702,
+      "se_d_mae": 0.0003719932903119168,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.11746646535947,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5281350482315113,
+      "sides_changed": 8
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": true,
+     "side win rate": true,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.5, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.093489233288343,
+      "d_mae": 0.004223629677009436,
+      "se_d_mae": 0.006260077119330162,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.059070742315699,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5401929260450161,
+      "sides_changed": 49
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.131023892114428,
+      "d_mae": -0.0005118757361453876,
+      "se_d_mae": 0.0048107295669353525,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.116338545968906,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5112540192926045,
+      "sides_changed": 57
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": true,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.5, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.108631844904348,
+      "d_mae": 0.019366241293013318,
+      "se_d_mae": 0.02501002781050544,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.081379331318269,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5345659163987139,
+      "sides_changed": 170
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.127033453965558,
+      "d_mae": -0.004502313885016219,
+      "se_d_mae": 0.016445842071461648,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.114523008700852,
+      "n_side": 994,
+      "win_board": 0.5301810865191147,
+      "win_cand": 0.5150905432595574,
+      "sides_changed": 139
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.5, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.121875,
+      "d_mae": 0.03260939638866528,
+      "se_d_mae": 0.04130072248364035,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.110602222056773,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.121875,
+      "d_mae": -0.00966076785057407,
+      "se_d_mae": 0.018853874435099408,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.110602222056773,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.75, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.088816373653803,
+      "d_mae": -0.00044922995753359315,
+      "se_d_mae": 0.0011009503569243905,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.05566768457419,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5345659163987139,
+      "sides_changed": 8
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.131731702558575,
+      "d_mae": 0.0001959347080014955,
+      "se_d_mae": 0.0008501321612321453,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.117695078683074,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5289389067524116,
+      "sides_changed": 5
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.75, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.09095549676663,
+      "d_mae": 0.00168989315529713,
+      "se_d_mae": 0.0018332301693082017,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.05638592490683,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5345659163987139,
+      "sides_changed": 20
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.132059787395054,
+      "d_mae": 0.0005240195444789996,
+      "se_d_mae": 0.0010576827016907197,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.11742764736679,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.520096463022508,
+      "sides_changed": 24
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.75, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.09580475946911,
+      "d_mae": 0.006539155857773829,
+      "se_d_mae": 0.010296081899368514,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.061089833450945,
+      "n_side": 1244,
+      "win_board": 0.5377813504823151,
+      "win_cand": 0.5297427652733119,
+      "sides_changed": 74
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.129602893299435,
+      "d_mae": -0.0019328745511397398,
+      "se_d_mae": 0.006838218344881175,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.11510516815201,
+      "n_side": 1244,
+      "win_board": 0.5265273311897106,
+      "win_cand": 0.5112540192926045,
+      "sides_changed": 89
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.75, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.124179208379198,
+      "d_mae": 0.03491360476786333,
+      "se_d_mae": 0.03637907553228002,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.102801490023564,
+      "n_side": 994,
+      "win_board": 0.540241448692153,
+      "win_cand": 0.5181086519114688,
+      "sides_changed": 200
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.122824953921896,
+      "d_mae": -0.00871081392867828,
+      "se_d_mae": 0.018585656145393127,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.11159736830053,
+      "n_side": 248,
+      "win_board": 0.5040322580645161,
+      "win_cand": 0.46774193548387094,
+      "sides_changed": 51
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   },
+   "rho=0.75, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.089265603611334,
+      "mae_cand": 10.121875,
+      "d_mae": 0.03260939638866528,
+      "se_d_mae": 0.04130072248364035,
+      "rmse_board": 13.05625399264593,
+      "rmse_cand": 13.110602222056773,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 1280,
+      "mae_board": 10.131535767850574,
+      "mae_cand": 10.121875,
+      "d_mae": -0.00966076785057407,
+      "se_d_mae": 0.018853874435099408,
+      "rmse_board": 13.117437502489981,
+      "rmse_cand": 13.110602222056773,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": true
+    }
+   }
+  },
+  "better_on_all_tuning": [],
+  "verdict": "No setting better than the board on every tuning measure: nothing carried to the holdout, nothing kept."
+ },
+ "E2 NFL total": {
+  "grid": {
+   "rho=0.25, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.59458862461529,
+      "d_mae": -1.1487018400496706e-05,
+      "se_d_mae": 3.1587856969939206e-05,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.300699118767705,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.4830575256107171,
+      "sides_changed": 3
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.25, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.594608790239693,
+      "d_mae": 8.678606000750432e-06,
+      "se_d_mae": 1.5524945198492597e-05,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.300735692414401,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48226950354609927,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.25, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.594761254767592,
+      "d_mae": 0.00016114313390052648,
+      "se_d_mae": 0.00017146138040602187,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.30090425324371,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48936170212765956,
+      "sides_changed": 29
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.25, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.595395737762733,
+      "d_mae": 0.0007956261290414934,
+      "se_d_mae": 0.0006112301138554479,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.30141898518734,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.5003940110323088,
+      "sides_changed": 91
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.25, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.596501479378933,
+      "d_mae": 0.0019013677452402622,
+      "se_d_mae": 0.0016868562183131246,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.30243083167057,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.49014972419227737,
+      "sides_changed": 270
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.5, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.594588605364397,
+      "d_mae": -1.150626929390941e-05,
+      "se_d_mae": 2.460478465719343e-05,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.300703412757153,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.4830575256107171,
+      "sides_changed": 1
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.5, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.59462614730818,
+      "d_mae": 2.6035674488361638e-05,
+      "se_d_mae": 4.657485939521731e-05,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.300757291321693,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.4806934594168637,
+      "sides_changed": 6
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.5, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.594929860303935,
+      "d_mae": 0.00032974867024387346,
+      "se_d_mae": 0.0002594923758800133,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.301049419877447,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48857368006304175,
+      "sides_changed": 38
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.5, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.59571181844299,
+      "d_mae": 0.001111706809298102,
+      "se_d_mae": 0.0008452887540449297,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.301642721327488,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48857368006304175,
+      "sides_changed": 138
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.5, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.5955707929398,
+      "d_mae": 0.0009706813061078068,
+      "se_d_mae": 0.002775518686250154,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.300322323400014,
+      "n_side": 255,
+      "win_board": 0.4666666666666667,
+      "win_cand": 0.49411764705882355,
+      "sides_changed": 79
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": true,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.75, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.59459712095679,
+      "d_mae": -2.990676901026834e-06,
+      "se_d_mae": 2.1035764016420267e-05,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.300718728775978,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48226950354609927,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.75, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.594719920034729,
+      "d_mae": 0.00011980840103801294,
+      "se_d_mae": 0.0001338711875083297,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.300852039440237,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48699763593380613,
+      "sides_changed": 22
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.75, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.59539674980012,
+      "d_mae": 0.0007966381664292865,
+      "se_d_mae": 0.0005005453216862578,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.301310031215396,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48699763593380613,
+      "sides_changed": 72
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.75, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.596957278900343,
+      "d_mae": 0.0023571672666503896,
+      "se_d_mae": 0.001556567298503248,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.302627177672726,
+      "n_side": 1269,
+      "win_board": 0.48226950354609927,
+      "win_cand": 0.48699763593380613,
+      "sides_changed": 250
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.75, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 1280,
+      "mae_board": 10.594600111633692,
+      "mae_cand": 10.5953125,
+      "d_mae": 0.000712388366308303,
+      "se_d_mae": 0.002905170123594735,
+      "rmse_board": 13.300724927507815,
+      "rmse_cand": 13.299803217529197,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   }
+  },
+  "better_on_all_tuning": [
+   "rho=0.25, x0.25",
+   "rho=0.5, x0.25"
+  ],
+  "chosen": "rho=0.5, x0.25",
+  "result": {
+   "tuning": {
+    "close": {
+     "n": 1280,
+     "mae_board": 10.594600111633692,
+     "mae_cand": 10.594588605364397,
+     "d_mae": -1.150626929390941e-05,
+     "se_d_mae": 2.460478465719343e-05,
+     "rmse_board": 13.300724927507815,
+     "rmse_cand": 13.300703412757153,
+     "n_side": 1269,
+     "win_board": 0.48226950354609927,
+     "win_cand": 0.4830575256107171,
+     "sides_changed": 1
+    }
+   },
+   "holdout": {
+    "close": {
+     "n": 1871,
+     "mae_board": 10.35363791317819,
+     "mae_cand": 10.353618831971133,
+     "d_mae": -1.9081207056739663e-05,
+     "se_d_mae": 1.3068207868594426e-05,
+     "rmse_board": 13.089603046986866,
+     "rmse_cand": 13.089581593858425,
+     "n_side": 1854,
+     "win_board": 0.5161812297734628,
+     "win_cand": 0.5156418554476807,
+     "sides_changed": 3
+    }
+   },
+   "2026": {
+    "close": {
+     "n": 174,
+     "mae_board": 10.54928661381264,
+     "mae_cand": 10.54927946907609,
+     "d_mae": -7.144736550109972e-06,
+     "se_d_mae": 2.995823685350994e-05,
+     "rmse_board": 13.302078812718415,
+     "rmse_cand": 13.30211530529611,
+     "n_side": 174,
+     "win_board": 0.5057471264367817,
+     "win_cand": 0.5057471264367817,
+     "sides_changed": 0
+    }
+   }
+  },
+  "zeroed_by_season": {
+   "2011": [],
+   "2012": [],
+   "2013": [],
+   "2014": [],
+   "2015": [],
+   "2016": [],
+   "2017": [],
+   "2018": [],
+   "2019": [],
+   "2020": [],
+   "2021": [],
+   "2022": [],
+   "2023": [],
+   "2024": [],
+   "2025": [],
+   "2026": []
+  },
+  "holdout_better": {
+   "avg miss": true,
+   "RMS miss": true,
+   "over/under win rate": false
+  },
+  "verdict": "Trade-off: better on 5 of 6"
+ },
+ "E3 college margin": {
+  "grid": {
+   "rho=0.25, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.185795347010021,
+      "d_mae": 0.012184721373361967,
+      "se_d_mae": 0.011940639747201089,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.515078375518529,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5279560036663611,
+      "sides_changed": 100
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.176622099929498,
+      "d_mae": 0.007080780579320258,
+      "se_d_mae": 0.008286242401107036,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.517458282996515,
+      "n_side": 2182,
+      "win_board": 0.5242896425297892,
+      "win_cand": 0.5274977085242897,
+      "sides_changed": 113
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.25, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.17598705691945,
+      "d_mae": 0.002376431282790541,
+      "se_d_mae": 0.006193674610208471,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.511249420218787,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5219981668194317,
+      "sides_changed": 89
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.172722381721126,
+      "d_mae": 0.0031810623709474374,
+      "se_d_mae": 0.006038600655942207,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.519819544390263,
+      "n_side": 2182,
+      "win_board": 0.5242896425297892,
+      "win_cand": 0.5270394133822182,
+      "sides_changed": 100
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.25, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.203618460794663,
+      "d_mae": 0.030007835158004544,
+      "se_d_mae": 0.02559890952367939,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.554374062175276,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5247479376718607,
+      "sides_changed": 409
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.198187614870715,
+      "d_mae": 0.02864629552053533,
+      "se_d_mae": 0.021323368651224438,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.558745474369175,
+      "n_side": 2182,
+      "win_board": 0.5242896425297892,
+      "win_cand": 0.5384967919340055,
+      "sides_changed": 427
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.25, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.2213079884482,
+      "d_mae": 0.04769736281153832,
+      "se_d_mae": 0.0352985926831709,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.588570230662322,
+      "n_side": 730,
+      "win_board": 0.552054794520548,
+      "win_cand": 0.5232876712328767,
+      "sides_changed": 159
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.221313307446636,
+      "d_mae": 0.05177198809645747,
+      "se_d_mae": 0.02682326925183057,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.588569362294916,
+      "n_side": 709,
+      "win_board": 0.5528913963328632,
+      "win_cand": 0.5613540197461213,
+      "sides_changed": 146
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.25, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.04784223021102755,
+      "se_d_mae": 0.035402188462786977,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.051911536497509285,
+      "se_d_mae": 0.02684677513160529,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.5, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.180405171955298,
+      "d_mae": 0.006794546318636622,
+      "se_d_mae": 0.008364738904826587,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.51205809964998,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5274977085242897,
+      "sides_changed": 85
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.17403835072557,
+      "d_mae": 0.004497031375392404,
+      "se_d_mae": 0.005300496328618292,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.516795574123984,
+      "n_side": 2182,
+      "win_board": 0.5242896425297892,
+      "win_cand": 0.5252062328139322,
+      "sides_changed": 110
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.5, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.19437913921614,
+      "d_mae": 0.020768513579480518,
+      "se_d_mae": 0.016826735777871644,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.534608939790273,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5151237396883593,
+      "sides_changed": 294
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.184142788551721,
+      "d_mae": 0.014601469201543668,
+      "se_d_mae": 0.015137133749852759,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.535673789147912,
+      "n_side": 2182,
+      "win_board": 0.5242896425297892,
+      "win_cand": 0.5302474793767186,
+      "sides_changed": 299
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.5, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.21652701567002,
+      "d_mae": 0.04291639003335946,
+      "se_d_mae": 0.0326071484585274,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.578656663284386,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5210815765352887,
+      "sides_changed": 517
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.216870212692925,
+      "d_mae": 0.04732889334274547,
+      "se_d_mae": 0.025993184493898355,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.582604001950898,
+      "n_side": 1416,
+      "win_board": 0.5338983050847458,
+      "win_cand": 0.548728813559322,
+      "sides_changed": 329
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.5, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.04784223021102755,
+      "se_d_mae": 0.035402188462786977,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.051911536497509285,
+      "se_d_mae": 0.02684677513160529,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.5, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.04784223021102755,
+      "se_d_mae": 0.035402188462786977,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.051911536497509285,
+      "se_d_mae": 0.02684677513160529,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.75, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.18462913156892,
+      "d_mae": 0.01101850593226065,
+      "se_d_mae": 0.008676305695446931,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.517750230302955,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5201649862511457,
+      "sides_changed": 155
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.178964707186873,
+      "d_mae": 0.009423387836695255,
+      "se_d_mae": 0.008748550820813751,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.521688273433863,
+      "n_side": 2182,
+      "win_board": 0.5242896425297892,
+      "win_cand": 0.5293308890925756,
+      "sides_changed": 177
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.75, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.213102213208412,
+      "d_mae": 0.03949158757175175,
+      "se_d_mae": 0.027933766088086825,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.564491784433457,
+      "n_side": 2182,
+      "win_board": 0.5307057745187901,
+      "win_cand": 0.5183318056828597,
+      "sides_changed": 497
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.20839794661614,
+      "d_mae": 0.038856627265960966,
+      "se_d_mae": 0.024138026016256378,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.570182398252427,
+      "n_side": 1416,
+      "win_board": 0.5338983050847458,
+      "win_cand": 0.548728813559322,
+      "sides_changed": 329
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.75, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.04784223021102755,
+      "se_d_mae": 0.035402188462786977,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.051911536497509285,
+      "se_d_mae": 0.02684677513160529,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.75, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.04784223021102755,
+      "se_d_mae": 0.035402188462786977,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.051911536497509285,
+      "se_d_mae": 0.02684677513160529,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   },
+   "rho=0.75, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 12.17361062563666,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.04784223021102755,
+      "se_d_mae": 0.035402188462786977,
+      "rmse_board": 15.50687924692297,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     },
+     "bettime": {
+      "n": 2206,
+      "mae_board": 12.169541319350179,
+      "mae_cand": 12.221452855847689,
+      "d_mae": 0.051911536497509285,
+      "se_d_mae": 0.02684677513160529,
+      "rmse_board": 15.515815378369972,
+      "rmse_cand": 15.58874789474799,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "side win rate": false,
+     "bet-time avg miss": false
+    }
+   }
+  },
+  "better_on_all_tuning": [],
+  "verdict": "No setting better than the board on every tuning measure: nothing carried to the holdout, nothing kept."
+ },
+ "E4 college total": {
+  "grid": {
+   "rho=0.25, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174287174024848,
+      "d_mae": -2.140881055142882e-05,
+      "se_d_mae": 4.6053921254780674e-05,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.647233869242857,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.48092643051771117,
+      "sides_changed": 45
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.25, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174398391581972,
+      "d_mae": 8.980874657446114e-05,
+      "se_d_mae": 0.0001237355817380981,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.647382662771033,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.4877384196185286,
+      "sides_changed": 8
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.25, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174743529620953,
+      "d_mae": 0.00043494678555479533,
+      "se_d_mae": 0.0006324127320867232,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64805447037488,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.4891008174386921,
+      "sides_changed": 111
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.25, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174411402849502,
+      "d_mae": 0.00010282001410434164,
+      "se_d_mae": 0.000237238487383519,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64754211618544,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.49182561307901906,
+      "sides_changed": 199
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.25, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174180265941372,
+      "d_mae": -0.00012831689402569425,
+      "se_d_mae": 0.00017186097775675362,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64712983733363,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.5, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174180265941372,
+      "d_mae": -0.00012831689402569425,
+      "se_d_mae": 0.00017186097775675362,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64712983733363,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.5, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174931466253517,
+      "d_mae": 0.0006228834181189847,
+      "se_d_mae": 0.0008229863230598808,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64809656784692,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.48365122615803813,
+      "sides_changed": 33
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.5, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.17494606160977,
+      "d_mae": 0.0006374787743723654,
+      "se_d_mae": 0.0009602050913738864,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64852091009757,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.49318801089918257,
+      "sides_changed": 146
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.5, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174180265941372,
+      "d_mae": -0.00012831689402569425,
+      "se_d_mae": 0.00017186097775675362,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64712983733363,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.5, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174180265941372,
+      "d_mae": -0.00012831689402569425,
+      "se_d_mae": 0.00017186097775675362,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64712983733363,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.75, x0.25": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174560839569235,
+      "d_mae": 0.0002522567338370582,
+      "se_d_mae": 0.00032687625811720034,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.647538723359965,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.47275204359673023,
+      "sides_changed": 35
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.75, x1.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.175801487706986,
+      "d_mae": 0.0014929048715877607,
+      "se_d_mae": 0.0018702852416347486,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.649581913923306,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.4891008174386921,
+      "sides_changed": 103
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.75, x4.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174373321137415,
+      "d_mae": 6.4738302017057e-05,
+      "se_d_mae": 0.00017919821814202039,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.647449365680263,
+      "n_side": 734,
+      "win_board": 0.4822888283378747,
+      "win_cand": 0.49727520435967304,
+      "sides_changed": 195
+     }
+    },
+    "tuning_better": {
+     "avg miss": false,
+     "RMS miss": false,
+     "over/under win rate": true
+    }
+   },
+   "rho=0.75, x16.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174180265941372,
+      "d_mae": -0.00012831689402569425,
+      "se_d_mae": 0.00017186097775675362,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64712983733363,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   },
+   "rho=0.75, x64.0": {
+    "tuning": {
+     "close": {
+      "n": 2206,
+      "mae_board": 13.174308582835398,
+      "mae_cand": 13.174180265941372,
+      "d_mae": -0.00012831689402569425,
+      "se_d_mae": 0.00017186097775675362,
+      "rmse_board": 16.647276129246997,
+      "rmse_cand": 16.64712983733363,
+      "n_side": 0,
+      "win_board": NaN,
+      "win_cand": NaN,
+      "sides_changed": 0
+     }
+    },
+    "tuning_better": {
+     "avg miss": true,
+     "RMS miss": true,
+     "over/under win rate": false
+    }
+   }
+  },
+  "better_on_all_tuning": [],
+  "verdict": "No setting better than the board on every tuning measure: nothing carried to the holdout, nothing kept."
+ }
+}
