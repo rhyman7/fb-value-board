@@ -199,7 +199,16 @@ boards in detail; this file is the rules.
   2026; `experiments/polymarket_history_probe.py`) commits only
   `experiments/out/polymarket_history_probe/` and `data/props/api_usage.csv`: when Polymarket US
   (and Kalshi) first appear in The Odds API's history for NFL and college lines and props. Step 1
-  of the Polymarket look-back; nothing feeds the boards.
+  of the Polymarket look-back; nothing feeds the boards. It found Polymarket US for NFL game lines
+  only, from October 2026. Step 2 is the **Polymarket look-back** Action (`polymarket-lookback.yml`,
+  by hand only; `experiments/polymarket_lookback.py fetch`, then `analyze` offline), which commits
+  only `experiments/out/polymarket_lookback/` and the usage log.
+- **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`).** The main market
+  snapshot asks for them with the five board books (same region, no extra credits) and stores
+  their rows, but `market.load()` leaves them out unless called with `all_books=True` (only
+  `store()`'s dedupe and research do). No board, game page, ledger, alert or grade sees them.
+  Putting one on the boards is Ryan's call and needs its fee in `bets.py` (as Kalshi's), plus
+  `RETAIL`, `ledger.MY_BOOKS` and the kickoff alert.
 - **Frozen test fits: `experiments/frozen/`.** A pre-set test that is scored on weeks still to
   be played freezes its fit here before those weeks are scored (first: the NFL floor-rung
   re-reading, `rung_recalibration_map.json`, Nov 18, 2026, fitted on data through 2026 week 10

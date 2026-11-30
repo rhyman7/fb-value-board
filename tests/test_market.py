@@ -294,3 +294,13 @@ def test_closing_quotes_fall_back_when_pinnacle_has_none(tmp_path):
     q = M.closing_quotes(games, "nfl", {"G": pd.Timestamp("2099-01-01T18:00Z")}, root=tmp_path)
     assert q["G"]["close_book"] == "draftkings" and q["G"]["spread_line"] == 3.5
     assert M.closing_quotes(games, "nfl", {"G": pd.Timestamp("2099-01-01T18:00Z")}, root=tmp_path, fallback=()) == {}
+
+
+def test_record_only_books_stored_but_not_loaded(tmp_path):
+    rows = M.flatten(EVENTS[:1], "nfl", "2026-10-29 12:00")
+    pm = rows[rows["book"] == "kalshi"].assign(book="polymarket_us")
+    both = pd.concat([rows, pm], ignore_index=True)
+    assert M.store(both, "nfl", tmp_path) == len(both)
+    assert M.store(both.assign(snapshot="2026-10-29 13:00"), "nfl", tmp_path) == 0   # deduped, Polymarket included
+    assert "polymarket_us" not in set(M.load("nfl", tmp_path)["book"])
+    assert "polymarket_us" in set(M.load("nfl", tmp_path, all_books=True)["book"])

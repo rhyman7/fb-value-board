@@ -52,6 +52,11 @@ from . import config as C
 DIR = C.DATA / "market"
 SPORTS = {"nfl": "americanfootball_nfl", "cfb": "americanfootball_ncaaf"}
 BOOKS = ["pinnacle", "draftkings", "fanduel", "betmgm", "kalshi"]
+# Record-only books (Ryan, Nov 30, 2026): asked for in the main snapshot (up to ten named books
+# are one region, so no extra credits) and stored, but load() leaves them out unless asked, so
+# no board, ledger, alert or grade sees them. Polymarket US: logged to judge whether it is worth
+# adding (Project doc claude/polymarket-lookback-*.md). Its price, like Kalshi's, has no fee in it.
+LOG_ONLY = ["polymarket_us"]
 SHARP = "pinnacle"                       # the anchor, when it has the game
 RETAIL = ["draftkings", "fanduel", "betmgm", "kalshi"]   # where the bets are placed
 MARKETS = ["h2h", "spreads", "totals"]
@@ -107,7 +112,7 @@ def _norm(s) -> str:
 def fetch(client, league: str, books: list[str] | None = None, markets: list[str] | None = None) -> list[dict]:
     """Every upcoming game's lines from the books (one call; markets x 1 region credits)."""
     sport = SPORTS[league]
-    params = {"markets": ",".join(markets or MARKETS), "bookmakers": ",".join(books or BOOKS),
+    params = {"markets": ",".join(markets or MARKETS), "bookmakers": ",".join(books or (BOOKS + LOG_ONLY)),
               "oddsFormat": "american", "dateFormat": "iso"}
     return client.sport_odds(sport, params)
 
@@ -157,14 +162,17 @@ def _month_path(league: str, when: str, root: Path = DIR) -> Path:
     return root / f"{league}_{when[:7]}.csv"
 
 
-def load(league: str, root: Path = DIR, months: int = 2) -> pd.DataFrame:
-    """The stored rows for a league from the last `months` monthly files."""
+def load(league: str, root: Path = DIR, months: int = 2, all_books: bool = False) -> pd.DataFrame:
+    """The stored rows for a league from the last `months` monthly files. The record-only books
+    (LOG_ONLY) are left out unless all_books (store's dedupe and research read them)."""
     files = sorted(root.glob(f"{league}_????-??.csv"))[-months:]
     if not files:
         return pd.DataFrame(columns=COLS)
     out = pd.concat([pd.read_csv(f, dtype={"event_id": str}) for f in files], ignore_index=True)
     out["line"] = pd.to_numeric(out["line"], errors="coerce")
     out["price"] = pd.to_numeric(out["price"], errors="coerce")
+    if not all_books:
+        out = out[~out["book"].isin(LOG_ONLY)].reset_index(drop=True)
     return out[COLS]
 
 
@@ -174,7 +182,7 @@ def store(rows: pd.DataFrame, league: str, root: Path = DIR) -> int:
     if rows.empty:
         return 0
     root.mkdir(parents=True, exist_ok=True)
-    old = load(league, root)
+    old = load(league, root, all_books=True)
     key = ["event_id", "book", "market", "side"]
     if len(old):
         last = old.sort_values("snapshot").groupby(key).tail(1)[key + ["line", "price"]].rename(columns={"line": "l0", "price": "p0"})
