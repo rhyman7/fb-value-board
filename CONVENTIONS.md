@@ -1300,7 +1300,8 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   changes page code; data-only commits don't start it. A red run on a pull request means don't
   merge. If a page is added, renamed or removed, or an element it checks is renamed, update
   `smoke.json` in the same change. The counts are set for the season; out of season, lower any
-  that an empty schedule would trip. `scripts/smoke.py` is the same file in rhyman7/nfl,
+  that an empty schedule would trip. A week with no bets is not a failure: the boards' bet-sheet checks also
+  accept the "Nothing to bet this week" note (`#sheet .sheet-empty`, Nov 30, 2026). `scripts/smoke.py` is the same file in rhyman7/nfl,
   rhyman7/cfb, rhyman7/fb-value-board and rhyman7.github.io: change it in all four.
   The two boards are tested as `site/template.html` and `site/cfb-template.html` with the
   current `docs/data.json` inlined, the same way the build does it, so a template change is
