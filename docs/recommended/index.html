@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
-<title>Picks record · Weekly Gridiron Board</title>
+<title>Picks record · +EDGE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@600;700&family=Big+Shoulders+Display:wght@700;800&display=swap">
@@ -374,7 +374,7 @@ ${shown.map((p) => `<tr><td class="l"><strong>${esc(minus(p.pick))}</strong></td
 function recordPage() {
   document.body.className = "";
   document.documentElement.classList.toggle("edge-look", EG);
-  document.title = "Picks record · Weekly Gridiron Board";
+  document.title = "Picks record · +EDGE";
   const ps = allPicks(), all = rec(ps);
   const tracks = LEAGUES.flatMap(([lg]) => tracksOf(lg).map((t) => ({ ...t, league: lg })));
   const nRec = tracks.filter((t) => t.status === "recommended" || t.status === "proven").length;
@@ -479,7 +479,7 @@ ${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l"
 function reportPage(lg, season, week) {
   document.body.className = "report";
   document.documentElement.classList.remove("edge-look");   // a week's report is a print document: never in the +EDGE look
-  document.title = `Recommended: ${NAME[lg]} week ${week} · Weekly Gridiron Board`;
+  document.title = `Recommended: ${NAME[lg]} week ${week} · +EDGE`;
   const D = R[lg] || {}, ps = picksOf(lg).map((p) => ({ ...p, league: lg }));
   const mine = ps.filter((p) => p.season === season && p.week === week);
   const wk = (D.weeks || []).find((w) => w.season === season && w.week === week);
@@ -503,7 +503,7 @@ ${weeksList.map((w) => `<a class="btn" ${w === week ? 'aria-current="page"' : ""
 <div class="btns"><a class="btn" href="#">Full record</a><a class="btn" href="${pdfName(lg, season, week)}">Download PDF</a><button class="btn" type="button" onclick="window.print()">Print</button></div>
 </div>
 <header>
-<div class="kicker">Weekly Gridiron Board</div>
+<div class="kicker">+EDGE</div>
 <h1>RECOMMENDED: ${NAME[lg].toUpperCase()} WEEK ${week}</h1>
 <p class="s">${D.built ? "Updated " + ETD.format(utc(D.built)) + " ET. " : ""}${r.n} ${r.n === 1 ? "pick" : "picks"} published, ${r.graded} graded, ${openN} open. Each pick is added when it is published and is never changed afterward. The report is final after the week’s last game.</p>
 </header>

@@ -23,7 +23,7 @@ def sub(old, new, n=1):
 
 
 # ---- names and storage ------------------------------------------------------------
-sub("<title>NFL value board · Weekly Gridiron Board</title>", "<title>College value board · Weekly Gridiron Board</title>")
+sub("<title>NFL value board · +EDGE</title>", "<title>College value board · +EDGE</title>")
 # the manual lives once, in docs/manual/: one folder up from the college board
 sub('href="manual/Value_Boards_Manual.pdf"', 'href="../manual/Value_Boards_Manual.pdf"')
 sub('href="manual/" target="_blank"', 'href="../manual/" target="_blank"')
@@ -31,9 +31,9 @@ sub('const MANUAL_DIR = "manual";', 'const MANUAL_DIR = "../manual";')
 sub('href="../favicon', 'href="../../favicon', 2)   # icons: docs/cfb/ is one folder deeper than docs/
 sub('href="../apple-touch-icon', 'href="../../apple-touch-icon')
 sub('<i aria-hidden="true"></i>NFL Value Board</a>', '<i aria-hidden="true"></i>College Value Board</a>')
-sub(' · NFL value board · Weekly Gridiron Board"; }', ' · College value board · Weekly Gridiron Board"; }', 2)   # game page, matchups board
-sub(' · NFL value board · Weekly Gridiron Board`;', ' · College value board · Weekly Gridiron Board`;')              # one matchup (this week or a past week)
-sub('document.title = "NFL value board · Weekly Gridiron Board";', 'document.title = "College value board · Weekly Gridiron Board";')
+sub(' · NFL value board · +EDGE"; }', ' · College value board · +EDGE"; }', 2)   # game page, matchups board
+sub(' · NFL value board · +EDGE`;', ' · College value board · +EDGE`;')              # one matchup (this week or a past week)
+sub('document.title = "NFL value board · +EDGE";', 'document.title = "College value board · +EDGE";')
 sub('"NFL best bets, Week "', '"College best bets, Week "')
 sub('"nflvb.bankroll"', '"cfbvb.bankroll"', None)
 # the shared page frame's title blocks (Nov 28, 2026)
