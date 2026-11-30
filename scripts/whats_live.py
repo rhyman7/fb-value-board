@@ -101,6 +101,36 @@ def settings_html(e: dict) -> str:
     return f'<dl class="set">{rows}</dl>'
 
 
+def edge_extras(applied: list, rc: dict, by: dict) -> tuple[str, str]:
+    """The +EDGE look's screen-only pieces (class wl-x, hidden in print): a timeline of when each
+    change went live, up to the recheck, and the league filter over the cards."""
+    days = sorted({e["since"] for e in applied})
+    if not days:
+        return "", ""
+    d0, d1 = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
+    span = max((d1 - d0).days, 1)
+    def x(iso: str) -> float:  # first change at 4%, last at 82%; the recheck sits past a break at 96%
+        return 4 + (date.fromisoformat(iso) - d0).days / span * 78
+    dots, labs, last = [], [], -99.0
+    for iso in days:
+        here = [e for e in applied if e["since"] == iso]
+        for i, e in enumerate(here):
+            dots.append(f'<span class="wl-pt {esc(e["league"].lower())}" style="left:{x(iso):.1f}%;bottom:{30 + i * 16}px" title="{esc(e["title"])}"></span>')
+        if x(iso) - last >= 12:
+            last = x(iso)
+            labs.append(f'<span class="wl-lab" style="left:{x(iso):.1f}%">{day(iso).split(",")[0]}</span>')
+    rows = max(sum(1 for e in applied if e["since"] == iso) for iso in days)
+    end = day(rc["date"])
+    timeline = (f'<section class="wl-x wl-when" aria-label="When each went live"><h2>When each went live</h2>'
+                f'<div class="wl-time" style="height:{60 + rows * 16}px"><span class="wl-axis"></span>{"".join(dots)}{"".join(labs)}'
+                f'<span class="wl-gap"></span><span class="wl-endmark"></span><span class="wl-end"><b>{end.split(",")[0]}</b> recheck</span></div>'
+                '<p class="wl-key"><span><i class="nfl"></i>NFL</span><span><i class="college"></i>College</span><span><i class="both"></i>Both boards</span></p></section>')
+    btn = lambda f, label, n, on: f'<button type="button" data-f="{f}" aria-pressed="{"true" if on else "false"}">{label} <small>{n}</small></button>'
+    filters = ('<div class="wl-x wl-filter" role="group" aria-label="League">' + btn("", "All", len(applied), True) +
+               btn("NFL", "NFL", by["NFL"], False) + btn("College", "College", by["College"], False) + btn("Both", "Both", by["Both"], False) + "</div>")
+    return timeline, filters
+
+
 def render(data: dict) -> str:
     applied, waiting, groups = data["applied"], data["waiting"], data["groups"]
     rc = data["recheck"]
@@ -110,7 +140,7 @@ def render(data: dict) -> str:
         prs = " ".join(f'<a href="{REPO}/pull/{n}">#{n}</a>' for n in e.get("prs", []))
         docs = "".join(f"<li>{doc_link(d)}</li>" for d in e.get("docs", []))
         cards.append(f"""
-<article class="item" id="{esc(e['id'])}">
+<article class="item" id="{esc(e['id'])}" data-lg="{esc(e['league'])}">
   <header><span class="chip {esc(e['league'].lower())}">{esc(e['league'])}</span><span class="area">{esc(e['area'])}</span>
     <h3>{esc(e['title'])}</h3><p class="since">Live since {day(e['since'])} · {esc(e['basis'])}</p></header>
   <p>{esc(e['what'])}</p>
@@ -127,6 +157,7 @@ def render(data: dict) -> str:
 <h3>{esc(g['title'])}</h3></header><p>{esc(g['what'])}</p><p class="rule"><strong>What decides them:</strong> {esc(g['rule'])}</p>
 <p class="note">{esc(g['note'])}</p><footer><ul>{''.join(f'<li>{doc_link(d)}</li>' for d in g['docs'])}</ul></footer></article>""" for g in groups)
     by = {k: sum(1 for e in applied if e["league"] == k) for k in order}
+    timeline, filters = edge_extras(applied, rc, by)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -233,10 +264,60 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
 @media screen {{
   .doc, dd.where, code, h4, .prs, .prs a, .area, .chip, footer p {{ font-size: 13px !important; }}
 }}
+/* The +EDGE look (Nov 30, 2026; mockup approved by Ryan): screen only. Navy cards, league tags,
+   each change's setting and rule as two boxes, a timeline of when each went live and a league
+   filter (.wl-x, hidden in print). Print is the page as before. */
+.wl-x {{ display: none; }}
+@media screen {{
+  html.edge-look {{ --page: var(--wgb-bg); --surface: var(--wgb-panel); --raised: var(--wgb-raised); --ink: var(--wgb-text); --ink-2: var(--wgb-dim);
+    --grid: var(--wgb-border); --rule: var(--wgb-border); --link: var(--wgb-text); }}
+  html.edge-look .wl-x {{ display: flex; }}
+  html.edge-look section.wl-x {{ display: grid; }}
+  html.edge-look h2 {{ font: 800 24px/1.15 var(--sans); }}
+  html.edge-look .tiles {{ border: 0; gap: 8px; }}
+  html.edge-look .tile, html.edge-look .tile + .tile {{ padding: 12px 16px; border: 1px solid var(--wgb-border); border-radius: 14px; background: var(--wgb-panel); }}
+  html.edge-look .tile .value {{ font: 700 36px/1.1 var(--wgb-narrow); }}
+  html.edge-look .item {{ border-radius: 16px; padding: 18px; }}
+  html.edge-look .item.wl-hide {{ display: none; }}
+  html.edge-look .chip {{ border-radius: 999px; padding: 2px 10px; border-width: 1px; font-weight: 700; }}
+  html.edge-look .chip.nfl {{ background: rgba(143,180,255,.12); color: #8fb4ff; border-color: rgba(143,180,255,.35); }}
+  html.edge-look .chip.college {{ background: rgba(242,180,90,.14); color: #f2b45a; border-color: rgba(242,180,90,.35); }}
+  html.edge-look .chip.both {{ background: rgba(129,243,147,.14); color: #81f393; border-color: rgba(129,243,147,.35); }}
+  html.edge-look .item .area {{ display: inline-flex; align-items: center; justify-self: start; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--wgb-raised); border: 1px solid var(--wgb-border); color: var(--wgb-text); letter-spacing: 0; text-transform: none; }}
+  html.edge-look .item header {{ grid-template-columns: auto auto 1fr; }}
+  html.edge-look .item h3 {{ font-size: 19px; font-weight: 800; }}
+  html.edge-look .cols {{ border-top: 0; padding-top: 0; gap: 10px; }}
+  html.edge-look .cols > div {{ background: var(--wgb-bg); border: 1px solid var(--wgb-border); border-radius: 12px; padding: 12px 14px; }}
+  html.edge-look .set div {{ background: var(--wgb-raised); border: 1px solid var(--wgb-border); border-radius: 8px; padding: 5px 8px; }}
+  html.edge-look .set dd {{ color: var(--wgb-good); }}
+  html.edge-look .set dd.where {{ color: var(--wgb-dim); }}
+  html.edge-look .item footer {{ border-top-color: var(--wgb-border); }}
+  html.edge-look .wl-filter {{ width: max-content; max-width: 100%; overflow-x: auto; border: 1px solid var(--wgb-border); border-radius: 999px; padding: 3px; gap: 2px; background: var(--wgb-bg); }}
+  html.edge-look .wl-filter button {{ min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--wgb-dim); font: 600 14px var(--sans); cursor: pointer; white-space: nowrap; }}
+  html.edge-look .wl-filter button small {{ font-size: 13px; color: var(--wgb-dim); }}
+  html.edge-look .wl-filter [aria-pressed="true"] {{ background: var(--wgb-raised); color: var(--wgb-text); box-shadow: inset 0 0 0 1px var(--wgb-border); }}
+  html.edge-look .wl-when {{ background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: 16px; padding: 18px; gap: 6px; }}
+  html.edge-look .wl-when h2 {{ font-size: 20px; }}
+  html.edge-look .wl-time {{ position: relative; margin: 0 6px; }}
+  html.edge-look .wl-axis {{ position: absolute; left: 0; right: 0; bottom: 36px; height: 2px; background: var(--wgb-border); }}
+  html.edge-look .wl-pt {{ position: absolute; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--wgb-panel); }}
+  html.edge-look .wl-pt.nfl, html.edge-look .wl-key i.nfl {{ background: #8fb4ff; }}
+  html.edge-look .wl-pt.college, html.edge-look .wl-key i.college {{ background: #f2b45a; }}
+  html.edge-look .wl-pt.both, html.edge-look .wl-key i.both {{ background: #81f393; }}
+  html.edge-look .wl-lab {{ position: absolute; bottom: 8px; transform: translateX(-50%); font-size: 13px; color: var(--wgb-dim); white-space: nowrap; }}
+  html.edge-look .wl-gap {{ position: absolute; left: 86%; width: 5%; bottom: 32px; height: 10px; background: var(--wgb-panel); border-left: 2px solid var(--wgb-border); border-right: 2px solid var(--wgb-border); transform: skewX(-20deg); }}
+  html.edge-look .wl-endmark {{ position: absolute; right: 0; bottom: 26px; width: 3px; height: 22px; border-radius: 2px; background: var(--wgb-text); }}
+  html.edge-look .wl-end {{ position: absolute; right: 0; bottom: 52px; font-size: 13px; color: var(--wgb-dim); text-align: right; }}
+  html.edge-look .wl-end b {{ display: block; color: var(--wgb-text); }}
+  html.edge-look .wl-key {{ display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--wgb-dim); }}
+  html.edge-look .wl-key i {{ display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }}
+  html.edge-look table.m-cards > tbody > tr {{ border-radius: 14px; }}
+}}
+@media print {{ html.edge-look {{ background: none; color-scheme: normal; }} html.edge-look body {{ background: var(--page); }} }}
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <div class="wrap" role="main">
 <header class="top wgb-title">
   <div>
@@ -255,8 +336,10 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
     <div class="tile"><span class="label">Rechecked</span><span class="value">{day(rc['date']).split(',')[0]}</span><span class="sub">{day(rc['date']).split(', ')[1]}, once the 2026 season is in</span></div>
   </div>
 </section>
+{timeline}
 <section id="applied">
   <h2>Provisional changes</h2>
+  {filters}
   <div class="items">{''.join(cards)}</div>
 </section>
 <section id="earlier">
@@ -268,6 +351,18 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
   <p class="note">Fitted values the boards use that are due a check on 2026 data. Nothing here was a model change under the keep rule.</p>
   <div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Setting</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody>{wait_rows}</tbody></table></div>
 </section>
+<script>
+  // +EDGE look, screen only: the league filter over the cards.
+  (function () {{
+    var f = document.querySelector(".wl-filter");
+    if (!f) return;
+    f.addEventListener("click", function (e) {{
+      var b = e.target.closest("button"); if (!b) return;
+      f.querySelectorAll("button").forEach(function (x) {{ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }});
+      document.querySelectorAll("#applied .item").forEach(function (c) {{ c.classList.toggle("wl-hide", !!b.dataset.f && c.dataset.lg !== b.dataset.f); }});
+    }});
+  }})();
+</script>
 <footer class="page">
   <p>Built by <code>scripts/whats_live.py</code> from <code>data/whats_live.json</code>. Tests that were not kept, leads and forward-only records are not here: they are in the January recheck documents ({', '.join(esc(r) for r in rc['reads'])}).</p>
   <p>For information only. Nothing on this page is a bet.</p>

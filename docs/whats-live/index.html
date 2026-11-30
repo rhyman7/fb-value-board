@@ -104,10 +104,60 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
 @media screen {
   .doc, dd.where, code, h4, .prs, .prs a, .area, .chip, footer p { font-size: 13px !important; }
 }
+/* The +EDGE look (Nov 30, 2026; mockup approved by Ryan): screen only. Navy cards, league tags,
+   each change's setting and rule as two boxes, a timeline of when each went live and a league
+   filter (.wl-x, hidden in print). Print is the page as before. */
+.wl-x { display: none; }
+@media screen {
+  html.edge-look { --page: var(--wgb-bg); --surface: var(--wgb-panel); --raised: var(--wgb-raised); --ink: var(--wgb-text); --ink-2: var(--wgb-dim);
+    --grid: var(--wgb-border); --rule: var(--wgb-border); --link: var(--wgb-text); }
+  html.edge-look .wl-x { display: flex; }
+  html.edge-look section.wl-x { display: grid; }
+  html.edge-look h2 { font: 800 24px/1.15 var(--sans); }
+  html.edge-look .tiles { border: 0; gap: 8px; }
+  html.edge-look .tile, html.edge-look .tile + .tile { padding: 12px 16px; border: 1px solid var(--wgb-border); border-radius: 14px; background: var(--wgb-panel); }
+  html.edge-look .tile .value { font: 700 36px/1.1 var(--wgb-narrow); }
+  html.edge-look .item { border-radius: 16px; padding: 18px; }
+  html.edge-look .item.wl-hide { display: none; }
+  html.edge-look .chip { border-radius: 999px; padding: 2px 10px; border-width: 1px; font-weight: 700; }
+  html.edge-look .chip.nfl { background: rgba(143,180,255,.12); color: #8fb4ff; border-color: rgba(143,180,255,.35); }
+  html.edge-look .chip.college { background: rgba(242,180,90,.14); color: #f2b45a; border-color: rgba(242,180,90,.35); }
+  html.edge-look .chip.both { background: rgba(129,243,147,.14); color: #81f393; border-color: rgba(129,243,147,.35); }
+  html.edge-look .item .area { display: inline-flex; align-items: center; justify-self: start; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--wgb-raised); border: 1px solid var(--wgb-border); color: var(--wgb-text); letter-spacing: 0; text-transform: none; }
+  html.edge-look .item header { grid-template-columns: auto auto 1fr; }
+  html.edge-look .item h3 { font-size: 19px; font-weight: 800; }
+  html.edge-look .cols { border-top: 0; padding-top: 0; gap: 10px; }
+  html.edge-look .cols > div { background: var(--wgb-bg); border: 1px solid var(--wgb-border); border-radius: 12px; padding: 12px 14px; }
+  html.edge-look .set div { background: var(--wgb-raised); border: 1px solid var(--wgb-border); border-radius: 8px; padding: 5px 8px; }
+  html.edge-look .set dd { color: var(--wgb-good); }
+  html.edge-look .set dd.where { color: var(--wgb-dim); }
+  html.edge-look .item footer { border-top-color: var(--wgb-border); }
+  html.edge-look .wl-filter { width: max-content; max-width: 100%; overflow-x: auto; border: 1px solid var(--wgb-border); border-radius: 999px; padding: 3px; gap: 2px; background: var(--wgb-bg); }
+  html.edge-look .wl-filter button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--wgb-dim); font: 600 14px var(--sans); cursor: pointer; white-space: nowrap; }
+  html.edge-look .wl-filter button small { font-size: 13px; color: var(--wgb-dim); }
+  html.edge-look .wl-filter [aria-pressed="true"] { background: var(--wgb-raised); color: var(--wgb-text); box-shadow: inset 0 0 0 1px var(--wgb-border); }
+  html.edge-look .wl-when { background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: 16px; padding: 18px; gap: 6px; }
+  html.edge-look .wl-when h2 { font-size: 20px; }
+  html.edge-look .wl-time { position: relative; margin: 0 6px; }
+  html.edge-look .wl-axis { position: absolute; left: 0; right: 0; bottom: 36px; height: 2px; background: var(--wgb-border); }
+  html.edge-look .wl-pt { position: absolute; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--wgb-panel); }
+  html.edge-look .wl-pt.nfl, html.edge-look .wl-key i.nfl { background: #8fb4ff; }
+  html.edge-look .wl-pt.college, html.edge-look .wl-key i.college { background: #f2b45a; }
+  html.edge-look .wl-pt.both, html.edge-look .wl-key i.both { background: #81f393; }
+  html.edge-look .wl-lab { position: absolute; bottom: 8px; transform: translateX(-50%); font-size: 13px; color: var(--wgb-dim); white-space: nowrap; }
+  html.edge-look .wl-gap { position: absolute; left: 86%; width: 5%; bottom: 32px; height: 10px; background: var(--wgb-panel); border-left: 2px solid var(--wgb-border); border-right: 2px solid var(--wgb-border); transform: skewX(-20deg); }
+  html.edge-look .wl-endmark { position: absolute; right: 0; bottom: 26px; width: 3px; height: 22px; border-radius: 2px; background: var(--wgb-text); }
+  html.edge-look .wl-end { position: absolute; right: 0; bottom: 52px; font-size: 13px; color: var(--wgb-dim); text-align: right; }
+  html.edge-look .wl-end b { display: block; color: var(--wgb-text); }
+  html.edge-look .wl-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--wgb-dim); }
+  html.edge-look .wl-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  html.edge-look table.m-cards > tbody > tr { border-radius: 14px; }
+}
+@media print { html.edge-look { background: none; color-scheme: normal; } html.edge-look body { background: var(--page); } }
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <div class="wrap" role="main">
 <header class="top wgb-title">
   <div>
@@ -126,10 +176,12 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
     <div class="tile"><span class="label">Rechecked</span><span class="value">Jan 11</span><span class="sub">2027, once the 2026 season is in</span></div>
   </div>
 </section>
+<section class="wl-x wl-when" aria-label="When each went live"><h2>When each went live</h2><div class="wl-time" style="height:124px"><span class="wl-axis"></span><span class="wl-pt nfl" style="left:4.0%;bottom:30px" title="Offensive-line names matched loosely"></span><span class="wl-pt nfl" style="left:23.5%;bottom:30px" title="PFF passing grade and opponent coverage in passing yards"></span><span class="wl-pt college" style="left:23.5%;bottom:46px" title="PFF skill and matchup inputs"></span><span class="wl-pt college" style="left:23.5%;bottom:62px" title="QB rushing chance shift"></span><span class="wl-pt college" style="left:23.5%;bottom:78px" title="Model nudge on Parlays main-line legs"></span><span class="wl-pt both" style="left:62.5%;bottom:30px" title="Role change in the prop spread"></span><span class="wl-pt nfl" style="left:72.2%;bottom:30px" title="WOPR standing in WR/TE receiving yards"></span><span class="wl-pt nfl" style="left:82.0%;bottom:30px" title="Friday weight for current-line games"></span><span class="wl-pt college" style="left:82.0%;bottom:46px" title="Market-residual margin"></span><span class="wl-pt college" style="left:82.0%;bottom:62px" title="Quarterbacks on big underdogs"></span><span class="wl-lab" style="left:4.0%">Nov 11</span><span class="wl-lab" style="left:23.5%">Nov 13</span><span class="wl-lab" style="left:62.5%">Nov 17</span><span class="wl-lab" style="left:82.0%">Nov 19</span><span class="wl-gap"></span><span class="wl-endmark"></span><span class="wl-end"><b>Jan 11</b> recheck</span></div><p class="wl-key"><span><i class="nfl"></i>NFL</span><span><i class="college"></i>College</span><span><i class="both"></i>Both boards</span></p></section>
 <section id="applied">
   <h2>Provisional changes</h2>
+  <div class="wl-x wl-filter" role="group" aria-label="League"><button type="button" data-f="" aria-pressed="true">All <small>10</small></button><button type="button" data-f="NFL" aria-pressed="false">NFL <small>4</small></button><button type="button" data-f="College" aria-pressed="false">College <small>5</small></button><button type="button" data-f="Both" aria-pressed="false">Both <small>1</small></button></div>
   <div class="items">
-<article class="item" id="nfl-ol-name-match">
+<article class="item" id="nfl-ol-name-match" data-lg="NFL">
   <header><span class="chip nfl">NFL</span><span class="area">Game model</span>
     <h3>Offensive-line names matched loosely</h3><p class="since">Live since Nov 11, 2026 · Ryan&#x27;s call after a flat test</p></header>
   <p>A lineman the snap counts, roster and injury report spell differently (a dropped &quot;Jr.&quot;, &quot;DJ&quot; for &quot;Delmar&quot;) no longer counts as missing every week.</p>
@@ -139,7 +191,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/near-misses-and-rechecks.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/FEATURES.md">FEATURES.md, “Offensive-line input: linemen the name match loses”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/282">#282</a></span></footer>
 </article>
-<article class="item" id="nfl-pff-passing">
+<article class="item" id="nfl-pff-passing" data-lg="NFL">
   <header><span class="chip nfl">NFL</span><span class="area">Player projections</span>
     <h3>PFF passing grade and opponent coverage in passing yards</h3><p class="since">Live since Nov 13, 2026 · Kept under the rule; Ryan&#x27;s go-ahead</p></header>
   <p>The quarterback&#x27;s PFF passing grade and the opponent&#x27;s PFF coverage grade are extra terms in the passing-yards calibration.</p>
@@ -149,7 +201,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/nfl-pff-pairs-test-results-2026-11-13.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/PLAYERS.md">PLAYERS.md, “PFF passing grade and opponent coverage in passing yards”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/298">#298</a> <a href="https://github.com/rhyman7/fb-value-board/pull/300">#300</a></span></footer>
 </article>
-<article class="item" id="nfl-wopr-standing">
+<article class="item" id="nfl-wopr-standing" data-lg="NFL">
   <header><span class="chip nfl">NFL</span><span class="area">Player projections</span>
     <h3>WOPR standing in WR/TE receiving yards</h3><p class="since">Live since Nov 18, 2026 · Ryan&#x27;s call on a 14-of-15 trade-off</p></header>
   <p>Receiving yards for wide receivers and tight ends projected 10+ yards are multiplied by (1 + b × z), z being how far his WOPR sits from the usual for his projection.</p>
@@ -159,7 +211,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/wopr-standing-test-results-2026-11-18.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/PLAYERS.md">PLAYERS.md, “WOPR standing in WR/TE receiving yards”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/341">#341</a> <a href="https://github.com/rhyman7/fb-value-board/pull/342">#342</a></span></footer>
 </article>
-<article class="item" id="nfl-friday-weight">
+<article class="item" id="nfl-friday-weight" data-lg="NFL">
   <header><span class="chip nfl">NFL</span><span class="area">Game model</span>
     <h3>Friday weight for current-line games</h3><p class="since">Live since Nov 19, 2026 · Ryan&#x27;s call on a trade-off</p></header>
   <p>Games priced at the current line use the weight the model earns with Friday information (0.156 for 2026) in place of the game-day weight (0.290). Early lines and the final week are unchanged.</p>
@@ -169,7 +221,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/nfl-friday-weight-test-results-2026-11-19.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/FEATURES.md">FEATURES.md, “Bet-time information: the Friday weight”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/349">#349</a></span></footer>
 </article>
-<article class="item" id="cfb-pff-skill">
+<article class="item" id="cfb-pff-skill" data-lg="College">
   <header><span class="chip college">College</span><span class="area">Player projections</span>
     <h3>PFF skill and matchup inputs</h3><p class="since">Live since Nov 13, 2026 · Kept under the rule; Ryan&#x27;s go-ahead</p></header>
   <p>Passing yards get the quarterback&#x27;s PFF passing grade and the opponent&#x27;s coverage grade; receiving yards get yards per route run and opponent coverage; receptions get opponent coverage.</p>
@@ -179,7 +231,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/cfb-pff-tables-test-results-2026-11-13.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/FEATURES.md">FEATURES.md, “PFF tables in the college projections”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/296">#296</a> <a href="https://github.com/rhyman7/fb-value-board/pull/297">#297</a></span></footer>
 </article>
-<article class="item" id="cfb-qb-rush-shift">
+<article class="item" id="cfb-qb-rush-shift" data-lg="College">
   <header><span class="chip college">College</span><span class="area">Props</span>
     <h3>QB rushing chance shift</h3><p class="since">Live since Nov 13, 2026 · Kept under the rule; Ryan&#x27;s go-ahead</p></header>
   <p>The chance on a college quarterback&#x27;s rushing-yards prop is shifted on the logit scale before it is shown.</p>
@@ -189,7 +241,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/cfb-rush-gap-diagnosis-2026-11-13.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/FEATURES.md">FEATURES.md, “Correcting the college QB rushing chance”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/301">#301</a> <a href="https://github.com/rhyman7/fb-value-board/pull/302">#302</a> <a href="https://github.com/rhyman7/fb-value-board/pull/303">#303</a></span></footer>
 </article>
-<article class="item" id="cfb-props-nudge">
+<article class="item" id="cfb-props-nudge" data-lg="College">
   <header><span class="chip college">College</span><span class="area">Parlays</span>
     <h3>Model nudge on Parlays main-line legs</h3><p class="since">Live since Nov 13, 2026 · Ryan&#x27;s call on a 19-of-20 trade-off</p></header>
   <p>Two-sided college main lines on the Parlays page are priced part of the way from the books&#x27; number to the model&#x27;s, up to a cap. Value is still scored on the books&#x27; number.</p>
@@ -199,7 +251,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/cfb-props-nudge-test-results-2026-11-13.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/FEATURES.md">FEATURES.md, “The model nudge on college main lines”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/291">#291</a> <a href="https://github.com/rhyman7/fb-value-board/pull/292">#292</a></span></footer>
 </article>
-<article class="item" id="cfb-market-residual">
+<article class="item" id="cfb-market-residual" data-lg="College">
   <header><span class="chip college">College</span><span class="area">Game model</span>
     <h3>Market-residual margin</h3><p class="since">Live since Nov 19, 2026 · Ryan&#x27;s call on an 11-of-12 trade-off</p></header>
   <p>The adjusted college spread is the line plus a ridge fit of (result − line) on the margin inputs and the line, recent seasons weighted more, in place of one blend weight. Early lines and totals are unchanged.</p>
@@ -209,7 +261,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/fresh-eyes-structure-test-results-2026-11-19.md</span></li><li><a href="https://github.com/rhyman7/fb-value-board/blob/main/CFB_FEATURES.md">CFB_FEATURES.md, “Market-residual margin”</a></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/347">#347</a></span></footer>
 </article>
-<article class="item" id="cfb-qb-underdog">
+<article class="item" id="cfb-qb-underdog" data-lg="College">
   <header><span class="chip college">College</span><span class="area">Player projections</span>
     <h3>Quarterbacks on big underdogs</h3><p class="since">Live since Nov 19, 2026 · Ryan&#x27;s call on a 7-of-8 trade-off</p></header>
   <p>A quarterback&#x27;s passing yards come down a fixed number of yards for each point his team is projected to lose by beyond the margin, from the 2026 season.</p>
@@ -219,7 +271,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   </div>
   <footer><ul><li><span class="doc">claude/chatgpt-player-changes-test-results-2026-11-19.md</span></li></ul><span class="prs">Pull requests <a href="https://github.com/rhyman7/fb-value-board/pull/350">#350</a> <a href="https://github.com/rhyman7/fb-value-board/pull/351">#351</a></span></footer>
 </article>
-<article class="item" id="role-change-spread">
+<article class="item" id="role-change-spread" data-lg="Both">
   <header><span class="chip both">Both</span><span class="area">Props</span>
     <h3>Role change in the prop spread</h3><p class="since">Live since Nov 17, 2026 · Ryan&#x27;s call; the two pieces that nearly passed, by stat</p></header>
   <p>The spread of a prop&#x27;s distribution widens after a role change: NFL receptions and receiving yards (WR, TE, RB) and college carries and rushing yards (RB).</p>
@@ -249,6 +301,18 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
 <td class="l t"><strong>Prop distribution widths fitted on college misses</strong></td><td class="l"><dl class="set"><div><dt>fitted_through</dt><dd>2026</dd><dd class="where">data/cfb/prop_params.json</dd></div></dl></td>
 <td class="w">Applied Nov 4, 2026 (near-miss #6): better on all four stats at the 2025 lines.</td><td class="w">The 2026 live-log recheck still stands: Brier at 2026&#x27;s live college lines against the earlier widths.</td></tr></tbody></table></div>
 </section>
+<script>
+  // +EDGE look, screen only: the league filter over the cards.
+  (function () {
+    var f = document.querySelector(".wl-filter");
+    if (!f) return;
+    f.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      f.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      document.querySelectorAll("#applied .item").forEach(function (c) { c.classList.toggle("wl-hide", !!b.dataset.f && c.dataset.lg !== b.dataset.f); });
+    });
+  })();
+</script>
 <footer class="page">
   <p>Built by <code>scripts/whats_live.py</code> from <code>data/whats_live.json</code>. Tests that were not kept, leads and forward-only records are not here: they are in the January recheck documents (claude/near-misses-and-rechecks.md, claude/january-recheck-additions.md, claude/january-recheck-additions-nov20.md).</p>
   <p>For information only. Nothing on this page is a bet.</p>
