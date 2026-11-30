@@ -948,6 +948,31 @@ printed page is as before (checked page by page against `main`).
   price against Needs, "EV per $1" (the card's Value) and a True prob bar on each leg; a slip bar
   opens the Builder. New pieces are `.eg-only` (never printed).
 
+### Results: Weekly Review, Model record and Past weeks (Nov 30, 2026)
+
+Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen only**, the same opt-in.
+
+- **Weekly Review** (`review/index.html`): takes `edge-look` off on `beforeprint` like Picks. The
+  home cards drop the league logos (also in print: the no-logos rule) for a plain badge and a
+  season sparkline. A week page leads with `egWeek()`: four tiles, the notes ("Read the rest"),
+  one card per game with the model, the market and the result on one number line (`egLine`), a
+  filter, the season bars and "Who was closer". The old tiles and rows stay as `.eg-print-only`.
+  The week strip gets a green or red mark from the spread-side record.
+- **Model record** (`site/template.html`, `egModel()` in the +EDGE script block, `#eg-model`): a
+  verdict from the ledger's closing line value against two standard errors, four tiles, the
+  running units of every graded flagged bet (or only those on the sheet at kickoff), one card per
+  kind with its CLV ± one standard error and the stake rule's tag, the Best Bets weeks as bars and
+  the backtest's margin miss. The tag comes from `clvStakeRule()`, the same function the CLV table
+  uses (`CLV_N`, `CLV_Z`); keep it shared. Live record, Closing line value and Best Bets record
+  fold under their headings (`egFold`); the backtest sections are as they were.
+- **Past weeks** (`egWeekMarks`, `egHistWeek`, `egHistPlayers`, called from `historyView`): a dot
+  on each graded week, the games as cards (`#eg-hist`), the 14 biggest player misses on the main
+  yardage stat as projection-against-actual tracks (`#eg-hp`, "Show all" for the rest). Both
+  tables sit behind "Show ... as a table" (`.eg-tblwrap`, opened by `.eg-more[data-eg-tbl]`) and
+  print as before; the season sections fold.
+- Checks: the boards' `#model` and `#history` print identically to `main`; the Weekly Review's week
+  and game pages too, and its home page differs only by the logos.
+
 ## Site structure
 
 - `docs/index.html` and `docs/cfb/index.html` are **generated**. Don't edit them by hand;
