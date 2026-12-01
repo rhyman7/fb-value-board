@@ -1,41 +1,746 @@
 {
- "run_utc": "2026-12-01T13:34:27+00:00",
+ "run_utc": "2026-12-01T13:36:43+00:00",
  "polymarket_us": {
   "nfl": {
    "events_status": 200,
    "upcoming": 29,
    "event": "nfl-kc-lar-2026-12-03",
    "event_status": 200,
-   "markets": 0,
-   "market_keys": [],
-   "quote_samples": []
+   "markets": 740,
+   "market_keys": [
+    "active",
+    "archived",
+    "assetPriceTerms",
+    "bestAskQuote",
+    "bestBidQuote",
+    "category",
+    "closed",
+    "color",
+    "comboEnabled",
+    "contractTermsUrl",
+    "createdAt",
+    "darkColor",
+    "description",
+    "endDate",
+    "ep3Status",
+    "ep3SyncedAt",
+    "eventSubcategory",
+    "feeCoefficient",
+    "gameStartTime",
+    "hidden",
+    "id",
+    "image",
+    "imageDisplayType",
+    "line",
+    "manualActivation",
+    "marketSides",
+    "marketType",
+    "metadata",
+    "minimumTradeQty",
+    "orderPriceMinTickSize",
+    "outcomePrices",
+    "outcomes",
+    "politics",
+    "question",
+    "rulesDisclaimer",
+    "rulesDisclaimerPopup",
+    "singlesRfqConfig",
+    "slug",
+    "sortOrder",
+    "sportsMarketType",
+    "sportsMarketTypeV2",
+    "spreadTotalSuffix",
+    "startDate",
+    "status",
+    "subject",
+    "tags",
+    "title",
+    "titleShort",
+    "updatedAt"
+   ],
+   "quote_samples": [
+    {
+     "type": "football_team_first_half_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.9000",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "football_team_first_half_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.9200",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "football_team_first_half_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.9000",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "football_team_second_half_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.9300",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    }
+   ],
+   "book_paths_tried": [
+    {
+     "path": "/v1/markets/asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5\", \"bids\": [{\"px\": {\"value\": \"0.9000\", \"currency\": \"USD\"}, \"qty\": \"1125.0000\"}, {\"px\": {\"value\": \"0.8900\", \"currency\": \"USD\"}, \"qty\": \"1080.0000\"}, {\"px\": {\"value\": \"0.8700\", \"currency\": \"USD\"}, \"qty\": \"50.0000\"}, {\"px\": {\"value\": \"0.8400\", \"currency\": \"USD\"}, \"qty\": \"489.0000\"}, {\"px\": {\"value\": \"0.8100\", \"currency\": \"USD\"}, \"qty\": \"50.0000\"}, {\"px\": {\"value\": \"0.7800\", \"currency\": \"USD\"}, \"qty\": \"50.0000\"}, {\"px\": {\"value\": \"0.7200\", \"currency\": \"USD\"}, \"qty\": \"250.0000\"}, {\"px\": {\"value\": \"0.6700\", \"currency\": \"USD\"}, \"qty"
+    },
+    {
+     "path": "/v1/books/asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book/asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/book?slug=asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/2890844/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/2890844/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/2890844",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book?marketId=2890844",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook?marketId=2890844",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5\", \"bids\": [{\"px\": {\"value\": \"0.9000\", \"currency\": \"USD\"}, \"qty\": \"1125.0000\"}, {\"px\": {\"value\": \"0.8900\", \"currency\": \"USD\"}, \"qty\": \"1080.0000\"}, {\"px\": {\"value\": \"0.8700\", \"currency\": \"USD\"}, \"qty\": \"50.0000\"}, {\"px\": {\"value\": \"0.8400\", \"currency\": \"USD\"}, \"qty\": \"489.0000\"}, {\"px\": {\"value\": \"0.8100\", \"currency\": \"USD\"}, \"qty\": \"50.0000\"}, {\"px\": {\"value\": \"0.7800\", \"currency\": \"USD\"}, \"qty\": \"50.0000\"}, {\"px\": {\"value\": \"0.7200\", \"currency\": \"USD\"}, \"qty\": \"250.0000\"}, {\"px\": {\"value\": \"0.6700\", \"currency\": \"USD\"}, \"qty"
+    },
+    {
+     "path": "/v1/markets/asc-nfl-kc-lar-2026-12-03-1h-pos-16pt5/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v2/markets/2890844/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/2890844",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    }
+   ]
   },
   "cfb": {
    "events_status": 200,
    "upcoming": 20,
    "event": "cfb-jaxst-librty-2026-12-04",
    "event_status": 200,
-   "markets": 0,
-   "market_keys": [],
-   "quote_samples": []
+   "markets": 234,
+   "market_keys": [
+    "active",
+    "archived",
+    "assetPriceTerms",
+    "bestAskQuote",
+    "bestBidQuote",
+    "category",
+    "closed",
+    "color",
+    "comboEnabled",
+    "contractTermsUrl",
+    "createdAt",
+    "darkColor",
+    "description",
+    "endDate",
+    "ep3Status",
+    "ep3SyncedAt",
+    "eventSubcategory",
+    "feeCoefficient",
+    "gameStartTime",
+    "hidden",
+    "id",
+    "image",
+    "imageDisplayType",
+    "line",
+    "manualActivation",
+    "marketSides",
+    "marketType",
+    "metadata",
+    "minimumTradeQty",
+    "orderPriceMinTickSize",
+    "outcomePrices",
+    "outcomes",
+    "politics",
+    "question",
+    "rulesDisclaimer",
+    "rulesDisclaimerPopup",
+    "singlesRfqConfig",
+    "slug",
+    "sortOrder",
+    "sportsMarketType",
+    "sportsMarketTypeV2",
+    "spreadTotalSuffix",
+    "startDate",
+    "status",
+    "tags",
+    "title",
+    "titleShort",
+    "updatedAt"
+   ],
+   "quote_samples": [
+    {
+     "type": "football_game_first_touchdown",
+     "bestAskQuote": {
+      "value": "0.3900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.1900",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "football_game_exact_margin",
+     "bestAskQuote": {
+      "value": "0.0600",
+      "currency": "USD"
+     },
+     "bestBidQuote": null,
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "football_team_first_half_winner",
+     "bestAskQuote": {
+      "value": "0.2400",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.1500",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "football_team_first_quarter_winner",
+     "bestAskQuote": {
+      "value": "0.4400",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.0400",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    }
+   ],
+   "book_paths_tried": [
+    {
+     "path": "/v1/markets/astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst\", \"bids\": [{\"px\": {\"value\": \"0.1900\", \"currency\": \"USD\"}, \"qty\": \"100.0000\"}, {\"px\": {\"value\": \"0.1700\", \"currency\": \"USD\"}, \"qty\": \"125.0000\"}, {\"px\": {\"value\": \"0.0300\", \"currency\": \"USD\"}, \"qty\": \"52.0000\"}, {\"px\": {\"value\": \"0.0200\", \"currency\": \"USD\"}, \"qty\": \"75.0000\"}, {\"px\": {\"value\": \"0.0100\", \"currency\": \"USD\"}, \"qty\": \"40075.0000\"}], \"offers\": [{\"px\": {\"value\": \"0.3900\", \"currency\": \"USD\"}, \"qty\": \"100.0000\"}, {\"px\": {\"value\": \"0.4600\", \"currency\": \"USD\"}, \"qty\": \"20.0000\"}, {\"px\": {\"value\": \"0.4700\", \"curre"
+    },
+    {
+     "path": "/v1/books/astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book/astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/book?slug=astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/2813550/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/2813550/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/2813550",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book?marketId=2813550",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook?marketId=2813550",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst\", \"bids\": [{\"px\": {\"value\": \"0.1900\", \"currency\": \"USD\"}, \"qty\": \"100.0000\"}, {\"px\": {\"value\": \"0.1700\", \"currency\": \"USD\"}, \"qty\": \"125.0000\"}, {\"px\": {\"value\": \"0.0300\", \"currency\": \"USD\"}, \"qty\": \"52.0000\"}, {\"px\": {\"value\": \"0.0200\", \"currency\": \"USD\"}, \"qty\": \"75.0000\"}, {\"px\": {\"value\": \"0.0100\", \"currency\": \"USD\"}, \"qty\": \"40075.0000\"}], \"offers\": [{\"px\": {\"value\": \"0.3900\", \"currency\": \"USD\"}, \"qty\": \"100.0000\"}, {\"px\": {\"value\": \"0.4600\", \"currency\": \"USD\"}, \"qty\": \"20.0000\"}, {\"px\": {\"value\": \"0.4700\", \"curre"
+    },
+    {
+     "path": "/v1/markets/astatc-cfb-jaxst-librty-2026-12-04-ftd-jaxst/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v2/markets/2813550/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/2813550",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    }
+   ]
   },
   "nba": {
    "events_status": 200,
    "upcoming": 75,
    "event": "nba-mem-phi-2026-12-01",
    "event_status": 200,
-   "markets": 0,
-   "market_keys": [],
-   "quote_samples": []
+   "markets": 642,
+   "market_keys": [
+    "active",
+    "archived",
+    "assetPriceTerms",
+    "bestAskQuote",
+    "bestBidQuote",
+    "category",
+    "closed",
+    "color",
+    "comboEnabled",
+    "contractTermsUrl",
+    "createdAt",
+    "darkColor",
+    "description",
+    "endDate",
+    "ep3Status",
+    "ep3SyncedAt",
+    "eventSubcategory",
+    "feeCoefficient",
+    "gameStartTime",
+    "hidden",
+    "id",
+    "image",
+    "imageDisplayType",
+    "line",
+    "manualActivation",
+    "marketSides",
+    "marketType",
+    "metadata",
+    "minimumTradeQty",
+    "orderPriceMinTickSize",
+    "outcomePrices",
+    "outcomes",
+    "politics",
+    "question",
+    "singlesRfqConfig",
+    "slug",
+    "sortOrder",
+    "sportsMarketType",
+    "sportsMarketTypeV2",
+    "spreadTotalSuffix",
+    "startDate",
+    "status",
+    "tags",
+    "title",
+    "titleShort",
+    "updatedAt"
+   ],
+   "quote_samples": [
+    {
+     "type": "basketball_team_full_game_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.9400",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "basketball_team_full_game_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.9600",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "basketball_player_rebounds",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.4900",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "basketball_team_second_half_total",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.6500",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    }
+   ],
+   "book_paths_tried": [
+    {
+     "path": "/v1/markets/asc-nba-mem-phi-2026-12-01-pos-30pt5/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"asc-nba-mem-phi-2026-12-01-pos-30pt5\", \"bids\": [{\"px\": {\"value\": \"0.9400\", \"currency\": \"USD\"}, \"qty\": \"6000.0100\"}, {\"px\": {\"value\": \"0.9300\", \"currency\": \"USD\"}, \"qty\": \"1551.0000\"}, {\"px\": {\"value\": \"0.9200\", \"currency\": \"USD\"}, \"qty\": \"722.0000\"}, {\"px\": {\"value\": \"0.9100\", \"currency\": \"USD\"}, \"qty\": \"2563.0000\"}, {\"px\": {\"value\": \"0.9000\", \"currency\": \"USD\"}, \"qty\": \"655.0000\"}, {\"px\": {\"value\": \"0.8700\", \"currency\": \"USD\"}, \"qty\": \"753.3300\"}, {\"px\": {\"value\": \"0.7200\", \"currency\": \"USD\"}, \"qty\": \"3394.0000\"}, {\"px\": {\"value\": \"0.7100\", \"currency\": \"USD\"}, \""
+    },
+    {
+     "path": "/v1/books/asc-nba-mem-phi-2026-12-01-pos-30pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book/asc-nba-mem-phi-2026-12-01-pos-30pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/asc-nba-mem-phi-2026-12-01-pos-30pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/book?slug=asc-nba-mem-phi-2026-12-01-pos-30pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/asc-nba-mem-phi-2026-12-01-pos-30pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/3093845/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/3093845/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/3093845",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book?marketId=3093845",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook?marketId=3093845",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/asc-nba-mem-phi-2026-12-01-pos-30pt5/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"asc-nba-mem-phi-2026-12-01-pos-30pt5\", \"bids\": [{\"px\": {\"value\": \"0.9400\", \"currency\": \"USD\"}, \"qty\": \"6000.0100\"}, {\"px\": {\"value\": \"0.9300\", \"currency\": \"USD\"}, \"qty\": \"1551.0000\"}, {\"px\": {\"value\": \"0.9200\", \"currency\": \"USD\"}, \"qty\": \"722.0000\"}, {\"px\": {\"value\": \"0.9100\", \"currency\": \"USD\"}, \"qty\": \"2563.0000\"}, {\"px\": {\"value\": \"0.9000\", \"currency\": \"USD\"}, \"qty\": \"655.0000\"}, {\"px\": {\"value\": \"0.8700\", \"currency\": \"USD\"}, \"qty\": \"753.3300\"}, {\"px\": {\"value\": \"0.7200\", \"currency\": \"USD\"}, \"qty\": \"3394.0000\"}, {\"px\": {\"value\": \"0.7100\", \"currency\": \"USD\"}, \""
+    },
+    {
+     "path": "/v1/markets/asc-nba-mem-phi-2026-12-01-pos-30pt5/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v2/markets/3093845/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/3093845",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    }
+   ]
   },
   "cbb": {
    "events_status": 200,
    "upcoming": 100,
    "event": "cbb-usi-uwg-2026-12-01",
    "event_status": 200,
-   "markets": 0,
-   "market_keys": [],
-   "quote_samples": []
+   "markets": 64,
+   "market_keys": [
+    "active",
+    "archived",
+    "assetPriceTerms",
+    "bestAskQuote",
+    "bestBidQuote",
+    "category",
+    "closed",
+    "comboEnabled",
+    "contractTermsUrl",
+    "createdAt",
+    "description",
+    "endDate",
+    "ep3Status",
+    "ep3SyncedAt",
+    "eventSubcategory",
+    "feeCoefficient",
+    "gameStartTime",
+    "hidden",
+    "id",
+    "line",
+    "manualActivation",
+    "marketSides",
+    "marketType",
+    "metadata",
+    "minimumTradeQty",
+    "orderPriceMinTickSize",
+    "outcomePrices",
+    "outcomes",
+    "politics",
+    "question",
+    "singlesRfqConfig",
+    "slug",
+    "sportsMarketType",
+    "sportsMarketTypeV2",
+    "spreadTotalSuffix",
+    "startDate",
+    "status",
+    "tags",
+    "title",
+    "titleShort",
+    "updatedAt"
+   ],
+   "quote_samples": [
+    {
+     "type": "basketball_team_full_game_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.8300",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "basketball_team_full_game_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.8600",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "basketball_team_full_game_spread",
+     "bestAskQuote": {
+      "value": "0.9900",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.9500",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    },
+    {
+     "type": "basketball_team_full_game_spread",
+     "bestAskQuote": {
+      "value": "0.9800",
+      "currency": "USD"
+     },
+     "bestBidQuote": {
+      "value": "0.8000",
+      "currency": "USD"
+     },
+     "minimumTradeQty": 0.01,
+     "orderPriceMinTickSize": 0.01
+    }
+   ],
+   "book_paths_tried": [
+    {
+     "path": "/v1/markets/asc-cbb-usi-uwg-2026-12-01-pos-22pt5/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"asc-cbb-usi-uwg-2026-12-01-pos-22pt5\", \"bids\": [{\"px\": {\"value\": \"0.8300\", \"currency\": \"USD\"}, \"qty\": \"102.0000\"}, {\"px\": {\"value\": \"0.8200\", \"currency\": \"USD\"}, \"qty\": \"317.0000\"}, {\"px\": {\"value\": \"0.8100\", \"currency\": \"USD\"}, \"qty\": \"315.4600\"}, {\"px\": {\"value\": \"0.8000\", \"currency\": \"USD\"}, \"qty\": \"205.0000\"}, {\"px\": {\"value\": \"0.7900\", \"currency\": \"USD\"}, \"qty\": \"173.0000\"}, {\"px\": {\"value\": \"0.7800\", \"currency\": \"USD\"}, \"qty\": \"186.0000\"}, {\"px\": {\"value\": \"0.7700\", \"currency\": \"USD\"}, \"qty\": \"198.0000\"}, {\"px\": {\"value\": \"0.7600\", \"currency\": \"USD\"}, \"qty\""
+    },
+    {
+     "path": "/v1/books/asc-cbb-usi-uwg-2026-12-01-pos-22pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book/asc-cbb-usi-uwg-2026-12-01-pos-22pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/asc-cbb-usi-uwg-2026-12-01-pos-22pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/book?slug=asc-cbb-usi-uwg-2026-12-01-pos-22pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/asc-cbb-usi-uwg-2026-12-01-pos-22pt5",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/3091008/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/3091008/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook/3091008",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/book?marketId=3091008",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/orderbook?marketId=3091008",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/asc-cbb-usi-uwg-2026-12-01-pos-22pt5/book",
+     "status": 200,
+     "start": "{\"marketData\": {\"marketSlug\": \"asc-cbb-usi-uwg-2026-12-01-pos-22pt5\", \"bids\": [{\"px\": {\"value\": \"0.8300\", \"currency\": \"USD\"}, \"qty\": \"102.0000\"}, {\"px\": {\"value\": \"0.8200\", \"currency\": \"USD\"}, \"qty\": \"317.0000\"}, {\"px\": {\"value\": \"0.8100\", \"currency\": \"USD\"}, \"qty\": \"315.4600\"}, {\"px\": {\"value\": \"0.8000\", \"currency\": \"USD\"}, \"qty\": \"205.0000\"}, {\"px\": {\"value\": \"0.7900\", \"currency\": \"USD\"}, \"qty\": \"173.0000\"}, {\"px\": {\"value\": \"0.7800\", \"currency\": \"USD\"}, \"qty\": \"186.0000\"}, {\"px\": {\"value\": \"0.7700\", \"currency\": \"USD\"}, \"qty\": \"198.0000\"}, {\"px\": {\"value\": \"0.7600\", \"currency\": \"USD\"}, \"qty\""
+    },
+    {
+     "path": "/v1/markets/asc-cbb-usi-uwg-2026-12-01-pos-22pt5/orderbook",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v2/markets/3091008/book",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    },
+    {
+     "path": "/v1/markets/3091008",
+     "status": 404,
+     "start": "{\"code\":5,\"message\":\"The server was unable to process your request.\",\"details\":[]}"
+    }
+   ]
   }
  },
  "kalshi": {
@@ -334,7 +1039,7 @@
     {
      "ticker": "KXNCAAFGAME-26DEC04JVSTLIB-LIB",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.0900\", \"7475.00\"], [\"0.1000\", \"4591.03\"], [\"0.1100\", \"7604.75\"], [\"0.1200\", \"417.15\"], [\"0.1300\", \"6850.61\"], [\"0.1400\", \"86.21\"], [\"0.1500\", \"3459.68\"], [\"0.1600\", \"5109.80\"], [\"0.1700\", \"1990.98\"], [\"0.1800\", \"11026.56\"]], \"yes_dollars\": [[\"0.7200\", \"304.00\"], [\"0.7300\", \"236.00\"], [\"0.7400\", \"1.50\"], [\"0.7500\", \"10.78\"], [\"0.7600\", \"9.51\"], [\"0.7700\", \"510.79\"], [\"0.7800\", \"5616.96\"], [\"0.7900\", \"1032.76\"], [\"0.8000\", \"2330.65\"], [\"0.8100\", \"230.73\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.0900\", \"7475.00\"], [\"0.1000\", \"4591.03\"], [\"0.1100\", \"7604.75\"], [\"0.1200\", \"417.15\"], [\"0.1300\", \"6850.61\"], [\"0.1400\", \"86.21\"], [\"0.1500\", \"3459.68\"], [\"0.1600\", \"5109.80\"], [\"0.1700\", \"1990.98\"], [\"0.1800\", \"11026.56\"]], \"yes_dollars\": [[\"0.7200\", \"304.00\"], [\"0.7300\", \"236.00\"], [\"0.7400\", \"1.50\"], [\"0.7500\", \"10.78\"], [\"0.7600\", \"9.51\"], [\"0.7700\", \"510.79\"], [\"0.7800\", \"5616.96\"], [\"0.7900\", \"1032.76\"], [\"0.8000\", \"2230.65\"], [\"0.8100\", \"330.73\"]]}}"
     }
    ]
   },
@@ -392,7 +1097,7 @@
      "yes_bid": null,
      "no_ask": null,
      "no_bid": null,
-     "yes_ask_dollars": "0.7700",
+     "yes_ask_dollars": "0.7900",
      "yes_bid_dollars": "0.6300",
      "liquidity": null,
      "volume": null,
@@ -407,7 +1112,7 @@
      "no_ask": null,
      "no_bid": null,
      "yes_ask_dollars": "0.4000",
-     "yes_bid_dollars": "0.2100",
+     "yes_bid_dollars": "0.2000",
      "liquidity": null,
      "volume": null,
      "open_interest": null,
@@ -420,8 +1125,8 @@
      "yes_bid": null,
      "no_ask": null,
      "no_bid": null,
-     "yes_ask_dollars": "0.8000",
-     "yes_bid_dollars": "0.4700",
+     "yes_ask_dollars": "0.7900",
+     "yes_bid_dollars": "0.4900",
      "liquidity": null,
      "volume": null,
      "open_interest": null,
@@ -432,17 +1137,17 @@
     {
      "ticker": "KXNBAGAME-26DEC06LACMIN-MIN",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.1000\", \"10.00\"], [\"0.1300\", \"11.00\"], [\"0.1400\", \"10.00\"], [\"0.1700\", \"260.00\"], [\"0.1800\", \"250.00\"], [\"0.1900\", \"1016.00\"], [\"0.2000\", \"1.00\"], [\"0.2100\", \"2.00\"], [\"0.2200\", \"6.00\"], [\"0.2300\", \"1.00\"]], \"yes_dollars\": [[\"0.4000\", \"260.00\"], [\"0.4100\", \"250.00\"], [\"0.4300\", \"10.00\"], [\"0.4900\", \"10.00\"], [\"0.5100\", \"10.00\"], [\"0.5200\", \"12.00\"], [\"0.5900\", \"1.00\"], [\"0.6000\", \"2.00\"], [\"0.6200\", \"4.00\"], [\"0.6300\", \"2.00\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.0600\", \"1022.00\"], [\"0.0700\", \"830.00\"], [\"0.0800\", \"102.00\"], [\"0.0900\", \"266.00\"], [\"0.1300\", \"12.00\"], [\"0.1700\", \"260.00\"], [\"0.1800\", \"250.00\"], [\"0.1900\", \"1016.00\"], [\"0.2000\", \"1.00\"], [\"0.2100\", \"2.00\"]], \"yes_dollars\": [[\"0.4000\", \"260.00\"], [\"0.4100\", \"250.00\"], [\"0.4300\", \"10.00\"], [\"0.4900\", \"10.00\"], [\"0.5100\", \"10.00\"], [\"0.5200\", \"12.00\"], [\"0.5900\", \"1.00\"], [\"0.6000\", \"2.00\"], [\"0.6200\", \"4.00\"], [\"0.6300\", \"2.00\"]]}}"
     },
     {
      "ticker": "KXNBAGAME-26DEC06LACMIN-LAC",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.4200\", \"95.00\"], [\"0.4300\", \"110.00\"], [\"0.4400\", \"75.00\"], [\"0.4900\", \"10.00\"], [\"0.5100\", \"10.00\"], [\"0.5200\", \"10.00\"], [\"0.5300\", \"25.00\"], [\"0.5400\", \"2.00\"], [\"0.5500\", \"2.00\"], [\"0.6000\", \"6.00\"]], \"yes_dollars\": [[\"0.0600\", \"1008.00\"], [\"0.0700\", \"279.00\"], [\"0.0800\", \"100.00\"], [\"0.0900\", \"266.00\"], [\"0.1200\", \"3.00\"], [\"0.1300\", \"260.00\"], [\"0.1700\", \"10.00\"], [\"0.1800\", \"250.00\"], [\"0.1900\", \"260.00\"], [\"0.2100\", \"1.00\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.4200\", \"95.00\"], [\"0.4300\", \"110.00\"], [\"0.4400\", \"75.00\"], [\"0.4900\", \"10.00\"], [\"0.5100\", \"10.00\"], [\"0.5200\", \"10.00\"], [\"0.5300\", \"25.00\"], [\"0.5400\", \"2.00\"], [\"0.5500\", \"2.00\"], [\"0.6000\", \"6.00\"]], \"yes_dollars\": [[\"0.0600\", \"1008.00\"], [\"0.0700\", \"279.00\"], [\"0.0800\", \"100.00\"], [\"0.0900\", \"266.00\"], [\"0.1200\", \"3.00\"], [\"0.1300\", \"260.00\"], [\"0.1700\", \"10.00\"], [\"0.1800\", \"250.00\"], [\"0.1900\", \"262.00\"], [\"0.2000\", \"2.00\"]]}}"
     },
     {
      "ticker": "KXNBAGAME-26DEC07BKNCHI-CHI",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.0800\", \"124.00\"], [\"0.0900\", \"250.00\"], [\"0.1000\", \"510.00\"], [\"0.1100\", \"3.00\"], [\"0.1200\", \"1.00\"], [\"0.1400\", \"10.00\"], [\"0.1600\", \"10.00\"], [\"0.1700\", \"10.00\"], [\"0.1900\", \"25.00\"], [\"0.2000\", \"6.00\"]], \"yes_dollars\": [[\"0.2600\", \"10.00\"], [\"0.2700\", \"250.00\"], [\"0.3200\", \"10.00\"], [\"0.3300\", \"10.00\"], [\"0.3400\", \"260.00\"], [\"0.3600\", \"260.00\"], [\"0.3700\", \"260.00\"], [\"0.3800\", \"252.00\"], [\"0.4400\", \"1.00\"], [\"0.4700\", \"2.00\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.0900\", \"250.00\"], [\"0.1000\", \"510.00\"], [\"0.1100\", \"3.00\"], [\"0.1300\", \"2.00\"], [\"0.1400\", \"10.00\"], [\"0.1600\", \"10.00\"], [\"0.1700\", \"10.00\"], [\"0.1900\", \"25.00\"], [\"0.2000\", \"4.00\"], [\"0.2100\", \"5.00\"]], \"yes_dollars\": [[\"0.2700\", \"250.00\"], [\"0.3200\", \"10.00\"], [\"0.3300\", \"10.00\"], [\"0.3400\", \"260.00\"], [\"0.3600\", \"510.00\"], [\"0.3700\", \"260.00\"], [\"0.3800\", \"250.00\"], [\"0.4400\", \"1.00\"], [\"0.4800\", \"42.00\"], [\"0.4900\", \"2.00\"]]}}"
     }
    ]
   },
@@ -649,17 +1354,17 @@
     {
      "ticker": "KXNFLSPREAD-26DEC07DALSEA-SEA8",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.4300\", \"1162.00\"], [\"0.4400\", \"31.00\"], [\"0.4800\", \"7146.00\"], [\"0.4900\", \"7067.00\"], [\"0.5000\", \"7074.00\"], [\"0.5100\", \"4633.00\"], [\"0.5200\", \"646.00\"], [\"0.5300\", \"189.00\"], [\"0.5400\", \"324315.00\"], [\"0.5500\", \"5.00\"]], \"yes_dollars\": [[\"0.3500\", \"572.00\"], [\"0.3600\", \"31.00\"], [\"0.3700\", \"135.00\"], [\"0.3800\", \"7098.00\"], [\"0.3900\", \"7532.00\"], [\"0.4000\", \"7088.00\"], [\"0.4100\", \"6340.00\"], [\"0.4200\", \"550.00\"], [\"0.4300\", \"320643.00\"], [\"0.4400\", \"5.00\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.4300\", \"1162.00\"], [\"0.4400\", \"31.00\"], [\"0.4800\", \"7146.00\"], [\"0.4900\", \"7067.00\"], [\"0.5000\", \"7074.00\"], [\"0.5100\", \"4633.00\"], [\"0.5200\", \"646.00\"], [\"0.5300\", \"189.00\"], [\"0.5400\", \"324315.00\"], [\"0.5500\", \"5.00\"]], \"yes_dollars\": [[\"0.3500\", \"572.00\"], [\"0.3600\", \"31.00\"], [\"0.3700\", \"135.00\"], [\"0.3800\", \"7098.00\"], [\"0.3900\", \"7532.00\"], [\"0.4000\", \"7088.00\"], [\"0.4100\", \"6340.00\"], [\"0.4200\", \"709.00\"], [\"0.4300\", \"320643.00\"], [\"0.4400\", \"5.00\"]]}}"
     },
     {
      "ticker": "KXNFLSPREAD-26DEC07DALSEA-SEA7",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.3600\", \"21936.00\"], [\"0.3800\", \"20250.00\"], [\"0.3900\", \"31.00\"], [\"0.4200\", \"60.00\"], [\"0.4400\", \"25.00\"], [\"0.4500\", \"8497.00\"], [\"0.4600\", \"2.00\"], [\"0.4700\", \"323690.97\"], [\"0.4800\", \"29236.64\"], [\"0.4900\", \"894.02\"]], \"yes_dollars\": [[\"0.3500\", \"18936.00\"], [\"0.3700\", \"21936.00\"], [\"0.3900\", \"20216.00\"], [\"0.4100\", \"519.00\"], [\"0.4400\", \"60.00\"], [\"0.4600\", \"33.00\"], [\"0.4700\", \"12976.97\"], [\"0.4800\", \"2430.00\"], [\"0.4900\", \"36633.00\"], [\"0.5000\", \"300977.90\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.3600\", \"18936.00\"], [\"0.3800\", \"20250.00\"], [\"0.3900\", \"31.00\"], [\"0.4200\", \"60.00\"], [\"0.4400\", \"25.00\"], [\"0.4500\", \"8497.00\"], [\"0.4600\", \"2.00\"], [\"0.4700\", \"323690.97\"], [\"0.4800\", \"29236.64\"], [\"0.4900\", \"894.02\"]], \"yes_dollars\": [[\"0.3500\", \"18936.00\"], [\"0.3700\", \"18936.00\"], [\"0.3900\", \"20216.00\"], [\"0.4100\", \"519.00\"], [\"0.4400\", \"60.00\"], [\"0.4600\", \"9466.00\"], [\"0.4700\", \"12976.97\"], [\"0.4800\", \"386.00\"], [\"0.4900\", \"36635.00\"], [\"0.5000\", \"300899.90\"]]}}"
     },
     {
      "ticker": "KXNFLSPREAD-26DEC07DALSEA-SEA6",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.3300\", \"3000.00\"], [\"0.3400\", \"1470.00\"], [\"0.3500\", \"31.00\"], [\"0.3800\", \"9953.00\"], [\"0.3900\", \"9869.00\"], [\"0.4000\", \"10285.00\"], [\"0.4100\", \"8355.00\"], [\"0.4200\", \"549.00\"], [\"0.4400\", \"836.00\"], [\"0.4500\", \"320005.00\"]], \"yes_dollars\": [[\"0.4300\", \"1162.00\"], [\"0.4500\", \"475.00\"], [\"0.4700\", \"106.00\"], [\"0.4800\", \"9866.00\"], [\"0.4900\", \"9872.00\"], [\"0.5000\", \"29814.00\"], [\"0.5100\", \"7235.00\"], [\"0.5200\", \"302224.00\"], [\"0.5300\", \"643.00\"], [\"0.5400\", \"27.55\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.3100\", \"50.00\"], [\"0.3400\", \"1470.00\"], [\"0.3500\", \"31.00\"], [\"0.3800\", \"9953.00\"], [\"0.3900\", \"9869.00\"], [\"0.4000\", \"10285.00\"], [\"0.4100\", \"8355.00\"], [\"0.4200\", \"549.00\"], [\"0.4400\", \"836.00\"], [\"0.4500\", \"320005.00\"]], \"yes_dollars\": [[\"0.4300\", \"1162.00\"], [\"0.4500\", \"475.00\"], [\"0.4700\", \"106.00\"], [\"0.4800\", \"9866.00\"], [\"0.4900\", \"9872.00\"], [\"0.5000\", \"29814.00\"], [\"0.5100\", \"7235.00\"], [\"0.5200\", \"302224.00\"], [\"0.5300\", \"643.00\"], [\"0.5400\", \"27.55\"]]}}"
     }
    ]
   },
@@ -757,17 +1462,17 @@
     {
      "ticker": "KXNFLTOTAL-26DEC07DALSEA-73",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.7600\", \"250.00\"], [\"0.7900\", \"629.00\"], [\"0.8000\", \"110.00\"], [\"0.8100\", \"3000.00\"], [\"0.8200\", \"40.00\"], [\"0.8500\", \"257.00\"], [\"0.8600\", \"266.00\"], [\"0.8700\", \"251.00\"], [\"0.8800\", \"319.00\"], [\"0.8900\", \"1761.00\"]], \"yes_dollars\": [[\"0.0100\", \"2534.00\"], [\"0.0200\", \"334.00\"], [\"0.0300\", \"6383.00\"], [\"0.0400\", \"1133.00\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.7300\", \"12.00\"], [\"0.7600\", \"250.00\"], [\"0.7900\", \"629.00\"], [\"0.8000\", \"110.00\"], [\"0.8200\", \"40.00\"], [\"0.8500\", \"257.00\"], [\"0.8600\", \"266.00\"], [\"0.8700\", \"251.00\"], [\"0.8800\", \"319.00\"], [\"0.8900\", \"1761.00\"]], \"yes_dollars\": [[\"0.0100\", \"2534.00\"], [\"0.0200\", \"334.00\"], [\"0.0300\", \"2580.00\"], [\"0.0400\", \"1133.00\"]]}}"
     },
     {
      "ticker": "KXNFLTOTAL-26DEC07DALSEA-70",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.6600\", \"197.00\"], [\"0.6900\", \"97.46\"], [\"0.7200\", \"250.00\"], [\"0.7600\", \"767.00\"], [\"0.7800\", \"3040.00\"], [\"0.8200\", \"13.00\"], [\"0.8300\", \"13.00\"], [\"0.8400\", \"132.00\"], [\"0.8500\", \"2858.00\"], [\"0.8600\", \"638.00\"]], \"yes_dollars\": [[\"0.0100\", \"52200.00\"], [\"0.0500\", \"4000.00\"], [\"0.0600\", \"2000.00\"], [\"0.0700\", \"493.00\"], [\"0.0800\", \"1544.00\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.6600\", \"197.00\"], [\"0.6900\", \"97.46\"], [\"0.7200\", \"250.00\"], [\"0.7600\", \"767.00\"], [\"0.7800\", \"40.00\"], [\"0.8200\", \"13.00\"], [\"0.8300\", \"13.00\"], [\"0.8400\", \"132.00\"], [\"0.8500\", \"2858.00\"], [\"0.8600\", \"638.00\"]], \"yes_dollars\": [[\"0.0100\", \"52200.00\"], [\"0.0700\", \"493.00\"], [\"0.0800\", \"1544.00\"]]}}"
     },
     {
      "ticker": "KXNFLTOTAL-26DEC07DALSEA-67",
      "status": 200,
-     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.6500\", \"76.92\"], [\"0.6700\", \"250.00\"], [\"0.7100\", \"812.00\"], [\"0.7300\", \"3040.00\"], [\"0.7700\", \"13.00\"], [\"0.7800\", \"13.00\"], [\"0.7900\", \"144.00\"], [\"0.8000\", \"1392.00\"], [\"0.8100\", \"1574.00\"], [\"0.8200\", \"638.00\"]], \"yes_dollars\": [[\"0.0100\", \"2000.00\"], [\"0.0200\", \"2016.00\"], [\"0.0300\", \"315.00\"], [\"0.0400\", \"45.00\"], [\"0.0700\", \"5714.00\"], [\"0.0900\", \"4620.00\"], [\"0.1000\", \"1620.00\"], [\"0.1100\", \"1408.00\"], [\"0.1200\", \"1556.00\"]]}}"
+     "start": "{\"orderbook_fp\": {\"no_dollars\": [[\"0.6500\", \"76.92\"], [\"0.6700\", \"250.00\"], [\"0.7100\", \"812.00\"], [\"0.7300\", \"40.00\"], [\"0.7700\", \"13.00\"], [\"0.7800\", \"13.00\"], [\"0.7900\", \"144.00\"], [\"0.8000\", \"1392.00\"], [\"0.8100\", \"1574.00\"], [\"0.8200\", \"638.00\"]], \"yes_dollars\": [[\"0.0100\", \"2000.00\"], [\"0.0200\", \"2016.00\"], [\"0.0300\", \"315.00\"], [\"0.0400\", \"45.00\"], [\"0.0700\", \"5714.00\"], [\"0.1100\", \"1408.00\"], [\"0.1200\", \"1556.00\"]]}}"
     }
    ]
   }
