@@ -50,9 +50,9 @@ jobs:
           python -m nflmodel.polymarketus --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
       - name: Depth (Kalshi and Polymarket US)
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: |
-          python -m nflmodel.exchdepth --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
+          python -u -m nflmodel.exchdepth --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
       - name: Commit
         if: always()
         run: |

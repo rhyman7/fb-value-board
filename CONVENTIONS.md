@@ -245,7 +245,7 @@ boards in detail; this file is the rules.
   not deduplicated, in `data/exchange_depth/<exchange>/<league>/<UTC date>.csv.gz`. Prices before
   fees. **Record only:** for the fill check and the Dec 28 Polymarket US comparison (Project doc
   `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing on the boards reads it. The step
-  can fail without stopping the price log (`continue-on-error`). Watch the folder's size.
+  can fail without stopping the price log (`continue-on-error`). Polymarket books are fetched five at a time (`PM_WORKERS`, under its public rate limit): one at a time, the first run (Dec 1) took 15 minutes for 2,700 NBA books and timed out before college basketball. Watch the folder's size.
 - **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`; `circasports` added the
   same day, a second sharp book to compare with Pinnacle).** The main market snapshot asks for them
   with the five board books (up to ten named books are one region, so no extra credits) and stores
