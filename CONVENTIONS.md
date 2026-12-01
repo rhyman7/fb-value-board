@@ -1254,6 +1254,11 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   books' number (`wv`), never the nudged one. Ladders and anytime TD are not nudged. It is rechecked
   in the January 2027 pass on the full 2026 season's live lines (Project doc
   `claude/january-recheck-additions.md`) and removed if it is worse than the books there.
+- **College passing-TD correction** (Dec 1, 2026, Ryan's call after a pre-set test; provisional): the
+  college model's passing-TD chance goes through an extra map, `pass_td|QB` in the isotonic maps of
+  `data/cfb/prop_params.json` (`experiments/cfb_pass_td_calibration.py --save`; PROPS.md "College
+  passing-TD correction"). Only passing TDs: the same fix failed for the yardage stats and anytime TD.
+  Keep it across refits (`cfb_propdist_test.py --save` does); rechecked in January.
 - **College side-and-total pairs on the Parlays page** (Dec 1, 2026, Ryan's go-ahead after a pre-set
   test that passed): a college side with the same game's total uses college's own correlation,
   `data/cfb/parlay_corr.json` (`gg|fav|over|` with five buckets: 0-3, 3.5-7, 7.5-13, 13.5-20.5, 21+),

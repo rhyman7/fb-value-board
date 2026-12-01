@@ -200,6 +200,9 @@ def main():
             if prev is not None and prev.shift:      # the college QB rushing shift (Nov 13, 2026) is kept across refits
                 out.shift = dict(prev.shift)
                 out.meta["chance_shift"] = prev.meta.get("chance_shift")
+            if prev is not None and "pass_td|QB" in prev.iso:   # the college passing-TD correction (Dec 1, 2026) is kept too
+                out.iso["pass_td|QB"] = prev.iso["pass_td|QB"]
+                out.meta["pass_td_correction"] = prev.meta.get("pass_td_correction")
             out.save(CFB_PARAMS)
             print(f"wrote {CFB_PARAMS}")
     OUT.write_text(json.dumps(res, indent=1, default=float))
