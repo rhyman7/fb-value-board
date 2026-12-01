@@ -197,16 +197,21 @@ def cmd_analyze(a):
     w = market_wide(r)
     w.to_csv(OUT / "market_wide.csv", index=False)
     if len(w):
-        cell = ["asked", "event", "market", "side"]
-        w["n_books"] = w.groupby(cell)["book"].transform("nunique")
-        full = w[w["n_books"] == len(MINE)]
-        top = full.loc[full.groupby(cell)["ev"].idxmax()]
+        # one row per snapshot x game x side, a column per book (moneylines only: The Odds API carries
+        # no Polymarket US spreads or totals), kept where all four books priced it
+        pv = w.pivot_table(index=["asked", "event", "market", "side"], columns="book", values="ev").dropna(subset=MINE)
+        others = pv[["draftkings", "fanduel", "kalshi"]].max(axis=1)
+        diff = (pv["polymarket_us"] - others) * 100
         res["B_market_wide"] = {
-            "cells_all_four_books": int(len(full) // len(MINE)),
-            "best_price_share": (top["book"].value_counts() / len(top)).round(3).to_dict(),
-            "mean_ev_pct_by_book": (full.groupby("book")["ev"].mean() * 100).round(2).to_dict(),
-            "mean_ev_pct_by_book_market": (full.groupby(["market", "book"])["ev"].mean() * 100).round(2).unstack().to_dict(),
-            "positive_ev_share_by_book": (full.assign(pos=full["ev"] > 0).groupby("book")["pos"].mean()).round(3).to_dict(),
+            "cells_all_four_books": int(len(pv)),
+            "best_price_share": pv[MINE].idxmax(axis=1).value_counts(normalize=True).round(3).to_dict(),
+            "pm_strictly_better_than_best_other": round(float((diff > 1e-7).mean()), 3),
+            "pm_median_gain_pts_when_better": round(float(diff[diff > 1e-7].median()), 2),
+            "pm_minus_best_other_mean_pts": round(float(diff.mean()), 2),
+            "mean_ev_pct_by_book": (pv[MINE].mean() * 100).round(2).to_dict(),
+            "positive_ev_share_by_book": (pv[MINE] > 0).mean().round(3).to_dict(),
+            "positive_ev_share_best_of_dk_fd_kalshi": round(float((others > 0).mean()), 3),
+            "positive_ev_share_best_of_four": round(float((pv[MINE].max(axis=1) > 0).mean()), 3),
         }
     (OUT / "summary.json").write_text(json.dumps(res, indent=1, default=str))
     print(json.dumps(res, indent=1, default=str))
