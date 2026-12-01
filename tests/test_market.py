@@ -304,3 +304,4 @@ def test_record_only_books_stored_but_not_loaded(tmp_path):
     assert M.store(both.assign(snapshot="2026-10-29 13:00"), "nfl", tmp_path) == 0   # deduped, Polymarket included
     assert "polymarket_us" not in set(M.load("nfl", tmp_path)["book"])
     assert "polymarket_us" in set(M.load("nfl", tmp_path, all_books=True)["book"])
+    assert len(M.BOOKS + M.LOG_ONLY) <= 10 and "circasports" in M.LOG_ONLY       # one region's worth of named books

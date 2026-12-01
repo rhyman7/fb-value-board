@@ -226,8 +226,9 @@ boards in detail; this file is the rules.
   the boards, ledger, alerts or grades reads it. Football and basketball both live here for now;
   the comparison against DraftKings, FanDuel and Kalshi comes after about two weeks. Watch the
   folder's size; if it grows too fast, drop college basketball's far-off games or snapshot less.
-- **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`).** The main market
-  snapshot asks for them with the five board books (same region, no extra credits) and stores
+- **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`; `circasports` added the
+  same day, a second sharp book to compare with Pinnacle).** The main market snapshot asks for them
+  with the five board books (up to ten named books are one region, so no extra credits) and stores
   their rows, but `market.load()` leaves them out unless called with `all_books=True` (only
   `store()`'s dedupe and research do). No board, game page, ledger, alert or grade sees them.
   Putting one on the boards is Ryan's call and needs its fee in `bets.py` (as Kalshi's), plus
