@@ -1,0 +1,306 @@
+{
+ "leagues": {
+  "nfl": {
+   "sport": "americanfootball_nfl",
+   "now": {
+    "events_listed": 13,
+    "priced": {
+     "pinnacle": {
+      "h2h": 13,
+      "spreads": 13,
+      "totals": 13
+     },
+     "circasports": {
+      "h2h": 12,
+      "spreads": 12,
+      "totals": 12
+     }
+    },
+    "cost": 3,
+    "circa_first_kickoffs": [
+     "2026-12-04T01:15:00Z",
+     "2026-12-06T18:00:00Z",
+     "2026-12-06T18:00:00Z"
+    ],
+    "circa_last_kickoff": "2026-12-08T01:15:00Z",
+    "pinnacle_last_kickoff": "2026-12-08T01:15:00Z"
+   },
+   "props": [
+    {
+     "event": "Kansas City Chiefs @ Los Angeles Rams",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    },
+    {
+     "event": "Detroit Lions @ Atlanta Falcons",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    }
+   ],
+   "history": [
+    {
+     "date": "2021-11-14T17:00:00Z",
+     "snapshot": "2021-11-14T16:55:00Z",
+     "events": 13,
+     "priced": {
+      "pinnacle": {
+       "spreads": 13
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2023-11-12T17:00:00Z",
+     "snapshot": "2023-11-12T16:55:39Z",
+     "events": 25,
+     "priced": {
+      "pinnacle": {
+       "spreads": 12
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2025-11-16T17:00:00Z",
+     "snapshot": "2025-11-16T16:55:37Z",
+     "events": 28,
+     "priced": {
+      "pinnacle": {
+       "spreads": 14
+      }
+     },
+     "cost": 10
+    }
+   ]
+  },
+  "cfb": {
+   "sport": "americanfootball_ncaaf",
+   "now": {
+    "events_listed": 11,
+    "priced": {
+     "circasports": {
+      "h2h": 9,
+      "spreads": 9,
+      "totals": 9
+     },
+     "pinnacle": {
+      "h2h": 10,
+      "spreads": 10,
+      "totals": 10
+     }
+    },
+    "cost": 3,
+    "circa_first_kickoffs": [
+     "2026-12-04T23:00:00Z",
+     "2026-12-05T00:00:00Z",
+     "2026-12-05T01:00:00Z"
+    ],
+    "circa_last_kickoff": "2026-12-06T01:00:00Z",
+    "pinnacle_last_kickoff": "2026-12-06T01:00:00Z"
+   },
+   "props": [
+    {
+     "event": "Jacksonville State Gamecocks @ Liberty Flames",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    },
+    {
+     "event": "Louisiana Tech Bulldogs @ Georgia Southern Eagles",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    }
+   ],
+   "history": [
+    {
+     "date": "2021-11-13T16:00:00Z",
+     "snapshot": "2021-11-13T15:55:00Z",
+     "events": 75,
+     "priced": {
+      "pinnacle": {
+       "spreads": 53
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2023-11-11T16:00:00Z",
+     "snapshot": "2023-11-11T15:55:41Z",
+     "events": 67,
+     "priced": {
+      "pinnacle": {
+       "spreads": 55
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2025-11-15T16:00:00Z",
+     "snapshot": "2025-11-15T15:55:38Z",
+     "events": 69,
+     "priced": {
+      "pinnacle": {
+       "spreads": 51
+      }
+     },
+     "cost": 10
+    }
+   ]
+  },
+  "nba": {
+   "sport": "basketball_nba",
+   "now": {
+    "events_listed": 13,
+    "priced": {
+     "pinnacle": {
+      "h2h": 7,
+      "spreads": 7,
+      "totals": 7
+     },
+     "circasports": {
+      "h2h": 6,
+      "spreads": 6,
+      "totals": 6
+     }
+    },
+    "cost": 3,
+    "circa_first_kickoffs": [
+     "2026-12-02T00:10:00Z",
+     "2026-12-02T00:10:00Z",
+     "2026-12-02T00:40:00Z"
+    ],
+    "circa_last_kickoff": "2026-12-02T03:10:00Z",
+    "pinnacle_last_kickoff": "2026-12-02T03:10:00Z"
+   },
+   "props": [
+    {
+     "event": "Indiana Pacers @ Cleveland Cavaliers",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    },
+    {
+     "event": "Memphis Grizzlies @ Philadelphia 76ers",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    }
+   ],
+   "history": [
+    {
+     "date": "2022-01-15T22:00:00Z",
+     "snapshot": "2022-01-15T21:55:00Z",
+     "events": 10,
+     "priced": {
+      "pinnacle": {
+       "spreads": 9
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2024-01-13T22:00:00Z",
+     "snapshot": "2024-01-13T21:55:39Z",
+     "events": 12,
+     "priced": {
+      "pinnacle": {
+       "spreads": 8
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2026-01-17T22:00:00Z",
+     "snapshot": "2026-01-17T21:55:37Z",
+     "events": 10,
+     "priced": {
+      "pinnacle": {
+       "spreads": 9
+      }
+     },
+     "cost": 10
+    }
+   ]
+  },
+  "cbb": {
+   "sport": "basketball_ncaab",
+   "now": {
+    "events_listed": 53,
+    "priced": {
+     "circasports": {
+      "h2h": 35,
+      "spreads": 37,
+      "totals": 37
+     },
+     "pinnacle": {
+      "h2h": 31,
+      "spreads": 34,
+      "totals": 34
+     }
+    },
+    "cost": 3,
+    "circa_first_kickoffs": [
+     "2026-12-01T16:00:00Z",
+     "2026-12-01T22:00:00Z",
+     "2026-12-01T23:00:00Z"
+    ],
+    "circa_last_kickoff": "2026-12-02T03:00:00Z",
+    "pinnacle_last_kickoff": "2026-12-02T03:00:00Z"
+   },
+   "props": [
+    {
+     "event": "Southern Indiana Screaming Eagles @ West Georgia Wolves",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    },
+    {
+     "event": "Boston College Eagles @ Georgia Bulldogs",
+     "markets": [],
+     "outcomes": 0,
+     "cost": 0
+    }
+   ],
+   "history": [
+    {
+     "date": "2022-01-15T16:00:00Z",
+     "snapshot": "2022-01-15T15:55:00Z",
+     "events": 126,
+     "priced": {
+      "pinnacle": {
+       "spreads": 118
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2024-01-13T16:00:00Z",
+     "snapshot": "2024-01-13T15:55:40Z",
+     "events": 133,
+     "priced": {
+      "pinnacle": {
+       "spreads": 133
+      }
+     },
+     "cost": 10
+    },
+    {
+     "date": "2026-01-17T16:00:00Z",
+     "snapshot": "2026-01-17T15:55:38Z",
+     "events": 144,
+     "priced": {
+      "pinnacle": {
+       "spreads": 144
+      }
+     },
+     "cost": 10
+    }
+   ]
+  }
+ },
+ "credits_used": 132,
+ "remaining": 4962128
+}
