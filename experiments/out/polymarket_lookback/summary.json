@@ -1,0 +1,64 @@
+{
+ "snapshots": 90,
+ "first_polymarket_us": "2026-10-16 16:00:00+00:00",
+ "games_priced_by_book": {
+  "draftkings": 128,
+  "fanduel": 128,
+  "kalshi": 120,
+  "pinnacle": 123,
+  "polymarket_us": 112
+ },
+ "A_flagged": {
+  "rows": 251,
+  "rows_with_polymarket_us_at_same_line": 29,
+  "best_book_counts": {
+   "fanduel": 17,
+   "draftkings": 7,
+   "polymarket_us": 3,
+   "kalshi": 2
+  },
+  "pm_beats_best_other": 3,
+  "pm_ties_best_other": 1,
+  "median_gain_cents_when_pm_best": 0.5620184329765743,
+  "by_market": {
+   "Spread": {
+    "rows": 0,
+    "pm_best": 0
+   },
+   "Total": {
+    "rows": 0,
+    "pm_best": 0
+   },
+   "Moneyline": {
+    "rows": 29,
+    "pm_best": 3
+   }
+  }
+ },
+ "B_market_wide": {
+  "cells_all_four_books": 1942,
+  "best_price_share": {
+   "polymarket_us": 0.398,
+   "fanduel": 0.257,
+   "draftkings": 0.214,
+   "kalshi": 0.131
+  },
+  "pm_strictly_better_than_best_other": 0.398,
+  "pm_median_gain_pts_when_better": 0.69,
+  "pm_minus_best_other_mean_pts": -0.63,
+  "mean_ev_pct_by_book": {
+   "draftkings": -3.86,
+   "fanduel": -3.28,
+   "kalshi": -3.56,
+   "polymarket_us": -2.55
+  },
+  "positive_ev_share_by_book": {
+   "draftkings": 0.088,
+   "fanduel": 0.117,
+   "kalshi": 0.083,
+   "polymarket_us": 0.111
+  },
+  "positive_ev_share_best_of_dk_fd_kalshi": 0.167,
+  "positive_ev_share_best_of_four": 0.181
+ }
+}
