@@ -1,0 +1,219 @@
+{
+ "pulledAt": "2026-12-01T23:00:25+00:00",
+ "asked_every_s": 5.0,
+ "minutes": 6.0,
+ "books": [
+  "draftkings",
+  "fanduel"
+ ],
+ "games": [
+  {
+   "sport": "americanfootball_nfl",
+   "id": "06e52a676b516186989e3b181a37c8a7",
+   "name": "Kansas City Chiefs at Los Angeles Rams",
+   "commence": "2026-12-04T01:15:00Z",
+   "markets": [
+    "player_reception_yds",
+    "player_rush_yds"
+   ]
+  },
+  {
+   "sport": "basketball_nba",
+   "id": "968478b41b6e76e76d67c222a52b2506",
+   "name": "Indiana Pacers at Cleveland Cavaliers",
+   "commence": "2026-12-02T00:10:00Z",
+   "markets": [
+    "player_points",
+    "player_assists"
+   ]
+  }
+ ],
+ "calls": 144,
+ "calls_failed": 0,
+ "call_seconds_median": 0.106,
+ "call_seconds_max": 5.121,
+ "http_errors_while_polling": [],
+ "burst": [
+  {
+   "seconds": 0.109,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.117,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.123,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.088,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.097,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.14,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.098,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.086,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.095,
+   "http_errors": []
+  },
+  {
+   "seconds": 0.102,
+   "http_errors": []
+  }
+ ],
+ "http_429_total": 0,
+ "credits": 308,
+ "remaining": 4953711,
+ "by_book_market": [
+  {
+   "sport": "americanfootball_nfl",
+   "book": "draftkings",
+   "market": "player_reception_yds",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 34,
+   "distinct_stamps": 4,
+   "stamp_gap_median_s": 91.0,
+   "stamp_gap_min_s": 84.0,
+   "stamp_gap_max_s": 183.0,
+   "price_changes": 2,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 3.1,
+   "age_median_s": 60.1,
+   "age_max_s": 181.1
+  },
+  {
+   "sport": "americanfootball_nfl",
+   "book": "draftkings",
+   "market": "player_rush_yds",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 12,
+   "distinct_stamps": 4,
+   "stamp_gap_median_s": 91.0,
+   "stamp_gap_min_s": 84.0,
+   "stamp_gap_max_s": 183.0,
+   "price_changes": 0,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 3.1,
+   "age_median_s": 60.1,
+   "age_max_s": 181.1
+  },
+  {
+   "sport": "americanfootball_nfl",
+   "book": "fanduel",
+   "market": "player_reception_yds",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 34,
+   "distinct_stamps": 6,
+   "stamp_gap_median_s": 48.0,
+   "stamp_gap_min_s": 45.0,
+   "stamp_gap_max_s": 76.0,
+   "price_changes": 0,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 2.2,
+   "age_median_s": 31.7,
+   "age_max_s": 87.1
+  },
+  {
+   "sport": "americanfootball_nfl",
+   "book": "fanduel",
+   "market": "player_rush_yds",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 12,
+   "distinct_stamps": 6,
+   "stamp_gap_median_s": 48.0,
+   "stamp_gap_min_s": 45.0,
+   "stamp_gap_max_s": 76.0,
+   "price_changes": 0,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 2.2,
+   "age_median_s": 31.7,
+   "age_max_s": 87.1
+  },
+  {
+   "sport": "basketball_nba",
+   "book": "draftkings",
+   "market": "player_assists",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 18,
+   "distinct_stamps": 7,
+   "stamp_gap_median_s": 48.0,
+   "stamp_gap_min_s": 38.0,
+   "stamp_gap_max_s": 137.0,
+   "price_changes": 5,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 4.2,
+   "age_median_s": 34.2,
+   "age_max_s": 136.3
+  },
+  {
+   "sport": "basketball_nba",
+   "book": "draftkings",
+   "market": "player_points",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 28,
+   "distinct_stamps": 7,
+   "stamp_gap_median_s": 48.0,
+   "stamp_gap_min_s": 38.0,
+   "stamp_gap_max_s": 137.0,
+   "price_changes": 6,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 4.2,
+   "age_median_s": 34.2,
+   "age_max_s": 136.3
+  },
+  {
+   "sport": "basketball_nba",
+   "book": "fanduel",
+   "market": "player_assists",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 18,
+   "distinct_stamps": 5,
+   "stamp_gap_median_s": 91.0,
+   "stamp_gap_min_s": 87.0,
+   "stamp_gap_max_s": 96.0,
+   "price_changes": 4,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 2.2,
+   "age_median_s": 46.7,
+   "age_max_s": 92.3
+  },
+  {
+   "sport": "basketball_nba",
+   "book": "fanduel",
+   "market": "player_points",
+   "polls": 72,
+   "minutes_watched": 5.9,
+   "outcomes": 28,
+   "distinct_stamps": 5,
+   "stamp_gap_median_s": 91.0,
+   "stamp_gap_min_s": 87.0,
+   "stamp_gap_max_s": 96.0,
+   "price_changes": 4,
+   "price_changes_without_new_stamp": 0,
+   "age_when_first_seen_median_s": 2.2,
+   "age_median_s": 46.7,
+   "age_max_s": 92.3
+  }
+ ]
+}
