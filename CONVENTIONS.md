@@ -221,6 +221,11 @@ boards in detail; this file is the rules.
   college basketball and commits only `experiments/out/polymarket_us_discovery/`: what it posts
   (market types, prop kinds) and how far its price history reaches. Research for a record-only
   feed (football and basketball both); nothing feeds the boards.
+- The **Kalshi trades probe** Action (`kalshi-trades-probe.yml`, by hand only, Dec 1, 2026;
+  `experiments/kalshi_trades_probe.py`) reads Kalshi's public trade prints and candlesticks for a
+  few open and settled game markets and commits only `experiments/out/kalshi_trades_probe/`, in the
+  `board-commits` group. No key, no credits; research for the maker-fill check (Project doc
+  `claude/plan-exchange-fillability-check-2026-12-01.md`). Nothing reads its output.
 - The **Exchange depth probe** Action (`exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/exchange_depth_probe.py`) reads Kalshi's and Polymarket US's public APIs (no key,
   no Odds API credits) and commits only `experiments/out/exchange_depth_probe/`: whether each
