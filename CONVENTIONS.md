@@ -251,6 +251,16 @@ boards in detail; this file is the rules.
   its own concurrency group (it runs for minutes). It measures how often the API's prices refresh
   and whether fast polling is rate-limited, ahead of a possible trial logging prop prices around
   NFL inactives. Each poll adds a row to the usage log (about 155 rows a run). Nothing reads its output.
+- The **Inactives price log (trial)** Action (`inactives-price-log.yml`, Dec 1, 2026;
+  `experiments/inactives_price_log.py`) logs DraftKings' and FanDuel's 13 board prop markets for
+  each NFL game every 30 seconds from 105 to 30 minutes before kickoff (inactives are due at 90),
+  to measure how long the books take to move props after inactives. It is scheduled for **Sunday,
+  Dec 6, 2026 only** (two date-specific cron lines, 15:45 and 23:10 UTC) and can be started by
+  hand. About 1,950 credits a game, 27,300 for a 14-game Sunday, capped by its `max_credits` input
+  (default 30,000 a run). It commits only `experiments/out/inactives_price_log/` and one summary
+  row per run in `data/props/api_usage.csv`, in its own concurrency group (it runs for hours).
+  **Remove the two schedule lines after the trial**: left in, they fire again on Dec 6, 2027.
+  Nothing reads its output.
 - The **Exchange depth probe** Action (`exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/exchange_depth_probe.py`) reads Kalshi's and Polymarket US's public APIs (no key,
   no Odds API credits) and commits only `experiments/out/exchange_depth_probe/`: whether each
