@@ -1,0 +1,142 @@
+{
+ "fitted_on": [
+  2015,
+  2020
+ ],
+ "rhos_tuning": {
+  "gg|fav|over|0-3": [
+   -0.1221,
+   603
+  ],
+  "gg|fav|over|13.5-20.5": [
+   0.2046,
+   831
+  ],
+  "gg|fav|over|21+": [
+   0.2225,
+   707
+  ],
+  "gg|fav|over|3.5-7": [
+   -0.0673,
+   1003
+  ],
+  "gg|fav|over|7.5-13": [
+   -0.028,
+   953
+  ]
+ },
+ "tuning": {
+  "games": 4097,
+  "log_loss": {
+   "nfl_values": 1.38719,
+   "college": 1.38297,
+   "diff": -0.00422,
+   "se": 0.00132
+  },
+  "brier": {
+   "nfl_values": 0.75045,
+   "college": 0.74835,
+   "diff": -0.0021,
+   "se": 0.00066
+  },
+  "buckets": [
+   {
+    "bucket": "0-3",
+    "n": 603,
+    "actual": 0.2305,
+    "se": 0.0172,
+    "nfl_values": 0.2216,
+    "college": 0.2305
+   },
+   {
+    "bucket": "3.5-7",
+    "n": 1003,
+    "actual": 0.2393,
+    "se": 0.0135,
+    "nfl_values": 0.2433,
+    "college": 0.2393
+   },
+   {
+    "bucket": "7.5-13",
+    "n": 953,
+    "actual": 0.2455,
+    "se": 0.0139,
+    "nfl_values": 0.2503,
+    "college": 0.2455
+   },
+   {
+    "bucket": "13.5-20.5",
+    "n": 831,
+    "actual": 0.2828,
+    "se": 0.0156,
+    "nfl_values": 0.2503,
+    "college": 0.2828
+   },
+   {
+    "bucket": "21+",
+    "n": 707,
+    "actual": 0.2857,
+    "se": 0.017,
+    "nfl_values": 0.2503,
+    "college": 0.2857
+   }
+  ]
+ },
+ "holdout": {
+  "games": 4462,
+  "log_loss": {
+   "nfl_values": 1.38885,
+   "college": 1.38491,
+   "diff": -0.00395,
+   "se": 0.0012
+  },
+  "brier": {
+   "nfl_values": 0.75127,
+   "college": 0.74931,
+   "diff": -0.00196,
+   "se": 0.00059
+  },
+  "buckets": [
+   {
+    "bucket": "0-3",
+    "n": 855,
+    "actual": 0.2561,
+    "se": 0.0149,
+    "nfl_values": 0.2216,
+    "college": 0.2305
+   },
+   {
+    "bucket": "3.5-7",
+    "n": 1159,
+    "actual": 0.245,
+    "se": 0.0126,
+    "nfl_values": 0.2433,
+    "college": 0.2393
+   },
+   {
+    "bucket": "7.5-13",
+    "n": 982,
+    "actual": 0.2454,
+    "se": 0.0137,
+    "nfl_values": 0.2503,
+    "college": 0.2455
+   },
+   {
+    "bucket": "13.5-20.5",
+    "n": 819,
+    "actual": 0.2759,
+    "se": 0.0156,
+    "nfl_values": 0.2503,
+    "college": 0.2828
+   },
+   {
+    "bucket": "21+",
+    "n": 647,
+    "actual": 0.3076,
+    "se": 0.0181,
+    "nfl_values": 0.2503,
+    "college": 0.2857
+   }
+  ]
+ }
+}

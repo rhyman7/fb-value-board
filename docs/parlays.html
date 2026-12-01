@@ -352,6 +352,8 @@ function bothWin(pa, pb, rho) {
 
 // ---------------------------------------------------------------- correlations between two legs
 function bucket(s) { s = Math.abs(s || 0); return s <= 3 ? "0-3" : s <= 7 ? "3.5-7" : "7.5+"; }
+// College side-and-total pairs have five buckets of their own (data/cfb/parlay_corr.json, Dec 1, 2026).
+function cfbBucket(s) { s = Math.abs(s || 0); return s <= 3 ? "0-3" : s <= 7 ? "3.5-7" : s <= 13 ? "7.5-13" : s <= 20.5 ? "13.5-20.5" : "21+"; }
 function propKey(kind, a, b) {
   if (kind === "self") return "self|" + [a.s, b.s].sort().join("|");
   return kind + "|" + [`${a.s}@${a.c.r}`, `${b.s}@${b.c.r}`].sort().join("|");
@@ -366,7 +368,8 @@ function pairRho(a, b) {
     const sd = sideA ? b : a, tt = sideA ? a : b;
     const g = GAMES[a.lg + a.g] || {};
     const favTeam = (g.spread || 0) >= 0 ? g.home : g.away;
-    let r = C.game[`gg|fav|over|${bucket(g.spread)}`];
+    let r = a.lg === "cfb" ? C.game[`gg|fav|over|${cfbBucket(g.spread)}`] : null;
+    if (r == null) r = C.game[`gg|fav|over|${bucket(g.spread)}`];
     if (r == null) return { rho: 0, known: false };
     if (sd.c.tm !== favTeam) r = -r;
     if (tt.c.k === "under") r = -r;
