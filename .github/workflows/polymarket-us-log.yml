@@ -1,0 +1,61 @@
+name: Polymarket US log
+
+# Record-only Polymarket US prices (Ryan, Nov 30, 2026): NFL, college football, NBA and college
+# basketball moneylines, spreads, totals, team totals and player prop rungs from Polymarket US's own
+# public API (nflmodel/polymarketus.py; no key, no Odds API credits). Only rows whose prices changed
+# are kept, in data/polymarket_us/<league>/<UTC date>.csv.gz. Nothing on the boards, ledger, alerts
+# or grades reads these files. Four a day, plus hourly on college Saturdays and NFL Sundays.
+
+on:
+  schedule:
+    - cron: "12 2,14,20,23 * * *"              # four a day (UTC)
+    - cron: "52 14-23 * * 6"                   # college Saturdays, hourly
+    - cron: "52 14-20 * * 0"                   # NFL Sundays, hourly
+  workflow_dispatch:
+    inputs:
+      leagues:
+        description: "Leagues, comma-separated"
+        default: "nfl,cfb,nba,cbb"
+
+permissions:
+  contents: write
+
+# Its own group, not board-commits: a waiting run in a shared group replaces the waiting one
+# before it, so a frequent log could cancel a waiting board build. It touches only
+# data/polymarket_us/, so its pull --rebase never conflicts with the board's commits.
+concurrency:
+  group: polymarket-us-log
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Main only
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Run this workflow from main: from ${{ github.ref }} its files could not be committed."
+          exit 1
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Snapshot
+        run: |
+          python -m nflmodel.polymarketus --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/polymarket_us
+          git diff --cached --quiet || git commit -m "Polymarket US log"
+          # GitHub sometimes rejects a push with a passing server error (Nov 24, 2026): try up to 4 times, 15 s apart
+          for i in 1 2 3 4; do
+            { [ "$i" = 1 ] || git pull --rebase origin main; } && git push && break
+            [ "$i" = 4 ] && { echo "could not push after 4 attempts"; exit 1; }
+            echo "push failed (attempt $i); retrying in 15 s"; git rebase --abort 2>/dev/null || true; sleep 15
+          done
