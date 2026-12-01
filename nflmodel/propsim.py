@@ -158,6 +158,23 @@ def fit_rhos(pr: pd.DataFrame) -> dict:
     return out
 
 
+QB_LINK_LEGS = ("rush_yds", "pass_td")   # the quarterback piece (PROPS.md, "Same-game links refit", Dec 1, 2026)
+
+
+def qb_piece_links(proj: pd.DataFrame, model: P.PropModel, seasons) -> dict:
+    """Links for every kind of pair with a quarterback's rushing yards or passing TDs as a leg,
+    fitted against `model`'s own leg chances on `seasons` (the model the page prices legs with,
+    not the tuning-season model `evaluate` fits against). Why: fit_rhos matches "both over"
+    given each leg's chance, so a leg chance a few points off is absorbed into the link; the
+    tuning-season model's quarterback legs were off enough to put both quarterbacks' passing
+    TDs at 0.55 where history says 0.11-0.19. {key: [rho, pairs]}."""
+    d = proj[proj["season"].isin(list(seasons)) & proj["played"].astype(bool)]
+    pr = pairs(legs(d, model))
+    qa = (pr["role_a"] == "QB") & pr["stat_a"].isin(QB_LINK_LEGS)
+    qb = (pr["role_b"] == "QB") & pr["stat_b"].isin(QB_LINK_LEGS)
+    return fit_rhos(pr[qa | qb])
+
+
 def rho_for(rhos: dict, kind, a_stat, a_role, b_stat, b_role) -> float:
     v = rhos.get(pair_key(kind, a_stat, a_role, b_stat, b_role))
     return float(v[0]) if v else 0.0

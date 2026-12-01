@@ -276,12 +276,38 @@ def run_select(proj):
     print(t.to_string(index=False))
 
 
+def with_qb_links(corr, proj, model):
+    """Lay the quarterback piece over a correlation table: links for pairs with a quarterback's
+    rushing yards or passing TDs, fitted against `model`'s own legs on the tuning seasons
+    (propsim.qb_piece_links; PROPS.md "Same-game links refit", Dec 1, 2026, provisional)."""
+    qb = S.qb_piece_links(proj, model, TUNE)
+    corr = dict(corr, pairs=dict(corr["pairs"]))
+    corr["pairs"].update(qb)
+    corr["qb_piece"] = {"kinds": len(qb), "fitted_on": [TUNE[0], TUNE[-1]], "legs": "the saved production model's",
+                        "written": __import__("datetime").date.today().isoformat(),
+                        "note": "PROPS.md 'Same-game links refit'; provisional, January recheck"}
+    return corr
+
+
+def run_qb_links(proj):
+    """Only refit the quarterback piece of the same-game links; every other link is kept."""
+    m = P.PropModel.load()
+    before = dict(m.meta["correlation"]["pairs"])
+    m.meta["correlation"] = with_qb_links(m.meta["correlation"], proj, m)
+    m.save()
+    after = m.meta["correlation"]["pairs"]
+    moved = {k: (before.get(k, [None])[0], v[0]) for k, v in after.items() if before.get(k) != v}
+    print(f"{len(moved)} links changed, {len(after) - len(moved)} kept")
+    for k, (a, b) in sorted(moved.items(), key=lambda x: -abs((x[1][0] or 0) - x[1][1]))[:12]:
+        print(f"  {k}: {a} -> {b}")
+
+
 def run_sim(proj):
     """Refit the same-game correlations and update the saved parameters and report."""
     rep = S.evaluate(proj, FAMILY, TUNE, C.HOLDOUT_FROM)
     m = P.PropModel.load()
     if m is not None:
-        m.meta["correlation"] = rep["correlation"]
+        m.meta["correlation"] = with_qb_links(rep["correlation"], proj, m)
         m.save()
     path = OUT / "props_calibration.json"
     if path.exists():
@@ -333,12 +359,15 @@ def main():
     ap.add_argument("--proj", type=Path, default=None)
     ap.add_argument("--production", action="store_true", help="only refit the production widths (seasons FIT_FROM on)")
     ap.add_argument("--role-change", action="store_true", help="only refit the fits with the role-change term (rolechange.APPLIED)")
+    ap.add_argument("--qb-links", action="store_true", help="only refit the quarterback piece of the same-game links")
     args = ap.parse_args()
     proj = load_proj(args.proj)
     if args.production:
         return run_production(proj)
     if args.role_change:
         return run_role_change(proj)
+    if args.qb_links:
+        return run_qb_links(proj)
     if args.select:
         return run_select(proj)
     if args.sim:
@@ -402,8 +431,8 @@ def main():
     prod = P.PropModel(FAMILY).fit(with_kneels(proj[proj.season >= FIT_FROM]))
     prod.iso = iso_all.iso
     prod.meta = {"fitted_through": int(proj[proj.played.astype(bool)].season.max()), "fitted_from": FIT_FROM,
-                 "tuning": [TUNE[0], TUNE[-1]], "holdout_from": C.HOLDOUT_FROM,
-                 "correlation": sim_report["correlation"]}
+                 "tuning": [TUNE[0], TUNE[-1]], "holdout_from": C.HOLDOUT_FROM}
+    prod.meta["correlation"] = with_qb_links(sim_report["correlation"], proj, prod)
     prod.save()
 
     # ---- report ------------------------------------------------------------------
