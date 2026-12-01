@@ -694,6 +694,15 @@ boards in detail; this file is the rules.
   is above zero. It never touches stakes, tiers, the bet sheet or the CLV guard. A separate file,
   not new columns on `ledger_results.csv`, because `recommended.py` appends with the same
   `RES_COLS`.
+- **Pinnacle since flagged (both boards, Nov 30, 2026; Ryan approved the mockup).** Display only,
+  screen only (`.pinmv`, hidden in print). Each build, after `ledger.record`, `ledger.pin_moves`
+  puts `pin_move` (`ev`, `pts`, `since`) on every sheet bet that is in the ledger and that Pinnacle
+  quoted both at the row's `flagged_at` and now (`ledger.open_rows`, `market.quotes_at`; stored
+  snapshots, no Odds API calls). Same measure as `disc`, with Pinnacle's current quote in place of
+  its close, at the ledger's line and price (which can differ from the sheet's current line). The
+  bet sheet's pick cell and the +EDGE bet cards show one line under the game ("Pinnacle since
+  flagged Mon 9:44 AM ET: 1 pt toward us, +2.1%"), green toward, orange against. Nothing reads it:
+  stakes, tiers, timing tags and the ledger are unchanged.
 - **The Best Bets record (both boards): `data/bestbets.csv`, `data/bestbets_results.csv`, and
   the same under `data/cfb/`** (`nflmodel/bestbets.py`, Oct 31, 2026). Only the bets on the
   Best bets card (`bestbets.on_card`, the page's `ON_CARD`: every tiered bet but the NFL

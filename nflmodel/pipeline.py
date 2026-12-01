@@ -290,6 +290,16 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
         cur = games[games.season == season]
         kick = {g.game_id: archive.kickoff(g.gameday, g.gametime) for g in cur.itertuples()}
         n_new = ledger.record(out["slate"]["games"], season, kick, C.DATA / "ledger.csv")
+        try:                                      # Pinnacle since flagged (ledger.pin_moves): display only
+            when = ledger.open_rows(C.DATA / "ledger.csv")
+            if when:
+                now_t = pd.Timestamp.now(tz="UTC")
+                flag = market.quotes_at(cur, "nfl", when)
+                now_q = market.quotes_at(cur, "nfl", {k: (v[0], now_t) for k, v in when.items()})
+                if flag is not None and now_q is not None:
+                    ledger.pin_moves(out["slate"]["games"], C.DATA / "ledger.csv", flag, now_q, lambda df: bets.curves(df, dist, "line"))
+        except Exception as exc:
+            print(f"  Pinnacle since flagged skipped ({exc})")
         done = cur[cur.played]
         close = market.closing_quotes(done, "nfl", {g: kick[g] for g in done.game_id})
         scores = {g.game_id: (g.home_score, g.away_score) for g in done.itertuples()}
