@@ -203,6 +203,12 @@ boards in detail; this file is the rules.
   only, from October 2026. Step 2 is the **Polymarket look-back** Action (`polymarket-lookback.yml`,
   by hand only; `experiments/polymarket_lookback.py fetch`, then `analyze` offline), which commits
   only `experiments/out/polymarket_lookback/` and the usage log.
+- The **Polymarket US discovery** Action (`polymarket-us-discovery.yml`, by hand only, Nov 30,
+  2026; `experiments/polymarket_us_discovery.py`) reads Polymarket US's own public API
+  (`gateway.polymarket.us`, no key, no Odds API credits) for NFL, college football, NBA and
+  college basketball and commits only `experiments/out/polymarket_us_discovery/`: what it posts
+  (market types, prop kinds) and how far its price history reaches. Research for a record-only
+  feed (football and basketball both); nothing feeds the boards.
 - **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`).** The main market
   snapshot asks for them with the five board books (same region, no extra credits) and stores
   their rows, but `market.load()` leaves them out unless called with `all_books=True` (only
