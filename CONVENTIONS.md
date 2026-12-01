@@ -177,7 +177,10 @@ boards in detail; this file is the rules.
   (`forecastlog.TOL`: the model is refitted every build and wobbles by a hundredth of a point): the
   raw model, the line it was blended with, the blend shown, the weight, both quarterbacks and, on the
   NFL board, each quarterback's level on the week's injury report and Friday practice. Append-only:
-  never edit or delete rows. The board shows none of it and a failure never stops a build. Why it
+  never edit or delete rows. A build that showed wrong numbers is listed in
+  `data/forecast_log/known_bad.csv` (league, at, reason) instead; `forecastlog.read()` and
+  `read_inputs()` leave those rows out unless `all_rows=True`, so a test never uses them by accident
+  (first entry: the NFL build of Dec 1, 2026 21:06 UTC, run without the player-role inputs). The board shows none of it and a failure never stops a build. Why it
   exists: `docs/archive/` keeps only the last refresh before kickoff, so the opener and midweek
   forecasts lived only in git history; a test of the blend weight at the times the board is used
   reads this log. Rows marked `backfill` were rebuilt from that history on Nov 11, 2026

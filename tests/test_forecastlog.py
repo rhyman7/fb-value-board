@@ -75,3 +75,16 @@ def test_inputs_logged_with_each_row(tmp_path):
     x = pd.read_csv(FL.inputs_path("cfb", 2026, tmp_path))
     assert list(x.columns) == FL.INPUT_COLS and len(x) == 2 and set(x.input) == {"d_qb", "d_chg_ol"}
     assert (x["at"] == "2026-11-19 20:00").all()
+
+
+def test_known_bad_builds_are_left_out_of_reads_but_stay_in_the_file(tmp_path):
+    gs = [game("g1", ko="2026-12-06T18:00Z")]
+    F.record(gs, "nfl", 2026, "2026-12-01 21:01 UTC", root=tmp_path, inputs={"g1": {"d_qb": 1.0}})
+    gs[0]["model"]["margin"] = 3.7                                                         # a build with wrong numbers
+    F.record(gs, "nfl", 2026, "2026-12-01 21:06 UTC", root=tmp_path, inputs={"g1": {"d_qb": 0.0}})
+    (tmp_path / "known_bad.csv").write_text("league,at,reason\nnfl," + str(F.read("nfl", 2026, tmp_path)["at"].iloc[-1]) + ",test\n")
+    assert len(F.read("nfl", 2026, tmp_path)) == 1 and len(F.read("nfl", 2026, tmp_path, all_rows=True)) == 2
+    assert len(F.read_inputs("nfl", 2026, tmp_path)) == 1 and len(F.read_inputs("nfl", 2026, tmp_path, all_rows=True)) == 2
+    assert len(F.read("cfb", 2026, tmp_path)) == 0                                         # the list is per league
+    gs[0]["model"]["margin"] = 1.0                                                         # the next good build differs from the bad row: written
+    assert F.record(gs, "nfl", 2026, "2026-12-01 21:26 UTC", root=tmp_path) == 1
