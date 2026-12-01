@@ -1,0 +1,120 @@
+{
+ "football_futures_keys": [
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "group": "American Football",
+   "title": "NCAAF Championship Winner",
+   "description": "US College Football Championship Winner",
+   "active": true,
+   "has_outrights": true
+  },
+  {
+   "key": "americanfootball_nfl_super_bowl_winner",
+   "group": "American Football",
+   "title": "NFL Super Bowl Winner",
+   "description": "Super Bowl Winner 2026/2027",
+   "active": true,
+   "has_outrights": true
+  }
+ ],
+ "probed_keys": [
+  "americanfootball_ncaaf_championship_winner"
+ ],
+ "calls": [
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "season": 2020,
+   "date": "2020-08-15T12:00:00Z",
+   "snapshot": null,
+   "cost": 0,
+   "events": 0,
+   "teams_priced_by_book": {},
+   "event_titles": []
+  },
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "season": 2021,
+   "date": "2021-08-15T12:00:00Z",
+   "snapshot": null,
+   "cost": 0,
+   "events": 0,
+   "teams_priced_by_book": {},
+   "event_titles": []
+  },
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "season": 2022,
+   "date": "2022-08-15T12:00:00Z",
+   "snapshot": null,
+   "cost": 0,
+   "events": 0,
+   "teams_priced_by_book": {},
+   "event_titles": []
+  },
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "season": 2023,
+   "date": "2023-08-15T12:00:00Z",
+   "snapshot": null,
+   "cost": 0,
+   "events": 0,
+   "teams_priced_by_book": {},
+   "event_titles": []
+  },
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "season": 2024,
+   "date": "2024-08-15T12:00:00Z",
+   "snapshot": "2024-08-15T11:55:38Z",
+   "cost": 10,
+   "events": 1,
+   "teams_priced_by_book": {
+    "betonlineag": 130,
+    "fanduel": 132,
+    "draftkings": 127,
+    "betmgm": 54,
+    "betrivers": 130,
+    "bovada": 130
+   },
+   "event_titles": [
+    "NCAAF Championship Winner"
+   ]
+  },
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "season": 2025,
+   "date": "2025-08-15T12:00:00Z",
+   "snapshot": "2025-08-15T11:55:39Z",
+   "cost": 10,
+   "events": 1,
+   "teams_priced_by_book": {
+    "draftkings": 117,
+    "fanduel": 132,
+    "betmgm": 106
+   },
+   "event_titles": [
+    "NCAAF Championship Winner"
+   ]
+  },
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "season": 2026,
+   "date": "2026-08-15T12:00:00Z",
+   "snapshot": "2026-08-15T11:55:38Z",
+   "cost": 10,
+   "events": 1,
+   "teams_priced_by_book": {
+    "fanduel": 137,
+    "draftkings": 125,
+    "betmgm": 62,
+    "betonlineag": 135,
+    "betrivers": 134
+   },
+   "event_titles": [
+    "NCAAF Championship Winner"
+   ]
+  }
+ ],
+ "credits_used": 30,
+ "remaining": 4962466
+}
