@@ -85,3 +85,13 @@ def test_alternate_ladders_reach_the_legs(tmp_path):
     under = [l for l in legs if l["lab"] == "Under 42.5"][0]
     assert dal["bk"] == {"dk": -150} and ari["bk"] == {"dk": 125} and under["bk"] == {"dk": 160}
     assert "moved line" not in dal["t"]
+
+
+def test_college_uses_its_own_side_total_pairs():
+    """College legs get the college gg|fav|over buckets; the NFL keeps its own; prop pairs are shared."""
+    nfl, cfb = X.correlations(None, "nfl")["game"], X.correlations(None, "cfb")["game"]
+    assert "gg|fav|over|7.5+" in nfl and "gg|fav|over|21+" not in nfl
+    assert {"gg|fav|over|7.5-13", "gg|fav|over|13.5-20.5", "gg|fav|over|21+"} <= set(cfb)
+    assert "gg|fav|over|7.5+" not in cfb
+    assert cfb["gg|fav|over|21+"] > 0.1                          # big college favorites go with the over
+    assert {k: v for k, v in nfl.items() if not k.startswith("gg|")} == {k: v for k, v in cfb.items() if not k.startswith("gg|")}

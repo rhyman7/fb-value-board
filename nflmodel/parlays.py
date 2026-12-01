@@ -62,6 +62,10 @@ from . import odds as O
 
 OUT = C.DOCS / "parlays"
 CORR = C.ROOT / "data" / "parlay_corr.json"
+# College's own side-and-total pairs (gg|fav|over by five college spread buckets), laid over the
+# NFL game pairs for college legs. experiments/cfb_parlay_corr.py, Dec 1, 2026; PROPS.md
+# "College side-and-total correlation".
+CFB_CORR = C.ROOT / "data" / "cfb" / "parlay_corr.json"
 TD_PAIRS = C.ROOT / "data" / "td_pairs.json"   # a quarterback's TD passes with a teammate's anytime TD (experiments/td_pairs.py)
 BOOKS = {"draftkings": "dk", "fanduel": "fd"}
 W_MAIN = 0.2          # model weight on two-sided prop lines (PROPS.md, "The blend, out of sample")
@@ -763,9 +767,13 @@ def _cfb_leg(row, stat, L, side, w, ko, roles):
 # Correlations
 # --------------------------------------------------------------------------
 
-def correlations(prop_model) -> dict:
+def correlations(prop_model, league: str = "nfl") -> dict:
     pairs = dict(((prop_model.meta or {}).get("correlation") or {}).get("pairs") or {}) if prop_model else {}
     gl = json.loads(CORR.read_text()).get("pairs", {}) if CORR.exists() else {}
+    if league == "cfb" and CFB_CORR.exists():
+        # College side-and-total pairs replace the NFL ones; prop-with-game pairs stay NFL-fitted.
+        gl = {k: v for k, v in gl.items() if not k.startswith("gg|")}
+        gl.update(json.loads(CFB_CORR.read_text()).get("pairs", {}))
     td = json.loads(TD_PAIRS.read_text()).get("ab", {}) if TD_PAIRS.exists() else {}
     return {"props": {k: v[0] for k, v in pairs.items()}, "game": {k: v[0] for k, v in gl.items()},
             "td": {k: v[:2] for k, v in td.items()}}
@@ -853,7 +861,7 @@ def build(payload: dict, league: str, props_dir: Path | None = None, prop_model=
     return {"league": league, "built": now.strftime("%Y-%m-%d %H:%M UTC"), "generated": meta.get("generated"),
             "season": meta.get("season"), "week": meta.get("week"), "market_as_of": (payload.get("slate") or {}).get("market_as_of"),
             "games": gmeta, "legs": legs,
-            "corr": correlations(prop_model)}
+            "corr": correlations(prop_model, league)}
 
 
 def _nfl_alt(payload: dict) -> dict:

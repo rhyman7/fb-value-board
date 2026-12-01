@@ -669,6 +669,35 @@ model-priced college legs move a median 1.7 points (95th percentile 25), 61% of 
 fewer rungs fall in the 55-95% window (5,465 legs from 8,321). Refit when the college player model
 changes (delete the test's `/tmp` cache first); the recheck on the 2026 live log stands.
 
+## College side-and-total correlation (Dec 1, 2026): college-fitted, applied
+
+The Parlays page prices a side with the same game's total through one correlation per spread bucket
+(`gg|fav|over|<bucket>`, one pair per game: favourite covers the closing spread, game goes over the
+closing total, each leg 0.5). College used the NFL values (0-3 −0.18, 3.5-7 −0.04, 7.5+ +0.002); the
+Nov 4 widths refit above kept them on purpose. College big favourites are far more tied to the over:
+at the closing numbers, favourite + over or underdog + under happened 55.4% of the time at 13.5-20.5
+points and 59.7% at 21+ (2015-26), against 48-52% in every NFL bucket.
+
+`experiments/cfb_parlay_corr.py`, rule set before the fit (Project doc
+`claude/plan-cfb-parlay-side-total-correlation-2026-12-01.md`): five college buckets fitted on 2015-20,
+scored on 2021-26 against the NFL values; kept only if log loss and Brier of the four-way outcome are
+better on both, the holdout log loss by 1+ SE paired by game, and no bucket's holdout chance is more
+than 2 SE from what happened. The buckets came from a look over every season, so this shows the fit is
+stable, not that the pattern is new.
+
+| Holdout 2021-26 (4,462 games) | Favourite + over happened | NFL values | College fit |
+|---|---|---|---|
+| 0-3 (855) | 25.6% ± 1.5 | 22.2% | 23.1% |
+| 3.5-7 (1,159) | 24.5% ± 1.3 | 24.3% | 23.9% |
+| 7.5-13 (982) | 24.5% ± 1.4 | 25.0% | 24.6% |
+| 13.5-20.5 (819) | 27.6% ± 1.6 | 25.0% | 28.3% |
+| 21+ (647) | 30.8% ± 1.8 | 25.0% | 28.6% |
+
+Log loss −0.00395 ± 0.00120 (3.3 SE) and Brier −0.00196 ± 0.00059 on the holdout; −0.00422 ± 0.00132
+and −0.00210 ± 0.00066 on tuning. Passed. The board's file is refitted on 2015-2025: 0-3 −0.073,
+3.5-7 −0.022, 7.5-13 −0.023, 13.5-20.5 +0.191, 21+ +0.260. College prop-with-game pairs still use the
+NFL values; checking them is the next step.
+
 ## Every-game floors on the boards (Nov 5, 2026): test rule, set before running
 
 Ryan's request: show each board player's every-game floor (the most yards he has reached in every

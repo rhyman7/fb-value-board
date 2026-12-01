@@ -1254,6 +1254,14 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   books' number (`wv`), never the nudged one. Ladders and anytime TD are not nudged. It is rechecked
   in the January 2027 pass on the full 2026 season's live lines (Project doc
   `claude/january-recheck-additions.md`) and removed if it is worse than the books there.
+- **College side-and-total pairs on the Parlays page** (Dec 1, 2026, Ryan's go-ahead after a pre-set
+  test that passed): a college side with the same game's total uses college's own correlation,
+  `data/cfb/parlay_corr.json` (`gg|fav|over|` with five buckets: 0-3, 3.5-7, 7.5-13, 13.5-20.5, 21+),
+  written by `experiments/cfb_parlay_corr.py`. `parlays.correlations(..., "cfb")` lays it over the NFL
+  game pairs; the page's `cfbBucket()` must keep the same edges as the script's `bucket()`, and falls
+  back to the NFL keys when a college file hasn't been rebuilt. Prop-with-game pairs in college still
+  use the NFL values. Refit only at the January recheck (rerun the script; it fits every finished
+  college season). PROPS.md, "College side-and-total correlation".
 - **One set of player projections** (Ryan's call, Oct 31, 2026). The New projections
   (`nflmodel/players_ml.py`) replace the current ones wherever `players_ml.ADOPT` covers the stat
   and position (RB carries and rushing yards; WR and RB receptions and receiving yards); every
