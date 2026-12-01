@@ -315,6 +315,15 @@ boards in detail; this file is the rules.
   production widths are fitted on seasons from `FIT_FROM` (2019, Oct 31, 2026: backs' outcomes
   changed then; PROPS.md "The low end, refitted on recent seasons"); `--production` refits only
   them and keeps the correction and correlations.
+  **Same-game links, the quarterback piece (Dec 1, 2026, Ryan; provisional, January recheck).** The 72
+  kinds of pair with a quarterback's rushing yards or passing TDs as a leg are fitted against the
+  saved production model's own leg chances (`propsim.qb_piece_links`), not the tuning-season model's
+  like the other 280 (`propsim.evaluate`): the old way put both quarterbacks' passing TDs at 0.55
+  where history says 0.11-0.19. `props_calibration.py` lays them over the table whenever it writes
+  the correlations (the full run and `--sim`); `--qb-links` refits only them. Don't hand-edit
+  `meta.correlation.pairs`, and don't move the other kinds to this method without a test: on them it
+  lost to the stored links (PROPS.md "Same-game links refit"). The college file
+  (`data/cfb/prop_params.json`) carries its own copy of the NFL links and was **not** changed.
   Bet flags are off (`propmarket.FLAGS_ON = False`, Oct 2026): against real 2025 lines the
   model did worse than the books, and a market-anchored blend tested out of sample on 2025
   (Oct 30, 2026, `experiments/props_blend.py`) did not earn them back. Turning them back on

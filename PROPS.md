@@ -724,7 +724,7 @@ college Props page's model column and the college props log. Book-priced legs ar
 the college widths (`experiments/cfb_propdist_test.py --save`) carries it over. Recheck in January on the
 full 2026 season.
 
-## Same-game links refit (Dec 1, 2026): quarterback pairs pass, not applied yet
+## Same-game links refit (Dec 1, 2026): quarterback pairs applied, provisional
 
 `experiments/parlay_links_refit_test.py`; plan and results in the Project docs
 `claude/plan-parlay-links-refit-test-2026-12-01.md` and `claude/parlay-links-refit-results-2026-12-01.md`.
@@ -749,10 +749,13 @@ Both quarterbacks' passing TDs (1+): stored said 66.6%, B 62.4%, happened 61.9% 
 Links: both QBs' passing TDs 0.55 → 0.11; a QB's passing TDs with his rushing yards 0.54 → 0.20; both
 QBs' rushing yards 0.46 → 0.19. 66 of the 72 fall by more than 0.05, none rises by that much.
 
-**Not applied:** the links in `data/prop_params.json` are unchanged until Ryan approves (it changes
-what the Parlays page shows). Known and left alone: opposing lead backs' rushing yards (stored −0.02;
-closing lines 2023-25 say both go over 19.6% where the stored link says 22.9%) sit in the piece that
-did not pass.
+**Applied Dec 1, 2026 (Ryan's go-ahead), NFL only, provisional:** the 72 quarterback-piece links in
+`data/prop_params.json` are version B's (`python experiments/props_calibration.py --qb-links`;
+`meta.correlation.qb_piece` records it). The other 280 are unchanged. January recheck: the same four
+measures on the full 2026 season; the stored values go back if B is worse there. Left alone at Ryan's
+call: opposing lead backs' rushing yards (stored −0.02; closing lines 2023-25 say both go over 19.6%
+where the link says 22.9%), which sit in the piece that did not pass. The college Parlays page reads
+its own copy of the old links (`data/cfb/prop_params.json`) and was not changed.
 
 ## Every-game floors on the boards (Nov 5, 2026): test rule, set before running
 
