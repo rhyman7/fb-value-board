@@ -1,0 +1,1896 @@
+{
+ "run_utc": "2026-12-01T20:40:37+00:00",
+ "KXNFLGAME": {
+  "open": {
+   "status": 200,
+   "returned": 4
+  },
+  "settled_1w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "settled_3w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "settled_6w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "markets": [
+   {
+    "kind": "open",
+    "ticker": "KXNFLGAME-26DEC14PITJAC-PIT",
+    "title": "Pittsburgh wins",
+    "status": "active",
+    "open_time": "2026-12-01T05:06:00Z",
+    "close_time": "2026-12-17T01:15:00Z",
+    "volume": null,
+    "result": "",
+    "yes_bid_dollars": "0.2700",
+    "yes_ask_dollars": "0.2800",
+    "last_price_dollars": "0.2800",
+    "trades": {
+     "pages": 1,
+     "trades": 21,
+     "status": 200,
+     "more_pages": false,
+     "first_trade": "2026-12-01T07:33:42.951985Z",
+     "last_trade": "2026-12-01T20:02:54.399783Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "17.00",
+       "created_time": "2026-12-01T20:02:54.399783Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.7200",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26DEC14PITJAC-PIT",
+       "trade_id": "072afe19-3f19-8425-1824-0dd961cabfa6",
+       "yes_price_dollars": "0.2800"
+      },
+      {
+       "count_fp": "3.40",
+       "created_time": "2026-12-01T19:07:23.662179Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.7200",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26DEC14PITJAC-PIT",
+       "trade_id": "072afed2-4e39-8089-2864-25b69e37a505",
+       "yes_price_dollars": "0.2800"
+      },
+      {
+       "count_fp": "3.40",
+       "created_time": "2026-12-01T18:44:23.323686Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.7200",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26DEC14PITJAC-PIT",
+       "trade_id": "072af96f-2999-a5c9-31cf-1cf43f53f737",
+       "yes_price_dollars": "0.2800"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 13,
+     "first": "{\"end_period_ts\": 1796104800, \"open_interest_fp\": \"0.00\", \"price\": {}, \"volume_fp\": \"0.00\", \"yes_ask\": {\"close_dollars\": \"0.5000\", \"high_dollars\": \"1.0000\", \"low_dollars\": \"0.4300\", \"open_dollars\": \"1.0000\"}, \"yes_bid\": {\"close_dollars\": \"0.2900\", \"high_dollars\": \"0.3000\", \"low_dollars\": \"0.0100\", \"open_dollars\": \"0.0100\"}}"
+    }
+   },
+   {
+    "kind": "open",
+    "ticker": "KXNFLGAME-26DEC14PITJAC-JAC",
+    "title": "Jacksonville wins",
+    "status": "active",
+    "open_time": "2026-12-01T05:06:00Z",
+    "close_time": "2026-12-17T01:15:00Z",
+    "volume": null,
+    "result": "",
+    "yes_bid_dollars": "0.7200",
+    "yes_ask_dollars": "0.7300",
+    "last_price_dollars": "0.7200",
+    "trades": {
+     "pages": 1,
+     "trades": 15,
+     "status": 200,
+     "more_pages": false,
+     "first_trade": "2026-12-01T07:33:42.948855Z",
+     "last_trade": "2026-12-01T20:28:35.879305Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "0.91",
+       "created_time": "2026-12-01T20:28:35.879305Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2800",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26DEC14PITJAC-JAC",
+       "trade_id": "072afe05-dac9-9439-96c5-b219767280c7",
+       "yes_price_dollars": "0.7200"
+      },
+      {
+       "count_fp": "0.91",
+       "created_time": "2026-12-01T20:28:09.779344Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2700",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26DEC14PITJAC-JAC",
+       "trade_id": "072affd7-7871-ab8d-5218-605d820d8c60",
+       "yes_price_dollars": "0.7300"
+      },
+      {
+       "count_fp": "81.00",
+       "created_time": "2026-12-01T19:00:50.225126Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2700",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26DEC14PITJAC-JAC",
+       "trade_id": "072af90a-0641-9c00-b879-46288b67fad9",
+       "yes_price_dollars": "0.7300"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 15,
+     "first": "{\"end_period_ts\": 1796104800, \"open_interest_fp\": \"0.00\", \"price\": {}, \"volume_fp\": \"0.00\", \"yes_ask\": {\"close_dollars\": \"0.6700\", \"high_dollars\": \"1.0000\", \"low_dollars\": \"0.6700\", \"open_dollars\": \"1.0000\"}, \"yes_bid\": {\"close_dollars\": \"0.4700\", \"high_dollars\": \"0.5600\", \"low_dollars\": \"0.0100\", \"open_dollars\": \"0.0100\"}}"
+    }
+   },
+   {
+    "kind": "settled_1w",
+    "ticker": "KXNFLGAME-26NOV23CINWAS-WAS",
+    "title": "Washington wins",
+    "status": "finalized",
+    "open_time": "2026-11-10T05:06:00Z",
+    "close_time": "2026-11-24T04:20:17Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-24T04:18:39.402137Z",
+     "last_trade": "2026-11-24T04:20:17.006738Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "187.03",
+       "created_time": "2026-11-24T04:20:17.006738Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26NOV23CINWAS-WAS",
+       "trade_id": "072a24e6-db71-8a77-e052-dc6bdcda9a9f",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "117.54",
+       "created_time": "2026-11-24T04:20:16.934669Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26NOV23CINWAS-WAS",
+       "trade_id": "072a24e6-d4d1-b967-edf2-7ffdd73824c3",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "24.36",
+       "created_time": "2026-11-24T04:20:16.891944Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26NOV23CINWAS-WAS",
+       "trade_id": "072a24e6-d4d1-8cdf-7155-a9cd6f535bab",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1795237200, \"open_interest_fp\": \"34958.63\", \"price\": {\"close_dollars\": \"0.2800\", \"high_dollars\": \"0.2800\", \"low_dollars\": \"0.2700\", \"mean_dollars\": \"0.2790\", \"open_dollars\": \"0.2700\", \"previous_dollars\": \"0.2800\"}, \"volume_fp\": \"663.80\", \"yes_ask\": {\"close_dollars\": \"0.2800\", \"high_dollars\": \"0.2800\", \"low_dollars\": \"0.2800\", \"open_dollars\": \"0.2800\"}, \"yes_bid\": {\"close_dollars\": \"0.2700\", \"high_dollars\": \"0.2700\", \"low_dollars\": \"0.2700\", \"open_dollars\": \"0.2700\"}}"
+    }
+   },
+   {
+    "kind": "settled_1w",
+    "ticker": "KXNFLGAME-26NOV23CINWAS-CIN",
+    "title": "Cincinnati wins",
+    "status": "finalized",
+    "open_time": "2026-11-10T05:06:00Z",
+    "close_time": "2026-11-24T04:20:17Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-24T04:18:29.99277Z",
+     "last_trade": "2026-11-24T04:20:16.983854Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "93.51",
+       "created_time": "2026-11-24T04:20:16.983854Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26NOV23CINWAS-CIN",
+       "trade_id": "072a24e6-d4d1-bc53-0443-8994dd0232ae",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "187.03",
+       "created_time": "2026-11-24T04:20:16.233969Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26NOV23CINWAS-CIN",
+       "trade_id": "072a24e6-d4d1-abef-2f5b-6de4c9c7207e",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "41.95",
+       "created_time": "2026-11-24T04:20:16.097237Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26NOV23CINWAS-CIN",
+       "trade_id": "072a24e6-d4d1-9d87-34ad-7e4b202ac176",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1795237200, \"open_interest_fp\": \"66929.26\", \"price\": {\"close_dollars\": \"0.7300\", \"high_dollars\": \"0.7300\", \"low_dollars\": \"0.7200\", \"mean_dollars\": \"0.7286\", \"open_dollars\": \"0.7300\", \"previous_dollars\": \"0.7300\"}, \"volume_fp\": \"400.84\", \"yes_ask\": {\"close_dollars\": \"0.7300\", \"high_dollars\": \"0.7300\", \"low_dollars\": \"0.7300\", \"open_dollars\": \"0.7300\"}, \"yes_bid\": {\"close_dollars\": \"0.7200\", \"high_dollars\": \"0.7200\", \"low_dollars\": \"0.7200\", \"open_dollars\": \"0.7200\"}}"
+    }
+   },
+   {
+    "kind": "settled_3w",
+    "ticker": "KXNFLGAME-26NOV09BUFMIN-MIN",
+    "title": "Minnesota wins",
+    "status": "finalized",
+    "open_time": "2026-10-27T04:06:00Z",
+    "close_time": "2026-11-10T04:27:25Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-10T04:03:37.334987Z",
+     "last_trade": "2026-11-10T04:28:18.867884Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "15.71",
+       "created_time": "2026-11-10T04:28:18.867884Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26NOV09BUFMIN-MIN",
+       "trade_id": "0726cd7c-3d91-bf14-1e02-8763345fbf6f",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "1871.31",
+       "created_time": "2026-11-10T04:28:18.659617Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26NOV09BUFMIN-MIN",
+       "trade_id": "0726cd7c-3d91-b8ec-7397-57fcb4c4b0f7",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "93.51",
+       "created_time": "2026-11-10T04:28:06.825242Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26NOV09BUFMIN-MIN",
+       "trade_id": "0726cd7d-7911-a9b8-610a-b3e17e79ada7",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1794027600, \"open_interest_fp\": \"150633.30\", \"price\": {\"close_dollars\": \"0.3900\", \"high_dollars\": \"0.3900\", \"low_dollars\": \"0.3800\", \"mean_dollars\": \"0.3880\", \"open_dollars\": \"0.3900\", \"previous_dollars\": \"0.3900\"}, \"volume_fp\": \"1509.18\", \"yes_ask\": {\"close_dollars\": \"0.3900\", \"high_dollars\": \"0.3900\", \"low_dollars\": \"0.3900\", \"open_dollars\": \"0.3900\"}, \"yes_bid\": {\"close_dollars\": \"0.3800\", \"high_dollars\": \"0.3800\", \"low_dollars\": \"0.3800\", \"open_dollars\": \"0.3800\"}}"
+    }
+   },
+   {
+    "kind": "settled_3w",
+    "ticker": "KXNFLGAME-26NOV09BUFMIN-BUF",
+    "title": "Buffalo wins",
+    "status": "finalized",
+    "open_time": "2026-10-27T04:06:00Z",
+    "close_time": "2026-11-10T04:27:25Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-10T04:05:31.718272Z",
+     "last_trade": "2026-11-10T04:28:24.689077Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "158.94",
+       "created_time": "2026-11-10T04:28:24.689077Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26NOV09BUFMIN-BUF",
+       "trade_id": "0726cd7c-5fd1-90cf-c5cb-02861f5bd4db",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "518.59",
+       "created_time": "2026-11-10T04:28:24.558974Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26NOV09BUFMIN-BUF",
+       "trade_id": "0726cd7c-5fd1-965f-8b88-1206e5f89517",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "16.51",
+       "created_time": "2026-11-10T04:28:24.515912Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26NOV09BUFMIN-BUF",
+       "trade_id": "0726cd7c-5fd1-af33-f284-9dbafb5ade03",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1794027600, \"open_interest_fp\": \"134157.41\", \"price\": {\"close_dollars\": \"0.6200\", \"high_dollars\": \"0.6200\", \"low_dollars\": \"0.6100\", \"mean_dollars\": \"0.6192\", \"open_dollars\": \"0.6200\", \"previous_dollars\": \"0.6200\"}, \"volume_fp\": \"1090.20\", \"yes_ask\": {\"close_dollars\": \"0.6200\", \"high_dollars\": \"0.6200\", \"low_dollars\": \"0.6200\", \"open_dollars\": \"0.6200\"}, \"yes_bid\": {\"close_dollars\": \"0.6100\", \"high_dollars\": \"0.6100\", \"low_dollars\": \"0.6100\", \"open_dollars\": \"0.6100\"}}"
+    }
+   },
+   {
+    "kind": "settled_6w",
+    "ticker": "KXNFLGAME-26OCT19WASSF-WAS",
+    "title": "Washington wins",
+    "status": "finalized",
+    "open_time": "2026-10-06T04:06:00Z",
+    "close_time": "2026-10-20T03:21:17Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-10-20T03:20:28.639212Z",
+     "last_trade": "2026-10-20T03:22:16.058411Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "233.00",
+       "created_time": "2026-10-20T03:22:16.058411Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26OCT19WASSF-WAS",
+       "trade_id": "07240a00-d989-9554-311a-194b79f2e7e8",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "33.66",
+       "created_time": "2026-10-20T03:22:15.789591Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26OCT19WASSF-WAS",
+       "trade_id": "07240a00-c9e9-8524-70ca-264a07bd4cac",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "93.51",
+       "created_time": "2026-10-20T03:22:14.899036Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNFLGAME-26OCT19WASSF-WAS",
+       "trade_id": "07240a01-3949-8a60-7ab5-9ae2b179f690",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1792209600, \"open_interest_fp\": \"105203.94\", \"price\": {\"close_dollars\": \"0.2300\", \"high_dollars\": \"0.2300\", \"low_dollars\": \"0.2200\", \"mean_dollars\": \"0.2295\", \"open_dollars\": \"0.2300\", \"previous_dollars\": \"0.2300\"}, \"volume_fp\": \"1494.91\", \"yes_ask\": {\"close_dollars\": \"0.2300\", \"high_dollars\": \"0.2300\", \"low_dollars\": \"0.2300\", \"open_dollars\": \"0.2300\"}, \"yes_bid\": {\"close_dollars\": \"0.2200\", \"high_dollars\": \"0.2200\", \"low_dollars\": \"0.2200\", \"open_dollars\": \"0.2200\"}}"
+    }
+   },
+   {
+    "kind": "settled_6w",
+    "ticker": "KXNFLGAME-26OCT19WASSF-SF",
+    "title": "San Francisco wins",
+    "status": "finalized",
+    "open_time": "2026-10-06T04:06:00Z",
+    "close_time": "2026-10-20T03:21:17Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-10-20T03:20:58.719914Z",
+     "last_trade": "2026-10-20T03:22:16.071562Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "33.90",
+       "created_time": "2026-10-20T03:22:16.071562Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26OCT19WASSF-SF",
+       "trade_id": "07240a00-d989-9795-6e1b-96889922ed46",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "26.20",
+       "created_time": "2026-10-20T03:22:15.969839Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26OCT19WASSF-SF",
+       "trade_id": "07240a00-c9e9-ba81-54e6-a09dd1f31a96",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "31.18",
+       "created_time": "2026-10-20T03:22:15.909878Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNFLGAME-26OCT19WASSF-SF",
+       "trade_id": "07240a00-c9e9-9bf5-7c24-c8c8df0eebb6",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1792209600, \"open_interest_fp\": \"147777.22\", \"price\": {\"close_dollars\": \"0.7800\", \"high_dollars\": \"0.7800\", \"low_dollars\": \"0.7700\", \"mean_dollars\": \"0.7795\", \"open_dollars\": \"0.7800\", \"previous_dollars\": \"0.7800\"}, \"volume_fp\": \"1124.45\", \"yes_ask\": {\"close_dollars\": \"0.7800\", \"high_dollars\": \"0.7800\", \"low_dollars\": \"0.7800\", \"open_dollars\": \"0.7800\"}, \"yes_bid\": {\"close_dollars\": \"0.7700\", \"high_dollars\": \"0.7700\", \"low_dollars\": \"0.7700\", \"open_dollars\": \"0.7700\"}}"
+    }
+   }
+  ]
+ },
+ "KXNCAAFGAME": {
+  "open": {
+   "status": 200,
+   "returned": 4
+  },
+  "settled_1w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "settled_3w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "settled_6w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "markets": [
+   {
+    "kind": "open",
+    "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-UNM",
+    "title": "New Mexico wins",
+    "status": "active",
+    "open_time": "2026-11-29T20:05:00Z",
+    "close_time": "2026-12-07T02:00:00Z",
+    "volume": null,
+    "result": "",
+    "yes_bid_dollars": "0.7100",
+    "yes_ask_dollars": "0.7200",
+    "last_price_dollars": "0.7200",
+    "trades": {
+     "pages": 1,
+     "trades": 97,
+     "status": 200,
+     "more_pages": false,
+     "first_trade": "2026-11-29T20:55:47.503694Z",
+     "last_trade": "2026-12-01T19:44:53.725264Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "2.00",
+       "created_time": "2026-12-01T19:44:53.725264Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2800",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-UNM",
+       "trade_id": "072ae203-8261-bc73-50af-597489de8449",
+       "yes_price_dollars": "0.7200"
+      },
+      {
+       "count_fp": "1.36",
+       "created_time": "2026-12-01T19:41:23.377659Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2800",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-UNM",
+       "trade_id": "072ae20f-74a1-a067-3813-deee0243e3b5",
+       "yes_price_dollars": "0.7200"
+      },
+      {
+       "count_fp": "6.74",
+       "created_time": "2026-12-01T19:31:01.989755Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2800",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-UNM",
+       "trade_id": "072ae2d5-4a61-8757-8800-367d9b6df8a5",
+       "yes_price_dollars": "0.7200"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 47,
+     "first": "{\"end_period_ts\": 1795986000, \"open_interest_fp\": \"6.77\", \"price\": {\"close_dollars\": \"0.7300\", \"high_dollars\": \"0.7300\", \"low_dollars\": \"0.7200\", \"mean_dollars\": \"0.7226\", \"open_dollars\": \"0.7200\"}, \"volume_fp\": \"6.77\", \"yes_ask\": {\"close_dollars\": \"0.7300\", \"high_dollars\": \"0.9900\", \"low_dollars\": \"0.7100\", \"open_dollars\": \"0.9900\"}, \"yes_bid\": {\"close_dollars\": \"0.6800\", \"high_dollars\": \"0.6800\", \"low_dollars\": \"0.0000\", \"open_dollars\": \"0.0000\"}}"
+    }
+   },
+   {
+    "kind": "open",
+    "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-NDSU",
+    "title": "North Dakota St. wins",
+    "status": "active",
+    "open_time": "2026-11-29T20:05:00Z",
+    "close_time": "2026-12-07T02:00:00Z",
+    "volume": null,
+    "result": "",
+    "yes_bid_dollars": "0.2800",
+    "yes_ask_dollars": "0.2900",
+    "last_price_dollars": "0.2900",
+    "trades": {
+     "pages": 1,
+     "trades": 400,
+     "status": 200,
+     "more_pages": false,
+     "first_trade": "2026-11-29T21:07:30.93082Z",
+     "last_trade": "2026-12-01T20:36:41.460585Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "32.85",
+       "created_time": "2026-12-01T20:36:41.460585Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.7100",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-NDSU",
+       "trade_id": "072aff1f-2f29-a19c-1878-41be38626e7a",
+       "yes_price_dollars": "0.2900"
+      },
+      {
+       "count_fp": "16.42",
+       "created_time": "2026-12-01T20:32:42.199211Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.7100",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-NDSU",
+       "trade_id": "072aff69-b9c9-90e0-2793-bfe68473bb52",
+       "yes_price_dollars": "0.2900"
+      },
+      {
+       "count_fp": "32.85",
+       "created_time": "2026-12-01T20:27:53.338814Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.7100",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26DEC04NDSUUNM-NDSU",
+       "trade_id": "072aff7f-d529-8f34-650d-ca43ec23c8d2",
+       "yes_price_dollars": "0.2900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 48,
+     "first": "{\"end_period_ts\": 1795986000, \"open_interest_fp\": \"0.00\", \"price\": {}, \"volume_fp\": \"0.00\", \"yes_ask\": {\"close_dollars\": \"0.3100\", \"high_dollars\": \"1.0000\", \"low_dollars\": \"0.3100\", \"open_dollars\": \"1.0000\"}, \"yes_bid\": {\"close_dollars\": \"0.2600\", \"high_dollars\": \"0.2800\", \"low_dollars\": \"0.0100\", \"open_dollars\": \"0.0100\"}}"
+    }
+   },
+   {
+    "kind": "settled_1w",
+    "ticker": "KXNCAAFGAME-26NOV21OKSTASU-OKST",
+    "title": "Oklahoma St. wins",
+    "status": "finalized",
+    "open_time": "2026-11-07T20:08:00Z",
+    "close_time": "2026-11-22T07:24:23Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-22T07:16:18.761216Z",
+     "last_trade": "2026-11-22T07:25:21.941849Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "27.71",
+       "created_time": "2026-11-22T07:25:21.941849Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26NOV21OKSTASU-OKST",
+       "trade_id": "072a0a8a-20f1-9735-f134-ccf8723f94ce",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "21.98",
+       "created_time": "2026-11-22T07:25:20.309462Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26NOV21OKSTASU-OKST",
+       "trade_id": "072a0a8a-3751-9ded-9b71-85141e250106",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "8.66",
+       "created_time": "2026-11-22T07:25:20.233357Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26NOV21OKSTASU-OKST",
+       "trade_id": "072a0a8a-3751-99d5-f1d7-133913365efe",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1795075200, \"open_interest_fp\": \"31116.12\", \"price\": {\"close_dollars\": \"0.5800\", \"high_dollars\": \"0.5800\", \"low_dollars\": \"0.5800\", \"mean_dollars\": \"0.5800\", \"open_dollars\": \"0.5800\", \"previous_dollars\": \"0.5800\"}, \"volume_fp\": \"9.43\", \"yes_ask\": {\"close_dollars\": \"0.5800\", \"high_dollars\": \"0.5800\", \"low_dollars\": \"0.5800\", \"open_dollars\": \"0.5800\"}, \"yes_bid\": {\"close_dollars\": \"0.5700\", \"high_dollars\": \"0.5700\", \"low_dollars\": \"0.5700\", \"open_dollars\": \"0.5700\"}}"
+    }
+   },
+   {
+    "kind": "settled_1w",
+    "ticker": "KXNCAAFGAME-26NOV21OKSTASU-ASU",
+    "title": "Arizona St. wins",
+    "status": "finalized",
+    "open_time": "2026-11-07T20:08:00Z",
+    "close_time": "2026-11-22T07:24:23Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-22T07:05:43.242069Z",
+     "last_trade": "2026-11-22T07:25:16.358727Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "93.51",
+       "created_time": "2026-11-22T07:25:16.358727Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26NOV21OKSTASU-ASU",
+       "trade_id": "072a0a8a-ca89-8e73-0cf8-64a597c276f6",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "14.02",
+       "created_time": "2026-11-22T07:24:10.885908Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26NOV21OKSTASU-ASU",
+       "trade_id": "072a0a8e-c149-b787-7e95-beb2dc0d4c6e",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "1.36",
+       "created_time": "2026-11-22T07:23:50.588941Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26NOV21OKSTASU-ASU",
+       "trade_id": "072a0a91-8ac9-90bb-5bce-86ce8166ac5e",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 71,
+     "first": "{\"end_period_ts\": 1795075200, \"open_interest_fp\": \"48156.54\", \"price\": {\"close_dollars\": \"0.4300\", \"high_dollars\": \"0.4300\", \"low_dollars\": \"0.4300\", \"mean_dollars\": \"0.4300\", \"open_dollars\": \"0.4300\", \"previous_dollars\": \"0.4300\"}, \"volume_fp\": \"194.33\", \"yes_ask\": {\"close_dollars\": \"0.4300\", \"high_dollars\": \"0.4300\", \"low_dollars\": \"0.4300\", \"open_dollars\": \"0.4300\"}, \"yes_bid\": {\"close_dollars\": \"0.4200\", \"high_dollars\": \"0.4200\", \"low_dollars\": \"0.4200\", \"open_dollars\": \"0.4200\"}}"
+    }
+   },
+   {
+    "kind": "settled_3w",
+    "ticker": "KXNCAAFGAME-26NOV07TXSTORST-TXST",
+    "title": "Texas St. wins",
+    "status": "finalized",
+    "open_time": "2026-10-25T04:07:00Z",
+    "close_time": "2026-11-08T07:14:44Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-08T05:21:26.036839Z",
+     "last_trade": "2026-11-08T07:15:40.935582Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "1.13",
+       "created_time": "2026-11-08T07:15:40.935582Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26NOV07TXSTORST-TXST",
+       "trade_id": "072751d8-65b9-b340-4e91-733bdbf26d6d",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "50.27",
+       "created_time": "2026-11-08T07:15:17.981867Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26NOV07TXSTORST-TXST",
+       "trade_id": "072751de-fe19-a5e4-c1d3-ab86abd45191",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "27.32",
+       "created_time": "2026-11-08T07:15:10.798222Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26NOV07TXSTORST-TXST",
+       "trade_id": "072751de-10f9-a45c-f0f3-85c02a011dc1",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 70,
+     "first": "{\"end_period_ts\": 1793865600, \"open_interest_fp\": \"1016.08\", \"price\": {\"close_dollars\": \"0.3100\", \"high_dollars\": \"0.3100\", \"low_dollars\": \"0.3100\", \"mean_dollars\": \"0.3100\", \"open_dollars\": \"0.3100\", \"previous_dollars\": \"0.3100\"}, \"volume_fp\": \"9.06\", \"yes_ask\": {\"close_dollars\": \"0.3100\", \"high_dollars\": \"0.3100\", \"low_dollars\": \"0.3100\", \"open_dollars\": \"0.3100\"}, \"yes_bid\": {\"close_dollars\": \"0.3000\", \"high_dollars\": \"0.3000\", \"low_dollars\": \"0.3000\", \"open_dollars\": \"0.3000\"}}"
+    }
+   },
+   {
+    "kind": "settled_3w",
+    "ticker": "KXNCAAFGAME-26NOV07TXSTORST-ORST",
+    "title": "Oregon St. wins",
+    "status": "finalized",
+    "open_time": "2026-10-25T04:07:00Z",
+    "close_time": "2026-11-08T07:14:44Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-08T05:24:58.477456Z",
+     "last_trade": "2026-11-08T07:15:29.966675Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "3740.76",
+       "created_time": "2026-11-08T07:15:29.966675Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26NOV07TXSTORST-ORST",
+       "trade_id": "072751d9-2e09-be0d-33c5-2818d1813ba8",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "935.19",
+       "created_time": "2026-11-08T07:14:37.618847Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26NOV07TXSTORST-ORST",
+       "trade_id": "072751dc-1a89-b15d-221c-b4de31c9db78",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "187.03",
+       "created_time": "2026-11-08T07:14:09.523951Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26NOV07TXSTORST-ORST",
+       "trade_id": "072751d2-c009-9e29-e711-fad13943fb70",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 67,
+     "first": "{\"end_period_ts\": 1793865600, \"open_interest_fp\": \"608.22\", \"price\": {\"close_dollars\": \"0.6900\", \"high_dollars\": \"0.6900\", \"low_dollars\": \"0.6900\", \"mean_dollars\": \"0.6900\", \"open_dollars\": \"0.6900\", \"previous_dollars\": \"0.6900\"}, \"volume_fp\": \"25.00\", \"yes_ask\": {\"close_dollars\": \"0.6900\", \"high_dollars\": \"0.6900\", \"low_dollars\": \"0.6900\", \"open_dollars\": \"0.6900\"}, \"yes_bid\": {\"close_dollars\": \"0.6800\", \"high_dollars\": \"0.6800\", \"low_dollars\": \"0.6800\", \"open_dollars\": \"0.6800\"}}"
+    }
+   },
+   {
+    "kind": "settled_6w",
+    "ticker": "KXNCAAFGAME-26OCT17NEBORE-ORE",
+    "title": "Oregon wins",
+    "status": "finalized",
+    "open_time": "2026-10-11T19:06:00Z",
+    "close_time": "2026-10-18T06:44:23Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-10-18T06:41:00.483724Z",
+     "last_trade": "2026-10-18T06:45:22.357569Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "92.11",
+       "created_time": "2026-10-18T06:45:22.357569Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26OCT17NEBORE-ORE",
+       "trade_id": "07247ac6-5ab9-b660-4e77-109b632d19d5",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "23.87",
+       "created_time": "2026-10-18T06:45:22.175878Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26OCT17NEBORE-ORE",
+       "trade_id": "07247ac6-5ab9-8d30-d8a1-d977b16d1329",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "148.31",
+       "created_time": "2026-10-18T06:45:22.142487Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNCAAFGAME-26OCT17NEBORE-ORE",
+       "trade_id": "07247ac6-5ab9-87a4-5d64-ca317de688ad",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 71,
+     "first": "{\"end_period_ts\": 1792047600, \"open_interest_fp\": \"3923.35\", \"price\": {\"close_dollars\": \"0.7100\", \"high_dollars\": \"0.7100\", \"low_dollars\": \"0.7100\", \"mean_dollars\": \"0.7100\", \"open_dollars\": \"0.7100\", \"previous_dollars\": \"0.7100\"}, \"volume_fp\": \"1.35\", \"yes_ask\": {\"close_dollars\": \"0.7100\", \"high_dollars\": \"0.7100\", \"low_dollars\": \"0.7100\", \"open_dollars\": \"0.7100\"}, \"yes_bid\": {\"close_dollars\": \"0.7000\", \"high_dollars\": \"0.7000\", \"low_dollars\": \"0.7000\", \"open_dollars\": \"0.7000\"}}"
+    }
+   },
+   {
+    "kind": "settled_6w",
+    "ticker": "KXNCAAFGAME-26OCT17NEBORE-NEB",
+    "title": "Nebraska wins",
+    "status": "finalized",
+    "open_time": "2026-10-11T19:06:00Z",
+    "close_time": "2026-10-18T06:44:23Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-10-18T06:42:01.265749Z",
+     "last_trade": "2026-10-18T06:45:22.277764Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "93.51",
+       "created_time": "2026-10-18T06:45:22.277764Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26OCT17NEBORE-NEB",
+       "trade_id": "07247ac6-6501-bf59-fd58-6bb30220fdb4",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "935.19",
+       "created_time": "2026-10-18T06:45:22.233594Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26OCT17NEBORE-NEB",
+       "trade_id": "07247ac6-6501-aebd-1263-038a7a7c5e04",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "935.19",
+       "created_time": "2026-10-18T06:45:21.825141Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNCAAFGAME-26OCT17NEBORE-NEB",
+       "trade_id": "07247ac6-75e1-a7b9-b616-ccce61949acc",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 71,
+     "first": "{\"end_period_ts\": 1792047600, \"open_interest_fp\": \"86894.05\", \"price\": {\"close_dollars\": \"0.3000\", \"high_dollars\": \"0.3000\", \"low_dollars\": \"0.3000\", \"mean_dollars\": \"0.3000\", \"open_dollars\": \"0.3000\", \"previous_dollars\": \"0.3000\"}, \"volume_fp\": \"130.26\", \"yes_ask\": {\"close_dollars\": \"0.3000\", \"high_dollars\": \"0.3000\", \"low_dollars\": \"0.3000\", \"open_dollars\": \"0.3000\"}, \"yes_bid\": {\"close_dollars\": \"0.2900\", \"high_dollars\": \"0.2900\", \"low_dollars\": \"0.2900\", \"open_dollars\": \"0.2900\"}}"
+    }
+   }
+  ]
+ },
+ "KXNBAGAME": {
+  "open": {
+   "status": 200,
+   "returned": 4
+  },
+  "settled_1w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "settled_3w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "settled_6w_back": {
+   "status": 200,
+   "returned": 4,
+   "body_start": ""
+  },
+  "markets": [
+   {
+    "kind": "open",
+    "ticker": "KXNBAGAME-26DEC06LACMIN-MIN",
+    "title": "Minnesota wins",
+    "status": "active",
+    "open_time": "2026-12-01T03:36:02.504621Z",
+    "close_time": "2026-12-09T00:00:00Z",
+    "volume": null,
+    "result": "",
+    "yes_bid_dollars": "0.7500",
+    "yes_ask_dollars": "0.8400",
+    "last_price_dollars": "0.7700",
+    "trades": {
+     "pages": 1,
+     "trades": 10,
+     "status": 200,
+     "more_pages": false,
+     "first_trade": "2026-12-01T04:26:31.930387Z",
+     "last_trade": "2026-12-01T18:17:57.795356Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "0.28",
+       "created_time": "2026-12-01T18:17:57.795356Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2300",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26DEC06LACMIN-MIN",
+       "trade_id": "072af99e-b4c9-8970-2c86-d341df982dd3",
+       "yes_price_dollars": "0.7700"
+      },
+      {
+       "count_fp": "1.00",
+       "created_time": "2026-12-01T18:17:57.795356Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.2400",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26DEC06LACMIN-MIN",
+       "trade_id": "072af99d-fd29-8fef-306f-1a023889f81b",
+       "yes_price_dollars": "0.7600"
+      },
+      {
+       "count_fp": "1.00",
+       "created_time": "2026-12-01T17:42:00.237393Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.3400",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26DEC06LACMIN-MIN",
+       "trade_id": "072af85d-7589-bd89-da9c-24918eb86a50",
+       "yes_price_dollars": "0.6600"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 17,
+     "first": "{\"end_period_ts\": 1796097600, \"open_interest_fp\": \"0.00\", \"price\": {}, \"volume_fp\": \"0.00\", \"yes_ask\": {\"close_dollars\": \"0.8200\", \"high_dollars\": \"1.0000\", \"low_dollars\": \"0.8200\", \"open_dollars\": \"1.0000\"}, \"yes_bid\": {\"close_dollars\": \"0.5800\", \"high_dollars\": \"0.5800\", \"low_dollars\": \"0.0100\", \"open_dollars\": \"0.0100\"}}"
+    }
+   },
+   {
+    "kind": "open",
+    "ticker": "KXNBAGAME-26DEC06LACMIN-LAC",
+    "title": "Los Angeles C wins",
+    "status": "active",
+    "open_time": "2026-12-01T03:36:02.504621Z",
+    "close_time": "2026-12-09T00:00:00Z",
+    "volume": null,
+    "result": "",
+    "yes_bid_dollars": "0.1900",
+    "yes_ask_dollars": "0.2400",
+    "last_price_dollars": "0.4400",
+    "trades": {
+     "pages": 1,
+     "trades": 8,
+     "status": 200,
+     "more_pages": false,
+     "first_trade": "2026-12-01T17:42:00.17719Z",
+     "last_trade": "2026-12-01T18:24:52.805824Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "4.00",
+       "created_time": "2026-12-01T18:24:52.805824Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.6300",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26DEC06LACMIN-LAC",
+       "trade_id": "072af9bf-d319-a68f-d296-746b136eaac2",
+       "yes_price_dollars": "0.3700"
+      },
+      {
+       "count_fp": "12.24",
+       "created_time": "2026-12-01T18:24:52.805824Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.5600",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26DEC06LACMIN-LAC",
+       "trade_id": "072af9bf-d319-a4b0-e423-ac5df842c8cc",
+       "yes_price_dollars": "0.4400"
+      },
+      {
+       "count_fp": "4.00",
+       "created_time": "2026-12-01T18:24:52.805824Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.6300",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26DEC06LACMIN-LAC",
+       "trade_id": "072af9bf-d319-a38f-d4f2-3c0d6b7be587",
+       "yes_price_dollars": "0.3700"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 17,
+     "first": "{\"end_period_ts\": 1796097600, \"open_interest_fp\": \"0.00\", \"price\": {}, \"volume_fp\": \"0.00\", \"yes_ask\": {\"close_dollars\": \"0.4200\", \"high_dollars\": \"0.9900\", \"low_dollars\": \"0.4200\", \"open_dollars\": \"0.9900\"}, \"yes_bid\": {\"close_dollars\": \"0.1400\", \"high_dollars\": \"0.1400\", \"low_dollars\": \"0.0000\", \"open_dollars\": \"0.0000\"}}"
+    }
+   },
+   {
+    "kind": "settled_1w",
+    "ticker": "KXNBAGAME-26NOV23UTALAL-UTA",
+    "title": "Utah wins",
+    "status": "finalized",
+    "open_time": "2026-11-19T03:06:21.43299Z",
+    "close_time": "2026-11-24T05:35:53Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-24T05:08:53.71622Z",
+     "last_trade": "2026-11-24T05:36:27.106957Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "9.35",
+       "created_time": "2026-11-24T05:36:27.106957Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26NOV23UTALAL-UTA",
+       "trade_id": "072a3c3c-fd19-9d5d-8a8e-422d84a102be",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "467.59",
+       "created_time": "2026-11-24T05:35:56.971924Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26NOV23UTALAL-UTA",
+       "trade_id": "072a3c32-d979-ae29-af05-f78e53a2cad6",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "1000.00",
+       "created_time": "2026-11-24T05:35:46.138928Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26NOV23UTALAL-UTA",
+       "trade_id": "072a3c32-7db9-bd9d-ec2f-ac9bb775cba2",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1795240800, \"open_interest_fp\": \"1890.36\", \"price\": {\"close_dollars\": \"0.1600\", \"high_dollars\": \"0.1700\", \"low_dollars\": \"0.1100\", \"mean_dollars\": \"0.1484\", \"open_dollars\": \"0.1600\", \"previous_dollars\": \"0.1700\"}, \"volume_fp\": \"238.63\", \"yes_ask\": {\"close_dollars\": \"0.1500\", \"high_dollars\": \"0.1700\", \"low_dollars\": \"0.1400\", \"open_dollars\": \"0.1600\"}, \"yes_bid\": {\"close_dollars\": \"0.1100\", \"high_dollars\": \"0.1400\", \"low_dollars\": \"0.1100\", \"open_dollars\": \"0.1400\"}}"
+    }
+   },
+   {
+    "kind": "settled_1w",
+    "ticker": "KXNBAGAME-26NOV23UTALAL-LAL",
+    "title": "Los Angeles L wins",
+    "status": "finalized",
+    "open_time": "2026-11-19T03:06:21.43299Z",
+    "close_time": "2026-11-24T05:35:53Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-24T05:01:37.884535Z",
+     "last_trade": "2026-11-24T05:36:28.983171Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "9.11",
+       "created_time": "2026-11-24T05:36:28.983171Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26NOV23UTALAL-LAL",
+       "trade_id": "072a3c3c-ed79-a8c6-05ac-36a08d2f47f6",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "2.14",
+       "created_time": "2026-11-24T05:36:28.209412Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26NOV23UTALAL-LAL",
+       "trade_id": "072a3c3c-ed79-9a4a-abb8-418bb2a046d2",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "1.07",
+       "created_time": "2026-11-24T05:36:28.019715Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26NOV23UTALAL-LAL",
+       "trade_id": "072a3c3c-ed79-85ca-0baf-97ebed6ea85a",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1795240800, \"open_interest_fp\": \"888.34\", \"price\": {\"close_dollars\": \"0.8900\", \"high_dollars\": \"0.8900\", \"low_dollars\": \"0.8700\", \"mean_dollars\": \"0.8758\", \"open_dollars\": \"0.8700\", \"previous_dollars\": \"0.8600\"}, \"volume_fp\": \"100.45\", \"yes_ask\": {\"close_dollars\": \"0.8800\", \"high_dollars\": \"0.9000\", \"low_dollars\": \"0.8700\", \"open_dollars\": \"0.8700\"}, \"yes_bid\": {\"close_dollars\": \"0.8600\", \"high_dollars\": \"0.8600\", \"low_dollars\": \"0.8400\", \"open_dollars\": \"0.8400\"}}"
+    }
+   },
+   {
+    "kind": "settled_3w",
+    "ticker": "KXNBAGAME-26NOV09NOPGSW-NOP",
+    "title": "New Orleans wins",
+    "status": "finalized",
+    "open_time": "2026-11-06T01:35:59.697426Z",
+    "close_time": "2026-11-10T05:23:41Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-10T02:55:44.147928Z",
+     "last_trade": "2026-11-10T05:23:42.688844Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "1.87",
+       "created_time": "2026-11-10T05:23:42.688844Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26NOV09NOPGSW-NOP",
+       "trade_id": "0726cc17-2fd9-934b-6420-32d13142a8a6",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "187.03",
+       "created_time": "2026-11-10T05:23:21.264893Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26NOV09NOPGSW-NOP",
+       "trade_id": "0726cc16-67b9-8d8f-794c-a5b6a778774a",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "5.04",
+       "created_time": "2026-11-10T05:22:25.442224Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26NOV09NOPGSW-NOP",
+       "trade_id": "0726cc13-9ab9-8937-e15e-1a6a3da1959e",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 68,
+     "first": "{\"end_period_ts\": 1794031200, \"open_interest_fp\": \"266.02\", \"price\": {\"close_dollars\": \"0.3100\", \"high_dollars\": \"0.3100\", \"low_dollars\": \"0.2700\", \"mean_dollars\": \"0.3076\", \"open_dollars\": \"0.2700\", \"previous_dollars\": \"0.3100\"}, \"volume_fp\": \"62.00\", \"yes_ask\": {\"close_dollars\": \"0.2900\", \"high_dollars\": \"0.3100\", \"low_dollars\": \"0.2600\", \"open_dollars\": \"0.3000\"}, \"yes_bid\": {\"close_dollars\": \"0.2400\", \"high_dollars\": \"0.2500\", \"low_dollars\": \"0.2000\", \"open_dollars\": \"0.2300\"}}"
+    }
+   },
+   {
+    "kind": "settled_3w",
+    "ticker": "KXNBAGAME-26NOV09NOPGSW-GSW",
+    "title": "Golden State wins",
+    "status": "finalized",
+    "open_time": "2026-11-06T01:35:59.697426Z",
+    "close_time": "2026-11-10T05:23:41Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-11-10T03:11:11.924108Z",
+     "last_trade": "2026-11-10T05:24:09.12523Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "50.46",
+       "created_time": "2026-11-10T05:24:09.12523Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26NOV09NOPGSW-GSW",
+       "trade_id": "0726cc14-6b91-92d4-b419-64cbff54b7c1",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "53.57",
+       "created_time": "2026-11-10T05:24:06.495267Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26NOV09NOPGSW-GSW",
+       "trade_id": "0726cc14-baf1-bdd8-e0a6-653af45cd9b1",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "4.21",
+       "created_time": "2026-11-10T05:24:04.310598Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26NOV09NOPGSW-GSW",
+       "trade_id": "0726cc14-9db1-9590-ea47-43d326260d01",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 72,
+     "first": "{\"end_period_ts\": 1794031200, \"open_interest_fp\": \"344.27\", \"price\": {\"close_dollars\": \"0.7700\", \"high_dollars\": \"0.7700\", \"low_dollars\": \"0.7700\", \"mean_dollars\": \"0.7700\", \"open_dollars\": \"0.7700\", \"previous_dollars\": \"0.7800\"}, \"volume_fp\": \"5.11\", \"yes_ask\": {\"close_dollars\": \"0.7700\", \"high_dollars\": \"0.7800\", \"low_dollars\": \"0.7600\", \"open_dollars\": \"0.7700\"}, \"yes_bid\": {\"close_dollars\": \"0.7300\", \"high_dollars\": \"0.7600\", \"low_dollars\": \"0.7000\", \"open_dollars\": \"0.7000\"}}"
+    }
+   },
+   {
+    "kind": "settled_6w",
+    "ticker": "KXNBAGAME-26OCT16DENLAL-LAL",
+    "title": "Los Angeles L wins",
+    "status": "finalized",
+    "open_time": "2026-10-10T02:36:25.452654Z",
+    "close_time": "2026-10-17T05:03:21Z",
+    "volume": null,
+    "result": "no",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.0100",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-10-17T04:50:11.544498Z",
+     "last_trade": "2026-10-17T05:04:15.516634Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "467.59",
+       "created_time": "2026-10-17T05:04:15.516634Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26OCT16DENLAL-LAL",
+       "trade_id": "072468c6-bbd9-84cc-5c18-cb96c3b37a66",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "46.75",
+       "created_time": "2026-10-17T05:04:09.133583Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26OCT16DENLAL-LAL",
+       "trade_id": "072468c1-1d19-b4b4-2dfb-79fbc5adab1a",
+       "yes_price_dollars": "0.0100"
+      },
+      {
+       "count_fp": "935.19",
+       "created_time": "2026-10-17T05:04:03.305051Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.9900",
+       "taker_book_side": "bid",
+       "taker_outcome_side": "yes",
+       "taker_side": "yes",
+       "ticker": "KXNBAGAME-26OCT16DENLAL-LAL",
+       "trade_id": "072468c1-7f59-bcbc-4aa0-ac4bce1d81d6",
+       "yes_price_dollars": "0.0100"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 71,
+     "first": "{\"end_period_ts\": 1791957600, \"open_interest_fp\": \"231.54\", \"price\": {\"previous_dollars\": \"0.5500\"}, \"volume_fp\": \"0.00\", \"yes_ask\": {\"close_dollars\": \"0.5800\", \"high_dollars\": \"0.6300\", \"low_dollars\": \"0.5700\", \"open_dollars\": \"0.5900\"}, \"yes_bid\": {\"close_dollars\": \"0.5400\", \"high_dollars\": \"0.5600\", \"low_dollars\": \"0.4700\", \"open_dollars\": \"0.5500\"}}"
+    }
+   },
+   {
+    "kind": "settled_6w",
+    "ticker": "KXNBAGAME-26OCT16DENLAL-DEN",
+    "title": "Denver wins",
+    "status": "finalized",
+    "open_time": "2026-10-10T02:36:25.452654Z",
+    "close_time": "2026-10-17T05:03:21Z",
+    "volume": null,
+    "result": "yes",
+    "yes_bid_dollars": "0.0000",
+    "yes_ask_dollars": "1.0000",
+    "last_price_dollars": "0.9900",
+    "trades": {
+     "pages": 5,
+     "trades": 5000,
+     "status": 200,
+     "more_pages": true,
+     "first_trade": "2026-10-17T04:42:55.413429Z",
+     "last_trade": "2026-10-17T05:04:09.406709Z",
+     "trade_keys": [
+      "count_fp",
+      "created_time",
+      "is_block_trade",
+      "no_price_dollars",
+      "taker_book_side",
+      "taker_outcome_side",
+      "taker_side",
+      "ticker",
+      "trade_id",
+      "yes_price_dollars"
+     ],
+     "samples": [
+      {
+       "count_fp": "57.06",
+       "created_time": "2026-10-17T05:04:09.406709Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26OCT16DENLAL-DEN",
+       "trade_id": "072468c1-1d19-9c77-0bec-fcbb9aa014be",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "236.22",
+       "created_time": "2026-10-17T05:04:07.14347Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26OCT16DENLAL-DEN",
+       "trade_id": "072468c1-3cd9-a753-9bf0-e6f55ddc72a2",
+       "yes_price_dollars": "0.9900"
+      },
+      {
+       "count_fp": "61.56",
+       "created_time": "2026-10-17T05:04:06.814854Z",
+       "is_block_trade": false,
+       "no_price_dollars": "0.0100",
+       "taker_book_side": "ask",
+       "taker_outcome_side": "no",
+       "taker_side": "no",
+       "ticker": "KXNBAGAME-26OCT16DENLAL-DEN",
+       "trade_id": "072468c1-4c79-a11b-aa82-67e44e6a3eb2",
+       "yes_price_dollars": "0.9900"
+      }
+     ]
+    },
+    "candlesticks": {
+     "status": 200,
+     "candles": 71,
+     "first": "{\"end_period_ts\": 1791957600, \"open_interest_fp\": \"55.67\", \"price\": {\"previous_dollars\": \"0.4700\"}, \"volume_fp\": \"0.00\", \"yes_ask\": {\"close_dollars\": \"0.4700\", \"high_dollars\": \"0.4700\", \"low_dollars\": \"0.4600\", \"open_dollars\": \"0.4700\"}, \"yes_bid\": {\"close_dollars\": \"0.4300\", \"high_dollars\": \"0.4300\", \"low_dollars\": \"0.4200\", \"open_dollars\": \"0.4200\"}}"
+    }
+   }
+  ]
+ }
+}
