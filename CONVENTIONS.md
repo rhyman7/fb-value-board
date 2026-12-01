@@ -215,6 +215,17 @@ boards in detail; this file is the rules.
   college basketball and commits only `experiments/out/polymarket_us_discovery/`: what it posts
   (market types, prop kinds) and how far its price history reaches. Research for a record-only
   feed (football and basketball both); nothing feeds the boards.
+- The **Polymarket US log** Action (`polymarket-us-log.yml`, scheduled four a day plus hourly on
+  college Saturdays and NFL Sundays; Nov 30, 2026; `nflmodel/polymarketus.py`) records Polymarket
+  US prices for NFL, college football, NBA and college basketball from its own public API (no key,
+  no Odds API credits): full-game moneylines, spreads, totals, team totals and player prop rungs.
+  Each market is a Yes/No contract: `yes_ask` is the best ask, `no_ask` is 1 − best bid, before the
+  fee (`fee_coef`, 0.11 on Nov 30, 2026; fee = coef × p × (1 − p) a contract). Only changed rows
+  are kept, in `data/polymarket_us/<league>/<UTC date>.csv.gz`; it commits only that folder, in
+  its own concurrency group (`polymarket-us-log`, not `board-commits`). **Record only:** nothing on
+  the boards, ledger, alerts or grades reads it. Football and basketball both live here for now;
+  the comparison against DraftKings, FanDuel and Kalshi comes after about two weeks. Watch the
+  folder's size; if it grows too fast, drop college basketball's far-off games or snapshot less.
 - **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`).** The main market
   snapshot asks for them with the five board books (same region, no extra credits) and stores
   their rows, but `market.load()` leaves them out unless called with `all_books=True` (only
