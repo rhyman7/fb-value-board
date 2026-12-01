@@ -21,6 +21,8 @@ import urllib.request
 import numpy as np
 import pandas as pd
 
+from nflmodel import fetchguard
+
 from . import config as C
 
 PBP_COLS = ["game_id", "season", "week", "pos_team_id", "def_pos_team_id", "homeTeamId", "awayTeamId",
@@ -314,7 +316,13 @@ def load_all(refresh: bool = False, verbose: bool = True, last_season: int | Non
     gs, tgs, qbs = [], [], []
     for s in range(C.FIRST_SEASON, now + 1):
         try:
-            g, tg, qb = load_season(s, refresh=refresh and s == now, verbose=verbose)
+            if refresh and s == now:               # retried; stops the build if this season has loaded before (fetchguard.py)
+                had = all((C.CACHE / f"{k}_{s}.csv").exists() for k in ("games", "team_games", "qb_games", "play_extra", "drive_raw"))
+                g, tg, qb = fetchguard.guarded(lambda: load_season(s, refresh=True, verbose=verbose), "college game data", worked_before=had)
+            else:
+                g, tg, qb = load_season(s, refresh=False, verbose=verbose)
+        except fetchguard.BuildStop:
+            raise
         except Exception as exc:
             print(f"  could not load {s} ({exc}); skipping")
             continue

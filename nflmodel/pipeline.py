@@ -8,7 +8,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from . import archive, backtest, bestbets, bets, config as C, data, derivs, extra, injuries, ledger, market, matchup, model, overrides, players, players_data, sheet, slate, weather
+from . import archive, backtest, bestbets, bets, config as C, data, derivs, extra, fetchguard, injuries, ledger, market, matchup, model, overrides, players, players_data, sheet, slate, weather
 from .features_ext import PRODUCTION_METRICS, ExtRatingEngine
 
 
@@ -27,29 +27,16 @@ def _clean(o):
     return o
 
 
-class PlayerDataError(RuntimeError):
-    """This season's player data could not be downloaded: the build stops and the last board stays up."""
+PlayerDataError = fetchguard.BuildStop        # the name used before fetchguard.py (Dec 1, 2026)
+PLAYER_DATA_TRIES = fetchguard.TRIES
+PLAYER_DATA_WAIT = fetchguard.WAIT
 
 
-PLAYER_DATA_TRIES = 3
-PLAYER_DATA_WAIT = 60       # seconds between tries
-
-
-def fetch_player_data(load, tries: int = PLAYER_DATA_TRIES, wait: float = PLAYER_DATA_WAIT, sleep=time.sleep, say=print):
-    """Run `load` (the season's player downloads), trying again after a failure: `tries` in all,
-    `wait` seconds apart. Raises PlayerDataError if every try fails. Dec 1, 2026: a passing HTTP 500
-    on the player box scores let a build publish an empty Players table and game numbers without the
-    role inputs (margins up to 2.7 points off), so a failed download now stops the build (Ryan)."""
-    last = None
-    for i in range(1, tries + 1):
-        try:
-            return load()
-        except Exception as exc:  # noqa: BLE001
-            last = exc
-            say(f"  player data download failed, try {i} of {tries} ({exc})")
-            if i < tries:
-                sleep(wait)
-    raise PlayerDataError(f"player data could not be downloaded after {tries} tries ({last})") from last
+def fetch_player_data(load, tries: int | None = None, wait: float | None = None, sleep=None, say=print,
+                      worked_before: bool = True):
+    """The season's player downloads through fetchguard.guarded: retried, and a BuildStop if a source
+    that has loaded before this season still fails."""
+    return fetchguard.guarded(load, "player data", worked_before, tries, wait, sleep, say)
 
 
 def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) -> dict:
@@ -88,11 +75,12 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
     def load_players():
         return (players_data.load_player_games(refresh_current=refresh, verbose=verbose),
                 players.load_availability(refresh_current=refresh, verbose=verbose))
-    # A live build stops if this season's player data can't be downloaded (fetch_player_data): the
-    # game model's role inputs and the Players table both come from it. Offline runs keep going.
-    fetched = fetch_player_data(load_players) if refresh else None
+    # A live build stops if this season's player data can't be downloaded (fetchguard.py): the game
+    # model's role inputs and the Players table both come from it. Before the season's first box
+    # scores exist (no saved copy yet) the build carries on without players, as it always has.
+    had_players = (C.CACHE / f"player_games_{players_data.current_season()}.csv").exists()
     try:
-        (pg, pinfo), avail = fetched if fetched is not None else load_players()
+        (pg, pinfo), avail = fetch_player_data(load_players, worked_before=had_players) if refresh else load_players()
         rush = injuries.load_pass_rush(games, refresh_current=refresh, verbose=verbose)
         R = None
         try:                                      # the role signals for the game model (game_roles.py)
@@ -190,6 +178,8 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
             player_board["backtest"] = players.backtest_summary(pall, ptable, C.HOLDOUT_FROM)
         elif prev.get("players") and prev["players"].get("backtest"):
             player_board["backtest"] = prev["players"]["backtest"]
+    except fetchguard.BuildStop:
+        raise
     except Exception as exc:                      # the game board must not fail because of the player board
         print(f"  player projections skipped ({exc})")
         player_board = None

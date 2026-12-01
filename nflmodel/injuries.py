@@ -33,7 +33,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from . import config as C
+from . import config as C, fetchguard
 from .data import _download, current_season
 
 URL = "https://github.com/nflverse/nflverse-data/releases/download/{kind}/{kind}_{season}.parquet"
@@ -232,7 +232,12 @@ def load_injuries(sched: pd.DataFrame, refresh_current: bool = False, verbose: b
             try:
                 if season == now:
                     core: list = []
-                    df = _season(season, sched, extra_out=override_keys(overrides), core_log=core)
+
+                    def fresh():
+                        core.clear()
+                        return _season(season, sched, extra_out=override_keys(overrides), core_log=core)
+                    # retried; stops the build if this season's file has loaded before (fetchguard.py)
+                    df = fetchguard.guarded(fresh, "injury data", worked_before=path.exists()) if refresh_current else fresh()
                     cdf = pd.DataFrame(core, columns=CORE_COLS).sort_values(["game_id", "team", "share"], ascending=[True, True, False])
                     cdf.to_csv(C.CACHE / f"ol_core_{season}.csv", index=False)
                     n = int((cdf["reason"] == "override").sum())
@@ -242,6 +247,8 @@ def load_injuries(sched: pd.DataFrame, refresh_current: bool = False, verbose: b
                 else:
                     df = _season(season, sched)
                 df.round(4).to_csv(path, index=False)
+            except fetchguard.BuildStop:
+                raise
             except Exception as exc:
                 print(f"  no injury data for {season} ({exc})")
                 continue
@@ -371,9 +378,15 @@ def load_pass_rush(sched: pd.DataFrame, refresh_current: bool = False, verbose: 
             try:
                 if prev is None and season > FIRST and (C.CACHE / f"pass_rush_prod_{season - 1}.csv").exists():
                     prev = pd.read_csv(C.CACHE / f"pass_rush_prod_{season - 1}.csv")
-                df, prod = pass_rush_season(season, sched, prev)
+                if season == now and refresh_current:   # retried; stops the build if it has loaded before this season
+                    df, prod = fetchguard.guarded(lambda: pass_rush_season(season, sched, prev), "pass-rush data",
+                                                  worked_before=path.exists() and ppath.exists())
+                else:
+                    df, prod = pass_rush_season(season, sched, prev)
                 df.round(4).to_csv(path, index=False)
                 prod.to_csv(ppath, index=False)
+            except fetchguard.BuildStop:
+                raise
             except Exception as exc:
                 print(f"  no pass-rush data for {season} ({exc})")
                 prev = None
