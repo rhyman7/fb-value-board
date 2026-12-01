@@ -724,6 +724,36 @@ college Props page's model column and the college props log. Book-priced legs ar
 the college widths (`experiments/cfb_propdist_test.py --save`) carries it over. Recheck in January on the
 full 2026 season.
 
+## Same-game links refit (Dec 1, 2026): quarterback pairs pass, not applied yet
+
+`experiments/parlay_links_refit_test.py`; plan and results in the Project docs
+`claude/plan-parlay-links-refit-test-2026-12-01.md` and `claude/parlay-links-refit-results-2026-12-01.md`.
+Lead: the stored links (`meta.correlation.pairs`) put both quarterbacks' passing TDs at 0.55 where
+history says 0.11-0.19, and several pairs with a quarterback's rushing yards at 0.45-0.54. Cause:
+`fit_rhos` matches "both over" given each leg's chance, and the links were fitted against the
+tuning-season model's legs (a quarterback's 1+ passing TD: said 76.9%, happened 79.9%), while the
+page prices legs with the saved production model. A leg miss of a few points is absorbed into the link.
+
+Versions: A the same method rerun; B fitted against the production model's legs; C as B with each
+kind of leg centred on its hit rate first. Scored as the page prices (production legs, the version's
+link), "both over", candidate minus stored. Tuning 2013-18 leave one season out; holdout 2019-25.
+
+| Piece | Version | Tuning Brier | Tuning log loss | Holdout Brier | Holdout log loss | Verdict |
+|---|---|---|---|---|---|---|
+| Pairs with a QB's rushing yards or passing TDs (72 kinds) | B | −0.00013 ± 0.00014 | −0.00025 ± 0.00037 | −0.00058 ± 0.00013 | −0.00144 ± 0.00033 | **passes; provisional once applied** |
+| Every other pair (280 kinds) | none | A +0.00014, B +0.00009, C +0.00018 | all worse | not read | not read | not kept |
+
+Holdout, quarterback piece: said 31.4% → 29.9%, happened 29.5% (210,485 pairs); reliability
+0.00043 → 0.00004, resolution 0.01067 → 0.01085. 2026 to date, not judged: Brier −0.00099 ± 0.00041.
+Both quarterbacks' passing TDs (1+): stored said 66.6%, B 62.4%, happened 61.9% ± 1.2.
+Links: both QBs' passing TDs 0.55 → 0.11; a QB's passing TDs with his rushing yards 0.54 → 0.20; both
+QBs' rushing yards 0.46 → 0.19. 66 of the 72 fall by more than 0.05, none rises by that much.
+
+**Not applied:** the links in `data/prop_params.json` are unchanged until Ryan approves (it changes
+what the Parlays page shows). Known and left alone: opposing lead backs' rushing yards (stored −0.02;
+closing lines 2023-25 say both go over 19.6% where the stored link says 22.9%) sit in the piece that
+did not pass.
+
 ## Every-game floors on the boards (Nov 5, 2026): test rule, set before running
 
 Ryan's request: show each board player's every-game floor (the most yards he has reached in every
