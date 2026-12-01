@@ -62,3 +62,21 @@ def test_store(tmp_path):
     assert X.store([r], tmp_path) == 1
     import pandas as pd
     assert len(pd.read_csv(tmp_path / "kalshi" / "nfl" / "2026-12-06.csv.gz")) == 3
+
+
+def test_polymarket_parallel_matches_serial():
+    start = (NOW + dt.timedelta(hours=3)).isoformat().replace("+00:00", "Z")
+    mk = [{"slug": f"m{i}", "sportsMarketType": "football_team_full_game_spread", "title": f"t{i}", "line": i}
+          for i in range(12)]
+
+    def getter(path, params=None):
+        if path.startswith("/v2/leagues"):
+            return {"events": [{"id": 1, "startTime": start}]} if not (params or {}).get("offset") else {"events": []}
+        if path.startswith("/v1/events/"):
+            return {"event": {"slug": "g", "markets": mk}}
+        i = int(path.split("/")[3][1:])
+        return {"marketData": {"offers": [{"px": {"value": str(0.5 + i / 100)}, "qty": "100"}], "bids": []}}
+
+    a = X.polymarket("nfl", NOW, getter, workers=1)
+    b = X.polymarket("nfl", NOW, getter, workers=5)
+    assert a == b and len(a) == 12 and a[3]["yes_ask"] == 0.53

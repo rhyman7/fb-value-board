@@ -21,6 +21,7 @@ the boards, ledger, alerts or grades reads these files.
 """
 from __future__ import annotations
 
+import concurrent.futures as cf
 import datetime as dt
 import json
 import time
@@ -36,6 +37,7 @@ from . import polymarketus as PM
 
 DIR = C.DATA / "exchange_depth"
 WINDOW_HOURS = 24
+PM_WORKERS = 5          # parallel book requests: about 15-20 a second, under the public 20-25 limit
 BAND = (0.50, 0.95)
 AMOUNTS = (10, 20)
 GAME_LINE_TYPES = {
@@ -111,10 +113,10 @@ def pm_book_levels(book: dict):
     return yes, no
 
 
-def polymarket(league: str, now: dt.datetime, getter=PM.get) -> list[dict]:
+def polymarket(league: str, now: dt.datetime, getter=PM.get, workers: int = PM_WORKERS) -> list[dict]:
     stamp = now.strftime("%Y-%m-%d %H:%M")
     end = now + dt.timedelta(hours=WINDOW_HOURS)
-    rows = []
+    todo = []
     for e in PM.upcoming(league, now, getter):
         s = e.get("startTime") or e.get("startDate")
         if not s or dt.datetime.fromisoformat(s.replace("Z", "+00:00")) > end:
@@ -122,18 +124,23 @@ def polymarket(league: str, now: dt.datetime, getter=PM.get) -> list[dict]:
         try:
             ev = getter(f"/v1/events/{e['id']}").get("event") or {}
         except Exception as exc:
-            print(f"  depth polymarket {league} event {e.get('id')}: {exc}")
+            print(f"  depth polymarket {league} event {e.get('id')}: {exc}", flush=True)
             continue
-        for m in ev.get("markets") or []:
-            if not pm_in_scope(m):
-                continue
-            try:
-                yes, no = pm_book_levels(getter(f"/v1/markets/{m.get('slug')}/book"))
-            except Exception as exc:
-                print(f"  depth polymarket {m.get('slug')}: {exc}")
-                continue
-            rows.append(_row(stamp, "polymarket_us", league, ev.get("slug"), m.get("slug"),
-                             m.get("sportsMarketType"), m.get("title"), m.get("line"), yes, no))
+        todo += [(ev, m) for m in ev.get("markets") or [] if pm_in_scope(m)]
+
+    def one(item):
+        ev, m = item
+        try:
+            yes, no = pm_book_levels(getter(f"/v1/markets/{m.get('slug')}/book"))
+        except Exception as exc:
+            print(f"  depth polymarket {m.get('slug')}: {exc}", flush=True)
+            return None
+        return _row(stamp, "polymarket_us", league, ev.get("slug"), m.get("slug"),
+                    m.get("sportsMarketType"), m.get("title"), m.get("line"), yes, no)
+
+    with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        rows = [r for r in pool.map(one, todo) if r is not None]
+    print(f"  depth polymarket {league}: {len(todo)} markets in scope, {len(rows)} books", flush=True)
     return rows
 
 
@@ -204,7 +211,7 @@ def kalshi(league: str, now: dt.datetime, getter=kx_get) -> list[dict]:
             rows.append(_row(stamp, "kalshi", league, m.get("event_ticker"), m.get("ticker"), series,
                              m.get("title"), _f(m.get("floor_strike")), yes, no))
             kept += 1
-        print(f"  depth kalshi {league} {series}: {len(markets)} open, {kept} in the window")
+        print(f"  depth kalshi {league} {series}: {len(markets)} open, {kept} in the window", flush=True)
     return rows
 
 
@@ -239,9 +246,9 @@ def main(argv=None) -> int:
             try:
                 n = store(fn(lg, now))
                 ok = True
-                print(f"  depth {ex} {lg}: {n} rows")
+                print(f"  depth {ex} {lg}: {n} rows", flush=True)
             except Exception as exc:
-                print(f"  depth {ex} {lg}: failed ({exc})")
+                print(f"  depth {ex} {lg}: failed ({exc})", flush=True)
     return 0 if ok else 1
 
 
