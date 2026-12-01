@@ -61,6 +61,16 @@ boards in detail; this file is the rules.
   `game_id` is the ESPN id the CFB dashboard uses). If you change the Matchups view's print
   layout, its row links (`#matchups/<id>`) or the game ids, check the dashboards' packets
   still map every game; their Action logs print the counts.
+- **A failed player download stops the NFL board build (Dec 1, 2026; `pipeline.fetch_player_data`).**
+  A live build (`python run.py`, not `--offline`) tries this season's player box scores and
+  availability up to three times, a minute apart; if all three fail it raises `PlayerDataError`,
+  `run.py` exits non-zero, the **Update board** step fails and nothing is committed, so the last
+  board stays live and the Action shows red. Before this the build carried on: on Dec 1 a passing
+  HTTP 500 published an empty Players table and game numbers without the role inputs (model margins
+  up to 2.7 points off, published projections up to 0.5). Nothing retries the build itself; the next
+  one is whatever starts it next (the daily schedule, a game-day Market lines run, Kickoff, the QB
+  check, or by hand). Not covered: this season's injury and pass-rush downloads, which still fall
+  back with a "no ... data" line, and the college board's pipeline.
 - **What commits straight to `main`** (automated, not hand edits): the **Update board** and
   **Update college board** Actions (`.github/workflows/update.yml`, `update-cfb.yml`), which
   rebuild `docs/` and the committed files under `data/` (for the NFL board including the
