@@ -525,6 +525,47 @@ def closing_quotes(games: pd.DataFrame, league: str, kickoffs: dict, names: dict
     return {k: ({**v, "close_book": v.get("close_book", book)}) for k, v in out.items()}
 
 
+def _gid(x) -> str:
+    """A game id as text, whole-number ids without ".0" (the college ESPN ids)."""
+    try:
+        return str(int(float(x)))
+    except (TypeError, ValueError):
+        return str(x)
+
+
+def quotes_at(games: pd.DataFrame, league: str, when: dict, names: dict | None = None,
+              book: str = SHARP, root: Path = DIR) -> dict | None:
+    """{key: quote}: `book`'s last stored snapshot at or before each time. when: key ->
+    (game id, UTC Timestamp); the ledger uses it for Pinnacle's price at the moment each bet was
+    flagged (ledger.fill_discovery). Keys with no quote by then are left out. None when the
+    stored rows could not be read, so the caller logs nothing rather than "no quote"."""
+    if not when:
+        return {}
+    try:
+        rows = match_games(load(league, root, months=3), games, league, names)
+    except Exception as exc:
+        print(f"  quotes at flag time {league}: skipped ({exc})")
+        return None
+    if rows.empty:
+        return {}
+    rows = rows[rows["game_id"].notna() & (rows["book"] == book)].copy()
+    rows["gid"] = rows["game_id"].map(_gid)
+    rows["ts"] = pd.to_datetime(rows["snapshot"], utc=True)
+    by = {g: q for g, q in rows.groupby("gid")}
+    out = {}
+    for key, (gid, t) in when.items():
+        q = by.get(_gid(gid))
+        if q is None:
+            continue
+        before = q[q["ts"] <= pd.Timestamp(t)]
+        if before.empty:
+            continue
+        v = latest(before.assign(game_id=_gid(gid))).get(_gid(gid), {}).get(book)
+        if v:
+            out[key] = v
+    return out
+
+
 def _closing(games: pd.DataFrame, league: str, kickoffs: dict, names: dict | None, book: str, root: Path) -> dict:
     out: dict = {}
     try:

@@ -253,6 +253,59 @@ def _clv(r, close: dict | None, curve) -> dict:
             "close_prob": round(p / (1 - push), 4), "clv": round(float(O.expected_value(p, float(r.odds_net), push)), 4)}
 
 
+DISC_COLS = ["row_id", "at", "ref", "flag_prob", "disc"]
+DISC_MARKETS = ("Spread", "Total", "Moneyline")
+
+
+def discovery_path(path: Path) -> Path:
+    """The discovery log beside a ledger (ledger.csv -> ledger_discovery.csv)."""
+    return path.with_name(path.stem + "_discovery.csv")
+
+
+def discovery_needed(path: Path, results_path: Path) -> dict:
+    """{row_id: (data_id, flagged_at as a UTC Timestamp)} for the graded game-line rows with no
+    entry in the discovery log yet: the rows whose flag-time Pinnacle quote is still to be read."""
+    led, res = _read(path, COLS), _read(results_path, RES_COLS)
+    if led.empty or res.empty:
+        return {}
+    dp = discovery_path(path)
+    done = set(_read(dp, DISC_COLS)["row_id"]) if dp.exists() else set()
+    x = led[led["row_id"].isin(set(res.loc[res["result"].notna(), "row_id"])) & ~led["row_id"].isin(done)
+            & led["market"].isin(DISC_MARKETS)]
+    return {r.row_id: (str(r.data_id), pd.Timestamp(str(r.flagged_at), tz="UTC")) for r in x.itertuples(index=False)}
+
+
+def fill_discovery(path: Path, results_path: Path, flag: dict, close: dict, curve, now: dt.datetime | None = None) -> int:
+    """Append to the discovery log (ledger_discovery.csv, append-only) one entry per graded
+    game-line row not logged yet: how far Pinnacle's own no-vig chance for the bet, at the bet's
+    line and price, moved between the moment the board flagged it and kickoff ("Pinnacle moved
+    our way", Nov 30, 2026). `disc` is the CLV at Pinnacle's close minus the CLV at Pinnacle's
+    flag-time quote, both through the key-number curve (`_clv`); positive means Pinnacle came to
+    the bet. flag: row_id -> Pinnacle's quote at flag time (market.quotes_at); close: data_id ->
+    Pinnacle's own closing quote (market.closing_quotes with no fallback: DraftKings and FanDuel
+    are not a sharp reference). A row with no Pinnacle quote at either time is logged with ref
+    "none" and never looked at again. Returns the entries added."""
+    need = discovery_needed(path, results_path)
+    if not need or curve is None:
+        return 0
+    led = _read(path, COLS).set_index("row_id", drop=False)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    stamp = now.strftime("%Y-%m-%d %H:%M")
+    rows = []
+    for rid in need:
+        r = led.loc[rid]
+        fq, cq = flag.get(rid), close.get(str(r.data_id))
+        a = _clv(r, fq, curve) if fq else None
+        b = _clv(r, cq, curve) if cq else None
+        if a and b and a["clv"] is not None and b["clv"] is not None:
+            rows.append({"row_id": rid, "at": stamp, "ref": "pinnacle", "flag_prob": a["close_prob"], "disc": round(b["clv"] - a["clv"], 4)})
+        else:
+            rows.append({"row_id": rid, "at": stamp, "ref": "none", "flag_prob": None, "disc": None})
+    dp = discovery_path(path)
+    pd.DataFrame(rows, columns=DISC_COLS).to_csv(dp, mode="a", header=not dp.exists(), index=False)
+    return len(rows)
+
+
 SPORTSBOOKS = ("draftkings", "fanduel")        # the sportsbooks Ryan bets: props, teasers, parlays and boosts live here
 MY_BOOKS = SPORTSBOOKS + ("kalshi",)           # everywhere he bets game lines (Kalshi added Nov 26, 2026; priced after its
                                                # fee, `odds_net`). The kickoff alert and the Recommended list read this.
@@ -281,7 +334,17 @@ def _rec(x: pd.DataFrame) -> dict:
             "return": round(profit / staked, 4) if staked > 0 else None,
             "clv_n": int(len(clv)), "clv": round(float(clv["clv"].mean()), 4) if len(clv) else None,
             "clv_se": round(float(clv["clv"].std(ddof=1) / np.sqrt(len(clv))), 4) if len(clv) > 1 else None,
-            "beat_close": int((clv["clv"] > 0).sum()), "claimed_ev": round(float(x["ev"].mean()), 4) if len(x) else None}
+            "beat_close": int((clv["clv"] > 0).sum()), "claimed_ev": round(float(x["ev"].mean()), 4) if len(x) else None,
+            **_disc(g)}
+
+
+def _disc(g: pd.DataFrame) -> dict:
+    """Pinnacle moved our way (fill_discovery): the average move, its standard error and how many
+    moved toward the bet, over the graded rows Pinnacle quoted at both times."""
+    d = g[g["disc"].notna()]["disc"].astype(float) if "disc" in g else pd.Series(dtype=float)
+    return {"disc_n": int(len(d)), "disc": round(float(d.mean()), 4) if len(d) else None,
+            "disc_se": round(float(d.std(ddof=1) / np.sqrt(len(d))), 4) if len(d) > 1 else None,
+            "disc_toward": int((d > 0.0005).sum())}
 
 
 def summary(path: Path, results_path: Path) -> dict:
@@ -294,6 +357,9 @@ def summary(path: Path, results_path: Path) -> dict:
         return {"since": None, "rows": [], "all": empty, "kept": empty, "withdrawn": empty, "by_tier": {}, "by_market": {}, "by_week": []}
     res = _read(results_path, RES_COLS)
     x = led.merge(res.drop(columns=["graded_at"]), on="row_id", how="left")
+    dp = discovery_path(path)
+    disc = _read(dp, DISC_COLS) if dp.exists() else pd.DataFrame(columns=DISC_COLS)
+    x = x.merge(disc[["row_id", "disc"]].drop_duplicates("row_id"), on="row_id", how="left")
     x["tier"] = x["tier"].fillna("").replace("", "model")
     # on the sheet at kickoff: the last status change before kickoff (none: it never left)
     sp = status_path(path)

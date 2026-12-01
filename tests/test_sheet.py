@@ -162,6 +162,30 @@ def test_ledger_records_once_and_grades(tmp_path):
     assert LG.settle("Total", "under", 44.5, 3.0, 44.0) == ("W", 1.0)
 
 
+def test_ledger_discovery_logs_pinnacles_move(tmp_path):
+    """fill_discovery: one append-only entry per graded game-line row; Pinnacle moving toward the
+    bet between flag time and kickoff is positive, no flag-time quote is logged as "none", and the
+    summary carries the averages."""
+    g = _game_annotated()
+    kick = {"2026_08_BAL_BUF": pd.Timestamp("2026-11-01T18:00Z")}
+    path, res = tmp_path / "ledger.csv", tmp_path / "ledger_results.csv"
+    LG.record([g], 2026, kick, path, now=pd.Timestamp("2026-10-30T09:00Z").to_pydatetime())
+    q = lambda sp: {"spread_line": sp, "home_spread_odds": -110.0, "away_spread_odds": -110.0, "total_line": 54.0,
+                    "over_odds": -110.0, "under_odds": -110.0, "home_moneyline": -190.0, "away_moneyline": 160.0}
+    curve = lambda df: B.curves(df, _dist(), "line")
+    LG.grade(path, res, {"2026_08_BAL_BUF": (27.0, 20.0)}, {"2026_08_BAL_BUF": q(4.0)}, curve)
+    need = LG.discovery_needed(path, res)
+    assert "2026_08_BAL_BUF|Spread|home" in need and need["2026_08_BAL_BUF|Spread|home"][0] == "2026_08_BAL_BUF"
+    flag = {"2026_08_BAL_BUF|Spread|home": q(2.5)}                         # Pinnacle BUF -2.5 at flag time, -4 at the close
+    assert LG.fill_discovery(path, res, flag, {"2026_08_BAL_BUF": q(4.0)}, curve) == len(need)
+    assert LG.fill_discovery(path, res, flag, {"2026_08_BAL_BUF": q(4.0)}, curve) == 0   # never twice
+    d = pd.read_csv(LG.discovery_path(path)).set_index("row_id")
+    assert d.loc["2026_08_BAL_BUF|Spread|home", "ref"] == "pinnacle" and d.loc["2026_08_BAL_BUF|Spread|home", "disc"] > 0
+    assert (d.drop(index="2026_08_BAL_BUF|Spread|home")["ref"] == "none").all()
+    s = LG.summary(path, res)
+    assert s["all"]["disc_n"] == 1 and s["all"]["disc_toward"] == 1 and s["by_tier"]["opener"]["disc"] > 0
+
+
 def test_ledger_files_are_consistent():
     """The committed ledgers (both boards): one row per bet, results only for ledger rows."""
     for led, res in ((C.DATA / "ledger.csv", C.DATA / "ledger_results.csv"), (ROOT / "data" / "cfb" / "ledger.csv", ROOT / "data" / "cfb" / "ledger_results.csv")):
@@ -172,6 +196,10 @@ def test_ledger_files_are_consistent():
         if res.exists():
             r = LG._read(res, LG.RES_COLS)
             assert r["row_id"].is_unique and set(r["row_id"]) <= set(x["row_id"])
+        dp = LG.discovery_path(led)
+        if dp.exists():
+            d = LG._read(dp, LG.DISC_COLS)
+            assert d["row_id"].is_unique and set(d["row_id"]) <= set(x["row_id"]) and set(d["ref"]) <= {"pinnacle", "none"}
 
 
 def test_board_data_carries_the_sheet():

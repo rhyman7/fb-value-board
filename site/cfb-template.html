@@ -2918,7 +2918,8 @@ function diagChart(node, o) {
   const L = DATA.ledger;
   if (!L || !L.rows || !L.rows.length) { $("#live").hidden = true; return; }
   const a = L.all, tile = (label, value, sub) => H("div", { class: "tile" }, H("div", { class: "label", text: label }), H("div", { class: "value", text: value }), H("div", { class: "sub", text: sub }));
-  $("#live-note").textContent = `Every bet the sheet has flagged since ${L.since}, written down at the book, line and price it was first flagged at and never changed; graded on the result and on closing line value against Pinnacle's last quote before kickoff. CLV is the EV of the price taken at the closing no-vig chance: the one short-run proof that the bets had edge. ${a.n} flagged, ${a.graded} graded.`;
+  $("#live-note").textContent = `Every bet the sheet has flagged since ${L.since}, written down at the book, line and price it was first flagged at and never changed; graded on the result and on closing line value against Pinnacle's last quote before kickoff. CLV is the EV of the price taken at the closing no-vig chance: the one short-run proof that the bets had edge. ${a.n} flagged, ${a.graded} graded.` +
+    (a.disc_n ? ` Pinnacle moved our way: how far Pinnacle's own no-vig chance for the bet moved between the moment the board flagged it and kickoff, at the bet's line and price. Positive means the sharp book came to us (the model saw it first); near zero with positive CLV means the edge was a slow retail price; negative means Pinnacle was the slow one. Only bets Pinnacle quoted at both times (${a.disc_n} so far).` : "");
   $("#live-tiles").replaceChildren(
     tile("Record", a.graded ? `${a.w}-${a.l}${a.p ? "-" + a.p : ""}` : "—", a.graded ? pct(a.win_pct) + " on " + a.graded + " graded" : "No bet has been graded yet"),
     tile("Return, one unit a bet", a.graded ? spct(a.roi) : "—", a.graded ? snum(a.units, 1) + " units" : "Claimed EV " + spct(a.claimed_ev)),
@@ -2926,8 +2927,10 @@ function diagChart(node, o) {
     tile("Still on the sheet at kickoff", L.kept && L.kept.graded ? `${L.kept.w}-${L.kept.l}${L.kept.p ? "-" + L.kept.p : ""}` : (L.kept ? L.kept.n + " bets" : "—"),
       L.withdrawn ? (L.withdrawn.n ? `${L.withdrawn.n} withdrawn before kickoff` + (L.withdrawn.graded ? `: ${L.withdrawn.w}-${L.withdrawn.l}${L.withdrawn.p ? "-" + L.withdrawn.p : ""}, ${spct(L.withdrawn.roi)}` : "") : "None withdrawn yet") : "Tracked from Oct 31, 2026"),
     tile("Staked", a.staked > 0 ? "$" + comma(Math.round(a.staked * state.bankroll)) : "—", a.staked > 0 ? "at the bankroll above; profit " + spct(a.return) + " of stakes" : "No stake was sized"));
-  const recRow = (label, r) => [label, r.n, r.graded ? `${r.w}-${r.l}${r.p ? "-" + r.p : ""}` : "—", r.graded ? pct(r.win_pct) : "—", r.graded ? spct(r.roi) : "—", r.clv_n ? spct(r.clv) + " (" + r.beat_close + " of " + r.clv_n + ")" : "—", spct(r.claimed_ev)];
-  table($("#live-tiers"), [{ t: "Kind", l: 1 }, { t: "Flagged" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "CLV (beat close)" }, { t: "Claimed EV" }],
+  const recRow = (label, r) => [label, r.n, r.graded ? `${r.w}-${r.l}${r.p ? "-" + r.p : ""}` : "—", r.graded ? pct(r.win_pct) : "—", r.graded ? spct(r.roi) : "—", r.clv_n ? spct(r.clv) + " (" + r.beat_close + " of " + r.clv_n + ")" : "—", spct(r.claimed_ev),
+    ...(a.disc_n ? [r.disc_n ? spct(r.disc) + (r.disc_se != null ? " \u00b1 " + pct(r.disc_se) : "") + " (" + r.disc_toward + " of " + r.disc_n + ")" : "—"] : [])];
+  table($("#live-tiers"), [{ t: "Kind", l: 1 }, { t: "Flagged" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "CLV (beat close)" }, { t: "Claimed EV" },
+    ...(a.disc_n ? [{ t: "Pinnacle moved our way" }] : [])],
     [...["price", "opener", "wind", "model"].filter(t => L.by_tier[t]).map(t => recRow(TIER[t].h, L.by_tier[t])), ...Object.keys(L.by_market).map(m => recRow(m + "s", L.by_market[m])),
      ...(L.by_books ? [recRow("DraftKings, FanDuel + Kalshi (where you bet)", L.by_books.mine), recRow("Other books (BetMGM, consensus)", L.by_books.other)] : []),
      ...(L.kept ? [recRow("Still on the sheet at kickoff", L.kept), recRow("Withdrawn before kickoff", L.withdrawn)] : [])]);
