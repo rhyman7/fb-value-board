@@ -1,0 +1,434 @@
+{
+ "by": "claude",
+ "week_by": "claude",
+ "week_notes": [
+  "Side leans 6-8-2, total leans 6-10. On the merits: sides 5-7 (WAS_ARI lost and ATL_MIN won by chance; KC_BUF and NYG_IND pushed), totals 4-10 (the WAS_ARI over cashed on a garbage-time TD and ATL_MIN's on MIN's non-offensive TD). Season so far (weeks 6-12): sides 42-53-3, totals 44-53-1.",
+  "Average miss on the margin: model 9.31, market 8.03, so the market was better on sides for the fifth time in seven weeks. On totals the market was also better (10.81 against 12.26); over leans went 5-6, under leans 1-4.",
+  "Biggest real misses: NE_LAC (model a pick'em, NE by 25 with Herbert out and Uiagalelei's first start), CAR_TB (TB -3.5 lost by 21.5; Mayfield hurt, 2 missed kicks), CHI_DET under 56.5 (74 points). Again the model's raw number sat further from the market than the board's did in the side misses (NE_LAC, NYJ_MIA, WAS_ARI).",
+  "Weather mattered and the archive missed it: KC_BUF (gusts to 35 mph per AP, 23 points) and LV_CLE (pouring rain, 29 points) both have no wind or temperature on file, and the model leaned over in both. Both are prime-time games. NO_CIN and DEN_PIT, also in rain or wind, went well under the model's overs too.",
+  "Starting quarterbacks were wrong or unusual again: the archive had Drew Lock for SEA, but Sam Darnold played (AP); PIT, IND, LAC, PHI, MIA and ARI started backups. Josh Johnson (ARI) was a big miss for the second week running.",
+  "Players: 132 of 269 projections met (149 reached the typical number); 8 players left early. Best Matchups 12 of 22. No bets were staked; the leans are the model's opinions, not money."
+ ],
+ "games": {
+  "2026_12_GB_LA": {
+   "headline": "LA won 26-13 on the ground. The side lean (LA -2.5, model LA by 7.7) won on the merits; the over lean (model 49, line 43.5) lost with 39 points as GB ran 46 plays and scored nothing after halftime.",
+   "verdict": {
+    "spread": "W",
+    "total": "L"
+   },
+   "right": [
+    "LA -2.5 covered by 10.5. The model (LA by 7.7) missed by 5.3; the market missed by 10.5.",
+    "LA ran 75 plays to GB's 46 and scored on 6 of 10 drives (2 TDs, 4 FGs). GB had 3 turnovers and was shut out in the second half.",
+    "Blake Corum ran for 184 against 48 projected. LA's recap (therams.com) says the Rams ran 47 times."
+   ],
+   "wrong": [
+    "The over lost: 39 points against 43.5. LA settled for 4 field goals (2 TDs on 4 red-zone trips) and GB scored 1.3 points a drive. The model's 49 was 5.5 above the market, one of its bigger total gaps this week.",
+    "Matthew Stafford threw 23 times for 140 (projected 35 attempts, 249). The volume was missing, not the efficiency (6.1 a throw, CPOE +2): LA ran instead.",
+    "Colby Parkinson: -1 yards on 2 targets (25.5 projected) despite 83% of snaps. Tyler Higbee: 14 on 3 targets (30 projected) on 51% of snaps; therams.com says he left with a chest injury and Davis Allen with an ankle injury.",
+    "Matthew Golden: 39 on 5 targets (76 projected). His target share was 17% against his usual 28%; Jaylen McCollough broke up or picked 2 of his targets.",
+    "Kaleb Johnson: 8 carries for 13 (40 projected), 1.6 a carry. GB trailed by 9+ on a third of its plays."
+   ],
+   "chance": [
+    "GB lost its only fumble, LA recovered its own: about 3.2 points LA's way. With even bounces LA by 9.8, still a cover.",
+    "Rams S Kamren Kinchens was ejected for a hit on Christian Watson late in the first half, and Watson left with a concussion (therams.com; AP). Losing GB's deep threat may have helped keep the game low.",
+    "No garbage-time points. The cover was settled by LA's third-quarter TD (13-19)."
+   ],
+   "improve": [
+    "Possibility: Puka Nacua (usually 63% of snaps) did not play. ESPN reports a season-ending knee surgery and a 3-game suspension. Worth checking that the model's LA passing number had him out.",
+    "Possibility: both teams came off a bye; GB had lost 10-30 to MIN. Per the Nov 18 check, a miss doesn't carry into the next NFL game, so look for what changed: GB guard John Williams (100% of snaps) was out.",
+    "Candidate test: run-heavy favorites with a weak pass game and the model's over lean. LA's 4 field goals turned a big yardage edge into 26 points."
+   ],
+   "by": "claude"
+  },
+  "2026_12_CHI_DET": {
+   "headline": "CHI won 39-35 on a touchdown with 9 seconds left. Both leans lost on the merits: DET +1 lost by 4, and the under 56.5 went down to 74 points as both offenses scored about 3 points a drive.",
+   "verdict": {
+    "spread": "L",
+    "total": "L"
+   },
+   "right": [
+    "The model's total (53.9) was not the problem; nobody saw 74. The market missed by 17.5 and the model by 20.1.",
+    "Jahmyr Gibbs ran for 205 (83 projected) and Amon-Ra St. Brown had 146 (88 projected)."
+   ],
+   "wrong": [
+    "DET +1 (model DET by 2.5) lost by 4. CHI averaged 0.196 EPA a play and a 56% success rate; it scored 5 TDs on 12 drives.",
+    "The under lost by 17.5. DET scored 16 in the second quarter, the teams combined for 24 in the fourth, and the total went over at 8:30 of the fourth.",
+    "Colston Loveland had 5 yards on 1 target (50 projected), playing 9% of snaps (usually 89%). The Bears' recap (chicagobears.com) says he was carted off with a knee injury on CHI's second drive. That's an early exit, not a model miss.",
+    "Isaac TeSlaa: 0 yards on 1 target (28 projected), with a 3% target share against his usual 10%. He also had 0 the week before.",
+    "Luther Burden III: 44 on 7 targets (60 projected). The usage was there; 6.3 yards a target against 8.4 expected."
+   ],
+   "chance": [
+    "The cover came late: CHI's TD with 0:09 left turned 32-35 into 38-35.",
+    "The Bears' recap says DET's safety came from an illegal bat of a fumble in the end zone (Darnell Wright). The Lions' site (Twentyman) says Dan Campbell went for 4th-and-4 at the CHI 33, up 35-32 with 2:17 left, and failed. A field goal there makes it 38-32 and changes the ending.",
+    "Fumble bounces gave CHI about 1.6 points. With even bounces CHI by 5.6; the lean still loses."
+   ],
+   "improve": [
+    "Possibility: a division game on a 4-day week, indoors, with two top offenses. Short-week indoor division games may run higher than the line; a pre-set test could check.",
+    "Possibility: DET played without S Chuck Clark (99% of snaps); CHI was without CB Tyrique Stevenson (80%). Both secondaries were thin.",
+    "Possibility: Ben Johnson, CHI's coach, was DET's offensive coordinator through 2024. He knows DET's defense and its staff well."
+   ],
+   "by": "claude"
+  },
+  "2026_12_PHI_DAL": {
+   "headline": "PHI came back from 21 down and won 39-38 on a 59-yard field goal with 7 seconds left. The side lean (PHI +8.5) won; the under (49.5) lost with 77 points.",
+   "verdict": {
+    "spread": "W",
+    "total": "L"
+   },
+   "right": [
+    "PHI +8.5 won outright. The model (DAL by 7.3) was a little closer than the market (8.5).",
+    "Even without PHI's non-offensive TD the margin would have been DAL by 6.7: a cover on the merits."
+   ],
+   "wrong": [
+    "The under lost by 27.5. DAL scored 28 in the first half and 6 TDs on 13 drives; PHI scored 22 in the fourth quarter. The total went over at 13:53 of the fourth.",
+    "Saquon Barkley had 5 carries for 7 (70 projected) on 17% of snaps. The Inquirer reports a stinger; he did not come back. An early exit, not a usage read.",
+    "Dallas Goedert: 9 yards on 2 targets (37 projected) on 15% of snaps; the Inquirer says he was ruled out in the first half (shoulder).",
+    "Darius Cooper had 14 on 2 targets (29.5 projected) with a 7% share against his usual 13%, while DeVonta Smith took 200 yards."
+   ],
+   "chance": [
+    "PHI's non-offensive TD and DAL's short missed field goal together were worth about 7.7 points PHI's way. They added 7 points to the total, which was over anyway.",
+    "PHI's recap (philadelphiaeagles.com) says PHI failed two 2-point tries and won on Jake Elliott's 59-yarder at 0:07. The cover was not in doubt by then (it was settled at 30-38 with 9:17 left)."
+   ],
+   "improve": [
+    "Possibility: Joe Milton III threw for 331 against 196 projected in his third start. ESPN says he started because Jalen Hurts has blood clots, and he was signed off DAL's practice squad in October. A former-team quarterback facing a defense that practised against him.",
+    "Possibility: Cooper DeJean (100% of snaps) left on the first drive with a concussion (Inquirer). PHI's pass defense without him gave up 28 first-half points.",
+    "Candidate test: projections for a quarterback with fewer than 3 starts lean on very little; check whether the model's backup-QB projections run low across the season."
+   ],
+   "by": "claude"
+  },
+  "2026_12_KC_BUF": {
+   "headline": "BUF won 13-10 on a 57-yard field goal at the gun, in rain and gusting wind. The side lean (BUF -3) pushed; the over lean (model 49.4, line 46) lost badly with 23 points.",
+   "verdict": {
+    "spread": "push",
+    "total": "L"
+   },
+   "right": [
+    "The market's 3 was exact. The model's BUF by 6.2 missed by 3.2."
+   ],
+   "wrong": [
+    "The over lost by 23. KC punted 7 times on 10 drives (1 point a drive); BUF punted 5 times with 2 turnovers (1.18 a drive). BUF had zero explosive plays.",
+    "Josh Allen threw for 81 on 21 attempts (218 projected): 3.9 a throw, CPOE -19.5, 2 interceptions. AP and buffalobills.com report rain, 34°F and gusts to 35 mph.",
+    "Every receiver in the game fell short: Xavier Worthy 0 (40 projected), Keon Coleman 0 (31), DJ Moore 15 on 6 targets (47), Dalton Kincaid 13 (37; Questionable with a thumb), Rashee Rice 19 (45), Josh Downs 13 (32). Patrick Mahomes threw for 174 (237).",
+    "No one trailed by 9+ at any point, so game script doesn't explain it. The weather does."
+   ],
+   "chance": [
+    "KC's fumble luck: about 4.9 points of bounces went BUF's way. With even bounces BUF by 7.9.",
+    "AP says Harrison Butker missed a go-ahead 46-yarder with about 6 minutes left, and BUF won on Tyler Bass's 57-yarder with 4 seconds left. A one-kick game either way."
+   ],
+   "improve": [
+    "Candidate data fix: the archive has no wind or temperature for this outdoor game (wind and temp both empty), while other outdoor games that week have a forecast. If the model saw no wind, it could not lean under. Check why the forecast is missing for this game (and LV_CLE, also prime time).",
+    "Possibility: a Thanksgiving night game on 4 days' rest for both teams.",
+    "Props check: in a game with gusts this high, every receiver projection went short. A wind cut-off on receiving props could be tested under the pre-set rule."
+   ],
+   "by": "claude"
+  },
+  "2026_12_DEN_PIT": {
+   "headline": "PIT won 27-5 with Mason Rudolph at quarterback. The side lean (PIT +4.5) won easily; two non-offensive PIT touchdowns inflated the margin, but the cover held without them. The over (37) lost with 32.",
+   "verdict": {
+    "spread": "W",
+    "total": "L"
+   },
+   "right": [
+    "PIT +4.5 won by 26.5. Even without PIT's 2 non-offensive TDs (12.5 points by the ledger) the margin would have been PIT by 9.5: a cover on the merits.",
+    "PIT's defense held DEN to -0.329 EPA a play and 1 explosive play. Daylen Everette (1 INT, 3 passes defended) and Jalen Ramsey (1 INT, 2) led it."
+   ],
+   "wrong": [
+    "The over lost: 32 against 37. DEN scored 5 points on 13 drives (0.38 a drive) and nothing after halftime; PIT scored 3 in the second half. 14 of the 32 points came from non-offensive scores, so the offense-only total was 18.",
+    "Courtland Sutton: 4 yards on 8 targets (33 projected), 0.5 a target. Everette broke up or picked 2, Dean and Ramsey 1 each. He also had 0 the week before.",
+    "Evan Engram had 0 on 2 targets (27 projected) despite 54% of snaps; DEN trailed by 9+ on 87% of its plays, so the passing volume was there for others but not him.",
+    "Jonah Coleman: 15 carries for 26 (53 projected), 1.7 a carry. He did catch passes for 46."
+   ],
+   "chance": [
+    "PIT scored 2 non-offensive TDs (14 points). They moved the margin but did not flip the cover; they kept the total from going even lower.",
+    "WTAE and NFL.com report rain; the archive had a 12.8 mph forecast wind with gusts to 29."
+   ],
+   "improve": [
+    "Possibility: Aaron Rodgers (usually 92% of snaps) did not play. Sky Sports and CBS report he was benched for Rudolph and then released after public comments about Mike McCarthy. A locker room that just lost its starter may rally, or not; one game is no evidence.",
+    "Possibility: DEN came in 4-0 against the spread and lost by 26.5. Per the Nov 18 check, a run of covers doesn't carry; look for what changed (DEN was without S Taylor Rapp).",
+    "Candidate test: the model leaned over in a windy forecast game with a backup QB on one side. Worth checking whether the 'under_angle' wind flag (set here) is used enough in the model's total."
+   ],
+   "by": "claude"
+  },
+  "2026_12_NYG_IND": {
+   "headline": "NYG won 34-30 on a touchdown with 7 minutes left. The side lean (IND +4) pushed exactly; the over lean (model 42.3, line 42) won easily with 64 points.",
+   "verdict": {
+    "spread": "push",
+    "total": "W"
+   },
+   "right": [
+    "The over won by 22. It was over by halftime (43 points); both teams scored on about 2.5 points a drive.",
+    "Jonathan Taylor ran for 133 (68 projected) and caught 46 (21). Malachi Fields had 140 (43 projected)."
+   ],
+   "wrong": [
+    "The side lean pushed on NYG's extra point at 6:48 of the fourth (34-30). Without NYG's non-offensive TD (6.3 points) the margin would have been IND by 2.3, so the lean would have won.",
+    "J.J. McCarthy ran once for 1 yard (22 projected). Darnell Mooney had -2 on 1 target (23 projected; share 5% against 11%). Isaiah Likely had 30 on 2 targets (48 projected; share 9% against his usual 25%), while Fields took the volume."
+   ],
+   "chance": [
+    "NYG's non-offensive TD swung about 6.3 points; it turned a likely IND cover into a push.",
+    "The total was over before halftime; no garbage time."
+   ],
+   "improve": [
+    "Possibility: Anthony Richardson made his first start in about two years after IND waived Daniel Jones (giants.com; AP). He played 100% of snaps against his usual 14%.",
+    "Possibility: NYG was short at corner (Andru Phillips and Greg Newsome out; Nic Jones played 70% against his usual 11%). AP also reports CB Colton Hood left in the second half. IND's 30 points fit that.",
+    "Possibility: IND had 10 days' rest after its 3-26 loss to HOU; NYG had 7. A rested team off a bad game; per the Nov 18 check that's no signal on its own."
+   ],
+   "by": "claude"
+  },
+  "2026_12_BAL_HOU": {
+   "headline": "HOU won 26-23 in overtime after BAL's 41-yard winning try was blocked with 16 seconds left. Both leans lost: HOU -6.5 won by only 3, and the under (47.5) went over only in overtime.",
+   "verdict": {
+    "spread": "L",
+    "total": "L"
+   },
+   "right": [
+    "The model's total (44.7) was right for regulation: 46 points through four quarters, under 47.5. The overtime field goal took it to 49."
+   ],
+   "wrong": [
+    "HOU -6.5 lost by 3.5. BAL led 20-6 early in the third and 23-13 in the fourth; HOU kicked 4 field goals on 3 red-zone trips with 1 TD.",
+    "The board's number (6.8) and the market (6.5) were closer than the model (8.3). BAL's pass rush had 8 sacks of C.J. Stroud (NFL.com): Ethan Burke and Mike Green 2.5 each, Trey Hendrickson 1.",
+    "Xavier Hutchinson: 11 on 3 targets (40 projected; share 8% against 17%). Woody Marks: 7 carries for 13 (36 projected) on 44% of snaps (usually 70%). David Montgomery: 13 carries for 35 (54 projected), 2.7 a carry; he was Limited in practice.",
+    "Rashod Bateman: 0 on 1 target (36 projected), with a 5% share against his usual 13%, while Zay Flowers had 110."
+   ],
+   "chance": [
+    "The total was decided in overtime by Ka'imi Fairbairn's 57-yarder (baltimoreravens.com, NFL.com). In regulation the under would have won. A made BAL kick at 0:16 would also have ended at 49, though.",
+    "No fumble luck or non-offensive scores. Both teams missed a short field goal."
+   ],
+   "improve": [
+    "Possibility: HOU played without DE Will Anderson (74% of snaps) and C Keylan Rutledge; Wyatt Teller played 64% against his usual 3%. An offensive line in flux fits 8 sacks allowed.",
+    "Possibility: Jacoby Brissett started for BAL; no recap we read said why. Worth a data check that the model had the right BAL starter.",
+    "Possibility: HOU came off a 26-3 win on 10 days' rest. Per the Nov 18 check, that doesn't carry."
+   ],
+   "by": "claude"
+  },
+  "2026_12_NO_CIN": {
+   "headline": "CIN won 19-9 in steady rain. The side lean (CIN -9.5) won by half a point; the over lean (model 50.6, line 47.5) lost badly with 28 points.",
+   "verdict": {
+    "spread": "W",
+    "total": "L"
+   },
+   "right": [
+    "CIN -9.5 covered on the merits: no fumble luck, no non-offensive scores. NO's late TD at 0:50 cut it to 10 but did not take the cover.",
+    "The model (CIN by 10.7) and market (9.5) were both close on the margin."
+   ],
+   "wrong": [
+    "The over lost by 19.5. NO turned it over on downs 4 times in 9 drives (0 for 4 on fourth down per AP) and scored 1 point a drive; CIN ran only 57 plays.",
+    "Joe Burrow threw 19 times for 141 (36 attempts, 297 projected). Efficiency was fine (7.4 a throw, CPOE +4.5); CIN led by 9+ on 26% of its plays and threw little in the rain.",
+    "Ja'Marr Chase: 15 yards on 5 targets (86 projected); AP says he had one catch. Chase Brown: 27 rushing (62) and 3 receiving (33). Mike Gesicki: 11 (28) on 31% of snaps (usually 51%)."
+   ],
+   "chance": [
+    "Very little. Even bounces, no non-offensive scores. AP reports steady rain.",
+    "USA Today reports Tyler Shough hurt his right shoulder in the third quarter; Spencer Rattler played half a drive and Shough returned."
+   ],
+   "improve": [
+    "Possibility: Tee Higgins (81% of snaps) was out with a hamstring and RG Cody Risner with a knee (AP). With Higgins out NO could focus on Chase.",
+    "Candidate data check: the archive's forecast for this game was 7.4 mph wind with gusts to 23, and no rain. Rain isn't an input; a pre-set test could check whether forecast precipitation adds anything to the total.",
+    "Props check: Burrow and Chase both fell far short in a game CIN led. A lead-and-weather adjustment to pass volume could be tested."
+   ],
+   "by": "claude"
+  },
+  "2026_12_NYJ_MIA": {
+   "headline": "NYJ won 23-12 at MIA. The side lean (MIA +6.5, model NYJ by 2.2) lost on the merits; the over lean (40, by 0.1) lost with 35 points.",
+   "verdict": {
+    "spread": "L",
+    "total": "L"
+   },
+   "right": [
+    "The over was a coin flip and finished 5 short. Kyle McCord threw for 218 (154 projected) in a game MIA trailed most of the way."
+   ],
+   "wrong": [
+    "MIA +6.5 lost by 4.5. NYJ led 17-3 at halftime and the cover was settled from the second quarter. MIA averaged -0.26 EPA a play and scored 0.92 points a drive, with 2 interceptions.",
+    "The model (NYJ by 2.2) missed by 8.8; the market (6.5) by 4.5. The board (5.8) sat near the market.",
+    "Breece Hall: 11 carries for 23 (53 projected) on 35% of snaps (usually 53%); NYJ led by 9+ on 58% of its plays yet didn't lean on him.",
+    "Malik Washington had 13 on 2 targets (37 projected) on 7% of snaps; UPI says he left in the first quarter with a knee injury. An early exit."
+   ],
+   "chance": [
+    "MIA's only TD came at 1:49 of the fourth, down 17: 6 garbage-time points. They didn't change either result.",
+    "NYJ lost its only fumble; about 1.6 points of luck went MIA's way, so MIA was luckier than the margin shows."
+   ],
+   "improve": [
+    "Possibility: McCord started because Malik Willis is on IR (afceast.co). MIA also lost RT Austin Jackson in the game (UPI) and played Chukwuebuka Godrick at tackle for 64% (usually 0%).",
+    "Possibility: Minkah Fitzpatrick (1 INT, 2 passes defended) and K Jason Sanders faced their former team.",
+    "Candidate test: the model's lean on the home underdog with a backup QB lost again (as in week 11). Check the season record of model leans on teams starting a backup quarterback."
+   ],
+   "by": "claude"
+  },
+  "2026_12_TEN_JAX": {
+   "headline": "JAX won 37-20. The side lean (JAX -13.5) won on the merits; the under lean (47.5, model 46.3) lost with 57 points as JAX scored 21 in the second quarter.",
+   "verdict": {
+    "spread": "W",
+    "total": "L"
+   },
+   "right": [
+    "JAX -13.5 covered by 3.5 with JAX scoring on 7 of 10 drives (3.7 a drive, 4 TDs in 5 red-zone trips).",
+    "The model (JAX by 14.5) was closer than the market by a point."
+   ],
+   "wrong": [
+    "The under lost by 9.5. JAX had 28 by halftime; the total went over at 7:56 of the third. TEN scored 2 points a drive while going 1 for 5 on fourth down.",
+    "Brian Thomas Jr.: 7 yards on 2 targets (30 projected), share 7% against 11%. JAX led by 9+ on 59% of its plays and spread it around (Josh Cameron 58, Brenton Strange 58)."
+   ],
+   "chance": [
+    "TEN missed a short field goal (about 1.4 points). No fumble luck or non-offensive scores.",
+    "The cover was settled late by JAX's field goal at 7:31 of the fourth (20-34). AP says Robert Saleh went for 4th-and-1 from his own 20, down 31-20 with 10+ minutes left, and failed; that set up the field goal."
+   ],
+   "improve": [
+    "Possibility: TEN played without CB Cordale Flott (85% of snaps); Marcus Harris (83%, usually 22%) and Micah Robinson (54%, usually 12%) filled in. JAX's 37 fits a thin secondary.",
+    "Possibility: JAX lost LT Walker Little, TE Brenton Strange and T Wyatt Milum during the game (AP/jaguars.com), and still scored 37.",
+    "Possibility: Calvin Ridley faced his former team."
+   ],
+   "by": "claude"
+  },
+  "2026_12_NE_LAC": {
+   "headline": "NE won 35-10 with Tommy DeVito against LAC's DJ Uiagalelei, in his first start. The side lean (LAC +3.5, model a pick'em) was one of the week's biggest misses; the over (36.5) won with 45.",
+   "verdict": {
+    "spread": "L",
+    "total": "W"
+   },
+   "right": [
+    "The over won by 8.5. It was over at 5:34 of the third (28-10), before NE's 7 garbage-time points.",
+    "NE was 5 for 5 in the red zone. Rhamondre Stevenson ran for 109 (42 projected) and Eli Raridon caught 69 (25)."
+   ],
+   "wrong": [
+    "LAC +3.5 lost by 21.5. The model (pick'em) missed by 24.9; the market by 21.5. LAC scored 0.83 points a drive with 3 turnovers (2 lost fumbles).",
+    "The cover was settled early: NE led 14-7 at 12:37 of the second quarter and never looked back.",
+    "Corey Kiner had 7 carries for 28 (57 projected) as Stevenson took the work. DeMario Douglas 18 (40 projected). Kyle Williams 0 on 1 target (22); Cam Hart broke up 2 passes his way."
+   ],
+   "chance": [
+    "LAC lost 2 fumbles; about 3.2 points of bounces went NE's way. The margin without them is NE by 21.8.",
+    "NE's last TD (34-10 at the start of the fourth) counted as garbage time; it didn't change the over or the cover."
+   ],
+   "improve": [
+    "Possibility: Justin Herbert sat in concussion protocol, his first missed game (AP/ESPN; the archive listed Uiagalelei). Jake Browning, projected for 196 yards, didn't play.",
+    "Possibility: Drake Maye was out with a fractured fibula (Boston Globe). NE was 0-5 against the spread before this and came off a bye.",
+    "Candidate test: both teams on backup quarterbacks, and the model leaned the side whose quarterback was making a first career start. Check the model's quarterback value for first starts."
+   ],
+   "by": "claude"
+  },
+  "2026_12_SEA_SF": {
+   "headline": "SF won 20-17 after trailing 17-3 at halftime. The side lean (SEA -1, model SEA by 4.2) lost; the under lean (41) won with 37.",
+   "verdict": {
+    "spread": "L",
+    "total": "W"
+   },
+   "right": [
+    "The under won by 4. SEA scored 0 after halftime; SF scored 1.67 points a drive.",
+    "Jaxon Smith-Njigba had 138 (95 projected)."
+   ],
+   "wrong": [
+    "SEA -1 lost by 3. SF outscored SEA 17-0 in the second half and tied it at 12:06 of the fourth. SF had 9 sacks (AP): Osa Odighizuwa 2.5, Nick Bosa 2, DeForest Buckner 1.5.",
+    "The archive listed Drew Lock as SEA's starter; AP says Sam Darnold played the whole game. Lock (212 projected) shows as did-not-play. The model's SEA number was built on the wrong quarterback.",
+    "Rashid Shaheed: 0 on 1 target (25 projected) despite 69% of snaps (usually 42%); share 4%. Keenan Allen 13 (32); Kaelon Black 3 carries for 6 (33) on 16% of snaps (usually 36%)."
+   ],
+   "chance": [
+    "Fumble bounces gave SF about 1.6 points; with even bounces SF by 1.4, still a loss for the lean.",
+    "No non-offensive scores. The cover was settled late, by SF's extra point at 11:59 of the fourth to tie, then a field goal at 3:08."
+   ],
+   "improve": [
+    "Candidate data fix: the starting quarterback in the archive was wrong for SEA (Lock listed, Darnold played). Check how the starter was set for this game and whether the QB starter check ran.",
+    "Possibility: SEA RT Abraham Lucas (74% of snaps) was out; that fits SF's 9 sacks.",
+    "Possibility: Mac Jones started for SF because Brock Purdy has an ankle injury (AP). Sam Darnold faced a former team."
+   ],
+   "by": "claude"
+  },
+  "2026_12_WAS_ARI": {
+   "headline": "WAS won 27-17 as ARI's Josh Johnson threw 3 interceptions and was replaced. The side lean (ARI +6.5) lost, partly by chance; the over (41.5) won only on ARI's late garbage-time touchdown.",
+   "verdict": {
+    "spread": "chance",
+    "total": "chance"
+   },
+   "right": [
+    "The over came in at 44, but only through ARI's TD with 1:53 left, down 27-10. The model's 48.5 was 7 above the market and missed by 4.5; the market missed by 2.5."
+   ],
+   "wrong": [
+    "ARI +6.5 lost by 3.5. ARI turned it over 5 times on 13 drives (4 INTs, 2 lost fumbles across its QBs).",
+    "Josh Johnson: 66 yards on 16 attempts (222 projected), 3 INTs, CPOE -25.9. He left with 57% of his team's passes thrown; Arizona Sports reports he was benched for Kedon Slovis, ARI's fifth quarterback this season.",
+    "Jayden Daniels threw for 160 (236 projected) and Jacory Croskey-Merritt ran 12 times for 14 (44). WAS didn't need much: it led 24-7 after two TDs 3 seconds apart in the fourth."
+   ],
+   "chance": [
+    "WAS's non-offensive TD (7:26 of the fourth) and the fumble bounces were worth about 6.5 points; with them removed WAS by 3.5, and ARI +6.5 would have won. That's why the side verdict is chance.",
+    "ARI's 9 garbage-time points decided the over."
+   ],
+   "improve": [
+    "Possibility: ARI's first game after DC Nick Rallis was fired (AP/ESPN), with Teryl Austin interim.",
+    "Possibility: Josh Johnson, on his second start and a former WAS player, was the model's weak spot for the second week running (week 11 at KC too). The model's quarterback value for him looks too high.",
+    "Candidate test: model total leans 5+ points over the market. GB_LA (5.5) lost, this one won only on garbage time. Check their season record."
+   ],
+   "by": "claude"
+  },
+  "2026_12_LV_CLE": {
+   "headline": "LV won 16-13 at CLE in pouring rain. Both leans lost on the merits: CLE -6 lost outright, and the over (model 41.5, line 37) finished at 29.",
+   "verdict": {
+    "spread": "L",
+    "total": "L"
+   },
+   "right": [
+    "Jerry Jeudy had 70 (30 projected); Michael Mayer 73 (31) and Ashton Jeanty 66 receiving (31) for LV."
+   ],
+   "wrong": [
+    "CLE -6 lost by 3 outright. CLE scored 1.18 points a drive and nothing after 4:01 of the third; LV kicked 3 field goals.",
+    "The over lost by 8. Both teams punted 6 times; LV was 0 for 1 in the red zone and kicked twice in the second half. raiders.com and AP report pouring rain.",
+    "Jack Bech: 3 on 1 target (33 projected; 88 the week before). Tre Tucker: 24 on 2 targets (42; share 14%). LV ran the ball and threw to Mayer and Jeanty instead.",
+    "Quinshon Judkins: 12 carries for 42 (65 projected), and Jeanty 15 for 42 (67): a hard day to run on both sides."
+   ],
+   "chance": [
+    "About 1.6 points of fumble luck. AP says CLE fumbled twice on kickoff returns.",
+    "AP reports Deshaun Watson hurt his knee with 1:15 left and Shedeur Sanders threw the final fourth-down incompletion. Too late to change the result."
+   ],
+   "improve": [
+    "Candidate data fix: like KC_BUF, the archive has no wind or temperature for this outdoor prime-time game, while the recap says pouring rain. Both missing forecasts are night games; check whether the forecast is fetched too early or not at all for late kickoffs.",
+    "Possibility: Brock Bowers was inactive for the second straight week (raiders.com); CLE came off a bye.",
+    "Possibility: Chris Williams (1 sack, 1 TFL) faced the team he played for earlier this season."
+   ],
+   "by": "claude"
+  },
+  "2026_12_CAR_TB": {
+   "headline": "CAR won 38-20 at TB on Monday night. The side lean (TB -3.5) lost by 21.5, one of the week's biggest misses; the over (43.5) won with 58.",
+   "verdict": {
+    "spread": "L",
+    "total": "W"
+   },
+   "right": [
+    "The over won by 14.5 and was over at 4:00 of the third. Baker Mayfield threw for 323 (172 projected) and Bucky Irving ran for 144 (69)."
+   ],
+   "wrong": [
+    "TB -3.5 lost by 21.5. CAR scored TDs on 5 of 10 drives (3.8 a drive, 5 of 6 red-zone trips) at 0.353 EPA a play. Chuba Hubbard ran for 198 (60 projected) and Jalen Coker had 162 (47).",
+    "TB's 2 missed field goals and 2 turnovers cost it; AP says Chase McLaughlin missed from 50 and hit the post from 46 after a 22-for-22 start.",
+    "Kenny Gainwell had 0 carries (5.6 projected) as Irving took the work. Darren Waller 14 (32) and Tommy Tremble 5 (20), both Limited in practice."
+   ],
+   "chance": [
+    "The ledger counts neither miss as short (both 45+ yards). No fumble luck, no non-offensive scores. A real loss.",
+    "AP says Mayfield played on an injured foot and a recovering thumb and was sacked 6 times (Tershawn Wharton 2)."
+   ],
+   "improve": [
+    "Possibility: TB's last two games were losses against the spread (DET by 6.5 here). Per the Nov 18 check, misses don't carry; look at what changed: Mayfield's health.",
+    "Possibility: a division game; CAR's Tyrel Dodson (1 sack, 1 INT) and Zakee Wheatley (1 INT, 1 forced fumble) made the plays.",
+    "Possibility: A'Shawn Robinson and Christian Rozeboom faced their former team."
+   ],
+   "by": "claude"
+  },
+  "2026_12_ATL_MIN": {
+   "headline": "MIN won 28-14. Both leans won (MIN -6.5 and over 41.5), but both depended on MIN's non-offensive touchdown and Michael Penix Jr.'s fourth-quarter turnovers.",
+   "verdict": {
+    "spread": "chance",
+    "total": "chance"
+   },
+   "right": [
+    "MIN -6.5 won by 7.5 and the over won by half a point (42). The model (MIN by 6.6) and market agreed; neither lean was a real call.",
+    "Bijan Robinson ran for 151 (89 projected) and Drake London had 108 (63)."
+   ],
+   "wrong": [
+    "It was 14-14 after three quarters. ATL turned it over 4 times (3 INTs, 1 lost fumble); AP says Penix had 3 turnovers in the fourth, including a backward pass MIN recovered.",
+    "Kyle Pitts: 19 on 5 targets (37 projected), with the usage there (24% share, 84% of snaps). Yards per target fell to 3.8."
+   ],
+   "chance": [
+    "MIN's non-offensive TD and fumble luck were worth about 7.9 points. Without them MIN by 6.1, short of 6.5: both the cover and the over came from it.",
+    "MIN's two TDs 85 seconds apart in the fourth decided it; no garbage time."
+   ],
+   "improve": [
+    "Possibility: ATL's offensive line was patched: Matthew Bergeron (100% of snaps) and Ryan Neuzil out, Kyle Hinton playing 100% (usually 2%). Jessie Bates III and Jahan Dotson were also out.",
+    "Possibility: Kirk Cousins faced the team that released him. Both teams came off bad weeks (ATL lost by 22 at KC before its bye; MIN lost 10-35 at SF); per the Nov 18 check that's no signal.",
+    "Possibility: MIN LB Blake Cashman was out (AP), yet ATL still had 8 explosive plays. The turnovers, not the defense, decided it."
+   ],
+   "by": "claude"
+  }
+ }
+}

@@ -1546,6 +1546,282 @@
      "mkt": 10.0
     }
    ]
+  },
+  {
+   "file": "2026_w12.json",
+   "season": 2026,
+   "week": 12,
+   "summary": {
+    "games": 16,
+    "graded_of": 16,
+    "lean_spread": [
+     6,
+     8,
+     2
+    ],
+    "lean_total": [
+     6,
+     10,
+     0
+    ],
+    "model_closer_margin": 5,
+    "model_closer_total": 4,
+    "mae": {
+     "model_margin": 9.31,
+     "market_margin": 8.03,
+     "model_total": 12.26,
+     "market_total": 10.81
+    },
+    "chance_games": 6,
+    "bets": [
+     0,
+     0,
+     0
+    ],
+    "units": 0
+   },
+   "reads": "claude",
+   "read_games": 16,
+   "verdicts": {
+    "spread": {
+     "W": 5,
+     "L": 7,
+     "chance": 2,
+     "push": 2
+    },
+    "total": {
+     "W": 4,
+     "L": 10,
+     "chance": 2,
+     "push": 0
+    }
+   },
+   "players": {
+    "all": {
+     "n": 269,
+     "met": 132,
+     "short": 137,
+     "typ_n": 269,
+     "typ_met": 149,
+     "avg_miss": 4.7,
+     "avg_abs": 25.2
+    },
+    "by_stat": {
+     "pass_yds": {
+      "n": 29,
+      "met": 17,
+      "short": 12,
+      "typ_n": 29,
+      "typ_met": 17,
+      "avg_miss": 6.1,
+      "avg_abs": 59.2
+     },
+     "rush_yds": {
+      "n": 76,
+      "met": 36,
+      "short": 40,
+      "typ_n": 76,
+      "typ_met": 40,
+      "avg_miss": 8.1,
+      "avg_abs": 23.3
+     },
+     "rec_yds": {
+      "n": 164,
+      "met": 79,
+      "short": 85,
+      "typ_n": 164,
+      "typ_met": 92,
+      "avg_miss": 2.9,
+      "avg_abs": 20.0
+     }
+    },
+    "by_pos": {
+     "QB": {
+      "n": 52,
+      "met": 26,
+      "short": 26,
+      "typ_n": 52,
+      "typ_met": 27,
+      "avg_miss": 3.5,
+      "avg_abs": 38.0
+     },
+     "RB": {
+      "n": 96,
+      "met": 52,
+      "short": 44,
+      "typ_n": 96,
+      "typ_met": 60,
+      "avg_miss": 8.0,
+      "avg_abs": 21.0
+     },
+     "WR": {
+      "n": 82,
+      "met": 40,
+      "short": 42,
+      "typ_n": 82,
+      "typ_met": 46,
+      "avg_miss": 5.1,
+      "avg_abs": 25.5
+     },
+     "TE": {
+      "n": 39,
+      "met": 14,
+      "short": 25,
+      "typ_n": 39,
+      "typ_met": 16,
+      "avg_miss": -2.8,
+      "avg_abs": 17.4
+     }
+    },
+    "left": {
+     "n": 10,
+     "met": 0,
+     "short": 10,
+     "typ_n": 10,
+     "typ_met": 0,
+     "avg_miss": -37.4,
+     "avg_abs": 37.4,
+     "players": 8
+    },
+    "dnp": {
+     "n": 7,
+     "players": 5
+    }
+   },
+   "best": {
+    "all": {
+     "n": 22,
+     "met": 12,
+     "short": 10,
+     "typ_n": 22,
+     "typ_met": 12,
+     "avg_miss": 0.7,
+     "avg_abs": 17.9
+    },
+    "by_stat": {
+     "pass_yds": {
+      "n": 0,
+      "met": 0,
+      "short": 0,
+      "typ_n": 0,
+      "typ_met": 0,
+      "avg_miss": null,
+      "avg_abs": null
+     },
+     "rush_yds": {
+      "n": 5,
+      "met": 2,
+      "short": 3,
+      "typ_n": 5,
+      "typ_met": 2,
+      "avg_miss": -0.6,
+      "avg_abs": 25.4
+     },
+     "rec_yds": {
+      "n": 17,
+      "met": 10,
+      "short": 7,
+      "typ_n": 17,
+      "typ_met": 10,
+      "avg_miss": 1.1,
+      "avg_abs": 15.6
+     }
+    },
+    "by_pos": {
+     "QB": {
+      "n": 0,
+      "met": 0,
+      "short": 0,
+      "typ_n": 0,
+      "typ_met": 0,
+      "avg_miss": null,
+      "avg_abs": null
+     },
+     "RB": {
+      "n": 10,
+      "met": 6,
+      "short": 4,
+      "typ_n": 10,
+      "typ_met": 6,
+      "avg_miss": 2.6,
+      "avg_abs": 21.6
+     },
+     "WR": {
+      "n": 7,
+      "met": 5,
+      "short": 2,
+      "typ_n": 7,
+      "typ_met": 5,
+      "avg_miss": 4.9,
+      "avg_abs": 18.3
+     },
+     "TE": {
+      "n": 5,
+      "met": 1,
+      "short": 4,
+      "typ_n": 5,
+      "typ_met": 1,
+      "avg_miss": -9.0,
+      "avg_abs": 9.7
+     }
+    },
+    "left": {
+     "n": 1,
+     "met": 0,
+     "short": 1,
+     "typ_n": 1,
+     "typ_met": 0,
+     "avg_miss": -45.4,
+     "avg_abs": 45.4,
+     "players": 1
+    },
+    "dnp": {
+     "n": 0,
+     "players": 0
+    },
+    "beat_avg": {
+     "n": 18,
+     "beat": 11
+    },
+    "rungs": {
+     "ou": {
+      "n": 14,
+      "hit": 6
+     },
+     "n": 13,
+     "hit": [
+      6,
+      7,
+      10,
+      12
+     ],
+     "no_alts": 1,
+     "left": 0
+    }
+   },
+   "real_misses": [
+    {
+     "slug": "den-pit",
+     "away": "DEN",
+     "home": "PIT",
+     "miss": 25.2,
+     "mkt": 26.5
+    },
+    {
+     "slug": "ne-lac",
+     "away": "NE",
+     "home": "LAC",
+     "miss": -24.9,
+     "mkt": -21.5
+    },
+    {
+     "slug": "car-tb",
+     "away": "CAR",
+     "home": "TB",
+     "miss": -22.0,
+     "mkt": -21.5
+    }
+   ]
   }
  ]
 }
