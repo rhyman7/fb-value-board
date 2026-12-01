@@ -35,7 +35,8 @@ PM = "https://gateway.polymarket.us"
 KX = "https://api.elections.kalshi.com/trade-api/v2"
 OUT = Path(__file__).resolve().parent / "out" / "exchange_depth_probe"
 PM_LEAGUES = ["nfl", "cfb", "nba", "cbb"]
-PM_BOOK_PATHS = ["/v1/markets/{id}/book", "/v1/markets/{id}/orderbook", "/v1/orderbook/{id}",
+PM_BOOK_PATHS = ["/v1/markets/{slug}/book", "/v1/books/{slug}", "/v1/book/{slug}", "/v1/orderbook/{slug}",
+                 "/v1/markets/book?slug={slug}", "/v1/markets/{slug}", "/v1/markets/{id}/book", "/v1/markets/{id}/orderbook", "/v1/orderbook/{id}",
                  "/v1/book?marketId={id}", "/v1/orderbook?marketId={id}", "/v1/markets/{slug}/book",
                  "/v1/markets/{slug}/orderbook", "/v2/markets/{id}/book", "/v1/markets/{id}"]
 KX_SERIES = ["KXNFLGAME", "KXNCAAFGAME", "KXNBAGAME", "KXNCAAMBGAME", "KXNFLSPREAD", "KXNFLTOTAL"]
@@ -77,6 +78,8 @@ def polymarket(raw: dict, summ: dict) -> None:
         ev = future[0]
         st, det = fetch(f"{PM}/v1/events/{ev.get('id')}")
         raw[f"pm_event_{lg}"] = det
+        if isinstance(det, dict) and isinstance(det.get("event"), dict):   # the game sits under "event"
+            det = det["event"]
         markets = det.get("markets", []) if isinstance(det, dict) else []
         keys = sorted({k for m in markets for k in m})
         s.update(event=ev.get("slug"), event_status=st, markets=len(markets), market_keys=keys,
