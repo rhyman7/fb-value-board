@@ -36,8 +36,13 @@ concurrency:
 jobs:
   props:
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # longest recent run 13 min; a hung run would hold the board-commits queue for 6 h
     steps:
+      # start from the newest main, not the commit this run was queued on: a run that waited in
+      # the board-commits queue otherwise rebuilds from stale files and its push conflicts (Nov 30, 2026)
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

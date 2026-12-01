@@ -66,6 +66,12 @@ boards in detail; this file is the rules.
   rebuild `docs/` and the committed files under `data/` (for the NFL board including the
   shadow test log, `data/shadow/`). They share the `board-commits`
   concurrency group so they never push at once. Everything else goes through a PR.
+  **Every workflow in `board-commits` checks out `ref: main`** (Nov 30, 2026; cfb-props, qb-check
+  and nfelo-log already did). A run that waits in the queue would otherwise build from the commit
+  it was queued on; when the run ahead of it pushed new ledger or log rows meanwhile, its
+  `git pull --rebase` conflicted and the push failed (4 of 40 college updates, Nov 28-30). New
+  workflows in the group do the same, and every job that pushes has a `timeout-minutes` (a hung
+  job would hold the whole queue for GitHub's 6-hour default).
   **Exception: the College availability Action** (`cfb-availability.yml`) has its own group,
   `cfb-availability` (Nov 11, 2026). In `board-commits` a newer board run waiting its turn
   replaced it, so a Game Day report could miss kickoff. It commits only its own files and
