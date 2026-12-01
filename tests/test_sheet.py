@@ -186,6 +186,26 @@ def test_ledger_discovery_logs_pinnacles_move(tmp_path):
     assert s["all"]["disc_n"] == 1 and s["all"]["disc_toward"] == 1 and s["by_tier"]["opener"]["disc"] > 0
 
 
+def test_pin_moves_marks_open_sheet_bets(tmp_path):
+    """pin_moves: a sheet bet in the ledger gets Pinnacle's move since it was flagged (toward the
+    bet is positive, in EV and in points); one with no Pinnacle quote at flag time gets nothing."""
+    g = _game_annotated()
+    kick = {"2026_08_BAL_BUF": pd.Timestamp("2026-11-01T18:00Z")}
+    path = tmp_path / "ledger.csv"
+    LG.record([g], 2026, kick, path, now=pd.Timestamp("2026-10-30T09:00Z").to_pydatetime())
+    when = LG.open_rows(path, now=pd.Timestamp("2026-10-31T09:00Z").to_pydatetime())
+    assert "2026_08_BAL_BUF|Spread|home" in when
+    assert LG.open_rows(path, now=pd.Timestamp("2026-11-01T19:00Z").to_pydatetime()) == {}      # kicked off
+    q = lambda sp: {"spread_line": sp, "home_spread_odds": -110.0, "away_spread_odds": -110.0, "total_line": 54.0,
+                    "over_odds": -110.0, "under_odds": -110.0, "home_moneyline": -190.0, "away_moneyline": 160.0}
+    rid = "2026_08_BAL_BUF|Spread|home"
+    n = LG.pin_moves([g], path, {rid: q(2.5)}, {rid: q(3.5)}, lambda df: B.curves(df, _dist(), "line"))
+    assert n == 1
+    b = next(b for b in LG.sheet_bets(g) if b["market"] == "Spread" and b["side"] == "home")
+    assert b["pin_move"]["ev"] > 0 and b["pin_move"]["pts"] == 1.0 and b["pin_move"]["since"] == "2026-10-30 09:00"
+    assert all("pin_move" not in x for x in LG.sheet_bets(g) if x is not b)
+
+
 def test_ledger_files_are_consistent():
     """The committed ledgers (both boards): one row per bet, results only for ledger rows."""
     for led, res in ((C.DATA / "ledger.csv", C.DATA / "ledger_results.csv"), (ROOT / "data" / "cfb" / "ledger.csv", ROOT / "data" / "cfb" / "ledger_results.csv")):

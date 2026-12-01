@@ -318,7 +318,9 @@ Nov 11, 2026); the Model record page leads with that live record, which also spl
 into **DraftKings, FanDuel + Kalshi**, where Ryan bets (Kalshi since Nov 26, 2026), and the other books (`ledger.by_books`). Its
 **Pinnacle moved our way** column (Nov 30, 2026, `ledger_discovery.csv`) splits closing line
 value in two: how far Pinnacle's own price moved toward the bet between flag time and kickoff
-(the model saw it first) as against a slow retail price that Pinnacle never moved to. The
+(the model saw it first) as against a slow retail price that Pinnacle never moved to. Before
+kickoff, each open bet on the Bet sheet shows the same measure so far: **Pinnacle since
+flagged** (`ledger.pin_moves`). The
 Teasers section prices every leg with 6 or 7 points added off the key-number curve (Wong
 legs marked), and each game's page carries the alternate-line ladder with fair prices
 (`nflmodel/alts.py`).

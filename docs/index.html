@@ -451,6 +451,10 @@ table.sheet td.why .news { color: var(--s2); font-weight: 700; }
 table.sheet .verdict { display: inline-block; font-weight: 800; color: var(--ink); }
 table.sheet .verdict.wait { color: var(--s2); }
 table.sheet .ko { white-space: nowrap; font-weight: 500; font-size: 11.5px; }
+/* Pinnacle since flagged (ledger.pin_moves, Nov 30, 2026): screen only */
+.pinmv { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; color: var(--ink-3); white-space: normal; }
+.pinmv.up { color: #4ade80; } .pinmv.dn { color: #f0a05a; }
+@media print { .pinmv { display: none !important; } }
 .sheet-empty { padding: 12px 0; }
 /* One line per bet (step 4 of the one-page-frame plan, Nov 28, 2026). On a computer each row of the
    bet sheet shows pick, where, EV, the timing verdict, the stake and a Details button; the three
@@ -1868,6 +1872,19 @@ const qLine = (b, q) => b.market === "Moneyline" || b.market === "1H Moneyline" 
    bets.with_post_at. The quote itself is the taker price. */
 const POST_TIP = "A resting (maker) order on Kalshi at this contract price is +EV after the 1.75% maker fee against the chance the stakes are sized from: the model shrunk toward Pinnacle's no-vig number by the haircut (on the NFL board, where the haircut is 0, Pinnacle's own number). It may never fill, and the market can move before it does; check the book before posting.";
 const postText = q => q && q.book === "kalshi" && q.post_at != null ? "Post on Kalshi at " + q.post_at + "\u00a2" + (q.post_match != null && q.post_match !== q.post_at ? " (" + q.post_match + "\u00a2 matches the best retail price)" : "") : "";
+/* Pinnacle since flagged: how far Pinnacle's own price for the bet has moved since the board first
+   flagged it (ledger.pin_moves), at the ledger's line and price; the same measure as the Live
+   record's "Pinnacle moved our way" column, with now in place of the close */
+function pinText(b) {
+  const m = b.pin_move; if (!m) return null;
+  const t = new Date(String(m.since).replace(" ", "T") + "Z");
+  const when = isNaN(t) ? "" : " " + t.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
+  if (Math.abs(m.ev) < 0.0005 && !m.pts) return { t: "Pinnacle since flagged" + when + ": unmoved", cls: "" };
+  const dir = m.ev > 0 ? "toward us" : "against us";
+  const pts = m.pts ? Math.abs(m.pts) + (Math.abs(m.pts) === 1 ? " pt " : " pts ") + (m.pts > 0 ? "toward us" : "against us") + ", " : "";
+  return { t: "Pinnacle since flagged" + when + ": " + pts + spct(m.ev) + (pts ? "" : " " + dir), cls: m.ev > 0 ? "up" : m.ev < 0 ? "dn" : "" };
+}
+function pinNode(b) { const p = pinText(b); return p ? H("span", { class: "pinmv " + p.cls, title: "How far Pinnacle's own no-vig price for this bet has moved since the board first flagged it, at the line and price it was flagged at. Toward us is a good sign but not proof: in college Pinnacle often follows the retail books.", text: p.t }) : null; }
 const postNode = (q, lead) => { const t = postText(q); return t ? H("span", { class: "post", title: POST_TIP, text: (lead || "") + t }) : null; };
 /* the pick with the best book's line when it differs from the anchor's */
 const pickOf = b => { if (b.deriv) return b.pick; if (!shopped(b) || b.best_ev < b.ev || b.best_line == null || b.market === "Moneyline") return b.pick; const l = b.best_line, parts = b.pick.split(" "), anchor = parseFloat(parts[1].replace("PK", "0").replace("−", "-").replace("+", "")); return Math.abs(l - anchor) < 0.01 ? b.pick : parts[0] + " " + (b.market === "Total" ? String(l) : line(l)); };
@@ -2240,7 +2257,7 @@ function renderSheet() {
         const where = q ? bookName(q.book) + " " + qLine(b, q) + odds(q.odds) + (q.odds_net !== q.odds ? " (" + odds(Math.round(q.odds_net)) + " net)" : "") + (q.ev < b.ev - 0.005 ? " (" + spct(q.ev) + " here)" : "")
           : "No book quote; " + (g.anchor && g.anchor !== "consensus" ? bookName(g.anchor) : "consensus") + " " + odds(b.odds);
         return { cls: isStale(b) ? "stale" : "", cells: [
-          { v: H("span", {}, H("a", { href: "#" + g.id, text: pickOf(b) }), H("br"), H("span", { class: "ko rec", text: g.away + " @ " + g.home + ", " + kickoff(g).replace(" ET", "").replace(/^(\w{3}) \w{3} \d+, /, "$1 ") + (hoursTo(g) != null ? " (" + hoursText(hoursTo(g)) + ")" : "") })), cls: "strong" },
+          { v: H("span", {}, H("a", { href: "#" + g.id, text: pickOf(b) }), H("br"), H("span", { class: "ko rec", text: g.away + " @ " + g.home + ", " + kickoff(g).replace(" ET", "").replace(/^(\w{3}) \w{3} \d+, /, "$1 ") + (hoursTo(g) != null ? " (" + hoursText(hoursTo(g)) + ")" : "") }), pinNode(b)), cls: "strong" },
           { v: postText(q) ? H("span", {}, document.createTextNode(where), H("br"), postNode(q)) : where },
           tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"),   // opener and wind rows lead with the Record column
           { v: whyNode(g, b), cls: "why" },
@@ -4421,7 +4438,7 @@ function egBetCard(g, b) {
   const chip = side ? egChip(side) : H("span", { class: "eg-chip", style: "--tc:#28324f;--tc-on:#f4f5f7", text: "O/U" });
   const tagCls = tm.t === "Bet now" || tm.t === "Now or never" ? "good" : tm.cls === "wait" || tm.t === "Missed" ? "warn" : "";
   const card = H("button", { type: "button", class: "eg-bet" + (isStale(b) ? " stale" : ""), style: "--tc:" + (side ? egTeam(side).fill : "#3a4569"), "aria-label": pickOf(b) + ", details", onclick: () => egDetails(g, b) },
-    H("div", { class: "eg-bet-top" }, chip, H("div", {}, H("b", { text: pickOf(b) }), H("span", { class: "sub", text: g.away + " @ " + g.home + " · " + egWhen(g) })), H("span", { class: "eg-tag " + tagCls, text: tm.t })),
+    H("div", { class: "eg-bet-top" }, chip, H("div", {}, H("b", { text: pickOf(b) }), H("span", { class: "sub", text: g.away + " @ " + g.home + " · " + egWhen(g) }), pinNode(b)), H("span", { class: "eg-tag " + tagCls, text: tm.t })),
     H("div", { class: "eg-kvs" },
       H("div", { class: "eg-kv" }, H("span", { text: "True prob" }), H("b", { text: pct(p) })),
       H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) })),

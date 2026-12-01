@@ -306,6 +306,46 @@ def fill_discovery(path: Path, results_path: Path, flag: dict, close: dict, curv
     return len(rows)
 
 
+def open_rows(path: Path, now: dt.datetime | None = None) -> dict:
+    """{row_id: (data_id, flagged_at as a UTC Timestamp)} for the game-line rows whose game has
+    not kicked off: the bets the sheet's "Pinnacle since flagged" note is read for (pin_moves)."""
+    led = _read(path, COLS)
+    if led.empty:
+        return {}
+    now = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
+    x = led[(pd.to_datetime(led["kickoff"], utc=True, errors="coerce") > now) & led["market"].isin(DISC_MARKETS)]
+    return {r.row_id: (str(r.data_id), pd.Timestamp(str(r.flagged_at), tz="UTC")) for r in x.itertuples(index=False)}
+
+
+def pin_moves(slate_games: list[dict], path: Path, flag: dict, now_q: dict, curve) -> int:
+    """Put `pin_move` on each sheet bet that is in the ledger and that Pinnacle quoted both when it
+    was flagged and now ("Pinnacle since flagged", Nov 30, 2026; display only): `ev`, the change
+    in the CLV of the ledger's price between Pinnacle's flag-time quote and its current one (the
+    same measure as fill_discovery, with now in place of the close); `pts`, Pinnacle's line move
+    toward the bet for spreads and totals; `since`, the flag time (UTC). flag / now_q: row_id ->
+    Pinnacle's quote (market.quotes_at). Returns the bets marked."""
+    led = _read(path, COLS).set_index("row_id", drop=False)
+    n = 0
+    for g in slate_games:
+        for b in sheet_bets(g):
+            b.pop("pin_move", None)
+            rid = f"{g['id']}|{b['market']}|{b['side']}"
+            if rid not in led.index or rid not in flag or rid not in now_q:
+                continue
+            r = led.loc[rid]
+            a, c = _clv(r, flag[rid], curve), _clv(r, now_q[rid], curve)
+            if a["clv"] is None or c["clv"] is None:
+                continue
+            pts = None
+            key = {"Spread": "spread_line", "Total": "total_line"}.get(r.market)
+            if key and flag[rid].get(key) is not None and now_q[rid].get(key) is not None:
+                d = float(now_q[rid][key]) - float(flag[rid][key])
+                pts = round(d if r.side in ("home", "over") else -d, 1) + 0.0
+            b["pin_move"] = {"ev": round(c["clv"] - a["clv"], 4), "pts": pts, "since": str(r.flagged_at)}
+            n += 1
+    return n
+
+
 SPORTSBOOKS = ("draftkings", "fanduel")        # the sportsbooks Ryan bets: props, teasers, parlays and boosts live here
 MY_BOOKS = SPORTSBOOKS + ("kalshi",)           # everywhere he bets game lines (Kalshi added Nov 26, 2026; priced after its
                                                # fee, `odds_net`). The kickoff alert and the Recommended list read this.
