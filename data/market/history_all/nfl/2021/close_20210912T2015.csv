@@ -1,0 +1,551 @@
+snapshot,league,event_id,commence,home_name,away_name,book,market,side,line,price,updated
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,williamhill_us,spreads,home,2.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,williamhill_us,spreads,away,-2.5,-125.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,mybookieag,spreads,home,-2.5,-156.0,2021-09-12T20:01:24Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,mybookieag,spreads,away,2.5,-108.0,2021-09-12T20:01:24Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,mybookieag,totals,over,51.5,-154.0,2021-09-12T20:01:24Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,mybookieag,totals,under,51.5,-109.0,2021-09-12T20:01:24Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,twinspires,spreads,home,1.5,-139.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,twinspires,spreads,away,-1.5,108.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,barstool,spreads,home,1.5,-139.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,barstool,spreads,away,-1.5,108.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,gtbets,spreads,home,-2.5,-345.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,gtbets,spreads,away,2.5,236.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,gtbets,totals,over,51.5,-115.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,gtbets,totals,under,51.5,-115.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,bovada,spreads,home,-2.5,-333.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,bovada,spreads,away,2.5,235.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,bovada,totals,over,51.5,-114.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,bovada,totals,under,51.5,-114.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,sugarhouse,spreads,home,1.5,-139.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,sugarhouse,spreads,away,-1.5,108.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,sugarhouse,totals,over,53.5,-154.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,sugarhouse,totals,under,53.5,120.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,unibet,spreads,home,1.5,-139.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,unibet,spreads,away,-1.5,108.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,unibet,totals,over,53.5,-154.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,c1e42fa78b9a527487211c2dfccad8fb,2021-09-12T17:00:00Z,Cincinnati Bengals,Minnesota Vikings,unibet,totals,under,53.5,120.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,unibet,spreads,away,3.5,-112.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,unibet,spreads,home,-3.5,-108.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,unibet,totals,over,43.5,-111.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,unibet,totals,under,43.5,-109.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,pointsbetus,spreads,away,3.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,pointsbetus,spreads,home,-3.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,pointsbetus,totals,over,43.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,pointsbetus,totals,under,43.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,sugarhouse,spreads,away,3.5,-114.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,sugarhouse,spreads,home,-3.5,-108.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,sugarhouse,totals,over,43.5,-112.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,sugarhouse,totals,under,43.5,-109.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,draftkings,spreads,away,3.5,-115.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,draftkings,spreads,home,-3.5,-105.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,draftkings,totals,over,43.0,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,draftkings,totals,under,43.0,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betonlineag,spreads,away,3.5,-111.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betonlineag,spreads,home,-3.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betonlineag,totals,over,43.0,-109.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betonlineag,totals,under,43.0,-112.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,mybookieag,spreads,away,3.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,mybookieag,spreads,home,-3.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,mybookieag,totals,over,43.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,mybookieag,totals,under,43.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betrivers,spreads,away,3.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betrivers,spreads,home,-3.5,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betrivers,totals,over,43.5,-112.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betrivers,totals,under,43.5,-109.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,gtbets,spreads,away,3.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,gtbets,spreads,home,-3.5,-108.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,williamhill_us,spreads,away,3.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,williamhill_us,spreads,home,-3.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,williamhill_us,totals,over,43.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,williamhill_us,totals,under,43.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,intertops,spreads,away,3.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,intertops,spreads,home,-3.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,intertops,totals,over,43.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,intertops,totals,under,43.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,twinspires,spreads,away,3.5,-114.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,twinspires,spreads,home,-3.5,-108.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,barstool,spreads,away,3.5,-114.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,barstool,spreads,home,-3.5,-108.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,fanduel,spreads,away,3.5,-111.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,fanduel,spreads,home,-3.5,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,fanduel,totals,over,43.5,-106.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,fanduel,totals,under,43.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,bovada,spreads,away,3.5,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,bovada,spreads,home,-3.5,-115.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,bovada,totals,over,43.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,bovada,totals,under,43.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betus,spreads,away,3.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5d4a14b94b1ab4562d2ca7be18b81ca7,2021-09-12T20:25:00Z,New England Patriots,Miami Dolphins,betus,spreads,home,-3.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betonlineag,spreads,away,-3.0,-102.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betonlineag,spreads,home,3.0,-119.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betonlineag,totals,over,41.5,-111.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betonlineag,totals,under,41.5,-111.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,sugarhouse,spreads,away,-2.5,-110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,sugarhouse,spreads,home,2.5,-110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,sugarhouse,totals,over,41.5,-109.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,sugarhouse,totals,under,41.5,-112.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,draftkings,spreads,away,-2.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,draftkings,spreads,home,2.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,draftkings,totals,over,41.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,draftkings,totals,under,41.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,pointsbetus,spreads,away,-3.0,100.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,pointsbetus,spreads,home,3.0,-120.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,pointsbetus,totals,over,41.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,pointsbetus,totals,under,41.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,unibet,spreads,away,-2.5,-110.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,unibet,spreads,home,2.5,-110.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,unibet,totals,over,41.5,-109.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,unibet,totals,under,41.5,-111.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,williamhill_us,spreads,away,-3.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,williamhill_us,spreads,home,3.0,-120.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,williamhill_us,totals,over,41.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,williamhill_us,totals,under,41.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,mybookieag,spreads,away,-3.0,-105.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,mybookieag,spreads,home,3.0,-115.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,mybookieag,totals,over,41.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,mybookieag,totals,under,41.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,intertops,spreads,away,-2.5,-120.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,intertops,spreads,home,2.5,100.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,intertops,totals,over,41.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,intertops,totals,under,41.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betrivers,spreads,away,-2.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betrivers,spreads,home,2.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betrivers,totals,over,41.5,-109.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betrivers,totals,under,41.5,-112.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,barstool,spreads,away,-2.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,barstool,spreads,home,2.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,fanduel,spreads,away,-3.0,104.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,fanduel,spreads,home,3.0,-125.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,fanduel,totals,over,41.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,fanduel,totals,under,41.5,-106.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,bovada,spreads,away,-3.0,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,bovada,spreads,home,3.0,-115.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,bovada,totals,over,41.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,bovada,totals,under,41.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,gtbets,spreads,away,-3.0,-101.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,gtbets,spreads,home,3.0,-118.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,twinspires,spreads,away,-2.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,twinspires,spreads,home,2.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betus,spreads,away,-3.0,100.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5c0c300cf925426348c8a78a5e052ad9,2021-09-12T20:25:00Z,New York Giants,Denver Broncos,betus,spreads,home,3.0,-120.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,pointsbetus,spreads,away,5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,pointsbetus,spreads,home,-5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,pointsbetus,totals,over,54.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,pointsbetus,totals,under,54.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betonlineag,spreads,away,5.0,-106.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betonlineag,spreads,home,-5.0,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betonlineag,totals,over,55.0,-105.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betonlineag,totals,under,55.0,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,sugarhouse,spreads,away,5.5,-110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,sugarhouse,spreads,home,-5.5,-110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,sugarhouse,totals,over,54.5,-108.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,sugarhouse,totals,under,54.5,-114.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,draftkings,spreads,away,5.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,draftkings,spreads,home,-5.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,draftkings,totals,over,54.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,draftkings,totals,under,54.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,mybookieag,spreads,away,5.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,mybookieag,spreads,home,-5.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,mybookieag,totals,over,54.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,mybookieag,totals,under,54.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betrivers,spreads,away,5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betrivers,spreads,home,-5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betrivers,totals,over,54.5,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betrivers,totals,under,54.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,unibet,spreads,away,5.5,-110.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,unibet,spreads,home,-5.5,-110.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,unibet,totals,over,54.5,-108.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,unibet,totals,under,54.5,-112.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,gtbets,spreads,away,5.0,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,gtbets,spreads,home,-5.0,-114.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,williamhill_us,spreads,away,5.5,-125.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,williamhill_us,spreads,home,-5.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,williamhill_us,totals,over,54.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,williamhill_us,totals,under,54.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,intertops,spreads,away,5.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,intertops,spreads,home,-5.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,intertops,totals,over,54.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,intertops,totals,under,54.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,twinspires,spreads,away,5.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,twinspires,spreads,home,-5.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,barstool,spreads,away,5.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,barstool,spreads,home,-5.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,fanduel,spreads,away,5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,fanduel,spreads,home,-5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,fanduel,totals,over,54.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,fanduel,totals,under,54.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,bovada,spreads,away,5.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,bovada,spreads,home,-5.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,bovada,totals,over,55.0,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,bovada,totals,under,55.0,-115.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betus,spreads,away,5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,482d8d1b546335a3384b20da8a60ae18,2021-09-12T20:25:00Z,Kansas City Chiefs,Cleveland Browns,betus,spreads,home,-5.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,unibet,spreads,away,8.0,-111.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,unibet,spreads,home,-8.0,-109.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,unibet,totals,over,46.5,-108.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,unibet,totals,under,46.5,-112.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,pointsbetus,spreads,away,9.0,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,pointsbetus,spreads,home,-9.0,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,pointsbetus,totals,over,46.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,pointsbetus,totals,under,46.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,sugarhouse,spreads,away,8.0,-112.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,sugarhouse,spreads,home,-8.0,-109.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,sugarhouse,totals,over,46.5,-108.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,sugarhouse,totals,under,46.5,-114.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,draftkings,spreads,away,8.0,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,draftkings,spreads,home,-8.0,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,draftkings,totals,over,46.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,draftkings,totals,under,46.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betonlineag,spreads,away,9.0,-120.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betonlineag,spreads,home,-9.0,100.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betonlineag,totals,over,46.5,-111.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betonlineag,totals,under,46.5,-111.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,mybookieag,spreads,away,8.5,-105.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,mybookieag,spreads,home,-8.5,-115.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,mybookieag,totals,over,46.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,mybookieag,totals,under,46.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betrivers,spreads,away,8.0,-112.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betrivers,spreads,home,-8.0,-109.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betrivers,totals,over,46.5,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betrivers,totals,under,46.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,gtbets,spreads,away,9.0,-119.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,gtbets,spreads,home,-9.0,101.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,fanduel,spreads,away,8.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,fanduel,spreads,home,-8.5,-106.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,fanduel,totals,over,46.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,fanduel,totals,under,46.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,williamhill_us,spreads,away,8.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,williamhill_us,spreads,home,-8.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,williamhill_us,totals,over,46.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,williamhill_us,totals,under,46.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,intertops,spreads,away,8.5,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,intertops,spreads,home,-8.5,-105.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,intertops,totals,over,46.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,intertops,totals,under,46.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,twinspires,spreads,away,8.0,-112.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,twinspires,spreads,home,-8.0,-109.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,barstool,spreads,away,8.0,-112.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,barstool,spreads,home,-8.0,-109.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,bovada,spreads,away,9.0,-120.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,bovada,spreads,home,-9.0,100.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,bovada,totals,over,47.0,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,bovada,totals,under,47.0,-115.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betus,spreads,away,9.0,-120.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,43f9e49a1b6e0724c0a3222f800261c3,2021-09-13T00:20:00Z,Los Angeles Rams,Chicago Bears,betus,spreads,home,-9.0,100.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,pointsbetus,spreads,away,-4.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,pointsbetus,spreads,home,4.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,pointsbetus,totals,over,50.0,-120.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,pointsbetus,totals,under,50.0,100.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,sugarhouse,spreads,away,-4.0,-112.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,sugarhouse,spreads,home,4.0,-108.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,sugarhouse,totals,over,50.5,-110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,sugarhouse,totals,under,50.5,-110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,draftkings,spreads,away,-4.0,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,draftkings,spreads,home,4.0,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,draftkings,totals,over,50.5,-115.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,draftkings,totals,under,50.5,-105.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betrivers,spreads,away,-4.0,-112.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betrivers,spreads,home,4.0,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betrivers,totals,over,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betrivers,totals,under,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,unibet,spreads,away,-4.0,-111.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,unibet,spreads,home,4.0,-108.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,unibet,totals,over,50.5,-110.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,unibet,totals,under,50.5,-110.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,williamhill_us,spreads,away,-4.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,williamhill_us,spreads,home,4.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,williamhill_us,totals,over,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,williamhill_us,totals,under,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,intertops,spreads,away,-4.0,-105.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,intertops,spreads,home,4.0,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,intertops,totals,over,50.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,intertops,totals,under,50.5,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,mybookieag,spreads,away,-4.0,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,mybookieag,spreads,home,4.0,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,mybookieag,totals,over,50.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,mybookieag,totals,under,50.5,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,barstool,spreads,away,-4.0,-112.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,barstool,spreads,home,4.0,-108.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,fanduel,spreads,away,-4.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,fanduel,spreads,home,4.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,fanduel,totals,over,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,fanduel,totals,under,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,bovada,spreads,away,-4.0,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,bovada,spreads,home,4.0,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,bovada,totals,over,50.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,bovada,totals,under,50.5,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,gtbets,spreads,away,-4.0,-114.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,gtbets,spreads,home,4.0,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betonlineag,spreads,away,-4.0,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betonlineag,spreads,home,4.0,-106.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betonlineag,totals,over,50.0,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betonlineag,totals,under,50.0,-105.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,twinspires,spreads,away,-4.0,-112.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,twinspires,spreads,home,4.0,-108.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betus,spreads,away,-4.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,caacd1ac6e507f6b01b78a6467756ab5,2021-09-14T00:15:00Z,Las Vegas Raiders,Baltimore Ravens,betus,spreads,home,4.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betonlineag,spreads,away,-3.5,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betonlineag,spreads,home,3.5,-105.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betonlineag,totals,over,49.0,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betonlineag,totals,under,49.0,-105.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,pointsbetus,spreads,away,-3.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,pointsbetus,spreads,home,3.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,pointsbetus,totals,over,49.0,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,pointsbetus,totals,under,49.0,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,sugarhouse,spreads,away,-3.5,-114.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,sugarhouse,spreads,home,3.5,-108.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,sugarhouse,totals,over,49.0,-114.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,sugarhouse,totals,under,49.0,-108.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,draftkings,spreads,away,-3.5,-105.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,draftkings,spreads,home,3.5,-115.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,draftkings,totals,over,48.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,draftkings,totals,under,48.5,-110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betrivers,spreads,away,-3.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betrivers,spreads,home,3.5,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betrivers,totals,over,49.0,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betrivers,totals,under,49.0,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,unibet,spreads,away,-3.5,-112.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,unibet,spreads,home,3.5,-108.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,unibet,totals,over,49.0,-112.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,unibet,totals,under,49.0,-108.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,gtbets,spreads,away,-3.5,-114.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,gtbets,spreads,home,3.5,-104.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,williamhill_us,spreads,away,-3.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,williamhill_us,spreads,home,3.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,williamhill_us,totals,over,49.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,williamhill_us,totals,under,49.0,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,intertops,spreads,away,-3.5,-115.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,intertops,spreads,home,3.5,-105.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,intertops,totals,over,49.0,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,intertops,totals,under,49.0,-110.0,2021-09-12T20:10:18Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,mybookieag,spreads,away,-4.0,-105.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,mybookieag,spreads,home,4.0,-115.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,mybookieag,totals,over,49.0,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,mybookieag,totals,under,49.0,-110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,twinspires,spreads,away,-3.5,-114.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,twinspires,spreads,home,3.5,-108.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,barstool,spreads,away,-3.5,-114.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,barstool,spreads,home,3.5,-108.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,fanduel,spreads,away,-3.5,-114.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,fanduel,spreads,home,3.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,fanduel,totals,over,49.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,fanduel,totals,under,49.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,bovada,spreads,away,-4.0,-115.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,bovada,spreads,home,4.0,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,bovada,totals,over,50.0,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,bovada,totals,under,50.0,-110.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betus,spreads,away,-3.5,-115.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,5f904828399a9816c7b15b97a5794e23,2021-09-12T20:25:00Z,New Orleans Saints,Green Bay Packers,betus,spreads,home,3.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,be4f9a35034499829aa7d757e7424ecc,2021-09-19T20:26:00Z,Seattle Seahawks,Tennessee Titans,williamhill_us,spreads,home,-3.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,be4f9a35034499829aa7d757e7424ecc,2021-09-19T20:26:00Z,Seattle Seahawks,Tennessee Titans,williamhill_us,spreads,away,3.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,be4f9a35034499829aa7d757e7424ecc,2021-09-19T20:26:00Z,Seattle Seahawks,Tennessee Titans,williamhill_us,totals,over,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,be4f9a35034499829aa7d757e7424ecc,2021-09-19T20:26:00Z,Seattle Seahawks,Tennessee Titans,williamhill_us,totals,under,50.5,-110.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,sugarhouse,spreads,home,12.5,-1111.0,2021-09-12T20:02:37Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,sugarhouse,spreads,away,-12.5,575.0,2021-09-12T20:02:37Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,sugarhouse,totals,over,45.5,510.0,2021-09-12T20:02:37Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,sugarhouse,totals,under,45.5,-833.0,2021-09-12T20:02:37Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,mybookieag,spreads,home,7.5,-127.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,mybookieag,spreads,away,-7.5,-123.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,mybookieag,totals,over,47.5,-139.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,mybookieag,totals,under,47.5,-112.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,barstool,spreads,home,12.5,-1111.0,2021-09-12T20:02:38Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,barstool,spreads,away,-12.5,575.0,2021-09-12T20:02:38Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,unibet,spreads,home,12.5,-1111.0,2021-09-12T20:02:31Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,unibet,spreads,away,-12.5,575.0,2021-09-12T20:02:31Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,unibet,totals,over,45.5,510.0,2021-09-12T20:02:31Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,unibet,totals,under,45.5,-833.0,2021-09-12T20:02:31Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,fanduel,spreads,home,12.5,-1000.0,2021-09-12T19:59:37Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,fanduel,spreads,away,-12.5,560.0,2021-09-12T19:59:37Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,gtbets,spreads,home,9.5,-115.0,2021-09-12T20:04:15Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,gtbets,spreads,away,-9.5,-115.0,2021-09-12T20:04:15Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,gtbets,totals,over,44.5,-115.0,2021-09-12T20:04:15Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,gtbets,totals,under,44.5,-115.0,2021-09-12T20:04:15Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,williamhill_us,spreads,home,12.0,-169.0,2021-09-12T20:04:17Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,williamhill_us,spreads,away,-12.0,140.0,2021-09-12T20:04:17Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,twinspires,spreads,home,12.5,-1111.0,2021-09-12T20:02:40Z
+2021-09-12T20:15:00Z,nfl,b5516c972c81428c57ba3b48db5b0e62,2021-09-12T17:00:00Z,Indianapolis Colts,Seattle Seahawks,twinspires,spreads,away,-12.5,575.0,2021-09-12T20:02:40Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,sugarhouse,spreads,home,6.5,-108.0,2021-09-12T20:07:06Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,sugarhouse,spreads,away,-6.5,-120.0,2021-09-12T20:07:06Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,sugarhouse,totals,over,41.5,-118.0,2021-09-12T20:07:06Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,sugarhouse,totals,under,41.5,-110.0,2021-09-12T20:07:06Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,mybookieag,spreads,home,2.5,-128.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,mybookieag,spreads,away,-2.5,-127.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,mybookieag,totals,over,32.5,-132.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,mybookieag,totals,under,32.5,-123.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,unibet,spreads,home,4.5,-120.0,2021-09-12T20:08:36Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,unibet,spreads,away,-4.5,-105.0,2021-09-12T20:08:36Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,unibet,totals,over,42.0,-114.0,2021-09-12T20:08:36Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,unibet,totals,under,42.0,-112.0,2021-09-12T20:08:36Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,gtbets,spreads,home,7.5,-270.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,gtbets,spreads,away,-7.5,193.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,gtbets,totals,over,39.5,-143.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,gtbets,totals,under,39.5,108.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,williamhill_us,spreads,home,7.0,140.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,williamhill_us,spreads,away,-7.0,-169.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,twinspires,spreads,home,6.5,118.0,2021-09-12T20:08:45Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,twinspires,spreads,away,-6.5,-152.0,2021-09-12T20:08:45Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,barstool,spreads,home,6.5,118.0,2021-09-12T20:08:42Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,barstool,spreads,away,-6.5,-152.0,2021-09-12T20:08:42Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,fanduel,spreads,home,7.5,-159.0,2021-09-12T20:04:17Z
+2021-09-12T20:15:00Z,nfl,51e4e3d8fe4d2ecf7f926b5049696f0e,2021-09-12T17:00:00Z,Buffalo Bills,Pittsburgh Steelers,fanduel,spreads,away,-7.5,124.0,2021-09-12T20:04:17Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,sugarhouse,spreads,away,-24.5,-154.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,sugarhouse,spreads,home,24.5,120.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,sugarhouse,totals,over,57.5,-118.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,sugarhouse,totals,under,57.5,-109.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,draftkings,spreads,away,-25.0,-169.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,draftkings,spreads,home,25.0,140.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,draftkings,totals,over,58.0,105.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,draftkings,totals,under,58.0,-135.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,pointsbetus,spreads,away,-26.0,-100000.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,pointsbetus,spreads,home,26.0,-100000.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,unibet,spreads,away,-24.5,-154.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,unibet,spreads,home,24.5,120.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,unibet,totals,over,57.5,-118.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,unibet,totals,under,57.5,-109.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,williamhill_us,spreads,away,-25.5,120.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,williamhill_us,spreads,home,25.5,-149.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,mybookieag,spreads,away,-13.5,-133.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,mybookieag,spreads,home,13.5,-116.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,mybookieag,totals,over,63.5,-133.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,mybookieag,totals,under,63.5,-116.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,twinspires,spreads,away,-24.5,-154.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,twinspires,spreads,home,24.5,120.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,barstool,spreads,away,-24.5,-154.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,barstool,spreads,home,24.5,120.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,gtbets,spreads,away,-24.5,-294.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,gtbets,spreads,home,24.5,208.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,gtbets,totals,over,57.5,-189.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,gtbets,totals,under,57.5,139.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,fanduel,spreads,away,-25.5,400.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,fanduel,spreads,home,25.5,-625.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,bovada,spreads,away,-24.5,-286.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,bovada,spreads,home,24.5,210.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,bovada,totals,over,57.5,-182.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,03f67404824aee9be3cba7bc3a2a3499,2021-09-12T17:00:00Z,Tennessee Titans,Arizona Cardinals,bovada,totals,under,57.5,141.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,unibet,spreads,home,25.5,102.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,unibet,spreads,away,-25.5,-130.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,unibet,totals,over,37.5,-200.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,unibet,totals,under,37.5,150.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,sugarhouse,spreads,home,25.5,102.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,sugarhouse,spreads,away,-25.5,-130.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,sugarhouse,totals,over,37.5,-200.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,sugarhouse,totals,under,37.5,150.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,mybookieag,spreads,home,13.5,-128.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,mybookieag,spreads,away,-13.5,-119.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,mybookieag,totals,over,40.5,-135.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,mybookieag,totals,under,40.5,-116.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,pointsbetus,spreads,home,15.0,-100000.0,2021-09-12T19:58:17Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,pointsbetus,spreads,away,-15.0,-100000.0,2021-09-12T19:58:17Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,barstool,spreads,home,25.5,102.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,barstool,spreads,away,-25.5,-130.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,gtbets,spreads,home,22.5,164.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,gtbets,spreads,away,-22.5,-222.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,gtbets,totals,over,41.5,-149.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,gtbets,totals,under,41.5,112.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,bovada,spreads,home,22.5,166.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,bovada,spreads,away,-22.5,-217.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,bovada,totals,over,41.5,-147.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,bovada,totals,under,41.5,114.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,fanduel,spreads,home,23.5,-250.0,2021-09-12T20:05:50Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,fanduel,spreads,away,-23.5,190.0,2021-09-12T20:05:50Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,williamhill_us,spreads,home,25.5,180.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,williamhill_us,spreads,away,-25.5,-222.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,twinspires,spreads,home,25.5,102.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,658843f757b400ecbc5587e8ed3e5521,2021-09-12T17:00:00Z,Atlanta Falcons,Philadelphia Eagles,twinspires,spreads,away,-25.5,-130.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,pointsbetus,spreads,home,-10.0,-100000.0,2021-09-12T20:04:15Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,pointsbetus,spreads,away,10.0,-100000.0,2021-09-12T20:04:15Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,mybookieag,spreads,home,-8.5,-120.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,mybookieag,spreads,away,8.5,-128.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,mybookieag,totals,over,35.5,-128.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,mybookieag,totals,under,35.5,-120.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,sugarhouse,spreads,home,-4.5,-141.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,sugarhouse,spreads,away,4.5,110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,gtbets,spreads,home,-10.5,-222.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,gtbets,spreads,away,10.5,164.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,gtbets,totals,over,30.5,121.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,gtbets,totals,under,30.5,-161.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,unibet,spreads,home,-4.5,-141.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,unibet,spreads,away,4.5,110.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,unibet,totals,over,35.0,-102.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,unibet,totals,under,35.0,-125.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,williamhill_us,spreads,home,-4.5,-125.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,williamhill_us,spreads,away,4.5,-105.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,twinspires,spreads,home,-4.5,-141.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,twinspires,spreads,away,4.5,110.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,bovada,spreads,home,-10.5,-217.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,bovada,spreads,away,10.5,166.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,bovada,totals,over,30.5,123.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,bovada,totals,under,30.5,-159.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,fanduel,spreads,home,-7.5,-179.0,2021-09-12T20:08:49Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,fanduel,spreads,away,7.5,138.0,2021-09-12T20:08:49Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,barstool,spreads,home,-4.5,-141.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,d2f82f3973ced311faac8c6bd90b16b9,2021-09-12T17:00:00Z,Carolina Panthers,New York Jets,barstool,spreads,away,4.5,110.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,sugarhouse,spreads,home,-22.5,-120.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,sugarhouse,spreads,away,22.5,-106.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,sugarhouse,totals,over,57.5,-141.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,sugarhouse,totals,under,57.5,110.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,draftkings,spreads,home,-22.5,-154.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,draftkings,spreads,away,22.5,125.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,draftkings,totals,over,58.0,-115.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,draftkings,totals,under,58.0,-115.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,pointsbetus,spreads,home,-20.0,-100000.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,pointsbetus,spreads,away,20.0,-100000.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,pointsbetus,totals,over,56.5,-100000.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,pointsbetus,totals,under,56.5,-100000.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,unibet,spreads,home,-22.5,-123.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,unibet,spreads,away,22.5,-103.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,unibet,totals,over,57.5,-135.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,unibet,totals,under,57.5,106.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,williamhill_us,spreads,home,-22.5,-130.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,williamhill_us,spreads,away,22.5,100.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,mybookieag,spreads,home,-16.5,-127.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,mybookieag,spreads,away,16.5,-119.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,mybookieag,totals,over,54.5,-123.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,mybookieag,totals,under,54.5,-120.0,2021-09-12T19:58:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,barstool,spreads,home,-22.5,-120.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,barstool,spreads,away,22.5,-106.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,fanduel,spreads,home,-22.5,-108.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,fanduel,spreads,away,22.5,-118.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,fanduel,totals,over,57.5,-135.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,fanduel,totals,under,57.5,106.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,gtbets,spreads,home,-22.5,-161.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,gtbets,spreads,away,22.5,121.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,gtbets,totals,over,57.5,-189.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,gtbets,totals,under,57.5,139.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,bovada,spreads,home,-22.5,-154.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,bovada,spreads,away,22.5,120.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,bovada,totals,over,57.5,-185.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,bovada,totals,under,57.5,140.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,twinspires,spreads,home,-22.5,-120.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,df1945f0dc7e51ce5ab11998d419fa8b,2021-09-12T17:00:00Z,Houston Texans,Jacksonville Jaguars,twinspires,spreads,away,22.5,-106.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,sugarhouse,spreads,home,15.5,295.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,sugarhouse,spreads,away,-15.5,-417.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,sugarhouse,totals,over,67.5,270.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,sugarhouse,totals,under,67.5,-370.0,2021-09-12T20:10:21Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,mybookieag,spreads,home,23.5,-112.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,mybookieag,spreads,away,-23.5,-139.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,mybookieag,totals,over,65.5,-101.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,mybookieag,totals,under,65.5,-154.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,pointsbetus,spreads,home,24.0,-100000.0,2021-09-12T20:02:35Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,pointsbetus,spreads,away,-24.0,-100000.0,2021-09-12T20:02:35Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,unibet,spreads,home,15.5,295.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,unibet,spreads,away,-15.5,-417.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,unibet,totals,over,67.5,270.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,unibet,totals,under,67.5,-370.0,2021-09-12T20:10:15Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,gtbets,spreads,home,24.5,-286.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,gtbets,spreads,away,-24.5,203.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,gtbets,totals,over,61.5,-105.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,gtbets,totals,under,61.5,-127.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,williamhill_us,spreads,home,15.5,150.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,williamhill_us,spreads,away,-15.5,-179.0,2021-09-12T20:10:20Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,twinspires,spreads,home,15.5,295.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,twinspires,spreads,away,-15.5,-417.0,2021-09-12T20:10:22Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,barstool,spreads,home,15.5,295.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,barstool,spreads,away,-15.5,-417.0,2021-09-12T20:10:23Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,fanduel,spreads,home,15.5,800.0,2021-09-12T20:07:08Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,fanduel,spreads,away,-15.5,-10000.0,2021-09-12T20:07:08Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,bovada,spreads,home,24.5,-278.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,bovada,spreads,away,-24.5,205.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,bovada,totals,over,61.5,-104.0,2021-09-12T20:10:19Z
+2021-09-12T20:15:00Z,nfl,ee25ac1aa64a6b33cfd7d42881e4f7b9,2021-09-12T17:00:00Z,Detroit Lions,San Francisco 49ers,bovada,totals,under,61.5,-123.0,2021-09-12T20:10:19Z
