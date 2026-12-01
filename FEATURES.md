@@ -97,6 +97,18 @@ since 2019. Two cautions:
 The board now shows a wind tag on games forecast at 10-19 mph, the forecast in
 each game's header, and this table in the model record.
 
+**Back-test on archived forecasts (set Dec 1, 2026; results to follow).** Caution 2 above,
+measured: the **Forecast history** Action with "wind" ticked caches the kickoff-hour wind
+forecast (game morning from 2022; 1, 2 and 3 days ahead from 2024) in
+`data/cache/forecast_wind_history.csv`, and `python experiments/wind_forecast_backtest.py`
+grades the under on it (`experiments/out/wind_forecast_backtest.json`). Rule, written before any
+wind forecast was fetched: the primary bet is the under when the forecast one day ahead is
+10-19 mph, 2024 on, at the closing total and the nfelo opener. The tier keeps its half stake only
+if that wins more than 52.4% at both lines with the score averaging below the close; otherwise
+taking it off the stakes goes to Ryan. Other leads, 10-14 and 15-19 apart, the same games on
+recorded wind and the "total already dropped 1.5" skip are reported and do not decide. The band
+is not re-chosen on this data.
+
 ### Wind direction and gusts (tested Oct 29, 2026: nothing kept)
 
 The model sees only the wind's speed. A 15 mph wind blowing goal line to goal

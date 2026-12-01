@@ -93,3 +93,41 @@ def test_rain_forecast_backtest_report():
     assert rep["leads"]["1 day ahead"]["wet_games_forecast_caught"] == 0.8   # g6 fell wet with a dry forecast
     assert rep["leads"]["1 day ahead"]["fell_wet_but_not_forecast"]["l"] == 1
     assert rep["primary"]["supported"] is True and wet["by_season"][2024]["w"] == 2
+
+
+def test_fetch_wind_forecast_history(tmp_path):
+    ff = _load("fetch_forecast_history")
+    cache = tmp_path / "forecast_wind_history.csv"
+
+    def now(lat, lon, start, end):
+        return _block(start, end, [ff.WIND_NOW], lambda k, h: float(h))            # mph = the hour, so kickoff is easy to check
+
+    def lead(lat, lon, start, end):
+        return _block(start, end, [f"wind_speed_10m_previous_day{n}" for n in ff.LEADS], lambda k, h: float(h) + int(k[-1]) / 10)
+
+    out = ff.run(_games(), cache, now=now, lead=lead, pause=0, verbose=False, rows=ff.wind_rows_for, cols=ff.WIND_COLS).set_index("game_id")
+    assert sorted(out.index) == ["2023_01_A_GB", "2024_01_B_GB", "2024_02_C_GB"] and list(out.columns) == ff.WIND_COLS[1:]
+    a, c = out.loc["2023_01_A_GB"], out.loc["2024_02_C_GB"]
+    assert a.wind_d0 == 13.0 and pd.isna(a.wind_d1)                              # 2023: game morning only
+    assert (c.wind_d0, c.wind_d1, c.wind_d2, c.wind_d3) == (20.0, 20.1, 20.2, 20.3)  # the kickoff hour, each lead
+
+
+def test_wind_forecast_backtest_report():
+    bt = _load("wind_forecast_backtest")
+    n = 6
+    frame = pd.DataFrame({
+        "game_id": [f"g{i}" for i in range(n)], "season": [2024, 2024, 2024, 2025, 2025, 2025],
+        "wind_d0": [12.0, 5.0, 16.0, 11.0, 22.0, 10.0], "wind_d1": [11.0, 4.0, 18.0, 9.0, 21.0, 10.0],
+        "wind_d2": [np.nan] * n, "wind_d3": [np.nan] * n,
+        "total_line": [44.5] * n, "open_total": [44.5, 44.5, 47.0, 44.5, np.nan, 44.5],
+        "total": [40, 50, 50, 30, 41, 41], "wind": [14.0, 3.0, 12.0, 8.0, 25.0, np.nan],
+    })
+    rep = bt.report(frame)
+    assert list(rep["leads"]) == ["game morning", "1 day ahead"]
+    tier = rep["leads"]["1 day ahead"]["bands"]["10-19 mph (the tier)"]
+    assert tier["n"] == 3 and (tier["close"]["w"], tier["close"]["l"]) == (2, 1)   # g0, g5 under; g2 over
+    assert tier["recorded_wind_in_band_share"] == 1.0                            # g0 14, g2 12 (g5 unknown)
+    assert rep["leads"]["1 day ahead"]["tier_without_moved_totals_approx"]["close"]["l"] == 0   # g2's total dropped 2.5
+    assert rep["primary"]["keeps_half_stake"] is True     # 2-1 at both lines, finals 0.8 (close) and 1.7 (open) points under
+    frame.loc[frame.game_id == "g0", "total"] = 55                               # turn g0 into an over: 1-2, rule fails
+    assert bt.report(frame)["primary"]["keeps_half_stake"] is False

@@ -16,6 +16,14 @@ of snow, the same window the board logs in data/wind_log.csv. One call per stadi
 each archive, 0.3 s apart, resumable: a stadium-season is written only when every call it needs
 came back. Needs network to open-meteo.com; the "Forecast history" Action runs it from GitHub.
 Free: no Odds API credits.
+
+    python experiments/fetch_forecast_history.py --wind      # the kickoff-hour WIND forecast instead
+
+`--wind` (Dec 1, 2026) writes data/cache/forecast_wind_history.csv: the 10 m wind in mph at the
+kickoff hour (the board's own definition, nflmodel/weather.py), `wind_d0` from the Historical
+Forecast API and `wind_d1..d3` from the Previous Runs API, for experiments/wind_forecast_backtest.py
+(Project doc claude/plan-wind-under-forecast-backtest-2026-12-01.md). Same calls, same pacing,
+same resume rule; the rain file is untouched.
 """
 from __future__ import annotations
 
@@ -42,6 +50,10 @@ URL_NOW = "https://historical-forecast-api.open-meteo.com/v1/forecast" + BASE
 URL_LEAD = "https://previous-runs-api.open-meteo.com/v1/forecast" + BASE
 HOURLY_NOW = "precipitation,snowfall"
 HOURLY_LEAD = ",".join(f"{v}_previous_day{n}" for n in LEADS for v in ("precipitation", "snowfall"))
+WIND_CACHE = C.CACHE / "forecast_wind_history.csv"
+WIND_NOW = "wind_speed_10m"
+WIND_LEAD = ",".join(f"wind_speed_10m_previous_day{n}" for n in LEADS)
+WIND_COLS = ["game_id", "season", "gameday", "hour", "home_team", "wind_d0"] + [f"wind_d{n}" for n in LEADS] + ["fetched"]
 COLS = ["game_id", "season", "gameday", "hour", "home_team", "rain_d0", "snow_d0"] + [f"{k}_d{n}" for n in LEADS for k in ("rain", "snow")] + ["fetched"]
 
 
@@ -49,6 +61,32 @@ def _get(url: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "nfl-model"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return json.loads(r.read())["hourly"]
+
+
+def fetch_wind_now(lat, lon, start, end) -> dict:
+    return _get(URL_NOW.format(lat=lat, lon=lon, d0=start, d1=end, hourly=WIND_NOW) + "&wind_speed_unit=mph")
+
+
+def fetch_wind_lead(lat, lon, start, end) -> dict:
+    return _get(URL_LEAD.format(lat=lat, lon=lon, d0=start, d1=end, hourly=WIND_LEAD) + "&wind_speed_unit=mph")
+
+
+def wind_rows_for(day_games: pd.DataFrame, now: dict, lead: dict | None, fetched: str) -> list[dict]:
+    """Kickoff-hour wind (mph), the value the board reads for a game (weather.at_hour), at each lead."""
+    times, ltimes = now.get("time") or [], (lead or {}).get("time") or []
+    at = lambda h, k, i: None if i is None or (h.get(k) or [None] * (i + 1))[i] is None else round(float(h[k][i]), 1)
+    out = []
+    for g in day_games.itertuples(index=False):
+        key = f"{g.gameday}T{int(g.hour):02d}:00"
+        if key not in times:
+            continue
+        i, j = times.index(key), (ltimes.index(key) if key in ltimes else None)
+        row = {"game_id": g.game_id, "season": int(g.season), "gameday": g.gameday, "hour": int(g.hour), "home_team": g.home_team,
+               "wind_d0": at(now, WIND_NOW, i), "fetched": fetched}
+        for n in LEADS:
+            row[f"wind_d{n}"] = at(lead or {}, f"wind_speed_10m_previous_day{n}", j)
+        out.append(row)
+    return out
 
 
 def fetch_now(lat, lon, start, end) -> dict:
@@ -82,10 +120,11 @@ def rows_for(day_games: pd.DataFrame, now: dict, lead: dict | None, fetched: str
     return out
 
 
-def run(games, path=CACHE, now=fetch_now, lead=fetch_lead, limit=None, pause=PAUSE, verbose=True) -> pd.DataFrame:
+def run(games, path=CACHE, now=fetch_now, lead=fetch_lead, limit=None, pause=PAUSE, verbose=True,
+        rows=rows_for, cols=COLS) -> pd.DataFrame:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    cache = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLS)
+    cache = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=cols)
     todo = wanted(games)
     todo = todo[(todo.season >= FIRST) & ~todo.game_id.isin(set(cache.game_id))]
     groups = list(todo.groupby(["lat", "lon", "season"], sort=True))
@@ -103,8 +142,8 @@ def run(games, path=CACHE, now=fetch_now, lead=fetch_lead, limit=None, pause=PAU
                 time.sleep(pause)
                 calls += 1
                 h1 = lead(lat, lon, sg.gameday.min(), sg.gameday.max())
-            rows = pd.DataFrame(rows_for(sg, h0, h1, datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")), columns=COLS)
-            rows.to_csv(path, mode="a", header=not path.exists() or path.stat().st_size == 0, index=False)
+            got = pd.DataFrame(rows(sg, h0, h1, datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")), columns=cols)
+            got.to_csv(path, mode="a", header=not path.exists() or path.stat().st_size == 0, index=False)
             ok += 1
         except Exception as exc:
             failed += 1
@@ -113,14 +152,19 @@ def run(games, path=CACHE, now=fetch_now, lead=fetch_lead, limit=None, pause=PAU
         time.sleep(pause)
     if verbose:
         print(f"  {calls} calls, {ok} stadium-seasons ok, {failed} failed")
-    return pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLS)
+    return pd.read_csv(path) if path.exists() else pd.DataFrame(columns=cols)
 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--wind", action="store_true", help="fetch the kickoff-hour wind forecast instead of rain and snow")
     a = ap.parse_args(argv)
-    run(data.load_games(refresh=False), limit=a.limit)
+    if a.wind:
+        run(data.load_games(refresh=False), path=WIND_CACHE, now=fetch_wind_now, lead=fetch_wind_lead, limit=a.limit,
+            rows=wind_rows_for, cols=WIND_COLS)
+    else:
+        run(data.load_games(refresh=False), limit=a.limit)
 
 
 if __name__ == "__main__":

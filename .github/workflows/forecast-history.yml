@@ -2,7 +2,9 @@ name: Forecast history
 
 # The rain and snow FORECAST for every played outdoor NFL home game since 2022, from
 # Open-Meteo's forecast archives (game-morning forecasts from 2022; 1, 2 and 3 days ahead from
-# 2024), for experiments/rain_forecast_backtest.py. Run by hand only, from main. Up to two
+# 2024), for experiments/rain_forecast_backtest.py; with "wind" ticked, the kickoff-hour wind forecast
+# instead (data/cache/forecast_wind_history.csv, experiments/wind_forecast_backtest.py, Dec 1, 2026).
+# Run by hand only, from main. Up to two
 # calls per stadium per season, a few minutes; a failed stadium-season is retried next run.
 # No Odds API credits.
 
@@ -12,6 +14,10 @@ on:
       limit:
         description: "Most archive calls this run (blank for all)"
         default: ""
+      wind:
+        description: "Fetch the kickoff-hour wind forecast instead of rain and snow"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,18 +45,18 @@ jobs:
         timeout-minutes: 45
         continue-on-error: true
         run: |
-          if [ -n "${{ inputs.limit }}" ]; then
-            python experiments/fetch_forecast_history.py --limit "${{ inputs.limit }}"
-          else
-            python experiments/fetch_forecast_history.py
-          fi
+          args=""
+          [ "${{ inputs.wind }}" = "true" ] && args="--wind"
+          [ -n "${{ inputs.limit }}" ] && args="$args --limit ${{ inputs.limit }}"
+          python experiments/fetch_forecast_history.py $args
       - name: Commit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/cache/forecast_history.csv
-          git diff --cached --quiet || git commit -m "Forecast history: archived rain and snow forecasts"
+          [ -f data/cache/forecast_wind_history.csv ] && git add data/cache/forecast_wind_history.csv
+          git diff --cached --quiet || git commit -m "Forecast history: archived forecasts"
           # GitHub sometimes rejects a push with a passing server error (Nov 24, 2026): try up to 4 times, 15 s apart
           for i in 1 2 3 4; do
             git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && break
