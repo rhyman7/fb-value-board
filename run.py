@@ -20,7 +20,10 @@ def main() -> None:
     if args.page:
         pipeline.build_page()
         return
-    out = pipeline.run(refresh=not args.offline, with_backtest=not args.no_backtest)
+    try:
+        out = pipeline.run(refresh=not args.offline, with_backtest=not args.no_backtest)
+    except pipeline.PlayerDataError as exc:       # the Action stops here, commits nothing: the last board stays up
+        raise SystemExit(f"Build stopped: {exc}. The board was not rebuilt; the last one stays live.")
     games = out["slate"]["games"]
     if not games:
         print("No upcoming games with lines.")

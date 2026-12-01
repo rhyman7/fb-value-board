@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import time
 
 import numpy as np
 import pandas as pd
@@ -24,6 +25,31 @@ def _clean(o):
     if isinstance(o, np.bool_):
         return bool(o)
     return o
+
+
+class PlayerDataError(RuntimeError):
+    """This season's player data could not be downloaded: the build stops and the last board stays up."""
+
+
+PLAYER_DATA_TRIES = 3
+PLAYER_DATA_WAIT = 60       # seconds between tries
+
+
+def fetch_player_data(load, tries: int = PLAYER_DATA_TRIES, wait: float = PLAYER_DATA_WAIT, sleep=time.sleep, say=print):
+    """Run `load` (the season's player downloads), trying again after a failure: `tries` in all,
+    `wait` seconds apart. Raises PlayerDataError if every try fails. Dec 1, 2026: a passing HTTP 500
+    on the player box scores let a build publish an empty Players table and game numbers without the
+    role inputs (margins up to 2.7 points off), so a failed download now stops the build (Ryan)."""
+    last = None
+    for i in range(1, tries + 1):
+        try:
+            return load()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            say(f"  player data download failed, try {i} of {tries} ({exc})")
+            if i < tries:
+                sleep(wait)
+    raise PlayerDataError(f"player data could not be downloaded after {tries} tries ({last})") from last
 
 
 def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) -> dict:
@@ -58,9 +84,15 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
 
     say("Projecting players ...")
     pg, pinfo, ptable, pproj = None, None, None, None
+
+    def load_players():
+        return (players_data.load_player_games(refresh_current=refresh, verbose=verbose),
+                players.load_availability(refresh_current=refresh, verbose=verbose))
+    # A live build stops if this season's player data can't be downloaded (fetch_player_data): the
+    # game model's role inputs and the Players table both come from it. Offline runs keep going.
+    fetched = fetch_player_data(load_players) if refresh else None
     try:
-        pg, pinfo = players_data.load_player_games(refresh_current=refresh, verbose=verbose)
-        avail = players.load_availability(refresh_current=refresh, verbose=verbose)
+        (pg, pinfo), avail = fetched if fetched is not None else load_players()
         rush = injuries.load_pass_rush(games, refresh_current=refresh, verbose=verbose)
         R = None
         try:                                      # the role signals for the game model (game_roles.py)
