@@ -682,6 +682,18 @@ boards in detail; this file is the rules.
   has `kept`. The record is also split by where the bet would be placed (`by_books`, `ledger.by_books`, Nov 11, 2026): `mine` is DraftKings, FanDuel and, since Nov 26, 2026, Kalshi, where Ryan bets (applied to every row, so the Kalshi rows flagged earlier moved from `other`; `ledger.MY_BOOKS`; `ledger.SPORTSBOOKS` is the two sportsbooks, for teasers and props, the same pair as `kickoff.MY_BOOKS`), `other` is BetMGM, Kalshi and consensus rows; both records' tables on the Model record page show the two rows, and the Best Bets record carries the same split. **College closing line value** (Nov 11, 2026): `cfbmodel/pipeline.close_by_id` keys the closing quotes by the whole-number ESPN id before grading; until then they were keyed "401856733.0" and no college row had a `clv`. One sanctioned correction: `scripts/backfill_cfb_clv.py --write` filled `close_line`, `close_prob` and `clv` (those three columns only) on the 151 college ledger results and 86 Best Bets results graded before the fix; `tests/test_cfb.py` fails if most graded college rows lack one. `data.json` carries the summary as
   `ledger` (records overall, kept, withdrawn, by tier, by market and by week, plus every row) and the Model
   record page leads with it as **Live record**; `tests/test_sheet.py` checks the files.
+- **Pinnacle moved our way (both boards, Nov 30, 2026; Ryan approved the mockup).** Display only.
+  `data/ledger_discovery.csv` and `data/cfb/ledger_discovery.csv` (`ledger.fill_discovery`,
+  append-only, written by the Update Actions right after grading): one entry per graded Spread,
+  Total or Moneyline row, `disc` = CLV at Pinnacle's own close minus CLV at Pinnacle's quote at
+  the row's `flagged_at` (`market.quotes_at`, from the stored snapshots; no Odds API calls), both at
+  the bet's line and price through the key-number curve. Pinnacle only, no DraftKings/FanDuel
+  fallback; a row with no Pinnacle quote at either time is logged `ref` "none" and not revisited.
+  The summary adds `disc_n`, `disc`, `disc_se`, `disc_toward` to every record; the Live record
+  table shows the "Pinnacle moved our way" column and one note sentence only when `all.disc_n`
+  is above zero. It never touches stakes, tiers, the bet sheet or the CLV guard. A separate file,
+  not new columns on `ledger_results.csv`, because `recommended.py` appends with the same
+  `RES_COLS`.
 - **The Best Bets record (both boards): `data/bestbets.csv`, `data/bestbets_results.csv`, and
   the same under `data/cfb/`** (`nflmodel/bestbets.py`, Oct 31, 2026). Only the bets on the
   Best bets card (`bestbets.on_card`, the page's `ON_CARD`: every tiered bet but the NFL

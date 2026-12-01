@@ -295,6 +295,14 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
         scores = {g.game_id: (g.home_score, g.away_score) for g in done.itertuples()}
         halves = {h.game_id: (h.home_h1, h.away_h1) for h in half.itertuples()} if len(half) else {}
         n_graded = ledger.grade(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", scores, close, lambda df: bets.curves(df, dist, "line"), halves=halves)
+        try:                                      # Pinnacle moved our way (ledger.fill_discovery): display only
+            need = ledger.discovery_needed(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv")
+            flag = market.quotes_at(done, "nfl", need) if need else {}
+            if flag is not None:
+                pin = market.closing_quotes(done, "nfl", {g: kick[g] for g in done.game_id}, fallback=())
+                ledger.fill_discovery(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", flag, pin, lambda df: bets.curves(df, dist, "line"))
+        except Exception as exc:
+            print(f"  ledger discovery skipped ({exc})")
         out["ledger"] = ledger.summary(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv")
         say(f"  ledger: {n_new} bets flagged, {n_graded} graded")
     except Exception as exc:
