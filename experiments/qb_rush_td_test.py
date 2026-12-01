@@ -254,7 +254,9 @@ def price_measure(base, cand, kind, rows_mask, label):
     hit, c0, c1 = hit_of(base)[idx], chance(base)[idx], chance(cand)[idx]
     gid = base["game_id"].to_numpy()[idx]
     r = _cmp((c0 - hit) ** 2, (c1 - hit) ** 2, gid)
-    fair = O.one_sided_fair(x.loc[idx, "imp"].to_numpy(float), PM.ONE_SIDED_MARGIN, "power")
+    # imp is already an implied probability: the power method of odds.one_sided_fair, applied to it
+    kpow = np.log(0.5) / np.log((1 + PM.ONE_SIDED_MARGIN) / 2)
+    fair = x.loc[idx, "imp"].to_numpy(float) ** kpow
     r["books"] = round(float(((fair - hit) ** 2).mean()), 5) if len(idx) else None
     r["mean_chance_now"], r["mean_chance_candidate"], r["books_mean"], r["scored"] = (
         round(float(c0.mean()), 4), round(float(c1.mean()), 4), round(float(fair.mean()), 4), round(float(hit.mean()), 4)) if len(idx) else (None,) * 4

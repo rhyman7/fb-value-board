@@ -3574,3 +3574,36 @@ pulls everyone toward the average starter. The QB scoring rates (B) change almos
 step is refitted. On 2014-18 the bet-time level gap was small (1.4 points); the large gap the lead
 showed sits in 2019 on. Not tested: a last step that keeps the spread (e.g. a ratio on the chain, or a
 Poisson fit), which would need its own plan, and 2019 on has now been looked at for this question.
+
+## NFL: a QB rushing-TD last step that keeps the spread, stage 1 screen (Dec 1, 2026): closed by the rule
+
+Follow-up to the entry above. Rule written and approved before the run: Project doc
+`claude/plan-qb-rush-td-spread-test-2026-12-01.md`. Script `experiments/qb_rush_td_spread_test.py`
+(committed before its first run), scores `experiments/out/qb_rush_td_spread_test.json`; run twice,
+identical. Every season to 2026 week 12 had been looked at, so this stage was a screen: a version goes to
+the January stage (games after Nov 30, 2026) only if better than current on all 10 measures. Nothing on the
+boards changed.
+
+Versions (starter only, on the per-start chain): D, a ratio k × chain; E, Poisson log-link on chain and
+per-start form; F, his own per-start TD rate shrunk toward k × chain (m = 8 to 32 pseudo-starts).
+
+| Candidate minus current (SE) | D | E | F |
+|---|---|---|---|
+| QB anytime Brier, game-day, 2014-18 | +0.00027 (0.00057) | −0.00058 (0.00053) | −0.00023 (0.00067) |
+| QB anytime Brier, bet-time, 2014-18 | +0.00119 (0.00049) | +0.00009 (0.00046) | **+0.00045 (0.00046)** |
+| QB rushing-TD RMSE, game-day / bet-time, 2014-18 | −0.0003 / +0.0012 | −0.0019 / −0.0015 | −0.0009 / −0.0001 |
+| QB anytime Brier, game-day / bet-time, 2019-26 wk 12 | +0.00019 / +0.00027 | −0.00028 / +0.00033 | −0.00023 / −0.00007 |
+| QB rushing-TD RMSE, game-day / bet-time, 2019-26 wk 12 | −0.0014 / −0.0018 | −0.0010 / −0.0004 | −0.0025 / −0.0026 |
+| DK/FD anytime prices 2023-26: close (1,818) / pricing (1,722) | −0.00015 / +0.00005 | −0.00006 / +0.00081 | −0.00070 / −0.00033 |
+| Better on | 4 of 10 | 7 of 10 | **9 of 10** |
+
+No version better on all 10, so by the rule the idea is closed and January reports only. F missed on one
+measure (bet-time 2014-18 Brier, about 1 SE worse) and was better on the other nine, including both
+price measures and every 2019-26 cell. It is the only one that lifts the running QBs (2019-26 bet-time,
+6-8 projected carries: 31.0% → 37.7% against 42.1% scored; Allen 33.9% → 39.9% against 49.3%; Hurts
+39.4% → 47.1% against 53.2%) but it also lifts pocket passers too far (0-2 carries 7.5% → 10.1% against
+8.0%). On the same priced starts the books' Brier is 0.1204 (close) and 0.1222 (pricing); the board
+0.1241 / 0.1235, F 0.1234 / 0.1232: F closes about a fifth of the gap. (The first two runs printed a wrong
+books' figure, implied probability passed where odds were expected; reported-only, fixed, judged
+measures unchanged, rerun twice identical.) Price matching: 98-99% a season at the close for 2023-25, 76% for 2026 (the live log's
+close snapshot covers few week 9-12 games); whole games without prices, not leaning by player.
