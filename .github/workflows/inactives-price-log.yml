@@ -1,0 +1,91 @@
+name: Inactives price log (trial)
+
+# One-Sunday trial (Dec 6, 2026; experiments/inactives_price_log.py), asked for by Ryan on Dec 1, 2026:
+# how long do DraftKings and FanDuel take to move teammates' props after NFL inactives come out?
+# For each NFL game, from 105 to 30 minutes before kickoff (inactives are due at 90), logs the
+# board's 13 prop markets from both books every 30 seconds. About 1,950 credits a game, 27,300 for
+# a 14-game Sunday, capped by max_credits. Writes experiments/out/inactives_price_log/. Record-only:
+# nothing here feeds the boards.
+#
+# The two schedule lines fire on Dec 6 only (10:45 am ET for the 1 pm and late-afternoon games,
+# 6:10 pm ET for the night game). REMOVE THEM after the trial: left in, they fire again on
+# Dec 6, 2027. It can also be started by hand for any other game.
+
+on:
+  schedule:
+    - cron: "45 15 6 12 *"
+    - cron: "10 23 6 12 *"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Seconds between polls"
+        default: "30"
+      max_hours:
+        description: "Longest this run may last, in hours (a job is cut off at 6)"
+        default: "5.5"
+      max_credits:
+        description: "Most credits this run may spend"
+        default: "30000"
+      markets:
+        description: "Markets, comma-separated (blank = the board's 13)"
+        default: ""
+
+permissions:
+  contents: write
+
+# its own group, not board-commits: it runs for hours and must not hold up a board build
+concurrency:
+  group: inactives-price-log
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Main only
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Run this workflow from main: from ${{ github.ref }} its files could not be committed."
+          exit 1
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Log prices
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python experiments/inactives_price_log.py --seconds "${{ inputs.seconds || '30' }}" \
+            --max-hours "${{ inputs.max_hours || '5.5' }}" --max-credits "${{ inputs.max_credits || '30000' }}" \
+            --markets "${{ inputs.markets }}"
+      - name: Commit
+        if: always()
+        run: |
+          # a run that was cut off leaves plain .csv files: compress them so nothing is lost
+          find experiments/out/inactives_price_log -name '*.csv' -exec gzip -f {} + 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/out/inactives_price_log data/props/api_usage.csv
+          git diff --cached --quiet || git commit -m "Inactives price log"
+          # The usage log is append-only and another Action may have added rows since this
+          # run checked out: on a conflict there, keep both sides' rows.
+          if ! git pull --rebase origin main; then
+            # during the rebase HEAD is origin/main and REBASE_HEAD is this run's commit
+            git show HEAD:data/props/api_usage.csv > /tmp/usage.csv
+            git show REBASE_HEAD:data/props/api_usage.csv | tail -n +2 >> /tmp/usage.csv
+            awk '!seen[$0]++' /tmp/usage.csv > data/props/api_usage.csv
+            git add data/props/api_usage.csv
+            git diff --name-only --diff-filter=U | grep -q . && { echo "unexpected conflict outside the usage log"; exit 1; }
+            GIT_EDITOR=true git rebase --continue
+          fi
+          # GitHub sometimes rejects a push with a passing server error (Nov 24, 2026): try up to 4 times, 15 s apart
+          for i in 1 2 3 4; do
+            { [ "$i" = 1 ] || git pull --rebase origin main; } && git push && break
+            [ "$i" = 4 ] && { echo "could not push after 4 attempts"; exit 1; }
+            echo "push failed (attempt $i); retrying in 15 s"; git rebase --abort 2>/dev/null || true; sleep 15
+          done
