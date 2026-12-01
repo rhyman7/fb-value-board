@@ -12,7 +12,8 @@ and team props; The Odds API carries only its NFL moneylines.
    few sample markets of each type.
 
 Writes experiments/out/polymarket_us_discovery/ (raw.json.gz, summary.json). Read-only research
-for designing the record-only feed; nothing here feeds the boards.
+for designing the record-only feed (step 3 opens the next --detail-events games one at a time,
+since the league listing carries only each game's main market); nothing here feeds the boards.
 """
 from __future__ import annotations
 
@@ -65,6 +66,7 @@ def prop_kind(m: dict) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--history-samples", type=int, default=3)
+    ap.add_argument("--detail-events", type=int, default=6)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     leagues = []
@@ -94,6 +96,20 @@ def main():
                 break
             off += 100
         raw["events"][key] = evs
+        # the league listing carries only each game's main market: open the next few upcoming
+        # games one at a time for every market (GET /v1/events/{id})
+        up = sorted((e for e in evs if not e.get("ended") and not e.get("closed")),
+                    key=lambda e: str(e.get("startTime") or e.get("startDate") or ""))[:a.detail_events]
+        detailed = []
+        for e in up:
+            try:
+                d = get(f"/v1/events/{e['id']}", {"groups": "true", "includePopularPlayerProps": "true"}).get("event") or {}
+            except Exception as exc:
+                print(f"  event {e.get('id')}: {exc}")
+                continue
+            detailed.append(d)
+        raw.setdefault("detail", {})[key] = detailed
+        evs = detailed or evs
         types, kinds, two_sided, subj_types = Counter(), Counter(), Counter(), Counter()
         samples: dict = {}
         for e in evs:
@@ -106,7 +122,7 @@ def main():
                     kinds[prop_kind(m)] += 1
                     subj_types[(m.get("subject") or {}).get("subjectType") or "none"] += 1
                 samples.setdefault(t, [])
-                if len(samples[t]) < a.history_samples:
+                if len(samples[t]) < a.history_samples and (t != "PROP" or m.get("subject")):
                     samples[t].append({"event": e.get("title"), "start": e.get("startTime") or e.get("startDate"),
                                        "slug": m.get("slug"), "title": m.get("title") or m.get("question"),
                                        "line": m.get("line"), "sides": [{k: s.get(k) for k in ("description", "price", "long", "teamId")} for s in m.get("marketSides") or []],
@@ -127,7 +143,10 @@ def main():
                     x["history_last"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(h[-1]["timestamp"]))
                     x["history_example"] = h[-1]
         summary["leagues"][key] = {
-            "found": True, "slug": lg.get("slug"), "name": lg.get("name"), "events": len(evs),
+            "found": True, "slug": lg.get("slug"), "name": lg.get("name"), "listed_events": len(raw["events"][key]),
+            "detailed_events": len(raw.get("detail", {}).get(key) or []), "events": len(evs),
+            "markets_per_detailed_event": [len(e.get("markets") or []) for e in raw.get("detail", {}).get(key) or []],
+            "fee_coefficients": dict(Counter(str(m.get("feeCoefficient")) for e in evs for m in e.get("markets") or [])),
             "events_with_markets": sum(1 for e in evs if e.get("markets")),
             "market_types": dict(types), "two_sided_quotes": dict(two_sided),
             "prop_subject_types": dict(subj_types), "prop_kinds_top": kinds.most_common(40),
