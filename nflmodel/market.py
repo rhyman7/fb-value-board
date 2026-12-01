@@ -56,7 +56,10 @@ BOOKS = ["pinnacle", "draftkings", "fanduel", "betmgm", "kalshi"]
 # are one region, so no extra credits) and stored, but load() leaves them out unless asked, so
 # no board, ledger, alert or grade sees them. Polymarket US: logged to judge whether it is worth
 # adding (Project doc claude/polymarket-lookback-*.md). Its price, like Kalshi's, has no fee in it.
-LOG_ONLY = ["polymarket_us"]
+# Circa Sports (Ryan, Nov 30, 2026; paid plans only): a second sharp book, logged to judge it as the
+# anchor and closing reference beside Pinnacle, whose odds The Odds API takes from Pinnacle's public
+# website and may be delayed (Project doc claude/discovery-clv-look-2026-11-30.md). Seven named books.
+LOG_ONLY = ["polymarket_us", "circasports"]
 SHARP = "pinnacle"                       # the anchor, when it has the game
 RETAIL = ["draftkings", "fanduel", "betmgm", "kalshi"]   # where the bets are placed
 MARKETS = ["h2h", "spreads", "totals"]
