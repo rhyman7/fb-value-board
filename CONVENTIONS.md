@@ -226,6 +226,14 @@ boards in detail; this file is the rules.
   few open and settled game markets and commits only `experiments/out/kalshi_trades_probe/`, in the
   `board-commits` group. No key, no credits; research for the maker-fill check (Project doc
   `claude/plan-exchange-fillability-check-2026-12-01.md`). Nothing reads its output.
+- The **Kalshi maker fill** Action (`kalshi-maker-fill.yml`, by hand only, Dec 1, 2026;
+  `experiments/kalshi_maker_fill.py`) measures whether a resting order on Kalshi at a fair-value price
+  would have filled before kickoff and how the filled ones did. It reads the stored market snapshots
+  and Kalshi's public market list and hourly candlesticks (no key, no credits) and commits only
+  `experiments/out/kalshi_maker_fill/`, in its own concurrency group (not `board-commits`: the fetch can take a while). The posted price is rebuilt from
+  Pinnacle's no-vig chance (Ryan's option A): the board's own "Post on Kalshi at" price is not stored.
+  Rule fixed beforehand in the Project doc `claude/plan-kalshi-maker-fill-measurement-2026-12-01.md`.
+  `--analyze` re-runs the report from the saved fetch. Nothing reads its output.
 - The **Exchange depth probe** Action (`exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/exchange_depth_probe.py`) reads Kalshi's and Polymarket US's public APIs (no key,
   no Odds API credits) and commits only `experiments/out/exchange_depth_probe/`: whether each
