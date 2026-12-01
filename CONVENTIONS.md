@@ -773,6 +773,12 @@ boards in detail; this file is the rules.
   allowed, but only as a trade-off for Ryan: the seasons that picked the piece cannot also confirm it
   (the Nov 17 role-change pieces and the Nov 29 RB rushing-yards lead are examples).
 - Every model test includes a props check where relevant.
+- **Murphy decomposition beside every Brier score (Nov 30, 2026, Ryan).** Test results report each
+  Brier measure's reliability (calibration error, lower is better), resolution (separation, higher
+  is better) and uncertainty, current and candidate, from `nflmodel/scoring.py` (`murphy`,
+  `murphy_pair`; the same file is `nbamodel/scoring.py` in rhyman7/bb-value-board). It is
+  descriptive: it says whether a change helped calibration or separation, and the keep rule still
+  judges only the pre-set measures with paired standard errors.
 - **Player-projection tests are scored at bet time too (Nov 11, 2026).** Any change whose input is
   who is expected to play (shares, team sums, usage handed to teammates, availability) is scored on
   bet-time projections (`players.build(pregame=True)`, the pricing-snapshot lines) as well as on the
