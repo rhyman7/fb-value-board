@@ -381,8 +381,11 @@ boards in detail; this file is the rules.
   the maker prices in cents (`odds.kalshi_post_at`), computed against the chance the stakes
   are sized from (`p_post` on each quote, `bets.stake_prob`: the model shrunk toward the sharp
   no-vig number by the haircut, so Pinnacle's own number on the NFL board while its haircut
-  is 0); derivative quotes, which carry no `p_post`, use the model's chance. The page shows them as "Post on Kalshi
-  at Xc" with a tooltip saying a resting order may not fill. The ledger still records a
+  is 0); derivative quotes, which carry no `p_post`, use the model's chance. The page shows them as "Kalshi: pay no
+  more than Xc" (Dec 1, 2026; before that "Post on Kalshi at Xc"), worded as a ceiling, with a tooltip
+  giving the maker-fill measurement: of 6,085 resting orders at this kind of price (Oct 30 to Nov 30,
+  2026), about half filled for certain and those stood at about -1% to -3% by kickoff (Project doc
+  `claude/kalshi-maker-fill-results-2026-12-01.md`). Wording only: the numbers are unchanged. The ledger still records a
   Kalshi bet at the taker price it was flagged at.
   **Derivatives (both boards, Oct 30, 2026):** the same Action fetches the derivative markets
   (`team_totals`, `spreads_h1`, `totals_h1`, `h2h_h1`; `nflmodel/derivs.py`) into the same
