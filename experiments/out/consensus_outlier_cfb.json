@@ -1,0 +1,662 @@
+{
+ "league": "cfb",
+ "books_per_game_median": 11.0,
+ "pieces": [
+  {
+   "market": "Spread",
+   "snapshot": "open",
+   "filter": "none",
+   "tuning": {
+    "bets": 28,
+    "w": 9,
+    "l": 19,
+    "p": 0,
+    "ret": -0.3949,
+    "ret_se": 0.1692,
+    "clv": 0.009,
+    "clv_se": 0.021,
+    "clv_n": 28
+   },
+   "holdout": {
+    "bets": 11,
+    "w": 7,
+    "l": 4,
+    "p": 0,
+    "ret": 0.1861,
+    "ret_se": 0.2235,
+    "clv": 0.0137,
+    "clv_se": 0.0263,
+    "clv_n": 11
+   },
+   "2026": {
+    "bets": 11,
+    "w": 6,
+    "l": 5,
+    "p": 0,
+    "ret": 0.0115,
+    "ret_se": 0.2372,
+    "clv": -0.0126,
+    "clv_se": 0.0191,
+    "clv_n": 11
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 10,
+      "w": 3,
+      "l": 7,
+      "p": 0,
+      "ret": -0.4308,
+      "ret_se": 0.2899,
+      "clv": 0.0261,
+      "clv_se": 0.0256,
+      "clv_n": 10
+     },
+     "holdout": {
+      "bets": 4,
+      "w": 4,
+      "l": 0,
+      "p": 0,
+      "ret": 0.8707,
+      "ret_se": 0.018,
+      "clv": -0.0109,
+      "clv_se": 0.0481,
+      "clv_n": 4
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 11,
+      "w": 4,
+      "l": 7,
+      "p": 0,
+      "ret": -0.3201,
+      "ret_se": 0.2845,
+      "clv": 0.0016,
+      "clv_se": 0.0355,
+      "clv_n": 11
+     },
+     "fanduel": {
+      "bets": 28,
+      "w": 12,
+      "l": 16,
+      "p": 0,
+      "ret": -0.196,
+      "ret_se": 0.1787,
+      "clv": 0.0137,
+      "clv_se": 0.0188,
+      "clv_n": 28
+     }
+    },
+    "bets_per_season": 7.8
+   }
+  },
+  {
+   "market": "Spread",
+   "snapshot": "open",
+   "filter": "model agrees",
+   "tuning": {
+    "bets": 13,
+    "w": 5,
+    "l": 8,
+    "p": 0,
+    "ret": -0.2691,
+    "ret_se": 0.2669,
+    "clv": 0.0448,
+    "clv_se": 0.0372,
+    "clv_n": 13
+   },
+   "holdout": {
+    "bets": 4,
+    "w": 3,
+    "l": 1,
+    "p": 0,
+    "ret": 0.401,
+    "ret_se": 0.4672,
+    "clv": 0.0486,
+    "clv_se": 0.0554,
+    "clv_n": 4
+   },
+   "2026": {
+    "bets": 6,
+    "w": 2,
+    "l": 4,
+    "p": 0,
+    "ret": -0.3702,
+    "ret_se": 0.3983,
+    "clv": 0.0301,
+    "clv_se": 0.0288,
+    "clv_n": 6
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 4,
+      "w": 1,
+      "l": 3,
+      "p": 0,
+      "ret": -0.5119,
+      "ret_se": 0.4881,
+      "clv": 0.0642,
+      "clv_se": 0.052,
+      "clv_n": 4
+     },
+     "holdout": {
+      "bets": 1,
+      "w": 1,
+      "l": 0,
+      "p": 0,
+      "ret": 0.9091,
+      "ret_se": NaN,
+      "clv": 0.1058,
+      "clv_se": null,
+      "clv_n": 1
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 4,
+      "w": 1,
+      "l": 3,
+      "p": 0,
+      "ret": -0.5381,
+      "ret_se": 0.4619,
+      "clv": 0.0585,
+      "clv_se": 0.093,
+      "clv_n": 4
+     },
+     "fanduel": {
+      "bets": 13,
+      "w": 7,
+      "l": 6,
+      "p": 0,
+      "ret": 0.0198,
+      "ret_se": 0.2726,
+      "clv": 0.0418,
+      "clv_se": 0.0308,
+      "clv_n": 13
+     }
+    },
+    "bets_per_season": 3.4
+   }
+  },
+  {
+   "market": "Spread",
+   "snapshot": "close",
+   "filter": "none",
+   "tuning": {
+    "bets": 85,
+    "w": 40,
+    "l": 45,
+    "p": 0,
+    "ret": -0.1164,
+    "ret_se": 0.0974,
+    "clv": 0.0576,
+    "clv_se": 0.011,
+    "clv_n": 84
+   },
+   "holdout": {
+    "bets": 21,
+    "w": 13,
+    "l": 8,
+    "p": 0,
+    "ret": 0.1481,
+    "ret_se": 0.1898,
+    "clv": -0.0231,
+    "clv_se": 0.0045,
+    "clv_n": 21
+   },
+   "2026": {
+    "bets": 8,
+    "w": 5,
+    "l": 3,
+    "p": 0,
+    "ret": 0.1504,
+    "ret_se": 0.2327,
+    "clv": -0.0329,
+    "clv_se": 0.0052,
+    "clv_n": 8
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 55,
+      "w": 29,
+      "l": 26,
+      "p": 0,
+      "ret": -0.0113,
+      "ret_se": 0.1227,
+      "clv": 0.0888,
+      "clv_se": 0.0137,
+      "clv_n": 55
+     },
+     "holdout": {
+      "bets": 11,
+      "w": 6,
+      "l": 5,
+      "p": 0,
+      "ret": 0.0081,
+      "ret_se": 0.2911,
+      "clv": -0.0162,
+      "clv_se": 0.0056,
+      "clv_n": 11
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 29,
+      "w": 12,
+      "l": 17,
+      "p": 0,
+      "ret": -0.2275,
+      "ret_se": 0.1738,
+      "clv": 0.032,
+      "clv_se": 0.0148,
+      "clv_n": 29
+     },
+     "fanduel": {
+      "bets": 77,
+      "w": 41,
+      "l": 36,
+      "p": 0,
+      "ret": -0.0024,
+      "ret_se": 0.1073,
+      "clv": 0.045,
+      "clv_se": 0.0121,
+      "clv_n": 76
+     }
+    },
+    "bets_per_season": 21.2
+   }
+  },
+  {
+   "market": "Spread",
+   "snapshot": "close",
+   "filter": "model agrees",
+   "tuning": {
+    "bets": 36,
+    "w": 18,
+    "l": 18,
+    "p": 0,
+    "ret": -0.0593,
+    "ret_se": 0.159,
+    "clv": 0.0692,
+    "clv_se": 0.0173,
+    "clv_n": 36
+   },
+   "holdout": {
+    "bets": 9,
+    "w": 6,
+    "l": 3,
+    "p": 0,
+    "ret": 0.2399,
+    "ret_se": 0.31,
+    "clv": -0.0236,
+    "clv_se": 0.007,
+    "clv_n": 9
+   },
+   "2026": {
+    "bets": 4,
+    "w": 4,
+    "l": 0,
+    "p": 0,
+    "ret": 0.8425,
+    "ret_se": 0.0107,
+    "clv": -0.031,
+    "clv_se": 0.0017,
+    "clv_n": 4
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 24,
+      "w": 12,
+      "l": 12,
+      "p": 0,
+      "ret": -0.0594,
+      "ret_se": 0.1962,
+      "clv": 0.0975,
+      "clv_se": 0.0199,
+      "clv_n": 24
+     },
+     "holdout": {
+      "bets": 4,
+      "w": 2,
+      "l": 2,
+      "p": 0,
+      "ret": -0.0743,
+      "ret_se": 0.5345,
+      "clv": -0.0239,
+      "clv_se": 0.011,
+      "clv_n": 4
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 10,
+      "w": 4,
+      "l": 6,
+      "p": 0,
+      "ret": -0.2522,
+      "ret_se": 0.3053,
+      "clv": 0.0274,
+      "clv_se": 0.0261,
+      "clv_n": 10
+     },
+     "fanduel": {
+      "bets": 35,
+      "w": 20,
+      "l": 15,
+      "p": 0,
+      "ret": 0.0727,
+      "ret_se": 0.1594,
+      "clv": 0.0572,
+      "clv_se": 0.0177,
+      "clv_n": 35
+     }
+    },
+    "bets_per_season": 9.0
+   }
+  },
+  {
+   "market": "Total",
+   "snapshot": "open",
+   "filter": "none",
+   "tuning": {
+    "bets": 42,
+    "w": 25,
+    "l": 17,
+    "p": 0,
+    "ret": 0.1354,
+    "ret_se": 0.1462,
+    "clv": 0.1701,
+    "clv_se": 0.0212,
+    "clv_n": 42
+   },
+   "holdout": {
+    "bets": 2,
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "ret": -0.0536,
+    "ret_se": 0.9464,
+    "clv": -0.0374,
+    "clv_se": 0.0204,
+    "clv_n": 2
+   },
+   "2026": {
+    "bets": 2,
+    "w": 2,
+    "l": 0,
+    "p": 0,
+    "ret": 0.8553,
+    "ret_se": 0.0219,
+    "clv": 0.0392,
+    "clv_se": 0.0401,
+    "clv_n": 2
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 26,
+      "w": 18,
+      "l": 8,
+      "p": 0,
+      "ret": 0.3217,
+      "ret_se": 0.1762,
+      "clv": 0.2214,
+      "clv_se": 0.0288,
+      "clv_n": 26
+     },
+     "holdout": {
+      "bets": 0
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 1,
+      "w": 0,
+      "l": 1,
+      "p": 0,
+      "ret": -1.0,
+      "ret_se": NaN,
+      "clv": 0.1189,
+      "clv_se": null,
+      "clv_n": 1
+     },
+     "fanduel": {
+      "bets": 43,
+      "w": 26,
+      "l": 17,
+      "p": 0,
+      "ret": 0.153,
+      "ret_se": 0.1439,
+      "clv": 0.1617,
+      "clv_se": 0.0218,
+      "clv_n": 43
+     }
+    },
+    "bets_per_season": 8.8
+   }
+  },
+  {
+   "market": "Total",
+   "snapshot": "open",
+   "filter": "model agrees",
+   "tuning": {
+    "bets": 21,
+    "w": 10,
+    "l": 11,
+    "p": 0,
+    "ret": -0.0909,
+    "ret_se": 0.2132,
+    "clv": 0.138,
+    "clv_se": 0.0244,
+    "clv_n": 21
+   },
+   "holdout": {
+    "bets": 1,
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "ret": -1.0,
+    "ret_se": NaN,
+    "clv": -0.0171,
+    "clv_se": null,
+    "clv_n": 1
+   },
+   "2026": {
+    "bets": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "ret": 0.8772,
+    "ret_se": NaN,
+    "clv": -0.0008,
+    "clv_se": null,
+    "clv_n": 1
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 11,
+      "w": 6,
+      "l": 5,
+      "p": 0,
+      "ret": 0.0413,
+      "ret_se": 0.3006,
+      "clv": 0.1862,
+      "clv_se": 0.037,
+      "clv_n": 11
+     },
+     "holdout": {
+      "bets": 0
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 0
+     },
+     "fanduel": {
+      "bets": 22,
+      "w": 10,
+      "l": 12,
+      "p": 0,
+      "ret": -0.1322,
+      "ret_se": 0.2074,
+      "clv": 0.1309,
+      "clv_se": 0.0243,
+      "clv_n": 22
+     }
+    },
+    "bets_per_season": 7.3
+   }
+  },
+  {
+   "market": "Total",
+   "snapshot": "close",
+   "filter": "none",
+   "tuning": {
+    "bets": 42,
+    "w": 17,
+    "l": 25,
+    "p": 0,
+    "ret": -0.2351,
+    "ret_se": 0.1449,
+    "clv": 0.1198,
+    "clv_se": 0.0185,
+    "clv_n": 42
+   },
+   "holdout": {
+    "bets": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "ret": 0.8929,
+    "ret_se": NaN,
+    "clv": 0.0154,
+    "clv_se": null,
+    "clv_n": 1
+   },
+   "2026": {
+    "bets": 0
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 22,
+      "w": 12,
+      "l": 10,
+      "p": 0,
+      "ret": 0.0306,
+      "ret_se": 0.2053,
+      "clv": 0.184,
+      "clv_se": 0.0285,
+      "clv_n": 22
+     },
+     "holdout": {
+      "bets": 0
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 16,
+      "w": 2,
+      "l": 14,
+      "p": 0,
+      "ret": -0.7663,
+      "ret_se": 0.1596,
+      "clv": 0.0775,
+      "clv_se": 0.0189,
+      "clv_n": 16
+     },
+     "fanduel": {
+      "bets": 27,
+      "w": 16,
+      "l": 11,
+      "p": 0,
+      "ret": 0.1214,
+      "ret_se": 0.1824,
+      "clv": 0.1409,
+      "clv_se": 0.026,
+      "clv_n": 27
+     }
+    },
+    "bets_per_season": 14.3
+   }
+  },
+  {
+   "market": "Total",
+   "snapshot": "close",
+   "filter": "model agrees",
+   "tuning": {
+    "bets": 21,
+    "w": 6,
+    "l": 15,
+    "p": 0,
+    "ret": -0.4638,
+    "ret_se": 0.1896,
+    "clv": 0.0942,
+    "clv_se": 0.0143,
+    "clv_n": 21
+   },
+   "holdout": {
+    "bets": 0
+   },
+   "2026": {
+    "bets": 0
+   },
+   "verdict": "too few bets",
+   "reported": {
+    "two_unit": {
+     "tuning": {
+      "bets": 13,
+      "w": 6,
+      "l": 7,
+      "p": 0,
+      "ret": -0.1339,
+      "ret_se": 0.2701,
+      "clv": 0.1172,
+      "clv_se": 0.0181,
+      "clv_n": 13
+     },
+     "holdout": {
+      "bets": 0
+     }
+    },
+    "by_book": {
+     "draftkings": {
+      "bets": 8,
+      "w": 1,
+      "l": 7,
+      "p": 0,
+      "ret": -0.7663,
+      "ret_se": 0.2337,
+      "clv": 0.0514,
+      "clv_se": 0.0177,
+      "clv_n": 8
+     },
+     "fanduel": {
+      "bets": 13,
+      "w": 5,
+      "l": 8,
+      "p": 0,
+      "ret": -0.2777,
+      "ret_se": 0.2638,
+      "clv": 0.1206,
+      "clv_se": 0.0168,
+      "clv_n": 13
+     }
+    },
+    "bets_per_season": 10.5
+   }
+  }
+ ]
+}
