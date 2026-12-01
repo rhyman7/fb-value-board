@@ -30,6 +30,12 @@ Added Nov 29, 2026 (the 5M plan; Ryan's 2.5M cap for that month's backfills):
 
 `plan` lists the snapshots and `estimate` their cost before anything is spent.
 
+All books (added Nov 30, 2026, for the consensus-outlier test in
+claude/plan-book-ideas-tests-2026-11-30.md): with all_books=True, every book in ALL_REGIONS ("us")
+is fetched instead of the three named books, at 10 credits per market per region, and saved
+under data/market/history_all/ in the same layout, so the three-book files and everything that
+reads them are untouched. open and close kinds only.
+
 Saved as data/market/history/<league>/<season>/<kind>_<YYYYMMDDTHHMM>.csv (the requested
 time, UTC), with market.COLS: `snapshot` is the API's own timestamp. A header-only file means
 the API had nothing (or answered 404) and is never asked for again; any other error skips the
@@ -48,6 +54,8 @@ import pandas as pd
 from . import config as C, market as M, oddsapi
 
 HIST = C.DATA / "market" / "history"
+HIST_ALL = C.DATA / "market" / "history_all"      # --all-books: every book in ALL_REGIONS (Nov 30, 2026)
+ALL_REGIONS = "us"
 BOOKS = ["pinnacle", "draftkings", "fanduel"]
 MARKETS = ["spreads", "totals", "h2h"]
 OPEN_HOUR = 12                                   # Monday, UTC
@@ -149,11 +157,12 @@ def target(d, kind: str, at: pd.Timestamp, todo: list[str]):
     return base if not base.exists() else d / file_name(kind, at, todo)
 
 
-def estimate(league: str, season: int, markets=MARKETS, window_min: int | None = None, kinds=("open", "close")) -> dict:
+def estimate(league: str, season: int, markets=MARKETS, window_min: int | None = None, kinds=("open", "close"),
+             all_books: bool = False) -> dict:
     """Snapshots still to fetch and their worst-case cost (every market returned)."""
     g = schedule(league, season)
     p = plan(g, league, window_min, kinds)
-    d = HIST / league / str(season)
+    d = (HIST_ALL if all_books else HIST) / league / str(season)
     miss = [missing_markets(d, r.kind, r.at, markets) for r in p.itertuples()]
     todo = p[[bool(m) for m in miss]]
     if any(k in EVENT_KINDS for k in kinds):      # per-game moments: 10 x markets per game covered, plus the events list
@@ -186,11 +195,13 @@ def _write(path, rows: pd.DataFrame) -> None:
 
 
 def run(client, league: str, season: int, max_credits: int, markets=MARKETS, books=BOOKS,
-        window_min: int | None = None, kinds=("open", "close"), verbose: bool = True) -> dict:
+        window_min: int | None = None, kinds=("open", "close"), verbose: bool = True, all_books: bool = False) -> dict:
     say = print if verbose else (lambda *a, **k: None)
     if season < FIRST_SEASON:
         raise ValueError(f"historical game odds start in {FIRST_SEASON}")
-    out_dir = HIST / league / str(season)
+    if all_books and set(kinds) - {"open", "close"}:
+        raise ValueError("all_books: open and close kinds only")
+    out_dir = (HIST_ALL if all_books else HIST) / league / str(season)
     p = plan(schedule(league, season), league, window_min, kinds)
     per = 10 * len(markets)
     spent, fetched, skipped, probe_ok = 0, 0, 0, False
@@ -215,7 +226,8 @@ def run(client, league: str, season: int, max_credits: int, markets=MARKETS, boo
                 f"{cost} credits (total {spent}, left {client.remaining})")
             continue
         try:
-            body = client.historical_sport_odds(M.SPORTS[league], list(todo), _iso(r.at), list(books))
+            body = (client.historical_sport_odds(M.SPORTS[league], list(todo), _iso(r.at), None, regions=ALL_REGIONS)
+                    if all_books else client.historical_sport_odds(M.SPORTS[league], list(todo), _iso(r.at), list(books)))
         except oddsapi.BudgetError as e:
             say(f"  {e}")
             return {"spent": spent, "snapshots": fetched, "skipped": skipped, "complete": False}

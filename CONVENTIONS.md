@@ -182,7 +182,7 @@ boards in detail; this file is the rules.
   only by hand; to resume one, start a new run with the same inputs, never **Re-run** (it
   checks out the old commit and fetches the season again, ~16,000 credits).
 - The **Market line backfill** Action (`market-backfill.yml`, by hand only;
-  `nflmodel/marketbackfill.py`) commits only `data/market/history/` and
+  `nflmodel/marketbackfill.py`) commits only `data/market/history/` (and `history_all/`) and
   `data/props/api_usage.csv`, in the `board-commits` group: past Pinnacle, DraftKings and
   FanDuel game lines for one league-season per run, an "open" snapshot each Monday 12:00 UTC
   and a "close" before each cluster of kickoffs. Its `plan` input (on by default) prints the
@@ -192,6 +192,12 @@ boards in detail; this file is the rules.
   totals, first-half and first-quarter lines and alternate spreads and totals,
   `marketbackfill.DERIV_MARKETS`; cost 10 x markets per game). `load()` still returns only open
   and close, so existing graders are unchanged; `load_kinds()` reads the new kinds.
+  From Nov 30, 2026 its `all_books` input (off by default) fetches **every US book** instead of
+  the three named ones (The Odds API's `us` region, `marketbackfill.ALL_REGIONS`; 10 credits per
+  market per snapshot, open and close only) and saves them under `data/market/history_all/` in
+  the same layout, which the Action also commits. Nothing reads that folder except the
+  consensus-outlier test (`claude/plan-book-ideas-tests-2026-11-30.md`), so the three-book files
+  and every grader that uses them are unchanged.
   One file per snapshot, never edited; a header-only file is a snapshot the API had nothing
   for. Resume a stopped run with a new run and the same inputs, never **Re-run**. The boards
   never read these files; `experiments/pinnacle_grade.py` does.
