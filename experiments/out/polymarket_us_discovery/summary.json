@@ -1,0 +1,2833 @@
+{
+ "pulled_at": "2026-12-01T01:16:51Z",
+ "all_leagues": [
+  {
+   "name": "European T20 Premier League",
+   "slug": "etpl",
+   "abbreviation": null
+  },
+  {
+   "name": "MLB",
+   "slug": "mlb",
+   "abbreviation": "MLB"
+  },
+  {
+   "name": "Formula 1",
+   "slug": "f1",
+   "abbreviation": null
+  },
+  {
+   "name": "Boxing",
+   "slug": "boxing",
+   "abbreviation": null
+  },
+  {
+   "name": "Polymarket Open",
+   "slug": "poly-open",
+   "abbreviation": null
+  },
+  {
+   "name": "ITF Men",
+   "slug": "itfm",
+   "abbreviation": null
+  },
+  {
+   "name": "ITF Women",
+   "slug": "itfw",
+   "abbreviation": null
+  },
+  {
+   "name": "World Cup",
+   "slug": "fwc",
+   "abbreviation": null
+  },
+  {
+   "name": "Golf",
+   "slug": "masters",
+   "abbreviation": null
+  },
+  {
+   "name": "THE CJ CUP Byron Nelson",
+   "slug": "cjcupbyr",
+   "abbreviation": null
+  },
+  {
+   "name": "UCL",
+   "slug": "ucl",
+   "abbreviation": null
+  },
+  {
+   "name": "EPL",
+   "slug": "epl",
+   "abbreviation": null
+  },
+  {
+   "name": "NBA Summer League",
+   "slug": "nbasl",
+   "abbreviation": null
+  },
+  {
+   "name": "CBB",
+   "slug": "cbb",
+   "abbreviation": "CBB"
+  },
+  {
+   "name": "WNBA",
+   "slug": "wnba",
+   "abbreviation": null
+  },
+  {
+   "name": "UEFA",
+   "slug": "uefa",
+   "abbreviation": null
+  },
+  {
+   "name": "MLS",
+   "slug": "mls",
+   "abbreviation": "MLS"
+  },
+  {
+   "name": "TOUR Championship",
+   "slug": "cham",
+   "abbreviation": null
+  },
+  {
+   "name": "Cycling",
+   "slug": "cycling",
+   "abbreviation": null
+  },
+  {
+   "name": "NHL",
+   "slug": "nhl",
+   "abbreviation": "NHL"
+  },
+  {
+   "name": "NFL",
+   "slug": "nfl",
+   "abbreviation": "NFL"
+  },
+  {
+   "name": "La Liga",
+   "slug": "lal",
+   "abbreviation": null
+  },
+  {
+   "name": "CWS",
+   "slug": "cws",
+   "abbreviation": null
+  },
+  {
+   "name": "Bundesliga",
+   "slug": "bun",
+   "abbreviation": null
+  },
+  {
+   "name": "UFC",
+   "slug": "ufc",
+   "abbreviation": "UFC"
+  },
+  {
+   "name": "WCBB",
+   "slug": "wcbb",
+   "abbreviation": null
+  },
+  {
+   "name": "Cadillac Championship",
+   "slug": "cadi",
+   "abbreviation": null
+  },
+  {
+   "name": "League of Legends",
+   "slug": "lol",
+   "abbreviation": null
+  },
+  {
+   "name": "ONEflight Myrtle Beach Classic",
+   "slug": "onefmyrtbeac",
+   "abbreviation": null
+  },
+  {
+   "name": "Truist Championship",
+   "slug": "trui",
+   "abbreviation": null
+  },
+  {
+   "name": "ATP Challenger Qualifiers",
+   "slug": "atpcq",
+   "abbreviation": null
+  },
+  {
+   "name": "IPL",
+   "slug": "ipl",
+   "abbreviation": null
+  },
+  {
+   "name": "RBC Heritage",
+   "slug": "rbcheri",
+   "abbreviation": null
+  },
+  {
+   "name": "Chance Liga",
+   "slug": "flc",
+   "abbreviation": null
+  },
+  {
+   "name": "CS2",
+   "slug": "cs2",
+   "abbreviation": null
+  },
+  {
+   "name": "Charles Schwab Challenge",
+   "slug": "charschw",
+   "abbreviation": null
+  },
+  {
+   "name": "Call of Duty",
+   "slug": "cod",
+   "abbreviation": null
+  },
+  {
+   "name": "Worst Cup",
+   "slug": "twc",
+   "abbreviation": null
+  },
+  {
+   "name": "Valero Texas Open",
+   "slug": "valetexa",
+   "abbreviation": null
+  },
+  {
+   "name": "Test International",
+   "slug": "test",
+   "abbreviation": null
+  },
+  {
+   "name": "Indy 500",
+   "slug": "indy500",
+   "abbreviation": null
+  },
+  {
+   "name": "PGA Championship",
+   "slug": "pgacham",
+   "abbreviation": null
+  },
+  {
+   "name": "Hungarian NB I",
+   "slug": "nb1",
+   "abbreviation": null
+  },
+  {
+   "name": "the Memorial Tournament pres. by Workday",
+   "slug": "memotour",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Blast (M)",
+   "slug": "t20blast",
+   "abbreviation": null
+  },
+  {
+   "name": "MLS All-Star Game",
+   "slug": "mlsas",
+   "abbreviation": null
+  },
+  {
+   "name": "Serie A",
+   "slug": "sea",
+   "abbreviation": null
+  },
+  {
+   "name": "Big League Wiffle Ball",
+   "slug": "blw",
+   "abbreviation": null
+  },
+  {
+   "name": "Major League Cricket",
+   "slug": "mlc",
+   "abbreviation": null
+  },
+  {
+   "name": "Valorant",
+   "slug": "valorant",
+   "abbreviation": null
+  },
+  {
+   "name": "Dota 2",
+   "slug": "dota2",
+   "abbreviation": null
+  },
+  {
+   "name": "NCAA Men's Soccer",
+   "slug": "ncaams",
+   "abbreviation": null
+  },
+  {
+   "name": "ICAA",
+   "slug": "icaa",
+   "abbreviation": null
+  },
+  {
+   "name": "RBC Canadian Open",
+   "slug": "rbccana",
+   "abbreviation": null
+  },
+  {
+   "name": "Friendlies",
+   "slug": "intf",
+   "abbreviation": null
+  },
+  {
+   "name": "ITTF",
+   "slug": "ittf",
+   "abbreviation": null
+  },
+  {
+   "name": "TT Elite Series",
+   "slug": "ttelite",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Blast (W)",
+   "slug": "t20blastw",
+   "abbreviation": null
+  },
+  {
+   "name": "ITF Mens",
+   "slug": "itfme",
+   "abbreviation": null
+  },
+  {
+   "name": "ITF Womens",
+   "slug": "itfwo",
+   "abbreviation": null
+  },
+  {
+   "name": "Rocket Classic",
+   "slug": "rockclas",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga MX",
+   "slug": "lmx",
+   "abbreviation": null
+  },
+  {
+   "name": "U.S. Open",
+   "slug": "us",
+   "abbreviation": null
+  },
+  {
+   "name": "Major League Pickleball",
+   "slug": "mlp",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 International (M)",
+   "slug": "t20i",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 International (W)",
+   "slug": "t20iw",
+   "abbreviation": null
+  },
+  {
+   "name": "KBO",
+   "slug": "kbo",
+   "abbreviation": null
+  },
+  {
+   "name": "3M Open",
+   "slug": "3m",
+   "abbreviation": null
+  },
+  {
+   "name": "Professional Darts Corporation",
+   "slug": "pdcdarts",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Portugal",
+   "slug": "ligpor",
+   "abbreviation": null
+  },
+  {
+   "name": "NPB",
+   "slug": "npb",
+   "abbreviation": null
+  },
+  {
+   "name": "WTT",
+   "slug": "wtt",
+   "abbreviation": null
+  },
+  {
+   "name": "Travelers Championship",
+   "slug": "travcham",
+   "abbreviation": null
+  },
+  {
+   "name": "Women's T20 World Cup",
+   "slug": "t20worldcupw",
+   "abbreviation": null
+  },
+  {
+   "name": "Dodgeball",
+   "slug": "dodgeball",
+   "abbreviation": null
+  },
+  {
+   "name": "CFB",
+   "slug": "cfb",
+   "abbreviation": "CFB"
+  },
+  {
+   "name": "Caribbean Premier League",
+   "slug": "cpl",
+   "abbreviation": null
+  },
+  {
+   "name": "Saudi Pro League",
+   "slug": "spl",
+   "abbreviation": null
+  },
+  {
+   "name": "MotoGP",
+   "slug": "motogp",
+   "abbreviation": null
+  },
+  {
+   "name": "Corales Puntacana Championship",
+   "slug": "corapunt",
+   "abbreviation": null
+  },
+  {
+   "name": "FIBA",
+   "slug": "fibawcq",
+   "abbreviation": null
+  },
+  {
+   "name": "UEFA Super Cup",
+   "slug": "usc",
+   "abbreviation": null
+  },
+  {
+   "name": "Egyptian Premier League",
+   "slug": "egpl",
+   "abbreviation": null
+  },
+  {
+   "name": "Czech Liga Pro",
+   "slug": "czechligapro",
+   "abbreviation": null
+  },
+  {
+   "name": "Russia Liga Pro",
+   "slug": "russialigapro",
+   "abbreviation": null
+  },
+  {
+   "name": "Genesis Scottish Open",
+   "slug": "genescot",
+   "abbreviation": null
+  },
+  {
+   "name": "TT Cup",
+   "slug": "ttcup",
+   "abbreviation": null
+  },
+  {
+   "name": "Setka Cup",
+   "slug": "setkacup",
+   "abbreviation": null
+  },
+  {
+   "name": "Challenger Series",
+   "slug": "ttchallenger",
+   "abbreviation": null
+  },
+  {
+   "name": "Win Cup",
+   "slug": "wincup",
+   "abbreviation": null
+  },
+  {
+   "name": "S\u00fcper Lig",
+   "slug": "tsl",
+   "abbreviation": null
+  },
+  {
+   "name": "ISCO Championship",
+   "slug": "iscocham",
+   "abbreviation": null
+  },
+  {
+   "name": "Misc",
+   "slug": "misc",
+   "abbreviation": null
+  },
+  {
+   "name": "Scottish League Cup",
+   "slug": "sclc",
+   "abbreviation": null
+  },
+  {
+   "name": "John Deere Classic",
+   "slug": "johndeer",
+   "abbreviation": null
+  },
+  {
+   "name": "Ekstraklasa",
+   "slug": "ekst",
+   "abbreviation": null
+  },
+  {
+   "name": "The Open",
+   "slug": "theopen",
+   "abbreviation": null
+  },
+  {
+   "name": "PrvaLiga",
+   "slug": "svnp",
+   "abbreviation": null
+  },
+  {
+   "name": "Austrian Bundesliga",
+   "slug": "atbl",
+   "abbreviation": null
+  },
+  {
+   "name": "USL Championship",
+   "slug": "uslc",
+   "abbreviation": null
+  },
+  {
+   "name": "Allsvenskan",
+   "slug": "alsv",
+   "abbreviation": null
+  },
+  {
+   "name": "Brasileir\u00e3o",
+   "slug": "bra",
+   "abbreviation": null
+  },
+  {
+   "name": "S\u00e9rie B",
+   "slug": "brb",
+   "abbreviation": null
+  },
+  {
+   "name": "K League 1",
+   "slug": "kl1",
+   "abbreviation": null
+  },
+  {
+   "name": "Chinese Professional Baseball League",
+   "slug": "cpbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Eliteserien",
+   "slug": "els",
+   "abbreviation": null
+  },
+  {
+   "name": "CSL",
+   "slug": "csl",
+   "abbreviation": null
+  },
+  {
+   "name": "OBOS-ligaen",
+   "slug": "nor1",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Argentina",
+   "slug": "lpa",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga 1",
+   "slug": "pl1",
+   "abbreviation": null
+  },
+  {
+   "name": "SuperLiga",
+   "slug": "slr",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Colombia",
+   "slug": "lco",
+   "abbreviation": null
+  },
+  {
+   "name": "RPL",
+   "slug": "rpl",
+   "abbreviation": null
+  },
+  {
+   "name": "Primera Chile",
+   "slug": "pdc",
+   "abbreviation": null
+  },
+  {
+   "name": "Nik\u00e9 Liga",
+   "slug": "nls",
+   "abbreviation": null
+  },
+  {
+   "name": "Superliga",
+   "slug": "sld",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Nacional",
+   "slug": "lng",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Prom\u00e9rica",
+   "slug": "lpc",
+   "abbreviation": null
+  },
+  {
+   "name": "LigaPro Ecuador",
+   "slug": "ecu1",
+   "abbreviation": null
+  },
+  {
+   "name": "Danish 1. Division",
+   "slug": "den1",
+   "abbreviation": null
+  },
+  {
+   "name": "LOI Premier Division",
+   "slug": "irlp",
+   "abbreviation": null
+  },
+  {
+   "name": "LOI First Division",
+   "slug": "irl1",
+   "abbreviation": null
+  },
+  {
+   "name": "Veikkausliiga",
+   "slug": "vkl",
+   "abbreviation": null
+  },
+  {
+   "name": "DFB-Pokal",
+   "slug": "dfb",
+   "abbreviation": null
+  },
+  {
+   "name": "Danish Golf Championship",
+   "slug": "danigolf",
+   "abbreviation": null
+  },
+  {
+   "name": "Community Shield",
+   "slug": "cshield",
+   "abbreviation": null
+  },
+  {
+   "name": "WSL",
+   "slug": "wsl",
+   "abbreviation": null
+  },
+  {
+   "name": "DFL-Supercup",
+   "slug": "dflsc",
+   "abbreviation": null
+  },
+  {
+   "name": "Scottish Prem",
+   "slug": "scp",
+   "abbreviation": null
+  },
+  {
+   "name": "UEL",
+   "slug": "uel",
+   "abbreviation": null
+  },
+  {
+   "name": "UECL",
+   "slug": "uecl",
+   "abbreviation": null
+  },
+  {
+   "name": "Sudamericana",
+   "slug": "sud",
+   "abbreviation": null
+  },
+  {
+   "name": "Australia Cup",
+   "slug": "auc",
+   "abbreviation": null
+  },
+  {
+   "name": "\u00d6FB Cup",
+   "slug": "ofb",
+   "abbreviation": null
+  },
+  {
+   "name": "NWSL",
+   "slug": "nwsl",
+   "abbreviation": null
+  },
+  {
+   "name": "UWCL",
+   "slug": "uwcl",
+   "abbreviation": null
+  },
+  {
+   "name": "Women's Scottish Open",
+   "slug": "womessco",
+   "abbreviation": null
+  },
+  {
+   "name": "Portland Classic",
+   "slug": "portclas",
+   "abbreviation": null
+  },
+  {
+   "name": "Women's T20 World Cup CR",
+   "slug": "t20worldcupwcr",
+   "abbreviation": null
+  },
+  {
+   "name": "The Ocho",
+   "slug": "espnocho",
+   "abbreviation": null
+  },
+  {
+   "name": "The Polymarket Classic",
+   "slug": "polyclas",
+   "abbreviation": null
+  },
+  {
+   "name": "Swiss Super League",
+   "slug": "swsl",
+   "abbreviation": null
+  },
+  {
+   "name": "Parva Liga",
+   "slug": "pvl",
+   "abbreviation": null
+  },
+  {
+   "name": "Chinese FA Cup",
+   "slug": "cfac",
+   "abbreviation": null
+  },
+  {
+   "name": "Club Friendlies",
+   "slug": "clbf",
+   "abbreviation": null
+  },
+  {
+   "name": "Ykk\u00f6sliiga",
+   "slug": "ykk",
+   "abbreviation": null
+  },
+  {
+   "name": "Uzbekistan Superliga",
+   "slug": "uzb1",
+   "abbreviation": null
+  },
+  {
+   "name": "Superettan",
+   "slug": "swe2",
+   "abbreviation": null
+  },
+  {
+   "name": "Test Intl",
+   "slug": "testcr",
+   "abbreviation": null
+  },
+  {
+   "name": "Challenge League",
+   "slug": "swcl",
+   "abbreviation": null
+  },
+  {
+   "name": "Primera Uruguay",
+   "slug": "uru1",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga de Expansi\u00f3n MX",
+   "slug": "lexp",
+   "abbreviation": null
+  },
+  {
+   "name": "Primera Nacional",
+   "slug": "arg2",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Intl (W)",
+   "slug": "t20iwcr",
+   "abbreviation": null
+  },
+  {
+   "name": "ODI Intl (W)",
+   "slug": "odiwcr",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Intl (M)",
+   "slug": "t20icr",
+   "abbreviation": null
+  },
+  {
+   "name": "ODI (M)",
+   "slug": "odicr",
+   "abbreviation": null
+  },
+  {
+   "name": "Setka Cup Ukraine Men",
+   "slug": "setkameua",
+   "abbreviation": null
+  },
+  {
+   "name": "Setka Cup Moldova Men",
+   "slug": "setkamemd",
+   "abbreviation": null
+  },
+  {
+   "name": "Setka Cup Czechia Men",
+   "slug": "setkamecz",
+   "abbreviation": null
+  },
+  {
+   "name": "Setka Cup Ukraine Women",
+   "slug": "setkawoua",
+   "abbreviation": null
+  },
+  {
+   "name": "Rocket League",
+   "slug": "rl",
+   "abbreviation": null
+  },
+  {
+   "name": "Overwatch",
+   "slug": "ow",
+   "abbreviation": null
+  },
+  {
+   "name": "Rainbow Six Siege",
+   "slug": "r6",
+   "abbreviation": null
+  },
+  {
+   "name": "Besta deild",
+   "slug": "isl1",
+   "abbreviation": null
+  },
+  {
+   "name": "Paraguay Segunda",
+   "slug": "par2",
+   "abbreviation": null
+  },
+  {
+   "name": "Botola Pro",
+   "slug": "btla",
+   "abbreviation": null
+  },
+  {
+   "name": "NASCAR",
+   "slug": "nascar",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Global Super League",
+   "slug": "t20gsl",
+   "abbreviation": null
+  },
+  {
+   "name": "AFC Champions League Elite",
+   "slug": "acle",
+   "abbreviation": null
+  },
+  {
+   "name": "Coppa Italia",
+   "slug": "cop",
+   "abbreviation": null
+  },
+  {
+   "name": "US Open Cup",
+   "slug": "usoc",
+   "abbreviation": null
+  },
+  {
+   "name": "Eredivisie",
+   "slug": "ere",
+   "abbreviation": null
+  },
+  {
+   "name": "Ligue 2",
+   "slug": "lig2",
+   "abbreviation": null
+  },
+  {
+   "name": "Women's Open",
+   "slug": "womes",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa do Brasil",
+   "slug": "cdb",
+   "abbreviation": null
+  },
+  {
+   "name": "EFL Cup",
+   "slug": "eflc",
+   "abbreviation": null
+  },
+  {
+   "name": "Leagues Cup",
+   "slug": "lgscup",
+   "abbreviation": null
+  },
+  {
+   "name": "Wyndham Championship",
+   "slug": "wyndcham",
+   "abbreviation": null
+  },
+  {
+   "name": "NCAA Women's Soccer",
+   "slug": "ncaaws",
+   "abbreviation": null
+  },
+  {
+   "name": "BMW Championship",
+   "slug": "bmwcham",
+   "abbreviation": null
+  },
+  {
+   "name": "United Kingdom Individual",
+   "slug": "unitking",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Boliviana",
+   "slug": "lpb",
+   "abbreviation": null
+  },
+  {
+   "name": "New York Individual",
+   "slug": "newyorki",
+   "abbreviation": null
+  },
+  {
+   "name": "Troph\u00e9e des Champions",
+   "slug": "tdc",
+   "abbreviation": null
+  },
+  {
+   "name": "Ligue 1",
+   "slug": "lg1",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa Libertadores",
+   "slug": "lib",
+   "abbreviation": null
+  },
+  {
+   "name": "EFL Championship",
+   "slug": "eflch",
+   "abbreviation": null
+  },
+  {
+   "name": "LaLiga 2",
+   "slug": "lal2",
+   "abbreviation": null
+  },
+  {
+   "name": "Serie B",
+   "slug": "srb",
+   "abbreviation": null
+  },
+  {
+   "name": "Ta\u00e7a de Portugal",
+   "slug": "tdp",
+   "abbreviation": null
+  },
+  {
+   "name": "IPL CR",
+   "slug": "iplcr",
+   "abbreviation": null
+  },
+  {
+   "name": "FedEx St. Jude Championship",
+   "slug": "fedestju",
+   "abbreviation": null
+  },
+  {
+   "name": "Presidents Cup",
+   "slug": "prescup",
+   "abbreviation": null
+  },
+  {
+   "name": "BMW PGA Championship",
+   "slug": "bmwpgach",
+   "abbreviation": null
+  },
+  {
+   "name": "UAE Pro League",
+   "slug": "uaepl",
+   "abbreviation": null
+  },
+  {
+   "name": "European Masters",
+   "slug": "euromast",
+   "abbreviation": null
+  },
+  {
+   "name": "WTA Doubles",
+   "slug": "wtadb",
+   "abbreviation": null
+  },
+  {
+   "name": "FM Championship",
+   "slug": "fmcham",
+   "abbreviation": null
+  },
+  {
+   "name": "ATP Doubles",
+   "slug": "atpdb",
+   "abbreviation": null
+  },
+  {
+   "name": "Irish Open",
+   "slug": "iris",
+   "abbreviation": null
+  },
+  {
+   "name": "British Masters",
+   "slug": "britmast",
+   "abbreviation": null
+  },
+  {
+   "name": "UTR",
+   "slug": "utr",
+   "abbreviation": null
+  },
+  {
+   "name": "Basketball Bundesliga",
+   "slug": "bbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Dana White's Contender Series",
+   "slug": "dwcs",
+   "abbreviation": null
+  },
+  {
+   "name": "Indianapolis Individual",
+   "slug": "indiindi",
+   "abbreviation": null
+  },
+  {
+   "name": "CPKC Women's Open",
+   "slug": "cpkcwome",
+   "abbreviation": null
+  },
+  {
+   "name": "MODUS Super Series",
+   "slug": "modus",
+   "abbreviation": null
+  },
+  {
+   "name": "FIBA Women's World Cup",
+   "slug": "fibawwc",
+   "abbreviation": null
+  },
+  {
+   "name": "Baycurrent Classic",
+   "slug": "baycclas",
+   "abbreviation": null
+  },
+  {
+   "name": "Nexo Championship",
+   "slug": "nexocham",
+   "abbreviation": null
+  },
+  {
+   "name": "County Championship",
+   "slug": "county",
+   "abbreviation": null
+  },
+  {
+   "name": "Bank of Utah Championship",
+   "slug": "bankutah",
+   "abbreviation": null
+  },
+  {
+   "name": "Campeones Cup",
+   "slug": "cmpcup",
+   "abbreviation": null
+  },
+  {
+   "name": "Australia NBL",
+   "slug": "nbl",
+   "abbreviation": null
+  },
+  {
+   "name": "NW Arkansas Championship",
+   "slug": "nwarkach",
+   "abbreviation": null
+  },
+  {
+   "name": "Open de France",
+   "slug": "defran",
+   "abbreviation": null
+  },
+  {
+   "name": "Poland Masters",
+   "slug": "polandmasters",
+   "abbreviation": null
+  },
+  {
+   "name": "LIV Golf",
+   "slug": "liv",
+   "abbreviation": null
+  },
+  {
+   "name": "LPGA",
+   "slug": "lpga",
+   "abbreviation": null
+  },
+  {
+   "name": "DP World Tour",
+   "slug": "dpwt",
+   "abbreviation": null
+  },
+  {
+   "name": "Nationwide Children's Hospital Championship",
+   "slug": "natichil",
+   "abbreviation": null
+  },
+  {
+   "name": "Pure Insurance Championship",
+   "slug": "pureinsu",
+   "abbreviation": null
+  },
+  {
+   "name": "Biltmore Championship Asheville",
+   "slug": "biltcham",
+   "abbreviation": null
+  },
+  {
+   "name": "Spain Liga ACB",
+   "slug": "acb",
+   "abbreviation": null
+  },
+  {
+   "name": "WTA",
+   "slug": "wta",
+   "abbreviation": null
+  },
+  {
+   "name": "ATP",
+   "slug": "atp",
+   "abbreviation": null
+  },
+  {
+   "name": "Alfred Dunhill Links Championship",
+   "slug": "alfrdunh",
+   "abbreviation": null
+  },
+  {
+   "name": "LNBP",
+   "slug": "lnbp",
+   "abbreviation": null
+  },
+  {
+   "name": "Basketball Champions League",
+   "slug": "bcl",
+   "abbreviation": null
+  },
+  {
+   "name": "AHL",
+   "slug": "ahl",
+   "abbreviation": null
+  },
+  {
+   "name": "France LNB Elite",
+   "slug": "lnb",
+   "abbreviation": null
+  },
+  {
+   "name": "EuroLeague",
+   "slug": "eurolg",
+   "abbreviation": null
+  },
+  {
+   "name": "Premier Lacrosse League",
+   "slug": "pll",
+   "abbreviation": "PLL"
+  },
+  {
+   "name": "The Pro Tour of Pickleball",
+   "slug": "ppa",
+   "abbreviation": "PPA"
+  },
+  {
+   "name": "KHL",
+   "slug": "khl",
+   "abbreviation": null
+  },
+  {
+   "name": "Compliance Solutions Championship",
+   "slug": "compsolu",
+   "abbreviation": null
+  },
+  {
+   "name": "DEL",
+   "slug": "del",
+   "abbreviation": null
+  },
+  {
+   "name": "Buick LPGA Shanghai",
+   "slug": "buiclpga",
+   "abbreviation": null
+  },
+  {
+   "name": "India Championship",
+   "slug": "indicham",
+   "abbreviation": null
+  },
+  {
+   "name": "SAS Championship",
+   "slug": "sascham",
+   "abbreviation": null
+  },
+  {
+   "name": "Open de Espana",
+   "slug": "deespa",
+   "abbreviation": null
+  },
+  {
+   "name": "Korn Ferry Tour Championship",
+   "slug": "kornferr",
+   "abbreviation": null
+  },
+  {
+   "name": "Constellation Furyk & Friends",
+   "slug": "consfury",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: International A",
+   "slug": "ebattlesefia",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: International B",
+   "slug": "ebattlesefib",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: Club World Cup",
+   "slug": "ebattlesefcwc",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: World Cup A",
+   "slug": "ebattlesefwca",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: World Cup B",
+   "slug": "ebattlesefwcb",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: Premier League",
+   "slug": "ebattlesefpl",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: Serie A",
+   "slug": "ebattlesefsa",
+   "abbreviation": null
+  },
+  {
+   "name": "VTB United League",
+   "slug": "vtb",
+   "abbreviation": null
+  },
+  {
+   "name": "Davis Cup",
+   "slug": "daviscup",
+   "abbreviation": null
+  },
+  {
+   "name": "Laver Cup",
+   "slug": "lavercup",
+   "abbreviation": null
+  },
+  {
+   "name": "Greece GBL",
+   "slug": "gbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Denmark Basketligaen",
+   "slug": "denbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Slovenia Liga OTP banka",
+   "slug": "slnbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Slovakia SBL",
+   "slug": "svkbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Hungary NB I/A",
+   "slug": "hunbl",
+   "abbreviation": null
+  },
+  {
+   "name": "France Elite 2",
+   "slug": "fra2",
+   "abbreviation": null
+  },
+  {
+   "name": "UEFA Nations League",
+   "slug": "unl",
+   "abbreviation": null
+  },
+  {
+   "name": "Greek Cup",
+   "slug": "grcup",
+   "abbreviation": null
+  },
+  {
+   "name": "Turkey BSL",
+   "slug": "bsl",
+   "abbreviation": null
+  },
+  {
+   "name": "Italy LBA Serie A",
+   "slug": "lba",
+   "abbreviation": null
+  },
+  {
+   "name": "Lithuania LKL",
+   "slug": "lkl",
+   "abbreviation": null
+  },
+  {
+   "name": "Butterfield Bermuda Championship",
+   "slug": "buttberm",
+   "abbreviation": null
+  },
+  {
+   "name": "LOTTE Championship",
+   "slug": "lottcham",
+   "abbreviation": null
+  },
+  {
+   "name": "Lehigh Valley Classic",
+   "slug": "lehivall",
+   "abbreviation": null
+  },
+  {
+   "name": "CONCACAF Nations League",
+   "slug": "cnl",
+   "abbreviation": null
+  },
+  {
+   "name": "SHL",
+   "slug": "shl",
+   "abbreviation": null
+  },
+  {
+   "name": "National League",
+   "slug": "snhl",
+   "abbreviation": null
+  },
+  {
+   "name": "Czech Extraliga",
+   "slug": "cehl",
+   "abbreviation": null
+  },
+  {
+   "name": "J1 League",
+   "slug": "j1",
+   "abbreviation": null
+  },
+  {
+   "name": "J2 League",
+   "slug": "j2",
+   "abbreviation": null
+  },
+  {
+   "name": "Paraguay Primera Divisi\u00f3n",
+   "slug": "par1",
+   "abbreviation": null
+  },
+  {
+   "name": "2. Bundesliga",
+   "slug": "bun2",
+   "abbreviation": null
+  },
+  {
+   "name": "TFF 1. Lig",
+   "slug": "tff1",
+   "abbreviation": null
+  },
+  {
+   "name": "Belgian Pro League",
+   "slug": "bel1",
+   "abbreviation": null
+  },
+  {
+   "name": "Czech National Football League",
+   "slug": "fnl",
+   "abbreviation": null
+  },
+  {
+   "name": "Super League Greece",
+   "slug": "grsl",
+   "abbreviation": null
+  },
+  {
+   "name": "Indonesia Super League",
+   "slug": "idnsl",
+   "abbreviation": null
+  },
+  {
+   "name": "Croatian HNL",
+   "slug": "hnl",
+   "abbreviation": null
+  },
+  {
+   "name": "EFL League One",
+   "slug": "efl1",
+   "abbreviation": null
+  },
+  {
+   "name": "EFL League Two",
+   "slug": "efl2",
+   "abbreviation": null
+  },
+  {
+   "name": "English National League",
+   "slug": "engnl",
+   "abbreviation": null
+  },
+  {
+   "name": "Thai League 1",
+   "slug": "thai1",
+   "abbreviation": null
+  },
+  {
+   "name": "Malaysia Super League",
+   "slug": "mysl",
+   "abbreviation": null
+  },
+  {
+   "name": "Serie C Girone A",
+   "slug": "serca",
+   "abbreviation": null
+  },
+  {
+   "name": "Serie C Girone B",
+   "slug": "sercb",
+   "abbreviation": null
+  },
+  {
+   "name": "Serie C Girone C",
+   "slug": "sercc",
+   "abbreviation": null
+  },
+  {
+   "name": "Brasileir\u00e3o S\u00e9rie C",
+   "slug": "brc",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga F",
+   "slug": "ligaf",
+   "abbreviation": null
+  },
+  {
+   "name": "South African Premiership",
+   "slug": "sapl",
+   "abbreviation": null
+  },
+  {
+   "name": "Cyprus First Division",
+   "slug": "cyp1",
+   "abbreviation": null
+  },
+  {
+   "name": "Frauen-Bundesliga",
+   "slug": "fbl",
+   "abbreviation": null
+  },
+  {
+   "name": "China CBA",
+   "slug": "cba",
+   "abbreviation": null
+  },
+  {
+   "name": "EuroCup",
+   "slug": "eurocup",
+   "abbreviation": "eurocup"
+  },
+  {
+   "name": "Korean Basketball League",
+   "slug": "kbl",
+   "abbreviation": "kbl"
+  },
+  {
+   "name": "Billie Jean King Cup",
+   "slug": "bjkcup",
+   "abbreviation": null
+  },
+  {
+   "name": "Japan B.League Premier",
+   "slug": "jpbl",
+   "abbreviation": null
+  },
+  {
+   "name": "British Super League Basketball",
+   "slug": "slb",
+   "abbreviation": null
+  },
+  {
+   "name": "Italian Serie A2",
+   "slug": "ita2",
+   "abbreviation": null
+  },
+  {
+   "name": "Austrian Superliga",
+   "slug": "autbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Six Kings Slam",
+   "slug": "sixkings",
+   "abbreviation": null
+  },
+  {
+   "name": "USL Cup",
+   "slug": "uslcp",
+   "abbreviation": "uslcp"
+  },
+  {
+   "name": "Africa Cup of Nations Qualification",
+   "slug": "afcq",
+   "abbreviation": null
+  },
+  {
+   "name": "Czech Cup",
+   "slug": "czcup",
+   "abbreviation": null
+  },
+  {
+   "name": "NRL",
+   "slug": "nrl",
+   "abbreviation": null
+  },
+  {
+   "name": "NRLW",
+   "slug": "nrlw",
+   "abbreviation": null
+  },
+  {
+   "name": "Super League",
+   "slug": "superleague",
+   "abbreviation": null
+  },
+  {
+   "name": "United Rugby Championship",
+   "slug": "urc",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa Bolivia",
+   "slug": "bolcup",
+   "abbreviation": null
+  },
+  {
+   "name": "BMW Ladies Championship",
+   "slug": "bmwladic",
+   "abbreviation": null
+  },
+  {
+   "name": "Slovak 2. Liga",
+   "slug": "svk2",
+   "abbreviation": null
+  },
+  {
+   "name": "PREM Rugby",
+   "slug": "prem",
+   "abbreviation": null
+  },
+  {
+   "name": "TOP 14",
+   "slug": "top14",
+   "abbreviation": null
+  },
+  {
+   "name": "Liiga",
+   "slug": "liiga",
+   "abbreviation": null
+  },
+  {
+   "name": "Torneo Regional Federal Amateur",
+   "slug": "arfa",
+   "abbreviation": null
+  },
+  {
+   "name": "Uruguay Primera Divisional C",
+   "slug": "urupda",
+   "abbreviation": null
+  },
+  {
+   "name": "North of Scotland Cup",
+   "slug": "nscup",
+   "abbreviation": null
+  },
+  {
+   "name": "Maybank Championship",
+   "slug": "maybcham",
+   "abbreviation": null
+  },
+  {
+   "name": "VidantaWorld Mexico Open",
+   "slug": "vidamexi",
+   "abbreviation": null
+  },
+  {
+   "name": "Asian Games Men's Football",
+   "slug": "asgames",
+   "abbreviation": null
+  },
+  {
+   "name": "ASEAN Cup Challenge Division",
+   "slug": "aseanc",
+   "abbreviation": null
+  },
+  {
+   "name": "Genesis Championship",
+   "slug": "genecham",
+   "abbreviation": null
+  },
+  {
+   "name": "Stifel Charity Classic",
+   "slug": "stifchar",
+   "abbreviation": null
+  },
+  {
+   "name": "U19 International Friendlies",
+   "slug": "u19f",
+   "abbreviation": null
+  },
+  {
+   "name": "Israel Liga Alef North",
+   "slug": "ilaln",
+   "abbreviation": null
+  },
+  {
+   "name": "Israel Liga Alef South",
+   "slug": "ilals",
+   "abbreviation": null
+  },
+  {
+   "name": "Carioca U20",
+   "slug": "caru20",
+   "abbreviation": null
+  },
+  {
+   "name": "Montenegro Second League",
+   "slug": "mne2",
+   "abbreviation": null
+  },
+  {
+   "name": "Norwegian Cup",
+   "slug": "nmcup",
+   "abbreviation": null
+  },
+  {
+   "name": "UEFA Women's Europa Cup Qualifying",
+   "slug": "wecq",
+   "abbreviation": null
+  },
+  {
+   "name": "Norway Women's First Division",
+   "slug": "norw1",
+   "abbreviation": null
+  },
+  {
+   "name": "Nigeria NPFL",
+   "slug": "ngnpfl",
+   "abbreviation": null
+  },
+  {
+   "name": "Ghana Premier League",
+   "slug": "ghpl",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa de la Reina",
+   "slug": "cpreina",
+   "abbreviation": null
+  },
+  {
+   "name": "UEFA U21 European Championship Qualifying",
+   "slug": "u21eq",
+   "abbreviation": null
+  },
+  {
+   "name": "Slovenia Third League East",
+   "slug": "svn3e",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa Federaci\u00f3n",
+   "slug": "cpafed",
+   "abbreviation": null
+  },
+  {
+   "name": "Belgium Nationale 1 ACFF",
+   "slug": "be1acff",
+   "abbreviation": null
+  },
+  {
+   "name": "Belgium Nationale 1 VV",
+   "slug": "be1vv",
+   "abbreviation": null
+  },
+  {
+   "name": "FA Women's League Cup",
+   "slug": "fawlc",
+   "abbreviation": null
+  },
+  {
+   "name": "Campeonato Mineiro Women",
+   "slug": "minw",
+   "abbreviation": null
+  },
+  {
+   "name": "Pernambucano U20",
+   "slug": "peu20",
+   "abbreviation": null
+  },
+  {
+   "name": "Ga\u00facho S\u00e9rie B U23",
+   "slug": "gaub",
+   "abbreviation": null
+  },
+  {
+   "name": "Swiss 1. Liga Classic",
+   "slug": "ch1cl",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa Uruguay",
+   "slug": "cpauy",
+   "abbreviation": null
+  },
+  {
+   "name": "Southern League Premier South",
+   "slug": "slps",
+   "abbreviation": null
+  },
+  {
+   "name": "Isthmian League Premier",
+   "slug": "isthp",
+   "abbreviation": null
+  },
+  {
+   "name": "Venezuela Segunda Divisi\u00f3n",
+   "slug": "ven2",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa Paraguay",
+   "slug": "cpapy",
+   "abbreviation": null
+  },
+  {
+   "name": "Guatemala Primera Divisi\u00f3n de Ascenso",
+   "slug": "gtasc",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa Chile",
+   "slug": "cpach",
+   "abbreviation": null
+  },
+  {
+   "name": "ONE Championship",
+   "slug": "one",
+   "abbreviation": "ONE"
+  },
+  {
+   "name": "Professional Fighters League",
+   "slug": "pfl",
+   "abbreviation": "PFL"
+  },
+  {
+   "name": "Bledisloe Cup",
+   "slug": "bledisloe",
+   "abbreviation": null
+  },
+  {
+   "name": "UEFA Women's World Cup Qualifying",
+   "slug": "uwwcq",
+   "abbreviation": null
+  },
+  {
+   "name": "Power Slap",
+   "slug": "powerslap",
+   "abbreviation": null
+  },
+  {
+   "name": "Adriatic ABA League",
+   "slug": "aba",
+   "abbreviation": null
+  },
+  {
+   "name": "Czech NBL",
+   "slug": "cznbl",
+   "abbreviation": null
+  },
+  {
+   "name": "Korisliiga",
+   "slug": "koris",
+   "abbreviation": null
+  },
+  {
+   "name": "NBA",
+   "slug": "nba",
+   "abbreviation": "NBA"
+  },
+  {
+   "name": "CME Group Tour Championship",
+   "slug": "cmegrouc",
+   "abbreviation": null
+  },
+  {
+   "name": "BSKT Cup",
+   "slug": "bsktcua",
+   "abbreviation": null
+  },
+  {
+   "name": "BSKT Cup International",
+   "slug": "bsktcin",
+   "abbreviation": null
+  },
+  {
+   "name": "LFA",
+   "slug": "lfa",
+   "abbreviation": "LFA"
+  },
+  {
+   "name": "RLWC",
+   "slug": "rlwc",
+   "abbreviation": null
+  },
+  {
+   "name": "The RSM Classic",
+   "slug": "rsmclas",
+   "abbreviation": null
+  },
+  {
+   "name": "BSKT Cup 3x3",
+   "slug": "bskt3x3",
+   "abbreviation": null
+  },
+  {
+   "name": "Astra Cup Women",
+   "slug": "acw",
+   "abbreviation": null
+  },
+  {
+   "name": "Austin Championship",
+   "slug": "austcham",
+   "abbreviation": null
+  },
+  {
+   "name": "Toto Japan Classic",
+   "slug": "totojapa",
+   "abbreviation": null
+  },
+  {
+   "name": "BKFC",
+   "slug": "bkfc",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: eBasketball",
+   "slug": "ebattlesebb",
+   "abbreviation": null
+  },
+  {
+   "name": "World Wide Technology Championship",
+   "slug": "worlwide",
+   "abbreviation": null
+  },
+  {
+   "name": "Abu Dhabi Championship",
+   "slug": "abudhabc",
+   "abbreviation": null
+  },
+  {
+   "name": "eBattles: eBasketball European Conference",
+   "slug": "ebattlesebbec",
+   "abbreviation": null
+  },
+  {
+   "name": "WBBL",
+   "slug": "wbbl",
+   "abbreviation": null
+  },
+  {
+   "name": "BBL",
+   "slug": "bblcr",
+   "abbreviation": null
+  },
+  {
+   "name": "Simmons Bank Championship",
+   "slug": "simmbank",
+   "abbreviation": null
+  },
+  {
+   "name": "Major Clubs Limited Over Tournament",
+   "slug": "majorlo",
+   "abbreviation": null
+  },
+  {
+   "name": "Oman D50",
+   "slug": "omand50",
+   "abbreviation": null
+  },
+  {
+   "name": "KCC T20 Summer League",
+   "slug": "kcct20",
+   "abbreviation": null
+  },
+  {
+   "name": "ANNIKA",
+   "slug": "anni",
+   "abbreviation": null
+  },
+  {
+   "name": "Senior Women's T20 Trophy",
+   "slug": "swt20",
+   "abbreviation": null
+  },
+  {
+   "name": "PGA Tour",
+   "slug": "pga",
+   "abbreviation": null
+  },
+  {
+   "name": "Maharani Trophy Women",
+   "slug": "maharani",
+   "abbreviation": null
+  },
+  {
+   "name": "Ryder Cup",
+   "slug": "rydecup",
+   "abbreviation": null
+  },
+  {
+   "name": "TG20",
+   "slug": "telangana",
+   "abbreviation": null
+  },
+  {
+   "name": "NSK Trophy",
+   "slug": "nsk",
+   "abbreviation": null
+  },
+  {
+   "name": "Andhra Premier League",
+   "slug": "apl",
+   "abbreviation": null
+  },
+  {
+   "name": "Pondicherry Premier League",
+   "slug": "ppl",
+   "abbreviation": null
+  },
+  {
+   "name": "Delhi Premier League",
+   "slug": "dpl",
+   "abbreviation": null
+  },
+  {
+   "name": "Women's Delhi Premier League",
+   "slug": "dplw",
+   "abbreviation": null
+  },
+  {
+   "name": "Assam Premier League",
+   "slug": "assampl",
+   "abbreviation": null
+  },
+  {
+   "name": "Kerala Cricket League",
+   "slug": "kcl",
+   "abbreviation": null
+  },
+  {
+   "name": "Sher-e-Punjab T20 League",
+   "slug": "sherepunjab",
+   "abbreviation": null
+  },
+  {
+   "name": "MCA Super Premier T20",
+   "slug": "mcat20",
+   "abbreviation": null
+  },
+  {
+   "name": "Kuwait Falcons T20",
+   "slug": "falcons",
+   "abbreviation": null
+  },
+  {
+   "name": "Japan B.League One",
+   "slug": "jpbl2",
+   "abbreviation": null
+  },
+  {
+   "name": "Supercoppa Italiana",
+   "slug": "itsc",
+   "abbreviation": null
+  },
+  {
+   "name": "Australian PGA Championship",
+   "slug": "austpgac",
+   "abbreviation": null
+  },
+  {
+   "name": "Nedbank Golf Challenge",
+   "slug": "nedbgolf",
+   "abbreviation": null
+  },
+  {
+   "name": "Mauritius Open",
+   "slug": "maur",
+   "abbreviation": null
+  },
+  {
+   "name": "SMAT",
+   "slug": "smat",
+   "abbreviation": null
+  },
+  {
+   "name": "Maharaja Trophy",
+   "slug": "maharaja",
+   "abbreviation": null
+  },
+  {
+   "name": "Abu Dhabi T10",
+   "slug": "adt10",
+   "abbreviation": null
+  },
+  {
+   "name": "TNPL",
+   "slug": "tnpl",
+   "abbreviation": null
+  },
+  {
+   "name": "Kuwait Kerala Premier League",
+   "slug": "kkpl",
+   "abbreviation": null
+  },
+  {
+   "name": "KPL Indo Nepal T20",
+   "slug": "kplt20",
+   "abbreviation": null
+  },
+  {
+   "name": "Japan Cricket League T20",
+   "slug": "jclt20",
+   "abbreviation": null
+  },
+  {
+   "name": "Japan Cricket League T10",
+   "slug": "jclt10",
+   "abbreviation": null
+  },
+  {
+   "name": "Kabul Premier League",
+   "slug": "kabulpl",
+   "abbreviation": null
+  },
+  {
+   "name": "Major Clubs T20 Tournament",
+   "slug": "majort20",
+   "abbreviation": null
+  },
+  {
+   "name": "UP T20",
+   "slug": "upt20",
+   "abbreviation": null
+  },
+  {
+   "name": "ILT20",
+   "slug": "ilt20",
+   "abbreviation": null
+  },
+  {
+   "name": "NPL",
+   "slug": "npl",
+   "abbreviation": null
+  },
+  {
+   "name": "Shpageeza Cricket League",
+   "slug": "shpageeza",
+   "abbreviation": null
+  },
+  {
+   "name": "Thailand T20 Super League",
+   "slug": "thait20",
+   "abbreviation": null
+  },
+  {
+   "name": "Hero World Challenge",
+   "slug": "heroworl",
+   "abbreviation": null
+  },
+  {
+   "name": "Masters Tournament",
+   "slug": "masttour",
+   "abbreviation": null
+  },
+  {
+   "name": "Australian Open",
+   "slug": "aust",
+   "abbreviation": null
+  },
+  {
+   "name": "Australia One-Day Cup",
+   "slug": "ausodc",
+   "abbreviation": null
+  },
+  {
+   "name": "Sheffield Shield",
+   "slug": "sheffield",
+   "abbreviation": null
+  },
+  {
+   "name": "Plunket Shield",
+   "slug": "plunket",
+   "abbreviation": null
+  },
+  {
+   "name": "Ford Trophy",
+   "slug": "fordtrophy",
+   "abbreviation": null
+  },
+  {
+   "name": "Hallyburton Johnstone Shield Women",
+   "slug": "hjs",
+   "abbreviation": null
+  },
+  {
+   "name": "One-Day Cup Women",
+   "slug": "odcupw",
+   "abbreviation": null
+  },
+  {
+   "name": "One-Day Cup Women League 2",
+   "slug": "odcupwl2",
+   "abbreviation": null
+  },
+  {
+   "name": "Inter-Provincial Cup",
+   "slug": "interprov",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Max",
+   "slug": "t20max",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Max Women",
+   "slug": "t20maxw",
+   "abbreviation": null
+  },
+  {
+   "name": "European Cricket Series",
+   "slug": "ecs",
+   "abbreviation": null
+  },
+  {
+   "name": "German Super League",
+   "slug": "germansl",
+   "abbreviation": null
+  },
+  {
+   "name": "Coppa il Mondo T10",
+   "slug": "coppat10",
+   "abbreviation": null
+  },
+  {
+   "name": "Topklasse T20",
+   "slug": "topklasse",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Grizzly Division 1",
+   "slug": "grizzlyd1",
+   "abbreviation": null
+  },
+  {
+   "name": "Liga Grizzly Division 2",
+   "slug": "grizzlyd2",
+   "abbreviation": null
+  },
+  {
+   "name": "CSA 1st Class Series",
+   "slug": "csafc",
+   "abbreviation": null
+  },
+  {
+   "name": "CSA Pro20 Cup",
+   "slug": "csapro20",
+   "abbreviation": null
+  },
+  {
+   "name": "Pro50 Championship",
+   "slug": "pro50",
+   "abbreviation": null
+  },
+  {
+   "name": "Eswatini T10",
+   "slug": "eswt10",
+   "abbreviation": null
+  },
+  {
+   "name": "Mukono Super Smash",
+   "slug": "mukono",
+   "abbreviation": null
+  },
+  {
+   "name": "BKB",
+   "slug": "bkb",
+   "abbreviation": null
+  },
+  {
+   "name": "DP World Tour Championship",
+   "slug": "dpworlch",
+   "abbreviation": null
+  },
+  {
+   "name": "SA20",
+   "slug": "sa20",
+   "abbreviation": null
+  },
+  {
+   "name": "Copa del Rey",
+   "slug": "cdr",
+   "abbreviation": null
+  },
+  {
+   "name": "FA Cup",
+   "slug": "fac",
+   "abbreviation": null
+  },
+  {
+   "name": "Coupe de France",
+   "slug": "cdf",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Blast (W) CR",
+   "slug": "t20blastwcr",
+   "abbreviation": null
+  },
+  {
+   "name": "The Hundred Women",
+   "slug": "hundredw",
+   "abbreviation": null
+  },
+  {
+   "name": "Major League Cricket CR",
+   "slug": "mlccr",
+   "abbreviation": null
+  },
+  {
+   "name": "Caribbean Premier League CR",
+   "slug": "cplcr",
+   "abbreviation": null
+  },
+  {
+   "name": "T20 Blast (M) CR",
+   "slug": "t20blastcr",
+   "abbreviation": null
+  },
+  {
+   "name": "The Hundred",
+   "slug": "hundred",
+   "abbreviation": null
+  },
+  {
+   "name": "One-Day Cup",
+   "slug": "odcup",
+   "abbreviation": null
+  },
+  {
+   "name": "Real American Freestyle",
+   "slug": "raf",
+   "abbreviation": null
+  },
+  {
+   "name": "National Lacrosse League",
+   "slug": "nll",
+   "abbreviation": null
+  },
+  {
+   "name": "Chess",
+   "slug": "chess",
+   "abbreviation": null
+  }
+ ],
+ "leagues": {
+  "nfl": {
+   "found": true,
+   "slug": "nfl",
+   "name": "NFL",
+   "events": 30,
+   "events_with_markets": 30,
+   "market_types": {
+    "football_team_full_game_winner": 30
+   },
+   "two_sided_quotes": {
+    "football_team_full_game_winner": 30
+   },
+   "prop_subject_types": {},
+   "prop_kinds_top": [],
+   "samples": {
+    "football_team_full_game_winner": [
+     {
+      "event": "CAR Panthers vs. TB Buccaneers",
+      "start": "2026-12-01T01:15:00Z",
+      "slug": "aec-nfl-car-tb-2026-11-30",
+      "title": "CAR Panthers vs TB Buccaneers",
+      "line": null,
+      "sides": [
+       {
+        "description": "Panthers",
+        "price": "0.3725",
+        "long": true,
+        "teamId": 52
+       },
+       {
+        "description": "Buccaneers",
+        "price": "0.3750",
+        "long": false,
+        "teamId": 77
+       }
+      ],
+      "bid": {
+       "value": "0.3725",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.3750",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 119,
+      "history_first": "2026-11-16 06:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.375,
+       "shortPrice": 0.6275
+      }
+     },
+     {
+      "event": "KC Chiefs vs. LA Rams",
+      "start": "2026-12-04T01:15:00Z",
+      "slug": "aec-nfl-kc-lar-2026-12-03",
+      "title": "KC Chiefs vs LA Rams",
+      "line": null,
+      "sides": [
+       {
+        "description": "Chiefs",
+        "price": "0.5475",
+        "long": true,
+        "teamId": 63
+       },
+       {
+        "description": "Rams",
+        "price": "0.5500",
+        "long": false,
+        "teamId": 64
+       }
+      ],
+      "bid": {
+       "value": "0.5475",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.5500",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 95,
+      "history_first": "2026-11-19 06:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.55,
+       "shortPrice": 0.4525
+      }
+     },
+     {
+      "event": "WAS Commanders vs. TEN Titans",
+      "start": "2026-12-06T18:00:00Z",
+      "slug": "aec-nfl-was-ten-2026-12-06",
+      "title": "WAS Commanders vs TEN Titans",
+      "line": null,
+      "sides": [
+       {
+        "description": "Commanders",
+        "price": "0.7000",
+        "long": true,
+        "teamId": 79
+       },
+       {
+        "description": "Titans",
+        "price": "0.7025",
+        "long": false,
+        "teamId": 78
+       }
+      ],
+      "bid": {
+       "value": "0.7000",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.7025",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 71,
+      "history_first": "2026-11-22 06:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.7025,
+       "shortPrice": 0.3
+      }
+     }
+    ]
+   }
+  },
+  "cfb": {
+   "found": true,
+   "slug": "cfb",
+   "name": "CFB",
+   "events": 20,
+   "events_with_markets": 20,
+   "market_types": {
+    "football_team_full_game_winner": 20
+   },
+   "two_sided_quotes": {
+    "football_team_full_game_winner": 20
+   },
+   "prop_subject_types": {},
+   "prop_kinds_top": [],
+   "samples": {
+    "football_team_full_game_winner": [
+     {
+      "event": "Jacksonville State vs. Liberty",
+      "start": "2026-12-04T23:00:00Z",
+      "slug": "aec-cfb-jaxst-librty-2026-12-04",
+      "title": "Jacksonville State vs Liberty",
+      "line": null,
+      "sides": [
+       {
+        "description": "Gamecocks",
+        "price": "0.1800",
+        "long": true,
+        "teamId": 1226
+       },
+       {
+        "description": "Flames",
+        "price": "0.1850",
+        "long": false,
+        "teamId": 1118
+       }
+      ],
+      "bid": {
+       "value": "0.1800",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.1850",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 69,
+      "history_first": "2026-11-22 12:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.185,
+       "shortPrice": 0.82
+      }
+     },
+     {
+      "event": "Louisiana Tech vs. Georgia Southern",
+      "start": "2026-12-05T00:00:00Z",
+      "slug": "aec-cfb-loutch-gas-2026-12-04",
+      "title": "Louisiana Tech vs Georgia Southern",
+      "line": null,
+      "sides": [
+       {
+        "description": "Bulldogs",
+        "price": "0.4200",
+        "long": true,
+        "teamId": 1160
+       },
+       {
+        "description": "Eagles",
+        "price": "0.4250",
+        "long": false,
+        "teamId": 1303
+       }
+      ],
+      "bid": {
+       "value": "0.4200",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.4250",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 15,
+      "history_first": "2026-11-29 06:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.425,
+       "shortPrice": 0.58
+      }
+     },
+     {
+      "event": "San Diego State vs. Boise State",
+      "start": "2026-12-05T01:00:00Z",
+      "slug": "aec-cfb-sdst-boise-2026-12-04",
+      "title": "San Diego State vs Boise State",
+      "line": null,
+      "sides": [
+       {
+        "description": "Aztecs",
+        "price": "0.1300",
+        "long": true,
+        "teamId": 1205
+       },
+       {
+        "description": "Broncos",
+        "price": "0.1350",
+        "long": false,
+        "teamId": 1208
+       }
+      ],
+      "bid": {
+       "value": "0.1300",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.1350",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 69,
+      "history_first": "2026-11-22 12:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.135,
+       "shortPrice": 0.87
+      }
+     }
+    ]
+   }
+  },
+  "nba": {
+   "found": true,
+   "slug": "nba",
+   "name": "NBA",
+   "events": 80,
+   "events_with_markets": 80,
+   "market_types": {
+    "basketball_team_full_game_winner": 80
+   },
+   "two_sided_quotes": {
+    "basketball_team_full_game_winner": 70
+   },
+   "prop_subject_types": {},
+   "prop_kinds_top": [],
+   "samples": {
+    "basketball_team_full_game_winner": [
+     {
+      "event": "DEN Nuggets vs. DET Pistons",
+      "start": "2026-12-01T00:00:00Z",
+      "slug": "aec-nba-den-det-2026-11-30",
+      "title": "Denver Nuggets vs Detroit Pistons",
+      "line": null,
+      "sides": [
+       {
+        "description": "Nuggets",
+        "price": "0.1900",
+        "long": true,
+        "teamId": 40
+       },
+       {
+        "description": "Pistons",
+        "price": "0.2000",
+        "long": false,
+        "teamId": 23
+       }
+      ],
+      "bid": {
+       "value": "0.1900",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.2000",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 120,
+      "history_first": "2026-11-16 03:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.2,
+       "shortPrice": 0.81
+      }
+     },
+     {
+      "event": "WAS Wizards vs. CHA Hornets",
+      "start": "2026-12-01T00:00:00Z",
+      "slug": "aec-nba-was-cha-2026-11-30",
+      "title": "Washington Wizards vs Charlotte Hornets",
+      "line": null,
+      "sides": [
+       {
+        "description": "Wizards",
+        "price": "0.1000",
+        "long": true,
+        "teamId": 36
+       },
+       {
+        "description": "Hornets",
+        "price": "0.1100",
+        "long": false,
+        "teamId": 16
+       }
+      ],
+      "bid": {
+       "value": "0.1000",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.1100",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 120,
+      "history_first": "2026-11-16 03:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.11,
+       "shortPrice": 0.9
+      }
+     },
+     {
+      "event": "OKC Thunder vs. BKN Nets",
+      "start": "2026-12-01T00:30:00Z",
+      "slug": "aec-nba-okc-bkn-2026-11-30",
+      "title": "Oklahoma City Thunder vs Brooklyn Nets",
+      "line": null,
+      "sides": [
+       {
+        "description": "Thunder",
+        "price": "0.4700",
+        "long": true,
+        "teamId": 27
+       },
+       {
+        "description": "Nets",
+        "price": "0.4800",
+        "long": false,
+        "teamId": 22
+       }
+      ],
+      "bid": {
+       "value": "0.4700",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.4800",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 120,
+      "history_first": "2026-11-16 03:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.48,
+       "shortPrice": 0.53
+      }
+     }
+    ]
+   }
+  },
+  "cbb": {
+   "found": true,
+   "slug": "cbb",
+   "name": "CBB",
+   "events": 564,
+   "events_with_markets": 564,
+   "market_types": {
+    "basketball_team_full_game_winner": 564
+   },
+   "two_sided_quotes": {
+    "basketball_team_full_game_winner": 337
+   },
+   "prop_subject_types": {},
+   "prop_kinds_top": [],
+   "samples": {
+    "basketball_team_full_game_winner": [
+     {
+      "event": "Rider vs. UConn",
+      "start": "2026-11-30T23:30:00Z",
+      "slug": "aec-cbb-rider-uconn-2026-11-30",
+      "title": "Rider vs UConn",
+      "line": null,
+      "sides": [
+       {
+        "description": "Broncs",
+        "price": "0.0100",
+        "long": true,
+        "teamId": 1832
+       },
+       {
+        "description": "Huskies",
+        "price": null,
+        "long": false,
+        "teamId": 1663
+       }
+      ],
+      "bid": null,
+      "ask": {
+       "value": "0.0100",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 120,
+      "history_first": "2026-11-16 03:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.01,
+       "shortPrice": 0.99
+      }
+     },
+     {
+      "event": "Florida A&M vs. Kennesaw State",
+      "start": "2026-12-01T00:00:00Z",
+      "slug": "aec-cbb-flam-kenest-2026-11-30",
+      "title": "Florida A&M vs Kennesaw State",
+      "line": null,
+      "sides": [
+       {
+        "description": "Rattlers",
+        "price": "0.0100",
+        "long": true,
+        "teamId": 1856
+       },
+       {
+        "description": "Owls",
+        "price": null,
+        "long": false,
+        "teamId": 1701
+       }
+      ],
+      "bid": null,
+      "ask": {
+       "value": "0.0100",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 115,
+      "history_first": "2026-11-16 03:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.01,
+       "shortPrice": 0.99
+      }
+     },
+     {
+      "event": "Binghamton vs. FDU",
+      "start": "2026-12-01T00:00:00Z",
+      "slug": "aec-cbb-bing-fairdk-2026-11-30",
+      "title": "Binghamton vs FDU",
+      "line": null,
+      "sides": [
+       {
+        "description": "Bearcats",
+        "price": "0.7100",
+        "long": true,
+        "teamId": 1679
+       },
+       {
+        "description": "Knights",
+        "price": "0.7200",
+        "long": false,
+        "teamId": 1882
+       }
+      ],
+      "bid": {
+       "value": "0.7100",
+       "currency": "USD"
+      },
+      "ask": {
+       "value": "0.7200",
+       "currency": "USD"
+      },
+      "subject": null,
+      "history_points": 115,
+      "history_first": "2026-11-16 03:00",
+      "history_last": "2026-12-01 00:00",
+      "history_example": {
+       "timestamp": 1796083200,
+       "longPrice": 0.72,
+       "shortPrice": 0.29
+      }
+     }
+    ]
+   }
+  }
+ }
+}
