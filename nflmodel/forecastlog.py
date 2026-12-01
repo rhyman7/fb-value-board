@@ -11,6 +11,10 @@ data/forecast_log/<league>_<season>.csv whenever the line, either quarterback or
 differs from the game's last row, or the forecast or weight has moved past a small tolerance
 (TOL: 0.05 points, 0.005 of weight). Append-only: never edit or delete rows. Nothing reads it but tests of the model; a failure never stops a board build.
 
+A build that showed wrong numbers stays in the file and is listed in data/forecast_log/known_bad.csv
+(league, at, reason); read() and read_inputs() leave those rows out unless all_rows=True. First entry:
+the NFL build of 2026-12-01 21:06 UTC, which ran without the player-role inputs after a failed download.
+
 Columns
   at                 when the board was built (UTC)
   model_margin/total the raw model (home margin, total)
@@ -180,9 +184,30 @@ def changed(prev: dict | None, row: dict) -> bool:
     return False
 
 
-def read(league: str, season: int, root: Path = DIR) -> pd.DataFrame:
+def known_bad(league: str, root: Path = DIR) -> set:
+    """Build times whose rows a test must leave out (data/forecast_log/known_bad.csv: league, at, reason).
+    The log is append-only, so a build that showed wrong numbers is listed there, not deleted."""
+    p = root / "known_bad.csv"
+    if not p.exists():
+        return set()
+    kb = pd.read_csv(p, dtype=str)
+    return set(kb.loc[kb["league"] == league, "at"])
+
+
+def read(league: str, season: int, root: Path = DIR, all_rows: bool = False) -> pd.DataFrame:
+    """The forecast log. Rows from builds listed in known_bad.csv are left out unless all_rows."""
     p = path(league, season, root)
-    return pd.read_csv(p, dtype={"game_id": str, "away_qb": str, "home_qb": str}) if p.exists() else pd.DataFrame(columns=COLS)
+    df = pd.read_csv(p, dtype={"game_id": str, "away_qb": str, "home_qb": str}) if p.exists() else pd.DataFrame(columns=COLS)
+    bad = set() if all_rows else known_bad(league, root)
+    return df[~df["at"].astype(str).isin(bad)].reset_index(drop=True) if bad else df
+
+
+def read_inputs(league: str, season: int, root: Path = DIR, all_rows: bool = False) -> pd.DataFrame:
+    """The inputs log, with the same known-bad builds left out unless all_rows."""
+    p = inputs_path(league, season, root)
+    df = pd.read_csv(p, dtype={"game_id": str}) if p.exists() else pd.DataFrame(columns=INPUT_COLS)
+    bad = set() if all_rows else known_bad(league, root)
+    return df[~df["at"].astype(str).isin(bad)].reset_index(drop=True) if bad else df
 
 
 def record(slate_games: list[dict], league: str, season: int, generated=None, status: dict | None = None,
@@ -192,7 +217,7 @@ def record(slate_games: list[dict], league: str, season: int, generated=None, st
     inputs: frame_inputs(); for each row written, its game's inputs go to inputs_path()."""
     at = pd.Timestamp(str(generated).replace(" UTC", "")) if generated else pd.Timestamp(dt.datetime.now(dt.timezone.utc))
     at = at.tz_localize("UTC") if at.tzinfo is None else at.tz_convert("UTC")
-    log = read(league, season, root)
+    log = read(league, season, root, all_rows=True)     # change detection is against what was last written
     last = {r["game_id"]: r for r in log.to_dict("records")}             # later rows overwrite earlier
     new = [r for r in rows(slate_games, season, at, status, source, kickoffs) if changed(last.get(r["game_id"]), r)]
     if new:
