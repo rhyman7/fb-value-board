@@ -237,6 +237,15 @@ boards in detail; this file is the rules.
   the boards, ledger, alerts or grades reads it. Football and basketball both live here for now;
   the comparison against DraftKings, FanDuel and Kalshi comes after about two weeks. Watch the
   folder's size; if it grows too fast, drop college basketball's far-off games or snapshot less.
+- **Exchange depth (Dec 1, 2026; `nflmodel/exchdepth.py`, a step in the Polymarket US log Action).**
+  For games in the next 24 hours, the size at the best price and the average price paid for $10 and
+  $20 (walking the book) on Kalshi (game series: moneyline, spread, total per league; the order book is
+  fetched only when the best price doesn't hold $20) and Polymarket US (game lines, plus prop rungs
+  whose Yes or No ask is 0.50-0.95: Ryan's "comparison set only", Dec 1). One row per market per run,
+  not deduplicated, in `data/exchange_depth/<exchange>/<league>/<UTC date>.csv.gz`. Prices before
+  fees. **Record only:** for the fill check and the Dec 28 Polymarket US comparison (Project doc
+  `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing on the boards reads it. The step
+  can fail without stopping the price log (`continue-on-error`). Watch the folder's size.
 - **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`; `circasports` added the
   same day, a second sharp book to compare with Pinnacle).** The main market snapshot asks for them
   with the five board books (up to ten named books are one region, so no extra credits) and stores
