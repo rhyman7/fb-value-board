@@ -270,6 +270,9 @@ boards in detail; this file is the rules.
   season, resumable. It shares the `board-commits` group. Only
   `experiments/rain_forecast_backtest.py` reads it (FEATURES.md "Rain and snow"); the boards and
   the model do not.
+  Ticking **wind** (Dec 1, 2026) runs it with `--wind` instead and commits
+  `data/cache/forecast_wind_history.csv`: the kickoff-hour 10 m wind in mph (the board's own
+  reading) for the same games and leads, read only by `experiments/wind_forecast_backtest.py`.
 - **Wind logs (both boards): `data/wind_log.csv`, `data/cfb/wind_log.csv`.** Every forecast
   the board builds fetch, one row per game per fetch: `game_id, fetched` (UTC), `wind_mph,
   gust_mph, dir_deg` (direction the wind blows from), and on the NFL log `along_mph,
