@@ -109,6 +109,15 @@ taking it off the stakes goes to Ryan. Other leads, 10-14 and 15-19 apart, the s
 recorded wind and the "total already dropped 1.5" skip are reported and do not decide. The band
 is not re-chosen on this data.
 
+**Result (Dec 1, 2026): the half stake stays.** Primary, forecast 10-19 mph one day ahead, 2024 to
+Nov 2026 (126 games; 2024 has 146 of its outdoor games with a forecast): **72-54 at the close
+(57.1%, +9.1% ± 4.5%)**, finals 1.23 below the close; **67-45-1 at the nfelo opener (59.8%,
++14.2%)**. By season at the close: 2024 21-22, 2025 30-20, 2026 21-12. Reported, not deciding: game
+morning (2022 on) 110-67 (62.1%); 2 and 3 days ahead 82-62 and 70-54; 10-14 mph 57-43, 15-19 mph
+15-11; without totals already down 1.5+ (approximated with the opener) 49-39; the same seasons
+graded on recorded wind 53-50. The forecast-based record holds up as well as the recorded-wind one
+did on these seasons; it is far short of a firm answer, so full stake is not decided here.
+
 ### Wind direction and gusts (tested Oct 29, 2026: nothing kept)
 
 The model sees only the wind's speed. A 15 mph wind blowing goal line to goal
