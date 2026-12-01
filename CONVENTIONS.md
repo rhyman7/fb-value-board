@@ -234,6 +234,13 @@ boards in detail; this file is the rules.
   Pinnacle's no-vig chance (Ryan's option A): the board's own "Post on Kalshi at" price is not stored.
   Rule fixed beforehand in the Project doc `claude/plan-kalshi-maker-fill-measurement-2026-12-01.md`.
   `--analyze` re-runs the report from the saved fetch. Nothing reads its output.
+- The **Odds API refresh probe** Action (`odds-refresh-probe.yml`, by hand only, Dec 1, 2026;
+  `experiments/odds_refresh_probe.py`) polls the soonest NFL and NBA game's DraftKings and FanDuel
+  player props every few seconds for a few minutes (about 310 credits, capped by its `max_credits`
+  input) and commits only `experiments/out/odds_refresh_probe/` and `data/props/api_usage.csv`, in
+  its own concurrency group (it runs for minutes). It measures how often the API's prices refresh
+  and whether fast polling is rate-limited, ahead of a possible trial logging prop prices around
+  NFL inactives. Each poll adds a row to the usage log (about 155 rows a run). Nothing reads its output.
 - The **Exchange depth probe** Action (`exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/exchange_depth_probe.py`) reads Kalshi's and Polymarket US's public APIs (no key,
   no Odds API credits) and commits only `experiments/out/exchange_depth_probe/`: whether each
