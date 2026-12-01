@@ -146,15 +146,20 @@ class Client:
         return ev
 
 
-    def historical_sport_odds(self, sport: str, markets: list[str], date: str, books: list[str]) -> dict:
+    def historical_sport_odds(self, sport: str, markets: list[str], date: str, books: list[str] | None,
+                              regions: str | None = None) -> dict:
         """Game lines for every event of a sport as they stood at `date` (the snapshot at or
         before it): {timestamp, data: [events]}. Costs 10 x (markets returned) x (regions; up
-        to ten named books are one). Used by nflmodel/marketbackfill.py."""
-        worst = 10 * len(markets)
+        to ten named books are one). With books=None, every book in `regions` (e.g. "us") is
+        returned instead. Used by nflmodel/marketbackfill.py."""
+        worst = 10 * len(markets) * (len(regions.split(",")) if (regions and not books) else 1)
         if self.remaining is not None and self.remaining - worst < self.reserve:
             raise BudgetError(f"{self.remaining} credits left, reserve {self.reserve}: skipping {sport} {date}")
-        params = {"markets": ",".join(markets), "bookmakers": ",".join(books),
-                  "oddsFormat": "american", "dateFormat": "iso", "date": date}
+        params = {"markets": ",".join(markets), "oddsFormat": "american", "dateFormat": "iso", "date": date}
+        if books:
+            params["bookmakers"] = ",".join(books)
+        else:
+            params["regions"] = regions or "us"
         return self._get(f"/historical/sports/{sport}/odds", params, f"historical game odds {sport} {date}")
 
 

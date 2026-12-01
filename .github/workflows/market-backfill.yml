@@ -8,7 +8,9 @@ name: Market line backfill
 # cluster of kickoffs (NFL 30 minutes, college 120). Tick "plan" first: it prints the
 # snapshots and their cost and spends nothing. Roughly, with all three markets: NFL about
 # 4,300 a season, college about 5,000.
-# Saved under data/market/history/<league>/<season>/. A stopped run picks up where it left off
+# Saved under data/market/history/<league>/<season>/. With "all_books" ticked (Nov 30, 2026),
+# every US book is fetched instead (10 credits per market per snapshot, the US region) and saved
+# under data/market/history_all/ so the three-book files are untouched. A stopped run picks up where it left off
 # when started again as a NEW run with the same inputs (not GitHub's Re-run, which checks out
 # the commit the first run started from and fetches everything again).
 
@@ -33,6 +35,10 @@ on:
       window:
         description: "Minutes of kickoffs one close covers (blank: nfl 30, cfb 120)"
         default: ""
+      all_books:
+        description: "Every US book instead of Pinnacle/DK/FD (saved under data/market/history_all/; open,close only)"
+        type: boolean
+        default: false
       plan:
         description: "Only show the snapshots and their cost (spends nothing)"
         type: boolean
@@ -70,6 +76,7 @@ jobs:
         run: |
           args=(--league "${{ inputs.league }}" --season "${{ inputs.season }}" --markets "${{ inputs.markets }}" --kinds "${{ inputs.kinds }}")
           [ -n "${{ inputs.window }}" ] && args+=(--window "${{ inputs.window }}")
+          [ "${{ inputs.all_books }}" = "true" ] && args+=(--all-books)
           if [ "${{ inputs.plan }}" = "true" ]; then
             python run_market.py backfill "${args[@]}" --plan
           else
@@ -81,6 +88,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/market/history data/props/api_usage.csv
+          [ -d data/market/history_all ] && git add data/market/history_all
           git diff --cached --quiet || git commit -m "Market line backfill ${{ inputs.league }} ${{ inputs.season }}"
           # The usage log is append-only and another Action may have added rows since this
           # run checked out: on a conflict there, keep both sides' rows.

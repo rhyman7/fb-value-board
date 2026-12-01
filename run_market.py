@@ -232,7 +232,7 @@ def cmd_backfill(args) -> int:
         return 1
     markets = [m.strip() for m in (args.markets or ",".join(MB.MARKETS)).split(",") if m.strip()]
     kinds = tuple(k.strip() for k in (args.kinds or "open,close").split(",") if k.strip())
-    est = MB.estimate(args.league, args.season, markets, args.window, kinds)
+    est = MB.estimate(args.league, args.season, markets, args.window, kinds, all_books=args.all_books)
     print(f"  plan: {est}")
     if args.plan:
         return 0
@@ -243,7 +243,8 @@ def cmd_backfill(args) -> int:
     if not client.ready:
         print("ODDS_API_KEY is not set: nothing fetched")
         return 0
-    res = MB.run(client, args.league, args.season, args.max_credits, markets, window_min=args.window, kinds=kinds)
+    res = MB.run(client, args.league, args.season, args.max_credits, markets, window_min=args.window, kinds=kinds,
+                 all_books=args.all_books)
     print(f"  backfill {args.league} {args.season}: {res}")
     return 0
 
@@ -262,6 +263,8 @@ def main(argv=None) -> int:
     p.add_argument("--kinds", help="backfill: open,close (default both)")
     p.add_argument("--window", type=int, help="backfill: minutes of kickoffs one close covers (default nfl 30, cfb 120)")
     p.add_argument("--plan", action="store_true", help="backfill: only show what would be fetched and its cost")
+    p.add_argument("--all-books", action="store_true",
+                   help="backfill: every US book instead of Pinnacle/DK/FD, saved under data/market/history_all/")
     a = p.parse_args(argv)
     return {"snapshot": cmd_snapshot, "derivatives": cmd_derivatives, "alternates": cmd_alternates, "status": cmd_status, "alerts": cmd_alerts,
             "backfill": cmd_backfill}[a.command](a)
