@@ -5,6 +5,8 @@ name: Polymarket US log
 # public API (nflmodel/polymarketus.py; no key, no Odds API credits). Only rows whose prices changed
 # are kept, in data/polymarket_us/<league>/<UTC date>.csv.gz. Nothing on the boards, ledger, alerts
 # or grades reads these files. Four a day, plus hourly on college Saturdays and NFL Sundays.
+# From Dec 1, 2026 the same runs also log order-book depth on Kalshi and Polymarket US for games in
+# the next 24 hours (nflmodel/exchdepth.py, data/exchange_depth/; record only).
 
 on:
   schedule:
@@ -30,7 +32,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Main only
         if: github.ref != 'refs/heads/main'
@@ -46,12 +48,17 @@ jobs:
       - name: Snapshot
         run: |
           python -m nflmodel.polymarketus --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
+      - name: Depth (Kalshi and Polymarket US)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          python -m nflmodel.exchdepth --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
       - name: Commit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/polymarket_us
+          git add data/polymarket_us data/exchange_depth
           git diff --cached --quiet || git commit -m "Polymarket US log"
           # GitHub sometimes rejects a push with a passing server error (Nov 24, 2026): try up to 4 times, 15 s apart
           for i in 1 2 3 4; do
