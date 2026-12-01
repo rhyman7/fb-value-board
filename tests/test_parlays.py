@@ -95,3 +95,15 @@ def test_college_uses_its_own_side_total_pairs():
     assert "gg|fav|over|7.5+" not in cfb
     assert cfb["gg|fav|over|21+"] > 0.1                          # big college favorites go with the over
     assert {k: v for k, v in nfl.items() if not k.startswith("gg|")} == {k: v for k, v in cfb.items() if not k.startswith("gg|")}
+
+
+def test_college_passing_td_correction_lowers_the_chance():
+    """College QB passing TDs carry their own correction (Dec 1, 2026); it only ever lowers the middle a little."""
+    from nflmodel import props as P
+    m = P.PropModel.load(X.prop_params_path("cfb"))
+    assert "pass_td|QB" in m.iso
+    base = m.iso["pass_td"]
+    x = np.linspace(0.35, 0.6, 26)
+    fixed, before = m.iso["pass_td|QB"](x), base(x)
+    assert np.all(np.diff(m.iso["pass_td|QB"](np.linspace(0, 1, 101))) >= 0)
+    assert np.mean(fixed - before) < 0 and np.mean(np.abs(fixed - before)) < 0.08

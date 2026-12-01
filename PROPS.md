@@ -698,6 +698,32 @@ and −0.00210 ± 0.00066 on tuning. Passed. The board's file is refitted on 201
 3.5-7 −0.022, 7.5-13 −0.023, 13.5-20.5 +0.191, 21+ +0.260. College prop-with-game pairs still use the
 NFL values; checking them is the next step.
 
+## College passing-TD correction (Dec 1, 2026): applied, provisional
+
+The college model's chance of a quarterback going over his passing-TD line ran high in every season
+with stored DraftKings/FanDuel lines: 2024 47.4% said / 45.1% happened (625 lines), 2025 47.7% / 45.0%
+(629), 2026 weeks 10-13 from the live log 49.5% / 42.0% (293). Part of a pre-set test of one calibration
+map per stat, fitted on 2024's real lines and judged on 2025's lines and the 2026 live log (Project docs
+`claude/plan-cfb-model-leg-calibration-test-2026-12-01.md` and `...-results-...`):
+
+| Stat | 2025, corrected minus today (Brier) | 2026 live | |
+|---|---|---|---|
+| Passing TDs | −0.00323 ± 0.00161 | −0.00253 ± 0.00237 | **passed** |
+| Receiving yards | +0.00091 ± 0.00026 | +0.00104 ± 0.00047 | worse |
+| Rushing yards | −0.00004 ± 0.00075 | +0.00085 ± 0.00094 | no |
+| Passing yards | +0.00024 ± 0.00029 | −0.00008 ± 0.00041 | no |
+| Anytime TD | +0.00017 ± 0.00035 | +0.00130 ± 0.00051 | worse |
+
+A static map can't fix the yardage stats: the receiving lean flips by season (2025 about right, November
+2026 high, and the books were just as high on November main lines). Passing TDs only, at Ryan's call:
+`experiments/cfb_pass_td_calibration.py --save` writes `pass_td|QB` into the isotonic maps of
+`data/cfb/prop_params.json`, today's correction followed by the 2024 map on a 0.001 grid (2025 Brier
+−0.00322 ± 0.00161 with the saved map, the same as tested). It lowers the model's chance about 2 points
+around 45-50%. It changes the college model's passing-TD chance only: the model-priced Parlays legs, the
+college Props page's model column and the college props log. Book-priced legs are untouched. A refit of
+the college widths (`experiments/cfb_propdist_test.py --save`) carries it over. Recheck in January on the
+full 2026 season.
+
 ## Every-game floors on the boards (Nov 5, 2026): test rule, set before running
 
 Ryan's request: show each board player's every-game floor (the most yards he has reached in every
