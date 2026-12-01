@@ -221,6 +221,11 @@ boards in detail; this file is the rules.
   college basketball and commits only `experiments/out/polymarket_us_discovery/`: what it posts
   (market types, prop kinds) and how far its price history reaches. Research for a record-only
   feed (football and basketball both); nothing feeds the boards.
+- The **Exchange depth probe** Action (`exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
+  `experiments/exchange_depth_probe.py`) reads Kalshi's and Polymarket US's public APIs (no key,
+  no Odds API credits) and commits only `experiments/out/exchange_depth_probe/`: whether each
+  exchange gives the size behind its best price and an order book. Step 0 of the fill check
+  (Project doc `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing feeds the boards.
 - The **Polymarket US log** Action (`polymarket-us-log.yml`, scheduled four a day plus hourly on
   college Saturdays and NFL Sundays; Nov 30, 2026; `nflmodel/polymarketus.py`) records Polymarket
   US prices for NFL, college football, NBA and college basketball from its own public API (no key,
