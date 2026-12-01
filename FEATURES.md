@@ -3539,3 +3539,71 @@ Every item that could be scored stays: switching it off makes at least one holdo
 - Not scorable on 2017-25: the college big-underdog QB term (applies from 2026; 2026 reported, 1.6-1.8 yards RMSE worse without, 3.5-3.7 SE) and the college Questionable/GTD shading (the official reports start in 2026). Both stay with their January rechecks.
 - No two items qualified to come off, so no overlap runs.
 - Disclosed: the first verdict pass counted a measure that did not move (difference and SE both 0) as "worse by 1 SE"; fixed before any verdict was reported and re-read from the saved scores. The plan named `cfb_qb_rush_calibration_test.py` for the college QB rushing shift, but on today's code its baseline already carries the shift, so the shift was switched off directly instead.
+
+## NFL: starting quarterbacks' rushing touchdowns (Dec 1, 2026): nothing kept
+
+Lead: the BUF at NE week 13 game check had Josh Allen's anytime TD at 31% against DraftKings' 59% no-vig.
+Projected starters who started run about 30% low on rushing TDs (0.130 projected vs 0.187 actual a game,
+2019 on) while their carries are on target. Rule written and approved before the run: Project doc
+`claude/plan-qb-rush-td-test-2026-12-01.md` (holdout 2019-26, prices 2023-26 at Ryan's sign-off). Script
+`experiments/qb_rush_td_test.py`, scores `experiments/out/qb_rush_td_test.json`; run twice, identical.
+Nothing on the boards changed.
+
+Versions: A, the projected starter's TD share from his per-start carries (`carries_qp`) plus his own
+last step on per-start rushing TDs (`rush_td` added to `QB_RUSH`), teammates untouched; B, A with QB
+scoring rates per red-zone and inside-the-5 carry (2014-18: 1.33x and 1.39x all carriers'); C, B inside
+the team's shared split (teammates lose what the QB gains).
+
+**No version was better on every tuning measure, so the holdout and prices were not read.** Tuning
+2014-18, candidate minus current, paired SE (negative is better):
+
+| | A | B | C |
+|---|---|---|---|
+| QB anytime-TD Brier, game-day (2,529) | −0.00065 (0.00050) | −0.00063 (0.00050) | −0.00062 (0.00050) |
+| QB anytime-TD Brier, bet-time (2,407) | **+0.00015 (0.00044)** | **+0.00015 (0.00043)** | **+0.00015 (0.00044)** |
+| QB rushing-TD RMSE, game-day | −0.0020 (0.0009) | −0.0020 (0.0009) | −0.0020 (0.0009) |
+| QB rushing-TD RMSE, bet-time | −0.0012 (0.0008) | −0.0012 (0.0008) | −0.0012 (0.0008) |
+| RB/WR/TE anytime Brier, game-day / bet-time | | | −0.00005 / −0.00006 |
+| RB rushing-TD RMSE, game-day / bet-time | | | **+0.00047 (0.00024) / +0.00032 (0.00019)** |
+
+Reading: every version fixes the level (bet-time mean chance 10.1% now, 12.5% candidate, 11.5% scored;
+Murphy reliability 0.00066 to 0.00052) but loses separation (resolution 0.00295 to 0.00273). The lift
+goes to the wrong quarterbacks: by projected carries (bet-time, tuning), 0-2 carries 7.1% to 10.3%
+against 6.3% scored, 6-8 carries 22.9% to 21.7% against 39.5%. The linear last step on (chain, form)
+pulls everyone toward the average starter. The QB scoring rates (B) change almost nothing once the last
+step is refitted. On 2014-18 the bet-time level gap was small (1.4 points); the large gap the lead
+showed sits in 2019 on. Not tested: a last step that keeps the spread (e.g. a ratio on the chain, or a
+Poisson fit), which would need its own plan, and 2019 on has now been looked at for this question.
+
+## NFL: a QB rushing-TD last step that keeps the spread, stage 1 screen (Dec 1, 2026): closed by the rule
+
+Follow-up to the entry above. Rule written and approved before the run: Project doc
+`claude/plan-qb-rush-td-spread-test-2026-12-01.md`. Script `experiments/qb_rush_td_spread_test.py`
+(committed before its first run), scores `experiments/out/qb_rush_td_spread_test.json`; run twice,
+identical. Every season to 2026 week 12 had been looked at, so this stage was a screen: a version goes to
+the January stage (games after Nov 30, 2026) only if better than current on all 10 measures. Nothing on the
+boards changed.
+
+Versions (starter only, on the per-start chain): D, a ratio k × chain; E, Poisson log-link on chain and
+per-start form; F, his own per-start TD rate shrunk toward k × chain (m = 8 to 32 pseudo-starts).
+
+| Candidate minus current (SE) | D | E | F |
+|---|---|---|---|
+| QB anytime Brier, game-day, 2014-18 | +0.00027 (0.00057) | −0.00058 (0.00053) | −0.00023 (0.00067) |
+| QB anytime Brier, bet-time, 2014-18 | +0.00119 (0.00049) | +0.00009 (0.00046) | **+0.00045 (0.00046)** |
+| QB rushing-TD RMSE, game-day / bet-time, 2014-18 | −0.0003 / +0.0012 | −0.0019 / −0.0015 | −0.0009 / −0.0001 |
+| QB anytime Brier, game-day / bet-time, 2019-26 wk 12 | +0.00019 / +0.00027 | −0.00028 / +0.00033 | −0.00023 / −0.00007 |
+| QB rushing-TD RMSE, game-day / bet-time, 2019-26 wk 12 | −0.0014 / −0.0018 | −0.0010 / −0.0004 | −0.0025 / −0.0026 |
+| DK/FD anytime prices 2023-26: close (1,818) / pricing (1,722) | −0.00015 / +0.00005 | −0.00006 / +0.00081 | −0.00070 / −0.00033 |
+| Better on | 4 of 10 | 7 of 10 | **9 of 10** |
+
+No version better on all 10, so by the rule the idea is closed and January reports only. F missed on one
+measure (bet-time 2014-18 Brier, about 1 SE worse) and was better on the other nine, including both
+price measures and every 2019-26 cell. It is the only one that lifts the running QBs (2019-26 bet-time,
+6-8 projected carries: 31.0% → 37.7% against 42.1% scored; Allen 33.9% → 39.9% against 49.3%; Hurts
+39.4% → 47.1% against 53.2%) but it also lifts pocket passers too far (0-2 carries 7.5% → 10.1% against
+8.0%). On the same priced starts the books' Brier is 0.1204 (close) and 0.1222 (pricing); the board
+0.1241 / 0.1235, F 0.1234 / 0.1232: F closes about a fifth of the gap. (The first two runs printed a wrong
+books' figure, implied probability passed where odds were expected; reported-only, fixed, judged
+measures unchanged, rerun twice identical.) Price matching: 98-99% a season at the close for 2023-25, 76% for 2026 (the live log's
+close snapshot covers few week 9-12 games); whole games without prices, not leaning by player.

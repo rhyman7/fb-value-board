@@ -1,0 +1,1154 @@
+{
+ "inputs": {
+  "r_rz": 1.3315,
+  "r_gl": 1.3854,
+  "qb_td_per_rz_carry": 0.2661,
+  "all_td_per_rz_carry": 0.1998,
+  "qb_td_per_gl_carry": 0.9229,
+  "all_td_per_gl_carry": 0.6661
+ },
+ "sample_accounting": {
+  "2014": {
+   "gameday_projected_starters_played": 534,
+   "gameday_measured_started": 512,
+   "gameday_dropped_did_not_start": 22,
+   "bettime_projected_starters_played": 517,
+   "bettime_measured_started": 481,
+   "bettime_dropped_did_not_start": 36
+  },
+  "2015": {
+   "gameday_projected_starters_played": 534,
+   "gameday_measured_started": 510,
+   "gameday_dropped_did_not_start": 24,
+   "bettime_projected_starters_played": 515,
+   "bettime_measured_started": 460,
+   "bettime_dropped_did_not_start": 55
+  },
+  "2016": {
+   "gameday_projected_starters_played": 534,
+   "gameday_measured_started": 503,
+   "gameday_dropped_did_not_start": 31,
+   "bettime_projected_starters_played": 534,
+   "bettime_measured_started": 486,
+   "bettime_dropped_did_not_start": 48
+  },
+  "2017": {
+   "gameday_projected_starters_played": 534,
+   "gameday_measured_started": 499,
+   "gameday_dropped_did_not_start": 35,
+   "bettime_projected_starters_played": 534,
+   "bettime_measured_started": 490,
+   "bettime_dropped_did_not_start": 44
+  },
+  "2018": {
+   "gameday_projected_starters_played": 534,
+   "gameday_measured_started": 505,
+   "gameday_dropped_did_not_start": 29,
+   "bettime_projected_starters_played": 534,
+   "bettime_measured_started": 490,
+   "bettime_dropped_did_not_start": 44
+  },
+  "2019": {
+   "gameday_projected_starters_played": 534,
+   "gameday_measured_started": 506,
+   "gameday_dropped_did_not_start": 28,
+   "bettime_projected_starters_played": 534,
+   "bettime_measured_started": 486,
+   "bettime_dropped_did_not_start": 48
+  },
+  "2020": {
+   "gameday_projected_starters_played": 538,
+   "gameday_measured_started": 510,
+   "gameday_dropped_did_not_start": 28,
+   "bettime_projected_starters_played": 538,
+   "bettime_measured_started": 480,
+   "bettime_dropped_did_not_start": 58
+  },
+  "2021": {
+   "gameday_projected_starters_played": 570,
+   "gameday_measured_started": 542,
+   "gameday_dropped_did_not_start": 28,
+   "bettime_projected_starters_played": 570,
+   "bettime_measured_started": 504,
+   "bettime_dropped_did_not_start": 66
+  },
+  "2022": {
+   "gameday_projected_starters_played": 568,
+   "gameday_measured_started": 529,
+   "gameday_dropped_did_not_start": 39,
+   "bettime_projected_starters_played": 568,
+   "bettime_measured_started": 495,
+   "bettime_dropped_did_not_start": 73
+  },
+  "2023": {
+   "gameday_projected_starters_played": 570,
+   "gameday_measured_started": 537,
+   "gameday_dropped_did_not_start": 33,
+   "bettime_projected_starters_played": 570,
+   "bettime_measured_started": 513,
+   "bettime_dropped_did_not_start": 57
+  },
+  "2024": {
+   "gameday_projected_starters_played": 570,
+   "gameday_measured_started": 505,
+   "gameday_dropped_did_not_start": 65,
+   "bettime_projected_starters_played": 570,
+   "bettime_measured_started": 485,
+   "bettime_dropped_did_not_start": 85
+  },
+  "2025": {
+   "gameday_projected_starters_played": 570,
+   "gameday_measured_started": 537,
+   "gameday_dropped_did_not_start": 33,
+   "bettime_projected_starters_played": 570,
+   "bettime_measured_started": 504,
+   "bettime_dropped_did_not_start": 66
+  },
+  "2026": {
+   "gameday_projected_starters_played": 358,
+   "gameday_measured_started": 335,
+   "gameday_dropped_did_not_start": 23,
+   "bettime_projected_starters_played": 358,
+   "bettime_measured_started": 315,
+   "bettime_dropped_did_not_start": 43
+  }
+ },
+ "untouched_checks": {
+  "A": {
+   "gameday": {
+    "max_change_other_stats": 0.0,
+    "max_change_rush_td_non_starters": 0.0
+   },
+   "bettime": {
+    "max_change_other_stats": 0.0,
+    "max_change_rush_td_non_starters": 0.0
+   }
+  },
+  "B": {
+   "gameday": {
+    "max_change_other_stats": 0.0,
+    "max_change_rush_td_non_starters": 0.0
+   },
+   "bettime": {
+    "max_change_other_stats": 0.0,
+    "max_change_rush_td_non_starters": 0.0
+   }
+  },
+  "C": {
+   "gameday": {
+    "max_change_other_stats": 0.0,
+    "max_change_rush_td_non_starters": 0.21987053208412244
+   },
+   "bettime": {
+    "max_change_other_stats": 0.0,
+    "max_change_rush_td_non_starters": 0.20731684990868898
+   }
+  }
+ },
+ "tuning": {
+  "A": {
+   "QB anytime Brier gameday": {
+    "n": 2529,
+    "now": 0.09963,
+    "candidate": 0.09898,
+    "diff": -0.00065,
+    "se": 0.000499,
+    "murphy": {
+     "current": {
+      "n": 2529,
+      "brier": 0.09963,
+      "reliability": 0.00092,
+      "resolution": 0.00283,
+      "uncertainty": 0.10183,
+      "within": -0.00029,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1717,
+        0.0552,
+        0.0827
+       ],
+       [
+        0.1,
+        0.2,
+        680,
+        0.1369,
+        0.1647
+       ],
+       [
+        0.2,
+        0.3,
+        118,
+        0.2334,
+        0.2881
+       ],
+       [
+        0.3,
+        0.4,
+        14,
+        0.3208,
+        0.2143
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 2529,
+      "brier": 0.09898,
+      "reliability": 0.00052,
+      "resolution": 0.00288,
+      "uncertainty": 0.10183,
+      "within": -0.00047,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1181,
+        0.0813,
+        0.0703
+       ],
+       [
+        0.1,
+        0.2,
+        1165,
+        0.1363,
+        0.1382
+       ],
+       [
+        0.2,
+        0.3,
+        174,
+        0.2328,
+        0.2701
+       ],
+       [
+        0.3,
+        0.4,
+        9,
+        0.3195,
+        0.0
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00065,
+      "reliability": -0.0004,
+      "resolution": 5e-05,
+      "within": -0.00018
+     }
+    },
+    "mean_chance_now": 0.0869,
+    "mean_chance_candidate": 0.1179,
+    "scored": 0.1151
+   },
+   "QB rush_td RMSE gameday": {
+    "n": 2529,
+    "now": 0.34345,
+    "candidate": 0.34142,
+    "diff": -0.002022,
+    "se": 0.000905,
+    "mean_proj_now": 0.0775,
+    "mean_proj_candidate": 0.1115,
+    "mean_actual": 0.119
+   },
+   "QB anytime Brier bettime": {
+    "n": 2407,
+    "now": 0.09899,
+    "candidate": 0.09914,
+    "diff": 0.000151,
+    "se": 0.000438,
+    "murphy": {
+     "current": {
+      "n": 2407,
+      "brier": 0.09899,
+      "reliability": 0.00066,
+      "resolution": 0.00295,
+      "uncertainty": 0.10184,
+      "within": -0.00057,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1421,
+        0.0589,
+        0.0739
+       ],
+       [
+        0.1,
+        0.2,
+        775,
+        0.1389,
+        0.1587
+       ],
+       [
+        0.2,
+        0.3,
+        187,
+        0.2375,
+        0.246
+       ],
+       [
+        0.3,
+        0.4,
+        24,
+        0.3254,
+        0.125
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 2407,
+      "brier": 0.09914,
+      "reliability": 0.00061,
+      "resolution": 0.00294,
+      "uncertainty": 0.10184,
+      "within": -0.00037,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1014,
+        0.0876,
+        0.0631
+       ],
+       [
+        0.1,
+        0.2,
+        1204,
+        0.1383,
+        0.1379
+       ],
+       [
+        0.2,
+        0.3,
+        177,
+        0.2331,
+        0.2599
+       ],
+       [
+        0.3,
+        0.4,
+        12,
+        0.3313,
+        0.0833
+       ]
+      ]
+     },
+     "change": {
+      "brier": 0.00015,
+      "reliability": -5e-05,
+      "resolution": -1e-05,
+      "within": 0.0002
+     }
+    },
+    "mean_chance_now": 0.1012,
+    "mean_chance_candidate": 0.1249,
+    "scored": 0.1151
+   },
+   "QB rush_td RMSE bettime": {
+    "n": 2407,
+    "now": 0.34071,
+    "candidate": 0.33954,
+    "diff": -0.001173,
+    "se": 0.000802,
+    "mean_proj_now": 0.0863,
+    "mean_proj_candidate": 0.1119,
+    "mean_actual": 0.1184
+   }
+  },
+  "B": {
+   "QB anytime Brier gameday": {
+    "n": 2529,
+    "now": 0.09963,
+    "candidate": 0.09901,
+    "diff": -0.000627,
+    "se": 0.000496,
+    "murphy": {
+     "current": {
+      "n": 2529,
+      "brier": 0.09963,
+      "reliability": 0.00092,
+      "resolution": 0.00283,
+      "uncertainty": 0.10183,
+      "within": -0.00029,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1717,
+        0.0552,
+        0.0827
+       ],
+       [
+        0.1,
+        0.2,
+        680,
+        0.1369,
+        0.1647
+       ],
+       [
+        0.2,
+        0.3,
+        118,
+        0.2334,
+        0.2881
+       ],
+       [
+        0.3,
+        0.4,
+        14,
+        0.3208,
+        0.2143
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 2529,
+      "brier": 0.09901,
+      "reliability": 0.00041,
+      "resolution": 0.00278,
+      "uncertainty": 0.10183,
+      "within": -0.00045,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1183,
+        0.0813,
+        0.0702
+       ],
+       [
+        0.1,
+        0.2,
+        1165,
+        0.1367,
+        0.1391
+       ],
+       [
+        0.2,
+        0.3,
+        174,
+        0.2323,
+        0.2644
+       ],
+       [
+        0.3,
+        0.4,
+        7,
+        0.3201,
+        0.0
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00062,
+      "reliability": -0.00051,
+      "resolution": -5e-05,
+      "within": -0.00016
+     }
+    },
+    "mean_chance_now": 0.0869,
+    "mean_chance_candidate": 0.1179,
+    "scored": 0.1151
+   },
+   "QB rush_td RMSE gameday": {
+    "n": 2529,
+    "now": 0.34345,
+    "candidate": 0.34147,
+    "diff": -0.001978,
+    "se": 0.000904,
+    "mean_proj_now": 0.0775,
+    "mean_proj_candidate": 0.1114,
+    "mean_actual": 0.119
+   },
+   "QB anytime Brier bettime": {
+    "n": 2407,
+    "now": 0.09899,
+    "candidate": 0.09914,
+    "diff": 0.00015,
+    "se": 0.000434,
+    "murphy": {
+     "current": {
+      "n": 2407,
+      "brier": 0.09899,
+      "reliability": 0.00066,
+      "resolution": 0.00295,
+      "uncertainty": 0.10184,
+      "within": -0.00057,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1421,
+        0.0589,
+        0.0739
+       ],
+       [
+        0.1,
+        0.2,
+        775,
+        0.1389,
+        0.1587
+       ],
+       [
+        0.2,
+        0.3,
+        187,
+        0.2375,
+        0.246
+       ],
+       [
+        0.3,
+        0.4,
+        24,
+        0.3254,
+        0.125
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 2407,
+      "brier": 0.09914,
+      "reliability": 0.00052,
+      "resolution": 0.00273,
+      "uncertainty": 0.10184,
+      "within": -0.00049,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1009,
+        0.0875,
+        0.0644
+       ],
+       [
+        0.1,
+        0.2,
+        1209,
+        0.1382,
+        0.1373
+       ],
+       [
+        0.2,
+        0.3,
+        178,
+        0.2329,
+        0.2528
+       ],
+       [
+        0.3,
+        0.4,
+        11,
+        0.3307,
+        0.0909
+       ]
+      ]
+     },
+     "change": {
+      "brier": 0.00015,
+      "reliability": -0.00014,
+      "resolution": -0.00022,
+      "within": 8e-05
+     }
+    },
+    "mean_chance_now": 0.1012,
+    "mean_chance_candidate": 0.1248,
+    "scored": 0.1151
+   },
+   "QB rush_td RMSE bettime": {
+    "n": 2407,
+    "now": 0.34071,
+    "candidate": 0.33952,
+    "diff": -0.001192,
+    "se": 0.000796,
+    "mean_proj_now": 0.0863,
+    "mean_proj_candidate": 0.1118,
+    "mean_actual": 0.1184
+   }
+  },
+  "C": {
+   "QB anytime Brier gameday": {
+    "n": 2529,
+    "now": 0.09963,
+    "candidate": 0.09901,
+    "diff": -0.000624,
+    "se": 0.000498,
+    "murphy": {
+     "current": {
+      "n": 2529,
+      "brier": 0.09963,
+      "reliability": 0.00092,
+      "resolution": 0.00283,
+      "uncertainty": 0.10183,
+      "within": -0.00029,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1717,
+        0.0552,
+        0.0827
+       ],
+       [
+        0.1,
+        0.2,
+        680,
+        0.1369,
+        0.1647
+       ],
+       [
+        0.2,
+        0.3,
+        118,
+        0.2334,
+        0.2881
+       ],
+       [
+        0.3,
+        0.4,
+        14,
+        0.3208,
+        0.2143
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 2529,
+      "brier": 0.09901,
+      "reliability": 0.00042,
+      "resolution": 0.00278,
+      "uncertainty": 0.10183,
+      "within": -0.00045,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1183,
+        0.0813,
+        0.0702
+       ],
+       [
+        0.1,
+        0.2,
+        1165,
+        0.1366,
+        0.1391
+       ],
+       [
+        0.2,
+        0.3,
+        174,
+        0.2323,
+        0.2644
+       ],
+       [
+        0.3,
+        0.4,
+        7,
+        0.3203,
+        0.0
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00062,
+      "reliability": -0.0005,
+      "resolution": -5e-05,
+      "within": -0.00016
+     }
+    },
+    "mean_chance_now": 0.0869,
+    "mean_chance_candidate": 0.1178,
+    "scored": 0.1151
+   },
+   "QB rush_td RMSE gameday": {
+    "n": 2529,
+    "now": 0.34345,
+    "candidate": 0.34147,
+    "diff": -0.001971,
+    "se": 0.000907,
+    "mean_proj_now": 0.0775,
+    "mean_proj_candidate": 0.1114,
+    "mean_actual": 0.119
+   },
+   "RB/WR/TE anytime Brier gameday": {
+    "n": 25296,
+    "now": 0.14015,
+    "candidate": 0.1401,
+    "diff": -5e-05,
+    "se": 2.6e-05,
+    "murphy": {
+     "current": {
+      "n": 25296,
+      "brier": 0.14015,
+      "reliability": 9e-05,
+      "resolution": 0.01183,
+      "uncertainty": 0.15271,
+      "within": -0.00082,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6553,
+        0.0731,
+        0.0679
+       ],
+       [
+        0.1,
+        0.2,
+        8577,
+        0.1464,
+        0.1463
+       ],
+       [
+        0.2,
+        0.3,
+        5712,
+        0.2461,
+        0.2454
+       ],
+       [
+        0.3,
+        0.4,
+        2884,
+        0.3429,
+        0.3263
+       ],
+       [
+        0.4,
+        0.5,
+        1172,
+        0.441,
+        0.4292
+       ],
+       [
+        0.5,
+        0.6,
+        339,
+        0.5361,
+        0.5369
+       ],
+       [
+        0.6,
+        0.7,
+        52,
+        0.6277,
+        0.4808
+       ],
+       [
+        0.7,
+        0.8,
+        7,
+        0.7321,
+        0.7143
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25296,
+      "brier": 0.1401,
+      "reliability": 6e-05,
+      "resolution": 0.01189,
+      "uncertainty": 0.15271,
+      "within": -0.00079,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6788,
+        0.072,
+        0.0689
+       ],
+       [
+        0.1,
+        0.2,
+        8515,
+        0.1465,
+        0.1483
+       ],
+       [
+        0.2,
+        0.3,
+        5668,
+        0.246,
+        0.2488
+       ],
+       [
+        0.3,
+        0.4,
+        2840,
+        0.343,
+        0.3275
+       ],
+       [
+        0.4,
+        0.5,
+        1113,
+        0.4414,
+        0.4376
+       ],
+       [
+        0.5,
+        0.6,
+        317,
+        0.5369,
+        0.5394
+       ],
+       [
+        0.6,
+        0.7,
+        48,
+        0.6287,
+        0.5
+       ],
+       [
+        0.7,
+        0.8,
+        7,
+        0.7346,
+        0.7143
+       ]
+      ]
+     },
+     "change": {
+      "brier": -5e-05,
+      "reliability": -3e-05,
+      "resolution": 6e-05,
+      "within": 3e-05
+     }
+    },
+    "mean_chance_now": 0.1924,
+    "mean_chance_candidate": 0.1898,
+    "scored": 0.1881
+   },
+   "RB rush_td RMSE gameday": {
+    "n": 5895,
+    "now": 0.53364,
+    "candidate": 0.53411,
+    "diff": 0.000469,
+    "se": 0.000238,
+    "mean_proj_now": 0.2442,
+    "mean_proj_candidate": 0.2364,
+    "mean_actual": 0.2643
+   },
+   "QB anytime Brier bettime": {
+    "n": 2407,
+    "now": 0.09899,
+    "candidate": 0.09914,
+    "diff": 0.00015,
+    "se": 0.000435,
+    "murphy": {
+     "current": {
+      "n": 2407,
+      "brier": 0.09899,
+      "reliability": 0.00066,
+      "resolution": 0.00295,
+      "uncertainty": 0.10184,
+      "within": -0.00057,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1421,
+        0.0589,
+        0.0739
+       ],
+       [
+        0.1,
+        0.2,
+        775,
+        0.1389,
+        0.1587
+       ],
+       [
+        0.2,
+        0.3,
+        187,
+        0.2375,
+        0.246
+       ],
+       [
+        0.3,
+        0.4,
+        24,
+        0.3254,
+        0.125
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 2407,
+      "brier": 0.09914,
+      "reliability": 0.00052,
+      "resolution": 0.00274,
+      "uncertainty": 0.10184,
+      "within": -0.00048,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1008,
+        0.0875,
+        0.0645
+       ],
+       [
+        0.1,
+        0.2,
+        1211,
+        0.1382,
+        0.1371
+       ],
+       [
+        0.2,
+        0.3,
+        177,
+        0.2331,
+        0.2542
+       ],
+       [
+        0.3,
+        0.4,
+        11,
+        0.3307,
+        0.0909
+       ]
+      ]
+     },
+     "change": {
+      "brier": 0.00015,
+      "reliability": -0.00014,
+      "resolution": -0.00021,
+      "within": 9e-05
+     }
+    },
+    "mean_chance_now": 0.1012,
+    "mean_chance_candidate": 0.1248,
+    "scored": 0.1151
+   },
+   "QB rush_td RMSE bettime": {
+    "n": 2407,
+    "now": 0.34071,
+    "candidate": 0.33952,
+    "diff": -0.001193,
+    "se": 0.000797,
+    "mean_proj_now": 0.0863,
+    "mean_proj_candidate": 0.1118,
+    "mean_actual": 0.1184
+   },
+   "RB/WR/TE anytime Brier bettime": {
+    "n": 25552,
+    "now": 0.13891,
+    "candidate": 0.13885,
+    "diff": -5.5e-05,
+    "se": 2e-05,
+    "murphy": {
+     "current": {
+      "n": 25552,
+      "brier": 0.13891,
+      "reliability": 8e-05,
+      "resolution": 0.01136,
+      "uncertainty": 0.15102,
+      "within": -0.00083,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7225,
+        0.0726,
+        0.0718
+       ],
+       [
+        0.1,
+        0.2,
+        8515,
+        0.1459,
+        0.1475
+       ],
+       [
+        0.2,
+        0.3,
+        5586,
+        0.2459,
+        0.2499
+       ],
+       [
+        0.3,
+        0.4,
+        2750,
+        0.3432,
+        0.3276
+       ],
+       [
+        0.4,
+        0.5,
+        1117,
+        0.4412,
+        0.4306
+       ],
+       [
+        0.5,
+        0.6,
+        307,
+        0.5375,
+        0.5081
+       ],
+       [
+        0.6,
+        0.7,
+        44,
+        0.6325,
+        0.5
+       ],
+       [
+        0.7,
+        0.8,
+        8,
+        0.7264,
+        0.75
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25552,
+      "brier": 0.13885,
+      "reliability": 7e-05,
+      "resolution": 0.01135,
+      "uncertainty": 0.15102,
+      "within": -0.00088,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7354,
+        0.0719,
+        0.0721
+       ],
+       [
+        0.1,
+        0.2,
+        8516,
+        0.146,
+        0.1495
+       ],
+       [
+        0.2,
+        0.3,
+        5548,
+        0.246,
+        0.2511
+       ],
+       [
+        0.3,
+        0.4,
+        2710,
+        0.343,
+        0.331
+       ],
+       [
+        0.4,
+        0.5,
+        1083,
+        0.4411,
+        0.4367
+       ],
+       [
+        0.5,
+        0.6,
+        289,
+        0.5368,
+        0.4879
+       ],
+       [
+        0.6,
+        0.7,
+        43,
+        0.6289,
+        0.5349
+       ],
+       [
+        0.7,
+        0.8,
+        9,
+        0.7245,
+        0.7778
+       ]
+      ]
+     },
+     "change": {
+      "brier": -6e-05,
+      "reliability": -1e-05,
+      "resolution": -1e-05,
+      "within": -5e-05
+     }
+    },
+    "mean_chance_now": 0.1869,
+    "mean_chance_candidate": 0.1852,
+    "scored": 0.1854
+   },
+   "RB rush_td RMSE bettime": {
+    "n": 5700,
+    "now": 0.54552,
+    "candidate": 0.54584,
+    "diff": 0.00032,
+    "se": 0.000188,
+    "mean_proj_now": 0.2354,
+    "mean_proj_candidate": 0.2298,
+    "mean_actual": 0.2707
+   }
+  }
+ },
+ "better_on_every_tuning_measure": [],
+ "verdict": "No version better on every tuning measure: nothing carried to the holdout, nothing kept.",
+ "reported": {
+  "version": "A",
+  "by_starter_type_2014_18_bettime": {
+   "carries 0-2": {
+    "n": 1261,
+    "now": 0.071,
+    "candidate": 0.1031,
+    "scored": 0.0634,
+    "brier_diff": 0.00105
+   },
+   "carries 2-4": {
+    "n": 812,
+    "now": 0.1163,
+    "candidate": 0.1354,
+    "scored": 0.1392,
+    "brier_diff": -0.0015
+   },
+   "carries 4-6": {
+    "n": 242,
+    "now": 0.1587,
+    "candidate": 0.1668,
+    "scored": 0.2025,
+    "brier_diff": -0.00143
+   },
+   "carries 6-8": {
+    "n": 86,
+    "now": 0.2293,
+    "candidate": 0.2169,
+    "scored": 0.3953,
+    "brier_diff": 0.00667
+   },
+   "carries 8+": {
+    "n": 6,
+    "now": 0.2676,
+    "candidate": 0.2644,
+    "scored": 0.1667,
+    "brier_diff": 0.00509
+   },
+   "Josh Allen": {
+    "n": 9,
+    "now": 0.2797,
+    "candidate": 0.2792,
+    "scored": 0.5556
+   },
+   "Jalen Hurts": {
+    "n": 0,
+    "now": NaN,
+    "candidate": NaN,
+    "scored": NaN
+   }
+  }
+ }
+}
