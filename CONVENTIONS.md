@@ -833,9 +833,10 @@ boards in detail; this file is the rules.
   - `scripts/tasks/nfl_late_availability.md`: the **NFL late availability** tasks.
   - `scripts/tasks/weekly_review.md`: the two **Weekly Review** tasks.
   - `scripts/tasks/weekly_digest.md`: the **Weekly digest** task (Tuesday 2:40 pm ET, Nov 25, 2026):
-    one message a week on what was recommended, how it did, what changed in the model and what
-    needs a decision. It reads this repo and Ryan's private My Bets page, saves the digest to
-    that page and writes nothing to any repo. His own bets never go in a repo or on the site.
+    one message a week on what changed in the model, the tests run, how the picks did and what
+    needs a decision (his own bets were taken out Dec 2, 2026, at his request). It reads this repo,
+    saves the digest to Ryan's private My Bets page (Weekly digest tab, date picker in the top bar)
+    and writes nothing to any repo. His own bets never go in a repo or on the site.
 - **Web addresses are the one exception.** In scheduled runs WebFetch only opens an address written
   out in the task's prompt or returned by a search; an address read from a file is not trusted. The
   Value Boards daily check fetches Covers team pages, so its prompt ends with the full Covers list
