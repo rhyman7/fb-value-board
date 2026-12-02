@@ -58,10 +58,12 @@ def car_share_raw(t: pd.DataFrame, hl: float) -> pd.Series:
     use = (a["appeared"] == 1) & a["played"].astype(bool)
     a["car_share"] = np.where(use & (a["team_car"] > 0), a["carries"] / a["team_car"].where(a["team_car"] > 0), np.nan)
     a["one"] = np.where(use, 1.0, np.nan)
+    a["_i"] = np.arange(len(a))
     pl = asof(a, "player_id", ["car_share"], ["one"], hl)
     prior = pl["group"].map(a[use].groupby("group")["car_share"].mean()).fillna(0.0) * 0.5
     pl["new"] = (pl["car_share_sum"] + prior) / (pl["one_sum"] + 1.0)
-    return t[["game_id", "player_id"]].merge(pl[["game_id", "player_id", "new"]], on=["game_id", "player_id"], how="left")["new"].to_numpy()
+    # aligned by row position (the table has a few repeated game/player keys)
+    return pd.Series(pl["new"].to_numpy(), index=pl["_i"].to_numpy()).sort_index().to_numpy()
 
 
 def carry_swing(t: pd.DataFrame) -> np.ndarray:
