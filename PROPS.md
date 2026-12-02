@@ -453,11 +453,15 @@ not in The Odds API's free data, so none are flagged.
     passing, rushing and receiving yards markets (books often post the anytime-TD market first);
   - pricing: the first daily run with kickoff 3 days away or less (Friday for Sunday
     games, when injury reports are mostly out). **Bets are decided here only**;
-  - close: runs every 10 minutes in the usual kickoff windows; the first run inside 90
-    minutes of a game's kickoff takes its prices (`PROPS_CLOSE_MINUTES`). The window is
-    wide because GitHub starts scheduled runs late, often by an hour or more (the Week 8
-    Thursday game got no closing snapshot with a 45-minute window and runs every 30
-    minutes), so the "close" is usually 10 to 90 minutes before kickoff, not the last price.
+  - close: runs every 10 minutes in the usual kickoff windows, plus runs at :07 and :37; the
+    first run inside 4 hours of a game's kickoff takes its prices (`PROPS_CLOSE_MINUTES`, 240
+    since Dec 2, 2026; it was 90). The window is wide because GitHub starts scheduled runs late
+    or skips them: the Week 8 Thursday game got no closing snapshot with a 45-minute window, and
+    on Nov 29, 2026 only 2 runs fired all Sunday, so 13 of 16 week 12 games had no close. So the
+    "close" can be up to 4 hours before kickoff, not the last price. How far before is the gap
+    between the log's `time` and `commence` on the close rows (the run log also prints it). If
+    4 hours turns out too early, the fallback is an external cron service starting the
+    workflow at fixed times (Ryan sets it up).
   About 15 games x 13 markets x 3 = 585 credits a week, 2,500 a month. Games on unusual
   days (Christmas, a Wednesday) may miss their closing snapshot.
 - **When the API drops a call** (a reset connection, a timeout, a 429 or a 5xx), the client

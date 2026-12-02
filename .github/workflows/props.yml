@@ -4,9 +4,9 @@ name: Player props
 # grades finished games. The daily run grades, then takes each game's opening snapshot (once
 # props are posted) and its pricing snapshot (first run within three days of kickoff, where
 # bets are decided). The runs around kickoff take every game's closing prices: every ten
-# minutes in the kickoff windows, and the first run inside 90 minutes of a game's kickoff
-# takes its snapshot (GitHub often starts scheduled runs an hour or more late, so the window
-# is wide and the runs frequent). Ten markets plus the three yardage ladders: about 585
+# minutes in the kickoff windows (plus :07 and :37), and the first run inside 4 hours of a
+# game's kickoff takes its snapshot (GitHub skips or delays most scheduled runs, so the window
+# is wide and the runs frequent; Dec 2, 2026: widened from 90 minutes after Nov 29 got 2 runs). Ten markets plus the three yardage ladders: about 585
 # credits a week. See PROPS.md.
 
 on:
@@ -18,6 +18,13 @@ on:
     - cron: "*/10 0-1 * 9-12,1-2 2,5"
     - cron: "*/10 16-23 * 12,1 6"         # Saturdays late in the season
     - cron: "*/10 0-1 * 12,1 0"
+    # The same windows again at off-peak minutes (Dec 2, 2026): GitHub skipped most of the runs above
+    # (Nov 29: 2 runs all Sunday), and it drops fewer runs away from the top of the hour.
+    - cron: "7,37 13-23 * 9-12,1-2 0"
+    - cron: "7,37 0-1 * 9-12,1-2 1"
+    - cron: "7,37 21-23 * 9-12,1-2 1,4"
+    - cron: "7,37 0 * 9-12,1-2 2,5"
+    - cron: "7,37 15-23 * 12,1 6"
   workflow_dispatch:
     inputs:
       command:
