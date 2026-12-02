@@ -172,11 +172,12 @@ def main():
                                               "raw": {k: float(v) if isinstance(v, (float, np.floating)) else v for k, v in fr.items()}}
     res["measures"] = ms
     res["verdict"], res["misses"] = verdict(ms)
+    OUT.write_text(json.dumps(res, indent=1, default=float))
     # reported: the look's own slice, next-game miss on last game's swing, current vs candidate
     for name, p in (("current", cur["gameday"]), ("candidate", new["gameday"])):
         x = p[(p["group"] == "RB") & (p["appeared"] == 1) & p["played"].astype(bool) & (p["carries_proj"] >= 4)
               & p["season"].isin(PER["holdout"])].copy()
-        sw = tb.set_index(["game_id", "player_id"])["carry_swing"]
+        sw = tb.drop_duplicates(["game_id", "player_id"]).set_index(["game_id", "player_id"])["carry_swing"]
         x["sw"] = sw.reindex(pd.MultiIndex.from_frame(x[["game_id", "player_id"]])).to_numpy()
         x["miss"] = x["carries"] - x["carries_proj"]
         k = x["sw"].notna() & (x["sw"] != 0)
