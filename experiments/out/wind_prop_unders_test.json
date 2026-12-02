@@ -1,0 +1,850 @@
+{
+ "rule": "plan claude/plan-wind-prop-unders-test-2026-12-01.md",
+ "band": [
+  10.0,
+  20.0
+ ],
+ "tuning": [
+  2023,
+  2024
+ ],
+ "holdout": [
+  2025
+ ],
+ "primary (close snapshot, game-morning forecast)": {
+  "P1 QB passing yards": {
+   "tuning": {
+    "1 windy return": {
+     "n": 120,
+     "w": 68,
+     "l": 52,
+     "push": 0,
+     "return": 0.0653,
+     "se": 0.0884,
+     "actual_minus_line": -10.4,
+     "books_fair_under": 0.5031,
+     "under_rate": 0.5667
+    },
+    "2 windy minus calm": {
+     "diff": 0.1443,
+     "se": 0.0986
+    },
+    "calm": {
+     "n": 545,
+     "w": 267,
+     "l": 278,
+     "push": 0,
+     "return": -0.079,
+     "se": 0.0436,
+     "actual_minus_line": 1.96,
+     "books_fair_under": 0.5019,
+     "under_rate": 0.4899
+    },
+    "passes_tuning": true
+   },
+   "holdout": {
+    "3 windy return": {
+     "n": 79,
+     "w": 47,
+     "l": 32,
+     "push": 0,
+     "return": 0.1265,
+     "se": 0.1083,
+     "actual_minus_line": -20.66,
+     "books_fair_under": 0.4998,
+     "under_rate": 0.5949
+    },
+    "4 windy minus calm": {
+     "diff": 0.2138,
+     "se": 0.1224
+    },
+    "calm": {
+     "n": 284,
+     "w": 137,
+     "l": 147,
+     "push": 0,
+     "return": -0.0873,
+     "se": 0.0571,
+     "actual_minus_line": 0.26,
+     "books_fair_under": 0.5,
+     "under_rate": 0.4824
+    }
+   },
+   "passes": true,
+   "measures_passed": 4,
+   "reported": {
+    "all seasons by band": {
+     "windy 10-19": {
+      "n": 199,
+      "w": 115,
+      "l": 84,
+      "push": 0,
+      "return": 0.0896,
+      "se": 0.0682,
+      "actual_minus_line": -14.47,
+      "books_fair_under": 0.5018,
+      "under_rate": 0.5779
+     },
+     "calm <10": {
+      "n": 829,
+      "w": 404,
+      "l": 425,
+      "push": 0,
+      "return": -0.0819,
+      "se": 0.0346,
+      "actual_minus_line": 1.38,
+      "books_fair_under": 0.5012,
+      "under_rate": 0.4873
+     },
+     "10-14": {
+      "n": 161,
+      "w": 93,
+      "l": 68,
+      "push": 0,
+      "return": 0.0889,
+      "se": 0.077,
+      "actual_minus_line": -14.97,
+      "books_fair_under": 0.5017,
+      "under_rate": 0.5776
+     },
+     "15-19": {
+      "n": 38,
+      "w": 22,
+      "l": 16,
+      "push": 0,
+      "return": 0.0925,
+      "se": 0.1491,
+      "actual_minus_line": -12.37,
+      "books_fair_under": 0.5023,
+      "under_rate": 0.5789
+     },
+     "20+": {
+      "n": 6,
+      "w": 6,
+      "l": 0,
+      "push": 0,
+      "return": 0.8916,
+      "se": 0.0035,
+      "actual_minus_line": -33.67,
+      "books_fair_under": 0.5004,
+      "under_rate": 1.0
+     }
+    },
+    "by season windy": {
+     "2023": {
+      "n": 64,
+      "w": 34,
+      "l": 30,
+      "push": 0,
+      "return": -0.0036,
+      "se": 0.1107,
+      "actual_minus_line": -12.55,
+      "books_fair_under": 0.5035,
+      "under_rate": 0.5312
+     },
+     "2024": {
+      "n": 56,
+      "w": 34,
+      "l": 22,
+      "push": 0,
+      "return": 0.1439,
+      "se": 0.1417,
+      "actual_minus_line": -7.95,
+      "books_fair_under": 0.5026,
+      "under_rate": 0.6071
+     },
+     "2025": {
+      "n": 79,
+      "w": 47,
+      "l": 32,
+      "push": 0,
+      "return": 0.1265,
+      "se": 0.1083,
+      "actual_minus_line": -20.66,
+      "books_fair_under": 0.4998,
+      "under_rate": 0.5949
+     }
+    },
+    "same games, recorded wind": {
+     "windy 10-19": {
+      "n": 279,
+      "w": 158,
+      "l": 121,
+      "push": 0,
+      "return": 0.0655,
+      "se": 0.0626,
+      "actual_minus_line": -9.32,
+      "books_fair_under": 0.502,
+      "under_rate": 0.5663
+     },
+     "calm <10": {
+      "n": 657,
+      "w": 313,
+      "l": 344,
+      "push": 0,
+      "return": -0.101,
+      "se": 0.0378,
+      "actual_minus_line": 2.62,
+      "books_fair_under": 0.5008,
+      "under_rate": 0.4764
+     }
+    }
+   }
+  },
+  "P2 WR/TE receiving yards": {
+   "tuning": {
+    "1 windy return": {
+     "n": 512,
+     "w": 280,
+     "l": 232,
+     "push": 0,
+     "return": 0.0321,
+     "se": 0.0393,
+     "actual_minus_line": 3.04,
+     "books_fair_under": 0.501,
+     "under_rate": 0.5469
+    },
+    "2 windy minus calm": {
+     "diff": 0.0897,
+     "se": 0.044
+    },
+    "calm": {
+     "n": 2320,
+     "w": 1159,
+     "l": 1161,
+     "push": 0,
+     "return": -0.0576,
+     "se": 0.0197,
+     "actual_minus_line": 5.39,
+     "books_fair_under": 0.5014,
+     "under_rate": 0.4996
+    },
+    "passes_tuning": true
+   },
+   "holdout": {
+    "3 windy return": {
+     "n": 332,
+     "w": 199,
+     "l": 133,
+     "push": 0,
+     "return": 0.1355,
+     "se": 0.0665,
+     "actual_minus_line": 0.15,
+     "books_fair_under": 0.4998,
+     "under_rate": 0.5994
+    },
+    "4 windy minus calm": {
+     "diff": 0.1581,
+     "se": 0.0715
+    },
+    "calm": {
+     "n": 1213,
+     "w": 626,
+     "l": 587,
+     "push": 0,
+     "return": -0.0226,
+     "se": 0.0263,
+     "actual_minus_line": 3.94,
+     "books_fair_under": 0.4998,
+     "under_rate": 0.5161
+    }
+   },
+   "passes": true,
+   "measures_passed": 4,
+   "reported": {
+    "all seasons by band": {
+     "windy 10-19": {
+      "n": 844,
+      "w": 479,
+      "l": 365,
+      "push": 0,
+      "return": 0.0728,
+      "se": 0.0355,
+      "actual_minus_line": 1.9,
+      "books_fair_under": 0.5006,
+      "under_rate": 0.5675
+     },
+     "calm <10": {
+      "n": 3533,
+      "w": 1785,
+      "l": 1748,
+      "push": 0,
+      "return": -0.0456,
+      "se": 0.0157,
+      "actual_minus_line": 4.9,
+      "books_fair_under": 0.5008,
+      "under_rate": 0.5052
+     },
+     "10-14": {
+      "n": 676,
+      "w": 375,
+      "l": 301,
+      "push": 0,
+      "return": 0.0483,
+      "se": 0.0398,
+      "actual_minus_line": 2.52,
+      "books_fair_under": 0.5006,
+      "under_rate": 0.5547
+     },
+     "15-19": {
+      "n": 168,
+      "w": 104,
+      "l": 64,
+      "push": 0,
+      "return": 0.1711,
+      "se": 0.0759,
+      "actual_minus_line": -0.58,
+      "books_fair_under": 0.5004,
+      "under_rate": 0.619
+     },
+     "20+": {
+      "n": 24,
+      "w": 15,
+      "l": 9,
+      "push": 0,
+      "return": 0.1823,
+      "se": 0.0512,
+      "actual_minus_line": -3.96,
+      "books_fair_under": 0.4997,
+      "under_rate": 0.625
+     }
+    },
+    "by season windy": {
+     "2023": {
+      "n": 262,
+      "w": 151,
+      "l": 111,
+      "push": 0,
+      "return": 0.0876,
+      "se": 0.0514,
+      "actual_minus_line": 1.9,
+      "books_fair_under": 0.5013,
+      "under_rate": 0.5763
+     },
+     "2024": {
+      "n": 250,
+      "w": 129,
+      "l": 121,
+      "push": 0,
+      "return": -0.0261,
+      "se": 0.0585,
+      "actual_minus_line": 4.22,
+      "books_fair_under": 0.5007,
+      "under_rate": 0.516
+     },
+     "2025": {
+      "n": 332,
+      "w": 199,
+      "l": 133,
+      "push": 0,
+      "return": 0.1355,
+      "se": 0.0665,
+      "actual_minus_line": 0.15,
+      "books_fair_under": 0.4998,
+      "under_rate": 0.5994
+     }
+    },
+    "same games, recorded wind": {
+     "windy 10-19": {
+      "n": 1205,
+      "w": 641,
+      "l": 564,
+      "push": 0,
+      "return": 0.0034,
+      "se": 0.0287,
+      "actual_minus_line": 2.81,
+      "books_fair_under": 0.5012,
+      "under_rate": 0.532
+     },
+     "calm <10": {
+      "n": 2792,
+      "w": 1419,
+      "l": 1373,
+      "push": 0,
+      "return": -0.0386,
+      "se": 0.0175,
+      "actual_minus_line": 4.95,
+      "books_fair_under": 0.5003,
+      "under_rate": 0.5082
+     }
+    }
+   }
+  }
+ },
+ "reported: flag snapshot, 1-day-ahead forecast, 2024 on": {
+  "P1 QB passing yards": {
+   "windy 10-19": {
+    "n": 171,
+    "w": 97,
+    "l": 74,
+    "push": 0,
+    "return": 0.0663,
+    "se": 0.0772,
+    "actual_minus_line": -13.96,
+    "books_fair_under": 0.5003,
+    "under_rate": 0.5673
+   },
+   "calm <10": {
+    "n": 432,
+    "w": 212,
+    "l": 220,
+    "push": 0,
+    "return": -0.0773,
+    "se": 0.0479,
+    "actual_minus_line": 2.8,
+    "books_fair_under": 0.5002,
+    "under_rate": 0.4907
+   },
+   "10-14": {
+    "n": 128,
+    "w": 65,
+    "l": 63,
+    "push": 0,
+    "return": -0.0455,
+    "se": 0.0911,
+    "actual_minus_line": -5.98,
+    "books_fair_under": 0.5002,
+    "under_rate": 0.5078
+   },
+   "15-19": {
+    "n": 43,
+    "w": 32,
+    "l": 11,
+    "push": 0,
+    "return": 0.3989,
+    "se": 0.1208,
+    "actual_minus_line": -37.73,
+    "books_fair_under": 0.5006,
+    "under_rate": 0.7442
+   },
+   "20+": {
+    "n": 8,
+    "w": 6,
+    "l": 2,
+    "push": 0,
+    "return": 0.4168,
+    "se": 0.4723,
+    "actual_minus_line": -10.75,
+    "books_fair_under": 0.4995,
+    "under_rate": 0.75
+   }
+  },
+  "P2 WR/TE receiving yards": {
+   "windy 10-19": {
+    "n": 493,
+    "w": 259,
+    "l": 234,
+    "push": 0,
+    "return": -0.0111,
+    "se": 0.0442,
+    "actual_minus_line": 2.65,
+    "books_fair_under": 0.4999,
+    "under_rate": 0.5254
+   },
+   "calm <10": {
+    "n": 1310,
+    "w": 683,
+    "l": 627,
+    "push": 0,
+    "return": -0.0189,
+    "se": 0.0256,
+    "actual_minus_line": 4.2,
+    "books_fair_under": 0.5,
+    "under_rate": 0.5214
+   },
+   "10-14": {
+    "n": 376,
+    "w": 187,
+    "l": 189,
+    "push": 0,
+    "return": -0.0643,
+    "se": 0.0498,
+    "actual_minus_line": 4.27,
+    "books_fair_under": 0.5,
+    "under_rate": 0.4973
+   },
+   "15-19": {
+    "n": 117,
+    "w": 72,
+    "l": 45,
+    "push": 0,
+    "return": 0.1598,
+    "se": 0.0853,
+    "actual_minus_line": -2.58,
+    "books_fair_under": 0.4994,
+    "under_rate": 0.6154
+   },
+   "20+": {
+    "n": 25,
+    "w": 13,
+    "l": 12,
+    "push": 0,
+    "return": -0.0198,
+    "se": 0.1842,
+    "actual_minus_line": 0.66,
+    "books_fair_under": 0.5011,
+    "under_rate": 0.52
+   }
+  }
+ },
+ "reported: by book, close": {
+  "P1 QB passing yards": {
+   "draftkings": {
+    "windy 10-19": {
+     "n": 190,
+     "w": 109,
+     "l": 81,
+     "push": 0,
+     "return": 0.0771,
+     "se": 0.0691,
+     "actual_minus_line": -13.96,
+     "books_fair_under": 0.5015,
+     "under_rate": 0.5737
+    },
+    "calm <10": {
+     "n": 804,
+     "w": 392,
+     "l": 412,
+     "push": 0,
+     "return": -0.0853,
+     "se": 0.0353,
+     "actual_minus_line": 1.77,
+     "books_fair_under": 0.5008,
+     "under_rate": 0.4876
+    }
+   },
+   "fanduel": {
+    "windy 10-19": {
+     "n": 196,
+     "w": 112,
+     "l": 84,
+     "push": 0,
+     "return": 0.0871,
+     "se": 0.0693,
+     "actual_minus_line": -11.74,
+     "books_fair_under": 0.5001,
+     "under_rate": 0.5714
+    },
+    "calm <10": {
+     "n": 825,
+     "w": 391,
+     "l": 434,
+     "push": 0,
+     "return": -0.0982,
+     "se": 0.0353,
+     "actual_minus_line": 3.41,
+     "books_fair_under": 0.5,
+     "under_rate": 0.4739
+    }
+   }
+  },
+  "P2 WR/TE receiving yards": {
+   "draftkings": {
+    "windy 10-19": {
+     "n": 812,
+     "w": 459,
+     "l": 353,
+     "push": 0,
+     "return": 0.065,
+     "se": 0.0365,
+     "actual_minus_line": 2.29,
+     "books_fair_under": 0.4995,
+     "under_rate": 0.5653
+    },
+    "calm <10": {
+     "n": 3468,
+     "w": 1723,
+     "l": 1745,
+     "push": 0,
+     "return": -0.0649,
+     "se": 0.0159,
+     "actual_minus_line": 5.36,
+     "books_fair_under": 0.4993,
+     "under_rate": 0.4968
+    }
+   },
+   "fanduel": {
+    "windy 10-19": {
+     "n": 787,
+     "w": 436,
+     "l": 351,
+     "push": 0,
+     "return": 0.053,
+     "se": 0.0374,
+     "actual_minus_line": 2.64,
+     "books_fair_under": 0.5002,
+     "under_rate": 0.554
+    },
+    "calm <10": {
+     "n": 3329,
+     "w": 1677,
+     "l": 1652,
+     "push": 0,
+     "return": -0.0418,
+     "se": 0.0168,
+     "actual_minus_line": 5.55,
+     "books_fair_under": 0.5001,
+     "under_rate": 0.5038
+    }
+   }
+  }
+ },
+ "sample accounting (close)": [
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2023,
+   "snapshot": "close",
+   "rows_in": 2192,
+   "player_book_lines": 1096,
+   "player_games": 578,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 171,
+   "outdoor_no_forecast": 11,
+   "outdoor_with_forecast": 396,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 16,
+   "other_position_by_design": 0,
+   "void_no_pass_attempt": 0,
+   "graded": 380,
+   "matched_share_of_outdoor_eligible": 0.96
+  },
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2024,
+   "snapshot": "close",
+   "rows_in": 2238,
+   "player_book_lines": 1119,
+   "player_games": 563,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 196,
+   "outdoor_no_forecast": 82,
+   "outdoor_with_forecast": 285,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 0,
+   "other_position_by_design": 0,
+   "void_no_pass_attempt": 0,
+   "graded": 285,
+   "matched_share_of_outdoor_eligible": 1.0
+  },
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2025,
+   "snapshot": "close",
+   "rows_in": 2236,
+   "player_book_lines": 1118,
+   "player_games": 574,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 184,
+   "outdoor_no_forecast": 12,
+   "outdoor_with_forecast": 378,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 9,
+   "other_position_by_design": 0,
+   "void_no_pass_attempt": 0,
+   "graded": 369,
+   "matched_share_of_outdoor_eligible": 0.976
+  },
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2026,
+   "snapshot": "close",
+   "rows_in": 0,
+   "player_book_lines": 0,
+   "player_games": 0,
+   "outdoor_with_forecast": 0,
+   "matched_box": 0,
+   "graded": 0
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2023,
+   "snapshot": "close",
+   "rows_in": 12079,
+   "player_book_lines": 6039,
+   "player_games": 3270,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 977,
+   "outdoor_no_forecast": 60,
+   "outdoor_with_forecast": 2233,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 108,
+   "other_position_by_design": 540,
+   "graded": 1585,
+   "matched_share_of_outdoor_eligible": 0.936
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2024,
+   "snapshot": "close",
+   "rows_in": 12890,
+   "player_book_lines": 6444,
+   "player_games": 3432,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 1140,
+   "outdoor_no_forecast": 511,
+   "outdoor_with_forecast": 1781,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 85,
+   "other_position_by_design": 449,
+   "graded": 1247,
+   "matched_share_of_outdoor_eligible": 0.936
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2025,
+   "snapshot": "close",
+   "rows_in": 12334,
+   "player_book_lines": 6167,
+   "player_games": 3171,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 954,
+   "outdoor_no_forecast": 76,
+   "outdoor_with_forecast": 2141,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 91,
+   "other_position_by_design": 481,
+   "graded": 1569,
+   "matched_share_of_outdoor_eligible": 0.945
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2026,
+   "snapshot": "close",
+   "rows_in": 0,
+   "player_book_lines": 0,
+   "player_games": 0,
+   "outdoor_with_forecast": 0,
+   "matched_box": 0,
+   "graded": 0
+  }
+ ],
+ "sample accounting (flag)": [
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2023,
+   "snapshot": "flag",
+   "rows_in": 1713,
+   "player_book_lines": 856,
+   "player_games": 512,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 157,
+   "outdoor_no_forecast": 355,
+   "outdoor_with_forecast": 0,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 0,
+   "other_position_by_design": 0,
+   "void_no_pass_attempt": 0,
+   "graded": 0,
+   "matched_share_of_outdoor_eligible": 0.0
+  },
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2024,
+   "snapshot": "flag",
+   "rows_in": 1972,
+   "player_book_lines": 984,
+   "player_games": 530,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 183,
+   "outdoor_no_forecast": 75,
+   "outdoor_with_forecast": 272,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 2,
+   "other_position_by_design": 0,
+   "void_no_pass_attempt": 0,
+   "graded": 270,
+   "matched_share_of_outdoor_eligible": 0.993
+  },
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2025,
+   "snapshot": "flag",
+   "rows_in": 2060,
+   "player_book_lines": 1030,
+   "player_games": 537,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 172,
+   "outdoor_no_forecast": 12,
+   "outdoor_with_forecast": 353,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 12,
+   "other_position_by_design": 0,
+   "void_no_pass_attempt": 0,
+   "graded": 341,
+   "matched_share_of_outdoor_eligible": 0.966
+  },
+  {
+   "piece": "P1 QB passing yards",
+   "season": 2026,
+   "snapshot": "flag",
+   "rows_in": 0,
+   "player_book_lines": 0,
+   "player_games": 0,
+   "outdoor_with_forecast": 0,
+   "matched_box": 0,
+   "graded": 0
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2023,
+   "snapshot": "flag",
+   "rows_in": 6270,
+   "player_book_lines": 3134,
+   "player_games": 2027,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 623,
+   "outdoor_no_forecast": 1404,
+   "outdoor_with_forecast": 0,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 0,
+   "other_position_by_design": 0,
+   "graded": 0,
+   "matched_share_of_outdoor_eligible": 0.0
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2024,
+   "snapshot": "flag",
+   "rows_in": 7095,
+   "player_book_lines": 3544,
+   "player_games": 2147,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 721,
+   "outdoor_no_forecast": 293,
+   "outdoor_with_forecast": 1133,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 47,
+   "other_position_by_design": 263,
+   "graded": 823,
+   "matched_share_of_outdoor_eligible": 0.946
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2025,
+   "snapshot": "flag",
+   "rows_in": 7392,
+   "player_book_lines": 3696,
+   "player_games": 1994,
+   "no_game_in_schedule": 0,
+   "indoor_or_closed": 584,
+   "outdoor_no_forecast": 63,
+   "outdoor_with_forecast": 1347,
+   "duplicate_name_in_game_dropped": 0,
+   "no_box_score_match": 53,
+   "other_position_by_design": 289,
+   "graded": 1005,
+   "matched_share_of_outdoor_eligible": 0.95
+  },
+  {
+   "piece": "P2 WR/TE receiving yards",
+   "season": 2026,
+   "snapshot": "flag",
+   "rows_in": 0,
+   "player_book_lines": 0,
+   "player_games": 0,
+   "outdoor_with_forecast": 0,
+   "matched_box": 0,
+   "graded": 0
+  }
+ ]
+}
