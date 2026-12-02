@@ -261,6 +261,13 @@ boards in detail; this file is the rules.
   Pinnacle's no-vig chance (Ryan's option A): the board's own "Post on Kalshi at" price is not stored.
   Rule fixed beforehand in the Project doc `claude/plan-kalshi-maker-fill-measurement-2026-12-01.md`.
   `--analyze` re-runs the report from the saved fetch. Nothing reads its output.
+  **Forward test (Dec 2, 2026; rule in `claude/plan-kalshi-resting-order-forward-test-2026-12-02.md`):** the
+  Action's `start`, `end` and `out` inputs fetch one window of games (by kickoff date, ET) into
+  `experiments/out/kalshi_maker_fill/<out>/` with `--fetch-only`: rows, market list and candles are saved
+  and no fill, closing price or result is computed or printed. Batch 1 (`forward_1`) on or after Dec 21,
+  2026 for Dec 1-20; batch 2 (`forward_2`) on or after Jan 11, 2027 for Dec 21-Jan 10. Only
+  `experiments/kalshi_habits_forward.py` scores them, once both are in. With the inputs blank the Action
+  runs the Dec 1 measurement unchanged.
 - The **Odds API refresh probe** Action (`odds-refresh-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/odds_refresh_probe.py`) polls the soonest NFL and NBA game's DraftKings and FanDuel
   player props every few seconds for a few minutes (about 310 credits, capped by its `max_credits`
