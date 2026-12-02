@@ -182,6 +182,55 @@ def cfb_wanted(games: pd.DataFrame | None = None) -> pd.DataFrame:
     return g
 
 
+def _get_many(url: str) -> list[dict]:
+    req = urllib.request.Request(url, headers={"User-Agent": "nfl-model"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        got = json.loads(r.read())
+    return [x["hourly"] for x in (got if isinstance(got, list) else [got])]
+
+
+def run_cfb_days(g: pd.DataFrame, path=CFB_WIND_CACHE, budget: int = 4500, pause: float = 1.0, verbose: bool = True) -> None:
+    """College: one call per game day for every venue playing that day (Open-Meteo takes lists of
+    coordinates), game-morning archive plus, from 2024, the 1-3 days ahead archive. Open-Meteo counts each
+    location as a call, so `budget` caps the locations per run under its hourly limit; resumable by day.
+    (Dec 2, 2026: one season-long call per venue was too heavy; the first run timed out after 226 games.)"""
+    path = Path(path)
+    cache = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=WIND_COLS)
+    todo = g[~g.game_id.isin(set(cache.game_id))]
+    # the primary needs 2024 on: fetch those days first
+    days = sorted(todo.groupby(["season", "gameday"]), key=lambda kv: (kv[0][0] < FIRST_LEADS, kv[0]))
+    print(f"  {len(cache)} games cached, {len(todo)} to fetch on {len(days)} days", flush=True)
+    used = ok = failed = 0
+    for (season, day), dg in days:
+        sites = dg.drop_duplicates(["lat", "lon"])[["lat", "lon"]]
+        cost = len(sites) * (2 if season >= FIRST_LEADS else 1)
+        if used + cost > budget:
+            print(f"  budget reached ({used} locations); run again in an hour", flush=True)
+            break
+        lat = ",".join(str(x) for x in sites.lat)
+        lon = ",".join(str(x) for x in sites.lon)
+        try:
+            now = _get_many(URL_NOW.format(lat=lat, lon=lon, d0=day, d1=day, hourly=WIND_NOW) + "&wind_speed_unit=mph")
+            lead = [None] * len(sites)
+            if season >= FIRST_LEADS:
+                time.sleep(pause)
+                lead = _get_many(URL_LEAD.format(lat=lat, lon=lon, d0=day, d1=day, hourly=WIND_LEAD) + "&wind_speed_unit=mph")
+            used += cost
+            fetched = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+            rows = []
+            for k, (la, lo) in enumerate(zip(sites.lat, sites.lon)):
+                at = dg[(dg.lat == la) & (dg.lon == lo)]
+                rows += wind_rows_for(at, now[k], lead[k], fetched)
+            pd.DataFrame(rows, columns=WIND_COLS).to_csv(path, mode="a", header=not path.exists() or path.stat().st_size == 0, index=False)
+            ok += 1
+        except Exception as exc:
+            failed += 1
+            print(f"  {day}: {exc}", flush=True)
+            used += cost
+        time.sleep(pause)
+    print(f"  {ok} days ok, {failed} failed, about {used} locations used", flush=True)
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--limit", type=int, default=None)
@@ -189,10 +238,7 @@ def main(argv=None) -> None:
     ap.add_argument("--cfb", action="store_true", help="with --wind: college games instead of NFL (Dec 1, 2026)")
     a = ap.parse_args(argv)
     if a.cfb:
-        global wanted
-        wanted = lambda games: games   # noqa: E731  (cfb_wanted already filtered)
-        run(cfb_wanted(), path=CFB_WIND_CACHE, now=fetch_wind_now, lead=fetch_wind_lead, limit=a.limit,
-            rows=wind_rows_for, cols=WIND_COLS)
+        run_cfb_days(cfb_wanted(), budget=a.limit or 4500)
     elif a.wind:
         run(data.load_games(refresh=False), path=WIND_CACHE, now=fetch_wind_now, lead=fetch_wind_lead, limit=a.limit,
             rows=wind_rows_for, cols=WIND_COLS)
