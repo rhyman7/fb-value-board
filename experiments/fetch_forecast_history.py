@@ -24,6 +24,13 @@ kickoff hour (the board's own definition, nflmodel/weather.py), `wind_d0` from t
 Forecast API and `wind_d1..d3` from the Previous Runs API, for experiments/wind_forecast_backtest.py
 (Project doc claude/plan-wind-under-forecast-backtest-2026-12-01.md). Same calls, same pacing,
 same resume rule; the rain file is untouched.
+
+    python experiments/fetch_forecast_history.py --wind --cfb  # the same for college games
+
+`--cfb` (Dec 1, 2026) writes data/cfb/cache/forecast_wind_history.csv for played college games with a
+closing total, not in a dome, 2022 on, at the venue coordinates in the college games file (kickoff hour in
+America/New_York), for experiments/cfb_wind_forecast_backtest.py (Project doc
+claude/plan-cfb-wind-under-forecast-backtest-2026-12-01.md).
 """
 from __future__ import annotations
 
@@ -155,12 +162,85 @@ def run(games, path=CACHE, now=fetch_now, lead=fetch_lead, limit=None, pause=PAU
     return pd.read_csv(path) if path.exists() else pd.DataFrame(columns=cols)
 
 
+CFB_WIND_CACHE = Path(__file__).resolve().parent.parent / "data" / "cfb" / "cache" / "forecast_wind_history.csv"
+
+
+def cfb_wanted(games: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Played college games (with a closing total) not in a dome, since FIRST, at the venue's coordinates.
+    Kickoff (UTC) is turned into the America/New_York hour, the time zone the archive calls ask for.
+    `home_team` holds the venue name so the cache rows read like the NFL file's."""
+    if games is None:
+        import glob
+        root = Path(__file__).resolve().parent.parent / "data" / "cfb" / "cache"
+        games = pd.concat([pd.read_csv(p) for p in sorted(glob.glob(str(root / "games_*.csv")))], ignore_index=True)
+    g = games[(games.season >= FIRST) & games.home_score.notna() & games.total_line.notna() & (games.dome == 0)
+              & games.lat.notna() & games.lon.notna() & games.kickoff.notna()].copy()
+    ko = pd.to_datetime(g.kickoff, utc=True).dt.tz_convert("America/New_York")
+    g["gameday"], g["hour"] = ko.dt.strftime("%Y-%m-%d"), ko.dt.hour
+    g["lat"], g["lon"] = g.lat.round(4), g.lon.round(4)
+    g["home_team"] = g.venue.fillna(g.home_team)
+    return g
+
+
+def _get_many(url: str) -> list[dict]:
+    req = urllib.request.Request(url, headers={"User-Agent": "nfl-model"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        got = json.loads(r.read())
+    return [x["hourly"] for x in (got if isinstance(got, list) else [got])]
+
+
+def run_cfb_days(g: pd.DataFrame, path=CFB_WIND_CACHE, budget: int = 4500, pause: float = 1.0, verbose: bool = True) -> None:
+    """College: one call per game day for every venue playing that day (Open-Meteo takes lists of
+    coordinates), game-morning archive plus, from 2024, the 1-3 days ahead archive. Open-Meteo counts each
+    location as a call, so `budget` caps the locations per run under its hourly limit; resumable by day.
+    (Dec 2, 2026: one season-long call per venue was too heavy; the first run timed out after 226 games.)"""
+    path = Path(path)
+    cache = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=WIND_COLS)
+    todo = g[~g.game_id.isin(set(cache.game_id))]
+    # the primary needs 2024 on: fetch those days first
+    days = sorted(todo.groupby(["season", "gameday"]), key=lambda kv: (kv[0][0] < FIRST_LEADS, kv[0]))
+    print(f"  {len(cache)} games cached, {len(todo)} to fetch on {len(days)} days", flush=True)
+    used = ok = failed = 0
+    for (season, day), dg in days:
+        sites = dg.drop_duplicates(["lat", "lon"])[["lat", "lon"]]
+        cost = len(sites) * (2 if season >= FIRST_LEADS else 1)
+        if used + cost > budget:
+            print(f"  budget reached ({used} locations); run again in an hour", flush=True)
+            break
+        lat = ",".join(str(x) for x in sites.lat)
+        lon = ",".join(str(x) for x in sites.lon)
+        try:
+            now = _get_many(URL_NOW.format(lat=lat, lon=lon, d0=day, d1=day, hourly=WIND_NOW) + "&wind_speed_unit=mph")
+            lead = [None] * len(sites)
+            if season >= FIRST_LEADS:
+                time.sleep(pause)
+                lead = _get_many(URL_LEAD.format(lat=lat, lon=lon, d0=day, d1=day, hourly=WIND_LEAD) + "&wind_speed_unit=mph")
+            used += cost
+            fetched = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+            rows = []
+            for k, (la, lo) in enumerate(zip(sites.lat, sites.lon)):
+                at = dg[(dg.lat == la) & (dg.lon == lo)]
+                rows += wind_rows_for(at, now[k], lead[k], fetched)
+            pd.DataFrame(rows, columns=WIND_COLS).to_csv(path, mode="a", header=not path.exists() or path.stat().st_size == 0, index=False)
+            ok += 1
+        except Exception as exc:
+            failed += 1
+            print(f"  {day}: {exc}", flush=True)
+            used += cost
+        time.sleep(pause)
+    print(f"  {ok} days ok, {failed} failed, about {used} locations used", flush=True)
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--wind", action="store_true", help="fetch the kickoff-hour wind forecast instead of rain and snow")
+    ap.add_argument("--cfb", action="store_true", help="with --wind: college games instead of NFL (Dec 1, 2026)")
     a = ap.parse_args(argv)
-    if a.wind:
+    if a.cfb:
+        for _ in range(4):   # failed days are retried on the next pass (Open-Meteo timeouts, Dec 2, 2026)
+            run_cfb_days(cfb_wanted(), budget=a.limit or 4500)
+    elif a.wind:
         run(data.load_games(refresh=False), path=WIND_CACHE, now=fetch_wind_now, lead=fetch_wind_lead, limit=a.limit,
             rows=wind_rows_for, cols=WIND_COLS)
     else:

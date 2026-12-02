@@ -1,0 +1,1230 @@
+{
+ "games": 3699,
+ "seasons": [
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "band": [
+  10.0,
+  20.0
+ ],
+ "leads": {
+  "game morning": {
+   "games_with_forecast": 3699,
+   "seasons": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bands": {
+    "10-19 mph (the tier)": {
+     "n": 618,
+     "close": {
+      "w": 310,
+      "l": 308,
+      "push": 0,
+      "win_pct": 0.5016,
+      "return_at_110": -0.0424,
+      "se": 0.0201,
+      "avg_total_minus_line": 0.54
+     },
+     "open": {
+      "w": 331,
+      "l": 282,
+      "push": 5,
+      "win_pct": 0.54,
+      "return_at_110": 0.0308,
+      "se": 0.0202,
+      "avg_total_minus_line": -0.64
+     },
+     "line_move_open_to_close": -1.18,
+     "by_season": {
+      "2022": {
+       "w": 73,
+       "l": 67,
+       "push": 0,
+       "win_pct": 0.5214,
+       "return_at_110": -0.0045,
+       "se": 0.0423,
+       "avg_total_minus_line": -0.81
+      },
+      "2023": {
+       "w": 64,
+       "l": 61,
+       "push": 0,
+       "win_pct": 0.512,
+       "return_at_110": -0.0225,
+       "se": 0.0447,
+       "avg_total_minus_line": 1.3
+      },
+      "2024": {
+       "w": 63,
+       "l": 70,
+       "push": 0,
+       "win_pct": 0.4737,
+       "return_at_110": -0.0957,
+       "se": 0.0434,
+       "avg_total_minus_line": 1.16
+      },
+      "2025": {
+       "w": 52,
+       "l": 53,
+       "push": 0,
+       "win_pct": 0.4952,
+       "return_at_110": -0.0545,
+       "se": 0.0488,
+       "avg_total_minus_line": -0.33
+      },
+      "2026": {
+       "w": 58,
+       "l": 57,
+       "push": 0,
+       "win_pct": 0.5043,
+       "return_at_110": -0.0372,
+       "se": 0.0466,
+       "avg_total_minus_line": 1.44
+      }
+     },
+     "recorded_wind_in_band_share": 0.611
+    },
+    "10-14 mph": {
+     "n": 537,
+     "close": {
+      "w": 266,
+      "l": 271,
+      "push": 0,
+      "win_pct": 0.4953,
+      "return_at_110": -0.0543,
+      "se": 0.0216,
+      "avg_total_minus_line": 0.54
+     },
+     "open": {
+      "w": 283,
+      "l": 249,
+      "push": 5,
+      "win_pct": 0.532,
+      "return_at_110": 0.0156,
+      "se": 0.0217,
+      "avg_total_minus_line": -0.49
+     },
+     "line_move_open_to_close": -1.03,
+     "by_season": {
+      "2022": {
+       "w": 61,
+       "l": 60,
+       "push": 0,
+       "win_pct": 0.5041,
+       "return_at_110": -0.0376,
+       "se": 0.0455,
+       "avg_total_minus_line": -0.53
+      },
+      "2023": {
+       "w": 58,
+       "l": 53,
+       "push": 0,
+       "win_pct": 0.5225,
+       "return_at_110": -0.0025,
+       "se": 0.0475,
+       "avg_total_minus_line": 1.25
+      },
+      "2024": {
+       "w": 57,
+       "l": 60,
+       "push": 0,
+       "win_pct": 0.4872,
+       "return_at_110": -0.0699,
+       "se": 0.0462,
+       "avg_total_minus_line": 0.44
+      },
+      "2025": {
+       "w": 39,
+       "l": 45,
+       "push": 0,
+       "win_pct": 0.4643,
+       "return_at_110": -0.1136,
+       "se": 0.0546,
+       "avg_total_minus_line": -0.17
+      },
+      "2026": {
+       "w": 51,
+       "l": 53,
+       "push": 0,
+       "win_pct": 0.4904,
+       "return_at_110": -0.0638,
+       "se": 0.049,
+       "avg_total_minus_line": 1.73
+      }
+     },
+     "recorded_wind_in_band_share": 0.611
+    },
+    "15-19 mph": {
+     "n": 81,
+     "close": {
+      "w": 44,
+      "l": 37,
+      "push": 0,
+      "win_pct": 0.5432,
+      "return_at_110": 0.037,
+      "se": 0.0556,
+      "avg_total_minus_line": 0.52
+     },
+     "open": {
+      "w": 48,
+      "l": 33,
+      "push": 0,
+      "win_pct": 0.5926,
+      "return_at_110": 0.1313,
+      "se": 0.0556,
+      "avg_total_minus_line": -1.62
+     },
+     "line_move_open_to_close": -2.15,
+     "by_season": {
+      "2022": {
+       "w": 12,
+       "l": 7,
+       "push": 0,
+       "win_pct": 0.6316,
+       "return_at_110": 0.2057,
+       "se": 0.1147,
+       "avg_total_minus_line": -2.6
+      },
+      "2023": {
+       "w": 6,
+       "l": 8,
+       "push": 0,
+       "win_pct": 0.4286,
+       "return_at_110": -0.1818,
+       "se": 0.1336,
+       "avg_total_minus_line": 1.72
+      },
+      "2024": {
+       "w": 6,
+       "l": 10,
+       "push": 0,
+       "win_pct": 0.375,
+       "return_at_110": -0.2841,
+       "se": 0.125,
+       "avg_total_minus_line": 6.46
+      },
+      "2025": {
+       "w": 13,
+       "l": 8,
+       "push": 0,
+       "win_pct": 0.619,
+       "return_at_110": 0.1818,
+       "se": 0.1091,
+       "avg_total_minus_line": -0.98
+      },
+      "2026": {
+       "w": 7,
+       "l": 4,
+       "push": 0,
+       "win_pct": 0.6364,
+       "return_at_110": 0.2149,
+       "se": 0.1508,
+       "avg_total_minus_line": -1.36
+      }
+     },
+     "recorded_wind_in_band_share": 0.613
+    },
+    "20+ mph": {
+     "n": 15,
+     "close": {
+      "w": 12,
+      "l": 3,
+      "push": 0,
+      "win_pct": 0.8,
+      "return_at_110": 0.5273,
+      "se": 0.1291,
+      "avg_total_minus_line": -8.92
+     },
+     "open": {
+      "w": 12,
+      "l": 3,
+      "push": 0,
+      "win_pct": 0.8,
+      "return_at_110": 0.5273,
+      "se": 0.1291,
+      "avg_total_minus_line": -12.77
+     },
+     "line_move_open_to_close": -3.84,
+     "by_season": {
+      "2022": {
+       "w": 5,
+       "l": 1,
+       "push": 0,
+       "win_pct": 0.8333,
+       "return_at_110": 0.5909,
+       "se": 0.2041,
+       "avg_total_minus_line": -10.58
+      },
+      "2023": {
+       "w": 2,
+       "l": 0,
+       "push": 0,
+       "win_pct": 1.0,
+       "return_at_110": 0.9091,
+       "se": 0.3536,
+       "avg_total_minus_line": -9.42
+      },
+      "2024": {
+       "w": 0,
+       "l": 1,
+       "push": 0,
+       "win_pct": 0.0,
+       "return_at_110": -1.0,
+       "se": 0.5,
+       "avg_total_minus_line": 8.5
+      },
+      "2025": {
+       "w": 3,
+       "l": 1,
+       "push": 0,
+       "win_pct": 0.75,
+       "return_at_110": 0.4318,
+       "se": 0.25,
+       "avg_total_minus_line": -8.0
+      },
+      "2026": {
+       "w": 2,
+       "l": 0,
+       "push": 0,
+       "win_pct": 1.0,
+       "return_at_110": 0.9091,
+       "se": 0.3536,
+       "avg_total_minus_line": -14.0
+      }
+     },
+     "recorded_wind_in_band_share": 0.5
+    }
+   },
+   "tier_without_moved_totals_approx": {
+    "close": {
+     "w": 173,
+     "l": 174,
+     "push": 0,
+     "win_pct": 0.4986,
+     "return_at_110": -0.0482,
+     "se": 0.0268,
+     "avg_total_minus_line": 0.42
+    },
+    "open": {
+     "w": 171,
+     "l": 173,
+     "push": 3,
+     "win_pct": 0.4971,
+     "return_at_110": -0.051,
+     "se": 0.027,
+     "avg_total_minus_line": 0.72
+    }
+   },
+   "same_games_on_recorded_wind": {
+    "n": 793,
+    "close": {
+     "w": 411,
+     "l": 377,
+     "push": 5,
+     "win_pct": 0.5216,
+     "return_at_110": -0.0043,
+     "se": 0.0178,
+     "avg_total_minus_line": 0.32
+    },
+    "open": {
+     "w": 430,
+     "l": 359,
+     "push": 4,
+     "win_pct": 0.545,
+     "return_at_110": 0.0404,
+     "se": 0.0178,
+     "avg_total_minus_line": -0.7
+    }
+   },
+   "forecast_minus_recorded_mph": -0.42
+  },
+  "1 day ahead": {
+   "games_with_forecast": 2248,
+   "seasons": [
+    2024,
+    2025,
+    2026
+   ],
+   "bands": {
+    "10-19 mph (the tier)": {
+     "n": 482,
+     "close": {
+      "w": 250,
+      "l": 231,
+      "push": 1,
+      "win_pct": 0.5198,
+      "return_at_110": -0.0077,
+      "se": 0.0228,
+      "avg_total_minus_line": 0.58
+     },
+     "open": {
+      "w": 266,
+      "l": 214,
+      "push": 2,
+      "win_pct": 0.5542,
+      "return_at_110": 0.058,
+      "se": 0.0228,
+      "avg_total_minus_line": -0.4
+     },
+     "line_move_open_to_close": -0.98,
+     "by_season": {
+      "2024": {
+       "w": 87,
+       "l": 87,
+       "push": 0,
+       "win_pct": 0.5,
+       "return_at_110": -0.0455,
+       "se": 0.0379,
+       "avg_total_minus_line": 0.97
+      },
+      "2025": {
+       "w": 78,
+       "l": 66,
+       "push": 0,
+       "win_pct": 0.5417,
+       "return_at_110": 0.0341,
+       "se": 0.0417,
+       "avg_total_minus_line": -0.39
+      },
+      "2026": {
+       "w": 85,
+       "l": 78,
+       "push": 1,
+       "win_pct": 0.5215,
+       "return_at_110": -0.0045,
+       "se": 0.0392,
+       "avg_total_minus_line": 1.01
+      }
+     },
+     "recorded_wind_in_band_share": 0.419
+    },
+    "10-14 mph": {
+     "n": 413,
+     "close": {
+      "w": 214,
+      "l": 198,
+      "push": 1,
+      "win_pct": 0.5194,
+      "return_at_110": -0.0084,
+      "se": 0.0246,
+      "avg_total_minus_line": 0.46
+     },
+     "open": {
+      "w": 228,
+      "l": 183,
+      "push": 2,
+      "win_pct": 0.5547,
+      "return_at_110": 0.0591,
+      "se": 0.0247,
+      "avg_total_minus_line": -0.38
+     },
+     "line_move_open_to_close": -0.84,
+     "by_season": {
+      "2024": {
+       "w": 74,
+       "l": 76,
+       "push": 0,
+       "win_pct": 0.4933,
+       "return_at_110": -0.0582,
+       "se": 0.0408,
+       "avg_total_minus_line": 1.28
+      },
+      "2025": {
+       "w": 65,
+       "l": 58,
+       "push": 0,
+       "win_pct": 0.5285,
+       "return_at_110": 0.0089,
+       "se": 0.0451,
+       "avg_total_minus_line": -0.44
+      },
+      "2026": {
+       "w": 75,
+       "l": 64,
+       "push": 1,
+       "win_pct": 0.5396,
+       "return_at_110": 0.0301,
+       "se": 0.0424,
+       "avg_total_minus_line": 0.39
+      }
+     },
+     "recorded_wind_in_band_share": 0.398
+    },
+    "15-19 mph": {
+     "n": 69,
+     "close": {
+      "w": 36,
+      "l": 33,
+      "push": 0,
+      "win_pct": 0.5217,
+      "return_at_110": -0.004,
+      "se": 0.0602,
+      "avg_total_minus_line": 1.26
+     },
+     "open": {
+      "w": 38,
+      "l": 31,
+      "push": 0,
+      "win_pct": 0.5507,
+      "return_at_110": 0.0514,
+      "se": 0.0602,
+      "avg_total_minus_line": -0.56
+     },
+     "line_move_open_to_close": -1.82,
+     "by_season": {
+      "2024": {
+       "w": 13,
+       "l": 11,
+       "push": 0,
+       "win_pct": 0.5417,
+       "return_at_110": 0.0341,
+       "se": 0.1021,
+       "avg_total_minus_line": -0.94
+      },
+      "2025": {
+       "w": 13,
+       "l": 8,
+       "push": 0,
+       "win_pct": 0.619,
+       "return_at_110": 0.1818,
+       "se": 0.1091,
+       "avg_total_minus_line": -0.08
+      },
+      "2026": {
+       "w": 10,
+       "l": 14,
+       "push": 0,
+       "win_pct": 0.4167,
+       "return_at_110": -0.2045,
+       "se": 0.1021,
+       "avg_total_minus_line": 4.62
+      }
+     },
+     "recorded_wind_in_band_share": 0.552
+    },
+    "20+ mph": {
+     "n": 8,
+     "close": {
+      "w": 3,
+      "l": 5,
+      "push": 0,
+      "win_pct": 0.375,
+      "return_at_110": -0.2841,
+      "se": 0.1768,
+      "avg_total_minus_line": 3.75
+     },
+     "open": {
+      "w": 3,
+      "l": 5,
+      "push": 0,
+      "win_pct": 0.375,
+      "return_at_110": -0.2841,
+      "se": 0.1768,
+      "avg_total_minus_line": 1.33
+     },
+     "line_move_open_to_close": -2.42,
+     "by_season": {
+      "2024": {
+       "w": 1,
+       "l": 0,
+       "push": 0,
+       "win_pct": 1.0,
+       "return_at_110": 0.9091,
+       "se": 0.5,
+       "avg_total_minus_line": -19.83
+      },
+      "2025": {
+       "w": 1,
+       "l": 3,
+       "push": 0,
+       "win_pct": 0.25,
+       "return_at_110": -0.5227,
+       "se": 0.25,
+       "avg_total_minus_line": 9.58
+      },
+      "2026": {
+       "w": 1,
+       "l": 2,
+       "push": 0,
+       "win_pct": 0.3333,
+       "return_at_110": -0.3636,
+       "se": 0.2887,
+       "avg_total_minus_line": 3.83
+      }
+     },
+     "recorded_wind_in_band_share": 0.375
+    }
+   },
+   "tier_without_moved_totals_approx": {
+    "close": {
+     "w": 155,
+     "l": 146,
+     "push": 0,
+     "win_pct": 0.515,
+     "return_at_110": -0.0169,
+     "se": 0.0288,
+     "avg_total_minus_line": 0.38
+    },
+    "open": {
+     "w": 154,
+     "l": 145,
+     "push": 2,
+     "win_pct": 0.5151,
+     "return_at_110": -0.0167,
+     "se": 0.0289,
+     "avg_total_minus_line": 0.63
+    }
+   },
+   "same_games_on_recorded_wind": {
+    "n": 388,
+    "close": {
+     "w": 197,
+     "l": 188,
+     "push": 3,
+     "win_pct": 0.5117,
+     "return_at_110": -0.0231,
+     "se": 0.0255,
+     "avg_total_minus_line": 0.69
+    },
+    "open": {
+     "w": 207,
+     "l": 180,
+     "push": 1,
+     "win_pct": 0.5349,
+     "return_at_110": 0.0211,
+     "se": 0.0254,
+     "avg_total_minus_line": -0.19
+    }
+   },
+   "forecast_minus_recorded_mph": 0.89
+  },
+  "2 days ahead": {
+   "games_with_forecast": 2248,
+   "seasons": [
+    2024,
+    2025,
+    2026
+   ],
+   "bands": {
+    "10-19 mph (the tier)": {
+     "n": 569,
+     "close": {
+      "w": 279,
+      "l": 290,
+      "push": 0,
+      "win_pct": 0.4903,
+      "return_at_110": -0.0639,
+      "se": 0.021,
+      "avg_total_minus_line": 0.78
+     },
+     "open": {
+      "w": 295,
+      "l": 269,
+      "push": 5,
+      "win_pct": 0.523,
+      "return_at_110": -0.0015,
+      "se": 0.0211,
+      "avg_total_minus_line": -0.17
+     },
+     "line_move_open_to_close": -0.94,
+     "by_season": {
+      "2024": {
+       "w": 102,
+       "l": 119,
+       "push": 0,
+       "win_pct": 0.4615,
+       "return_at_110": -0.1189,
+       "se": 0.0336,
+       "avg_total_minus_line": 1.9
+      },
+      "2025": {
+       "w": 86,
+       "l": 85,
+       "push": 0,
+       "win_pct": 0.5029,
+       "return_at_110": -0.0399,
+       "se": 0.0382,
+       "avg_total_minus_line": 0.3
+      },
+      "2026": {
+       "w": 91,
+       "l": 86,
+       "push": 0,
+       "win_pct": 0.5141,
+       "return_at_110": -0.0185,
+       "se": 0.0376,
+       "avg_total_minus_line": -0.17
+      }
+     },
+     "recorded_wind_in_band_share": 0.391
+    },
+    "10-14 mph": {
+     "n": 459,
+     "close": {
+      "w": 218,
+      "l": 241,
+      "push": 0,
+      "win_pct": 0.4749,
+      "return_at_110": -0.0933,
+      "se": 0.0233,
+      "avg_total_minus_line": 0.96
+     },
+     "open": {
+      "w": 232,
+      "l": 224,
+      "push": 3,
+      "win_pct": 0.5088,
+      "return_at_110": -0.0287,
+      "se": 0.0234,
+      "avg_total_minus_line": 0.11
+     },
+     "line_move_open_to_close": -0.85,
+     "by_season": {
+      "2024": {
+       "w": 72,
+       "l": 99,
+       "push": 0,
+       "win_pct": 0.4211,
+       "return_at_110": -0.1962,
+       "se": 0.0382,
+       "avg_total_minus_line": 2.57
+      },
+      "2025": {
+       "w": 68,
+       "l": 71,
+       "push": 0,
+       "win_pct": 0.4892,
+       "return_at_110": -0.0661,
+       "se": 0.0424,
+       "avg_total_minus_line": 1.17
+      },
+      "2026": {
+       "w": 78,
+       "l": 71,
+       "push": 0,
+       "win_pct": 0.5235,
+       "return_at_110": -0.0006,
+       "se": 0.041,
+       "avg_total_minus_line": -1.08
+      }
+     },
+     "recorded_wind_in_band_share": 0.35
+    },
+    "15-19 mph": {
+     "n": 110,
+     "close": {
+      "w": 61,
+      "l": 49,
+      "push": 0,
+      "win_pct": 0.5545,
+      "return_at_110": 0.0587,
+      "se": 0.0477,
+      "avg_total_minus_line": 0.0
+     },
+     "open": {
+      "w": 63,
+      "l": 45,
+      "push": 2,
+      "win_pct": 0.5833,
+      "return_at_110": 0.1136,
+      "se": 0.0481,
+      "avg_total_minus_line": -1.34
+     },
+     "line_move_open_to_close": -1.34,
+     "by_season": {
+      "2024": {
+       "w": 30,
+       "l": 20,
+       "push": 0,
+       "win_pct": 0.6,
+       "return_at_110": 0.1455,
+       "se": 0.0707,
+       "avg_total_minus_line": -0.42
+      },
+      "2025": {
+       "w": 18,
+       "l": 14,
+       "push": 0,
+       "win_pct": 0.5625,
+       "return_at_110": 0.0739,
+       "se": 0.0884,
+       "avg_total_minus_line": -3.47
+      },
+      "2026": {
+       "w": 13,
+       "l": 15,
+       "push": 0,
+       "win_pct": 0.4643,
+       "return_at_110": -0.1136,
+       "se": 0.0945,
+       "avg_total_minus_line": 4.72
+      }
+     },
+     "recorded_wind_in_band_share": 0.561
+    },
+    "20+ mph": {
+     "n": 15,
+     "close": {
+      "w": 10,
+      "l": 5,
+      "push": 0,
+      "win_pct": 0.6667,
+      "return_at_110": 0.2727,
+      "se": 0.1291,
+      "avg_total_minus_line": -2.89
+     },
+     "open": {
+      "w": 10,
+      "l": 5,
+      "push": 0,
+      "win_pct": 0.6667,
+      "return_at_110": 0.2727,
+      "se": 0.1291,
+      "avg_total_minus_line": -5.57
+     },
+     "line_move_open_to_close": -2.68,
+     "by_season": {
+      "2024": {
+       "w": 3,
+       "l": 0,
+       "push": 0,
+       "win_pct": 1.0,
+       "return_at_110": 0.9091,
+       "se": 0.2887,
+       "avg_total_minus_line": -15.44
+      },
+      "2025": {
+       "w": 4,
+       "l": 3,
+       "push": 0,
+       "win_pct": 0.5714,
+       "return_at_110": 0.0909,
+       "se": 0.189,
+       "avg_total_minus_line": 0.64
+      },
+      "2026": {
+       "w": 3,
+       "l": 2,
+       "push": 0,
+       "win_pct": 0.6,
+       "return_at_110": 0.1455,
+       "se": 0.2236,
+       "avg_total_minus_line": -0.3
+      }
+     },
+     "recorded_wind_in_band_share": 0.333
+    }
+   },
+   "tier_without_moved_totals_approx": {
+    "close": {
+     "w": 177,
+     "l": 182,
+     "push": 0,
+     "win_pct": 0.493,
+     "return_at_110": -0.0587,
+     "se": 0.0264,
+     "avg_total_minus_line": 0.37
+    },
+    "open": {
+     "w": 174,
+     "l": 180,
+     "push": 5,
+     "win_pct": 0.4915,
+     "return_at_110": -0.0616,
+     "se": 0.0266,
+     "avg_total_minus_line": 0.63
+    }
+   },
+   "same_games_on_recorded_wind": {
+    "n": 388,
+    "close": {
+     "w": 197,
+     "l": 188,
+     "push": 3,
+     "win_pct": 0.5117,
+     "return_at_110": -0.0231,
+     "se": 0.0255,
+     "avg_total_minus_line": 0.69
+    },
+    "open": {
+     "w": 207,
+     "l": 180,
+     "push": 1,
+     "win_pct": 0.5349,
+     "return_at_110": 0.0211,
+     "se": 0.0254,
+     "avg_total_minus_line": -0.19
+    }
+   },
+   "forecast_minus_recorded_mph": 1.29
+  },
+  "3 days ahead": {
+   "games_with_forecast": 2248,
+   "seasons": [
+    2024,
+    2025,
+    2026
+   ],
+   "bands": {
+    "10-19 mph (the tier)": {
+     "n": 546,
+     "close": {
+      "w": 275,
+      "l": 268,
+      "push": 3,
+      "win_pct": 0.5064,
+      "return_at_110": -0.0331,
+      "se": 0.0215,
+      "avg_total_minus_line": 0.62
+     },
+     "open": {
+      "w": 289,
+      "l": 253,
+      "push": 4,
+      "win_pct": 0.5332,
+      "return_at_110": 0.0179,
+      "se": 0.0215,
+      "avg_total_minus_line": -0.24
+     },
+     "line_move_open_to_close": -0.86,
+     "by_season": {
+      "2024": {
+       "w": 87,
+       "l": 102,
+       "push": 1,
+       "win_pct": 0.4603,
+       "return_at_110": -0.1212,
+       "se": 0.0364,
+       "avg_total_minus_line": 2.13
+      },
+      "2025": {
+       "w": 98,
+       "l": 86,
+       "push": 1,
+       "win_pct": 0.5326,
+       "return_at_110": 0.0168,
+       "se": 0.0369,
+       "avg_total_minus_line": 0.21
+      },
+      "2026": {
+       "w": 90,
+       "l": 80,
+       "push": 1,
+       "win_pct": 0.5294,
+       "return_at_110": 0.0107,
+       "se": 0.0383,
+       "avg_total_minus_line": -0.63
+      }
+     },
+     "recorded_wind_in_band_share": 0.374
+    },
+    "10-14 mph": {
+     "n": 433,
+     "close": {
+      "w": 215,
+      "l": 215,
+      "push": 3,
+      "win_pct": 0.5,
+      "return_at_110": -0.0455,
+      "se": 0.0241,
+      "avg_total_minus_line": 0.52
+     },
+     "open": {
+      "w": 228,
+      "l": 201,
+      "push": 4,
+      "win_pct": 0.5315,
+      "return_at_110": 0.0146,
+      "se": 0.0241,
+      "avg_total_minus_line": -0.24
+     },
+     "line_move_open_to_close": -0.76,
+     "by_season": {
+      "2024": {
+       "w": 65,
+       "l": 83,
+       "push": 1,
+       "win_pct": 0.4392,
+       "return_at_110": -0.1615,
+       "se": 0.0411,
+       "avg_total_minus_line": 2.79
+      },
+      "2025": {
+       "w": 74,
+       "l": 69,
+       "push": 1,
+       "win_pct": 0.5175,
+       "return_at_110": -0.0121,
+       "se": 0.0418,
+       "avg_total_minus_line": 0.35
+      },
+      "2026": {
+       "w": 76,
+       "l": 63,
+       "push": 1,
+       "win_pct": 0.5468,
+       "return_at_110": 0.0438,
+       "se": 0.0424,
+       "avg_total_minus_line": -1.72
+      }
+     },
+     "recorded_wind_in_band_share": 0.344
+    },
+    "15-19 mph": {
+     "n": 113,
+     "close": {
+      "w": 60,
+      "l": 53,
+      "push": 0,
+      "win_pct": 0.531,
+      "return_at_110": 0.0137,
+      "se": 0.047,
+      "avg_total_minus_line": 0.97
+     },
+     "open": {
+      "w": 61,
+      "l": 52,
+      "push": 0,
+      "win_pct": 0.5398,
+      "return_at_110": 0.0306,
+      "se": 0.047,
+      "avg_total_minus_line": -0.25
+     },
+     "line_move_open_to_close": -1.23,
+     "by_season": {
+      "2024": {
+       "w": 22,
+       "l": 19,
+       "push": 0,
+       "win_pct": 0.5366,
+       "return_at_110": 0.0244,
+       "se": 0.0781,
+       "avg_total_minus_line": -0.29
+      },
+      "2025": {
+       "w": 24,
+       "l": 17,
+       "push": 0,
+       "win_pct": 0.5854,
+       "return_at_110": 0.1175,
+       "se": 0.0781,
+       "avg_total_minus_line": -0.27
+      },
+      "2026": {
+       "w": 14,
+       "l": 17,
+       "push": 0,
+       "win_pct": 0.4516,
+       "return_at_110": -0.1378,
+       "se": 0.0898,
+       "avg_total_minus_line": 4.3
+      }
+     },
+     "recorded_wind_in_band_share": 0.486
+    },
+    "20+ mph": {
+     "n": 19,
+     "close": {
+      "w": 12,
+      "l": 7,
+      "push": 0,
+      "win_pct": 0.6316,
+      "return_at_110": 0.2057,
+      "se": 0.1147,
+      "avg_total_minus_line": -1.21
+     },
+     "open": {
+      "w": 11,
+      "l": 8,
+      "push": 0,
+      "win_pct": 0.5789,
+      "return_at_110": 0.1053,
+      "se": 0.1147,
+      "avg_total_minus_line": -3.23
+     },
+     "line_move_open_to_close": -2.02,
+     "by_season": {
+      "2024": {
+       "w": 5,
+       "l": 1,
+       "push": 0,
+       "win_pct": 0.8333,
+       "return_at_110": 0.5909,
+       "se": 0.2041,
+       "avg_total_minus_line": -9.81
+      },
+      "2025": {
+       "w": 2,
+       "l": 2,
+       "push": 0,
+       "win_pct": 0.5,
+       "return_at_110": -0.0455,
+       "se": 0.25,
+       "avg_total_minus_line": 5.71
+      },
+      "2026": {
+       "w": 5,
+       "l": 4,
+       "push": 0,
+       "win_pct": 0.5556,
+       "return_at_110": 0.0606,
+       "se": 0.1667,
+       "avg_total_minus_line": 1.44
+      }
+     },
+     "recorded_wind_in_band_share": 0.368
+    }
+   },
+   "tier_without_moved_totals_approx": {
+    "close": {
+     "w": 174,
+     "l": 175,
+     "push": 2,
+     "win_pct": 0.4986,
+     "return_at_110": -0.0482,
+     "se": 0.0268,
+     "avg_total_minus_line": 0.45
+    },
+    "open": {
+     "w": 174,
+     "l": 173,
+     "push": 4,
+     "win_pct": 0.5014,
+     "return_at_110": -0.0427,
+     "se": 0.0268,
+     "avg_total_minus_line": 0.76
+    }
+   },
+   "same_games_on_recorded_wind": {
+    "n": 388,
+    "close": {
+     "w": 197,
+     "l": 188,
+     "push": 3,
+     "win_pct": 0.5117,
+     "return_at_110": -0.0231,
+     "se": 0.0255,
+     "avg_total_minus_line": 0.69
+    },
+    "open": {
+     "w": 207,
+     "l": 180,
+     "push": 1,
+     "win_pct": 0.5349,
+     "return_at_110": 0.0211,
+     "se": 0.0254,
+     "avg_total_minus_line": -0.19
+    }
+   },
+   "forecast_minus_recorded_mph": 1.26
+  }
+ },
+ "primary": {
+  "rule": "forecast 10-19 mph 1 day ahead, under",
+  "close": {
+   "w": 250,
+   "l": 231,
+   "push": 1,
+   "win_pct": 0.5198,
+   "return_at_110": -0.0077,
+   "se": 0.0228,
+   "avg_total_minus_line": 0.58
+  },
+  "open": {
+   "w": 266,
+   "l": 214,
+   "push": 2,
+   "win_pct": 0.5542,
+   "return_at_110": 0.058,
+   "se": 0.0228,
+   "avg_total_minus_line": -0.4
+  },
+  "keeps_half_stake": false
+ },
+ "note": "college; total_line is the file's consensus close; open_total its consensus opener",
+ "sample_accounting": [
+  {
+   "season": 2022,
+   "games_in_file": 900,
+   "played": 896,
+   "with_closing_total": 735,
+   "dome_dropped": 17,
+   "no_coordinates_dropped": 0,
+   "eligible": 718,
+   "with_forecast_row": 718,
+   "with_d0": 718,
+   "with_d1": 0,
+   "with_opening_total": 717,
+   "matched_share": 1.0,
+   "under_95pct": false
+  },
+  {
+   "season": 2023,
+   "games_in_file": 910,
+   "played": 910,
+   "with_closing_total": 751,
+   "dome_dropped": 18,
+   "no_coordinates_dropped": 0,
+   "eligible": 733,
+   "with_forecast_row": 733,
+   "with_d0": 733,
+   "with_d1": 0,
+   "with_opening_total": 733,
+   "matched_share": 1.0,
+   "under_95pct": false
+  },
+  {
+   "season": 2024,
+   "games_in_file": 920,
+   "played": 919,
+   "with_closing_total": 763,
+   "dome_dropped": 16,
+   "no_coordinates_dropped": 0,
+   "eligible": 747,
+   "with_forecast_row": 747,
+   "with_d0": 747,
+   "with_d1": 747,
+   "with_opening_total": 747,
+   "matched_share": 1.0,
+   "under_95pct": false
+  },
+  {
+   "season": 2025,
+   "games_in_file": 934,
+   "played": 934,
+   "with_closing_total": 773,
+   "dome_dropped": 15,
+   "no_coordinates_dropped": 0,
+   "eligible": 758,
+   "with_forecast_row": 758,
+   "with_d0": 758,
+   "with_d1": 758,
+   "with_opening_total": 758,
+   "matched_share": 1.0,
+   "under_95pct": false
+  },
+  {
+   "season": 2026,
+   "games_in_file": 902,
+   "played": 891,
+   "with_closing_total": 764,
+   "dome_dropped": 21,
+   "no_coordinates_dropped": 0,
+   "eligible": 743,
+   "with_forecast_row": 743,
+   "with_d0": 743,
+   "with_d1": 743,
+   "with_opening_total": 743,
+   "matched_share": 1.0,
+   "under_95pct": false
+  }
+ ]
+}

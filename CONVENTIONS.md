@@ -339,6 +339,12 @@ boards in detail; this file is the rules.
   Ticking **wind** (Dec 1, 2026) runs it with `--wind` instead and commits
   `data/cache/forecast_wind_history.csv`: the kickoff-hour 10 m wind in mph (the board's own
   reading) for the same games and leads, read only by `experiments/wind_forecast_backtest.py`.
+  Ticking **wind** and **college** (Dec 2, 2026) runs `--wind --cfb` and commits
+  `data/cfb/cache/forecast_wind_history.csv`: the same columns for played college games with a
+  closing total, not in a dome, since 2022, at the venue coordinates in the college games file,
+  one call per game day for every venue that day; read only by
+  `experiments/cfb_wind_forecast_backtest.py`. The Action checks out the branch it is started
+  from (main for routine runs), so a test branch can fetch without touching main.
 - **Wind logs (both boards): `data/wind_log.csv`, `data/cfb/wind_log.csv`.** Every forecast
   the board builds fetch, one row per game per fetch: `game_id, fetched` (UTC), `wind_mph,
   gust_mph, dir_deg` (direction the wind blows from), and on the NFL log `along_mph,

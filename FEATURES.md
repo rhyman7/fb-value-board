@@ -118,6 +118,25 @@ morning (2022 on) 110-67 (62.1%); 2 and 3 days ahead 82-62 and 70-54; 10-14 mph 
 graded on recorded wind 53-50. The forecast-based record holds up as well as the recorded-wind one
 did on these seasons; it is far short of a firm answer, so full stake is not decided here.
 
+### Wind and yardage props (tested Dec 1, 2026: both pieces pass, nothing on the boards changed)
+
+Wind is already in the projections, so this asks whether DraftKings and FanDuel under-adjust. The under
+at the better book's main line (close snapshot) in outdoor games forecast 10-19 mph on game morning
+(`data/cache/forecast_wind_history.csv`), against calm (<10 mph) games. Tuning 2023-24, holdout 2025
+(2026 close files hold no yardage lines). `python experiments/wind_prop_unders_test.py`; plan and results
+in the Project docs `claude/plan-wind-prop-unders-test-2026-12-01.md` and
+`claude/wind-prop-unders-results-2026-12-01.md`.
+
+| Piece | Tuning windy | Tuning windy − calm | Holdout windy | Holdout windy − calm | Passes |
+|---|---|---|---|---|---|
+| QB passing yards | 68-52, +6.5% ± 8.8% | +14.4% ± 9.9% | 47-32, +12.7% ± 10.8% | +21.4% ± 12.2% | 4 of 4 |
+| WR/TE receiving yards | 280-232, +3.2% ± 3.9% | +9.0% ± 4.4% | 199-133, +13.6% ± 6.7% | +15.8% ± 7.2% | 4 of 4 |
+
+The books price the under at 50% in wind and calm alike; windy QB finals ran 10-21 yards under the line.
+Cautions: small samples (79 QB holdout bets, 1.17 SE); at the pricing snapshot with the 1-day-ahead
+forecast receiving yards were −1.1% and only 15-19 mph held up; receiving showed no edge on recorded wind.
+A "wind under" prop tag is proposed to Ryan; nothing is built until he says so.
+
 ### Wind direction and gusts (tested Oct 29, 2026: nothing kept)
 
 The model sees only the wind's speed. A 15 mph wind blowing goal line to goal

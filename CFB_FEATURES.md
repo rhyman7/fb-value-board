@@ -614,3 +614,21 @@ Both leagues; written up in FEATURES.md under the same heading. College: the ela
 margin and total failed on tuning; every college props addition that could be scored stays (PFF skill
 pairs, QB rushing shift, role change in rushing, Parlays nudge). The big-underdog QB term and the
 Questionable/GTD shading cannot be switched off on 2017-25 and stay with their January rechecks.
+
+## The wind under on archived forecasts (Dec 2, 2026): not proposed; college wind stays a display tag
+
+The NFL wind tier's forecast test (FEATURES.md) applied to college: outdoor FBS games with a closing total,
+2022 on, kickoff-hour wind from Open-Meteo's archives (`data/cfb/cache/forecast_wind_history.csv`, 3,699
+games, 100% of eligible games each season). `python experiments/cfb_wind_forecast_backtest.py`; plan and
+results in the Project docs `claude/plan-cfb-wind-under-forecast-backtest-2026-12-01.md` and
+`claude/cfb-wind-under-forecast-results-2026-12-01.md`.
+
+| Forecast 10-19 mph, 1 day ahead, 2024 to Nov 2026 | Record | Return | Finals minus line |
+|---|---|---|---|
+| Closing total (consensus) | 250-231-1 (52.0%) | −0.8% ± 2.3% | +0.58 |
+| Opening total (consensus) | 266-214-2 (55.4%) | +5.8% ± 2.3% | −0.40 |
+
+The rule needed more than 52.4% at both lines and finals below the close: it fails at the close. The
+consensus total drops about a point in the band from open to close; with games whose total dropped 1.5+
+removed, the opener edge is gone (−1.7%). Game-morning forecasts (2022-26): 310-308 at the close, −4.2%.
+Betting the opener at real DK/FD prices is an untested lead, not a result.
