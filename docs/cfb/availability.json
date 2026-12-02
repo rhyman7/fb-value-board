@@ -1,6 +1,115 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-12-01T20:31Z",
- "today": "2026-12-01",
- "teams": {}
+ "fetched": "2026-12-02T13:49Z",
+ "today": "2026-12-02",
+ "teams": {
+  "Texas Tech": {
+   "conf": "Big 12",
+   "abbr": "TTU",
+   "report": "Initial",
+   "published": "2026-12-01",
+   "posted": "21:00:00",
+   "game_date": "2026-12-04",
+   "game_time": "19:00:00",
+   "opponent": "Utah",
+   "players": [
+    {
+     "name": "Quinten Joyner",
+     "pos": "RB",
+     "number": "0",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Peyton Morgan",
+     "pos": "S",
+     "number": "3",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Jalen Jones",
+     "pos": "WR",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Austin Romaine",
+     "pos": "LB",
+     "number": "15",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Miquel Dingle Jr.",
+     "pos": "S",
+     "number": "21",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Marcus Ramon-Edwards",
+     "pos": "S",
+     "number": "22",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "LaDamion Guyton",
+     "pos": "OLB",
+     "number": "32",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Wesley Smith",
+     "pos": "LB",
+     "number": "40",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Cash Cleveland",
+     "pos": "OL",
+     "number": "52",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Connor Carty",
+     "pos": "OL",
+     "number": "61",
+     "status": "Probable",
+     "season_out": false
+    }
+   ]
+  },
+  "Utah": {
+   "conf": "Big 12",
+   "abbr": "UTAH",
+   "report": "Initial",
+   "published": "2026-12-01",
+   "posted": "21:00:00",
+   "game_date": "2026-12-04",
+   "game_time": "19:00:00",
+   "opponent": "Texas Tech",
+   "players": [
+    {
+     "name": "Karson Kaufusi",
+     "pos": "DT",
+     "number": "51",
+     "status": "Doubtful",
+     "season_out": false
+    },
+    {
+     "name": "Logan Castor",
+     "pos": "LS",
+     "number": "65",
+     "status": "Questionable",
+     "season_out": false
+    }
+   ]
+  }
+ }
 }
