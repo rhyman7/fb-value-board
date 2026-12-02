@@ -3627,3 +3627,29 @@ price measures and every 2019-26 cell. It is the only one that lifts the running
 books' figure, implied probability passed where odds were expected; reported-only, fixed, judged
 measures unchanged, rerun twice identical.) Price matching: 98-99% a season at the close for 2023-25, 76% for 2026 (the live log's
 close snapshot covers few week 9-12 games); whole games without prices, not leaning by player.
+
+## NFL: the rushing and receiving low tail, and our yardage curve against three simple ones (Dec 2, 2026): not kept, decided on tuning
+
+`python experiments/yardage_tail_family_test.py` (rule in the script and the Project doc
+`claude/plan-yardage-low-tail-and-family-test-2026-12-02.md`, written before the run; results
+`claude/yardage-tail-family-tuning-2026-12-02.md`, output `experiments/out/yardage_tail_family_tuning.json`).
+Two tests, each with two pieces judged on their own: R (RB rushing yards) and C (receiving yards, WR/TE/RB).
+Only the yards curve changes. Test 1, the early-exit part refitted on the yards outcome: 1A its own exit
+chance and fraction, 1B exit chance by usage share, 1C no exit. Test 2, simple curves with the mean held
+at the projection: 2A gamma, 2B lognormal, 2C hurdle gamma. Tuning on DK/FD 2023-25 (fits on 2019 to the
+season before; board projections, game-day at the close and bet-time at the pricing snapshot): Brier at
+the main lines (close; pricing), Brier and log loss on the floor rungs (books' reading 65-95%).
+
+**No version was better on all four tuning measures in either piece, so the 2026 holdout is not read.**
+- Receiving 1A: main lines better (−0.00027 ± 0.00006 close, −0.00030 ± 0.00007 pricing), floor rungs worse
+  (+0.00067 ± 0.00019 Brier, +0.0016 ± 0.0006 log loss). 1B the same. 1C worse at the main lines.
+- Rushing: 1A/1B within 2 SE either way; 1C (no exit) worse on the rungs (+0.00113 ± 0.00028).
+- Every simple curve was worse on every measure in both pieces: gamma +0.008 to +0.015 Brier on the rungs,
+  lognormal +0.021 to +0.036, hurdle gamma +0.002. Our compound beats all three at real lines.
+- The refits do not lift the rung chance: rushing rungs cleared 78.2% (books 79.1%), the model says 71.2%,
+  the best refit 71.1%, no exit at all 70.3% (the per-play spread takes the weight back). Receiving: 77.8%
+  cleared, model 74.4%. The rung gap is not a shape the outcomes support; it agrees with the Oct 31 reading
+  (books' information on which rungs are safe).
+- Disclosed: the first run's gamma and lognormal fits used the compound's 1,500-step limit and the WR
+  lognormal stopped short; fixed (fit to convergence) before any verdict; 2A/2B receiving numbers moved a
+  little, no verdict changed. Run twice after the fix, identical output.
