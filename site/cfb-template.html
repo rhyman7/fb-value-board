@@ -618,6 +618,9 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 #props-table td.ladder table { margin: 0 12px; width: calc(100% - 24px); background: var(--surface); }
 #props-table .early { display: inline-block; font-size: 11px; font-weight: 700; color: var(--ink-3); border: 1px solid var(--axis); border-radius: 3px; padding: 0 4px; margin-left: 6px; }
 #props-table .tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--turf); background: var(--raised); border-radius: 3px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+/* the tracked wind-under tag (nflmodel/windtag.py, Dec 2, 2026): light blue, so it never reads as a bet flag */
+#props-table .tag.wind { color: #0a0f1e; background: #8fd3ff; }
+.props-banner.props-wind { border-left-color: #8fd3ff; }
 .props-calls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px 32px; }
 .props-calls h3 { margin-bottom: 6px; }
 /* player outlook: the model's whole range for one player and stat (nflmodel/propoutlook.py) */
@@ -1357,6 +1360,7 @@ td .act { font-weight: 700; }
           <p class="note" id="props-note"></p>
         </div>
         <p class="props-banner" id="props-banner" hidden></p>
+        <p class="props-banner props-wind" id="props-wind" hidden></p>
         <div class="filters" role="group" aria-label="Prop filters">
           <div class="field-label"><span id="prf-week">Week</span><div class="seg" id="seg-prweek" role="group" aria-labelledby="prf-week"></div></div>
           <label class="field-label" for="pr-stat">Stat<select class="money" id="pr-stat"></select></label>
@@ -3735,6 +3739,25 @@ const propsView = (function () {
   function load() { return get("index.json").then(ix => { index = index || ix; const w = forWeek(); return w ? get(w.file) : null; }).catch(() => null); }
   function current() { const w = forWeek(); return (w && cache[w.file]) || null; }
 
+  /* the tracked wind-under tag (nflmodel/windtag.py, Dec 2, 2026; PROPS.md "The wind-under tag") */
+  const WIND_TIP = p => "Forecast " + Math.round(p.wu) + " mph at kickoff on game day. In 2023-2025, DraftKings and FanDuel priced main-line passing and receiving unders at about 50% in windy games, as in calm ones, and the under at the better book returned +6.5% to +13.6% in windy games (small samples). Tracked here, not a bet: it is judged after the 2027 season.";
+  function windRec() {
+    const w = index && index.wind_tag;
+    if (!w) return null;
+    const one = (k, lab) => { const r = w[k]; return r && r.graded ? lab + " " + r.w + "-" + r.l + (r.p ? "-" + r.p : "") : r && r.tagged ? lab + " 0-0" : null; };
+    const parts = [one("pass_yds", "QB"), one("rec_yds", "WR/TE")].filter(Boolean);
+    return parts.length ? parts.join(" · ") : null;
+  }
+  function drawWind(d) {
+    const el = $("#props-wind"), tagged = d.props.filter(p => p.wu != null && !p.alt);
+    if (!el) return;
+    if (!tagged.length) { el.hidden = true; return; }
+    const players = new Set(tagged.map(p => p.g + "|" + p.id + "|" + p.s)).size, games = new Set(tagged.map(p => p.g)).size, wr = windRec();
+    el.hidden = false;
+    el.replaceChildren(H("strong", { text: "Wind unders this week: " + players + " in " + games + (games === 1 ? " game. " : " games. ") }),
+      document.createTextNode("Main-line passing (QB) and receiving (WR/TE) unders in outdoor games forecast 10–19 mph on game day. Tested on 2023–2025 lines the under paid in wind, but on small samples, so this is a tracked tag, not a bet." + (wr ? " Record so far: " + wr + "." : "")));
+  }
+
   function drawRec(d) {
     const s = d.summary || {}, box = (v, l) => H("div", {}, H("b", { text: v }), H("span", { text: l }));
     const kids = [box(comma(s.main_lines || 0), "main lines priced"), box(comma(s.ladder_rungs || 0), "ladder rungs"),
@@ -3743,11 +3766,17 @@ const propsView = (function () {
     if (s.brier_ours != null) kids.push(box(s.brier_ours.toFixed(3) + " / " + s.brier_books.toFixed(3), "Brier: ours / books' (lower is better)"));
     if (s.moved_toward != null) kids.push(box(pct(s.moved_toward, 0) + " / " + pct(s.moved_away, 0), "lines moved toward / away from us"));
     if (s.agreed_unders && s.agreed_unders.n) kids.push(box(s.agreed_unders.record + (s.agreed_unders.return != null ? " (" + (s.agreed_unders.return >= 0 ? "+" : "") + pct(s.agreed_unders.return, 1) + ")" : ""), "model-agreed unders, a record only (not bets)"));
+    const wr = windRec();
+    if (wr) kids.push(box(wr, "wind unders, tracked (not bets)"));
     kids.push(box(index.flags_on ? (s.flagged ? s.flag_record : "None") : "Off", "flagged bets"));
     $("#props-rec").replaceChildren(...kids);
     const stats = ORDER.filter(k => d.props.some(p => p.s === k));
-    if (ps.stat !== "all" && !stats.includes(ps.stat)) ps.stat = "all";
-    $("#pr-stat").replaceChildren(H("option", { value: "all", text: "All stats" }), ...stats.map(k => H("option", { value: k, text: STAT[k], ...(k === ps.stat ? { selected: "" } : {}) })));
+    const windN = d.props.filter(p => p.wu != null && !p.alt).length;
+    if (ps.stat !== "all" && !stats.includes(ps.stat) && !(ps.stat === "wind" && windN)) ps.stat = "all";
+    $("#pr-stat").replaceChildren(H("option", { value: "all", text: "All stats" }),
+      ...(windN ? [H("option", { value: "wind", text: "Wind unders (tracked)", ...(ps.stat === "wind" ? { selected: "" } : {}) })] : []),
+      ...stats.map(k => H("option", { value: k, text: STAT[k], ...(k === ps.stat ? { selected: "" } : {}) })));
+    drawWind(d);
     const teams = [...new Set(d.props.map(p => p.t))].sort();
     if (ps.team && !teams.includes(ps.team)) ps.team = "";
     $("#pr-team").replaceChildren(H("option", { value: "", text: "All teams" }), ...teams.map(t => H("option", { value: t, text: t, ...(t === ps.team ? { selected: "" } : {}) })));
@@ -3774,7 +3803,7 @@ const propsView = (function () {
   function draw() {
     const d = cache[cur];
     if (!d) return;
-    let rows = mainRows(d).filter(p => (ps.stat === "all" || p.s === ps.stat) && (!ps.team || p.t === ps.team) && (!ps.q || p.n.toLowerCase().includes(ps.q)));
+    let rows = mainRows(d).filter(p => (ps.stat === "all" || (ps.stat === "wind" ? p.wu != null : p.s === ps.stat)) && (!ps.team || p.t === ps.team) && (!ps.q || p.n.toLowerCase().includes(ps.q)));
     // a line on a player the board has ruled out (or a passing line with no projection: not the starter) is dead, not a lean
     const outs = new Set(((DATA.players && DATA.players.teams) || []).flatMap(t => (t.out || []).map(o => dzKey(t.team, o.name))));
     const dead = p => { const z = dzFromStatus(dzStatus(p.g, p.t, p.n)); return z === "O" || z === "D" || z === "IR" || outs.has(dzKey(p.t, p.n)) || (p.mu === 0 && /^pass_|^completions$|^ints$/.test(p.s)); };
@@ -3801,7 +3830,8 @@ const propsView = (function () {
       const lean = g == null ? "–" : H("span", { class: "lean " + (g >= 0 ? "o" : "u") }, (p.fl ? H("span", { class: "chip", text: (p.fl === "over" ? "Over" : "Under") + " " + pts(g) }) : document.createTextNode(side + " " + pts(g))));
       const name = H("span", {}, document.createTextNode(p.n), H("span", { class: "rec", text: p.pos + " · " + p.t }), p.snap === "open" ? H("span", { class: "early", text: "early" }) : null,
         p.ladder ? H("span", { class: "early", text: "ladder" }) : null,
-        p.bgap ? H("span", { class: "tag", text: p.bgap.mid ? "middle" : "book gap", title: "DraftKings and FanDuel post this line a full step apart (" + p.bgap.bg + "): the over at the lower line and the under at the higher are the better numbers" + (p.bgap.mid ? ", and both are -110 or better, so both can win (a middle)." : ".") }) : null,);
+        p.bgap ? H("span", { class: "tag", text: p.bgap.mid ? "middle" : "book gap", title: "DraftKings and FanDuel post this line a full step apart (" + p.bgap.bg + "): the over at the lower line and the under at the higher are the better numbers" + (p.bgap.mid ? ", and both are -110 or better, so both can win (a middle)." : ".") }) : null,
+        p.wu != null ? H("span", { class: "tag wind", text: "wind under · " + Math.round(p.wu) + " mph", title: WIND_TIP(p) }) : null,);
       const close = p.cL == null || p.alt ? "–" : (p.cL === p.L ? "No move" : String(p.cL) + " (" + (p.cL > p.L ? "+" : "−") + Math.abs(p.cL - p.L).toFixed(1).replace(/\.0$/, "") + ")");
       const cells = [H("td", { class: "l strong" }, name), H("td", { class: "l", text: opp(p) }), H("td", { class: "l", text: statOf(p) }),
         H("td", { text: lineTxt(p) }), H("td", { text: p.mu == null ? "–" : String(p.mu) }),
