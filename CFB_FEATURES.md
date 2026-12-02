@@ -631,4 +631,5 @@ results in the Project docs `claude/plan-cfb-wind-under-forecast-backtest-2026-1
 The rule needed more than 52.4% at both lines and finals below the close: it fails at the close. The
 consensus total drops about a point in the band from open to close; with games whose total dropped 1.5+
 removed, the opener edge is gone (−1.7%). Game-morning forecasts (2022-26): 310-308 at the close, −4.2%.
-Betting the opener at real DK/FD prices is an untested lead, not a result.
+Betting the opener at real DK/FD prices was not tested: Ryan closed it on Dec 2, 2026 (the openers post 5+ days
+out, and 2-3-day forecasts showed nothing at the opener: −0.1% and +1.8%). Do not test unless Ryan asks.
