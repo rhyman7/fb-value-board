@@ -73,7 +73,12 @@ boards in detail; this file is the rules.
   falls back as it always did, so a new season's first builds are not stopped. Offline runs are
   unchanged. Guarded: **NFL** player box scores and availability (`pipeline.fetch_player_data`),
   injuries and snap counts, pass rush (`injuries.py`); **college** this season's game data
-  (`cfbmodel/data.load_all`) and player box scores (`cfbmodel/pipeline.py`). Not guarded: steps
+  (`cfbmodel/data.load_all`). **College player box scores are the exception (Ryan, Dec 2, 2026):**
+  the college game numbers do not use player data, so after the three tries the build keeps the
+  last build's player board (`cfbmodel/pipeline.carry_players`), sets `meta.players_as_of` to the
+  time that board was built, and carries on, so the game lines keep updating. It stops only if
+  there is no earlier player board to keep. `meta.players_as_of` is null on a normal build; the
+  page does not show it yet (a visible note needs Ryan's go-ahead and a mockup). Not guarded: steps
   that are display-only or logged-only (floors, typical numbers, shadow tests, logs), which still
   skip with a line. Nothing retries the whole build after a stop; the next one is whatever starts
   it next (the daily schedule, a game-day Market lines run, Kickoff, the QB check, or by hand).
@@ -256,6 +261,13 @@ boards in detail; this file is the rules.
   Pinnacle's no-vig chance (Ryan's option A): the board's own "Post on Kalshi at" price is not stored.
   Rule fixed beforehand in the Project doc `claude/plan-kalshi-maker-fill-measurement-2026-12-01.md`.
   `--analyze` re-runs the report from the saved fetch. Nothing reads its output.
+  **Forward test (Dec 2, 2026; rule in `claude/plan-kalshi-resting-order-forward-test-2026-12-02.md`):** the
+  Action's `start`, `end` and `out` inputs fetch one window of games (by kickoff date, ET) into
+  `experiments/out/kalshi_maker_fill/<out>/` with `--fetch-only`: rows, market list and candles are saved
+  and no fill, closing price or result is computed or printed. Batch 1 (`forward_1`) on or after Dec 21,
+  2026 for Dec 1-20; batch 2 (`forward_2`) on or after Jan 11, 2027 for Dec 21-Jan 10. Only
+  `experiments/kalshi_habits_forward.py` scores them, once both are in. With the inputs blank the Action
+  runs the Dec 1 measurement unchanged.
 - The **Odds API refresh probe** Action (`odds-refresh-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/odds_refresh_probe.py`) polls the soonest NFL and NBA game's DraftKings and FanDuel
   player props every few seconds for a few minutes (about 310 credits, capped by its `max_credits`
@@ -267,11 +279,12 @@ boards in detail; this file is the rules.
   `experiments/inactives_price_log.py`) logs DraftKings' and FanDuel's 13 board prop markets for
   each NFL game every 30 seconds from 105 to 30 minutes before kickoff (inactives are due at 90),
   to measure how long the books take to move props after inactives. It is scheduled for **Sunday,
-  Dec 6, 2026 only** (two date-specific cron lines, 15:45 and 23:10 UTC) and can be started by
-  hand. About 1,950 credits a game, 27,300 for a 14-game Sunday, capped by its `max_credits` input
+  Dec 6, 2026 only** (two date-specific cron lines, 15:45 and 23:10 UTC), with a one-game rehearsal
+  on **Thursday, Dec 3, 2026** (a third line, 23:00 UTC, Ryan's request on Dec 2), and can be
+  started by hand. About 1,950 credits a game, 27,300 for a 14-game Sunday, capped by its `max_credits` input
   (default 30,000 a run). It commits only `experiments/out/inactives_price_log/` and one summary
   row per run in `data/props/api_usage.csv`, in its own concurrency group (it runs for hours).
-  **Remove the two schedule lines after the trial**: left in, they fire again on Dec 6, 2027.
+  **Remove all three schedule lines after the trial**: left in, they fire again in December 2027.
   Nothing reads its output.
 - The **Exchange depth probe** Action (`exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/exchange_depth_probe.py`) reads Kalshi's and Polymarket US's public APIs (no key,
@@ -828,9 +841,10 @@ boards in detail; this file is the rules.
   - `scripts/tasks/nfl_late_availability.md`: the **NFL late availability** tasks.
   - `scripts/tasks/weekly_review.md`: the two **Weekly Review** tasks.
   - `scripts/tasks/weekly_digest.md`: the **Weekly digest** task (Tuesday 2:40 pm ET, Nov 25, 2026):
-    one message a week on what was recommended, how it did, what changed in the model and what
-    needs a decision. It reads this repo and Ryan's private My Bets page, saves the digest to
-    that page and writes nothing to any repo. His own bets never go in a repo or on the site.
+    one message a week on what changed in the model, the tests run, how the picks did and what
+    needs a decision (his own bets were taken out Dec 2, 2026, at his request). It reads this repo,
+    saves the digest to Ryan's private My Bets page (Weekly digest tab, date picker in the top bar)
+    and writes nothing to any repo. His own bets never go in a repo or on the site.
 - **Web addresses are the one exception.** In scheduled runs WebFetch only opens an address written
   out in the task's prompt or returned by a search; an address read from a file is not trusted. The
   Value Boards daily check fetches Covers team pages, so its prompt ends with the full Covers list

@@ -7,6 +7,13 @@ model test: nothing here feeds the boards, the ledger, the alerts or the grades.
     python experiments/kalshi_maker_fill.py             # fetch from Kalshi, then analyse (GitHub Action)
     python experiments/kalshi_maker_fill.py --analyze   # re-analyse the saved fetch, no network
 
+Forward test (Dec 2, 2026; rule in claude/plan-kalshi-resting-order-forward-test-2026-12-02.md): games kicking off
+in a window, fetched now and analysed later by experiments/kalshi_habits_forward.py. --fetch-only saves the rows,
+the market list and the candles and computes no fill or result, so nothing is read before the analysis run.
+
+    python experiments/kalshi_maker_fill.py --start 2026-12-01 --end 2026-12-20 --out forward_1 --fetch-only
+    python experiments/kalshi_maker_fill.py --start 2026-12-21 --end 2027-01-10 --out forward_2 --fetch-only
+
 Rows: the stored Market lines snapshots (data/market/<league>_<month>.csv), NFL and college football, Oct 30,
 2026 on, before kickoff, for finished games. The files hold a row only when a quote changed, so each book's
 quote stands until its next row; a row here is a time at which Kalshi's or Pinnacle's quote changed. One row
@@ -61,7 +68,8 @@ from nflmodel import odds as O  # noqa: E402
 KX = "https://api.elections.kalshi.com/trade-api/v2"
 OUT = Path(__file__).resolve().parent / "out" / "kalshi_maker_fill"
 MARKET_DIR = ROOT / "data" / "market"
-START = "2026-10-30"
+START = "2026-10-30"           # Dec 1 measurement: snapshots from this date (defaults unchanged)
+KICK_LO = KICK_HI = None       # forward test: kickoff window in seconds, set by --start / --end
 SERIES = {"nfl": {"h2h": "KXNFLGAME", "spreads": "KXNFLSPREAD", "totals": "KXNFLTOTAL"},
           "cfb": {"h2h": "KXNCAAFGAME", "spreads": "KXNCAAFSPREAD", "totals": "KXNCAAFTOTAL"}}
 FINISHED_HOURS = 8            # a game counts as finished this long after kickoff
@@ -86,6 +94,8 @@ def load_snapshots(league: str) -> pd.DataFrame:
     d = d[d["book"].isin(["kalshi", "pinnacle"]) & (d["snapshot"] >= START)].copy()
     d["t0"] = secs(d["snapshot"])
     d["tk"] = secs(d["commence"])
+    if KICK_LO is not None:                      # forward test: only games kicking off in the window
+        d = d[(d["tk"] >= KICK_LO) & (d["tk"] < KICK_HI)].copy()
     d["line"] = d["line"].astype(float)
     return d
 
@@ -492,7 +502,20 @@ def trades_window_test(rows: pd.DataFrame) -> list:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--analyze", action="store_true", help="re-analyse the saved fetch, no network")
+    ap.add_argument("--start", help="forward test: first kickoff date (ET calendar day, YYYY-MM-DD)")
+    ap.add_argument("--end", help="forward test: last kickoff date, inclusive (YYYY-MM-DD)")
+    ap.add_argument("--out", help="forward test: subfolder of experiments/out/kalshi_maker_fill/ to write")
+    ap.add_argument("--fetch-only", action="store_true", help="save rows, markets and candles; compute no fills or results")
     args = ap.parse_args(argv)
+    global OUT, START, KICK_LO, KICK_HI
+    if args.start or args.end or args.out or args.fetch_only:
+        if not (args.start and args.end and args.out):
+            ap.error("--start, --end and --out go together")
+        lo = dt.datetime.fromisoformat(args.start).replace(tzinfo=ET)
+        hi = dt.datetime.fromisoformat(args.end).replace(tzinfo=ET) + dt.timedelta(days=1)
+        KICK_LO, KICK_HI = int(lo.timestamp()), int(hi.timestamp())
+        START = (lo - dt.timedelta(days=14)).strftime("%Y-%m-%d")   # posting times up to two weeks before the first kickoff
+        OUT = OUT / args.out
     OUT.mkdir(parents=True, exist_ok=True)
     if args.analyze:
         saved = json.loads((OUT / "summary.json").read_text())
@@ -536,6 +559,13 @@ def main(argv=None) -> int:
             json.dump(markets, f)
         with gzip.open(OUT / "candles.json.gz", "wt") as f:
             json.dump(cand, f)
+    if args.fetch_only:
+        # nothing about fills, prices at the close or results is computed or printed: those wait for the analysis
+        rows.to_csv(OUT / "rows_unscored.csv.gz", index=False)
+        summ["window"] = {"start": args.start, "end": args.end, "snapshots_from": START}
+        (OUT / "summary.json").write_text(json.dumps(summ, indent=1, default=str))
+        print(json.dumps({k: summ[k] for k in ("window", "rows_accounting", "fetch")}, indent=1, default=str)[:4000])
+        return 0
     rows = fills(rows, cand)
     summ["accounting"] = accounting(rows)
     summ["report"] = analyse(rows)

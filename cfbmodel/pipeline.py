@@ -31,6 +31,19 @@ def close_by_id(close: dict) -> dict:
 PLAYER_PERIODS = {"tuning": (2017, 2019), "holdout": (C.HOLDOUT_FROM, 2100)}
 
 
+def carry_players(prev: dict, stop: Exception) -> tuple[dict, str]:
+    """The last build's player board and the time it was built, for a build whose player download
+    failed (after fetchguard's retries). The time survives a run of failed builds: it is the last
+    build that had fresh player data. With no earlier player board to keep, the build still stops."""
+    board = (prev or {}).get("players")
+    if not board or not board.get("players"):
+        raise stop
+    meta = (prev or {}).get("meta") or {}
+    as_of = meta.get("players_as_of") or meta.get("generated")
+    print(f"  {stop}: keeping the player board from {as_of}; game lines update as usual")
+    return board, as_of
+
+
 def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, live: bool = True) -> dict:
     say = print if verbose else (lambda *a, **k: None)
     say("Loading college data ...")
@@ -127,7 +140,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     r = engine.ratings_at(order_now)
 
     say("Projecting players ...")
-    pboard, pg, pinfo, ptable = None, None, None, None
+    pboard, pg, pinfo, ptable, players_as_of = None, None, None, None, None
     try:
         def load_players():
             return players_data.load_player_games(refresh_current=refresh, verbose=verbose)
@@ -158,8 +171,10 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
                                   "starter_right": s["holdout"]["starter_right"]}
         elif prev.get("players") and prev["players"].get("backtest"):
             pboard["backtest"] = prev["players"]["backtest"]
-    except fetchguard.BuildStop:
-        raise
+    except fetchguard.BuildStop as stop:
+        # College game numbers do not use player data, so a failed player download must not hold the
+        # lines (Ryan, Dec 2, 2026): keep the last build's player board, dated, and carry on.
+        pboard, players_as_of = carry_players(prev, stop)
     except Exception as exc:
         import traceback
         traceback.print_exc()
@@ -185,6 +200,8 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
                         *(["CollegeFootballData.com (current lines for games ESPN has not priced)"] if n_cfbd else []),
                         "Open-Meteo (wind forecasts)"],
             "teams": int(len(teams)), "half": derivs.half_summary(hdist),
+            # set only when this build could not download player data and kept the last build's player board
+            "players_as_of": players_as_of,
         },
         "slate": slate,
         "ratings": board.ratings_table(engine, r, info[season], games, frame[frame.season == season], season, teams),

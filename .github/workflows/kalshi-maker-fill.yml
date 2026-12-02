@@ -5,8 +5,24 @@ name: Kalshi maker fill
 # Run by hand. No key, no Odds API credits. Reads the stored market snapshots and Kalshi's public market list
 # and hourly candlesticks; writes experiments/out/kalshi_maker_fill/. Nothing here feeds the boards.
 
+# Forward test (Dec 2, 2026; claude/plan-kalshi-resting-order-forward-test-2026-12-02.md): fill in start, end
+# and out to fetch one window of games into experiments/out/kalshi_maker_fill/<out>/ without scoring it
+# (fetch-only). Batch 1 on or after Dec 21, 2026: 2026-12-01 to 2026-12-20, out forward_1. Batch 2 on or after
+# Jan 11, 2027: 2026-12-21 to 2027-01-10, out forward_2. Then run experiments/kalshi_habits_forward.py.
+# Left blank, the run is the Dec 1 measurement as before.
+
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Forward test: first kickoff date, YYYY-MM-DD (blank = the Dec 1 measurement)"
+        default: ""
+      end:
+        description: "Forward test: last kickoff date, YYYY-MM-DD, inclusive"
+        default: ""
+      out:
+        description: "Forward test: output subfolder (forward_1 or forward_2)"
+        default: ""
 
 permissions:
   contents: write
@@ -33,7 +49,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Measure
-        run: python experiments/kalshi_maker_fill.py
+        run: |
+          if [ -n "${{ inputs.start }}" ]; then
+            python experiments/kalshi_maker_fill.py --start "${{ inputs.start }}" --end "${{ inputs.end }}" --out "${{ inputs.out }}" --fetch-only
+          else
+            python experiments/kalshi_maker_fill.py
+          fi
       - name: Commit
         if: always()
         run: |
