@@ -633,3 +633,14 @@ consensus total drops about a point in the band from open to close; with games w
 removed, the opener edge is gone (−1.7%). Game-morning forecasts (2022-26): 310-308 at the close, −4.2%.
 Betting the opener at real DK/FD prices was not tested: Ryan closed it on Dec 2, 2026 (the openers post 5+ days
 out, and 2-3-day forecasts showed nothing at the opener: −0.1% and +1.8%). Do not test unless Ryan asks.
+
+## Passing on a missing player's usage: the 0.85 share floor (Dec 2, 2026): not kept
+
+Same test and plan as FEATURES.md "Passing on a missing player's usage". College pieces, scores
+`experiments/out/vacated_usage_test_cfb.json`. Neither piece had a version better than the current
+board on every tuning measure, so neither holdout was read:
+- Carries (car_share): A, B (floor 0.60) and C all worse on bet-time rushing yards (MSE +5.1 to +5.8,
+  about 3 SE); A and B better on game-day carries (−0.05, 1.6 SE). C changed nothing at game-day.
+- Catches (rec_share): A, B (0.70), C all worse on bet-time receptions and receiving yards (under 2 SE).
+College game-day "active" is who appeared; before 2026 there is almost no pre-game absence information.
+Nothing on the boards changed.

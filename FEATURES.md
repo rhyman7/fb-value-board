@@ -3627,3 +3627,33 @@ price measures and every 2019-26 cell. It is the only one that lifts the running
 books' figure, implied probability passed where odds were expected; reported-only, fixed, judged
 measures unchanged, rerun twice identical.) Price matching: 98-99% a season at the close for 2023-25, 76% for 2026 (the live log's
 close snapshot covers few week 9-12 games); whole games without prices, not leaning by player.
+
+## Passing on a missing player's usage: the 0.85 share floor (Dec 2, 2026): NFL carries kept (provisional, not applied); NFL targets a trade-off
+
+Plan written before the run: Project doc `claude/plan-vacated-usage-allocation-test-2026-12-02.md`.
+Script `experiments/vacated_usage_test.py` (committed before its first run), scores
+`experiments/out/vacated_usage_test_nfl_nfl_car.json`, `..._nfl_tgt.json`, `..._cfb.json`.
+Lead: the Dec 2 usage look (Project `claude/usage-looks-results-2026-12-02.md`) found
+backups ~4.5 carries low when the lead back is known out; `raw_projection` divides active shares by
+max(total, 0.85), so usage vacated beyond 15% goes to nobody. Versions per piece: A no floor, B a
+lower floor (0.50-0.75, chosen on tuning), C same position first. Nothing on the boards changed.
+
+| NFL, A (no floor) minus current, SE | Carries piece (car_share) | Targets piece (tgt_share) |
+|---|---|---|
+| Stat 1 RMSE game-day tuning / holdout | −0.118 (0.019) / −0.118 (0.015) | −0.0015 (0.0017) / −0.0031 (0.0014) |
+| Stat 1 RMSE bet-time tuning / holdout | −0.020 (0.013) / −0.015 (0.009) | −0.0001 (0.0017) / −0.0015 (0.0011) |
+| Stat 2 RMSE game-day tuning / holdout | −0.061 (0.093) / −0.270 (0.071) | −0.025 (0.021) / −0.047 (0.015) |
+| Stat 2 RMSE bet-time tuning / holdout | −0.063 (0.067) / −0.071 (0.053) | −0.026 (0.022) / **+0.017 (0.013)** |
+| Main lines, close + game-day 2023-25 | −0.0043 (0.0012), 11,936 | −0.0004 (0.0002), 39,509 |
+| Main lines, pricing + bet-time 2023-25 | −0.0014 (0.0009), 7,051 | −0.0003 (0.0002), 22,527 |
+| Floor rungs 65-95%, 2025 close | −0.0043 (0.0014), 4,450 | −0.0009 (0.0003), 10,507 |
+| 2026 game-day RMSE (not worse) | −0.110 / −0.524 | −0.003 / −0.024 |
+| Verdict | **KEPT, 13 of 13** (provisional) | trade-off, 12 of 13 |
+
+Stat 1 / 2: carries / rushing yards (RB); receptions / receiving yards (WR/TE/RB). B and C did not beat
+the current board on every tuning measure in either piece, so A was chosen in both. Every tuning and
+holdout season had been looked at in the lead, so the keep is weaker than usual; 2026 to date was
+the unseen check and the January recheck judges it on the full 2026 season. Most of the carries gain is
+at game-day (absences known); at bet-time it is smaller (carries 1.7 SE, rushing yards 1.3 SE), and the
+live board decides absences from the injury report like bet-time: to be looked at before applying.
+College pieces (CFB_FEATURES.md): not kept.
