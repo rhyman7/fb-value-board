@@ -1,0 +1,342 @@
+{
+ "plan": "claude/plan-vacated-usage-allocation-test-2026-12-02.md",
+ "league": "nfl",
+ "pieces": {
+  "nfl_tgt": {
+   "versions": {
+    "A": {
+     "spec": [
+      "A"
+     ],
+     "tuning": {
+      "receptions RMSE gameday tuning": {
+       "n": 18728,
+       "with": 2.0606,
+       "without": 2.0591,
+       "diff": -0.00148,
+       "se": 0.00173,
+       "z": -0.86
+      },
+      "receptions RMSE bettime tuning": {
+       "n": 18728,
+       "with": 2.0661,
+       "without": 2.066,
+       "diff": -0.00013,
+       "se": 0.00174,
+       "z": -0.07
+      },
+      "rec_yds RMSE gameday tuning": {
+       "n": 18728,
+       "with": 28.7488,
+       "without": 28.7234,
+       "diff": -0.02544,
+       "se": 0.02107,
+       "z": -1.21
+      },
+      "rec_yds RMSE bettime tuning": {
+       "n": 18728,
+       "with": 28.7772,
+       "without": 28.7512,
+       "diff": -0.02592,
+       "se": 0.02195,
+       "z": -1.18
+      }
+     },
+     "better_on_every_tuning_measure": true
+    },
+    "B": {
+     "spec": [
+      "B",
+      0.5
+     ],
+     "tuning": {
+      "receptions RMSE gameday tuning": {
+       "n": 18728,
+       "with": 2.0606,
+       "without": 2.0582,
+       "diff": -0.00232,
+       "se": 0.00173,
+       "z": -1.34
+      },
+      "receptions RMSE bettime tuning": {
+       "n": 18728,
+       "with": 2.0661,
+       "without": 2.0654,
+       "diff": -0.00072,
+       "se": 0.00173,
+       "z": -0.42
+      },
+      "rec_yds RMSE gameday tuning": {
+       "n": 18728,
+       "with": 28.7488,
+       "without": 28.733,
+       "diff": -0.01579,
+       "se": 0.02066,
+       "z": -0.76
+      },
+      "rec_yds RMSE bettime tuning": {
+       "n": 18728,
+       "with": 28.7772,
+       "without": 28.789,
+       "diff": 0.01189,
+       "se": 0.02105,
+       "z": 0.56
+      }
+     },
+     "better_on_every_tuning_measure": false
+    },
+    "C": {
+     "spec": [
+      "C"
+     ],
+     "tuning": {
+      "receptions RMSE gameday tuning": {
+       "n": 18728,
+       "with": 2.0606,
+       "without": 2.0623,
+       "diff": 0.00176,
+       "se": 0.00233,
+       "z": 0.76
+      },
+      "receptions RMSE bettime tuning": {
+       "n": 18728,
+       "with": 2.0661,
+       "without": 2.0658,
+       "diff": -0.00033,
+       "se": 0.00176,
+       "z": -0.19
+      },
+      "rec_yds RMSE gameday tuning": {
+       "n": 18728,
+       "with": 28.7488,
+       "without": 28.7236,
+       "diff": -0.0252,
+       "se": 0.02684,
+       "z": -0.94
+      },
+      "rec_yds RMSE bettime tuning": {
+       "n": 18728,
+       "with": 28.7772,
+       "without": 28.7834,
+       "diff": 0.00622,
+       "se": 0.0218,
+       "z": 0.29
+      }
+     },
+     "better_on_every_tuning_measure": false
+    }
+   },
+   "B_floor_grid": {
+    "0.5": {
+     "n": 18728,
+     "with": 2.0606,
+     "without": 2.0582,
+     "diff": -0.00232,
+     "se": 0.00173
+    },
+    "0.6": {
+     "n": 18728,
+     "with": 2.0606,
+     "without": 2.0598,
+     "diff": -0.00076,
+     "se": 0.00177
+    },
+    "0.7": {
+     "n": 18728,
+     "with": 2.0606,
+     "without": 2.0593,
+     "diff": -0.00122,
+     "se": 0.00169
+    },
+    "0.75": {
+     "n": 18728,
+     "with": 2.0606,
+     "without": 2.0609,
+     "diff": 0.00035,
+     "se": 0.00166
+    }
+   },
+   "B_floor_chosen": 0.5,
+   "chosen": "A",
+   "measures": {
+    "receptions RMSE gameday tuning": {
+     "n": 18728,
+     "with": 2.0606,
+     "without": 2.0591,
+     "diff": -0.00148,
+     "se": 0.00173,
+     "z": -0.86
+    },
+    "receptions RMSE gameday holdout": {
+     "n": 27084,
+     "with": 1.9698,
+     "without": 1.9667,
+     "diff": -0.00311,
+     "se": 0.00135,
+     "z": -2.3
+    },
+    "receptions RMSE gameday 2026": {
+     "n": 2351,
+     "with": 1.9617,
+     "without": 1.9585,
+     "diff": -0.00312,
+     "se": 0.0045,
+     "z": -0.69
+    },
+    "receptions RMSE bettime tuning": {
+     "n": 18728,
+     "with": 2.0661,
+     "without": 2.066,
+     "diff": -0.00013,
+     "se": 0.00174,
+     "z": -0.07
+    },
+    "receptions RMSE bettime holdout": {
+     "n": 27065,
+     "with": 1.9777,
+     "without": 1.9762,
+     "diff": -0.00152,
+     "se": 0.00112,
+     "z": -1.36
+    },
+    "rec_yds RMSE gameday tuning": {
+     "n": 18728,
+     "with": 28.7488,
+     "without": 28.7234,
+     "diff": -0.02544,
+     "se": 0.02107,
+     "z": -1.21
+    },
+    "rec_yds RMSE gameday holdout": {
+     "n": 27084,
+     "with": 27.1595,
+     "without": 27.1123,
+     "diff": -0.0472,
+     "se": 0.01506,
+     "z": -3.13
+    },
+    "rec_yds RMSE gameday 2026": {
+     "n": 2351,
+     "with": 27.4561,
+     "without": 27.4319,
+     "diff": -0.02418,
+     "se": 0.04524,
+     "z": -0.53
+    },
+    "rec_yds RMSE bettime tuning": {
+     "n": 18728,
+     "with": 28.7772,
+     "without": 28.7512,
+     "diff": -0.02592,
+     "se": 0.02195,
+     "z": -1.18
+    },
+    "rec_yds RMSE bettime holdout": {
+     "n": 27065,
+     "with": 27.1643,
+     "without": 27.1812,
+     "diff": 0.01691,
+     "se": 0.01311,
+     "z": 1.29
+    },
+    "main lines close game-day 2023-25": {
+     "n": 39509,
+     "games": 848,
+     "current": 0.24959,
+     "candidate": 0.24919,
+     "books": 0.24184,
+     "diff": -0.000401,
+     "se": 0.000237,
+     "z": -1.69,
+     "candidate_minus_books": 0.00736,
+     "murphy": {
+      "current": {
+       "brier": 0.24959,
+       "reliability": 0.00485,
+       "resolution": 0.00476,
+       "uncertainty": 0.24941
+      },
+      "candidate": {
+       "brier": 0.24919,
+       "reliability": 0.00441,
+       "resolution": 0.0047,
+       "uncertainty": 0.24941
+      }
+     },
+     "by_season": {
+      "2023": 12808,
+      "2024": 15150,
+      "2025": 11551
+     }
+    },
+    "main lines pricing bet-time 2023-25": {
+     "n": 22527,
+     "games": 809,
+     "current": 0.24592,
+     "candidate": 0.24559,
+     "books": 0.24125,
+     "diff": -0.000337,
+     "se": 0.000238,
+     "z": -1.42,
+     "candidate_minus_books": 0.00433,
+     "murphy": {
+      "current": {
+       "brier": 0.24592,
+       "reliability": 0.0031,
+       "resolution": 0.00633,
+       "uncertainty": 0.24951
+      },
+      "candidate": {
+       "brier": 0.24559,
+       "reliability": 0.0028,
+       "resolution": 0.00677,
+       "uncertainty": 0.24951
+      }
+     },
+     "by_season": {
+      "2023": 6217,
+      "2024": 9295,
+      "2025": 7015
+     }
+    },
+    "floor rungs 65-95% 2025 game-day close": {
+     "n": 10507,
+     "games": 285,
+     "current": 0.1679,
+     "candidate": 0.167,
+     "books": 0.16256,
+     "diff": -0.000893,
+     "se": 0.000324,
+     "z": -2.75,
+     "candidate_minus_books": 0.00445,
+     "murphy": {
+      "current": {
+       "brier": 0.1679,
+       "reliability": 0.00305,
+       "resolution": 0.00428,
+       "uncertainty": 0.16964
+      },
+      "candidate": {
+       "brier": 0.167,
+       "reliability": 0.00261,
+       "resolution": 0.00468,
+       "uncertainty": 0.16964
+      }
+     }
+    }
+   },
+   "verdict": "NOT KEPT / trade-off: 1 of 13 measures miss",
+   "misses": [
+    "rec_yds RMSE bettime holdout: not better (+0.01691 \u00b1 0.01311)"
+   ],
+   "reported": {
+    "teammates of a regular (raw share 0.30+) known out, 2019-25, bet-time": {
+     "rows": 7,
+     "actual": 3.714,
+     "current_proj": 1.862,
+     "candidate_proj": 1.841
+    }
+   }
+  }
+ }
+}

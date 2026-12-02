@@ -1,0 +1,274 @@
+{
+ "plan": "claude/plan-vacated-usage-allocation-test-2026-12-02.md",
+ "league": "cfb",
+ "pieces": {
+  "cfb_car": {
+   "versions": {
+    "A": {
+     "spec": [
+      "A"
+     ],
+     "tuning": {
+      "carries RMSE gameday tuning": {
+       "n": 11684,
+       "with": 5.5466,
+       "without": 5.5418,
+       "diff": -0.054,
+       "se": 0.03425,
+       "z": -1.58
+      },
+      "carries RMSE bettime tuning": {
+       "n": 11737,
+       "with": 5.586,
+       "without": 5.5868,
+       "diff": 0.00939,
+       "se": 0.0331,
+       "z": 0.28
+      },
+      "rush_yds RMSE gameday tuning": {
+       "n": 11221,
+       "with": 40.1876,
+       "without": 40.2086,
+       "diff": 1.68669,
+       "se": 1.36674,
+       "z": 1.23
+      },
+      "rush_yds RMSE bettime tuning": {
+       "n": 11135,
+       "with": 40.5203,
+       "without": 40.592,
+       "diff": 5.81296,
+       "se": 1.66631,
+       "z": 3.49
+      }
+     },
+     "better_on_every_tuning_measure": false
+    },
+    "B": {
+     "spec": [
+      "B",
+      0.6
+     ],
+     "tuning": {
+      "carries RMSE gameday tuning": {
+       "n": 11684,
+       "with": 5.5466,
+       "without": 5.5415,
+       "diff": -0.05657,
+       "se": 0.03409,
+       "z": -1.66
+      },
+      "carries RMSE bettime tuning": {
+       "n": 11737,
+       "with": 5.586,
+       "without": 5.5867,
+       "diff": 0.00822,
+       "se": 0.03123,
+       "z": 0.26
+      },
+      "rush_yds RMSE gameday tuning": {
+       "n": 11221,
+       "with": 40.1876,
+       "without": 40.2075,
+       "diff": 1.59663,
+       "se": 1.36321,
+       "z": 1.17
+      },
+      "rush_yds RMSE bettime tuning": {
+       "n": 11135,
+       "with": 40.5203,
+       "without": 40.5865,
+       "diff": 5.36728,
+       "se": 1.60123,
+       "z": 3.35
+      }
+     },
+     "better_on_every_tuning_measure": false
+    },
+    "C": {
+     "spec": [
+      "C"
+     ],
+     "tuning": {
+      "carries RMSE gameday tuning": {
+       "n": 11684,
+       "with": 5.5466,
+       "without": 5.5466,
+       "diff": 0.0,
+       "se": 0.0,
+       "z": 0.0
+      },
+      "carries RMSE bettime tuning": {
+       "n": 11737,
+       "with": 5.586,
+       "without": 5.5918,
+       "diff": 0.0652,
+       "se": 0.03739,
+       "z": 1.74
+      },
+      "rush_yds RMSE gameday tuning": {
+       "n": 11221,
+       "with": 40.1876,
+       "without": 40.1876,
+       "diff": 0.0,
+       "se": 0.0,
+       "z": 0.0
+      },
+      "rush_yds RMSE bettime tuning": {
+       "n": 11135,
+       "with": 40.5203,
+       "without": 40.5835,
+       "diff": 5.12762,
+       "se": 1.98714,
+       "z": 2.58
+      }
+     },
+     "better_on_every_tuning_measure": false
+    }
+   },
+   "B_floor_grid": {
+    "0.5": 5.54169,
+    "0.6": 5.54152,
+    "0.7": 5.54232,
+    "0.75": 5.5432
+   },
+   "B_floor_chosen": 0.6,
+   "chosen": null,
+   "verdict": "NOT KEPT: no version better than the current board on every tuning measure; holdout not read"
+  },
+  "cfb_rec": {
+   "versions": {
+    "A": {
+     "spec": [
+      "A"
+     ],
+     "tuning": {
+      "receptions RMSE gameday tuning": {
+       "n": 25377,
+       "with": 1.9023,
+       "without": 1.9021,
+       "diff": -0.00072,
+       "se": 0.00104,
+       "z": -0.69
+      },
+      "receptions RMSE bettime tuning": {
+       "n": 25235,
+       "with": 1.9071,
+       "without": 1.9079,
+       "diff": 0.00314,
+       "se": 0.002,
+       "z": 1.57
+      },
+      "rec_yds RMSE gameday tuning": {
+       "n": 26089,
+       "with": 31.3977,
+       "without": 31.3979,
+       "diff": 0.00832,
+       "se": 0.22208,
+       "z": 0.04
+      },
+      "rec_yds RMSE bettime tuning": {
+       "n": 25527,
+       "with": 31.6013,
+       "without": 31.6085,
+       "diff": 0.45336,
+       "se": 0.45768,
+       "z": 0.99
+      }
+     },
+     "better_on_every_tuning_measure": false
+    },
+    "B": {
+     "spec": [
+      "B",
+      0.7
+     ],
+     "tuning": {
+      "receptions RMSE gameday tuning": {
+       "n": 25377,
+       "with": 1.9023,
+       "without": 1.9021,
+       "diff": -0.00074,
+       "se": 0.00096,
+       "z": -0.77
+      },
+      "receptions RMSE bettime tuning": {
+       "n": 25235,
+       "with": 1.9071,
+       "without": 1.9075,
+       "diff": 0.00144,
+       "se": 0.00147,
+       "z": 0.98
+      },
+      "rec_yds RMSE gameday tuning": {
+       "n": 26089,
+       "with": 31.3977,
+       "without": 31.3977,
+       "diff": 0.00102,
+       "se": 0.19826,
+       "z": 0.01
+      },
+      "rec_yds RMSE bettime tuning": {
+       "n": 25527,
+       "with": 31.6013,
+       "without": 31.6057,
+       "diff": 0.27712,
+       "se": 0.33802,
+       "z": 0.82
+      }
+     },
+     "better_on_every_tuning_measure": false
+    },
+    "C": {
+     "spec": [
+      "C"
+     ],
+     "tuning": {
+      "receptions RMSE gameday tuning": {
+       "n": 25377,
+       "with": 1.9023,
+       "without": 1.9023,
+       "diff": 0.0,
+       "se": 0.0,
+       "z": 0.0
+      },
+      "receptions RMSE bettime tuning": {
+       "n": 25235,
+       "with": 1.9071,
+       "without": 1.9087,
+       "diff": 0.00596,
+       "se": 0.00292,
+       "z": 2.04
+      },
+      "rec_yds RMSE gameday tuning": {
+       "n": 26089,
+       "with": 31.3977,
+       "without": 31.3977,
+       "diff": 0.0,
+       "se": 0.0,
+       "z": 0.0
+      },
+      "rec_yds RMSE bettime tuning": {
+       "n": 25527,
+       "with": 31.6013,
+       "without": 31.6197,
+       "diff": 1.16095,
+       "se": 0.67819,
+       "z": 1.71
+      }
+     },
+     "better_on_every_tuning_measure": false
+    }
+   },
+   "B_floor_grid": {
+    "0.5": 1.90214,
+    "0.6": 1.90215,
+    "0.7": 1.90213,
+    "0.75": 1.90215
+   },
+   "B_floor_chosen": 0.7,
+   "chosen": null,
+   "verdict": "NOT KEPT: no version better than the current board on every tuning measure; holdout not read"
+  }
+ }
+}

@@ -654,3 +654,14 @@ DK/FD rush-yard main lines (Brier, candidate − current): 2024 game-day +0.0003
 +0.00067 (0.00110), the two misses; 2025 −0.00061 (0.00101) and −0.00026 (0.00111); floor rungs 2025
 −0.00037 (0.00048). The board stays about 0.005-0.01 Brier behind the books at these lines. The look's
 slope on s fell from 1.84 to 0.27 carries per unit. Trade-off for Ryan; nothing on the boards changed.
+
+## Passing on a missing player's usage: the 0.85 share floor (Dec 2, 2026): not kept
+
+Same test and plan as FEATURES.md "Passing on a missing player's usage". College pieces, scores
+`experiments/out/vacated_usage_test_cfb.json`. Neither piece had a version better than the current
+board on every tuning measure, so neither holdout was read:
+- Carries (car_share): A, B (floor 0.60) and C all worse on bet-time rushing yards (MSE +5.1 to +5.8,
+  about 3 SE); A and B better on game-day carries (−0.05, 1.6 SE). C changed nothing at game-day.
+- Catches (rec_share): A, B (0.70), C all worse on bet-time receptions and receiving yards (under 2 SE).
+College game-day "active" is who appeared; before 2026 there is almost no pre-game absence information.
+Nothing on the boards changed.
