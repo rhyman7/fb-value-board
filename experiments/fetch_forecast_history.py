@@ -184,7 +184,7 @@ def cfb_wanted(games: pd.DataFrame | None = None) -> pd.DataFrame:
 
 def _get_many(url: str) -> list[dict]:
     req = urllib.request.Request(url, headers={"User-Agent": "nfl-model"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.urlopen(req, timeout=40) as r:
         got = json.loads(r.read())
     return [x["hourly"] for x in (got if isinstance(got, list) else [got])]
 
@@ -238,7 +238,8 @@ def main(argv=None) -> None:
     ap.add_argument("--cfb", action="store_true", help="with --wind: college games instead of NFL (Dec 1, 2026)")
     a = ap.parse_args(argv)
     if a.cfb:
-        run_cfb_days(cfb_wanted(), budget=a.limit or 4500)
+        for _ in range(4):   # failed days are retried on the next pass (Open-Meteo timeouts, Dec 2, 2026)
+            run_cfb_days(cfb_wanted(), budget=a.limit or 4500)
     elif a.wind:
         run(data.load_games(refresh=False), path=WIND_CACHE, now=fetch_wind_now, lead=fetch_wind_lead, limit=a.limit,
             rows=wind_rows_for, cols=WIND_COLS)
