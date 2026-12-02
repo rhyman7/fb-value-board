@@ -155,7 +155,7 @@ def tuning_ok(ms: dict) -> bool:
 
 # ============================================================================= NFL
 
-def nfl_run() -> dict:
+def nfl_run(only=None) -> dict:
     import props_pruning_test as PT
     from nflmodel import players as PL, propbackfill as B, props as P
     import props_real_lines as RL
@@ -223,12 +223,12 @@ def nfl_run() -> dict:
 
     t0 = time.time()
     res = {"plan": "claude/plan-vacated-usage-allocation-test-2026-12-02.md", "league": "nfl", "pieces": {}}
-    OUT = HERE / "out" / "vacated_usage_test_nfl.json"
+    OUT = HERE / "out" / (f"vacated_usage_test_nfl_{only}.json" if only else "vacated_usage_test_nfl.json")
     OUT.parent.mkdir(exist_ok=True)
     cur = project({})
     print("current board", round(time.time() - t0), "s", flush=True)
     TUNE = {"tuning": PT.TUNE["nfl"]}
-    for piece in ("nfl_car", "nfl_tgt"):
+    for piece in ((only,) if only else ("nfl_car", "nfl_tgt")):
         spec = PIECES[piece]
         col, first = spec["col"], spec["first"]
         grp_first = spec["stats"][first]
@@ -404,4 +404,7 @@ def cfb_run() -> dict:
 
 if __name__ == "__main__":
     lg = sys.argv[1] if len(sys.argv) > 1 else "nfl"
-    {"nfl": nfl_run, "cfb": cfb_run}[lg]()
+    if lg in ("nfl_car", "nfl_tgt"):      # one NFL piece alone (to run the two in parallel; same rule)
+        nfl_run(lg)
+    else:
+        {"nfl": nfl_run, "cfb": cfb_run}[lg]()
