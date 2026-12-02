@@ -73,7 +73,12 @@ boards in detail; this file is the rules.
   falls back as it always did, so a new season's first builds are not stopped. Offline runs are
   unchanged. Guarded: **NFL** player box scores and availability (`pipeline.fetch_player_data`),
   injuries and snap counts, pass rush (`injuries.py`); **college** this season's game data
-  (`cfbmodel/data.load_all`) and player box scores (`cfbmodel/pipeline.py`). Not guarded: steps
+  (`cfbmodel/data.load_all`). **College player box scores are the exception (Ryan, Dec 2, 2026):**
+  the college game numbers do not use player data, so after the three tries the build keeps the
+  last build's player board (`cfbmodel/pipeline.carry_players`), sets `meta.players_as_of` to the
+  time that board was built, and carries on, so the game lines keep updating. It stops only if
+  there is no earlier player board to keep. `meta.players_as_of` is null on a normal build; the
+  page does not show it yet (a visible note needs Ryan's go-ahead and a mockup). Not guarded: steps
   that are display-only or logged-only (floors, typical numbers, shadow tests, logs), which still
   skip with a line. Nothing retries the whole build after a stop; the next one is whatever starts
   it next (the daily schedule, a game-day Market lines run, Kickoff, the QB check, or by hand).

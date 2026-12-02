@@ -89,3 +89,18 @@ def test_nfl_injury_data_stops_the_build_only_when_the_season_file_exists(tmp_pa
     with pytest.raises(G.BuildStop):
         I.load_injuries(pd.DataFrame(), refresh_current=True, verbose=False)
     assert len(I.load_injuries(pd.DataFrame(), refresh_current=False, verbose=False)) == 1  # offline: the saved copy
+
+
+def test_college_keeps_the_last_player_board_when_the_download_fails():
+    from cfbmodel import pipeline as CP
+    from nflmodel import fetchguard as G
+    stop = G.BuildStop("college player data could not be downloaded after 3 tries (HTTP Error 500)")
+    prev = {"meta": {"generated": "2026-12-02 14:48 UTC"}, "players": {"players": [{"name": "A"}], "teams": []}}
+    board, as_of = CP.carry_players(prev, stop)
+    assert board is prev["players"] and as_of == "2026-12-02 14:48 UTC"
+    # a second failed build in a row keeps the time of the last fresh player data, not of the stale build
+    prev2 = {"meta": {"generated": "2026-12-02 18:00 UTC", "players_as_of": as_of}, "players": board}
+    assert CP.carry_players(prev2, stop)[1] == "2026-12-02 14:48 UTC"
+    for nothing in ({}, {"players": None}, {"players": {"players": []}}):          # nothing to keep: the build stops
+        with pytest.raises(G.BuildStop):
+            CP.carry_players(nothing, stop)
