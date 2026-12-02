@@ -633,3 +633,24 @@ consensus total drops about a point in the band from open to close; with games w
 removed, the opener edge is gone (−1.7%). Game-morning forecasts (2022-26): 310-308 at the close, −4.2%.
 Betting the opener at real DK/FD prices was not tested: Ryan closed it on Dec 2, 2026 (the openers post 5+ days
 out, and 2-3-day forecasts showed nothing at the opener: −0.1% and +1.8%). Do not test unless Ryan asks.
+
+## College carries following last game's carry share (Dec 2, 2026): trade-off, 13 of 15
+
+Plan written before the run: Project doc `claude/plan-college-carry-recency-test-2026-12-02.md`.
+Script `experiments/cfb_carry_recency_test.py` (committed before its first run), scores
+`experiments/out/cfb_carry_recency_test.json`. Lead: the Dec 2 usage look 1b (college RB carries miss
++0.54 per 10 share points of last game's swing, holdout). Versions: A carry share on its own half-life
+(2 games chosen from 2-4), B one calibration column raw × s, s = (last appearance's carry share this
+season − decayed share) / max(decayed, 0.05), clipped ±1. Both better on all tuning measures; B chosen.
+
+| B minus current (MSE, SE) | Tuning 2017-19 | Holdout 2021-25 | 2026 |
+|---|---|---|---|
+| RB carries, game-day | −0.40 (0.09) | −0.64 (0.06), 10.2 SE | −0.81 (0.14) |
+| RB carries, bet-time | −0.43 (0.09) | −0.65 (0.07), 9.9 SE | |
+| RB rushing yards, game-day | −3.3 (2.2) | −8.0 (1.5), 5.4 SE | −12.7 (3.7) |
+| RB rushing yards, bet-time | −3.6 (2.2) | −8.5 (1.6), 5.3 SE | |
+
+DK/FD rush-yard main lines (Brier, candidate − current): 2024 game-day +0.00035 (0.00098) and bet-time
++0.00067 (0.00110), the two misses; 2025 −0.00061 (0.00101) and −0.00026 (0.00111); floor rungs 2025
+−0.00037 (0.00048). The board stays about 0.005-0.01 Brier behind the books at these lines. The look's
+slope on s fell from 1.84 to 0.27 carries per unit. Trade-off for Ryan; nothing on the boards changed.
