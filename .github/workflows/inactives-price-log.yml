@@ -7,12 +7,15 @@ name: Inactives price log (trial)
 # a 14-game Sunday, capped by max_credits. Writes experiments/out/inactives_price_log/. Record-only:
 # nothing here feeds the boards.
 #
-# The two schedule lines fire on Dec 6 only (10:45 am ET for the 1 pm and late-afternoon games,
-# 6:10 pm ET for the night game). REMOVE THEM after the trial: left in, they fire again on
-# Dec 6, 2027. It can also be started by hand for any other game.
+# The schedule lines fire on Dec 3 and Dec 6 only. Dec 3 (6:00 pm ET) is a rehearsal on the one
+# Thursday night game, asked for by Ryan on Dec 2, 2026 (about 1,950 credits), to catch problems
+# before Sunday. Dec 6: 10:45 am ET for the 1 pm and late-afternoon games, 6:10 pm ET for the
+# night game. REMOVE ALL THREE after the trial: left in, they fire again on Dec 3 and Dec 6, 2027.
+# It can also be started by hand for any other game.
 
 on:
   schedule:
+    - cron: "0 23 3 12 *"
     - cron: "45 15 6 12 *"
     - cron: "10 23 6 12 *"
   workflow_dispatch:
