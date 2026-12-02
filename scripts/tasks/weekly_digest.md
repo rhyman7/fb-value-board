@@ -4,13 +4,15 @@ Instructions for the scheduled task **Weekly digest**, which runs Tuesday aftern
 Weekly Reviews (college on Monday, NFL on Tuesday at 1:47 pm ET). Written by Claude at Ryan's
 request: one short digest a week of what changed in the model, which tests ran and what they
 found, how the picks did and what needs a decision from him. It goes to him as one message (phone
-and email), and the same digest is saved to his private **My Bets** page, whose Weekly digest tab
-has a date picker in the top bar for past weeks.
+and email), and the same digest is saved to his private **Weekly Digest** page, which lists past
+weeks by release date in its top bar.
 
-**Changed Dec 2, 2026 (Ryan's request):** the digest no longer includes his own bets. Don't read
-the page's `bets` collection and don't mention his bets anywhere in the digest.
+**Changed Dec 2, 2026 (Ryan's request):** the digest no longer includes his own bets, and it has
+its own page. The Weekly Digest and My Bets are two separate things: this task never reads or
+writes the My Bets page (https://claude.ai/artifact/GbeQrR9ZWhxRRBf8CymFCA) and never mentions
+his bets.
 
-**Scope.** This task reads. It writes one thing: a digest document in the My Bets page's own
+**Scope.** This task reads. It writes one thing: a digest document in the Weekly Digest page's own
 data (step 6). It never commits, opens pull requests, starts Actions, changes the model, the
 betting logic, the boards or any file in any repo, and never spends Odds API credits.
 
@@ -91,10 +93,10 @@ week is the one played last Thursday to Saturday. Name both by number in the dig
      Jan 11, 2027; a board's season ending).
    If there is nothing, say "Nothing needs a decision this week."
 
-6. **Save the digest to the My Bets page.** Read and write the page's data with the built-in
+6. **Save the digest to the Weekly Digest page.** Read and write the page's data with the built-in
    `ArtifactData` tool (ToolSearch `select:ArtifactData`) and the artifact URL
-   https://claude.ai/artifact/GbeQrR9ZWhxRRBf8CymFCA (slug `7e4f6c6f-839f-4c80-b095-64829f578f7f`;
-   if that tool is missing, try ToolSearch `select:mcp__claude-artifacts__db_get,mcp__claude-artifacts__db_write`).
+   https://claude.ai/artifact/6VRRLYBbC66u7pqTT74sve
+   (if that tool is missing, try ToolSearch `select:mcp__claude-artifacts__db_get,mcp__claude-artifacts__db_write`).
    Write one document: collection `digests`, document id `<today as YYYY-MM-DD>` (op `set`; if it
    already exists, read it for its version and pass it as `if_version`):
    `{"title": "Week of <Mon D> (NFL Week N, college Week M)", "date": "<YYYY-MM-DD>", "summary": "<two sentences: the headline>",
@@ -104,13 +106,14 @@ week is the one played last Thursday to Saturday. Name both by number in the dig
                   {"heading": "Needs a decision", "items": [...]}]}`
    Plain text only in every string (the page shows them as text): no Markdown, no HTML. Keep the
    four headings exactly as written and in that order. At most about 8 items a section, one
-   sentence each. The page lists digests by `date` in its top-bar date picker, newest first.
+   sentence each. The page lists digests by `date` in its top-bar date picker, newest first, and
+shows the title, the summary and each heading with its items.
    If the page can't be written, say so in the message.
 
 7. **Send the message** with SendUserMessage (load it with ToolSearch if hidden): the same four
    parts, short enough to read on a phone (about 15 lines in all), most important line first,
    ending with the page's address so he can open past weeks:
-   https://claude.ai/artifact/GbeQrR9ZWhxRRBf8CymFCA#digest
+   https://claude.ai/artifact/6VRRLYBbC66u7pqTT74sve
    Then end the run's final reply with the same digest, because the phone notification and the
    email are made from that reply. Send it every week in season, even a quiet one. If both seasons
    are over (past mid-February, no finished week since the last digest), say so, so he can turn
