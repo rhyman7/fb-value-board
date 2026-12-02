@@ -33,7 +33,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 60
     steps:
       # start from the newest main, not the commit this run was queued on: a run that waited in
       # the board-commits queue otherwise rebuilds from stale files and its push conflicts (Nov 30, 2026)
@@ -47,7 +47,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Fetch
-        timeout-minutes: 330   # test branch: college fetch with Open-Meteo timing out often (Dec 2, 2026)
+        timeout-minutes: 45   # the college fetch needed ~25 min once Open-Meteo answered; a re-run resumes
         continue-on-error: true
         run: |
           args=""
