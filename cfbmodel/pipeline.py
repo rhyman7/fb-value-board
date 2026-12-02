@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from nflmodel import backtest as NBT, bestbets, derivs, ledger, market, sheet
+from nflmodel import backtest as NBT, bestbets, derivs, fetchguard, ledger, market, sheet
 from nflmodel.pipeline import _clean, haircut_factor
 
 from . import archive, backtest, bets, board, config as C, cfbd, data, designations as DES, espn, extra, model, players, players_data, starters as QBS, teams as T, weather
@@ -129,7 +129,11 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     say("Projecting players ...")
     pboard, pg, pinfo, ptable = None, None, None, None
     try:
-        pg, pinfo = players_data.load_player_games(refresh_current=refresh, verbose=verbose)
+        def load_players():
+            return players_data.load_player_games(refresh_current=refresh, verbose=verbose)
+        # retried; stops the build if this season's box scores have loaded before (nflmodel/fetchguard.py)
+        had_players = (C.CACHE / f"player_games_{data.current_season()}.csv").exists()
+        pg, pinfo = fetchguard.guarded(load_players, "college player data", worked_before=had_players) if refresh else load_players()
         des_all = DES.drop_played(des_all, DES.played_from_box(pg, pinfo, games), verbose=verbose)  # everyone else
         des_out = DES.outs(des_all, abbr)
         ptable = players.build(games, frame, pg, pinfo, des_out, qb_picks)
@@ -154,6 +158,8 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
                                   "starter_right": s["holdout"]["starter_right"]}
         elif prev.get("players") and prev["players"].get("backtest"):
             pboard["backtest"] = prev["players"]["backtest"]
+    except fetchguard.BuildStop:
+        raise
     except Exception as exc:
         import traceback
         traceback.print_exc()

@@ -61,16 +61,25 @@ boards in detail; this file is the rules.
   `game_id` is the ESPN id the CFB dashboard uses). If you change the Matchups view's print
   layout, its row links (`#matchups/<id>`) or the game ids, check the dashboards' packets
   still map every game; their Action logs print the counts.
-- **A failed player download stops the NFL board build (Dec 1, 2026; `pipeline.fetch_player_data`).**
-  A live build (`python run.py`, not `--offline`) tries this season's player box scores and
-  availability up to three times, a minute apart; if all three fail it raises `PlayerDataError`,
-  `run.py` exits non-zero, the **Update board** step fails and nothing is committed, so the last
-  board stays live and the Action shows red. Before this the build carried on: on Dec 1 a passing
-  HTTP 500 published an empty Players table and game numbers without the role inputs (model margins
-  up to 2.7 points off, published projections up to 0.5). Nothing retries the build itself; the next
-  one is whatever starts it next (the daily schedule, a game-day Market lines run, Kickoff, the QB
-  check, or by hand). Not covered: this season's injury and pass-rush downloads, which still fall
-  back with a "no ... data" line, and the college board's pipeline.
+- **A failed download stops a football board build (Dec 1, 2026; `nflmodel/fetchguard.py`).** Ryan's
+  rule: a stale but correct board beats a fresh one built without an input. On Dec 1 a passing HTTP
+  500 on the NFL player box scores let a build publish an empty Players table and game numbers
+  without the role inputs (model margins up to 2.7 points off, published projections up to 0.5).
+  Now, on a live build, each guarded source is tried three times a minute apart
+  (`fetchguard.guarded`); if all three fail **and the source has loaded before this season** (its
+  saved copy for the current season is in the cache), `BuildStop` is raised, `run.py` / `run_cfb.py`
+  exit non-zero, the build step fails and nothing is committed: the last board stays live and the
+  Action shows red. A source that has never loaded this season (before the first games) still
+  falls back as it always did, so a new season's first builds are not stopped. Offline runs are
+  unchanged. Guarded: **NFL** player box scores and availability (`pipeline.fetch_player_data`),
+  injuries and snap counts, pass rush (`injuries.py`); **college** this season's game data
+  (`cfbmodel/data.load_all`) and player box scores (`cfbmodel/pipeline.py`). Not guarded: steps
+  that are display-only or logged-only (floors, typical numbers, shadow tests, logs), which still
+  skip with a line. Nothing retries the whole build after a stop; the next one is whatever starts
+  it next (the daily schedule, a game-day Market lines run, Kickoff, the QB check, or by hand).
+  In 60 NFL and 35 college builds before this (logs to Dec 1) none of these sources failed except
+  in the Dec 1 incident, so a stop should be rare. A new guarded source goes through
+  `fetchguard.guarded` with `worked_before` set from its own saved copy.
 - **What commits straight to `main`** (automated, not hand edits): the **Update board** and
   **Update college board** Actions (`.github/workflows/update.yml`, `update-cfb.yml`), which
   rebuild `docs/` and the committed files under `data/` (for the NFL board including the

@@ -20,4 +20,7 @@ if __name__ == "__main__":
     ap.add_argument("--no-refresh", action="store_true", help="use cached data only")
     ap.add_argument("--offline", action="store_true", help="skip ESPN lines and wind forecasts")
     a = ap.parse_args()
-    pipeline.run(refresh=not a.no_refresh, with_backtest=not a.no_backtest, live=not a.offline)
+    try:
+        pipeline.run(refresh=not a.no_refresh, with_backtest=not a.no_backtest, live=not a.offline)
+    except pipeline.fetchguard.BuildStop as exc:      # the Action stops here, commits nothing: the last board stays up
+        raise SystemExit(f"Build stopped: {exc}. The college board was not rebuilt; the last one stays live.")

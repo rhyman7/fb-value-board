@@ -33,3 +33,59 @@ def test_the_build_stops_when_every_try_fails():
     with pytest.raises(P.PlayerDataError) as err:
         P.fetch_player_data(load, tries=3, wait=1, sleep=waits.append, say=lambda *_: None)
     assert waits == [1, 1] and "after 3 tries" in str(err.value) and "HTTP Error 500" in str(err.value)
+
+
+# ---- the shared guard (nflmodel/fetchguard.py) and where it is wired in ------------------------------
+
+def test_a_source_that_never_loaded_this_season_does_not_stop_the_build():
+    from nflmodel import fetchguard as G
+    waits = []
+
+    def load():
+        raise FileNotFoundError("HTTP Error 404: Not Found")
+
+    with pytest.raises(FileNotFoundError):                    # the caller carries on without it, as before
+        G.guarded(load, "injury data", worked_before=False, wait=0, sleep=waits.append, say=lambda *_: None)
+    assert len(waits) == 2                                    # still tried three times
+    with pytest.raises(G.BuildStop):
+        G.guarded(load, "injury data", worked_before=True, wait=0, sleep=waits.append, say=lambda *_: None)
+
+
+def test_college_game_data_stops_the_build_only_when_the_season_loaded_before(tmp_path, monkeypatch):
+    import pandas as pd
+
+    from cfbmodel import config as CC, data as D
+    from nflmodel import fetchguard as G
+    monkeypatch.setattr(G, "WAIT", 0)
+    monkeypatch.setattr(CC, "CACHE", tmp_path)
+    monkeypatch.setattr(CC, "FIRST_SEASON", 2026)
+
+    def broken(season, refresh=False, verbose=True):
+        raise OSError("HTTP Error 500: Internal Server Error")
+    monkeypatch.setattr(D, "load_season", broken)
+    with pytest.raises(ValueError):                           # never loaded: skipped as before (nothing to join)
+        D.load_all(refresh=True, verbose=False, last_season=2026)
+    for k in ("games", "team_games", "qb_games", "play_extra", "drive_raw"):
+        pd.DataFrame({"x": [1]}).to_csv(tmp_path / f"{k}_2026.csv", index=False)
+    with pytest.raises(G.BuildStop) as err:                   # loaded before this season: stop
+        D.load_all(refresh=True, verbose=False, last_season=2026)
+    assert "college game data" in str(err.value)
+
+
+def test_nfl_injury_data_stops_the_build_only_when_the_season_file_exists(tmp_path, monkeypatch):
+    import pandas as pd
+
+    from nflmodel import config as NC, fetchguard as G, injuries as I
+    monkeypatch.setattr(G, "WAIT", 0)
+    monkeypatch.setattr(NC, "CACHE", tmp_path)
+    monkeypatch.setattr(I, "FIRST", 2026)
+    monkeypatch.setattr(I, "current_season", lambda: 2026)
+
+    def broken(*a, **k):
+        raise OSError("HTTP Error 500: Internal Server Error")
+    monkeypatch.setattr(I, "_season", broken)
+    assert I.load_injuries(pd.DataFrame(), refresh_current=True, verbose=False).empty      # never loaded: carries on
+    pd.DataFrame({"game_id": ["g"]}).to_csv(tmp_path / "injury_groups_2026.csv", index=False)
+    with pytest.raises(G.BuildStop):
+        I.load_injuries(pd.DataFrame(), refresh_current=True, verbose=False)
+    assert len(I.load_injuries(pd.DataFrame(), refresh_current=False, verbose=False)) == 1  # offline: the saved copy
