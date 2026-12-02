@@ -18,7 +18,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import config as C, odds as O, propdist as D, proplog as PLOG, propshade
+from . import config as C, odds as O, propdist as D, proplog as PLOG, propshade, windtag
 from .propmarket import LADDER_GAP
 
 OUT = C.DOCS / "props"
@@ -260,6 +260,8 @@ def _rec(r) -> dict:
         "lg": _num(r.get("ladder_gap")), "tb": r.get("tag_book") if isinstance(r.get("tag_book"), str) and r.get("tag_book") else None,
         "take": r.get("take") if isinstance(r.get("take"), str) and r.get("take") else None,
         "y": _num(r.get("actual"), 1), "res": r.get("result") if isinstance(r.get("result"), str) else None,
+        # the tracked wind-under tag (windtag.py, Dec 2, 2026): game-day forecast mph, main lines only
+        **({"wu": _num(r.get("wu"), 1)} if r.get("wu") is not None and not pd.isna(r.get("wu")) and not str(r["market"]).endswith("_alternate") else {}),
     }
 
 
@@ -267,6 +269,15 @@ def build(out_dir=OUT) -> dict:
     log, res = PLOG.read_log(), PLOG.read_results()
     out_dir.mkdir(parents=True, exist_ok=True)
     rec = records(log, res)
+    wind = {}
+    try:   # the tracked wind-under tag; a failure never stops the props board
+        wlog = windtag.update(rec)
+        wt = windtag.tags(wlog)
+        if len(rec):
+            rec["wu"] = [wt.get((g, str(p), s)) for g, p, s in zip(rec["game_id"], rec["player_id"], rec["stat"])]
+        wind = windtag.record(windtag.grade(wlog, log, res))
+    except Exception as exc:   # noqa: BLE001
+        print(f"  wind tag skipped: {exc}")
     weeks = []
     if len(rec):
         for (season, week), x in rec.groupby(["season", "week"]):
@@ -275,7 +286,7 @@ def build(out_dir=OUT) -> dict:
                     "props": [_rec(r) for r in x.sort_values(["game_id", "player", "stat", "market", "line"]).to_dict("records")]}
             _dump(out_dir / f, body)
             weeks.append({"file": f, "season": int(season), "week": int(week), **{k: v for k, v in body["summary"].items() if not k.startswith("calibration")}})
-    ix = {"updated": PLOG._now(), "flags_on": _flags_on(), "weeks": weeks,
+    ix = {"updated": PLOG._now(), "flags_on": _flags_on(), "weeks": weeks, "wind_tag": wind,
           "season": summary(rec) if len(rec) else {"props": 0}}
     _dump(out_dir / "index.json", ix)
     return ix

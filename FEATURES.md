@@ -135,7 +135,8 @@ in the Project docs `claude/plan-wind-prop-unders-test-2026-12-01.md` and
 The books price the under at 50% in wind and calm alike; windy QB finals ran 10-21 yards under the line.
 Cautions: small samples (79 QB holdout bets, 1.17 SE); at the pricing snapshot with the 1-day-ahead
 forecast receiving yards were −1.1% and only 15-19 mph held up; receiving showed no edge on recorded wind.
-A "wind under" prop tag is proposed to Ryan; nothing is built until he says so.
+Ryan chose (Dec 2) a tracked tag on the NFL Props section, not a bet: PROPS.md "The wind-under tag"
+(`nflmodel/windtag.py`), read once after the 2027 season.
 
 ### Wind direction and gusts (tested Oct 29, 2026: nothing kept)
 

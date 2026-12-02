@@ -1264,6 +1264,17 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
     `flags_on` is false and nothing is flagged. Display only: it never feeds the model, the bets,
     the Bet sheet or the Parlays page.
   Never edit past weeks by hand; the files are rebuilt from the logs.
+- **The wind-under tag on the NFL Props section** (Dec 2, 2026, Ryan's call; tracked, not a bet; PROPS.md
+  "The wind-under tag"; `nflmodel/windtag.py`): main-line QB passing yards and WR/TE receiving yards in games
+  `docs/data.json` lists as outdoors or open, once the latest wind forecast logged on game day
+  (`data/wind_log.csv`, fetched on the kickoff's Eastern date, before kickoff) is 10-19 mph
+  (`slate.WIND_LO/HI`). `propboard.build` logs each newly tagged prop once in
+  `data/props/wind_tag_log.csv` (append-only; the mph it was tagged at stays), adds `wu` to its row in the
+  week file and the record per piece to `index.json` (`wind_tag`). The page shows a light-blue tag, a line
+  above the table, a "Wind unders (tracked)" choice in the Stat filter and the record box. It never feeds
+  stakes, the Bet sheet, Parlays, the model or the college board (college rows carry no `wu`, so the
+  shared code shows nothing there). A failure is printed and never stops the props board. Read once,
+  after the 2027 season, under the rule in `windtag.py`; don't change the band or the stats before then.
 - **NFL Friday weight for current-line games** (Nov 19, 2026, provisional, Ryan's call on a trade-off;
   FEATURES.md "Bet-time information"; Project docs `claude/bettime-information-results-2026-11-19.md`,
   `claude/plan-nfl-friday-weight-2026-11-19.md`, `claude/nfl-friday-weight-test-results-2026-11-19.md`):

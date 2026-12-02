@@ -1061,3 +1061,21 @@ main-line unders where the board's over chance is below 35%, passing yards and q
 left out, at the first pricing, graded on results at the under's best posted price. Nothing is
 flagged or staked. Weeks 8-9 so far: 51-72 (−25%) and 5-2 (+22%); judged after the 2026 season
 by return and closing line value above zero.
+
+## The wind-under tag (Dec 2, 2026, Ryan's call): tracked, not a bet
+
+From the pre-set wind test (FEATURES.md "Wind and yardage props"; Project docs
+`claude/wind-prop-unders-results-2026-12-01.md`, `claude/plan-wind-under-prop-tag-2026-12-02.md`): both pieces
+passed 4 of 4, but on small samples and weaker with the earlier forecast and price, so the NFL Props section
+tags the props and keeps a record instead of staking them (`nflmodel/windtag.py`, CONVENTIONS.md).
+
+- **Tagged:** main-line QB passing yards and WR/TE receiving yards, outdoor or open roof, latest game-day
+  forecast 10-19 mph. Logged once in `data/props/wind_tag_log.csv` with the mph.
+- **Graded:** under at the better of DraftKings / FanDuel's main line (highest line, then best price), flat $1,
+  at the close snapshot where the prop log has one, else the last snapshot it stored (`graded_at`). In 2026
+  most games have no close rows in the log (week 12: 3 of 16 games), so most grades are at the pricing
+  snapshot, about three days before kickoff.
+- **Reading rule (fixed Dec 2, 2026):** read once, after the 2027 season. A piece whose return is above 0 by at
+  least 1 standard error (clustered by game) is proposed for a small stake, with a plan first; a piece below 0
+  comes off the page; anything else stays a tag for another season. Not read before then.
+
