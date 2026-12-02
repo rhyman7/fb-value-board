@@ -3,7 +3,7 @@
     python run_props.py flag      # open and pricing snapshots (bets are decided at pricing,
                                   # kickoff PROPS_OPEN_DAYS away or less), every side logged
     python run_props.py close     # closing prices, every game starting within PROPS_CLOSE_MINUTES
-                                  # (90; the first run inside the window takes the snapshot)
+                                  # (240; the first run inside the window takes the snapshot)
     python run_props.py grade     # grade finished games, closing line value, weekly summary
     python run_props.py all       # grade, then flag, then close (the daily Actions run)
     python run_props.py backfill --season 2025 --max-credits 17500 --markets player_pass_yds,...
@@ -31,7 +31,7 @@ from nflmodel import config as C, oddsapi, propboard, propmarket as PM, proplog 
 from nflmodel.props import PropModel
 
 OPEN_DAYS = float(os.environ.get("PROPS_OPEN_DAYS", "3"))         # price a game this many days out, or nearer
-CLOSE_MIN = float(os.environ.get("PROPS_CLOSE_MINUTES", "90"))    # closing snapshot within this many minutes of kickoff
+CLOSE_MIN = float(os.environ.get("PROPS_CLOSE_MINUTES", "240"))   # closing snapshot within this many minutes of kickoff (4 h since Dec 2, 2026: GitHub skips most of the every-10-minute runs)
 
 
 class Fixture:
@@ -184,6 +184,7 @@ def cmd_close(client, log_it=True, now=None):
         mins = (_when(ev["commence_time"]) - now).total_seconds() / 60
         if ev["id"] in done or not (0 < mins <= CLOSE_MIN):
             continue
+        print(f"  close for {ev['away_team']} at {ev['home_team']}: {mins:.0f} minutes before kickoff")
         try:
             _snap(client, ev, "close", mk, players, games, model, margin, season, week, log_it)
         except oddsapi.BudgetError as e:
