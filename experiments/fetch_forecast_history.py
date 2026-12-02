@@ -24,6 +24,13 @@ kickoff hour (the board's own definition, nflmodel/weather.py), `wind_d0` from t
 Forecast API and `wind_d1..d3` from the Previous Runs API, for experiments/wind_forecast_backtest.py
 (Project doc claude/plan-wind-under-forecast-backtest-2026-12-01.md). Same calls, same pacing,
 same resume rule; the rain file is untouched.
+
+    python experiments/fetch_forecast_history.py --wind --cfb  # the same for college games
+
+`--cfb` (Dec 1, 2026) writes data/cfb/cache/forecast_wind_history.csv for played college games with a
+closing total, not in a dome, 2022 on, at the venue coordinates in the college games file (kickoff hour in
+America/New_York), for experiments/cfb_wind_forecast_backtest.py (Project doc
+claude/plan-cfb-wind-under-forecast-backtest-2026-12-01.md).
 """
 from __future__ import annotations
 
@@ -155,12 +162,38 @@ def run(games, path=CACHE, now=fetch_now, lead=fetch_lead, limit=None, pause=PAU
     return pd.read_csv(path) if path.exists() else pd.DataFrame(columns=cols)
 
 
+CFB_WIND_CACHE = Path(__file__).resolve().parent.parent / "data" / "cfb" / "cache" / "forecast_wind_history.csv"
+
+
+def cfb_wanted(games: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Played college games (with a closing total) not in a dome, since FIRST, at the venue's coordinates.
+    Kickoff (UTC) is turned into the America/New_York hour, the time zone the archive calls ask for.
+    `home_team` holds the venue name so the cache rows read like the NFL file's."""
+    if games is None:
+        import glob
+        root = Path(__file__).resolve().parent.parent / "data" / "cfb" / "cache"
+        games = pd.concat([pd.read_csv(p) for p in sorted(glob.glob(str(root / "games_*.csv")))], ignore_index=True)
+    g = games[(games.season >= FIRST) & games.home_score.notna() & games.total_line.notna() & (games.dome == 0)
+              & games.lat.notna() & games.lon.notna() & games.kickoff.notna()].copy()
+    ko = pd.to_datetime(g.kickoff, utc=True).dt.tz_convert("America/New_York")
+    g["gameday"], g["hour"] = ko.dt.strftime("%Y-%m-%d"), ko.dt.hour
+    g["lat"], g["lon"] = g.lat.round(4), g.lon.round(4)
+    g["home_team"] = g.venue.fillna(g.home_team)
+    return g
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--wind", action="store_true", help="fetch the kickoff-hour wind forecast instead of rain and snow")
+    ap.add_argument("--cfb", action="store_true", help="with --wind: college games instead of NFL (Dec 1, 2026)")
     a = ap.parse_args(argv)
-    if a.wind:
+    if a.cfb:
+        global wanted
+        wanted = lambda games: games   # noqa: E731  (cfb_wanted already filtered)
+        run(cfb_wanted(), path=CFB_WIND_CACHE, now=fetch_wind_now, lead=fetch_wind_lead, limit=a.limit,
+            rows=wind_rows_for, cols=WIND_COLS)
+    elif a.wind:
         run(data.load_games(refresh=False), path=WIND_CACHE, now=fetch_wind_now, lead=fetch_wind_lead, limit=a.limit,
             rows=wind_rows_for, cols=WIND_COLS)
     else:
