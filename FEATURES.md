@@ -3683,3 +3683,24 @@ the unseen check and the January recheck judges it on the full 2026 season. Most
 at game-day (absences known); at bet-time it is smaller (carries 1.7 SE, rushing yards 1.3 SE), and the
 live board decides absences from the injury report like bet-time: to be looked at before applying.
 College pieces (CFB_FEATURES.md): not kept.
+
+## A skewed curve for totals, for the alternate totals (Dec 3, 2026): not kept
+
+From the outside review (the totals curve low on overs well below the closing total). Plan and amendments before any
+scoring: Project docs `claude/plan-football-alternate-totals-skew-test-2026-12-03.md` (+ amendments); results
+`claude/football-alternate-totals-skew-results-2026-12-03.md`. Script `experiments/alt_totals_skew_test.py`, output
+`experiments/out/alt_totals_skew_test.json`. Each curve fitted walk-forward on the seasons before, centred so the
+closing total is a coin flip, scored at ten offsets from -17.5 to +17.5.
+
+| League (tuning seasons) | A: skew-normal | B: log scale |
+|---|---|---|
+| NFL (2015-19, 1,335 games) | worse on all five measures (Brier +0.00012 ± 0.00011) | worse on all five (Brier +0.00074 ± 0.00032) |
+| College (2018-20, 1,978 games) | worse on all five (Brier +0.00014 ± 0.00009) | worse on four of five (Brier +0.00064 ± 0.00030) |
+
+Neither version beat the board's curve on tuning in either league, so the holdout was not read for them and nothing is
+kept. The fitted skew is real (about 1.5), but a skewed base lifts the chance of the over at both ends, and the high
+end was already right: at +17.5 the NFL curve said 9.3% and 9.8% happened; the skew-normal says 10.7% and the log
+scale 14.3%. The review's gap is a recent NFL pattern, not a shape the earlier seasons show: on 2015-19 the board's
+curve was within half a point at -17.5 and -14; on 2020-25 overs cleared 93.7% and 88.8% there against 91.8% and
+86.6%. College shows no such gap in either period. A plain normal curve with its width fitted the same way as A and B
+(a reference) is indistinguishable from the board's.

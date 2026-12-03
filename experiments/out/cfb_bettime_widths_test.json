@@ -1,0 +1,575 @@
+{
+ "plan": "claude/plan-cfb-bet-time-prop-widths-test-2026-12-03.md",
+ "tuning": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "holdout": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "pieces": {
+  "pass_yds QB": {
+   "tuning": {
+    "n": 5811,
+    "shut_out_rate": 0.0,
+    "reach_line": 0.5312,
+    "current": {
+     "brier": 0.25,
+     "says": 0.5,
+     "pinball": 47.9019
+    },
+    "A": {
+     "brier_diff": 3.5994221925966266e-05,
+     "brier_se": 2.1474264116156742e-05,
+     "says": 0.4999,
+     "pinball_diff": -0.0023208405117921055,
+     "pinball_se": 0.003038789118162945
+    },
+    "B": {
+     "brier_diff": 3.5994221925966266e-05,
+     "brier_se": 2.1474264116156742e-05,
+     "says": 0.4999,
+     "pinball_diff": -0.0023208405117921055,
+     "pinball_se": 0.003038789118162945
+    }
+   },
+   "versions": {
+    "A": {
+     "tuning_better": {
+      "brier": false,
+      "pinball": true
+     },
+     "to_holdout": false,
+     "passes": false
+    },
+    "B": {
+     "tuning_better": {
+      "brier": false,
+      "pinball": true
+     },
+     "to_holdout": false,
+     "passes": false
+    }
+   },
+   "kept": null
+  },
+  "pass_td QB": {
+   "tuning": {
+    "n": 5843,
+    "shut_out_rate": 0.0,
+    "reach_line": 0.4576,
+    "current": {
+     "brier": 0.24279,
+     "says": 0.4483,
+     "pinball": 0.6954
+    },
+    "A": {
+     "brier_diff": 0.0,
+     "brier_se": 0.0,
+     "says": 0.4483,
+     "pinball_diff": 0.0,
+     "pinball_se": 0.0
+    },
+    "B": {
+     "brier_diff": 0.0,
+     "brier_se": 0.0,
+     "says": 0.4483,
+     "pinball_diff": 0.0,
+     "pinball_se": 0.0
+    }
+   },
+   "versions": {
+    "A": {
+     "tuning_better": {
+      "brier": false,
+      "pinball": false
+     },
+     "to_holdout": false,
+     "passes": false
+    },
+    "B": {
+     "tuning_better": {
+      "brier": false,
+      "pinball": false
+     },
+     "to_holdout": false,
+     "passes": false
+    }
+   },
+   "kept": null
+  },
+  "rush_yds RB": {
+   "tuning": {
+    "n": 19101,
+    "shut_out_rate": 0.0476,
+    "reach_line": 0.4787,
+    "current": {
+     "brier": 0.24984,
+     "says": 0.4995,
+     "pinball": 19.668
+    },
+    "A": {
+     "brier_diff": 0.00021742588138388017,
+     "brier_se": 0.00011286916291859385,
+     "says": 0.5042,
+     "pinball_diff": -0.2085797365950417,
+     "pinball_se": 0.012521443290428286
+    },
+    "B": {
+     "brier_diff": 0.00021264520355414806,
+     "brier_se": 0.00017217570582572434,
+     "says": 0.4945,
+     "pinball_diff": -0.2223508776487119,
+     "pinball_se": 0.014462897664559781
+    }
+   },
+   "versions": {
+    "A": {
+     "tuning_better": {
+      "brier": false,
+      "pinball": true
+     },
+     "to_holdout": false,
+     "passes": false
+    },
+    "B": {
+     "tuning_better": {
+      "brier": false,
+      "pinball": true
+     },
+     "to_holdout": false,
+     "passes": false
+    }
+   },
+   "kept": null
+  },
+  "rec_yds WR": {
+   "tuning": {
+    "n": 28121,
+    "shut_out_rate": 0.1648,
+    "reach_line": 0.4307,
+    "current": {
+     "brier": 0.25009,
+     "says": 0.4997,
+     "pinball": 18.1827
+    },
+    "A": {
+     "brier_diff": -0.003642635530284685,
+     "brier_se": 0.0002818265967364803,
+     "says": 0.4911,
+     "pinball_diff": -0.04201176423660309,
+     "pinball_se": 0.008186632723817764
+    },
+    "B": {
+     "brier_diff": -0.008186556493909007,
+     "brier_se": 0.000506274289832973,
+     "says": 0.437,
+     "pinball_diff": -0.4891065933089367,
+     "pinball_se": 0.023439403040299702
+    }
+   },
+   "versions": {
+    "A": {
+     "tuning_better": {
+      "brier": true,
+      "pinball": true
+     },
+     "to_holdout": true,
+     "holdout_better_by_1se": {
+      "brier": true,
+      "pinball": true
+     },
+     "lines_2024_better_by_1se": false,
+     "lines_2025_better": false,
+     "measures_better": 4,
+     "passes": false
+    },
+    "B": {
+     "tuning_better": {
+      "brier": true,
+      "pinball": true
+     },
+     "to_holdout": true,
+     "holdout_better_by_1se": {
+      "brier": true,
+      "pinball": true
+     },
+     "lines_2024_better_by_1se": false,
+     "lines_2025_better": false,
+     "measures_better": 4,
+     "passes": false
+    }
+   },
+   "holdout": {
+    "n": 23661,
+    "shut_out_rate": 0.1621,
+    "reach_line": 0.4345,
+    "current": {
+     "brier": 0.25009,
+     "says": 0.4997,
+     "pinball": 17.6639
+    },
+    "A": {
+     "brier_diff": -0.003986127884043168,
+     "brier_se": 0.00030164821655443195,
+     "says": 0.4862,
+     "pinball_diff": -0.0307619657553498,
+     "pinball_se": 0.008715370565536657
+    },
+    "B": {
+     "brier_diff": -0.007529161896270024,
+     "brier_se": 0.0005923203099151659,
+     "says": 0.431,
+     "pinball_diff": -0.42238064057201824,
+     "pinball_se": 0.025113250169785172
+    }
+   },
+   "lines": {
+    "2024": {
+     "props": 1295,
+     "games": 390,
+     "current": 0.25493,
+     "books": 0.25001,
+     "shut_outs_with_a_line": 62,
+     "A": {
+      "brier_diff": -0.0004709608765314535,
+      "brier_se": 0.0006061514867331289
+     },
+     "B": {
+      "brier_diff": -0.0002864816499831996,
+      "brier_se": 0.0013275921907889992
+     }
+    },
+    "2025": {
+     "props": 1452,
+     "games": 387,
+     "current": 0.25483,
+     "books": 0.24995,
+     "shut_outs_with_a_line": 64,
+     "A": {
+      "brier_diff": 0.001017612845852557,
+      "brier_se": 0.0005132089569983084
+     },
+     "B": {
+      "brier_diff": 0.00249562602472564,
+      "brier_se": 0.001297635735079753
+     }
+    }
+   },
+   "kept": null
+  },
+  "rec_yds TE": {
+   "tuning": {
+    "n": 8043,
+    "shut_out_rate": 0.3189,
+    "reach_line": 0.3801,
+    "current": {
+     "brier": 0.25,
+     "says": 0.5,
+     "pinball": 11.9061
+    },
+    "A": {
+     "brier_diff": -0.010909011097258075,
+     "brier_se": 0.0006222735575745477,
+     "says": 0.468,
+     "pinball_diff": -0.03560305631083202,
+     "pinball_se": 0.0077277387741266634
+    },
+    "B": {
+     "brier_diff": -0.0204656807795832,
+     "brier_se": 0.00153552067990581,
+     "says": 0.3767,
+     "pinball_diff": -0.8654535776484955,
+     "pinball_se": 0.047344347265650476
+    }
+   },
+   "versions": {
+    "A": {
+     "tuning_better": {
+      "brier": true,
+      "pinball": true
+     },
+     "to_holdout": true,
+     "holdout_better_by_1se": {
+      "brier": true,
+      "pinball": true
+     },
+     "lines_2024_better_by_1se": false,
+     "lines_2025_better": true,
+     "measures_better": 5,
+     "passes": false
+    },
+    "B": {
+     "tuning_better": {
+      "brier": true,
+      "pinball": true
+     },
+     "to_holdout": true,
+     "holdout_better_by_1se": {
+      "brier": true,
+      "pinball": true
+     },
+     "lines_2024_better_by_1se": false,
+     "lines_2025_better": true,
+     "measures_better": 5,
+     "passes": false
+    }
+   },
+   "holdout": {
+    "n": 8157,
+    "shut_out_rate": 0.2817,
+    "reach_line": 0.3945,
+    "current": {
+     "brier": 0.25001,
+     "says": 0.5,
+     "pinball": 11.5589
+    },
+    "A": {
+     "brier_diff": -0.010013224229523028,
+     "brier_se": 0.0006202310499413159,
+     "says": 0.4716,
+     "pinball_diff": -0.04591560394293894,
+     "pinball_se": 0.00707828808491703
+    },
+    "B": {
+     "brier_diff": -0.01611276794969788,
+     "brier_se": 0.0014809150853950831,
+     "says": 0.3832,
+     "pinball_diff": -0.740000077875539,
+     "pinball_se": 0.04369758576077911
+    }
+   },
+   "lines": {
+    "2024": {
+     "props": 253,
+     "games": 203,
+     "current": 0.24111,
+     "books": 0.25025,
+     "shut_outs_with_a_line": 19,
+     "A": {
+      "brier_diff": 0.0004173217705960124,
+      "brier_se": 0.0012018934382248129
+     },
+     "B": {
+      "brier_diff": -0.001364389443456628,
+      "brier_se": 0.0034445394428385292
+     }
+    },
+    "2025": {
+     "props": 288,
+     "games": 211,
+     "current": 0.25038,
+     "books": 0.25,
+     "shut_outs_with_a_line": 23,
+     "A": {
+      "brier_diff": -0.0023202357242658894,
+      "brier_se": 0.0010559259824412378
+     },
+     "B": {
+      "brier_diff": -0.0022014822455075854,
+      "brier_se": 0.003497821220928276
+     }
+    }
+   },
+   "kept": null
+  },
+  "rec_yds RB": {
+   "tuning": {
+    "n": 6585,
+    "shut_out_rate": 0.0258,
+    "reach_line": 0.5207,
+    "current": {
+     "brier": 0.2499,
+     "says": 0.4983,
+     "pinball": 9.4434
+    },
+    "A": {
+     "brier_diff": -0.0002775801960607972,
+     "brier_se": 0.0004128673107896499,
+     "says": 0.5253,
+     "pinball_diff": -0.010733662528912563,
+     "pinball_se": 0.005871719887067972
+    },
+    "B": {
+     "brier_diff": -0.0003053226801952948,
+     "brier_se": 0.0003383936189309319,
+     "says": 0.5178,
+     "pinball_diff": -0.020393240596826477,
+     "pinball_se": 0.006696449878344439
+    }
+   },
+   "versions": {
+    "A": {
+     "tuning_better": {
+      "brier": true,
+      "pinball": true
+     },
+     "to_holdout": true,
+     "holdout_better_by_1se": {
+      "brier": true,
+      "pinball": true
+     },
+     "lines_2024_better_by_1se": true,
+     "lines_2025_better": true,
+     "measures_better": 6,
+     "passes": true
+    },
+    "B": {
+     "tuning_better": {
+      "brier": true,
+      "pinball": true
+     },
+     "to_holdout": true,
+     "holdout_better_by_1se": {
+      "brier": true,
+      "pinball": true
+     },
+     "lines_2024_better_by_1se": true,
+     "lines_2025_better": false,
+     "measures_better": 5,
+     "passes": false
+    }
+   },
+   "holdout": {
+    "n": 5604,
+    "shut_out_rate": 0.0177,
+    "reach_line": 0.5262,
+    "current": {
+     "brier": 0.2499,
+     "says": 0.4991,
+     "pinball": 9.1222
+    },
+    "A": {
+     "brier_diff": -0.0011072328535392702,
+     "brier_se": 0.00035873167805653967,
+     "says": 0.5243,
+     "pinball_diff": -0.01890530801064442,
+     "pinball_se": 0.004730703380246286
+    },
+    "B": {
+     "brier_diff": -0.0009605636813619791,
+     "brier_se": 0.00027788343114414153,
+     "says": 0.5174,
+     "pinball_diff": -0.031659813774584065,
+     "pinball_se": 0.005848816942173511
+    }
+   },
+   "lines": {
+    "2024": {
+     "props": 169,
+     "games": 135,
+     "current": 0.2327,
+     "books": 0.25017,
+     "shut_outs_with_a_line": 0,
+     "A": {
+      "brier_diff": -0.0015322648377850982,
+      "brier_se": 0.0012098861517615828
+     },
+     "B": {
+      "brier_diff": -0.001135755614012388,
+      "brier_se": 0.000938973817629721
+     }
+    },
+    "2025": {
+     "props": 131,
+     "games": 110,
+     "current": 0.25527,
+     "books": 0.24977,
+     "shut_outs_with_a_line": 0,
+     "A": {
+      "brier_diff": -0.00040013208808675646,
+      "brier_se": 0.0011371570428751557
+     },
+     "B": {
+      "brier_diff": 0.0005945946062467164,
+      "brier_se": 0.0008794940357356428
+     }
+    }
+   },
+   "kept": "A"
+  }
+ },
+ "accounting": {
+  "rows_by_season": {
+   "2017": {
+    "expected_took_field": 14473,
+    "of_those_recorded_nothing": 1965,
+    "took_field_not_expected": 4099
+   },
+   "2018": {
+    "expected_took_field": 14550,
+    "of_those_recorded_nothing": 1942,
+    "took_field_not_expected": 4097
+   },
+   "2019": {
+    "expected_took_field": 14368,
+    "of_those_recorded_nothing": 1953,
+    "took_field_not_expected": 4144
+   },
+   "2020": {
+    "expected_took_field": 9649,
+    "of_those_recorded_nothing": 1236,
+    "took_field_not_expected": 2950
+   },
+   "2021": {
+    "expected_took_field": 14280,
+    "of_those_recorded_nothing": 1981,
+    "took_field_not_expected": 4206
+   },
+   "2022": {
+    "expected_took_field": 14236,
+    "of_those_recorded_nothing": 1882,
+    "took_field_not_expected": 4223
+   },
+   "2023": {
+    "expected_took_field": 14543,
+    "of_those_recorded_nothing": 2015,
+    "took_field_not_expected": 4353
+   },
+   "2024": {
+    "expected_took_field": 14767,
+    "of_those_recorded_nothing": 2016,
+    "took_field_not_expected": 4307
+   },
+   "2025": {
+    "expected_took_field": 15090,
+    "of_those_recorded_nothing": 2025,
+    "took_field_not_expected": 4480
+   }
+  },
+  "refit": {
+   "A": [
+    "pass_yds QB",
+    "pass_td QB",
+    "rush_yds RB",
+    "rec_yds WR",
+    "rec_yds TE",
+    "rec_yds RB"
+   ],
+   "B": [
+    "pass_yds QB",
+    "pass_td QB",
+    "rush_yds RB",
+    "rec_yds WR",
+    "rec_yds TE",
+    "rec_yds RB"
+   ]
+  },
+  "lines": {
+   "2024": {
+    "posted_main_props": 16820,
+    "two_sided_player_stat_lines": 4329
+   },
+   "2025": {
+    "posted_main_props": 13763,
+    "two_sided_player_stat_lines": 4491
+   }
+  }
+ }
+}

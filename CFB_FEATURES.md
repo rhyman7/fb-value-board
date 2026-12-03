@@ -665,3 +665,30 @@ board on every tuning measure, so neither holdout was read:
 - Catches (rec_share): A, B (0.70), C all worse on bet-time receptions and receiving yards (under 2 SE).
 College game-day "active" is who appeared; before 2026 there is almost no pre-game absence information.
 Nothing on the boards changed.
+
+## College prop widths fitted at bet time (Dec 3, 2026): one piece kept provisionally, nothing applied
+
+From the outside review. Plan and amendments before any scoring: Project docs
+`claude/plan-cfb-bet-time-prop-widths-test-2026-12-03.md` (+ amendments); results
+`claude/cfb-bet-time-prop-widths-results-2026-12-03.md` and its addendum. Script
+`experiments/cfb_bettime_widths_test.py` (needs `PFF_DATA_DIR`; writes scores only), output
+`experiments/out/cfb_bettime_widths_test.json`, `..._live_2026.json`, `..._floor_rungs.json`.
+
+Today's widths were fitted on the game-day table. A: refitted on bet-time rows 2017-21 with shut-outs. B: refitted
+without them plus a separate chance of recording nothing. Six measures a piece (Brier at Typical and the 20/80 range
+on 2017-21 and 2022-25; Brier at the 2024 and 2025 DK/FD lines), bet-time projections, expected players who took the field.
+
+| Piece | Result |
+|---|---|
+| Passing yards, RB rushing yards | Not kept: no better at Typical on tuning |
+| Passing TDs | Not tested in effect: priced by their own correction, which was not refitted |
+| WR receiving yards | Trade-off, 4 of 6 (A and B): Typical -0.0040 / -0.0075 (13 SE); 2024 lines flat; 2025 lines worse (+0.0010 ± 0.0005, +0.0025 ± 0.0013) |
+| TE receiving yards | Trade-off, 5 of 6 (A and B): Typical -0.0100 / -0.0161; 2025 lines better; 2024 lines not better by 1 SE |
+| RB receiving yards | **A kept by the rule, provisional (6 of 6)**: Typical -0.0011 ± 0.0004, range -0.019 ± 0.005, 2024 lines -0.0015 ± 0.0012 (169 props), 2025 -0.0004 ± 0.0011 (131). Reported: 2026 live +0.0011 ± 0.0014 (104 props); 2025 floor rungs -0.0052 ± 0.0019 (279) |
+
+Not applied: waiting on Ryan. Same reading as the Nov 18 shut-out test for receivers: large gains against the player's
+own Typical line, none at posted lines, so it is a Players-page question more than a pricing one.
+
+## A skewed curve for totals (Dec 3, 2026): not kept (college half; full entry in FEATURES.md)
+
+College tuning 2018-20: both versions worse than the board's curve; nothing kept. See FEATURES.md, same heading.

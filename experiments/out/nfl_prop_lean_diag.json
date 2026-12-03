@@ -1,0 +1,1105 @@
+{
+ "plan": "claude/plan-nfl-prop-under-lean-diagnosis-2026-12-03.md",
+ "accounting": {
+  "rows_logged": 61655,
+  "two_sided_main_rows": 15796,
+  "over_rows_with_model_chance": 7898,
+  "not_graded_yet": 4366,
+  "void": 84,
+  "graded_win_or_loss": 3448,
+  "first_log_per_prop": 2634,
+  "matched_to_bet_time_table": 2634,
+  "scored_from_both_tables": 2634,
+  "backfill": [
+   {
+    "season": 2023,
+    "posted_main_props": 13117,
+    "two_sided_matched_and_graded": 5015
+   },
+   {
+    "season": 2024,
+    "posted_main_props": 14169,
+    "two_sided_matched_and_graded": 5685
+   },
+   {
+    "season": 2025,
+    "posted_main_props": 14525,
+    "two_sided_matched_and_graded": 5804
+   }
+  ]
+ },
+ "all": {
+  "n": 2634,
+  "gap": 0.0355,
+  "se": 0.0174,
+  "over_rate": 0.4692,
+  "model": 0.4337,
+  "books": 0.4858,
+  "brier_model": 0.2566,
+  "brier_books": 0.24748
+ },
+ "snapshot_of_first_log": {
+  "flag": 2634
+ },
+ "1_by_stat_pos": {
+  "carries QB": {
+   "n": 44,
+   "gap": -0.1155,
+   "se": 0.058,
+   "over_rate": 0.2045,
+   "model": 0.32,
+   "books": 0.4911,
+   "share_of_gap": -0.054
+  },
+  "carries RB": {
+   "n": 174,
+   "gap": 0.0285,
+   "se": 0.0383,
+   "over_rate": 0.4598,
+   "model": 0.4312,
+   "books": 0.4822,
+   "share_of_gap": 0.053
+  },
+  "completions QB": {
+   "n": 137,
+   "gap": 0.0239,
+   "se": 0.0485,
+   "over_rate": 0.4599,
+   "model": 0.436,
+   "books": 0.4999,
+   "share_of_gap": 0.035
+  },
+  "ints QB": {
+   "n": 130,
+   "gap": 0.1282,
+   "se": 0.0475,
+   "over_rate": 0.5692,
+   "model": 0.441,
+   "books": 0.4974,
+   "share_of_gap": 0.178
+  },
+  "pass_att QB": {
+   "n": 137,
+   "gap": 0.0176,
+   "se": 0.0488,
+   "over_rate": 0.4526,
+   "model": 0.4349,
+   "books": 0.5022,
+   "share_of_gap": 0.026
+  },
+  "pass_td QB": {
+   "n": 137,
+   "gap": -0.0904,
+   "se": 0.0463,
+   "over_rate": 0.3942,
+   "model": 0.4846,
+   "books": 0.495,
+   "share_of_gap": -0.132
+  },
+  "pass_yds QB": {
+   "n": 137,
+   "gap": 0.0473,
+   "se": 0.0498,
+   "over_rate": 0.5036,
+   "model": 0.4564,
+   "books": 0.5074,
+   "share_of_gap": 0.069
+  },
+  "rec_yds RB": {
+   "n": 171,
+   "gap": 0.0659,
+   "se": 0.0362,
+   "over_rate": 0.4971,
+   "model": 0.4312,
+   "books": 0.4833,
+   "share_of_gap": 0.12
+  },
+  "rec_yds TE": {
+   "n": 172,
+   "gap": 0.0433,
+   "se": 0.0387,
+   "over_rate": 0.4767,
+   "model": 0.4335,
+   "books": 0.484,
+   "share_of_gap": 0.08
+  },
+  "rec_yds WR": {
+   "n": 354,
+   "gap": 0.0631,
+   "se": 0.028,
+   "over_rate": 0.4972,
+   "model": 0.4341,
+   "books": 0.4836,
+   "share_of_gap": 0.239
+  },
+  "receptions RB": {
+   "n": 167,
+   "gap": 0.0828,
+   "se": 0.0421,
+   "over_rate": 0.497,
+   "model": 0.4142,
+   "books": 0.4725,
+   "share_of_gap": 0.148
+  },
+  "receptions TE": {
+   "n": 172,
+   "gap": -0.0375,
+   "se": 0.0396,
+   "over_rate": 0.3721,
+   "model": 0.4096,
+   "books": 0.4784,
+   "share_of_gap": -0.069
+  },
+  "receptions WR": {
+   "n": 353,
+   "gap": 0.0583,
+   "se": 0.026,
+   "over_rate": 0.4731,
+   "model": 0.4148,
+   "books": 0.4699,
+   "share_of_gap": 0.22
+  },
+  "rush_yds QB": {
+   "n": 123,
+   "gap": -0.0432,
+   "se": 0.039,
+   "over_rate": 0.4472,
+   "model": 0.4903,
+   "books": 0.4985,
+   "share_of_gap": -0.057
+  },
+  "rush_yds RB": {
+   "n": 226,
+   "gap": 0.0602,
+   "se": 0.0349,
+   "over_rate": 0.5,
+   "model": 0.4398,
+   "books": 0.4835,
+   "share_of_gap": 0.145
+  }
+ },
+ "2_level_or_spread": {
+  "carries QB": {
+   "n": 44,
+   "proj_minus_line": -0.96,
+   "se": 0.15,
+   "actual_minus_line": -1.27,
+   "se_actual": 0.34,
+   "median_actual_minus_line": -1.5,
+   "line": 4.9,
+   "proj_below_line_share": 0.841,
+   "over_rate_when_proj_within_10pct": null,
+   "n_within_10pct": 11
+  },
+  "carries RB": {
+   "n": 174,
+   "proj_minus_line": -0.53,
+   "se": 0.15,
+   "actual_minus_line": 0.49,
+   "se_actual": 0.32,
+   "median_actual_minus_line": -0.5,
+   "line": 13.0,
+   "proj_below_line_share": 0.621,
+   "over_rate_when_proj_within_10pct": 0.506,
+   "n_within_10pct": 87
+  },
+  "completions QB": {
+   "n": 137,
+   "proj_minus_line": -0.98,
+   "se": 0.25,
+   "actual_minus_line": -0.93,
+   "se_actual": 0.54,
+   "median_actual_minus_line": -0.5,
+   "line": 20.5,
+   "proj_below_line_share": 0.73,
+   "over_rate_when_proj_within_10pct": 0.472,
+   "n_within_10pct": 106
+  },
+  "ints QB": {
+   "n": 130,
+   "proj_minus_line": 0.17,
+   "se": 0.01,
+   "actual_minus_line": 0.3,
+   "se_actual": 0.08,
+   "median_actual_minus_line": 0.5,
+   "line": 0.5,
+   "proj_below_line_share": 0.015,
+   "over_rate_when_proj_within_10pct": null,
+   "n_within_10pct": 0
+  },
+  "pass_att QB": {
+   "n": 137,
+   "proj_minus_line": -1.45,
+   "se": 0.36,
+   "actual_minus_line": -1.68,
+   "se_actual": 0.73,
+   "median_actual_minus_line": -0.5,
+   "line": 32.3,
+   "proj_below_line_share": 0.693,
+   "over_rate_when_proj_within_10pct": 0.464,
+   "n_within_10pct": 110
+  },
+  "pass_td QB": {
+   "n": 137,
+   "proj_minus_line": 0.05,
+   "se": 0.04,
+   "actual_minus_line": -0.05,
+   "se_actual": 0.11,
+   "median_actual_minus_line": -0.5,
+   "line": 1.4,
+   "proj_below_line_share": 0.394,
+   "over_rate_when_proj_within_10pct": 0.431,
+   "n_within_10pct": 51
+  },
+  "pass_yds QB": {
+   "n": 137,
+   "proj_minus_line": -7.53,
+   "se": 2.92,
+   "actual_minus_line": -0.73,
+   "se_actual": 7.06,
+   "median_actual_minus_line": 3.5,
+   "line": 227.0,
+   "proj_below_line_share": 0.664,
+   "over_rate_when_proj_within_10pct": 0.509,
+   "n_within_10pct": 112
+  },
+  "rec_yds RB": {
+   "n": 171,
+   "proj_minus_line": 1.94,
+   "se": 0.27,
+   "actual_minus_line": 5.49,
+   "se_actual": 1.79,
+   "median_actual_minus_line": -0.5,
+   "line": 14.7,
+   "proj_below_line_share": 0.275,
+   "over_rate_when_proj_within_10pct": 0.341,
+   "n_within_10pct": 41
+  },
+  "rec_yds TE": {
+   "n": 172,
+   "proj_minus_line": 1.18,
+   "se": 0.49,
+   "actual_minus_line": 2.17,
+   "se_actual": 2.24,
+   "median_actual_minus_line": -1.5,
+   "line": 30.0,
+   "proj_below_line_share": 0.39,
+   "over_rate_when_proj_within_10pct": 0.435,
+   "n_within_10pct": 69
+  },
+  "rec_yds WR": {
+   "n": 354,
+   "proj_minus_line": 1.68,
+   "se": 0.53,
+   "actual_minus_line": 6.77,
+   "se_actual": 1.75,
+   "median_actual_minus_line": -0.5,
+   "line": 40.1,
+   "proj_below_line_share": 0.347,
+   "over_rate_when_proj_within_10pct": 0.5,
+   "n_within_10pct": 116
+  },
+  "receptions RB": {
+   "n": 167,
+   "proj_minus_line": -0.08,
+   "se": 0.04,
+   "actual_minus_line": 0.19,
+   "se_actual": 0.14,
+   "median_actual_minus_line": -0.5,
+   "line": 2.3,
+   "proj_below_line_share": 0.509,
+   "over_rate_when_proj_within_10pct": 0.455,
+   "n_within_10pct": 55
+  },
+  "receptions TE": {
+   "n": 172,
+   "proj_minus_line": -0.21,
+   "se": 0.05,
+   "actual_minus_line": -0.25,
+   "se_actual": 0.16,
+   "median_actual_minus_line": -0.5,
+   "line": 3.1,
+   "proj_below_line_share": 0.634,
+   "over_rate_when_proj_within_10pct": 0.434,
+   "n_within_10pct": 53
+  },
+  "receptions WR": {
+   "n": 353,
+   "proj_minus_line": -0.19,
+   "se": 0.03,
+   "actual_minus_line": -0.0,
+   "se_actual": 0.11,
+   "median_actual_minus_line": -0.5,
+   "line": 3.4,
+   "proj_below_line_share": 0.561,
+   "over_rate_when_proj_within_10pct": 0.41,
+   "n_within_10pct": 144
+  },
+  "rush_yds QB": {
+   "n": 123,
+   "proj_minus_line": 2.69,
+   "se": 0.5,
+   "actual_minus_line": 0.82,
+   "se_actual": 1.34,
+   "median_actual_minus_line": -1.5,
+   "line": 13.3,
+   "proj_below_line_share": 0.187,
+   "over_rate_when_proj_within_10pct": null,
+   "n_within_10pct": 13
+  },
+  "rush_yds RB": {
+   "n": 226,
+   "proj_minus_line": 1.65,
+   "se": 0.69,
+   "actual_minus_line": 6.07,
+   "se_actual": 1.9,
+   "median_actual_minus_line": 0.0,
+   "line": 44.2,
+   "proj_below_line_share": 0.416,
+   "over_rate_when_proj_within_10pct": 0.5,
+   "n_within_10pct": 78
+  }
+ },
+ "3_volume_or_efficiency": {
+  "rush_yds QB": {
+   "n": 123,
+   "actual_minus_proj": -1.25,
+   "se": 1.43,
+   "from_volume": -0.06,
+   "se_volume": 1.31,
+   "from_efficiency": -1.19,
+   "se_efficiency": 0.78,
+   "volume_proj": 2.87,
+   "volume_actual": 2.86,
+   "per_touch_proj": 5.58,
+   "per_touch_actual": 5.15
+  },
+  "rush_yds RB": {
+   "n": 226,
+   "actual_minus_proj": 2.6,
+   "se": 1.94,
+   "from_volume": 2.75,
+   "se_volume": 1.27,
+   "from_efficiency": -0.14,
+   "se_efficiency": 1.56,
+   "volume_proj": 11.24,
+   "volume_actual": 11.74,
+   "per_touch_proj": 4.24,
+   "per_touch_actual": 4.28
+  },
+  "rec_yds RB": {
+   "n": 171,
+   "actual_minus_proj": 1.83,
+   "se": 1.8,
+   "from_volume": 0.82,
+   "se_volume": 1.05,
+   "from_efficiency": 1.02,
+   "se_efficiency": 1.53,
+   "volume_proj": 3.07,
+   "volume_actual": 3.18,
+   "per_touch_proj": 5.96,
+   "per_touch_actual": 6.34
+  },
+  "rec_yds TE": {
+   "n": 172,
+   "actual_minus_proj": -1.16,
+   "se": 2.25,
+   "from_volume": -2.79,
+   "se_volume": 1.5,
+   "from_efficiency": 1.63,
+   "se_efficiency": 1.4,
+   "volume_proj": 4.47,
+   "volume_actual": 4.15,
+   "per_touch_proj": 7.45,
+   "per_touch_actual": 7.76
+  },
+  "rec_yds WR": {
+   "n": 354,
+   "actual_minus_proj": 3.46,
+   "se": 1.81,
+   "from_volume": 1.62,
+   "se_volume": 1.31,
+   "from_efficiency": 1.83,
+   "se_efficiency": 1.49,
+   "volume_proj": 5.34,
+   "volume_actual": 5.5,
+   "per_touch_proj": 8.14,
+   "per_touch_actual": 8.52
+  }
+ },
+ "4_bet_time_vs_game_day": {
+  "logged_by_the_board": {
+   "n": 2634,
+   "gap": 0.0355,
+   "se": 0.0174,
+   "model": 0.4337,
+   "brier": 0.2566
+  },
+  "bet_time_table": {
+   "n": 2634,
+   "gap": 0.0188,
+   "se": 0.0169,
+   "model": 0.4505,
+   "brier": 0.25868
+  },
+  "game_day_table": {
+   "n": 2634,
+   "gap": 0.0142,
+   "se": 0.017,
+   "model": 0.455,
+   "brier": 0.25724
+  },
+  "books_brier": 0.24748,
+  "bet_time_minus_game_day_gap": {
+   "diff": 0.0045,
+   "se": 0.0031
+  },
+  "by_stat_pos": {
+   "carries RB": {
+    "n": 174,
+    "bet_time_gap": -0.0088,
+    "game_day_gap": -0.0146
+   },
+   "completions QB": {
+    "n": 137,
+    "bet_time_gap": 0.0309,
+    "game_day_gap": 0.0223
+   },
+   "ints QB": {
+    "n": 130,
+    "bet_time_gap": 0.1515,
+    "game_day_gap": 0.1356
+   },
+   "pass_att QB": {
+    "n": 137,
+    "bet_time_gap": 0.0369,
+    "game_day_gap": 0.0259
+   },
+   "pass_td QB": {
+    "n": 137,
+    "bet_time_gap": -0.0472,
+    "game_day_gap": -0.0579
+   },
+   "pass_yds QB": {
+    "n": 137,
+    "bet_time_gap": 0.0611,
+    "game_day_gap": 0.0518
+   },
+   "rec_yds RB": {
+    "n": 171,
+    "bet_time_gap": 0.0285,
+    "game_day_gap": 0.036
+   },
+   "rec_yds TE": {
+    "n": 172,
+    "bet_time_gap": 0.0037,
+    "game_day_gap": 0.0096
+   },
+   "rec_yds WR": {
+    "n": 354,
+    "bet_time_gap": 0.0383,
+    "game_day_gap": 0.0353
+   },
+   "receptions RB": {
+    "n": 167,
+    "bet_time_gap": 0.0502,
+    "game_day_gap": 0.0529
+   },
+   "receptions TE": {
+    "n": 172,
+    "bet_time_gap": -0.087,
+    "game_day_gap": -0.0831
+   },
+   "receptions WR": {
+    "n": 353,
+    "bet_time_gap": 0.0295,
+    "game_day_gap": 0.0255
+   },
+   "rush_yds QB": {
+    "n": 123,
+    "bet_time_gap": -0.0335,
+    "game_day_gap": -0.0518
+   },
+   "rush_yds RB": {
+    "n": 226,
+    "bet_time_gap": 0.0311,
+    "game_day_gap": 0.0235
+   }
+  }
+ },
+ "5_posted_or_not": {
+  "rush_yds RB": {
+   "posted_n": 226,
+   "posted_actual_minus_proj": 2.6,
+   "se": 1.94,
+   "bands": {
+    "6-28": {
+     "posted_n": 57,
+     "posted_actual_minus_proj": 3.8,
+     "se": 3.35,
+     "not_posted_n": 227,
+     "not_posted_actual_minus_proj": -6.63,
+     "se_not": 1.05
+    },
+    "28-46": {
+     "posted_n": 56,
+     "posted_actual_minus_proj": -0.4,
+     "se": 3.23,
+     "not_posted_n": 34,
+     "not_posted_actual_minus_proj": -24.89,
+     "se_not": 4.07
+    },
+    "46-62": {
+     "posted_n": 56,
+     "posted_actual_minus_proj": 2.71,
+     "se": 4.41,
+     "not_posted_n": 12,
+     "not_posted_actual_minus_proj": -33.36,
+     "se_not": 9.94
+    },
+    "62-108": {
+     "posted_n": 57,
+     "posted_actual_minus_proj": 4.25,
+     "se": 5.94,
+     "not_posted_n": 3,
+     "not_posted_actual_minus_proj": -86.97,
+     "se_not": 4.18
+    }
+   }
+  },
+  "rec_yds RB": {
+   "posted_n": 171,
+   "posted_actual_minus_proj": 1.83,
+   "se": 1.8,
+   "bands": {
+    "5-12": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": 4.4,
+     "se": 2.74,
+     "not_posted_n": 163,
+     "not_posted_actual_minus_proj": -4.81,
+     "se_not": 0.54
+    },
+    "12-16": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": 1.66,
+     "se": 3.37,
+     "not_posted_n": 18,
+     "not_posted_actual_minus_proj": -3.6,
+     "se_not": 4.04
+    },
+    "16-24": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": 3.13,
+     "se": 3.41,
+     "not_posted_n": 18,
+     "not_posted_actual_minus_proj": -12.27,
+     "se_not": 3.26
+    },
+    "24-41": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": -2.28,
+     "se": 4.73,
+     "not_posted_n": 7,
+     "not_posted_actual_minus_proj": -11.87,
+     "se_not": 5.63
+    }
+   }
+  },
+  "rec_yds TE": {
+   "posted_n": 172,
+   "posted_actual_minus_proj": -1.16,
+   "se": 2.25,
+   "bands": {
+    "10-23": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": 2.13,
+     "se": 3.38,
+     "not_posted_n": 73,
+     "not_posted_actual_minus_proj": -6.5,
+     "se_not": 1.69
+    },
+    "23-33": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": -2.12,
+     "se": 4.25,
+     "not_posted_n": 15,
+     "not_posted_actual_minus_proj": -11.31,
+     "se_not": 5.41
+    },
+    "33-41": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": -1.13,
+     "se": 4.07,
+     "not_posted_n": 5,
+     "not_posted_actual_minus_proj": -12.36,
+     "se_not": 9.6
+    },
+    "41-77": {
+     "posted_n": 43,
+     "posted_actual_minus_proj": -3.52,
+     "se": 4.02,
+     "not_posted_n": 3,
+     "not_posted_actual_minus_proj": -56.37,
+     "se_not": 6.73
+    }
+   }
+  },
+  "rec_yds WR": {
+   "posted_n": 354,
+   "posted_actual_minus_proj": 3.46,
+   "se": 1.81,
+   "bands": {
+    "10-27": {
+     "posted_n": 89,
+     "posted_actual_minus_proj": 0.48,
+     "se": 2.21,
+     "not_posted_n": 270,
+     "not_posted_actual_minus_proj": -8.66,
+     "se_not": 1.06
+    },
+    "27-39": {
+     "posted_n": 88,
+     "posted_actual_minus_proj": 7.03,
+     "se": 3.39,
+     "not_posted_n": 46,
+     "not_posted_actual_minus_proj": -14.85,
+     "se_not": 3.48
+    },
+    "39-57": {
+     "posted_n": 88,
+     "posted_actual_minus_proj": -1.19,
+     "se": 3.55,
+     "not_posted_n": 28,
+     "not_posted_actual_minus_proj": -30.53,
+     "se_not": 4.39
+    },
+    "57-108": {
+     "posted_n": 89,
+     "posted_actual_minus_proj": 7.49,
+     "se": 5.26,
+     "not_posted_n": 8,
+     "not_posted_actual_minus_proj": -68.65,
+     "se_not": 4.49
+    }
+   }
+  }
+ },
+ "6_role_clear": {
+  "yes": {
+   "n": 2437,
+   "gap": 0.0331,
+   "se": 0.018,
+   "share_of_gap": 0.862
+  },
+  "no": {
+   "n": 197,
+   "gap": 0.0655,
+   "se": 0.0503,
+   "share_of_gap": 0.138
+  },
+  "difference": -0.0324,
+  "se": 0.0534,
+  "called_out": false
+ },
+ "7_weeks_8_10_vs_later": {
+  "yes": {
+   "n": 1549,
+   "gap": 0.0377,
+   "se": 0.0252,
+   "share_of_gap": 0.624
+  },
+  "no": {
+   "n": 1085,
+   "gap": 0.0325,
+   "se": 0.0225,
+   "share_of_gap": 0.376
+  },
+  "difference": 0.0053,
+  "se": 0.0338,
+  "called_out": false
+ },
+ "7_by_week": {
+  "8": {
+   "n": 493,
+   "gap": 0.0729,
+   "se": 0.0447,
+   "over_rate": 0.4929,
+   "model": 0.42,
+   "books": 0.4971,
+   "share_of_gap": 0.384
+  },
+  "9": {
+   "n": 531,
+   "gap": 0.0175,
+   "se": 0.0439,
+   "over_rate": 0.4369,
+   "model": 0.4195,
+   "books": 0.4931,
+   "share_of_gap": 0.099
+  },
+  "10": {
+   "n": 525,
+   "gap": 0.0252,
+   "se": 0.0434,
+   "over_rate": 0.4705,
+   "model": 0.4453,
+   "books": 0.4797,
+   "share_of_gap": 0.141
+  },
+  "11": {
+   "n": 609,
+   "gap": 0.0341,
+   "se": 0.0311,
+   "over_rate": 0.4729,
+   "model": 0.4388,
+   "books": 0.4776,
+   "share_of_gap": 0.222
+  },
+  "12": {
+   "n": 476,
+   "gap": 0.0304,
+   "se": 0.034,
+   "over_rate": 0.4748,
+   "model": 0.4444,
+   "books": 0.483,
+   "share_of_gap": 0.154
+  }
+ },
+ "8_backfilled_2023_25": {
+  "2023": {
+   "all": {
+    "n": 5015,
+    "gap": 0.0268,
+    "se": 0.0089,
+    "over_rate": 0.4875,
+    "model": 0.4607,
+    "books": 0.4989
+   },
+   "by_stat_pos": {
+    "carries QB": {
+     "n": 73,
+     "gap": -0.0373,
+     "se": 0.0545,
+     "over_rate": 0.3425,
+     "model": 0.3798,
+     "books": 0.4913,
+     "share_of_gap": -0.02
+    },
+    "carries RB": {
+     "n": 277,
+     "gap": 0.0517,
+     "se": 0.0292,
+     "over_rate": 0.491,
+     "model": 0.4393,
+     "books": 0.5003,
+     "share_of_gap": 0.106
+    },
+    "pass_yds QB": {
+     "n": 460,
+     "gap": 0.0562,
+     "se": 0.0233,
+     "over_rate": 0.5239,
+     "model": 0.4677,
+     "books": 0.4985,
+     "share_of_gap": 0.192
+    },
+    "rec_yds RB": {
+     "n": 406,
+     "gap": -0.0025,
+     "se": 0.0245,
+     "over_rate": 0.4507,
+     "model": 0.4533,
+     "books": 0.5006,
+     "share_of_gap": -0.008
+    },
+    "rec_yds TE": {
+     "n": 433,
+     "gap": 0.0758,
+     "se": 0.0237,
+     "over_rate": 0.5266,
+     "model": 0.4507,
+     "books": 0.5006,
+     "share_of_gap": 0.244
+    },
+    "rec_yds WR": {
+     "n": 1095,
+     "gap": 0.0197,
+     "se": 0.0149,
+     "over_rate": 0.4868,
+     "model": 0.4671,
+     "books": 0.5016,
+     "share_of_gap": 0.16
+    },
+    "receptions RB": {
+     "n": 302,
+     "gap": 0.0085,
+     "se": 0.0275,
+     "over_rate": 0.4404,
+     "model": 0.4319,
+     "books": 0.4802,
+     "share_of_gap": 0.019
+    },
+    "receptions TE": {
+     "n": 309,
+     "gap": 0.063,
+     "se": 0.028,
+     "over_rate": 0.5243,
+     "model": 0.4612,
+     "books": 0.4981,
+     "share_of_gap": 0.145
+    },
+    "receptions WR": {
+     "n": 815,
+     "gap": 0.0118,
+     "se": 0.0182,
+     "over_rate": 0.4822,
+     "model": 0.4704,
+     "books": 0.4985,
+     "share_of_gap": 0.071
+    },
+    "rush_yds QB": {
+     "n": 264,
+     "gap": -0.0077,
+     "se": 0.0315,
+     "over_rate": 0.4848,
+     "model": 0.4926,
+     "books": 0.5011,
+     "share_of_gap": -0.015
+    },
+    "rush_yds RB": {
+     "n": 581,
+     "gap": 0.0244,
+     "se": 0.0209,
+     "over_rate": 0.4871,
+     "model": 0.4627,
+     "books": 0.5015,
+     "share_of_gap": 0.105
+    }
+   }
+  },
+  "2024": {
+   "all": {
+    "n": 5685,
+    "gap": 0.0317,
+    "se": 0.0079,
+    "over_rate": 0.4867,
+    "model": 0.4551,
+    "books": 0.4989
+   },
+   "by_stat_pos": {
+    "carries QB": {
+     "n": 117,
+     "gap": -0.0255,
+     "se": 0.0442,
+     "over_rate": 0.3333,
+     "model": 0.3588,
+     "books": 0.5062,
+     "share_of_gap": -0.017
+    },
+    "carries RB": {
+     "n": 400,
+     "gap": 0.0424,
+     "se": 0.023,
+     "over_rate": 0.485,
+     "model": 0.4426,
+     "books": 0.5002,
+     "share_of_gap": 0.094
+    },
+    "pass_yds QB": {
+     "n": 465,
+     "gap": 0.0215,
+     "se": 0.0242,
+     "over_rate": 0.5183,
+     "model": 0.4968,
+     "books": 0.5001,
+     "share_of_gap": 0.055
+    },
+    "rec_yds RB": {
+     "n": 452,
+     "gap": 0.0362,
+     "se": 0.0245,
+     "over_rate": 0.5066,
+     "model": 0.4704,
+     "books": 0.5007,
+     "share_of_gap": 0.091
+    },
+    "rec_yds TE": {
+     "n": 449,
+     "gap": 0.0304,
+     "se": 0.0238,
+     "over_rate": 0.49,
+     "model": 0.4596,
+     "books": 0.5001,
+     "share_of_gap": 0.076
+    },
+    "rec_yds WR": {
+     "n": 1142,
+     "gap": 0.0382,
+     "se": 0.0152,
+     "over_rate": 0.4877,
+     "model": 0.4496,
+     "books": 0.5012,
+     "share_of_gap": 0.242
+    },
+    "receptions RB": {
+     "n": 403,
+     "gap": 0.0414,
+     "se": 0.0263,
+     "over_rate": 0.4938,
+     "model": 0.4524,
+     "books": 0.4928,
+     "share_of_gap": 0.093
+    },
+    "receptions TE": {
+     "n": 371,
+     "gap": 0.0241,
+     "se": 0.0272,
+     "over_rate": 0.4879,
+     "model": 0.4637,
+     "books": 0.494,
+     "share_of_gap": 0.05
+    },
+    "receptions WR": {
+     "n": 972,
+     "gap": 0.0327,
+     "se": 0.0159,
+     "over_rate": 0.4691,
+     "model": 0.4365,
+     "books": 0.4956,
+     "share_of_gap": 0.176
+    },
+    "rush_yds QB": {
+     "n": 304,
+     "gap": -0.0016,
+     "se": 0.0291,
+     "over_rate": 0.4868,
+     "model": 0.4884,
+     "books": 0.4998,
+     "share_of_gap": -0.003
+    },
+    "rush_yds RB": {
+     "n": 610,
+     "gap": 0.0418,
+     "se": 0.0195,
+     "over_rate": 0.4967,
+     "model": 0.4549,
+     "books": 0.5006,
+     "share_of_gap": 0.142
+    }
+   }
+  },
+  "2025": {
+   "all": {
+    "n": 5804,
+    "gap": 0.0031,
+    "se": 0.0085,
+    "over_rate": 0.4674,
+    "model": 0.4643,
+    "books": 0.4983
+   },
+   "by_stat_pos": {
+    "carries QB": {
+     "n": 124,
+     "gap": -0.0625,
+     "se": 0.042,
+     "over_rate": 0.2984,
+     "model": 0.3609,
+     "books": 0.4945,
+     "share_of_gap": -0.43
+    },
+    "carries RB": {
+     "n": 507,
+     "gap": 0.0174,
+     "se": 0.0207,
+     "over_rate": 0.4517,
+     "model": 0.4343,
+     "books": 0.5,
+     "share_of_gap": 0.49
+    },
+    "pass_yds QB": {
+     "n": 482,
+     "gap": -0.002,
+     "se": 0.0237,
+     "over_rate": 0.5062,
+     "model": 0.5083,
+     "books": 0.4998,
+     "share_of_gap": -0.054
+    },
+    "rec_yds RB": {
+     "n": 385,
+     "gap": 0.0155,
+     "se": 0.0261,
+     "over_rate": 0.4805,
+     "model": 0.465,
+     "books": 0.5,
+     "share_of_gap": 0.331
+    },
+    "rec_yds TE": {
+     "n": 453,
+     "gap": -0.0149,
+     "se": 0.0226,
+     "over_rate": 0.4525,
+     "model": 0.4674,
+     "books": 0.5001,
+     "share_of_gap": -0.374
+    },
+    "rec_yds WR": {
+     "n": 1069,
+     "gap": 0.0047,
+     "se": 0.0159,
+     "over_rate": 0.4715,
+     "model": 0.4668,
+     "books": 0.4999,
+     "share_of_gap": 0.279
+    },
+    "receptions RB": {
+     "n": 364,
+     "gap": 0.0179,
+     "se": 0.028,
+     "over_rate": 0.4725,
+     "model": 0.4546,
+     "books": 0.4999,
+     "share_of_gap": 0.361
+    },
+    "receptions TE": {
+     "n": 435,
+     "gap": -0.0094,
+     "se": 0.0225,
+     "over_rate": 0.4575,
+     "model": 0.4669,
+     "books": 0.4942,
+     "share_of_gap": -0.227
+    },
+    "receptions WR": {
+     "n": 1004,
+     "gap": 0.0005,
+     "se": 0.0167,
+     "over_rate": 0.4602,
+     "model": 0.4597,
+     "books": 0.4938,
+     "share_of_gap": 0.028
+    },
+    "rush_yds QB": {
+     "n": 286,
+     "gap": 0.0352,
+     "se": 0.0291,
+     "over_rate": 0.5315,
+     "model": 0.4963,
+     "books": 0.5,
+     "share_of_gap": 0.558
+    },
+    "rush_yds RB": {
+     "n": 695,
+     "gap": 0.001,
+     "se": 0.017,
+     "over_rate": 0.4662,
+     "model": 0.4652,
+     "books": 0.5,
+     "share_of_gap": 0.038
+    }
+   }
+  }
+ },
+ "called_out": []
+}

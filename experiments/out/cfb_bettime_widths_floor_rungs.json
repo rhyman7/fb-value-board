@@ -1,0 +1,29 @@
+{
+ "rec_yds RB": {
+  "version": "A",
+  "2024": {
+   "all_rungs_this_stat": 24012,
+   "rungs": 17,
+   "games": 14,
+   "cleared": 0.5294,
+   "books_implied": 0.7409,
+   "current_says": 0.5423,
+   "candidate_says": 0.576,
+   "brier_current": 0.24214,
+   "diff": 0.00849,
+   "se": 0.01288
+  },
+  "2025": {
+   "all_rungs_this_stat": 31602,
+   "rungs": 279,
+   "games": 113,
+   "cleared": 0.7097,
+   "books_implied": 0.775,
+   "current_says": 0.6033,
+   "candidate_says": 0.6299,
+   "brier_current": 0.207,
+   "diff": -0.00521,
+   "se": 0.00185
+  }
+ }
+}
