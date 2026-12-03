@@ -1143,3 +1143,16 @@ model's chance of the over at the lines from about 43% to 46% against 48-49% tha
 because yardage is skewed and a low projection sits nearer the median; average miss was the wrong measure for the
 question. A rerun with bias, squared miss and Brier at the lines would need a new plan and would be judged on the
 unread holdout.
+
+## Rerun of the calibration test with squared miss and floor rungs (Dec 3, 2026): receiving a trade-off, rushing not kept
+
+Ryan's choice after the run above. Plan: Project doc `claude/plan-nfl-live-calibration-rerun-2026-12-03.md` (lists
+what had been seen); results `claude/nfl-live-calibration-rerun-results-2026-12-03.md`. Script
+`experiments/nfl_live_calibration_rerun.py`, output `experiments/out/nfl_live_calibration_rerun.json`.
+
+- **Receiving (WR, TE, RB): 3 of 5 on the holdout.** Squared miss 2022-25: receiving yards -1.44 ± 1.15, receptions
+  -0.0133 ± 0.0067. Floor rungs 2023-25 (10,329): -0.0023 ± 0.0005; the model's chance goes from 69.3% to 71.6% against
+  73.9% cleared. 2025 main lines: +0.0004 ± 0.0009 and -0.0001 ± 0.0009 (not better; 2025 had almost no low lean).
+  Bias on 2022-25 goes from +1.23 yards to -0.33. Reported, 2026 live: receiving yards -0.0015 ± 0.0012.
+- **Rushing (RB): stopped at tuning** (squared miss on rushing yards 2017-21 worse, +1.34 ± 1.77). Not kept.
+- Nothing applied; the receiving trade-off is with Ryan.
