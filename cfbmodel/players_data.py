@@ -10,6 +10,7 @@ Players are keyed by ESPN athlete id, the same id the play-by-play uses for pass
 """
 from __future__ import annotations
 
+import os
 import io
 import urllib.request
 
@@ -78,9 +79,14 @@ def _reduce(season: int) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     def dl():
         req = urllib.request.Request(f"{C.BASE}/{C.FILES['pbp'].format(s=season)}", headers={"User-Agent": "cfb-model"})
-        with urllib.request.urlopen(req, timeout=600) as r, open(path, "wb") as out:
-            while chunk := r.read(1 << 20):
-                out.write(chunk)
+        tmp = path.with_name(path.name + ".part")        # complete before it takes the real name (nflmodel/data._download)
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r, open(tmp, "wb") as out:
+                while chunk := r.read(1 << 20):
+                    out.write(chunk)
+            os.replace(tmp, path)
+        finally:
+            tmp.unlink(missing_ok=True)
         pq.ParquetFile(path)       # raises if the download was cut off
     _retry(dl)
     have = set(pq.ParquetFile(path).schema.names)

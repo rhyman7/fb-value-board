@@ -104,6 +104,8 @@ def depth(season: int, games: pd.DataFrame, refresh: bool = False) -> pd.DataFra
     try:
         _download(f"{REL}/depth_charts/depth_charts_{season}.parquet", raw)
     except Exception:
+        if path.exists():                      # it has loaded before: the caller retries and then stops the build (load_guarded)
+            raise
         return pd.DataFrame(columns=["season", "week", "team", "player_id", "depth"])
     d = pd.read_parquet(raw)
     raw.unlink(missing_ok=True)
@@ -154,6 +156,8 @@ def practice(season: int, refresh: bool = False) -> pd.DataFrame:
     try:
         _download(f"{REL}/injuries/injuries_{season}.parquet", raw)
     except Exception:
+        if path.exists():                      # it has loaded before: the caller retries and then stops the build (load_guarded)
+            raise
         return pd.DataFrame(columns=["season", "week", "team", "player_id", "practice", "report"])
     d = pd.read_parquet(raw, columns=["season", "team", "week", "gsis_id", "position", "report_status", "practice_status"])
     raw.unlink(missing_ok=True)
@@ -164,6 +168,22 @@ def practice(season: int, refresh: bool = False) -> pd.DataFrame:
     d = d.groupby(["season", "week", "team", "player_id"], as_index=False)[["practice", "report"]].max()
     d.to_csv(path, index=False)
     return d
+
+
+def worked_this_season() -> bool:
+    """This season's role files have been saved before, so a failed download now is a failure, not
+    a source that has not published yet."""
+    now = current_season()
+    return any((C.CACHE / f"{k}_{now}.csv").exists() for k in ("snaps", "ctx_team", "depth", "practice"))
+
+
+def load_guarded(games: pd.DataFrame, verbose: bool = True, **kw) -> dict:
+    """load_all for a live build (Dec 3, 2026; the Dec 1 rule in fetchguard.py, extended to the role
+    inputs): retried, and a BuildStop when this season's files have loaded before and still can't be
+    downloaded. Until then a failed depth-chart or injury-report download was read as "no data" and
+    the board was built without the role inputs."""
+    from . import fetchguard
+    return fetchguard.guarded(lambda: load_all(games, refresh_current=True, verbose=verbose), "role data", worked_before=worked_this_season(), **kw)
 
 
 def load_all(games: pd.DataFrame, refresh_current: bool = False, verbose: bool = True, first: int = 2012) -> dict:

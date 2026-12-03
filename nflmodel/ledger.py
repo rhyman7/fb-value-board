@@ -249,7 +249,8 @@ def _clv(r, close: dict | None, curve) -> dict:
     cv = curve(pd.DataFrame([row]))
     line = None if mk == "Moneyline" else (-float(r.line) if (mk == "Spread" and side == "home") else float(r.line))
     p, push = B._side_prob(cv, 0, mk, side, line)
-    return {"close_line": close.get("spread_line" if mk == "Spread" else "total_line"),
+    # a moneyline has no closing line: it used to carry the game's closing total (fixed Dec 3, 2026)
+    return {"close_line": close.get("spread_line") if mk == "Spread" else close.get("total_line") if mk == "Total" else None,
             "close_prob": round(p / (1 - push), 4), "clv": round(float(O.expected_value(p, float(r.odds_net), push)), 4)}
 
 

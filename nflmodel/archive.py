@@ -176,9 +176,13 @@ def closing_value(b: dict, g: dict, close: dict | None, curve) -> dict:
     else:
         line = None
     p, push = B._side_prob(cv, 0, mk, side, line)
-    odds = b.get("best_odds_net", b.get("best_odds", b["odds"]))
     from . import odds as O
-    return {"close_line": close.get("spread_line" if mk == "Spread" else "total_line"),
+    odds = b.get("best_odds", b["odds"])
+    if b.get("best") == "kalshi" and b.get("best_odds") is not None:
+        # after Kalshi's fee, as the ledger grades it: `best_odds_net` was read here but never
+        # written anywhere, so archived Kalshi bets were valued at the price before the fee
+        odds = float(O.kalshi_effective_odds(b["best_odds"]))
+    return {"close_line": close.get("spread_line") if mk == "Spread" else close.get("total_line") if mk == "Total" else None,
             "close_prob": round(p / (1 - push), 4), "clv": round(float(O.expected_value(p, odds, push)), 4)}
 
 

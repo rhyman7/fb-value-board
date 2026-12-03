@@ -16,6 +16,7 @@ Only seasons that are missing, or the season in progress, are downloaded again.
 """
 from __future__ import annotations
 
+import os
 import datetime as dt
 import urllib.request
 
@@ -41,9 +42,16 @@ HALF_FROM = 2012    # first season with a half_scores file (the first-half curve
 def _download(url: str, dest) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": "nfl-model"})
-    with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as f:
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
+    # to a temporary file first: a download cut off part-way used to leave a partial file at
+    # `dest`, which later retries took for the real thing ("if not path.exists()")
+    tmp = dest.with_name(dest.name + ".part")
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r, open(tmp, "wb") as f:
+            while chunk := r.read(1 << 20):
+                f.write(chunk)
+        os.replace(tmp, dest)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def current_season(today: dt.date | None = None) -> int:

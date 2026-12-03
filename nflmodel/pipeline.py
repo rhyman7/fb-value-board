@@ -86,12 +86,14 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
         try:                                      # the role signals for the game model (game_roles.py)
             from . import game_roles, roles
             say("Role signals for the game model ...")
-            R = roles.load_all(games, refresh_current=refresh, verbose=False)
+            R = roles.load_guarded(games, verbose=False) if refresh else roles.load_all(games, refresh_current=False, verbose=False)
             rows = players.player_rows(players.team_games(frame, pg), pg, avail, pinfo)
             rows = overrides.apply_out(rows, ov) if ov is not None else rows
             role_t = game_roles.team_features(rows, R, avail)
             wf_input = game_roles.attach(base, role_t)
             frame, info = model.walk_forward(wf_input)
+        except fetchguard.BuildStop:
+            raise                                 # role data that has worked this season: stop, keep the last board
         except Exception as exc:
             print(f"  role signals skipped ({exc}); game model runs without them")
         ptable = players.build(frame, pg, pinfo, avail, inj, rush, games=games, overrides=ov)

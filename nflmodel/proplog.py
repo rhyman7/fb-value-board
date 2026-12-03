@@ -223,7 +223,7 @@ def grade() -> int:
                 cl = c.iloc[-1]
                 # the closing line moved: carry its fair chance to our line with our own
                 # distribution's difference between the two lines
-                cf = float(cl["fair"]) + (float(r["our_p"]) - float(cl["our_p"]))
+                cf = min(max(float(cl["fair"]) + (float(r["our_p"]) - float(cl["our_p"])), 0.0), 1.0)   # still a probability
                 note = f"line moved to {cl['line']}; fair price carried to {line} with the model"
             rec.update(close_line=cl["line"], close_price=cl["price"], close_fair=round(cf, 5),
                        clv_fair=round(cf - float(r["fair"]), 5),
