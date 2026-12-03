@@ -1083,3 +1083,23 @@ tags the props and keeps a record instead of staking them (`nflmodel/windtag.py`
   least 1 standard error (clustered by game) is proposed for a small stake, with a plan first; a piece below 0
   comes off the page; anything else stays a tag for another season. Not read before then.
 
+
+## The model's low lean at the main lines, 2026 (Dec 3, 2026): a diagnosis, nothing changed
+
+From the outside review (the live prop log trailing the books, with the model low on overs). Plan fixed before
+the run: Project doc `claude/plan-nfl-prop-under-lean-diagnosis-2026-12-03.md`; results
+`claude/nfl-prop-under-lean-diagnosis-results-2026-12-03.md` (and its correction note). Script
+`experiments/nfl_prop_lean_diag.py`, output `experiments/out/nfl_prop_lean_diag.json`.
+
+- 2,634 distinct two-sided main-line props, weeks 8-12 (pricing snapshot, first log of each): overs landed 46.9%,
+  the model said 43.4%: **+3.6 points ± 1.7**. Brier 0.2566 against the books' 0.2475.
+- **Not new:** the same gap on backfilled lines was +2.7 ± 0.9 (2023), +3.2 ± 0.8 (2024), +0.3 ± 0.9 (2025).
+- **About half is the live board's projections, not the model:** the backtest's bet-time table gives 45.1% on the
+  same props and lines. The board's logged projections sit below the table's for skill players (receiving yards
+  -1.8, rushing yards -1.2, receptions -0.17) and above for quarterbacks (passing yards +9). Cause not traced.
+- **The rest is level for players who get a line:** posted players beat the projection by 2 to 3.5 yards;
+  players with the same projection whom the books skip fall 7 to 30 yards short.
+- Not who-plays (bet-time against game-day: 0.45 ± 0.31 points) and not a short run (weeks 8-10 +3.8, 11-12 +3.3).
+- Where it sits: wide receiver and running back yardage and receptions (+6 to +8). Passing TDs (-9.0) and
+  quarterback rushing lean the other way; interceptions are the largest miss (+12.8 ± 4.8, 130 props).
+- No change proposed. Leads: trace the live-against-backtest projection gap; a pre-set test of a posted-line lift.
