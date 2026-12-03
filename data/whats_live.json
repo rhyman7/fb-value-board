@@ -141,6 +141,52 @@
       "rule": "Removed if the 2026 all-stats Brier is worse than the books. If all-stats is better but one stat is worse by more than 1 standard error, that stat comes off and it goes to Ryan. Same weight and cap: no refit on 2026.",
       "code": ["nflmodel/parlays.py"],
       "docs": ["claude/cfb-props-nudge-test-results-2026-11-13.md", "FEATURES.md: The model nudge on college main lines"], "prs": [291, 292]
+    },
+    {
+      "id": "nfl-qb-same-game-links", "league": "NFL", "area": "Parlays", "since": "2026-12-01",
+      "title": "Quarterback same-game links",
+      "basis": "Kept under the rule; Ryan's go-ahead",
+      "what": "The 72 same-game links that involve a quarterback's rushing yards or passing touchdowns were refitted against the legs the Parlays page actually prices. Both quarterbacks' passing touchdowns went from 0.55 to 0.11. The other 280 links are unchanged.",
+      "settings": [
+        {"label": "meta.correlation.qb_piece.kinds", "file": "data/prop_params.json", "json": ["meta", "correlation", "qb_piece", "kinds"]},
+        {"label": "meta.correlation.qb_piece.written", "file": "data/prop_params.json", "json": ["meta", "correlation", "qb_piece", "written"]}
+      ],
+      "off": "Restore the 72 links in data/prop_params.json to their values before pull request #468.",
+      "unseen": "The full 2026 season.",
+      "rule": "The earlier values go back if the refitted links are worse on the full 2026 season on any of the four measures: Brier and log loss, 'both over', scored as the page prices.",
+      "code": ["nflmodel/propsim.py"],
+      "docs": ["claude/parlay-links-refit-results-2026-12-01.md", "PROPS.md: Same-game links refit"], "prs": [467, 468]
+    },
+    {
+      "id": "cfb-pass-td-correction", "league": "College", "area": "Props", "since": "2026-12-01",
+      "title": "Passing-touchdown correction",
+      "basis": "Ryan's call after a pre-set test",
+      "what": "The college model's chance on a quarterback's passing-touchdown line goes through one extra correction, fitted on 2024's DraftKings and FanDuel lines. It lowers the chance by about 2 points around 45 to 50%. Passing touchdowns only; the same fix failed for yardage and anytime touchdowns.",
+      "settings": [
+        {"label": "meta.pass_td_correction.fit", "file": "data/cfb/prop_params.json", "json": ["meta", "pass_td_correction", "fit"]},
+        {"label": "meta.pass_td_correction.written", "file": "data/cfb/prop_params.json", "json": ["meta", "pass_td_correction", "written"]}
+      ],
+      "off": "Remove the pass_td|QB entry from the isotonic maps in data/cfb/prop_params.json.",
+      "unseen": "College passing-touchdown lines after Dec 1, 2026 (the test read 2025 and weeks 10 to 13 of 2026).",
+      "rule": "Comes off if the corrected chance is worse than the uncorrected one on the full 2026 season's lines (Brier). No refit on 2026.",
+      "code": [],
+      "docs": ["claude/plan-cfb-model-leg-calibration-test-2026-12-01.md", "PROPS.md: College passing-TD correction"], "prs": [457]
+    },
+    {
+      "id": "cfb-side-total-correlation", "league": "College", "area": "Parlays", "since": "2026-12-01",
+      "title": "Side-and-total correlation",
+      "basis": "Kept under the rule; Ryan's go-ahead",
+      "what": "A college side paired with the same game's total uses college's own correlation in five spread buckets, in place of the NFL values. Big favourites are tied to the over far more in college: +0.19 at 13.5 to 20.5 points and +0.26 at 21 or more, where the NFL value is about zero.",
+      "settings": [
+        {"label": "pairs[\"gg|fav|over|13.5-20.5\"]", "file": "data/cfb/parlay_corr.json", "json": ["pairs", "gg|fav|over|13.5-20.5"]},
+        {"label": "pairs[\"gg|fav|over|21+\"]", "file": "data/cfb/parlay_corr.json", "json": ["pairs", "gg|fav|over|21+"]},
+        {"label": "fitted_on", "file": "data/cfb/parlay_corr.json", "json": ["fitted_on"]}
+      ],
+      "off": "Delete data/cfb/parlay_corr.json; the page falls back to the NFL values.",
+      "unseen": "College games after Dec 1, 2026, and the 2027 season (the test's holdout ran through 2026 to date).",
+      "rule": "Goes back to the NFL values if log loss or Brier of the four-way outcome is worse on those games. Refitted only at the January recheck.",
+      "code": ["nflmodel/parlays.py"],
+      "docs": ["claude/plan-cfb-parlay-side-total-correlation-2026-12-01.md", "PROPS.md: College side-and-total correlation"], "prs": [456]
     }
   ],
   "groups": [
