@@ -786,9 +786,23 @@ boards in detail; this file is the rules.
   `ledger_status.csv` beside each ledger (append-only, written by `ledger.track` inside
   `record`) logs each time a row leaves the sheet or comes back before kickoff, so the record
   reads both ways: `kept` (still on the sheet at kickoff) and `withdrawn`; each summary row
-  has `kept`. The record is also split by where the bet would be placed (`by_books`, `ledger.by_books`, Nov 11, 2026): `mine` is DraftKings, FanDuel and, since Nov 26, 2026, Kalshi, where Ryan bets (applied to every row, so the Kalshi rows flagged earlier moved from `other`; `ledger.MY_BOOKS`; `ledger.SPORTSBOOKS` is the two sportsbooks, for teasers and props, the same pair as `kickoff.MY_BOOKS`), `other` is BetMGM, Kalshi and consensus rows; both records' tables on the Model record page show the two rows, and the Best Bets record carries the same split. **College closing line value** (Nov 11, 2026): `cfbmodel/pipeline.close_by_id` keys the closing quotes by the whole-number ESPN id before grading; until then they were keyed "401856733.0" and no college row had a `clv`. One sanctioned correction: `scripts/backfill_cfb_clv.py --write` filled `close_line`, `close_prob` and `clv` (those three columns only) on the 151 college ledger results and 86 Best Bets results graded before the fix; `tests/test_cfb.py` fails if most graded college rows lack one. `data.json` carries the summary as
+  has `kept`. The record is also split by where the bet would be placed (`by_books`, `ledger.by_books`, Nov 11, 2026): `mine` is DraftKings, FanDuel and, since Nov 26, 2026, Kalshi, where Ryan bets (applied to every row, so the Kalshi rows flagged earlier moved from `other`; `ledger.MY_BOOKS`; `ledger.SPORTSBOOKS` is the two sportsbooks, for teasers and props, the same pair as `kickoff.MY_BOOKS`), `other` is BetMGM; both records' tables on the Model record page show the two rows, and the Best Bets record carries the same split. **College closing line value** (Nov 11, 2026): `cfbmodel/pipeline.close_by_id` keys the closing quotes by the whole-number ESPN id before grading; until then they were keyed "401856733.0" and no college row had a `clv`. One sanctioned correction: `scripts/backfill_cfb_clv.py --write` filled `close_line`, `close_prob` and `clv` (those three columns only) on the 151 college ledger results and 86 Best Bets results graded before the fix; `tests/test_cfb.py` fails if most graded college rows lack one. `data.json` carries the summary as
   `ledger` (records overall, kept, withdrawn, by tier, by market and by week, plus every row) and the Model
   record page leads with it as **Live record**; `tests/test_sheet.py` checks the files.
+  **Rows with no book price are listed, not counted (both boards, Dec 3, 2026; Ryan approved
+  the plan).** When no sportsbook quotes a flagged side, `_taken` writes the row down at the
+  anchor's line with `book` "consensus" (`ledger.NO_BOOK`). That is an average nobody could bet,
+  and nine college opener rows logged that way sat 2 to 12 points from the close and showed
+  closing line values of +22% to +75%, which lifted the college opener figure from +0.65% to
+  +5.9% (found by the outside review, `claude/antigravity-review-second-opinion-2026-12-02.md`,
+  F-04). `ledger.counted` marks them and `ledger.summary` computes every record (`all`, `kept`,
+  `withdrawn`, `by_tier`, `by_market`, `by_books`, `by_week`) over the counted rows only, so
+  `sheet.clv_guard` and the bet cards' "Live since" line read the same; `not_counted` is the
+  record of the rest. Each row carries `counted`; the rows stay in the ledger files (append-only,
+  unchanged) and in the Model record's bet list, where the Book column reads "No book price, not
+  counted". The page's own sums (the Closing line value section, the +EDGE Model record cards
+  and running total) go through `ledgerCounted(L)` in both templates, never `L.rows` directly.
+  The Best Bets record is not changed by this. `tests/test_sheet.py` holds it.
 - **Pinnacle moved our way (both boards, Nov 30, 2026; Ryan approved the mockup).** Display only.
   `data/ledger_discovery.csv` and `data/cfb/ledger_discovery.csv` (`ledger.fill_discovery`,
   append-only, written by the Update Actions right after grading): one entry per graded Spread,

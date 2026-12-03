@@ -2936,11 +2936,15 @@ function diagChart(node, o) {
    Every bet the board flagged, at the price it was first flagged (nflmodel/ledger.py), graded
    against the result and Pinnacle's closing line. This is the record that counts: the backtest
    below is history, this is what the board has done since it went live. */
+/* Rows logged at the consensus line (no book quoted the side) are listed but not counted: every
+   total on this page reads the counted rows only (ledger.counted, Dec 3, 2026). */
+function ledgerCounted(L) { return L.rows.filter(r => r.counted !== false); }
 (function live() {
   const L = DATA.ledger;
   if (!L || !L.rows || !L.rows.length) { $("#live").hidden = true; return; }
   const a = L.all, tile = (label, value, sub) => H("div", { class: "tile" }, H("div", { class: "label", text: label }), H("div", { class: "value", text: value }), H("div", { class: "sub", text: sub }));
   $("#live-note").textContent = `Every bet the sheet has flagged since ${L.since}, written down at the book, line and price it was first flagged at and never changed; graded on the result and on closing line value against Pinnacle's last quote before kickoff. CLV is the EV of the price taken at the closing no-vig chance: the one short-run proof that the bets had edge. ${a.n} flagged, ${a.graded} graded.` +
+    (L.not_counted && L.not_counted.n ? ` ${L.not_counted.n} more ${L.not_counted.n === 1 ? "is" : "are"} listed below but not counted: no book quoted the side when it was flagged, so the price written down was an average nobody could bet.` : "") +
     (a.disc_n ? ` Pinnacle moved our way: how far Pinnacle's own no-vig chance for the bet moved between the moment the board flagged it and kickoff, at the bet's line and price. Positive means the sharp book came to us (the model saw it first); near zero with positive CLV means the edge was a slow retail price; negative means Pinnacle was the slow one. Only bets Pinnacle quoted at both times (${a.disc_n} so far).` : "");
   $("#live-tiles").replaceChildren(
     tile("Record", a.graded ? `${a.w}-${a.l}${a.p ? "-" + a.p : ""}` : "—", a.graded ? pct(a.win_pct) + " on " + a.graded + " graded" : "No bet has been graded yet"),
@@ -2954,10 +2958,10 @@ function diagChart(node, o) {
   table($("#live-tiers"), [{ t: "Kind", l: 1 }, { t: "Flagged" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "CLV (beat close)" }, { t: "Claimed EV" },
     ...(a.disc_n ? [{ t: "Pinnacle moved our way" }] : [])],
     [...["price", "opener", "wind", "model"].filter(t => L.by_tier[t]).map(t => recRow(TIER[t].h, L.by_tier[t])), ...Object.keys(L.by_market).map(m => recRow(m + "s", L.by_market[m])),
-     ...(L.by_books ? [recRow("DraftKings, FanDuel + Kalshi (where you bet)", L.by_books.mine), recRow("Other books (BetMGM, consensus)", L.by_books.other)] : []),
+     ...(L.by_books ? [recRow("DraftKings, FanDuel + Kalshi (where you bet)", L.by_books.mine), recRow("Other books (BetMGM)", L.by_books.other)] : []),
      ...(L.kept ? [recRow("Still on the sheet at kickoff", L.kept), recRow("Withdrawn before kickoff", L.withdrawn)] : [])]);
   table($("#live-rows"), [{ t: "Flagged", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "EV" }, { t: "Stake" }, { t: "Result" }, { t: "Close" }, { t: "CLV" }],
-    L.rows.map(r => [r.flagged_at.slice(5, 16), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick + (r.kept === false ? " (withdrawn)" : ""), cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds) + (r.odds_net != null && r.odds_net !== r.odds ? " (" + odds(Math.round(r.odds_net)) + ")" : ""), spct(r.ev), r.stake > 0 ? pct(r.stake) : "—",
+    L.rows.map(r => [r.flagged_at.slice(5, 16), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick + (r.kept === false ? " (withdrawn)" : ""), cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, r.counted === false ? { v: "No book price, not counted", cls: "dim" } : bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds) + (r.odds_net != null && r.odds_net !== r.odds ? " (" + odds(Math.round(r.odds_net)) + ")" : ""), spct(r.ev), r.stake > 0 ? pct(r.stake) : "—",
       r.result ? { v: r.result === "W" ? "Won " + snum(r.units, 2) : r.result === "L" ? "Lost" : "Push", cls: r.result === "W" ? "w" : "dim" } : "", r.close_line == null ? "" : String(r.close_line), r.clv == null ? "" : spct(r.clv)]));
   foldTable($("#live-rows"), 20, "bets");
 })();
@@ -2981,7 +2985,8 @@ function clvStakeRule(t, st) {
   const L = DATA.ledger;
   if (!L || !L.rows || !L.rows.length) { $("#clvdash").hidden = true; return; }
   const N = CLV_N, Z = CLV_Z;
-  const rows = L.rows.filter(r => r.clv != null).slice().sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
+  const counted = ledgerCounted(L);
+  const rows = counted.filter(r => r.clv != null).slice().sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
   const stat = xs => {
     const n = xs.length, m = n ? xs.reduce((a, b) => a + b, 0) / n : null;
     const se = n > 1 ? Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1) / n) : null;
@@ -2994,15 +2999,15 @@ function clvStakeRule(t, st) {
     + " the win-loss record can: a kind of bet that keeps losing to the close is not an edge, whatever its record. Any kind with " + N + " or more bets graded this way whose average is below zero by more than "
     + Z + " standard errors carries no stake until it recovers.";
   $("#clvdash-tiles").replaceChildren(
-    tile("Bets with a closing value", String(all.n), all.n ? "of " + L.rows.filter(r => r.result).length + " graded" : "Fills in as games are graded"),
+    tile("Bets with a closing value", String(all.n), all.n ? "of " + counted.filter(r => r.result).length + " graded" : "Fills in as games are graded"),
     tile("Average closing line value", all.n ? spct(all.m) : "—", all.se ? "± " + pct(all.se, 1) + " (one standard error)" : "—"),
     tile("Beat the close", all.n ? pct(all.beat / all.n, 0) : "—", all.n ? all.beat + " of " + all.n : "—"));
-  const kinds = ["price", "opener", "wind", "model"].filter(t => L.rows.some(r => r.tier === t));
+  const kinds = ["price", "opener", "wind", "model"].filter(t => counted.some(r => r.tier === t));
   const status = clvStakeRule;
   table($("#clvdash-kinds"), [{ t: "Kind", l: 1 }, { t: "With closing value" }, { t: "Average" }, { t: "± 1 s.e." }, { t: "Beat the close" }, { t: "Stake rule", l: 1 }],
     [...kinds.map(t => { const st = stat(rows.filter(r => r.tier === t).map(r => r.clv));
         return [TIER[t] ? TIER[t].h : t, st.n, st.n ? spct(st.m) : "—", st.se ? pct(st.se, 1) : "—", st.n ? pct(st.beat / st.n, 0) : "—", status(t, st)]; }),
-     ...[...new Set(L.rows.map(r => r.market))].map(mk => { const st = stat(rows.filter(r => r.market === mk).map(r => r.clv));
+     ...[...new Set(counted.map(r => r.market))].map(mk => { const st = stat(rows.filter(r => r.market === mk).map(r => r.clv));
         return [mk.charAt(0).toUpperCase() + mk.slice(1) + "s", st.n, st.n ? spct(st.m) : "—", st.se ? pct(st.se, 1) : "—", st.n ? pct(st.beat / st.n, 0) : "—", ""]; })]);
   // running average by kind
   const fig = $("#clvdash-fig");
@@ -4679,7 +4684,7 @@ function egStat(xs) {
 var egRunKept = false;
 function egRun(node) {
   const L = DATA.ledger;
-  const rows = L.rows.filter(r => r.result && r.units != null && (!egRunKept || r.kept === true)).slice().sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
+  const rows = ledgerCounted(L).filter(r => r.result && r.units != null && (!egRunKept || r.kept === true)).slice().sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
   const big = $("#eg-run-big");
   if (rows.length < 2) { node.replaceChildren(H("p", { class: "eg-note", text: "The running total appears once a few bets are graded." })); big.innerHTML = ""; return; }
   let acc = 0; const pts = rows.map(r => (acc += r.units, [acc, r.week]));
@@ -4711,11 +4716,11 @@ function egCI(c, se) {
 function egModel() {
   if (!egOn()) return;
   const box = $("#eg-model"), L = DATA.ledger; if (!box || !L || !L.rows || !L.rows.length) return;
-  const a = L.all, cl = egStat(L.rows.filter(r => r.clv != null).map(r => r.clv));
+  const counted = ledgerCounted(L), a = L.all, cl = egStat(counted.filter(r => r.clv != null).map(r => r.clv));
   const KD = { price: "A book's price beats the sharp no-vig line", opener: LG === "nfl" ? "The model sits 2 or more points off the opening line" : "The model sits 3 or more points off the opening total",
     wind: "Unders with 10 to 19 mph of wind forecast", model: "The model's own number against the price" };
-  const kinds = ["price", "opener", "wind", "model"].filter(t => L.rows.some(r => r.tier === t)).map(t => {
-    const st = egStat(L.rows.filter(r => r.tier === t && r.clv != null).map(r => r.clv)); return { t, st, rec: L.by_tier[t] || {} }; });
+  const kinds = ["price", "opener", "wind", "model"].filter(t => counted.some(r => r.tier === t)).map(t => {
+    const st = egStat(counted.filter(r => r.tier === t && r.clv != null).map(r => r.clv)); return { t, st, rec: L.by_tier[t] || {} }; });
   // the verdict: closing line value against two standard errors, as the stake rule reads it
   let vk = "warn", vh = "No edge shown yet, either way";
   if (cl.n < 30 || !cl.se) vh = "Too early to tell";

@@ -438,6 +438,32 @@ def test_record_split_by_the_books_ryan_bets():
         assert s["by_books"]["mine"]["n"] + s["by_books"]["other"]["n"] == s["all"]["n"]
 
 
+def test_rows_with_no_book_price_are_listed_but_not_counted(tmp_path):
+    """ledger.summary: a row logged at the consensus line (no book quoted the side) stays in the
+    rows, marked `counted: false`, and moves no record, so one cannot move the stake rule either."""
+    def write(books):
+        led = pd.DataFrame([{c: None for c in LG.COLS} for _ in books])
+        led["row_id"] = [f"r{i}" for i in range(len(books))]
+        led["flagged_at"], led["kickoff"], led["season"], led["week"] = "2026-11-01 10:00", "2026-11-08T18:00Z", 2026, 10
+        led["game_id"], led["market"], led["side"], led["pick"], led["tier"] = "2026_10_A_B", "Spread", "home", "B -3", "opener"
+        led["book"], led["line"], led["odds"], led["odds_net"], led["ev"], led["stake"] = books, -3.0, -110.0, -110.0, 0.02, 0.01
+        res = pd.DataFrame({"row_id": led["row_id"], "graded_at": "2026-11-09 01:00", "home_score": 24, "away_score": 17,
+                            "result": "W", "units": 0.9091, "close_line": 4.0, "close_prob": 0.55,
+                            "clv": [0.5 if b == "consensus" else 0.01 for b in books]})
+        d = tmp_path / str(len(books)); d.mkdir()
+        led[LG.COLS].to_csv(d / "ledger.csv", index=False); res[LG.RES_COLS].to_csv(d / "ledger_results.csv", index=False)
+        return LG.summary(d / "ledger.csv", d / "ledger_results.csv")
+    base, more = write(["draftkings", "fanduel"]), write(["draftkings", "fanduel", "consensus", "Consensus"])
+    for k in ("all", "kept", "withdrawn", "by_tier", "by_market", "by_books", "by_week"):
+        assert more[k] == base[k], k
+    assert more["all"]["clv"] == 0.01 and more["not_counted"]["n"] == 2 and base["not_counted"]["n"] == 0
+    assert len(more["rows"]) == 4 and [r["counted"] for r in more["rows"]].count(False) == 2
+    for name in ("data", "data/cfb"):                      # the real files: the totals add up to the rows
+        s = LG.summary(ROOT / name / "ledger.csv", ROOT / name / "ledger_results.csv")
+        assert s["all"]["n"] + s["not_counted"]["n"] == len(s["rows"])
+        assert s["by_books"]["other"]["n"] == sum(r["counted"] and str(r["book"]).lower() not in LG.MY_BOOKS for r in s["rows"])
+
+
 def test_record_adjusted_ev_is_the_ev_at_the_stake_chance():
     """`ev_rec` (bets.price_games, bets.shop): the model's EV when the haircut is 1, the market's own
     (never positive at the anchor's own two-way price) when it is 0, in between otherwise."""

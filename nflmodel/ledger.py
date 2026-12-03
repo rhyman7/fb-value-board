@@ -351,9 +351,20 @@ MY_BOOKS = SPORTSBOOKS + ("kalshi",)           # everywhere he bets game lines (
                                                # fee, `odds_net`). The kickoff alert and the Recommended list read this.
 
 
+NO_BOOK = "consensus"                          # the book logged when no sportsbook quoted the side (`_taken`)
+
+
+def counted(x: pd.DataFrame) -> pd.Series:
+    """Rows that count toward the record: those logged at a price a book offered. A row logged
+    at the consensus line (no book quoted the side) is not a bet anyone could place, so it is
+    listed, marked `counted: false`, and left out of every total and of the stake rule
+    (`sheet.clv_guard`). Both boards, Dec 3, 2026."""
+    return ~x["book"].astype(str).str.lower().eq(NO_BOOK)
+
+
 def by_books(x: pd.DataFrame) -> dict:
     """The record split by where the bet would be placed: `mine` (DraftKings, FanDuel and
-    Kalshi, where Ryan bets; Kalshi since Nov 26, 2026, applied to every row) and `other` (BetMGM, a consensus line). The other rows are still
+    Kalshi, where Ryan bets; Kalshi since Nov 26, 2026, applied to every row) and `other` (BetMGM). The other rows are still
     logged, since a price that beats the sharp line there says something about the method, but
     the record that counts for his betting is `mine`."""
     mine = x["book"].astype(str).str.lower().isin(MY_BOOKS)
@@ -389,12 +400,13 @@ def _disc(g: pd.DataFrame) -> dict:
 
 def summary(path: Path, results_path: Path) -> dict:
     """The ledger with its results for data.json: rows (newest first, each with `kept`: still on
-    the sheet at kickoff) and records overall, for the rows kept and withdrawn, by tier, by
-    market and by week."""
+    the sheet at kickoff, and `counted`: logged at a book's price) and records overall, for the
+    rows kept and withdrawn, by tier, by market and by week. Every record is over the counted
+    rows only (`counted`); `not_counted` is the record of the rest, for the page's note."""
     led = _read(path, COLS)
     if led.empty:
         empty = _rec(led.assign(result=np.nan, units=np.nan, clv=np.nan))
-        return {"since": None, "rows": [], "all": empty, "kept": empty, "withdrawn": empty, "by_tier": {}, "by_market": {}, "by_week": []}
+        return {"since": None, "rows": [], "all": empty, "kept": empty, "withdrawn": empty, "not_counted": empty, "by_tier": {}, "by_market": {}, "by_week": []}
     res = _read(results_path, RES_COLS)
     x = led.merge(res.drop(columns=["graded_at"]), on="row_id", how="left")
     dp = discovery_path(path)
@@ -408,13 +420,15 @@ def summary(path: Path, results_path: Path) -> dict:
     st = st[[str(a).replace(" ", "T") < str(ko.get(rid, "9999")).replace("Z", "") for rid, a in zip(st["row_id"], st["at"])]] if len(st) else st
     last = st.sort_values("at", kind="stable").groupby("row_id")["on_sheet"].last() if len(st) else pd.Series(dtype=int)
     x["kept"] = x["row_id"].map(lambda r: bool(int(last[r])) if r in last.index else True)
-    out = {"since": str(led["flagged_at"].min())[:10], "all": _rec(x),
+    x["counted"] = counted(x)
+    every, x = x, x[x["counted"]]
+    out = {"since": str(led["flagged_at"].min())[:10], "all": _rec(x), "not_counted": _rec(every[~every["counted"]]),
            "kept": _rec(x[x["kept"]]), "withdrawn": _rec(x[~x["kept"]]),
            "by_tier": {t: _rec(y) for t, y in x.groupby("tier")},
            "by_market": {m: _rec(y) for m, y in x.groupby("market")},
            "by_books": by_books(x),
            "by_week": [{"season": int(s), "week": int(w), **_rec(y)} for (s, w), y in x.groupby(["season", "week"])]}
-    rows = x.sort_values(["kickoff", "game_id", "market", "side"], ascending=[False, True, True, True])
+    rows = every.sort_values(["kickoff", "game_id", "market", "side"], ascending=[False, True, True, True])
     out["rows"] = [{k: (None if (isinstance(v, float) and np.isnan(v)) else v) for k, v in r.items()}
                    for r in rows.drop(columns=["anchor_spread", "anchor_total", "model_margin", "model_total"]).to_dict("records")]
     return out
