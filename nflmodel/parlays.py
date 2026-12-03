@@ -66,6 +66,12 @@ CORR = C.ROOT / "data" / "parlay_corr.json"
 # NFL game pairs for college legs. experiments/cfb_parlay_corr.py, Dec 1, 2026; PROPS.md
 # "College side-and-total correlation".
 CFB_CORR = C.ROOT / "data" / "cfb" / "parlay_corr.json"
+def rung_label(name: str, line: float, stat: str) -> str:
+    """An alternate rung as the books show it: over 49.5 is "50+". (Until Dec 3, 2026 the NFL
+    rungs read one low, "49+" for a 49.5 line; the chance and prices were always the line's.)"""
+    return f"{name} {int(float(line) + 0.5)}+ {STAT_LABEL.get(stat, stat)}"
+
+
 TD_PAIRS = C.ROOT / "data" / "td_pairs.json"   # a quarterback's TD passes with a teammate's anytime TD (experiments/td_pairs.py)
 BOOKS = {"draftkings": "dk", "fanduel": "fd"}
 W_MAIN = 0.2          # model weight on two-sided prop lines (PROPS.md, "The blend, out of sample")
@@ -397,7 +403,7 @@ def nfl_prop_legs(props_path: Path | list[Path], outlook_path: Path, roles: dict
                 continue
             seen.add(key)
             offset.setdefault((r["g"], r["id"], stat), []).append((float(r["L"]), w, f))
-            legs.append({**base, "lab": f"{r['n']} {r['L']:g}+ {STAT_LABEL.get(stat, stat)}".replace(".5+", "+").replace(f"{r['L']:g}+", f"{int(r['L'] + 0.5)}+"),
+            legs.append({**base, "lab": rung_label(r["n"], r["L"], stat),
                          "L": r["L"], "d": "over", "w": _r(w), "wv": _r(f), "h": 0.0, "pm": _r(po), "pk": _r(f), "bk": prices,
                          "src": "blend", "t": ["alt rung"], "c": {"k": "prop", "p": r["id"], "tm": r["t"], "r": role, "s": stat, "dir": "over"}})
     # ---- moved lines the books don't post: the model's curve plus the main line's correction

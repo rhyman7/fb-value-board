@@ -107,3 +107,55 @@ def test_college_passing_td_correction_lowers_the_chance():
     fixed, before = m.iso["pass_td|QB"](x), base(x)
     assert np.all(np.diff(m.iso["pass_td|QB"](np.linspace(0, 1, 101))) >= 0)
     assert np.mean(fixed - before) < 0 and np.mean(np.abs(fixed - before)) < 0.08
+
+
+def test_alternate_rung_label_is_the_number_needed():
+    """parlays.rung_label: over 49.5 reads "50+", as the books show it (it read "49+" on the NFL legs)."""
+    assert X.rung_label("A Player", 49.5, "rush_yds") == "A Player 50+ rush yds"
+    assert X.rung_label("A Player", 9.5, "rec_yds") == "A Player 10+ rec yds"
+    assert X.rung_label("A Player", 0.5, "receptions").startswith("A Player 1+ ")
+
+
+_PAGE_JS = r"""
+const fs = require("fs");
+const h = fs.readFileSync(process.argv[2], "utf8"), m = h.match(/<script>([\s\S]*?)<\/script>/g);
+const c = m[m.length - 1].replace(/^<script>|<\/script>$/g, "");
+const b = c.slice(c.indexOf("function Phi("), c.indexOf("function legPrice("));
+const td = {"R1|0.5": [0.9335, 1.4537], "R2|0.5": [1.016, 1.4428], "R1|1.5": [1.0066, 1.0309], "R2|1.5": [1.1048, 1.1358]};
+const corr = {nfl: {props: {"team|pass_td@QB|anytime_td@R1": 0.4, "team|anytime_td@R1|pass_td@QB": 0.4, "opp|pass_td@QB|pass_td@QB": 0.1}, game: {}, td}};
+const J = new Function("CORR", "GAMES", b + ";return {jointGroup, tdNested, pairRho};")(corr, {});
+const mk = (tm, s, d, L, w, p, r) => ({lg: "nfl", g: "G", m: "prop", s, d, L, w, h: 0, tm, c: {p, r}});
+const out = {};
+const q = mk("A", "pass_td", "over", 0.5, 0.8, "p0", "QB"), a = mk("A", "anytime_td", "over", 0.5, 0.45, "p1", "R1"), r2 = mk("A", "anytime_td", "over", 0.5, 0.35, "p2", "R2");
+out.nested = J.tdNested(q, a) != null && J.tdNested(q, r2) != null;
+out.pairs = [[q, a], [q, r2], [a, r2]].map(g => J.jointGroup(g, true).p);
+out.slip3 = J.jointGroup([q, a, r2], true).p;
+out.search3 = J.jointGroup([q, a, r2], false).p;
+out.four = J.jointGroup([mk("A", "pass_td", "under", 1.5, 0.55, "q1", "QB"), mk("A", "anytime_td", "over", 0.5, 0.4, "r1", "R1"),
+                         mk("B", "pass_td", "under", 1.5, 0.55, "q2", "QB"), mk("B", "anytime_td", "over", 0.5, 0.4, "r2", "R1")], true);
+console.log(JSON.stringify(out));
+"""
+
+
+def test_parlays_page_joint_chance_never_exceeds_a_pair_inside_it(tmp_path):
+    """site/parlays.html jointGroup, run in node: a quarterback's TD pass with two teammates'
+    touchdowns is no likelier than the two touchdowns alone (it was: the nested pair was priced
+    by the pairwise product), on the slip and in the search; and a four-leg group whose pair
+    correlations cannot all hold is still priced instead of refused. The copy in docs/ matches."""
+    import json
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    import pytest
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "site" / "parlays.html").read_text() == (root / "docs" / "parlays.html").read_text()
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    js = tmp_path / "t.js"
+    js.write_text(_PAGE_JS)
+    out = json.loads(subprocess.run(["node", str(js), str(root / "site" / "parlays.html")], capture_output=True, text=True, check=True).stdout)
+    assert out["nested"]
+    assert out["slip3"] <= min(out["pairs"]) + 1e-9 and out["search3"] <= min(out["pairs"]) + 1e-9
+    assert out["slip3"] > 0.5 * min(out["pairs"])                       # and not crushed either
+    assert out["four"]["ok"] and 0 < out["four"]["p"] < 0.4 * 0.4 * 1.5
