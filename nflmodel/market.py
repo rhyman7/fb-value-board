@@ -200,6 +200,82 @@ def store(rows: pd.DataFrame, league: str, root: Path = DIR) -> int:
     return int(len(rows))
 
 
+# ---------------- who was quoting (Dec 3, 2026) ----------------
+# store() writes a quote only when it changes, so a book that takes a game off its board leaves
+# no trace: its last stored quote looked current for ever. The presence log records it. Each
+# main snapshot appends one row per event x book x market whose state changed: `present` 1 when
+# the book shows the market (again), 0 when the game is still listed but the book no longer
+# shows it. Append-only, like the quotes. A quote whose last state is 0 is not used: by the
+# boards and alerts (quotes_for) and as a closing line (_closing, state at kickoff). A key
+# with no row yet is taken as present, so nothing changes before the log's first entry and no
+# game that kicked off before it is regraded. One snapshot without the book is enough (Ryan's
+# choice A; PULL_AFTER is the number of snapshots in a row).
+PRES_COLS = ["snapshot", "league", "event_id", "book", "market", "present"]
+PRES_KEY = ["event_id", "book", "market"]
+PULL_AFTER = 1
+
+
+def presence_path(league: str, root: Path = DIR) -> Path:
+    return root / f"presence_{league}.csv"
+
+
+def load_presence(league: str, root: Path = DIR) -> pd.DataFrame:
+    path = presence_path(league, root)
+    if not path.exists():
+        return pd.DataFrame(columns=PRES_COLS)
+    return pd.read_csv(path, dtype={"event_id": str})[PRES_COLS]
+
+
+def store_presence(events: list[dict], rows: pd.DataFrame, league: str, stamp: str, root: Path = DIR, known: pd.DataFrame | None = None) -> int:
+    """Append the presence changes of one main snapshot. events: the games the API listed (not
+    yet kicked off); rows: flatten()'s quotes for them; known: the quotes stored before this
+    snapshot (their keys can be marked absent even with no presence row yet). Returns rows appended."""
+    listed = {str(e.get("id")) for e in events or [] if e.get("id")}
+    if not listed:
+        return 0
+    old = load_presence(league, root)
+    state = {tuple(k): int(v) for k, v in zip(old[PRES_KEY].itertuples(index=False, name=None), old["present"])} if len(old) else {}
+    now = set(rows[rows["market"].isin(MARKETS)][PRES_KEY].drop_duplicates().itertuples(index=False, name=None)) if len(rows) else set()
+    was = {k for k, v in state.items() if v == 1}
+    if known is not None and len(known):
+        was |= {k for k in known[known["market"].isin(MARKETS)][PRES_KEY].drop_duplicates().itertuples(index=False, name=None) if k not in state}
+    new = [(k, 1) for k in sorted(now) if state.get(k) != 1]
+    new += [(k, 0) for k in sorted(was - now) if k[0] in listed]
+    if not new:
+        return 0
+    out = pd.DataFrame([{"snapshot": stamp, "league": league, "event_id": k[0], "book": k[1], "market": k[2], "present": v} for k, v in new], columns=PRES_COLS)
+    path = presence_path(league, root)
+    root.mkdir(parents=True, exist_ok=True)
+    out.to_csv(path, mode="a", header=not path.exists(), index=False)
+    return int(len(out))
+
+
+def pulled(league: str, root: Path = DIR, at: dict | pd.Timestamp | None = None) -> set:
+    """The (event_id, book, market) keys whose last presence row is 0: as of now, as of one time,
+    or per event as of the time given for it (at: {event_id: UTC Timestamp}, for closing lines;
+    events not in the dict are read as of now)."""
+    pres = load_presence(league, root)
+    if pres.empty:
+        return set()
+    pres = pres.assign(ts=pd.to_datetime(pres["snapshot"], utc=True))
+    if isinstance(at, dict):
+        cut = pres["event_id"].map(lambda e: at.get(e))
+        pres = pres[[c is None or pd.isna(c) or t < pd.Timestamp(c) for c, t in zip(cut, pres["ts"])]]
+    elif at is not None:
+        pres = pres[pres["ts"] < pd.Timestamp(at)]
+    last = pres.sort_values("ts", kind="stable").groupby(PRES_KEY)["present"].last()
+    return set(last[last == 0].index)
+
+
+def drop_pulled(rows: pd.DataFrame, league: str, root: Path = DIR, at: dict | pd.Timestamp | None = None) -> pd.DataFrame:
+    """rows without the main-market quotes of books that are no longer showing them (pulled)."""
+    gone = pulled(league, root, at)
+    if not gone or rows.empty:
+        return rows
+    keep = [k not in gone for k in zip(rows["event_id"].astype(str), rows["book"], rows["market"])]
+    return rows[keep].reset_index(drop=True)
+
+
 def snapshot(client, league: str, now: dt.datetime | None = None, root: Path = DIR) -> int:
     """Fetch and store one snapshot. Returns rows appended; -1 if the fetch failed."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -212,8 +288,13 @@ def snapshot(client, league: str, now: dt.datetime | None = None, root: Path = D
     # only games not yet kicked off: a book's in-game line is not a pre-game quote
     events = [e for e in (events or []) if _commence(e) is None or _commence(e) > now]
     rows = flatten(events, league, stamp)
+    try:                                          # who is quoting what, before the new rows join the stored ones
+        seen = store_presence(events, rows, league, stamp, root, known=load(league, root, all_books=True))
+    except Exception as exc:
+        seen = 0
+        print(f"  market presence {league}: skipped ({exc})")
     n = store(rows, league, root)
-    print(f"  market snapshot {league}: {len(events or [])} games, {len(rows)} quotes, {n} new rows")
+    print(f"  market snapshot {league}: {len(events or [])} games, {len(rows)} quotes, {n} new rows, {seen} presence changes")
     return n
 
 
@@ -427,6 +508,7 @@ def quotes_for(games: pd.DataFrame, league: str, names: dict | None = None, root
         if len(rows):                              # a game that has kicked off has no pre-game quote any more
             now = pd.Timestamp.now(tz="UTC") if before is None else before
             rows = rows[pd.to_datetime(rows["commence"], utc=True, errors="coerce") > now]
+        rows = drop_pulled(rows, league, root, before)   # a book no longer showing a game is not a quote
         rows = match_games(rows, games, league, names)
     except Exception as exc:
         print(f"  market quotes {league}: skipped ({exc})")
@@ -580,6 +662,11 @@ def _closing(games: pd.DataFrame, league: str, kickoffs: dict, names: dict | Non
         return out
     rows = rows[rows["game_id"].notna() & (rows["book"] == book)].copy()
     rows["ts"] = pd.to_datetime(rows["snapshot"], utc=True)
+    try:                                          # a line the book had pulled by kickoff is not its close
+        at = {str(e): pd.Timestamp(kickoffs[g]) for e, g in zip(rows["event_id"], rows["game_id"]) if kickoffs.get(g) is not None}
+        rows = drop_pulled(rows, league, root, at)
+    except Exception as exc:
+        print(f"  closing quotes {league}: presence not read ({exc})")
     for gid, q in rows.groupby("game_id"):
         ko = kickoffs.get(gid)
         if ko is None:

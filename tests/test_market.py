@@ -191,6 +191,46 @@ def test_snapshot_and_quotes_skip_games_that_kicked_off(tmp_path):
     assert not M.quotes_for(games, "nfl", root=tmp_path, before=pd.Timestamp("2026-11-01T18:00Z"))["latest"]
 
 
+def test_a_pulled_line_is_not_a_quote(tmp_path):
+    """The presence log: a book that stops showing a game (its last quote unchanged, so store()
+    writes nothing) is dropped from the board's quotes and from the closing line, and comes back
+    with its old quote when it shows the game again."""
+    import copy
+    import datetime as dt
+
+    class Fx:
+        ready, remaining, used_this_run = True, None, 0
+        def __init__(self): self.events = copy.deepcopy(EVENTS[:1])
+        def sport_odds(self, sport, params): return self.events
+    at = lambda h: dt.datetime(2026, 10, 30, h, 0, tzinfo=dt.timezone.utc)
+    games = pd.DataFrame({"game_id": ["2026_09_DEN_KC"], "home_team": ["KC"], "away_team": ["DEN"], "gameday": ["2026-11-01"]})
+    books = lambda before=None: set(M.quotes_for(games, "nfl", root=tmp_path, before=before)["latest"].get("2026_09_DEN_KC", {}))
+    fx = Fx()
+    M.store(M.flatten(fx.events, "nfl", "2026-10-29 12:00"), "nfl", tmp_path)        # quotes stored before the log existed
+    assert not M.presence_path("nfl", tmp_path).exists() and M.pulled("nfl", tmp_path) == set()
+    full = fx.events[0]["bookmakers"]
+    fx.events[0]["bookmakers"] = [b for b in full if b["key"] != "pinnacle"]      # the first logged run: Pinnacle already gone
+    M.snapshot(fx, "nfl", now=at(10), root=tmp_path)
+    pres = M.load_presence("nfl", tmp_path)
+    assert len(pres) == 9 and int((pres["present"] == 0).sum()) == 3 and set(pres[pres["present"] == 0]["book"]) == {"pinnacle"}
+    before = pd.Timestamp("2026-11-01T16:00Z")
+    assert books(before) == {"draftkings", "kalshi"}
+    assert books(pd.Timestamp("2026-10-30T09:00Z")) == {"pinnacle", "draftkings", "kalshi"}    # before it was pulled
+    ko = {"2026_09_DEN_KC": pd.Timestamp("2026-11-01T17:00Z")}
+    q = M.closing_quotes(games, "nfl", ko, root=tmp_path)
+    assert q["2026_09_DEN_KC"]["close_book"] == "draftkings"                       # not Pinnacle's pulled number
+    assert M.snapshot(fx, "nfl", now=at(12), root=tmp_path) == 0 and len(M.load_presence("nfl", tmp_path)) == 9   # no change, no rows
+    fx.events[0]["bookmakers"] = full                                              # back, at the same prices
+    assert M.snapshot(fx, "nfl", now=at(14), root=tmp_path) == 0                  # store() writes no quote row
+    assert len(M.load_presence("nfl", tmp_path)) == 12 and M.pulled("nfl", tmp_path) == set()
+    assert books(before) == {"pinnacle", "draftkings", "kalshi"}
+    assert M.closing_quotes(games, "nfl", ko, root=tmp_path)["2026_09_DEN_KC"]["close_book"] == "pinnacle"
+    # a game the API no longer lists (kicked off, postponed) is not marked pulled
+    fx.events = []
+    M.snapshot(fx, "nfl", now=at(16), root=tmp_path)
+    assert len(M.load_presence("nfl", tmp_path)) == 12
+
+
 # --------------------------------------------------------------------------
 # Historical backfill (nflmodel/marketbackfill.py): planning and the fetch loop, no API calls
 # --------------------------------------------------------------------------
