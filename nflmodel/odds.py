@@ -30,7 +30,9 @@ def power_exponent(implied_a, implied_b, iters: int = 60):
         k = (lo + hi) / 2
         too_big = a ** k + b ** k > 1          # sum falls as k rises
         lo, hi = np.where(too_big, k, lo), np.where(too_big, hi, k)
-    return (lo + hi) / 2
+    # a missing side has no answer: NaN > 1 is False, so the search used to slide to k = 0.2 and
+    # no_vig_power gave the side that was there about 90% (fixed Dec 3, 2026)
+    return np.where(np.isfinite(a) & np.isfinite(b), (lo + hi) / 2, np.nan)
 
 
 def no_vig_power(odds_a, odds_b):

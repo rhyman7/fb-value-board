@@ -34,6 +34,7 @@ Stats are official box scores, which in college count sacks as quarterback runs.
 """
 from __future__ import annotations
 
+import warnings
 import json
 
 import numpy as np
@@ -414,6 +415,11 @@ def walk_forward(table: pd.DataFrame, first_test: int = C.FIRST_TEST_SEASON, loo
                     cur.loc[sel, stat + "_proj"] = _calibrate(h, cur[sel], stat)
                 continue
             h = qb_fit if stat in PASS_STATS else hist
+            if h.empty:                           # nothing to fit on: the same blanks as before, without numpy's warnings
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", RuntimeWarning)
+                    cur[stat + "_proj"] = _calibrate(h, cur, stat)
+                continue
             cur[stat + "_proj"] = _calibrate(h, cur, stat)
         cur = _matchup(cur, out, dvp)
         out.append(cur)

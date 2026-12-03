@@ -147,18 +147,22 @@ def defenders_missing(games: pd.DataFrame, box: pd.DataFrame) -> pd.DataFrame:
     over the team's earlier games this season, games they appeared in) who recorded no stat in the
     previous game; chg_def<k>, that less its average over the three games before. k in pr, cov, tk.
     An upcoming game reads the latest played game."""
-    g = games[["game_id", "season", "order", "home_id", "away_id", "home_team", "away_team", "played"]]
-    keep = ["game_id", "season", "order", "team_id", "team", "played"]
+    # games in the order they were played: every postseason game shares one `order`
+    # (config.POSTSEASON_WEEK), so a playoff team's later home game used to sort ahead of its
+    # earlier away game and its "previous game" came from the future (6 of 972 postseason
+    # team-games, 2014-25; fixed Dec 3, 2026). Kickoff breaks the tie.
+    g = games[["game_id", "season", "order", "kickoff", "home_id", "away_id", "home_team", "away_team", "played"]]
+    keep = ["game_id", "season", "order", "kickoff", "team_id", "team", "played"]
     tm = pd.concat([g.rename(columns={"home_id": "team_id", "home_team": "team"})[keep],
                     g.rename(columns={"away_id": "team_id", "away_team": "team"})[keep]])
-    tm = tm[tm.team != C.POOL].sort_values(["team", "order"]).reset_index(drop=True)
+    tm = tm[tm.team != C.POOL].sort_values(["team", "order", "kickoff", "game_id"], kind="stable").reset_index(drop=True)
     p = box.merge(tm[["game_id", "team_id", "team"]], on=["game_id", "team_id"], how="inner")
     tot = p.groupby(["game_id", "team_id"])[list(CORE)].transform("sum")
     for k in CORE:
         p[k] = p[k] / tot[k].replace(0, np.nan)
     out = []
     for (team, season), t in tm.groupby(["team", "season"], sort=False):
-        t = t.sort_values("order")
+        t = t.sort_values(["order", "kickoff", "game_id"], kind="stable")
         gids = list(t["game_id"])
         done = dict(zip(t["game_id"], t["played"].astype(bool)))
         pt = p[(p["team"] == team) & p["game_id"].isin(gids)]

@@ -255,7 +255,9 @@ def main():
             print(f"  dashboard feed skipped ({exc})")
         try:                            # the Recommended list's prop unders (nflmodel/recommended.py), from the Props section just built
             from nflmodel import recommended
-            print(f"  recommended: {recommended.update_props(int(ix['season']))}")
+            # the index's "season" is a summary dict; the season number is on each week (int() of the
+            # dict raised on every run until Dec 3, 2026, and this step was silently skipped)
+            print(f"  recommended: {recommended.update_props(max(int(w['season']) for w in ix['weeks']))}")
         except Exception as exc:
             print(f"  recommended list skipped ({exc})")
         try:                            # the TD tracker carries the new anytime-TD prices

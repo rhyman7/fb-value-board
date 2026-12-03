@@ -181,6 +181,26 @@ boards in detail; this file is the rules.
   holdout that made money) an NFL total opener gets no bucket stake: it stays on the sheet as an
   opener bet and in the ledger, at no stake, as the page's "tracking, not a bet type" says.
   College is unchanged. Past ledger rows are not touched. `tests/test_sheet.py` holds it.
+- **Small fixes from the outside review (Dec 3, 2026; `tests/test_small_fixes.py`).** (1) `run_props.py`
+  passed the Props index's season *summary* to `recommended.update_props`, so the step raised and
+  was skipped on every run; it passes the season number. (2) Downloads are written to
+  `<name>.part` and renamed when complete (`nflmodel/data._download`, `cfbmodel/data._get_pbp_once`,
+  `cfbmodel/players_data`): a cut-off download no longer leaves a partial file that a retry takes
+  for the real one, or replaces a good copy. (3) `odds.power_exponent` returns NaN when a side is
+  missing (`no_vig_power` gave the other side about 90%). (4) A prop closing value carried across
+  a line move is held inside 0 to 1 (`proplog`). (5) An empty history in
+  `cfbmodel/players.py` fits without numpy's warnings (the test run had 35). (6)
+  `cfbmodel/extra.defenders_missing` orders a team's games by kickoff within one `order`: every
+  postseason game shares `POSTSEASON_WEEK`, so a playoff team's later home game was read before
+  its earlier away game. `def_missing_2017/2024/2025.csv` were rebuilt (11 postseason rows
+  changed, nothing else). The other inputs that sort on `order` were not changed. (7) A
+  moneyline's `close_line` is blank in `ledger._clv` and `archive.closing_value` (it held the
+  game's closing total); the Live record's Close column hides it on the rows already written.
+  (8) `archive.closing_value` values a Kalshi best price after its fee
+  (`odds.kalshi_effective_odds`): it read `best_odds_net`, which nothing writes. (9) Role data
+  goes through the Dec 1 guard: `roles.load_guarded` (live builds) retries and raises `BuildStop`
+  when this season's role files have loaded before; `roles.depth` and `roles.practice` no longer
+  turn a failed download into "no data" once a saved copy exists.
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to

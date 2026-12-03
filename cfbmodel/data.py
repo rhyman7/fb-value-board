@@ -13,6 +13,7 @@ Only the season in progress (or a missing one) is downloaded again.
 """
 from __future__ import annotations
 
+import os
 import datetime as dt
 import io
 import re
@@ -69,9 +70,14 @@ def _get_pbp_once(season: int) -> pd.DataFrame:
     C.RAW.mkdir(parents=True, exist_ok=True)
     path = C.RAW / f"pbp_{season}.parquet"
     req = urllib.request.Request(url, headers={"User-Agent": "cfb-model"})
-    with urllib.request.urlopen(req, timeout=600) as r, open(path, "wb") as f:
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
+    tmp = path.with_name(path.name + ".part")            # complete before it takes the real name (nflmodel/data._download)
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r, open(tmp, "wb") as f:
+            while chunk := r.read(1 << 20):
+                f.write(chunk)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
     import pyarrow.parquet as pq
     have = set(pq.ParquetFile(path).schema.names)
     p = pd.read_parquet(path, columns=[c for c in PBP_COLS if c in have])
