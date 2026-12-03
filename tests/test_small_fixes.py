@@ -120,3 +120,18 @@ def test_playoff_games_are_read_in_the_order_they_were_played():
     a = out[out.team == "A"].set_index("game_id")
     # the semifinal (game 2) reads the regular-season game, where nobody was missing; the final reads the semifinal, where he was
     assert a.loc[2, "miss_deftk"] == 0 and a.loc[3, "miss_deftk"] > 0
+
+
+def test_opening_line_backtest_does_not_know_the_game_day_wind():
+    """The blind frame hides the recorded wind, and a frame with no wind at all reads every outdoor
+    game at the usual 8 mph with wind_known 0 (it used to come out blank, which emptied the table)."""
+    src = (ROOT / "nflmodel" / "pipeline.py").read_text()
+    assert "blind = games.assign(home_qb_id=np.nan, away_qb_id=np.nan, wind=np.nan)" in src
+    fx = (ROOT / "nflmodel" / "features_ext.py").read_text()
+    assert 'df["wind"] = wind.fillna(8.0 if pd.isna(med) else med)' in fx
+    wind = pd.Series([np.nan, np.nan, 0.0])                      # two outdoor games with no wind, one indoor
+    outdoor, played = pd.Series([True, True, False]), pd.Series([True, False, True])
+    w = wind.where(outdoor, 0.0)
+    med = w[outdoor & played].median()
+    out = w.fillna(8.0 if pd.isna(med) else med)
+    assert list(out) == [8.0, 8.0, 0.0] and int((outdoor & wind.notna()).sum()) == 0

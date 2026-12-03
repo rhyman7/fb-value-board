@@ -131,7 +131,11 @@ def add_context(df: pd.DataFrame) -> pd.DataFrame:
     outdoor = df["indoor"] == 0
     wind = df["wind"].where(outdoor, 0.0)
     df["wind_known"] = (outdoor & df["wind"].notna()).astype(int)
-    df["wind"] = wind.fillna(wind[outdoor & df["played"]].median() if (outdoor & df["played"]).any() else 8.0)
+    med = wind[outdoor & df["played"]].median() if (outdoor & df["played"]).any() else np.nan
+    # 8 mph is the usual outdoor wind (the median of every played outdoor game); it is also the
+    # value when no game has a recorded wind at all, as in the opening-line backtest, where the
+    # game-day wind is hidden because it is not known when the opener is posted
+    df["wind"] = wind.fillna(8.0 if pd.isna(med) else med)
     temp = df["temp"].where(outdoor, 68.0)
     df["temp"] = temp.fillna(60.0)
     df["wind_hi"] = (df["wind"] - 10).clip(lower=0)

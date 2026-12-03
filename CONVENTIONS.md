@@ -201,6 +201,13 @@ boards in detail; this file is the rules.
   goes through the Dec 1 guard: `roles.load_guarded` (live builds) retries and raises `BuildStop`
   when this season's role files have loaded before; `roles.depth` and `roles.practice` no longer
   turn a failed download into "no data" once a saved copy exists.
+- **The NFL opening-line backtest does not know the game-day wind (Dec 3, 2026; outside review
+  F-07).** `pipeline.run` builds its blind frame with `wind=np.nan` as well as no quarterbacks, as
+  the college report already did; `features_ext.add_context` reads a frame with no recorded wind
+  at the usual 8 mph (the median of every played outdoor game) with `wind_known` 0. Wind is not in
+  the margin model, so the spread rows, the early-line weight and the opener stakes are unchanged.
+  The totals rows move (3+ points off: 62-50 before, 55-38 after, on a same-data rerun); that
+  table gives no stake (see "Opener totals are sized from the totals record").
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to
