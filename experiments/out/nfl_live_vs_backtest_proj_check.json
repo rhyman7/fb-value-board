@@ -1,0 +1,75 @@
+{
+ "props": 2634,
+ "by_stat": {
+  "rec_yds": {
+   "n": 697,
+   "board_logged": 32.99,
+   "bet_time": 34.78,
+   "hybrid": 32.99,
+   "game_day": 34.55,
+   "board_minus_bet_time": -1.79,
+   "hybrid_minus_bet_time": -1.79,
+   "board_minus_hybrid": 0.0
+  },
+  "receptions": {
+   "n": 692,
+   "board_logged": 2.93,
+   "bet_time": 3.09,
+   "hybrid": 2.96,
+   "game_day": 3.09,
+   "board_minus_bet_time": -0.17,
+   "hybrid_minus_bet_time": -0.14,
+   "board_minus_hybrid": -0.03
+  },
+  "rush_yds": {
+   "n": 349,
+   "board_logged": 35.33,
+   "bet_time": 36.5,
+   "hybrid": 34.61,
+   "game_day": 36.9,
+   "board_minus_bet_time": -1.17,
+   "hybrid_minus_bet_time": -1.89,
+   "board_minus_hybrid": 0.72
+  },
+  "carries": {
+   "n": 218,
+   "board_logged": 10.76,
+   "bet_time": 11.13,
+   "hybrid": 10.59,
+   "game_day": 11.22,
+   "board_minus_bet_time": -0.37,
+   "hybrid_minus_bet_time": -0.54,
+   "board_minus_hybrid": 0.16
+  },
+  "pass_yds": {
+   "n": 137,
+   "board_logged": 219.49,
+   "bet_time": 210.02,
+   "hybrid": 209.25,
+   "game_day": 215.76,
+   "board_minus_bet_time": 9.47,
+   "hybrid_minus_bet_time": -0.77,
+   "board_minus_hybrid": 10.25
+  },
+  "pass_att": {
+   "n": 137,
+   "board_logged": 30.8,
+   "bet_time": 29.06,
+   "hybrid": 29.01,
+   "game_day": 29.87,
+   "board_minus_bet_time": 1.73,
+   "hybrid_minus_bet_time": -0.06,
+   "board_minus_hybrid": 1.79
+  }
+ },
+ "shares": {
+  "target_share_expected_set": 0.1064,
+  "target_share_who_played": 0.1132,
+  "carry_share_expected_set": 0.1133,
+  "carry_share_who_played": 0.1213
+ },
+ "skill_players_per_team_game": {
+  "expected": 13.42,
+  "who_played": 12.01
+ }
+}
