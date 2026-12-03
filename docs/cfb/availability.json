@@ -1,112 +1,405 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-12-02T13:49Z",
- "today": "2026-12-02",
+ "fetched": "2026-12-03T20:31Z",
+ "today": "2026-12-03",
  "teams": {
-  "Texas Tech": {
-   "conf": "Big 12",
-   "abbr": "TTU",
+  "Georgia": {
+   "conf": "SEC",
+   "abbr": "UGA",
    "report": "Initial",
-   "published": "2026-12-01",
-   "posted": "21:00:00",
-   "game_date": "2026-12-04",
-   "game_time": "19:00:00",
-   "opponent": "Utah",
+   "published": "2026-12-02",
+   "posted": "19:10:00",
+   "game_date": "2026-12-05",
+   "game_time": "15:00:00",
+   "opponent": "Texas",
    "players": [
     {
-     "name": "Quinten Joyner",
+     "name": "Nate Frazier",
      "pos": "RB",
-     "number": "0",
-     "status": "Questionable",
-     "season_out": false
-    },
-    {
-     "name": "Peyton Morgan",
-     "pos": "S",
      "number": "3",
      "status": "Questionable",
      "season_out": false
     },
     {
-     "name": "Jalen Jones",
+     "name": "Landon Roldan",
      "pos": "WR",
+     "number": "8",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "AJ Kruah",
+     "pos": "ILB",
+     "number": "13",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Amaris Williams",
+     "pos": "OLB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kyron Jones",
+     "pos": "DB",
+     "number": "31",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Drew Bobo",
+     "pos": "OL",
+     "number": "74",
+     "status": "Questionable",
+     "season_out": false
+    }
+   ]
+  },
+  "Indiana": {
+   "conf": "Big Ten",
+   "abbr": "IU",
+   "report": "Initial",
+   "published": "2026-12-02",
+   "posted": "19:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "19:00:00",
+   "opponent": "UCLA",
+   "players": [
+    {
+     "name": "A.J. Harris",
+     "pos": "DB",
+     "number": "4",
+     "status": "Doubtful",
+     "season_out": false
+    },
+    {
+     "name": "Kellan Wyatt",
+     "pos": "DL",
+     "number": "18",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Drew Clausen",
+     "pos": "LS",
+     "number": "49",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Joe Brunner",
+     "pos": "OL",
+     "number": "56",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bray Lynch",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Miami": {
+   "conf": "ACC",
+   "abbr": "MIA",
+   "report": "Initial",
+   "published": "2026-12-02",
+   "posted": "20:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "12:00:00",
+   "opponent": "Wake Forest",
+   "players": [
+    {
+     "name": "Malachi Toney",
+     "pos": "WR",
+     "number": "1",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Joshua Moore",
+     "pos": "WR",
+     "number": "3",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "CharMar Brown",
+     "pos": "RB",
      "number": "6",
      "status": "Out",
      "season_out": false
     },
     {
-     "name": "Austin Romaine",
-     "pos": "LB",
-     "number": "15",
+     "name": "Elija Lofton",
+     "pos": "TE",
+     "number": "9",
      "status": "Probable",
      "season_out": false
     },
     {
-     "name": "Miquel Dingle Jr.",
-     "pos": "S",
-     "number": "21",
+     "name": "Romanas \"OJ\" Frederique Jr.",
+     "pos": "DB",
+     "number": "29",
      "status": "Out",
      "season_out": false
     },
     {
-     "name": "Marcus Ramon-Edwards",
-     "pos": "S",
-     "number": "22",
-     "status": "Questionable",
-     "season_out": false
-    },
-    {
-     "name": "LaDamion Guyton",
-     "pos": "OLB",
-     "number": "32",
-     "status": "Questionable",
-     "season_out": false
-    },
-    {
-     "name": "Wesley Smith",
-     "pos": "LB",
-     "number": "40",
-     "status": "Questionable",
-     "season_out": false
-    },
-    {
-     "name": "Cash Cleveland",
+     "name": "Jackson Cantwell",
      "pos": "OL",
-     "number": "52",
-     "status": "Probable",
+     "number": "79",
+     "status": "Questionable",
      "season_out": false
     },
     {
-     "name": "Connor Carty",
-     "pos": "OL",
-     "number": "61",
-     "status": "Probable",
+     "name": "Luka Gilbert",
+     "pos": "TE",
+     "number": "88",
+     "status": "Out",
      "season_out": false
     }
    ]
   },
-  "Utah": {
-   "conf": "Big 12",
-   "abbr": "UTAH",
+  "Texas": {
+   "conf": "SEC",
+   "abbr": "TEX",
    "report": "Initial",
-   "published": "2026-12-01",
-   "posted": "21:00:00",
-   "game_date": "2026-12-04",
-   "game_time": "19:00:00",
-   "opponent": "Texas Tech",
+   "published": "2026-12-02",
+   "posted": "19:10:00",
+   "game_date": "2026-12-05",
+   "game_time": "15:00:00",
+   "opponent": "Georgia",
    "players": [
     {
-     "name": "Karson Kaufusi",
-     "pos": "DT",
-     "number": "51",
+     "name": "Colin Simmons",
+     "pos": "EDG",
+     "number": "1",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Hollywood Smothers",
+     "pos": "RB",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kobe Black",
+     "pos": "DB",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Zina Umeozulu",
+     "pos": "EDG",
+     "number": "19",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Brandon Baker",
+     "pos": "OL",
+     "number": "73",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Trevor Goosby",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Andre Cojoe",
+     "pos": "OL",
+     "number": "77",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Nick Townsend",
+     "pos": "TE",
+     "number": "81",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Hero Kanu",
+     "pos": "DL",
+     "number": "93",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "UCLA": {
+   "conf": "Big Ten",
+   "abbr": "UCLA",
+   "report": "Initial",
+   "published": "2026-12-02",
+   "posted": "19:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "19:00:00",
+   "opponent": "Indiana",
+   "players": [
+    {
+     "name": "Mikey Matthews",
+     "pos": "WR",
+     "number": "7",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Nico Iamaleava",
+     "pos": "QB",
+     "number": "9",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Jalen Woods",
+     "pos": "LB",
+     "number": "9",
      "status": "Doubtful",
      "season_out": false
     },
     {
-     "name": "Logan Castor",
-     "pos": "LS",
+     "name": "Ryan McCulloch",
+     "pos": "OLB",
+     "number": "19",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Shane Rosenthal",
+     "pos": "WR",
+     "number": "20",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jonah Smith",
+     "pos": "WR",
+     "number": "24",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ashton Sanders",
+     "pos": "DL",
+     "number": "44",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Hall Schmidt",
+     "pos": "OL",
      "number": "65",
-     "status": "Questionable",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Jalen Saint Paul",
+     "pos": "WR",
+     "number": "86",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  },
+  "Wake Forest": {
+   "conf": "ACC",
+   "abbr": "WAKE",
+   "report": "Initial",
+   "published": "2026-12-02",
+   "posted": "20:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "12:00:00",
+   "opponent": "Miami",
+   "players": [
+    {
+     "name": "Gio Lopez",
+     "pos": "QB",
+     "number": "3",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Ty Clark III",
+     "pos": "RB",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Rushaun Tongue",
+     "pos": "DB",
+     "number": "6",
+     "status": "Doubtful",
+     "season_out": false
+    },
+    {
+     "name": "Langston Hardy",
+     "pos": "DL",
+     "number": "11",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Devin Cook",
+     "pos": "DB",
+     "number": "15",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Aiden Hall",
+     "pos": "LB",
+     "number": "21",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Tolu Olajide",
+     "pos": "OL",
+     "number": "55",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Dalton DeBoer",
+     "pos": "OL",
+     "number": "69",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Sydir Mitchell",
+     "pos": "DL",
+     "number": "71",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dylan Durbin",
+     "pos": "OL",
+     "number": "77",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Landon Morris",
+     "pos": "TE",
+     "number": "81",
+     "status": "Out",
      "season_out": false
     }
    ]
