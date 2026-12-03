@@ -80,3 +80,5 @@ game_id,team,kind,player_id,name,status,source
 2026_13_BUF_NE,NE,starter,00-0038476,Tommy DeVito,,"ESPN injury report Dec 1 2026 (Drake Maye Out, lower leg, listed Nov 30) + Boston Globe Nov 17 2026 (Maye sidelined, DeVito set to start) + DeVito started Week 12 (the 2026_12_NE_LAC row); board's game model had Drake Maye"
 2026_13_GB_NO,NO,out,00-0040743,Tyler Shough,Out,"ESPN (Schefter/Terrell) Dec 1 2026 2:21 pm ET + NFL.com (Garafolo) Dec 1 2026: out indefinitely, separated right shoulder (~6 weeks); Rattler to start"
 2026_14_NO_CAR,NO,out,00-0040743,Tyler Shough,Out,"ESPN (Schefter/Terrell) Dec 1 2026 2:21 pm ET + NFL.com (Garafolo) Dec 1 2026: out indefinitely, separated right shoulder (~6 weeks); Rattler to start"
+2026_13_LAC_TB,LAC,starter,00-0036355,Justin Herbert,,"nfelo qb_elos.csv, checked 2026-12-03: nfelo starts Justin Herbert, board had DJ Uiagalelei (auto, qbcheck)"
+2026_13_SF_NYG,SF,starter,00-0036972,Mac Jones,,"nfelo qb_elos.csv, checked 2026-12-03: nfelo starts Mac Jones, board had Brock Purdy (auto, qbcheck)"

@@ -1,19 +1,27 @@
 {
- "checked_utc": "2026-11-28T22:26:25Z",
+ "checked_utc": "2026-12-03T17:58:55Z",
  "games": 18,
- "compared": 21,
- "not_in_nfelo": 9,
+ "compared": 28,
+ "not_in_nfelo": 4,
  "disagree": [
   {
-   "game_id": "2026_12_SEA_SF",
+   "game_id": "2026_13_LAC_TB",
+   "team": "LAC",
+   "board": "DJ Uiagalelei",
+   "nfelo": "Justin Herbert",
+   "kickoff": "2026-12-06T18:00Z"
+  },
+  {
+   "game_id": "2026_13_SF_NYG",
    "team": "SF",
-   "board": "Mac Jones",
-   "nfelo": "Brock Purdy",
-   "kickoff": "2026-11-29T21:25Z"
+   "board": "Brock Purdy",
+   "nfelo": "Mac Jones",
+   "kickoff": "2026-12-06T18:00Z"
   }
  ],
  "changed": true,
  "key": [
-  "2026_12_SEA_SF|SF|Mac Jones|Brock Purdy"
+  "2026_13_LAC_TB|LAC|DJ Uiagalelei|Justin Herbert",
+  "2026_13_SF_NYG|SF|Brock Purdy|Mac Jones"
  ]
 }
