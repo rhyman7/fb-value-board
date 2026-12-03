@@ -1,18 +1,25 @@
 name: Outside ratings
 
-# Outside computer predictions for college football from The Prediction Tracker's season
-# archive (every tracked system's predicted margin for every game, recorded before kickoff),
-# for the pre-set test experiments/cfb_outside_ratings_test.py (Project doc
-# claude/plan-cfb-outside-ratings-test-2026-11-20.md). Run by hand only, from main. About 15
-# requests, under a minute. Adds files under data/cfb/outside/ and nothing else: no model,
-# board or scheduled-task change, and no Odds API credits.
+# Outside computer predictions from The Prediction Tracker's season archives (every tracked
+# system's predicted margin for every game, recorded before kickoff): college football for the
+# pre-set test experiments/cfb_outside_ratings_test.py (Project doc
+# claude/plan-cfb-outside-ratings-test-2026-11-20.md), and the NFL (from Dec 3, 2026) for grading
+# public systems against our own closes (claude/public-model-records-vs-close-evidence-2026-12-03.md).
+# Run by hand only, from main. About 15 requests for college, 30 for the NFL, a minute or two.
+# Adds files under data/cfb/outside/ or data/nfl/outside/ and nothing else: no model, board or
+# scheduled-task change, and no Odds API credits.
 
 on:
   workflow_dispatch:
     inputs:
+      league:
+        description: "Which archive"
+        type: choice
+        options: [cfb, nfl]
+        default: cfb
       first:
-        description: "First season to fetch"
-        default: "2015"
+        description: "First season to fetch (blank: 2015 for cfb, 1999 for nfl)"
+        default: ""
 
 permissions:
   contents: write
@@ -40,19 +47,28 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true
         env:
+          LEAGUE: ${{ inputs.league }}
           FIRST: ${{ inputs.first }}
-        run: python experiments/fetch_outside_ratings.py --from "${FIRST:-2015}"
+        run: |
+          if [ -n "$FIRST" ]; then
+            python experiments/fetch_outside_ratings.py --league "${LEAGUE:-cfb}" --from "$FIRST"
+          else
+            python experiments/fetch_outside_ratings.py --league "${LEAGUE:-cfb}"
+          fi
       - name: Commit
         if: always()
+        env:
+          LEAGUE: ${{ inputs.league }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ ! -d data/cfb/outside ]; then
+          DIR="data/${LEAGUE:-cfb}/outside"
+          if [ ! -d "$DIR" ]; then
             echo "::error::Nothing was saved. See the Fetch step's log."
             exit 1
           fi
-          git add data/cfb/outside
-          git diff --cached --quiet || git commit -m "Outside ratings: Prediction Tracker season files"
+          git add "$DIR"
+          git diff --cached --quiet || git commit -m "Outside ratings (${LEAGUE:-cfb}): Prediction Tracker season files"
           # GitHub sometimes rejects a push with a passing server error (Nov 24, 2026): try up to 4 times, 15 s apart
           for i in 1 2 3 4; do
             git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && break
