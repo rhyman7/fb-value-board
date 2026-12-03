@@ -896,9 +896,10 @@ boards in detail; this file is the rules.
   - `scripts/tasks/weekly_review.md`: the two **Weekly Review** tasks.
   - `scripts/tasks/weekly_digest.md`: the **Weekly digest** task (Tuesday 2:40 pm ET, Nov 25, 2026):
     one message a week on what changed in the model, the tests run, how the picks did and what
-    needs a decision (his own bets were taken out Dec 2, 2026, at his request). It reads this repo,
-    saves the digest to Ryan's private My Bets page (Weekly digest tab, date picker in the top bar)
-    and writes nothing to any repo. His own bets never go in a repo or on the site.
+    needs a decision. It reads this repo, saves the digest to Ryan's private **Weekly Digest** page
+    (https://claude.ai/artifact/6VRRLYBbC66u7pqTT74sve, past weeks in its top-bar date picker) and
+    writes nothing to any repo. Since Dec 2, 2026 (Ryan's call) the digest and My Bets are two
+    separate things: the task never reads or writes My Bets and never mentions his bets.
 - **Web addresses are the one exception.** In scheduled runs WebFetch only opens an address written
   out in the task's prompt or returned by a search; an address read from a file is not trusted. The
   Value Boards daily check fetches Covers team pages, so its prompt ends with the full Covers list
