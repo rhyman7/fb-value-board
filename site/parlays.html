@@ -429,6 +429,26 @@ function cholesky(R) {
   }
   return L;
 }
+// The copula correlation that reproduces a pair's joint chance: bothWin(pa, pb, rho) = p, by
+// bisection. A nested TD pair (tdNested) has its own joint chance, not a fitted correlation;
+// this is the correlation the simulation needs to keep that pair's chance inside a bigger group.
+const RHO_MAX = 0.97;
+function rhoFor(pa, pb, p) {
+  let lo = -RHO_MAX, hi = RHO_MAX;
+  if (p >= bothWin(pa, pb, hi)) return hi;
+  if (p <= bothWin(pa, pb, lo)) return lo;
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (bothWin(pa, pb, mid) < p) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+// Every leg winning is never likelier than any two of them winning, or any one (Dec 3, 2026).
+// Before it, a group with a nested TD pair was priced by the pairwise product even on the slip,
+// and a quarterback's TD pass with two teammates' touchdowns could show a higher chance than
+// the two touchdowns alone.
+function capByPairs(p, ws, pair2) {
+  let cap = Math.min(...ws);
+  for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++) cap = Math.min(cap, pair2(i, j));
+  return Math.min(p, cap);
+}
 function jointGroup(legs, exact) {
   const ws = legs.map(l => l.w + (l.h || 0));
   if (legs.length === 1) return { p: ws[0], known: true, ok: true };
@@ -440,20 +460,27 @@ function jointGroup(legs, exact) {
   } }
   const pair2 = (i, j) => NEST[i + "," + j] ?? bothWin(ws[i], ws[j], R[i][j]);
   if (legs.length === 2) return { p: pair2(0, 1), known, ok: true };
-  if (!exact || Object.keys(NEST).length) { // pairwise approximation (the search; and any group with a nested TD pair)
+  if (!exact) { // pairwise approximation (the search), held under every pair's chance
     let p = ws.reduce((a, b) => a * b, 1);
     for (let i = 0; i < legs.length; i++) for (let j = i + 1; j < legs.length; j++) p *= pair2(i, j) / (ws[i] * ws[j]);
-    return { p: Math.min(p, Math.min(...ws)), known, ok: true };
+    return { p: capByPairs(p, ws, pair2), known, ok: true };
   }
+  // the slip: the simulation for every group. A nested pair enters at the correlation that
+  // gives its own joint chance.
+  for (const k in NEST) { const [i, j] = k.split(",").map(Number); R[i][j] = R[j][i] = rhoFor(ws[i], ws[j], NEST[k]); }
+  // a set of pair correlations that cannot all hold at once: pull them all toward zero a
+  // little at a time until they can (one 10% step was not always enough, and the slip then
+  // said the books do not allow a combination they do)
   let L = cholesky(R);
-  if (!L) { for (let i = 0; i < R.length; i++) for (let j = 0; j < R.length; j++) if (i !== j) R[i][j] *= 0.9; L = cholesky(R); if (!L) return { ok: false }; }
+  for (let t = 0; !L && t < 25; t++) { for (let i = 0; i < R.length; i++) for (let j = 0; j < R.length; j++) if (i !== j) R[i][j] *= 0.9; L = cholesky(R); }
+  if (!L) return { ok: false, numeric: true };
   const n = 20000, Z = normals(n, Math.max(8, legs.length)), th = ws.map(PhiInv); let hit = 0;
   for (let s = 0; s < n; s++) {
     let ok = true;
     for (let i = 0; i < legs.length && ok; i++) { let x = 0; for (let k = 0; k <= i; k++) x += L[i][k] * Z[s][k]; if (x > th[i]) ok = false; }
     if (ok) hit++;
   }
-  return { p: hit / n, known, ok: true };
+  return { p: capByPairs(hit / n, ws, pair2), known, ok: true };
 }
 
 // ---------------------------------------------------------------- one leg at a book

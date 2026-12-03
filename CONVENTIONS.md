@@ -1426,6 +1426,23 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   `data/cfb/prop_params.json` (`experiments/cfb_pass_td_calibration.py --save`; PROPS.md "College
   passing-TD correction"). Only passing TDs: the same fix failed for the yardage stats and anytime TD.
   Keep it across refits (`cfb_propdist_test.py --save` does); rechecked in January.
+- **Parlays page joint chance: never above a pair inside it (both leagues, Dec 3, 2026; a
+  correctness fix from the outside review, F-02 and F-12, not a model test).** `jointGroup` in
+  `site/parlays.html` priced any group of three or more legs holding a nested TD pair
+  (`tdNested`: a quarterback's TD passes with a teammate's anytime TD) by the pairwise product,
+  even on the slip, and that product could exceed the chance of two of its own legs: 75 of the
+  164 live NFL quarterback-plus-two-teammates stacks and 19 of 42 college ones, by up to 2.4
+  points. Now the slip always runs the simulation; a nested pair enters at the correlation that
+  reproduces its own joint chance (`rhoFor`, capped at `RHO_MAX`); the search keeps the pairwise
+  product; and both are held under every single leg and every pair (`capByPairs`). When the pair
+  correlations cannot all hold at once the off-diagonals are pulled toward zero 10% at a time
+  (up to 25 times) instead of once, so a valid four-leg group is no longer refused with "The
+  books do not allow this combination" (196 of 1,144 both-quarterback groups were). No two-leg
+  chance changes. `tests/test_parlays.py` runs the page's own code in node (skipped where node
+  is missing) and checks `docs/parlays.html` is the same file.
+- **NFL alternate rung labels** (`parlays.rung_label`, Dec 3, 2026): over 49.5 reads "50+". All
+  1,422 NFL rung labels read one low ("49+") until then; the chance, prices and the logged keys
+  were always the line's own, and the college labels were right.
 - **College side-and-total pairs on the Parlays page** (Dec 1, 2026, Ryan's go-ahead after a pre-set
   test that passed): a college side with the same game's total uses college's own correlation,
   `data/cfb/parlay_corr.json` (`gg|fav|over|` with five buckets: 0-3, 3.5-7, 7.5-13, 13.5-20.5, 21+),
