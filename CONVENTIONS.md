@@ -163,6 +163,15 @@ boards in detail; this file is the rules.
   when missing. +EDGE's site bar and hub link to the page. What the product may
   say about the record (live figures with counts and ranges only; no "accurate" or "winning" for a
   track that is not Proven) is in the Project doc.
+- **Recommended list: two rule changes on Dec 3, 2026 (Ryan's choices; dated in each track's rule
+  on the page; listed in the Project doc `claude/recommended-list-rule-changes.md`).** Picks
+  published before them are unchanged. (1) `recommended.OPEN_PRICE_MIN` = -120: `opener_picks`
+  skips a book whose price (Kalshi after its fee) is worse than that, takes another of the three
+  books that still meets the rule, and publishes nothing when none does. The rule had taken the
+  book with the biggest gap whatever its price (TEX +10.5 at -143). (2) `TEASER_SAME_WEEK`:
+  `_teasers` pairs legs only within one NFL week; a leg with no partner in its week waits for a
+  later build. Three of the first six teasers spanned two weeks. `tests/test_recommended.py`
+  pins both, with the rule text.
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to

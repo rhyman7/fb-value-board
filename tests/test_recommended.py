@@ -157,6 +157,37 @@ def test_every_track_starts_on_trial_and_the_rules_are_the_approved_ones():
     assert set(R.STATUS.values()) == {"trial", "held"} and R.HELD == {"nfl_prop_under"} and len(R.TRACKS) == 6
     assert (R.OPEN_GAP, R.TOTAL_GAP, R.CFB_FROM_WEEK, R.DOG, R.MAX_TOTAL, R.TEASER_ODDS, R.NEED, R.UNIT) == (2.0, 3.0, 5, (1.5, 2.5), 49.5, -120.0, 100, 10.0)
     assert R.MY_BOOKS == ("draftkings", "fanduel", "kalshi") and R.SPORTSBOOKS == ("draftkings", "fanduel")
+    assert (R.RULES_FROM, R.OPEN_PRICE_MIN, R.TEASER_SAME_WEEK) == ("2026-12-03", -120.0, True)      # the Dec 3, 2026 changes, dated on the page
+    rules = {k: rule for k, _, _, rule, _ in R.TRACKS}
+    assert all("From Dec 3, 2026: never at a price worse than -120." in rules[k] for k in ("cfb_spread_open", "cfb_total_open", "nfl_spread_open"))
+    assert "From Dec 3, 2026: both teams play in the same week." in rules["nfl_wong_teaser"]
+
+
+def test_opener_pick_is_never_worse_than_minus_120():
+    """From Dec 3, 2026: the book with the biggest gap is skipped when its price is past the limit,
+    another book that still meets the rule is taken, and with none there is no pick."""
+    # the model says 6: Kalshi's -2.5 is the biggest gap but costs -143 after its fee; FanDuel's -3 at -112 still qualifies
+    q_k = dict(quote("kalshi", -2.5, -135), odds_net=-142.7)
+    g = game("2026_12_AAA_BBB", 6.0, 44.0, [bet("Spread", "home", [q_k, quote("fanduel", -3.0, -112)], opener_gap=3.0)])
+    assert [(q["book"], q["odds"]) for _, _, q, _ in R.opener_picks(g, "nfl")] == [("fanduel", -112)]
+    assert R.opener_picks(game("2026_12_AAA_BBB", 6.0, 44.0, [bet("Spread", "home", [q_k], opener_gap=3.0)]), "nfl") == []
+    at = lambda odds: R.opener_picks(game("2026_12_AAA_BBB", 6.0, 44.0, [bet("Spread", "home", [quote("fanduel", -3.0, odds)], opener_gap=3.0)]), "nfl")
+    assert len(at(-120)) == 1 and at(-121) == [] and len(at(105)) == 1                 # -120 itself is allowed
+    tot = game("2026_12_AAA_BBB", 0.0, 50.0, [bet("Total", "over", [quote("draftkings", 46.5, -125)], opener_gap=3.5)], week=8)
+    assert R.opener_picks(tot, "cfb") == []                                             # college totals too
+
+
+def test_teaser_legs_pair_only_within_a_week(tmp_path):
+    """From Dec 3, 2026: a leg waits for a partner in its own week; legs of different weeks never pair."""
+    def dog(gid, week):
+        return game(gid, 0.0, 44.0, [bet("Spread", "away", [quote("fanduel", 2.5, -110)])], week=week)
+    gs = [dog("2026_13_AAA_BBB", 13), dog("2026_14_CCC_DDD", 14), dog("2026_14_EEE_FFF", 14)]
+    kick = {gs[0]["id"]: KO, gs[1]["id"]: KO + pd.Timedelta(days=6), gs[2]["id"]: KO + pd.Timedelta(days=6)}
+    assert R.record_games(gs, "nfl", 2026, kick, "b1", NOW, tmp_path) == 1
+    row = pd.read_csv(R.picks_path("nfl", tmp_path)).iloc[0]
+    assert row["pick"] == "CCC +8.5 and EEE +8.5" and int(row["week"]) == 14          # not AAA (week 13) with CCC (week 14)
+    assert R.record_games(gs[:1] + [dog("2026_14_GGG_HHH", 14)], "nfl", 2026, {gs[0]["id"]: KO, "2026_14_GGG_HHH": KO}, "b2", NOW, tmp_path) == 0
+    assert R.record_games(gs[:1] + [dog("2026_13_III_JJJ", 13)], "nfl", 2026, {gs[0]["id"]: KO, "2026_13_III_JJJ": KO}, "b3", NOW, tmp_path) == 1
 
 
 def test_kalshi_counts_on_game_lines_at_its_price_after_the_fee_but_not_for_teasers_or_props():
