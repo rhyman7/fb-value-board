@@ -96,9 +96,25 @@ def why_rows(detail: dict | None, market: str) -> list[dict]:
     return sorted(out, key=lambda r: -abs(r["value"]))
 
 
+def sharp_anchored(g: dict) -> bool:
+    """The game's lines are anchored to the sharp book's quote (market.anchor), not the consensus."""
+    return (g.get("anchor") or "consensus") != "consensus"
+
+
 def annotate(g: dict, league: str = "nfl") -> None:
     """Add tier, gap, opener_gap, move and why to each bet of a board game entry, in place."""
     thresh = OPENER_GAP.get(league, 2.0)
+    # A price bet is a book's price against the sharp book's own number. On a game the sharp book
+    # does not quote, the reference is the consensus line, an average nobody can bet, and the
+    # 444 price bets flagged that way through Dec 2, 2026 claimed +2.5% (NFL) and +5.2% (college)
+    # and closed at +0.7% and +0.6%. So no sharp anchor, no `beats_sharp`, no price tier (Dec 3,
+    # 2026; Ryan's call). The side can still be an opener or wind bet under those rules. Derivative
+    # sides need no such rule: their `ev_line` exists only against the sharp book's own derivative
+    # quote (derivs.shop), never the consensus.
+    if not sharp_anchored(g):
+        for b in g.get("bets") or []:
+            if b.get("beats_sharp"):
+                b["beats_sharp"], b["no_sharp"] = None, True
     for b in g.get("bets") or []:
         mk, side = b["market"], b["side"]
         s = _sgn(side)
@@ -225,6 +241,30 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
 
 
 STAKED_TIERS = ("price", "opener", "wind")   # the only kinds of bet a stake is ever sized for
+
+
+def no_book_no_stake(games: list[dict]) -> int:
+    """No stake on a side no sportsbook quotes (Dec 3, 2026; Ryan's call). Such a side was sized
+    at the anchor's own price (the consensus, or Pinnacle, where he does not bet): a stake on a
+    bet that cannot be placed. The stake and bucket stake are set to 0 and the bet is marked
+    `no_book`; it stays on the sheet and the ledger still records it (not counted,
+    ledger.counted). Only when the board has book quotes at all: with no market feed (no key, a
+    failed read) nothing changes, as before. Returns the bets changed."""
+    if not any(b.get("books") for g in games for b in g.get("bets") or []):
+        return 0
+    n = 0
+    for g in games:
+        for b in g.get("bets") or []:
+            if b.get("books"):
+                continue
+            had = float(b.get("stake") or 0) > 0 or float(b.get("bucket_stake") or 0) > 0
+            b["stake"] = 0.0
+            if "bucket_stake" in b:
+                b["bucket_stake"], b["bucket_book"] = 0.0, None
+            if had:
+                b["no_book"] = True
+                n += 1
+    return n
 
 
 def model_no_stake(games: list[dict]) -> int:

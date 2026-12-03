@@ -376,7 +376,7 @@ def test_best_bets_record_counts_the_card_at_kickoff(tmp_path):
 def test_final_week_sides_only_on_price():
     """Final regular-season week: spreads off the opener or the model are not bets; prices still are."""
     from nflmodel import sheet as S
-    g = {"final_week": True, "model": {"margin": 6.0, "total": 44.0}, "market": {"spread": 2.0, "total": 44.0},
+    g = {"final_week": True, "anchor": "pinnacle", "model": {"margin": 6.0, "total": 44.0}, "market": {"spread": 2.0, "total": 44.0},
          "open": {"spread": 2.0, "total": 44.0}, "opening_spread": 2.0, "detail": None, "wind": None, "roof": "dome",
          "bets": [{"market": "Spread", "side": "home", "ev": 0.05},
                   {"market": "Spread", "side": "away", "ev": 0.01, "beats_sharp": True, "sharp_ev": 0.02}]}
@@ -462,6 +462,56 @@ def test_rows_with_no_book_price_are_listed_but_not_counted(tmp_path):
         s = LG.summary(ROOT / name / "ledger.csv", ROOT / name / "ledger_results.csv")
         assert s["all"]["n"] + s["not_counted"]["n"] == len(s["rows"])
         assert s["by_books"]["other"]["n"] == sum(r["counted"] and str(r["book"]).lower() not in LG.MY_BOOKS for r in s["rows"])
+
+
+def _price_game(anchor):
+    q = {"book": "fanduel", "line": -6.5, "odds": -110.0, "odds_net": -110.0, "ev": 0.02, "ev_line": 0.02, "stake": 0.006}
+    return {"anchor": anchor, "market": {"spread": 7.0, "total": 42.5}, "model": {"margin": 7.0, "total": 42.5},
+            "bets": [{"market": "Spread", "side": "home", "ev": 0.0, "stake": 0.0, "odds": -110, "books": [dict(q)], "best": "fanduel",
+                      "best_ev": 0.02, "beats_sharp": "fanduel", "sharp_ev": 0.02},
+                     {"market": "Moneyline", "side": "home", "ev": 0.0, "stake": 0.0, "odds": -300, "books": [dict(q, line=None)], "best": "fanduel",
+                      "best_ev": 0.02, "beats_sharp": "fanduel", "sharp_ev": 0.02}]}
+
+
+def test_price_tier_needs_the_sharp_books_line():
+    """sheet.annotate: a book price that only beats the consensus line (the sharp book has not
+    quoted the game) is not a price bet, and model_no_stake then leaves it no stake."""
+    g = _price_game("pinnacle")
+    SH.annotate(g, "nfl")
+    assert [b["tier"] for b in g["bets"]] == ["price", "price"] and g["bets"][0]["beats_sharp"] == "fanduel"
+    for anchor in ("consensus", None):
+        g = _price_game(anchor)
+        SH.annotate(g, "nfl")
+        assert all(b["tier"] != "price" and b["beats_sharp"] is None and b["no_sharp"] for b in g["bets"])
+        SH.model_no_stake([g])
+        assert all(q["stake"] == 0 for b in g["bets"] for q in b["books"])
+
+
+def test_no_stake_on_a_side_no_book_quotes():
+    """sheet.no_book_no_stake: a side with no sportsbook quote carries no stake, once the board
+    has book quotes at all; with no market feed nothing changes."""
+    quoted = {"tier": "opener", "stake": 0.01, "bucket_stake": 0.0, "books": [{"book": "fanduel", "stake": 0.01}]}
+    bare = lambda: {"tier": "opener", "stake": 0.0115, "bucket_stake": 0.004, "bucket_book": None}
+    feed_down = [{"bets": [bare()]}]
+    assert SH.no_book_no_stake(feed_down) == 0 and feed_down[0]["bets"][0]["stake"] == 0.0115
+    games = [{"bets": [quoted]}, {"bets": [bare()]}]
+    assert SH.no_book_no_stake(games) == 1
+    b = games[1]["bets"][0]
+    assert b["stake"] == 0 and b["bucket_stake"] == 0 and b["no_book"] and quoted["stake"] == 0.01
+    assert SH.taken_stake(b) == 0
+
+
+def test_price_bets_flagged_without_the_sharp_line_are_their_own_record():
+    """ledger.summary: a price row whose anchor was the consensus is the `price_cons` kind, so the
+    price record and its stake rule read only bets that beat the sharp book."""
+    for name in ("data", "data/cfb"):
+        s = LG.summary(ROOT / name / "ledger.csv", ROOT / name / "ledger_results.csv")
+        led = pd.read_csv(ROOT / name / "ledger.csv")
+        price = led[(led["tier"] == "price") & (led["book"].str.lower() != "consensus")]
+        assert s["by_tier"]["price"]["n"] == int((price["anchor"] == "pinnacle").sum())
+        assert s["by_tier"][LG.PRICE_NO_SHARP]["n"] == int((price["anchor"] == "consensus").sum())
+        assert all(r["anchor"] == "pinnacle" for r in s["rows"] if r["tier"] == "price")
+        assert sum(v["n"] for v in s["by_tier"].values()) == s["all"]["n"]
 
 
 def test_record_adjusted_ev_is_the_ev_at_the_stake_chance():

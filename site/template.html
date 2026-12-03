@@ -2131,8 +2131,10 @@ const TIER = {
   price: { h: "Price beats Pinnacle", d: "The book's price beats the sharp book's own no-vig number at this line by at least 1% per dollar, before the model says anything. This is the one kind of bet that makes money with no model at all; take it at the book named, now." },
   opener: { h: "Model off the opener", d: LG === "nfl" ? "The model is 2 or more points off the opening spread (3 on totals): historically the line has then tended to move its way. The one edge the backtests have found; it is an edge against the opener, so it is worth more the earlier it is bet." : "The model is 3 or more points off the opening total. In college the edge is on totals, which have beaten the opener since 2021; spreads off the opener have not (below 5 points), so they are listed with the model edges. It is an edge against the opener, so bet it early or not at all: once the line has moved to the model it is marked Missed." },
   wind: { h: "Wind unders", d: "Outdoor game with 10 to 19 mph of wind forecast. Unders at the closing total in that band have won far more than they should have since 2014; a lead, graded on recorded wind rather than forecasts." },
+  price_cons: { h: "Price, no Pinnacle line (ended Dec 3)", d: "A book's price beat the consensus line on a game Pinnacle had not quoted yet. Flagged as a price bet until Dec 3, 2026; the board no longer flags or stakes these. Kept here as their own record." },
   model: { h: "Model edges", d: "Priced +EV by the market-adjusted projection on its own. The bucket's own record is shown on every row: read it before the EV." },
 };
+const LEDGER_KINDS = ["price", "price_cons", "opener", "wind", "model"];   // the record's kinds (ledger.summary by_tier); price_cons is past rows only
 const tierOf = b => b.tier || null;
 /* on the NFL board the model's own edges carry no stake (haircut 0: none of their claimed edge has shown up in the
    graded bets), so they are not on the card: they are in Model leans (#leans), with every game's lean */
@@ -2961,7 +2963,7 @@ function ledgerCounted(L) { return L.rows.filter(r => r.counted !== false); }
     ...(a.disc_n ? [r.disc_n ? spct(r.disc) + (r.disc_se != null ? " \u00b1 " + pct(r.disc_se) : "") + " (" + r.disc_toward + " of " + r.disc_n + ")" : "—"] : [])];
   table($("#live-tiers"), [{ t: "Kind", l: 1 }, { t: "Flagged" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "CLV (beat close)" }, { t: "Claimed EV" },
     ...(a.disc_n ? [{ t: "Pinnacle moved our way" }] : [])],
-    [...["price", "opener", "wind", "model"].filter(t => L.by_tier[t]).map(t => recRow(TIER[t].h, L.by_tier[t])), ...Object.keys(L.by_market).map(m => recRow(m + "s", L.by_market[m])),
+    [...LEDGER_KINDS.filter(t => L.by_tier[t]).map(t => recRow(TIER[t].h, L.by_tier[t])), ...Object.keys(L.by_market).map(m => recRow(m + "s", L.by_market[m])),
      ...(L.by_books ? [recRow("DraftKings, FanDuel + Kalshi (where you bet)", L.by_books.mine), recRow("Other books (BetMGM)", L.by_books.other)] : []),
      ...(L.kept ? [recRow("Still on the sheet at kickoff", L.kept), recRow("Withdrawn before kickoff", L.withdrawn)] : [])]);
   table($("#live-rows"), [{ t: "Flagged", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "EV" }, { t: "Stake" }, { t: "Result" }, { t: "Close" }, { t: "CLV" }],
@@ -2982,6 +2984,7 @@ var CLV_N = 50, CLV_Z = 2;
 function clvStakeRule(t, st) {
   const N = CLV_N, Z = CLV_Z, muted = M.muted_tiers || {};
   return muted[t] ? { v: "No stake: losing to the close", cls: "dim" }
+    : t === "price_cons" ? "Ended Dec 3: no longer flagged"
     : t === "model" ? "Recorded, never staked"     // since Nov 26, 2026 (sheet.model_no_stake): the row is kept to see whether the kind beats the close
     : st.n < N ? `Watching (${st.n} of ${N})` : (st.m - Z * st.se < 0 && st.m < 0 ? "Close to the line" : "Staked") + (t === "wind" && LG === "nfl" ? ", half stake" : "");
 }
@@ -3006,7 +3009,7 @@ function clvStakeRule(t, st) {
     tile("Bets with a closing value", String(all.n), all.n ? "of " + counted.filter(r => r.result).length + " graded" : "Fills in as games are graded"),
     tile("Average closing line value", all.n ? spct(all.m) : "—", all.se ? "± " + pct(all.se, 1) + " (one standard error)" : "—"),
     tile("Beat the close", all.n ? pct(all.beat / all.n, 0) : "—", all.n ? all.beat + " of " + all.n : "—"));
-  const kinds = ["price", "opener", "wind", "model"].filter(t => counted.some(r => r.tier === t));
+  const kinds = LEDGER_KINDS.filter(t => counted.some(r => r.tier === t));
   const status = clvStakeRule;
   table($("#clvdash-kinds"), [{ t: "Kind", l: 1 }, { t: "With closing value" }, { t: "Average" }, { t: "± 1 s.e." }, { t: "Beat the close" }, { t: "Stake rule", l: 1 }],
     [...kinds.map(t => { const st = stat(rows.filter(r => r.tier === t).map(r => r.clv));
@@ -3018,7 +3021,7 @@ function clvStakeRule(t, st) {
   if (all.n < 5) { fig.replaceChildren(H("figcaption", { text: "The running average appears once a few bets have a closing value." })); return; }
   const W = 640, Hh = 220, P = 36, series = kinds.map((t, i) => {
     const xs = rows.filter(r => r.tier === t).map(r => r.clv); let sum = 0;
-    return { t, pts: xs.map((x, j) => (sum += x, sum / (j + 1))), color: ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"][i % 4] };
+    return { t, pts: xs.map((x, j) => (sum += x, sum / (j + 1))), color: ["var(--s1)", "var(--ink-3)", "var(--s2)", "var(--s3)", "var(--s4)"][LEDGER_KINDS.indexOf(t) % 5] };
   }).filter(s => s.pts.length);
   const maxN = Math.max(...series.map(s => s.pts.length)), vals = series.flatMap(s => s.pts), lo = Math.min(-0.02, ...vals), hi = Math.max(0.02, ...vals);
   const x = i => P + (W - 2 * P) * (maxN > 1 ? i / (maxN - 1) : 0), y = v => Hh - P + (P * 2 - Hh) * (v - lo) / (hi - lo);
@@ -4703,15 +4706,16 @@ function egModel() {
   const box = $("#eg-model"), L = DATA.ledger; if (!box || !L || !L.rows || !L.rows.length) return;
   const counted = ledgerCounted(L), a = L.all, cl = egStat(counted.filter(r => r.clv != null).map(r => r.clv));
   const KD = { price: "A book's price beats the sharp no-vig line", opener: LG === "nfl" ? "The model sits 2 or more points off the opening line" : "The model sits 3 or more points off the opening total",
-    wind: "Unders with 10 to 19 mph of wind forecast", model: "The model's own number against the price" };
-  const kinds = ["price", "opener", "wind", "model"].filter(t => counted.some(r => r.tier === t)).map(t => {
+    wind: "Unders with 10 to 19 mph of wind forecast", model: "The model's own number against the price",
+    price_cons: "A book's price beat the consensus on a game Pinnacle had not quoted; no longer flagged" };
+  const kinds = LEDGER_KINDS.filter(t => counted.some(r => r.tier === t)).map(t => {
     const st = egStat(counted.filter(r => r.tier === t && r.clv != null).map(r => r.clv)); return { t, st, rec: L.by_tier[t] || {} }; });
   // the verdict: closing line value against two standard errors, as the stake rule reads it
   let vk = "warn", vh = "No edge shown yet, either way";
   if (cl.n < 30 || !cl.se) vh = "Too early to tell";
   else if (cl.m - CLV_Z * cl.se > 0) { vk = "good"; vh = "Beating the close"; }
   else if (cl.m + CLV_Z * cl.se < 0) { vk = "bad"; vh = "Losing to the close"; }
-  const clear = kinds.filter(k => k.st.n >= 10 && k.st.se && k.st.m - k.st.se > 0);
+  const clear = kinds.filter(k => k.t !== "price_cons" && k.st.n >= 10 && k.st.se && k.st.m - k.st.se > 0);
   const vp = (a.graded ? egRecTxt(a) + " on " + a.graded + " graded bets, " + spct(a.roi) + " a unit. " : "") +
     (cl.n ? "The prices taken beat the close by " + spct(cl.m) + " on average, give or take " + pct(cl.se || 0) + (vk === "good" ? ": more than two standard errors above zero." : vk === "bad" ? ": more than two standard errors below zero." : ": inside the noise.") : "") +
     (cl.n >= 30 ? (clear.length ? " " + (clear.length > 1 ? clear.map(k => TIER[k.t].h).join(" and ") + " are the only kinds" : TIER[clear[0].t].h + " is the only kind") + " more than one standard error above zero, on " + clear.map(k => k.st.n).join(" and ") + " bets." : " No kind of bet sits clearly above zero yet.") : "");
