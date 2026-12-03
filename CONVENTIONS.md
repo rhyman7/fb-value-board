@@ -384,6 +384,14 @@ boards in detail; this file is the rules.
   public systems against our closes (`claude/public-model-records-vs-close-evidence-2026-12-03.md`);
   the boards and the model do not read them. The source says its predictions are for research and informational use,
   so nothing built on these files goes into a product that is sold until the data-rights check.
+  **Blocked since Dec 3, 2026:** the site answers the Action with HTTP 403 (run 47205186712 saved
+  nothing), so do not rely on the Action; never try to get round the block. The NFL folder was
+  filled by hand instead (Ryan downloaded the files from `nflarchive.html` on Dec 3, 2026):
+  `nfl1999.csv`-`nfl2026.csv` (sides; 2026 through week 10) and `nfltotals2018.csv`-
+  `nfltotals2026.csv` (predicted totals, no scores: grade them with nflverse results), renamed to
+  four-digit seasons; `manifest.json` keeps each file's served name, sha256 and row count. Gaps
+  in the source: 2006 holds weeks 1-9 only; 1999 has 6 rows with no week and one repeated game;
+  2005, 2008, 2009 and 2011 are a few games short.
 - The **Wind history** Action (`wind-history.yml`, by hand only) runs
   `experiments/fetch_wind_history.py` and commits only `data/cache/wind_history.csv`: the
   archive wind at kickoff (speed, gusts, direction, along-field and crosswind parts) for
