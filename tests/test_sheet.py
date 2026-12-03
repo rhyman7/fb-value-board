@@ -514,6 +514,30 @@ def test_price_bets_flagged_without_the_sharp_line_are_their_own_record():
         assert sum(v["n"] for v in s["by_tier"].values()) == s["all"]["n"]
 
 
+def test_total_opener_stake_reads_the_totals_record_on_both_boards():
+    """sheet._rate: an opener total is sized from the totals record ("total" on the college report,
+    "totals" on the NFL one), never from the spread record; with no totals record, or one too thin
+    to size from, there is no bucket stake."""
+    spread_rows = [{"threshold": 2, "win_pct": 0.55, "close_win_pct": 0.53, "holdout": {"n": 600, "win_pct": 0.545, "close_win_pct": 0.526, "roi": 0.04}},
+                   {"threshold": 3, "win_pct": 0.54, "close_win_pct": 0.51, "holdout": {"n": 346, "win_pct": 0.543, "close_win_pct": 0.524, "roi": 0.036}}]
+    tot = {"tier": "opener", "market": "Total", "move": 0}
+    cfb = {"rows": spread_rows, "total": {"rows": [{"threshold": 3, "win_pct": 0.55, "close_win_pct": 0.53,
+                                                    "holdout": {"n": 1288, "win_pct": 0.5533, "close_win_pct": 0.5362, "roi": 0.056}}]}}
+    assert SH._rate(cfb, None, tot) == 0.5533 and SH._rate(cfb, None, dict(tot, move=1.0)) == 0.5362
+    nfl = {"rows": spread_rows, "totals": {"rows": [{"threshold": 3, "n": 116, "win_pct": 0.5565, "close_win_pct": 0.4957}]}}
+    assert SH._rate(nfl, None, tot) is None                                   # 116 bets, no holdout: not the spread's 0.543
+    nfl["totals"]["rows"][0]["holdout"] = {"n": 250, "win_pct": 0.56, "close_win_pct": 0.5, "roi": 0.05}
+    assert SH._rate(nfl, None, tot) == 0.56                                   # its own record, once it has one
+    assert SH._rate({"rows": spread_rows}, None, tot) is None                 # no totals record at all
+    assert SH._rate(nfl, None, {"tier": "opener", "market": "Spread", "move": 0}) == 0.545   # spreads unchanged
+    live = json.loads((ROOT / "docs" / "data.json").read_text()).get("openers") or {}
+    assert "totals" in live and "total" not in live                           # the NFL report's own name for it
+    g = [{"bets": [{"tier": "opener", "market": "Total", "side": "over", "move": 0, "stake": 0.0, "odds": -110,
+                    "books": [{"book": "fanduel", "odds": -110, "odds_net": -110, "ev_line": 0.0, "stake": 0.0, "p_push": 0.0}], "best": "fanduel"}]}]
+    SH.bucket_stakes(g, live, None, 0.25, 0.03)
+    assert g[0]["bets"][0]["bucket_stake"] == 0.0
+
+
 def test_record_adjusted_ev_is_the_ev_at_the_stake_chance():
     """`ev_rec` (bets.price_games, bets.shop): the model's EV when the haircut is 1, the market's own
     (never positive at the anchor's own two-way price) when it is 0, in between otherwise."""
