@@ -39,6 +39,9 @@ Record rules (the same for every track):
     append-only); a push is zero units and left out of the win rate; a prop the books void is
     no action;
   - nothing is backfilled: the record starts with the first build after this module merged.
+  - changed mid-trial on Dec 3, 2026 (Ryan's call, dated on the page): an opener pick is never
+    published at a price worse than OPEN_PRICE_MIN, and a teaser's two legs are games of the
+    same week (TEASER_SAME_WEEK). Picks published before it are unchanged.
 
 Rolling total (Ryan, Nov 20, 2026): UNIT dollars on every pick. A bet that lands on two tracks
 (same game, market and side) is one bet: it counts once in the totals, on the track that
@@ -75,25 +78,33 @@ TEASE = 6.0
 DOG = (1.5, 2.5)
 MAX_TOTAL = 49.5
 TEASER_ODDS = -120.0
+# Two changes to the pre-set rules, made mid-trial on Dec 3, 2026 (Ryan's call after the outside
+# review, claude/antigravity-review-second-opinion-2026-12-02.md F-21) and dated in each track's
+# rule on the page. Picks published before it stay on the record as they are.
+RULES_FROM = "2026-12-03"
+OPEN_PRICE_MIN = -120.0           # an opener pick is never published at a price worse than this (Kalshi after its fee).
+                                  # The opener edge was measured at about -110; the rule took the book with the biggest
+                                  # gap whatever its price, so a better number at a far worse price won (TEX +10.5 at -143)
+TEASER_SAME_WEEK = True           # both legs of a teaser are games of the same NFL week (3 of the first 6 were not)
 PROP_STATS = {"receptions": None, "rec_yds": None, "rush_yds": "RB", "carries": "RB"}   # stat -> position it is limited to
 NEED = 100                        # graded picks before a track can be reviewed
 
 # key, league, name, the rule in a sentence, what was known before going live (never part of the record)
 TRACKS = [
     ("cfb_spread_open", "cfb", "College spreads at the opener",
-     "From week 5: the model is 2+ points off the opening spread, and still 2+ off the spread at the best of DraftKings, FanDuel and Kalshi. The pick is the model's side.",
+     "From week 5: the model is 2+ points off the opening spread, and still 2+ off the spread at the best of DraftKings, FanDuel and Kalshi. The pick is the model's side. From Dec 3, 2026: never at a price worse than -120.",
      "Week 5 on, at the opening spread and -110: 53.9% in 2021-25 (721-616), 55.3% in 2026 before this record began (119-96). Not measured at these two books' prices."),
     ("cfb_total_open", "cfb", "College totals at the opener",
-     "The model is 3+ points off the opening total, and still 3+ off the total at the best of DraftKings, FanDuel and Kalshi.",
+     "The model is 3+ points off the opening total, and still 3+ off the total at the best of DraftKings, FanDuel and Kalshi. From Dec 3, 2026: never at a price worse than -120.",
      "56.3% in 2021-25 (640-497); 43.1% in 2026 before this record began (69-91). Starts far behind."),
     ("nfl_spread_open", "nfl", "NFL spreads at the opener",
-     "The model is 2+ points off the opening spread, and still 2+ off the spread at the best of DraftKings, FanDuel and Kalshi. The pick is the model's side.",
+     "The model is 2+ points off the opening spread, and still 2+ off the spread at the best of DraftKings, FanDuel and Kalshi. The pick is the model's side. From Dec 3, 2026: never at a price worse than -120.",
      "54.7%, +4.3% (plus or minus 3.7%) since 2019. The edge is in the very first number."),
     ("nfl_price_agree", "nfl", "NFL price, model agrees",
      "DraftKings, FanDuel or Kalshi beats the sharp book's fair price by 1% or more, and the model is on the same side.",
      "24-14 in 2024-25, closing line value +4.4% (plus or minus 1.8%). Missed its pre-set test on one cell."),
     ("nfl_wong_teaser", "nfl", "Wong underdog teasers",
-     "Underdogs of +1.5 to +2.5 teased 6 points, total 49.5 or less, two teams at -120 or better. Graded at -120.",
+     "Underdogs of +1.5 to +2.5 teased 6 points, total 49.5 or less, two teams at -120 or better. Graded at -120. From Dec 3, 2026: both teams play in the same week.",
      "Legs cleared 79.3% since 2019 at totals of 49.5 or less (318 legs). A two-team teaser at -120 needs 73.9% a leg."),
     ("nfl_prop_under", "nfl", "NFL prop unders, model agrees",
      "Main-line under where the model gives the over less than 35%. Receptions, receiving yards, and a running back's rushing yards and attempts.",
@@ -216,6 +227,8 @@ def opener_picks(g: dict, league: str) -> list[tuple[str, dict, dict, float]]:
             gap = _book_gap(b, g, q)
             if gap is None or gap < need:
                 continue
+            if _dec(q.get("odds_net", q["odds"])) < _dec(OPEN_PRICE_MIN):
+                continue                          # past the price limit: another of the books may still qualify
             key = (gap, _dec(q.get("odds_net", q["odds"])))
             if best is None or key > best[0]:
                 best = (key, q)
@@ -296,8 +309,10 @@ def record_games(slate_games: list[dict], league: str, season: int, kickoffs: di
 
 
 def _teasers(live: list, old: pd.DataFrame, season: int, stamp: str, built: str) -> list[dict]:
-    """Pair this build's unused Wong legs, earliest kickoffs first, two from different games at
-    the same book (the book with more pairs; FanDuel on a tie, which refunds a pushed leg)."""
+    """Pair this build's unused Wong legs, earliest kickoffs first, two from different games of
+    the same week (TEASER_SAME_WEEK, from Dec 3, 2026) at the same book (the book with more
+    pairs; FanDuel on a tie, which refunds a pushed leg). A leg with no partner in its week
+    waits for a later build; unpaired at kickoff, it is never published."""
     used = set()
     for s in old.loc[old["track"] == "nfl_wong_teaser", "legs"].dropna():
         used |= {leg["game_id"] for leg in json.loads(s)}
@@ -307,10 +322,18 @@ def _teasers(live: list, old: pd.DataFrame, season: int, stamp: str, built: str)
             continue
         for bk, leg in teaser_legs(g).items():
             by_book[bk].append({**leg, "kickoff": ko.strftime("%Y-%m-%dT%H:%MZ"), "week": g.get("week"), "label": _label(g)})
-    book = max(by_book, key=lambda bk: (len(by_book[bk]) // 2, bk == "fanduel"))
-    legs = by_book[book]
+    def pairs(legs: list) -> list:
+        if not TEASER_SAME_WEEK:
+            return list(zip(legs[0::2], legs[1::2]))
+        out, weeks = [], {}
+        for leg in legs:                             # kickoff order is kept within each week
+            weeks.setdefault(leg["week"], []).append(leg)
+        for wk in sorted(weeks, key=lambda w: (w is None, w)):
+            out += list(zip(weeks[wk][0::2], weeks[wk][1::2]))
+        return out
+    book = max(by_book, key=lambda bk: (len(pairs(by_book[bk])), bk == "fanduel"))
     rows = []
-    for a, b in zip(legs[0::2], legs[1::2]):
+    for a, b in pairs(by_book[book]):
         pair = [{k: x[k] for k in ("game_id", "side", "team", "line", "teased", "kickoff")} for x in (a, b)]
         rows.append({"row_id": f"nfl_wong_teaser|{a['game_id']}+{b['game_id']}", "track": "nfl_wong_teaser", "league": "nfl", "at": stamp,
                      "season": season, "week": a["week"], "game_id": a["game_id"], "data_id": a["game_id"], "kickoff": a["kickoff"],
