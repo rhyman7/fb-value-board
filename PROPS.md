@@ -1103,3 +1103,21 @@ the run: Project doc `claude/plan-nfl-prop-under-lean-diagnosis-2026-12-03.md`; 
 - Where it sits: wide receiver and running back yardage and receptions (+6 to +8). Passing TDs (-9.0) and
   quarterback rushing lean the other way; interceptions are the largest miss (+12.8 ± 4.8, 130 props).
 - No change proposed. Leads: trace the live-against-backtest projection gap; a pre-set test of a posted-line lift.
+
+## Why the live board's skill projections sit below the backtest's (Dec 3, 2026): cause found, nothing changed
+
+Follow-up to the low-lean diagnosis above. `experiments/nfl_live_vs_backtest_proj_check.py`, output
+`experiments/out/nfl_live_vs_backtest_proj_check.json`. A code trace, not a model test.
+
+- **Cause:** `players.walk_forward` fits its calibration on past games where a team's shares are split among the
+  players who actually played, then the live build projects the upcoming week with shares split among everyone
+  expected to play (`build`'s rule for future weeks: active or a game-day inactive last week, not Out or Doubtful).
+  That set is wider (13.4 skill players a team-game against 12.0 who play), so each player's share is smaller
+  (targets 10.6% against 11.3%), and the calibration was never fitted on shares like that.
+- **Check:** projecting 2026 the way the live build does (fit on who-played shares, apply to expected-set shares)
+  reproduces the board's logged receiving yards to the hundredth (32.99 against 32.99) and most of the rushing gap
+  (34.6 against the board's 35.3; the backtest's bet-time table says 36.5).
+- The backtest's bet-time table (`pregame=True`) splits shares among the expected set in both places, so it does
+  not have the gap. Quarterback stats differ for another reason: the live build knows the starter.
+- **Not changed.** Fitting the live calibration on expected-set shares is a change to the player projections, so
+  it needs a pre-set test first (plan: Project doc `claude/plan-nfl-live-calibration-on-expected-shares-test-2026-12-03.md`).
