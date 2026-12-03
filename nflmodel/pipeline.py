@@ -216,7 +216,10 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
             say("Testing against opening lines ...")
             # An opener is posted before late quarterback news, so re-run the model
             # assuming each team starts whoever started the week before.
-            blind = games.assign(home_qb_id=np.nan, away_qb_id=np.nan)
+            # The game-day wind is hidden too: it is the recorded wind, which nobody has when the
+            # opener is posted (the college report already hid it; outside review F-07, Dec 3, 2026).
+            # It does not enter the margin model, so the spread rows are unchanged; the totals rows move.
+            blind = games.assign(home_qb_id=np.nan, away_qb_id=np.nan, wind=np.nan)
             # ... and with no injury information, which mostly arrives after openers are posted.
             early, _ = model.walk_forward(model.build_frame(blind, engine))
             opening = backtest.opening_report(games, early, openers, dists)
