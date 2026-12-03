@@ -172,6 +172,15 @@ boards in detail; this file is the rules.
   `_teasers` pairs legs only within one NFL week; a leg with no partner in its week waits for a
   later build. Three of the first six teasers spanned two weeks. `tests/test_recommended.py`
   pins both, with the rule text.
+- **Opener totals are sized from the totals record (Dec 3, 2026; Ryan's choice A).** `sheet._rate`
+  read the totals record only under `openers["total"]`, the college report's name; the NFL report
+  calls it `openers["totals"]`, so an NFL total flagged off the opener fell through to the spread
+  record and was sized at the spread's 3+ rate (six ledger rows, two with a real stake; outside
+  review F-22). It now reads either name and never the spread record for a total. The NFL totals
+  record has 116 bets and no holdout block, so under the existing rule (200+ holdout bets, or a
+  holdout that made money) an NFL total opener gets no bucket stake: it stays on the sheet as an
+  opener bet and in the ledger, at no stake, as the page's "tracking, not a bet type" says.
+  College is unchanged. Past ledger rows are not touched. `tests/test_sheet.py` holds it.
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to

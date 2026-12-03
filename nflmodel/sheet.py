@@ -184,8 +184,15 @@ def _rate(openers: dict | None, wind: dict | None, b: dict) -> float | None:
     if t == "wind" and wind and wind.get("eras"):
         return (wind["eras"][-1] or {}).get("win_pct")
     if t == "opener" and openers:
-        src = openers.get("total") if b["market"] == "Total" and openers.get("total") else openers
         thr = 3 if b["market"] == "Total" else 2
+        if b["market"] == "Total":
+            # the totals record: "total" on the college report, "totals" on the NFL one. Until Dec 3,
+            # 2026 only "total" was read, so an NFL total fell through to the spread record and was
+            # sized at the spread's 3+ rate (outside review F-22). A total with no totals record
+            # gets no bucket stake: the spread record says nothing about it.
+            src = openers.get("total") or openers.get("totals") or {}
+        else:
+            src = openers
         row = next((r for r in src.get("rows") or [] if r.get("threshold") == thr), None)
         if not row:
             return None
