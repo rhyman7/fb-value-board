@@ -773,6 +773,25 @@ boards in detail; this file is the rules.
   few that differ). When a head coach is fired, resigns or an interim is named during the
   season, add the row in a PR the same week; the mid-season-change feature reads it, and no
   scheduled task writes it. Offseason hires can wait for the season's first rows.
+- **A pulled line is not a quote (both boards, Dec 3, 2026; Ryan approved the plan, choice A).**
+  `market.store` writes a quote only when it changes, so a book that took a game off its board
+  left no trace and its last stored quote was used for ever (the outside review's F-19).
+  `data/market/presence_<league>.csv` (`market.store_presence`, written by `market.snapshot`
+  before the quotes are stored; append-only, committed with the rest of `data/market` by the
+  Market lines Action; no extra API calls) holds one row per event, book and main market
+  (`h2h`, `spreads`, `totals`) each time its state changes: `present` 1 when the book shows the
+  market, 0 when the game is still listed but the book does not show it. A key whose last row
+  is 0 (`market.pulled`) is dropped by `market.drop_pulled`: in `quotes_for` (the boards, the
+  kickoff and line-move alerts; with Pinnacle gone the game falls back to the consensus anchor,
+  so it can carry no price bet) and in `_closing` as of each game's kickoff (the close then
+  comes from `CLOSE_FALLBACK`, DraftKings then FanDuel; no closing line value when all are
+  gone). One snapshot without the book is enough (`PULL_AFTER`). A key with no row yet counts
+  as present, so nothing changed before the log's first entry and no earlier game is regraded;
+  the history backfill's closing snapshots show no book had pulled a game at the close from
+  Oct 31 to Dec 2, 2026 (60 NFL, 319 college games). A game the API stops listing is never
+  marked. Derivative and alternate snapshots are fetched for some games only and are not in
+  the log. `quotes_at` (Pinnacle moved our way, display only) does not read it.
+  `tests/test_market.py` holds it.
 - **The ledger (both boards): `data/ledger.csv`, `data/ledger_results.csv`, and the same
   under `data/cfb/`** (`nflmodel/ledger.py`). Every bet the sheet flags (a stake on the shown
   basis, or a price, opener or wind tier) is written down the first time it is flagged, at
