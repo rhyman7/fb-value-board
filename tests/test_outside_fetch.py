@@ -50,3 +50,21 @@ def test_standard_library_only():
         elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
             tops.add(node.module.split(".")[0])
     assert tops - {"__future__"} <= set(sys.stdlib_module_names)
+
+
+def test_nfl_archive_ignores_the_totals_section():
+    """The NFL page lists a totals archive below the spreads one with the same '<year> Season' wording."""
+    html = ('<h2>NFL Prediction Archive</h2><b>2025 Season:</b> <a href="nfl2025.csv">comma seperated file</a> '
+            '<b>2024 Season:</b> <a href="nfl2024.csv">comma seperated file</a>'
+            '<h2>NFL Totals Archive</h2><b>2025 Season:</b> <a href="nfltotals2025.csv">comma seperated file</a>')
+    page = F.LEAGUES["nfl"]["archive"]
+    assert F.parse_archive(html, page, F.LEAGUES["nfl"]["stop"]) == {
+        2025: "https://www.thepredictiontracker.com/nfl2025.csv",
+        2024: "https://www.thepredictiontracker.com/nfl2024.csv"}
+
+
+def test_leagues_write_to_their_own_folders():
+    assert F.LEAGUES["cfb"]["out"].parts[-2:] == ("cfb", "outside")
+    assert F.LEAGUES["nfl"]["out"].parts[-2:] == ("nfl", "outside")
+    assert F.LEAGUES["nfl"]["prefix"] == "nfl" and F.LEAGUES["cfb"]["prefix"] == "ncaa"
+    assert F.OUT == F.LEAGUES["cfb"]["out"]     # the college test reads data/cfb/outside, unchanged

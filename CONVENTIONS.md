@@ -371,14 +371,18 @@ boards in detail; this file is the rules.
   2025 only, scored on 2026 weeks 8-13; `claude/plan-market-ladder-test-2026-11-18.md`).
   Never edit or refit a frozen file; the script refuses to overwrite one. Only coefficients go
   here, never PFF rows. The boards do not read these files.
-- The **Outside ratings** Action (`outside-ratings.yml`, by hand only) runs
-  `experiments/fetch_outside_ratings.py` and commits only `data/cfb/outside/`: The Prediction
-  Tracker's college season files (`ncaa<season>.csv`, every tracked system's predicted margin per
-  game, recorded before kickoff), this week's file under `live/<date>.csv` (kept so the archive can
-  be checked for after-the-fact revisions) and `manifest.json` (source, time, sha256, columns per
-  file). The files are saved byte for byte as served; never edit them. They exist for the pre-set
-  test in the Project doc `claude/plan-cfb-outside-ratings-test-2026-11-20.md`; the boards and the
-  model do not read them. The source says its predictions are for research and informational use,
+- The **Outside ratings** Action (`outside-ratings.yml`, by hand only; choose the league) runs
+  `experiments/fetch_outside_ratings.py --league cfb|nfl` and commits only that league's folder,
+  `data/cfb/outside/` or `data/nfl/outside/` (NFL added Dec 3, 2026): The Prediction Tracker's
+  season files (`ncaa<season>.csv` from 2015, `nfl<season>.csv` from 1999; every tracked system's
+  predicted margin per game, recorded before kickoff; the NFL page's separate totals archive is not
+  fetched), this week's file under `live/<date>.csv` (kept so the archive can be checked for
+  after-the-fact revisions) and `manifest.json` (source, time, sha256, columns per file). The
+  source posts each week's predictions midweek (the NFL page read "Updated: Thursday" on Dec 3,
+  2026), after openers, so these numbers can be graded against the close but not bet at the opener. The files are saved byte for byte as served; never edit them. They exist for the pre-set
+  test in the Project doc `claude/plan-cfb-outside-ratings-test-2026-11-20.md` and for grading
+  public systems against our closes (`claude/public-model-records-vs-close-evidence-2026-12-03.md`);
+  the boards and the model do not read them. The source says its predictions are for research and informational use,
   so nothing built on these files goes into a product that is sold until the data-rights check.
 - The **Wind history** Action (`wind-history.yml`, by hand only) runs
   `experiments/fetch_wind_history.py` and commits only `data/cache/wind_history.csv`: the
