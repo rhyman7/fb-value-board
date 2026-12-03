@@ -1121,3 +1121,25 @@ Follow-up to the low-lean diagnosis above. `experiments/nfl_live_vs_backtest_pro
   not have the gap. Quarterback stats differ for another reason: the live build knows the starter.
 - **Not changed.** Fitting the live calibration on expected-set shares is a change to the player projections, so
   it needs a pre-set test first (plan: Project doc `claude/plan-nfl-live-calibration-on-expected-shares-test-2026-12-03.md`).
+
+## Fitting the calibration on the shares the live board uses (Dec 3, 2026): not kept
+
+Pre-set test of the fix the trace above pointed to. Plan: Project doc
+`claude/plan-nfl-live-calibration-on-expected-shares-test-2026-12-03.md`; results
+`claude/nfl-live-calibration-on-expected-shares-results-2026-12-03.md`. Script
+`experiments/nfl_live_calibration_test.py`, output `experiments/out/nfl_live_calibration_test.json`.
+
+A (fitted and applied on expected-set shares) against current (fitted on who-played shares, applied to expected-set
+shares). Tuning, A minus current:
+
+| Piece | Avg miss, yards 2017-21 | Avg miss, volume | Brier at 2023-24 lines, yards | Brier at lines, volume |
+|---|---|---|---|---|
+| Receiving | +0.100 ± 0.010 (worse) | +0.005 ± 0.001 (worse) | -0.0019 ± 0.0005 | -0.0022 ± 0.0007 |
+| Rushing (RB) | +0.105 ± 0.026 (worse) | +0.017 ± 0.007 (worse) | -0.0016 ± 0.0014 | -0.0068 ± 0.0025 |
+
+A stopped at tuning in both pieces (2 of 4), so the holdout (2022-25 misses, 2025 lines) was not read and nothing is
+kept. A does remove most of the low bias (receiving yards +1.07 to +0.36, rushing yards +1.57 to +0.80) and lifts the
+model's chance of the over at the lines from about 43% to 46% against 48-49% that went over. Average miss gets worse
+because yardage is skewed and a low projection sits nearer the median; average miss was the wrong measure for the
+question. A rerun with bias, squared miss and Brier at the lines would need a new plan and would be judged on the
+unread holdout.

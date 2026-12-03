@@ -1,0 +1,204 @@
+{
+ "plan": "claude/plan-nfl-live-calibration-on-expected-shares-test-2026-12-03.md",
+ "tuning": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "holdout": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "pieces": {
+  "receiving": {
+   "measures": {
+    "1_yards_miss_tuning": {
+     "n": 19139,
+     "diff": 0.09998020312997669,
+     "se": 0.01025574531850168,
+     "miss_current": 20.656108936703234,
+     "miss_a": 20.75608913983321,
+     "bias_current": 1.0731575693711246,
+     "bias_a": 0.36057917769607517
+    },
+    "3_volume_miss_tuning": {
+     "n": 18885,
+     "diff": 0.005121681687003792,
+     "se": 0.0008770264824307095,
+     "miss_current": 1.5522542222054498,
+     "miss_a": 1.5573759038924537,
+     "bias_current": 0.11377521952511489,
+     "bias_a": 0.042802497671577275
+    },
+    "5_yards_lines_2023_24": {
+     "props": 5788,
+     "games": 550,
+     "diff": -0.001907858317247515,
+     "se": 0.0005234775653097809,
+     "brier_current": 0.25871943075455134,
+     "brier_a": 0.25681157243730385,
+     "brier_books": 0.24994267754397892,
+     "over_rate": 0.49274360746371804,
+     "says_current": 0.4321458921597742,
+     "says_a": 0.45879979712383484,
+     "books_say": 0.5006514077273743
+    },
+    "7_volume_lines_2023_24": {
+     "props": 3393,
+     "games": 494,
+     "diff": -0.0022251722203846806,
+     "se": 0.0006484097258455553,
+     "brier_current": 0.2549759921714812,
+     "brier_a": 0.25275081995109655,
+     "brier_books": 0.2462709276728045,
+     "over_rate": 0.4851164161508989,
+     "says_current": 0.42442722328053495,
+     "says_a": 0.45315478292069344,
+     "books_say": 0.4946172393710842
+    }
+   },
+   "tuning_better": {
+    "1_yards_miss_tuning": false,
+    "3_volume_miss_tuning": false,
+    "5_yards_lines_2023_24": true,
+    "7_volume_lines_2023_24": true
+   },
+   "to_holdout": false,
+   "kept": false
+  },
+  "rushing": {
+   "measures": {
+    "1_yards_miss_tuning": {
+     "n": 6197,
+     "diff": 0.10490038351156905,
+     "se": 0.025533083405970727,
+     "miss_current": 22.759036045485722,
+     "miss_a": 22.863936428997285,
+     "bias_current": 1.5739558662192457,
+     "bias_a": 0.8029283888655895
+    },
+    "3_volume_miss_tuning": {
+     "n": 5678,
+     "diff": 0.016728998572949256,
+     "se": 0.006730011744291327,
+     "miss_current": 4.2315664546615475,
+     "miss_a": 4.248295453234497,
+     "bias_current": 0.37963113515697805,
+     "bias_a": 0.14189048928319303
+    },
+    "5_yards_lines_2023_24": {
+     "props": 1781,
+     "games": 522,
+     "diff": -0.0015963732951427233,
+     "se": 0.001404098838278934,
+     "brier_current": 0.2609883685786794,
+     "brier_a": 0.25939199528353674,
+     "brier_books": 0.25017246642499835,
+     "over_rate": 0.4845592363840539,
+     "says_current": 0.43123647991625885,
+     "says_a": 0.4586183650706023,
+     "books_say": 0.5006736827713039
+    },
+    "7_volume_lines_2023_24": {
+     "props": 782,
+     "games": 364,
+     "diff": -0.006757648322694617,
+     "se": 0.0024612719803819936,
+     "brier_current": 0.26815637624576705,
+     "brier_a": 0.2613987279230724,
+     "brier_books": 0.24696726302360453,
+     "over_rate": 0.47698209718670076,
+     "says_current": 0.39831705812518614,
+     "says_a": 0.4416898022624954,
+     "books_say": 0.4999325544018788
+    }
+   },
+   "tuning_better": {
+    "1_yards_miss_tuning": false,
+    "3_volume_miss_tuning": false,
+    "5_yards_lines_2023_24": true,
+    "7_volume_lines_2023_24": true
+   },
+   "to_holdout": false,
+   "kept": false
+  }
+ },
+ "accounting": {
+  "2017": {
+   "expected": 7212,
+   "expected_and_played": 6785,
+   "played_not_expected": 178
+  },
+  "2018": {
+   "expected": 7058,
+   "expected_and_played": 6548,
+   "played_not_expected": 193
+  },
+  "2019": {
+   "expected": 7193,
+   "expected_and_played": 6146,
+   "played_not_expected": 161
+  },
+  "2020": {
+   "expected": 7425,
+   "expected_and_played": 6186,
+   "played_not_expected": 304
+  },
+  "2021": {
+   "expected": 7663,
+   "expected_and_played": 6377,
+   "played_not_expected": 435
+  },
+  "2022": {
+   "expected": 7694,
+   "expected_and_played": 6493,
+   "played_not_expected": 243
+  },
+  "2023": {
+   "expected": 7569,
+   "expected_and_played": 6471,
+   "played_not_expected": 230
+  },
+  "2024": {
+   "expected": 7571,
+   "expected_and_played": 6484,
+   "played_not_expected": 241
+  },
+  "2025": {
+   "expected": 7685,
+   "expected_and_played": 6471,
+   "played_not_expected": 246
+  },
+  "lines_2023": {
+   "posted_main_props_by_stat": {
+    "carries": 435,
+    "rec_yds": 2030,
+    "receptions": 1481,
+    "rush_yds": 961
+   },
+   "two_sided_line_rows": 6270
+  },
+  "lines_2024": {
+   "posted_main_props_by_stat": {
+    "carries": 626,
+    "rec_yds": 2149,
+    "receptions": 1801,
+    "rush_yds": 1057
+   },
+   "two_sided_line_rows": 7323
+  },
+  "lines_2025": {
+   "posted_main_props_by_stat": {
+    "carries": 674,
+    "rec_yds": 1994,
+    "receptions": 1860,
+    "rush_yds": 1108
+   },
+   "two_sided_line_rows": 7695
+  }
+ }
+}
