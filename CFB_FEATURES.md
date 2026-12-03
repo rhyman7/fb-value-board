@@ -688,3 +688,7 @@ on 2017-21 and 2022-25; Brier at the 2024 and 2025 DK/FD lines), bet-time projec
 
 Not applied: waiting on Ryan. Same reading as the Nov 18 shut-out test for receivers: large gains against the player's
 own Typical line, none at posted lines, so it is a Players-page question more than a pricing one.
+
+## A skewed curve for totals (Dec 3, 2026): not kept (college half; full entry in FEATURES.md)
+
+College tuning 2018-20: both versions worse than the board's curve; nothing kept. See FEATURES.md, same heading.
