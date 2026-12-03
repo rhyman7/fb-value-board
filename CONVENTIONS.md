@@ -803,6 +803,27 @@ boards in detail; this file is the rules.
   counted". The page's own sums (the Closing line value section, the +EDGE Model record cards
   and running total) go through `ledgerCounted(L)` in both templates, never `L.rows` directly.
   The Best Bets record is not changed by this. `tests/test_sheet.py` holds it.
+  **A price bet needs Pinnacle's line (both boards, Dec 3, 2026; Ryan chose option A).** The
+  price tier is a book's price against the sharp book's own no-vig number. On a game Pinnacle had
+  not quoted, `ev_line` was measured against the consensus line and the side was still tiered
+  and staked as a price bet: 129 of 162 NFL price rows and 315 of 461 college ones, flagged a
+  median 10 and 6 days before kickoff, claiming +2.5% and +5.2% and closing at +0.7% ± 1.9% and
+  +0.6% ± 0.8% (`claude/antigravity-review-second-opinion-2026-12-02.md`, X1). Now
+  `sheet.annotate` clears `beats_sharp` (and sets `no_sharp`) on every main-line side of a game
+  whose `anchor` is the consensus (`sheet.sharp_anchored`), so it cannot be the price tier; it
+  can still be an opener or wind bet under those rules, and a moneyline is then nothing.
+  Derivative sides are untouched: their `ev_line` only exists against Pinnacle's own derivative
+  quote. In the record, the past rows are their own kind, `price_cons`
+  (`ledger.PRICE_NO_SHARP`, set in `ledger.summary` from the row's `anchor`; the files are
+  unchanged): "Price, no Pinnacle line (ended Dec 3)" on the Model record page, so "Price beats
+  Pinnacle" and its stake rule (`sheet.clv_guard` reads `by_tier`) hold only bets that beat
+  Pinnacle. The page lists the record's kinds from `LEDGER_KINDS` in both templates. The Best
+  Bets record has no `anchor` column and is not split.
+  **No stake on a side no sportsbook quotes (both boards, Dec 3, 2026).** `sheet.no_book_no_stake`,
+  run before `model_no_stake`, sets `stake` and `bucket_stake` to 0 and marks `no_book` on any
+  main-line bet with no `books`; such a side was sized at the consensus or Pinnacle price, where
+  no bet can be placed. Only when the board has book quotes at all: with no market feed nothing
+  changes. The ledger still records the row (not counted).
 - **Pinnacle moved our way (both boards, Nov 30, 2026; Ryan approved the mockup).** Display only.
   `data/ledger_discovery.csv` and `data/cfb/ledger_discovery.csv` (`ledger.fill_discovery`,
   append-only, written by the Update Actions right after grading): one entry per graded Spread,

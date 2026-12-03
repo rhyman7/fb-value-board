@@ -351,6 +351,7 @@ MY_BOOKS = SPORTSBOOKS + ("kalshi",)           # everywhere he bets game lines (
                                                # fee, `odds_net`). The kickoff alert and the Recommended list read this.
 
 
+PRICE_NO_SHARP = "price_cons"                  # the record's name for a price bet flagged on a game the sharp book did not quote
 NO_BOOK = "consensus"                          # the book logged when no sportsbook quoted the side (`_taken`)
 
 
@@ -413,6 +414,10 @@ def summary(path: Path, results_path: Path) -> dict:
     disc = _read(dp, DISC_COLS) if dp.exists() else pd.DataFrame(columns=DISC_COLS)
     x = x.merge(disc[["row_id", "disc"]].drop_duplicates("row_id"), on="row_id", how="left")
     x["tier"] = x["tier"].fillna("").replace("", "model")
+    # price bets flagged against the consensus line (no Pinnacle quote; the sheet stopped flagging
+    # them Dec 3, 2026, sheet.annotate) are their own kind in every record, so "Price beats
+    # Pinnacle" and its stake rule (sheet.clv_guard reads by_tier) hold only bets that did
+    x.loc[(x["tier"] == "price") & (x["anchor"].astype(str).str.lower() == NO_BOOK), "tier"] = PRICE_NO_SHARP
     # on the sheet at kickoff: the last status change before kickoff (none: it never left)
     sp = status_path(path)
     st = pd.read_csv(sp, dtype={"row_id": str, "at": str}) if sp.exists() else pd.DataFrame(columns=STATUS_COLS)
