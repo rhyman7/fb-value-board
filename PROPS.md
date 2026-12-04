@@ -588,7 +588,11 @@ game has no close, `windtag.py`) pick them up. About 13 credits per game per day
   line, each book's prices, vig-free chance both ways, ours, edge, EV, stake, flagged, why
   not). Rows are never edited.
 - `prop_results.csv` append-only: the result of each priced side (void if he did not
-  play), and for flagged bets the closing price and closing line value (EV of our price at
+  play: inactive, or active with no stats and no snap of any kind in the nflverse snap counts,
+  `proplog.no_stats_status`, Dec 4, 2026; a special-teams-only player played, so his zeros stand,
+  as at DraftKings and FanDuel; while a game's snap counts aren't in, such a player's rows wait up
+  to `NO_SNAP_WAIT_DAYS` = 7 days, then grade as zeros; a player with no pfr id can't be matched
+  and grades as a zero), and for flagged bets the closing price and closing line value (EV of our price at
   the closing vig-free chance; if the line moved, the closing chance is carried to our
   line with the model's own difference between the two lines). Rushing yards and rush attempts
   settle on the official line, kneel-downs included ("Kneel-downs and rushing props" below).

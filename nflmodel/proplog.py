@@ -171,9 +171,52 @@ def outcomes(seasons) -> tuple[pd.DataFrame, pd.DataFrame]:
             pd.concat(av, ignore_index=True) if av else pd.DataFrame())
 
 
+# An active player with no box-score line is graded as a zero only if the snap counts show him on the
+# field (any snap: offense, defense or special teams); with no snap the books void the prop (FanDuel:
+# void "only when a player does not play a snap"; DraftKings: one snap). Fix B1, Dec 4, 2026.
+NO_SNAP_WAIT_DAYS = 7     # how long to wait for a game's snap counts before grading as before
+
+
+def snap_info(seasons) -> tuple[set, set, set]:
+    """From the board's snap-count caches (nflverse, refreshed daily): the (game_id, player_id) pairs
+    that took any snap, the games the counts cover, and the players with a pfr id (only they can be
+    matched to the counts, so only their absence means no snap)."""
+    pairs, games = set(), set()
+    for s in seasons:
+        f = C.CACHE / f"snaps_{int(s)}.csv"
+        if f.exists():
+            x = pd.read_csv(f, dtype={"player_id": str}, usecols=["game_id", "player_id"])
+            pairs |= set(zip(x["game_id"], x["player_id"]))
+            games |= set(x["game_id"])
+    bio = C.CACHE / "bio.csv"
+    ids = set()
+    if bio.exists():
+        b = pd.read_csv(bio, dtype={"player_id": str}, usecols=["player_id", "pfr_id"])
+        ids = set(b.loc[b["pfr_id"].notna(), "player_id"])
+    return pairs, games, ids
+
+
+def no_stats_status(r: dict, snaps: tuple[set, set, set], now: dt.datetime | None = None) -> str:
+    """For an active player with no box-score line: 'zero' (he played and recorded nothing, or his
+    snaps can't be checked), 'void' (the snap counts cover the game and he isn't in them) or 'wait'
+    (the game's snap counts aren't in yet)."""
+    pairs, games, ids = snaps
+    key = (r["game_id"], str(r["player_id"]))
+    if key in pairs or str(r["player_id"]) not in ids:
+        return "zero"
+    if r["game_id"] in games:
+        return "void"
+    now = now or dt.datetime.now(dt.timezone.utc)
+    kick = pd.to_datetime(r.get("commence") or r.get("time"), utc=True, errors="coerce")
+    if pd.notna(kick) and now - kick.to_pydatetime() < dt.timedelta(days=NO_SNAP_WAIT_DAYS):
+        return "wait"
+    return "zero"
+
+
 def grade() -> int:
     """Grade every logged pricing row whose game is in the box scores and that has no result
-    yet. A player who did not play (not active, no stats) is 'void', as the books settle it."""
+    yet. A player who did not play (not active, no stats) is 'void', as the books settle it; so is
+    an active player with no stats whom the snap counts show never took a snap (no_stats_status)."""
     log = read_log()
     if log.empty:
         return 0
@@ -193,9 +236,17 @@ def grade() -> int:
         a = av[av["active"] == 1]
         act = set(zip(a["season"], a["week"], a["team"], a["player_id"]))
     out = []
+    snaps = None
     for r in todo.to_dict("records"):
         key = (r["game_id"], r["player_id"])
         played = key in box.index or (int(r["season"]), int(r["week"]), r["team"], r["player_id"]) in act
+        if played and key not in box.index:          # active, no stats: did he take a snap?
+            if snaps is None:
+                snaps = snap_info(sorted(todo["season"].dropna().astype(int).unique()))
+            status = no_stats_status(r, snaps)
+            if status == "wait":
+                continue
+            played = status == "zero"
         rec = {"row_id": r["row_id"], "graded": _now()}
         if not played:
             rec.update(result="void", profit_flat=0.0)
