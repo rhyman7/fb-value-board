@@ -1451,6 +1451,12 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   follows `meta.blend.stacked` (`site/make_cfb_template.py`). Don't change the penalty or half-life without a
   new pre-set test. Rechecked in January on 2026 (Project doc `claude/january-recheck-additions.md`);
   `STACK_MARGIN = False` puts the board back as it was. NFL not changed (nothing passed there).
+  **It must survive the anchor (Dec 3, 2026 fix).** `walk_forward` keeps the stack as `stack_base` and
+  `stack_c_line` (residual = base + c x line), `slate.with_market` applies them at the anchor's (Pinnacle's)
+  line instead of the weight, and `pipeline.run` passes the anchored margin and total to the player
+  projections, so the card and the players use one number. Early lines clear both columns. Pinned by
+  `tests/test_model.py::test_college_stack_survives_the_pinnacle_anchor`. Nov 19-Dec 3 the Pinnacle-anchored
+  games showed the plain blend (CFB_FEATURES.md).
 - **College QB rushing chance shift** (Nov 13, 2026, provisional; FEATURES.md "Correcting the college QB
   rushing chance", `experiments/cfb_qb_rush_calibration_test.py`): `data/cfb/prop_params.json` carries
   `"chance_shift": {"rush_yds|QB": 0.30}`, a logit shift on the chance of the over that

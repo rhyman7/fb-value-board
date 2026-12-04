@@ -70,7 +70,7 @@
       "id": "cfb-market-residual", "league": "College", "area": "Game model", "since": "2026-11-19",
       "title": "Market-residual margin",
       "basis": "Ryan's call on an 11-of-12 trade-off",
-      "what": "The adjusted college spread is the line plus a ridge fit of (result − line) on the margin inputs and the line, recent seasons weighted more, in place of one blend weight. Early lines and totals are unchanged.",
+      "what": "The adjusted college spread is the line plus a ridge fit of (result − line) on the margin inputs and the line, recent seasons weighted more, in place of one blend weight. Early lines and totals are unchanged. From Dec 3, 2026 it also holds on games anchored to Pinnacle's line (slate.with_market had re-blended those with the single weight since Nov 19), and the player projections use the same anchored margin.",
       "settings": [
         {"label": "STACK_MARGIN", "file": "cfbmodel/config.py", "regex": "^STACK_MARGIN = (\\S+)"},
         {"label": "STACK_ALPHA", "file": "cfbmodel/config.py", "regex": "^STACK_ALPHA = (\\S+)"},
