@@ -1171,8 +1171,9 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   shard 1's baseline and carry that small drift in shards 2-4.
 - **`match_published` in `runs.csv`** compares the shadow's live build with the board as last
   committed. It is high right after a board build (99.6% for NFL at 12:29 PM ET on Dec 4) and lower
-  when the inputs have moved since (60% at 2:15 PM ET, when the board was 4 hours old and injuries
-  and weather had updated). It measures input freshness, not a broken shadow: live vs a column is
+  when the inputs have moved since (60% at 2:15 PM ET, when the board was 4 hours old; totals and
+  receiving projections differed most, most likely updated weather and injuries). It measures input
+  freshness, not a broken shadow: live vs a column is
   always the same inputs on the same runner. It is not run after each hourly market refresh (a full pass is about 40 rebuilds); the raw model
   number and the weight are logged so a recheck can re-blend at any line, including the close.
 - **Reading it:** `scripts/shadow_read.py` (`git worktree add ../shadow-log shadow-log`): live vs one
