@@ -337,11 +337,17 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
         try:                                      # Pinnacle moved our way (ledger.fill_discovery): display only
             need = ledger.discovery_needed(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv")
             flag = market.quotes_at(done, "nfl", need) if need else {}
-            if flag is not None:
+            if flag is None:                      # no stored market snapshots to read flag-time quotes from
+                print("::warning title=Discovery ledger (NFL)::not written: no stored market quotes to read Pinnacle's flag-time prices from")
+            else:
                 pin = market.closing_quotes(done, "nfl", {g: kick[g] for g in done.game_id}, fallback=())
                 ledger.fill_discovery(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", flag, pin, lambda df: bets.curves(df, dist, "line"))
         except Exception as exc:
-            print(f"  ledger discovery skipped ({exc})")
+            # Logged loudly, not swallowed (fix A9, Dec 4, 2026): a GitHub warning on the run's summary
+            # page plus the traceback. The rest of the ledger still builds.
+            import traceback
+            print(f"::warning title=Discovery ledger (NFL)::not written: {type(exc).__name__}: {exc}")
+            traceback.print_exc()
         out["ledger"] = ledger.summary(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv")
         say(f"  ledger: {n_new} bets flagged, {n_graded} graded")
     except Exception as exc:

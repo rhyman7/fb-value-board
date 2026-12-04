@@ -77,7 +77,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs data/cache data/line_history.csv
           if [ -f data/wind_log.csv ]; then git add data/wind_log.csv; fi
-          for f in data/ledger.csv data/ledger_results.csv data/ledger_status.csv data/bestbets.csv data/bestbets_results.csv; do if [ -f "$f" ]; then git add "$f"; fi; done   # the bet ledger (nflmodel/ledger.py)
+          for f in data/ledger.csv data/ledger_results.csv data/ledger_status.csv data/ledger_discovery.csv data/bestbets.csv data/bestbets_results.csv; do if [ -f "$f" ]; then git add "$f"; fi; done   # the bet ledger (nflmodel/ledger.py); ledger_discovery.csv is the append-only "Pinnacle moved our way" log, committed from Dec 4, 2026 (fix A9)
           if [ -d data/shadow ]; then git add data/shadow; fi   # shadow test log (nflmodel/shadow.py)
           if [ -d data/parlays ]; then git add data/parlays; fi   # the Parlays page record (nflmodel/parlaylog.py)
           if [ -d data/teasers ]; then git add data/teasers; fi   # Wong underdog teaser live record (nflmodel/teaserlog.py)
