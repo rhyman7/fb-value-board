@@ -10,13 +10,19 @@ name: Inactives price log (trial)
 # The schedule lines fire on Dec 3 and Dec 6 only. Dec 3 (6:00 pm ET) is a rehearsal on the one
 # Thursday night game, asked for by Ryan on Dec 2, 2026 (about 1,950 credits), to catch problems
 # before Sunday. Dec 6: 10:45 am ET for the 1 pm and late-afternoon games, 6:10 pm ET for the
-# night game. REMOVE ALL THREE after the trial: left in, they fire again on Dec 3 and Dec 6, 2027.
+# night game. GitHub fired the Dec 3 line about 12 hours late (11:21 UTC Dec 4; the rehearsal was
+# started by hand), so Dec 6 has two backup lines: 8:15 am ET for the 1 pm games and 4:10 pm ET for
+# the night game. Runs queue one at a time (concurrency group below) and the script skips any game
+# whose window has passed, so a second or late run spends nothing on games already logged.
+# REMOVE ALL FIVE after the trial: left in, they fire again on Dec 3 and Dec 6, 2027.
 # It can also be started by hand for any other game.
 
 on:
   schedule:
     - cron: "0 23 3 12 *"
+    - cron: "15 13 6 12 *"
     - cron: "45 15 6 12 *"
+    - cron: "10 21 6 12 *"
     - cron: "10 23 6 12 *"
   workflow_dispatch:
     inputs:
