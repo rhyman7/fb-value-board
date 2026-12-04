@@ -3743,3 +3743,27 @@ The edge haircut is measured on the moneylines priced without C (`backtest.pre_w
 rise from 0.09 to 0.31 on the Dec 3 cache and resize every NFL stake the factor sizes. On the Dec 3 cache the board's
 code reproduces the test's C to within 0.00003 on all 3,283 games. **Recheck:** the full 2026 regular season against
 the board's number without C (Brier, log loss, EV>0 moneyline return); removed if worse on any.
+
+## How many seasons the passing-yards calibration uses (Dec 3, 2026): NFL a trade-off (5 of 7), nothing applied
+
+The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to
+the season being built: the previous season only in the NFL, the previous two in college (and one earlier
+season for the college defense-against-position step). Every player test scores up to six
+(`claude/board-fit-vs-test-fit-2026-11-19.md`). Ryan asked for one, two, three and six seasons to be
+compared for passing yards. Rule written first (`claude/plan-passing-calibration-history-test-2026-12-03.md`);
+`experiments/passing_history_test.py`; results `claude/passing-calibration-history-results-2026-12-03.md`.
+The college half is in CFB_FEATURES.md.
+
+**NFL, six seasons against the board's one: a trade-off, better on 5 of 7.** Chosen on 2014-18, where two,
+three and six all beat the board (six: 88.431 to 88.051 game-day, 2.8 SE; 89.415 to 89.260 bet-time, 1.3 SE).
+On 2019-25 the yards are level: RMSE 88.197 to 88.269 game-day (**worse, 0.5 SE**) and 86.330 to 86.240
+bet-time (better, 0.6 SE). At the 2023-25 DK/FD main lines six seasons is better both ways: −0.00224 ±
+0.00105 at the close with game-day projections (0.25508 to 0.25284; books 0.25020) and −0.00257 ± 0.00132 at
+the pricing snapshot with bet-time (0.25345 to 0.25088; books 0.25016); the gain is reliability (0.0053 to
+0.0030, 0.0054 to 0.0029). The 2025 floor rungs are level (**+0.00003 ± 0.00091**; 0.16068 to 0.16071, books
+0.16045). The board's fit says 49.0% over at the main lines, six seasons 50.1%, the result 51.2%.
+
+Lines matched 89-93% a season (under the 95% mark every season; the same props for both fits). Most of
+2021-26 had been looked at for one against six before the plan was written. Two errors in the first run were
+fixed before the report (history reaching before 2013; two-sided alternates counted as main lines); the
+verdict was 5 of 7 before and after. Not applied: Ryan's call.
