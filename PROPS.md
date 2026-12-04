@@ -546,9 +546,20 @@ calls, and the page says so. Whether the ladder rungs can be bet on is what
 
 ## The log
 
+**Every game is priced again each day (Dec 3, 2026, Ryan's call; `run_props.cmd_flag`).** The daily
+`all` run prices every NFL game not yet started from the board's latest projections. Before it, a game
+was priced once when its props opened and once at pricing, so the Props section could show a Wednesday
+price beside a Thursday board (Bills-Patriots, week 13). Now: an `open` snapshot each day while kickoff
+is more than `PROPS_OPEN_DAYS` (3) away (the section shows the latest, marked early); the one `flag`
+snapshot on the first run inside that window, where bets are decided, graded and shown, as before; and a
+`refresh` snapshot each later day before kickoff. Refresh rows are logged with no flag and no stake, and
+are never graded or shown on the Props section, so the record stays on the pricing snapshot. Readers
+that take the latest pull (the dashboards' ladders, `dashfeed.py`; the wind-under tag's fallback when a
+game has no close, `windtag.py`) pick them up. About 13 credits per game per day.
+
 `data/props/`, committed by the **Player props** Action (`.github/workflows/props.yml`):
 
-- `prop_log.csv` append-only: every side priced at every snapshot (open, pricing, close;
+- `prop_log.csv` append-only: every side priced at every snapshot (open, pricing, refresh, close;
   time, player, game, market,
   line, each book's prices, vig-free chance both ways, ours, edge, EV, stake, flagged, why
   not). Rows are never edited.

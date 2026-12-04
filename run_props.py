@@ -1,7 +1,8 @@
 """Player props, NFL: price the books' lines, log everything, grade it later.
 
     python run_props.py flag      # open and pricing snapshots (bets are decided at pricing,
-                                  # kickoff PROPS_OPEN_DAYS away or less), every side logged
+                                  # kickoff PROPS_OPEN_DAYS away or less), every side logged;
+                                  # every game not yet started is priced again on each day's run
     python run_props.py close     # closing prices, every game starting within PROPS_CLOSE_MINUTES
                                   # (240; the first run inside the window takes the snapshot)
     python run_props.py grade     # grade finished games, closing line value, weekly summary
@@ -130,35 +131,60 @@ def _events(client) -> list[dict]:
 OPEN_NEEDS = ("player_reception_yds", "player_rush_yds", "player_pass_yds")
 
 
-def complete_opens(log: pd.DataFrame) -> set:
+def complete_opens(log: pd.DataFrame, day: str | None = None) -> set:
+    """Events with a complete opening snapshot (on UTC date `day` only, when given)."""
     if log.empty:
         return set()
     o = log[log["snapshot"] == "open"]
+    if day is not None:
+        o = o[o["time"].astype(str).str[:10] == day]
     got = o.groupby("event_id")["market"].agg(set)
     return {e for e, m in got.items() if all(x in m for x in OPEN_NEEDS)}
 
 
+def priced_on(log: pd.DataFrame, kinds: tuple, day: str) -> set:
+    """Events with a snapshot of one of `kinds` logged on UTC date `day`."""
+    if log.empty:
+        return set()
+    x = log[log["snapshot"].isin(kinds) & (log["time"].astype(str).str[:10] == day)]
+    return set(x["event_id"])
+
+
 def cmd_flag(client, log_it=True, now=None):
-    """The daily run. Each game gets an 'open' snapshot once props are posted (kickoff more
-    than PROPS_OPEN_DAYS away) and one 'flag' snapshot, where bets are decided, on the first
-    run with kickoff PROPS_OPEN_DAYS away or less."""
+    """The daily run. Every game not yet started is priced once a day from the board's latest
+    projections (Ryan, Dec 3, 2026: the prices had lagged the board by days):
+      kickoff more than PROPS_OPEN_DAYS away: an 'open' snapshot each day (the Props section
+        shows the latest one, marked early);
+      the first run with kickoff PROPS_OPEN_DAYS away or less: the one 'flag' snapshot, where bets
+        are decided, graded and shown;
+      every later day before kickoff: a 'refresh' snapshot, logged only. It is never flagged,
+        graded or shown, so the record and the Props section stay on the pricing snapshot."""
     players, games, season, week, model = _setup()
     if model is None:
         return
     now = now or pd.Timestamp.now(tz="UTC")
     snaps = PLOG.snapshots()
     log = PLOG.read_log()
-    have = {"flag": set(snaps[(snaps["kind"] == "flag") & (snaps["rows"].astype(int) > 0)]["event_id"]),
-            "open": complete_opens(log)}
+    today = now.strftime("%Y-%m-%d")
+    flagged = set(snaps[(snaps["kind"] == "flag") & (snaps["rows"].astype(int) > 0)]["event_id"])
+    open_today = complete_opens(log, today)
+    priced_today = priced_on(log, ("flag", "refresh"), today)
     margin = PM.fit_one_sided_margin(log)
     mk = markets()
     for ev in _events(client):
         days = (_when(ev["commence_time"]) - now).total_seconds() / 86400
         if days <= 0 or days > 8:
             continue
-        kind = "flag" if days <= OPEN_DAYS else "open"
-        if ev["id"] in have[kind]:
-            continue
+        if days > OPEN_DAYS:
+            kind = "open"
+            if ev["id"] in open_today:
+                continue
+        elif ev["id"] not in flagged:
+            kind = "flag"
+        else:
+            kind = "refresh"
+            if ev["id"] in priced_today:
+                continue
         try:
             _snap(client, ev, kind, mk, players, games, model, margin, season, week, log_it)
         except oddsapi.BudgetError as e:
