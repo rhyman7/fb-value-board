@@ -9,7 +9,7 @@ including the last one. Known before kickoff: only earlier games count. 0 with f
 earlier appearances, or when his last appearance is older than last season.
 
 Read by props.role(): where a fit carries a role-change term (CountFit.d, YardsFit.e) the spread
-widens after a change. Applied Nov 17, 2026, provisional (FEATURES.md "Prop spread that widens after
+widens after a change. Applied Nov 17, 2026, provisional [whats_live: role-change-spread] (FEATURES.md "Prop spread that widens after
 a role change", experiments/role_change_spread_test.py): NFL WR/TE/RB receptions and receiving yards
 (data/prop_params.json) and college RB carries and rushing yards (data/cfb/prop_params.json). Every
 other fit has the term at 0 and prices exactly as before.

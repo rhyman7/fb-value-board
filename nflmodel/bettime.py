@@ -4,7 +4,7 @@ The backtest knows each game's actual starting quarterbacks and game-day inactiv
 a game at the current line a few days out, knows only what was public by about Friday. On 2019-25 the
 model earned a weight of 0.22 against the closing line with game-day information and 0.14 with Friday
 information (Project docs claude/bettime-information-results-2026-11-19.md, test W in
-claude/nfl-friday-weight-test-results-2026-11-19.md). From Nov 19, 2026 (Ryan's call, provisional,
+claude/nfl-friday-weight-test-results-2026-11-19.md). From Nov 19, 2026 (Ryan's call, provisional [whats_live: nfl-friday-weight],
 January recheck; config.FRIDAY_WEIGHT) the board prices current-line games (not early lines, not the
 final week) at the Friday weight.
 

@@ -35,7 +35,7 @@ FINAL_WEEK_MARKET = True
 HOLDOUT_FROM = 2019         # settings were chosen on seasons before this one
 
 # NFL win chance, version C of the Dec 3, 2026 log-odds test (Ryan kept it as a trade-off, Dec 3,
-# 2026; provisional, rechecked on the full 2026 season). The board's own win chance (ties set
+# 2026; provisional [whats_live: nfl-win-chance-c], rechecked on the full 2026 season). The board's own win chance (ties set
 # aside) is refitted with the market's power no-vig chance in log-odds:
 #     logit p = a + b * logit(fair_ml) + c * logit(board)
 # Weights per season, each fitted on 2010 through the season before (regular season, final week
@@ -74,7 +74,7 @@ BLEND_LOOKBACK = 8          # seasons of history used to measure how much to tru
                             # over the market (its edge has shrunk, so old seasons mislead)
 
 # Current-line games (not early lines, not the final week) priced at the weight the model earns with
-# Friday information (nflmodel/bettime.py; Nov 19, 2026, Ryan's call, provisional, January recheck).
+# Friday information (nflmodel/bettime.py; Nov 19, 2026, Ryan's call, provisional [whats_live: nfl-friday-weight], January recheck).
 # False prices them at the game-day weight (w_margin) as before.
 FRIDAY_WEIGHT = True
 EARLY_DAYS = 4              # a game this many days away (or more) is priced as an early line,

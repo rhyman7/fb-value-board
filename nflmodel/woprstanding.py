@@ -1,5 +1,5 @@
 """WOPR standing: a nudge to WR/TE receiving yards for receivers whose WOPR is high or low for
-their projection (Nov 18, 2026, Ryan's call on a 14-of-15 trade-off; provisional, January recheck).
+their projection (Nov 18, 2026, Ryan's call on a 14-of-15 trade-off; provisional [whats_live: nfl-wopr-standing], January recheck).
 
 Pre-set test: experiments/wopr_standing_test.py (FEATURES.md "NFL: receivers whose WOPR is high for
 their projection"; Project docs claude/plan-wopr-standing-test-2026-11-18.md and

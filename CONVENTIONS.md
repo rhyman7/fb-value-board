@@ -1059,9 +1059,35 @@ boards in detail; this file is the rules.
   decides a change, remove its row (or move a setting to "waiting") in the pull request that acts
   on the decision. Changing a listed setting's value needs the page regenerated too.
 - **`python scripts/whats_live.py --check`** fails if a listed setting is no longer in the code, if
-  a file under `nflmodel/` or `cfbmodel/` says "provisional" and no row names it, or if the page is
-  stale. The Smoke test Action runs it on every pull request. It is not a pytest test on purpose:
-  the board builds run pytest, and a stale list must never stop a board from building.
+  a line under `nflmodel/` or `cfbmodel/` says "provisional" without naming its row, if a row's flip
+  (below) no longer applies, or if the page is stale. The Smoke test Action runs it on every pull
+  request. It is not a pytest test on purpose: the board builds run pytest, and a stale list must
+  never stop a board from building.
+- **Mark provisional code with its row (Dec 3, 2026, fix A4):** a comment or docstring that says
+  "provisional" carries `[whats_live: <row id>]` on the same line or the next two. Before this,
+  naming a file once covered every provisional change in it, so a second change in a file another
+  row already named went unlisted.
+- **Every row has a `flip`, and the reach check proves it changes the board (Dec 3, 2026, fix A4).**
+  `--check` only proves a setting can be found: it passed for two weeks while the college stacked
+  margin never reached the board. `scripts/whats_live_reach.py` applies each row's `flip` (text
+  edits, JSON key edits or a file deleted: the row's "off" written so a script can do it), rebuilds
+  the board offline from the same inputs (`flip.boards`: `nfl` and/or `cfb`, each with its Props
+  section) and fails if nothing under `docs/` changed. Clock times are blanked first, so two builds of
+  the same inputs match. A `waiting` row is off, so its flip turns it on. When a flip can't be the
+  exact "off" (a fitted value, old values not kept) `flip.note` says what it does instead; a row with
+  no way to flip it has `"flip": {"skip": reason}` and is reported SKIPPED, never passed. Rows marked
+  `"needs": ["pff"]` only do anything with the private PFF data and are SKIPPED without it.
+  - Adding or changing a row means writing or updating its flip in the same pull request.
+    `python scripts/whats_live_reach.py --static` checks every flip still applies (seconds; part of
+    `--check`). The full run is about 2 minutes a row: `--rows id1,id2` for the rows you touched.
+    It needs a clean git tree (it restores `docs/` and `data/` with git between builds) and the
+    downloaded files in `data/raw/` (one `python run.py --no-backtest` fetches them).
+  - The **What's live reach** Action (`whats-live-reach.yml`) runs the full check in six shards on
+    pull requests that touch the models, the list or the data files, and on Mondays in season. It
+    commits nothing and is separate from the board builds: a red run never stops a board, but a
+    FAILED row means the setting does nothing on the board, so fix the code or the row before
+    merging. A FAILED row whose effect depends on the week (no Questionable player that week, say)
+    is noted in the row's `flip.note`, not skipped.
 - The list holds changes that are **live**. Tests not kept, leads and forward-only records stay in
   the January recheck documents. The changes kept Nov 4 to 10, 2026 under the earlier "any
   improvement" rule are itemised as their own rows (basis "Kept Nov 4-10 ..."; Dec 3, 2026, fix A5),

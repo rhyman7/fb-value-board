@@ -2,7 +2,7 @@
 
 Kept under the pre-set rule (FEATURES.md "The other PFF college tables in the player projections";
 experiments/cfb_pff_tables_test.py; Project docs claude/plan-cfb-pff-tables-test-2026-11-13.md and
-claude/cfb-pff-tables-test-results-2026-11-13.md), provisional until the January recheck on the full
+claude/cfb-pff-tables-test-results-2026-11-13.md), provisional [whats_live: cfb-pff-skill] until the January recheck on the full
 2026 season. Two pairs, each better on every measure (walk-forward RMSE 2017-19 and 2021-25, holdout
 4.4-4.5 SE; Brier at the 2024 and 2025 main lines, game-day and bet-time):
 

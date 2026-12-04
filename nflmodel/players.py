@@ -543,7 +543,7 @@ QB_RUSH = ("carries", "rush_yds")     # a starting quarterback's rushing: per-st
 CAL_EXTRA = {   # extra terms in the calibration of each stat (multiplied by the raw projection).
     # Defensive injuries are kept only where they helped on 2013-2018 (receiving); see FEATURES.md.
     # pass_yds: the quarterback's PFF passing grade and the opponent's PFF coverage grade (Nov 13, 2026,
-    # nflmodel/pff_passing.py, experiments/nfl_pff_pairs_test.py; provisional, January recheck)
+    # nflmodel/pff_passing.py, experiments/nfl_pff_pairs_test.py; provisional [whats_live: nfl-pff-passing], January recheck)
     "pass_yds": ["wind", "pff_pass_grade", "pff_opp_cov"], "completions": ["wind"], "pass_td": [],
     "rec_yds": ["opp_miss_db", "opp_miss_pr", "wind"], "receptions": ["opp_miss_db", "wind"], "targets": ["wind"],
     "rush_yds": [], "carries": [], "rec_td": [], "rush_td": [], "ints": [], "pass_att": ["wind"],
@@ -574,7 +574,7 @@ def calib_X(p: pd.DataFrame, stat: str, per_start: bool = False) -> np.ndarray:
 # Seasons of history behind a stat's calibration when it has its own. The board builds one season
 # (walk_forward(first_test=season)), which ties every stat's history to the previous season only; passing
 # yards instead always uses up to six, floored at 2013, the fit every passing test scores (Dec 3, 2026,
-# Ryan's call on a 5-of-7 trade-off, provisional until the January recheck;
+# Ryan's call on a 5-of-7 trade-off, provisional [whats_live: nfl-passing-history] until the January recheck;
 # experiments/passing_history_test.py, FEATURES.md "How many seasons the passing-yards calibration uses").
 # Level on yards over 2019-25, better at the 2023-25 DK/FD main lines both ways (about 2 SE), level on the
 # 2025 floor rungs. Remove the entry to put the board back. Other stats: not tested, do not add.

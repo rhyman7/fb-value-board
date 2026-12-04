@@ -39,7 +39,7 @@ Where w comes from, and why. A parlay is only as honest as its legs' chances:
                chance and never counted as an edge.
   college      the books' prices where DraftKings or FanDuel post the player (cfb_book_legs):
   props        two-sided main lines at the books' no-vig chance moved 20% toward the model, at
-               most 3 points (provisional from Nov 13, 2026, CFB_W_MAIN; value still scored on
+               most 3 points (provisional [whats_live: cfb-props-nudge] from Nov 13, 2026, CFB_W_MAIN; value still scored on
                the books' number), rungs through CFB_RUNG_CAL, anytime TD at CFB_TD_MARGIN.
                Where the books post nothing, the model's chance alone on the college widths,
                tagged "not market-tested".
@@ -91,7 +91,7 @@ MOVE_LO, MOVE_HI = 0.55, 0.95     # moved prop lines kept between these chances
 MOVE_MAX = 6          # at most this many moved lines per player, stat and side
 # College props priced off the books (experiments/out/cfb_props_real_lines.json, Nov 1, 2026: on
 # 2025's lines the model alone was worse than the books and the NFL nudge didn't clear 2 SE; from
-# Nov 13, 2026 two-sided main lines carry the provisional nudge below): two-sided lines at the
+# Nov 13, 2026 two-sided main lines carry the provisional [whats_live: cfb-props-nudge] nudge below): two-sided lines at the
 # books' no-vig chance; over-only rungs read
 # through how 2025's college rungs at each raw implied chance cleared (the NFL reading ran 1-3
 # points high for college; to be rechecked on 2026's rungs); anytime TD at a 17.5% margin (the
@@ -99,7 +99,7 @@ MOVE_MAX = 6          # at most this many moved lines per player, stat and side
 CFB_RUNG_CAL = [(0.0, 0.0), (0.05, 0.0066), (0.1, 0.0635), (0.2, 0.1733), (0.3, 0.2513), (0.4, 0.3714), (0.5, 0.4437),
                 (0.6, 0.521), (0.7, 0.6094), (0.8, 0.7312), (0.9, 0.8407), (0.95, 0.8863), (1.0, 0.9237)]
 CFB_TD_MARGIN = 0.175
-# The model nudge on college two-sided main lines (provisional, Nov 13, 2026; FEATURES.md "The model
+# The model nudge on college two-sided main lines (provisional [whats_live: cfb-props-nudge], Nov 13, 2026; FEATURES.md "The model
 # nudge on college main lines", experiments/cfb_props_nudge_test.py): the books' no-vig chance moved
 # CFB_W_MAIN of the way to the model, at most CFB_PULL_MAX; legs CONFLICT apart stay at the books'.
 # Better than the books on 19 of 20 pre-set measures (2024 holdout 2.75-3.0 SE); Ryan applied it as a
@@ -674,7 +674,7 @@ def _cfb_model_over(model, frame: pd.DataFrame | None, g: str, pid, stat: str, L
 def cfb_book_legs(payload: dict, roles: dict, now: dt.datetime, snaps: pd.DataFrame, model=None) -> list[dict]:
     """College props at the books' own prices (CFB_RUNG_CAL, CFB_TD_MARGIN above): only the lines
     DraftKings and FanDuel post, no moved lines. Two-sided main lines in CFB_NUDGE_STATS carry the
-    provisional model nudge (CFB_W_MAIN, CFB_PULL_MAX) when `model` is given."""
+    provisional [whats_live: cfb-props-nudge] model nudge (CFB_W_MAIN, CFB_PULL_MAX) when `model` is given."""
     from . import propmarket as PM
     if snaps is None or snaps.empty:
         return []
