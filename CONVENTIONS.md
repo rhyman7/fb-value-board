@@ -287,7 +287,7 @@ boards in detail; this file is the rules.
   One file per snapshot, never edited; a header-only file is a snapshot the API had nothing
   for. Resume a stopped run with a new run and the same inputs, never **Re-run**. The boards
   never read these files; `experiments/pinnacle_grade.py` does.
-- The **Polymarket history probe** Action (`polymarket-history-probe.yml`, by hand only, Nov 30,
+- The **Polymarket history probe** Action (retired Dec 4, 2026 by fix D5: workflow file deleted; script and saved output kept; `polymarket-history-probe.yml`, by hand only, Nov 30,
   2026; `experiments/polymarket_history_probe.py`) commits only
   `experiments/out/polymarket_history_probe/` and `data/props/api_usage.csv`: when Polymarket US
   (and Kalshi) first appear in The Odds API's history for NFL and college lines and props. Step 1
@@ -295,13 +295,13 @@ boards in detail; this file is the rules.
   only, from October 2026. Step 2 is the **Polymarket look-back** Action (`polymarket-lookback.yml`,
   by hand only; `experiments/polymarket_lookback.py fetch`, then `analyze` offline), which commits
   only `experiments/out/polymarket_lookback/` and the usage log.
-- The **Polymarket US discovery** Action (`polymarket-us-discovery.yml`, by hand only, Nov 30,
+- The **Polymarket US discovery** Action (retired Dec 4, 2026 by fix D5: workflow file deleted; script and saved output kept; `polymarket-us-discovery.yml`, by hand only, Nov 30,
   2026; `experiments/polymarket_us_discovery.py`) reads Polymarket US's own public API
   (`gateway.polymarket.us`, no key, no Odds API credits) for NFL, college football, NBA and
   college basketball and commits only `experiments/out/polymarket_us_discovery/`: what it posts
   (market types, prop kinds) and how far its price history reaches. Research for a record-only
   feed (football and basketball both); nothing feeds the boards.
-- The **Kalshi trades probe** Action (`kalshi-trades-probe.yml`, by hand only, Dec 1, 2026;
+- The **Kalshi trades probe** Action (retired Dec 4, 2026 by fix D5: workflow file deleted; script and saved output kept; `kalshi-trades-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/kalshi_trades_probe.py`) reads Kalshi's public trade prints and candlesticks for a
   few open and settled game markets and commits only `experiments/out/kalshi_trades_probe/`, in the
   `board-commits` group. No key, no credits; research for the maker-fill check (Project doc
@@ -321,7 +321,7 @@ boards in detail; this file is the rules.
   2026 for Dec 1-20; batch 2 (`forward_2`) on or after Jan 11, 2027 for Dec 21-Jan 10. Only
   `experiments/kalshi_habits_forward.py` scores them, once both are in. With the inputs blank the Action
   runs the Dec 1 measurement unchanged.
-- The **Odds API refresh probe** Action (`odds-refresh-probe.yml`, by hand only, Dec 1, 2026;
+- The **Odds API refresh probe** Action (retired Dec 4, 2026 by fix D5: workflow file deleted; script and saved output kept; `odds-refresh-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/odds_refresh_probe.py`) polls the soonest NFL and NBA game's DraftKings and FanDuel
   player props every few seconds for a few minutes (about 310 credits, capped by its `max_credits`
   input) and commits only `experiments/out/odds_refresh_probe/` and `data/props/api_usage.csv`, in
@@ -331,15 +331,15 @@ boards in detail; this file is the rules.
 - The **Inactives price log (trial)** Action (`inactives-price-log.yml`, Dec 1, 2026;
   `experiments/inactives_price_log.py`) logs DraftKings' and FanDuel's 13 board prop markets for
   each NFL game every 30 seconds from 105 to 30 minutes before kickoff (inactives are due at 90),
-  to measure how long the books take to move props after inactives. It is scheduled for **Sunday,
-  Dec 6, 2026 only** (two date-specific cron lines, 15:45 and 23:10 UTC), with a one-game rehearsal
-  on **Thursday, Dec 3, 2026** (a third line, 23:00 UTC, Ryan's request on Dec 2), and can be
-  started by hand. About 1,950 credits a game, 27,300 for a 14-game Sunday, capped by its `max_credits` input
-  (default 30,000 a run). It commits only `experiments/out/inactives_price_log/` and one summary
-  row per run in `data/props/api_usage.csv`, in its own concurrency group (it runs for hours).
-  **Remove all three schedule lines after the trial**: left in, they fire again in December 2027.
-  Nothing reads its output.
-- The **Exchange depth probe** Action (`exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
+  to measure how long the books take to move props after inactives. About 1,950 credits a game,
+  27,300 for a 14-game Sunday, capped by its `max_credits` input (default 30,000 a run). It commits
+  only `experiments/out/inactives_price_log/` and one summary row per run in
+  `data/props/api_usage.csv`, in its own concurrency group (it runs for hours). Nothing reads its output.
+  **Paused Dec 4, 2026 (fix D5):** the Thursday, Dec 3 rehearsal ran. The Sunday,
+  Dec 6 run was cancelled (the task that reads the log is paused until Phase E, decision 0.6), its
+  three date-only schedule lines were removed, and the workflow is disabled in the Actions tab. By
+  hand only, once re-enabled.
+- The **Exchange depth probe** Action (retired Dec 4, 2026 by fix D5: workflow file deleted; script and saved output kept; `exchange-depth-probe.yml`, by hand only, Dec 1, 2026;
   `experiments/exchange_depth_probe.py`) reads Kalshi's and Polymarket US's public APIs (no key,
   no Odds API credits) and commits only `experiments/out/exchange_depth_probe/`: whether each
   exchange gives the size behind its best price and an order book. Step 0 of the fill check
@@ -2042,4 +2042,24 @@ unchanged.** The address, the folder and the code names stay "recommended".
   two tracks shows twice there and once in the tiles.
 - **Every rule added for this is inside `@media screen` and never applies to `body.report`.** The
   NFL week 12 report was compared before and after: same text, same print rendering, same PDF.
+
+## Retired and paused workflows (fix D5, Dec 4, 2026)
+
+Ryan approved the list in the Project doc `claude/d5-workflow-inventory-2026-12-04.md`.
+- **Retired** (workflow file deleted; the script and anything it saved under `experiments/out/` are
+  kept, so a probe can be re-added by restoring its file from git history): College props probe
+  (`experiments/cfb_props_probe.py`), Odds API Circa probe (`experiments/circa_probe.py`), Exchange
+  depth probe (`experiments/exchange_depth_probe.py`), Odds API college futures probe
+  (`experiments/futures_probe.py`), Kalshi trades probe (`experiments/kalshi_trades_probe.py`), Odds
+  API refresh probe (`experiments/odds_refresh_probe.py`), Odds API ladder probe
+  (`experiments/oddsapi_ladder_probe.py`), Polymarket history probe
+  (`experiments/polymarket_history_probe.py`), Polymarket US discovery
+  (`experiments/polymarket_us_discovery.py`), Probe availability pages
+  (`scripts/probe_availability_pages.py`).
+- **Paused** (disabled in the Actions tab; enable there to restart): **nfelo weekly save**
+  (`nfelo-log.yml`; nothing reads `data/nfelo_log/` since the Nov 2 test, and nfelo keeps its own
+  archive, so a gap can be refilled) and the **Inactives price log (trial)** (schedule removed; see
+  its entry above). The QB starter check still reads nfelo and stays on.
+- Kept because a scheduled check uses them: Polymarket US log (depth check Dec 5, comparison Dec 28),
+  Kalshi maker fill (forward test Dec 21 and Jan 11), Polymarket look-back.
 
