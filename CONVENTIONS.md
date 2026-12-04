@@ -216,6 +216,14 @@ boards in detail; this file is the rules.
   `nfl_record.json`. It reads the slate and writes only `data/teasers/`; the board shows none of it,
   and a failure never stops the build. The strategy's rule (underdog legs, total 49.5 or less, two-team
   teasers at -120 or better) is fixed in the module's constants; change it only with Ryan.
+  **Scenario tags (Dec 4, 2026, Ryan; Project doc `claude/teaser-scenarios-results-2026-12-04.md`):**
+  `teaserlog.tag` gives each logged side, once, `thursday` (kickoff on a Thursday, US Eastern) and
+  `more_rest` (its rest days in the nflverse schedule exceed the opponent's by 3+; blank if the game
+  isn't in the schedule) in `nfl_tags.csv` (append-only; the 2026 sides logged before Dec 4 were
+  backfilled from the schedule, which fixes both before kickoff). `nfl_record.json` gains `tags`: leg
+  records by tag for strategy legs and all dog legs. Tags never change which legs are logged, graded
+  or paired, and a tag failure never stops the log. They are read with the strategy after the 2026 and
+  2027 seasons under the rule in `claude/betting-strategies.md` §2.
 - **Offensive-line watch (NFL): `data/ol_watch/`** (`nflmodel/olwatch.py`, from Nov 13, 2026; Project
   doc `claude/plan-unit-tracker-this-week-2026-11-13.md`). A paper record of the one lead from the
   Nov 11 unit check: teams missing two or more of their usual five linemen. Every **Update board** run

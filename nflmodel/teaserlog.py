@@ -22,6 +22,14 @@ of the two books' lines that is in range (data/teasers/nfl_results.csv: W, L or 
 action). The summary (data/teasers/nfl_record.json) gives the leg record by kind at `bet_line`, and
 the two-team teasers: every pair of qualifying legs from different games in the same week, one unit
 at -120 and at -130; a push in either leg refunds the pair (FanDuel's two-team rule).
+
+Scenario tags (Ryan, Dec 4, 2026; Project docs `claude/teaser-scenarios-results-2026-12-04.md`,
+`claude/betting-strategies.md` strategy 2). Two NFL scenarios passed the scenario backtest on small
+samples but added nothing once Wong legs were removed, so they are tracked as tags on these legs, not
+as strategies. Each logged side gets, once, from facts fixed before kickoff (data/teasers/nfl_tags.csv,
+append-only): `thursday` (kickoff on a Thursday, US Eastern) and `more_rest` (the team's rest days,
+from the nflverse schedule, exceed its opponent's by 3 or more). The summary splits the leg record by
+tag. Tags never change which legs are logged, graded or paired.
 """
 from __future__ import annotations
 
@@ -43,6 +51,8 @@ MAX_TOTAL = 49.5
 PRICES = (-120, -130)
 COLS = ["at", "season", "week", "game_id", "kickoff", "side", "team", "kind", "qualifies", "in_range",
         "line", "dk_line", "fd_line", "total"]
+TCOLS = ["key", "game_id", "side", "thursday", "more_rest", "tagged_at"]
+REST_GAP = 3
 RCOLS = ["key", "season", "week", "game_id", "side", "kind", "qualifies", "line", "dk_line", "fd_line", "bet_line",
          "margin", "result", "result_dk", "result_fd", "result_bet", "graded_at"]
 
@@ -163,6 +173,40 @@ def _dec(a: float) -> float:
     return 1 + 100 / -a if a < 0 else 1 + a / 100
 
 
+def tag(schedule: pd.DataFrame | None, root: Path = DIR, now: dt.datetime | None = None) -> int:
+    """Tag every logged side not yet tagged (Thursday kickoff, 3+ more rest days). Returns rows written.
+
+    schedule: the nflverse games frame (game_id, home_rest, away_rest). A side whose game is not in
+    it gets thursday only and more_rest left blank."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    path, tpath = root / "nfl_log.csv", root / "nfl_tags.csv"
+    if not path.exists():
+        return 0
+    log = _read(path)
+    done = set(pd.read_csv(tpath, usecols=["key"])["key"]) if tpath.exists() else set()
+    rest = {}
+    if schedule is not None and len(schedule) and {"game_id", "home_rest", "away_rest"} <= set(schedule.columns):
+        rest = {str(r.game_id): (r.home_rest, r.away_rest) for r in schedule[["game_id", "home_rest", "away_rest"]].itertuples()}
+    out = []
+    for (gid, side), x in log.groupby(["game_id", "side"], sort=False):
+        key = f"{gid}|{side}"
+        if key in done:
+            continue
+        ko = pd.Timestamp(x.iloc[-1]["kickoff"])
+        ko = ko.tz_localize("UTC") if ko.tzinfo is None else ko
+        thu = int(ko.tz_convert("America/New_York").day_name() == "Thursday")
+        more = None
+        hr, ar = rest.get(str(gid), (None, None))
+        if hr is not None and ar is not None and pd.notna(hr) and pd.notna(ar):
+            own, opp = (hr, ar) if side == "home" else (ar, hr)
+            more = int(float(own) - float(opp) >= REST_GAP)
+        out.append({"key": key, "game_id": gid, "side": side, "thursday": thu, "more_rest": more,
+                    "tagged_at": now.strftime("%Y-%m-%d %H:%M")})
+    if out:
+        pd.DataFrame(out)[TCOLS].to_csv(tpath, mode="a", header=not tpath.exists(), index=False)
+    return len(out)
+
+
 def summary(root: Path = DIR) -> dict:
     rpath = root / "nfl_results.csv"
     if not rpath.exists():
@@ -196,12 +240,26 @@ def summary(root: Path = DIR) -> dict:
         s["units"] = round(s["units"], 2)
         s["roi"] = round(s["units"] / (s["w"] + s["l"]), 4) if s["w"] + s["l"] else None
     out["pairs"] = pairs
+    tpath = root / "nfl_tags.csv"
+    if tpath.exists():                            # the scenario tags: leg records by tag, read after 2026 and 2027
+        t = pd.read_csv(tpath).drop_duplicates("key")
+        rt = r.merge(t[["key", "thursday", "more_rest"]], on="key", how="left")
+        groups = {"strategy legs": rt[(rt["kind"] == "dog") & (rt["qualifies"] == 1)],
+                  "all dog legs": rt[rt["kind"] == "dog"]}
+        out["tags"] = {name: {"thursday": legs(g[g["thursday"] == 1]), "more rest": legs(g[g["more_rest"] == 1]),
+                              "neither": legs(g[(g["thursday"] != 1) & (g["more_rest"] != 1)])}
+                       for name, g in groups.items()}
     out["built"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     return out
 
 
-def update(slate_games: list[dict], season: int, kickoffs: dict, scores: dict, root: Path = DIR) -> dict:
+def update(slate_games: list[dict], season: int, kickoffs: dict, scores: dict, root: Path = DIR,
+           schedule: pd.DataFrame | None = None) -> dict:
     n_new = record(slate_games, season, kickoffs, root)
+    try:
+        tag(schedule, root)
+    except Exception as exc:  # noqa: BLE001 - tags are a side record; never stop the log
+        print(f"  teaser tags skipped ({exc})")
     n_graded = grade(scores, root)
     s = summary(root)
     root.mkdir(parents=True, exist_ok=True)

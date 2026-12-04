@@ -364,7 +364,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
         print(f"  recommended list skipped ({exc})")
     try:                                          # the Wong underdog teaser's live record (nflmodel/teaserlog.py); data/ only, not shown
         from . import teaserlog
-        teaserlog.update(out["slate"]["games"], season, kick, scores)
+        teaserlog.update(out["slate"]["games"], season, kick, scores, schedule=games)
     except Exception as exc:
         print(f"  teaser log skipped ({exc})")
     try:                                          # teams missing 2+ usual linemen, a paper record (nflmodel/olwatch.py); data/ only, not shown
