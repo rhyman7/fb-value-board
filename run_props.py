@@ -32,7 +32,7 @@ from nflmodel import config as C, oddsapi, propboard, propmarket as PM, proplog 
 from nflmodel.props import PropModel
 
 OPEN_DAYS = float(os.environ.get("PROPS_OPEN_DAYS", "3"))         # price a game this many days out, or nearer
-CLOSE_MIN = float(os.environ.get("PROPS_CLOSE_MINUTES", "240"))   # closing snapshot within this many minutes of kickoff (4 h since Dec 2, 2026: GitHub skips most of the every-10-minute runs)
+CLOSE_MIN = float(os.environ.get("PROPS_CLOSE_MINUTES", "240"))   # closing snapshot within this many minutes of kickoff (4 h since Dec 2, 2026: GitHub skips most of the every-10-minute runs; props.yml sets 30 when the Watchdog's closing clock is on, fix C1)
 
 
 class Fixture:

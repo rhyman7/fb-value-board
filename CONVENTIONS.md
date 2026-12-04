@@ -492,12 +492,17 @@ boards in detail; this file is the rules.
   "Market lines backup") checks from 40 minutes after each one and starts one plain snapshot (no
   derivatives, no alternates, about 6 credits) unless a Market lines run created since the slot
   succeeded or one is queued or running. A failed run is retried, at most twice per slot. It
-  starts nothing but this and the College availability check, and edits nothing. **The Watchdog
+  starts nothing but this, the College availability check and, while the repository variable
+  `PROPS_CLOSE_CLOCK` is `on`, the NFL closing prop snapshot (Player props with command `close`,
+  from 30 to 8 minutes before each kickoff time on `docs/data.json`, waking 25 minutes before;
+  `props.yml` then takes closes within 30 minutes of kickoff, not 4 hours; fix C1, Dec 4, 2026,
+  PROPS.md), and edits nothing. **The Watchdog
   keeps itself going:** each run ends by waiting until the next check is due and starting the
   next run, since a schedule can't fix a schedule that doesn't fire; a two-hourly cron only
   revives the chain. To stop it, set the repository variable `WATCHDOG_CHAIN` to `off`. If the
   three daily times or the report hours change, change `MARKET_SLOTS` / `availability_window`
-  in the script (and `tests/test_watchdog.py`) with them.
+  in the script (and `tests/test_watchdog.py`) with them. The closing-props times come from the
+  board's kickoffs, so they need no change when the schedule does.
   Kalshi prices are the contract price; `odds.kalshi_effective_odds` adds the exchange fee
   (taker 7% x p x (1-p) per contract, maker 1.75%; the schedule and its date are cited in
   `odds.py`, check it each season) before any EV is computed. Every Kalshi quote on a side
