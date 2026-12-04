@@ -87,7 +87,12 @@ better).
 | Anytime TD (Brier) | 0.239 | 0.295 | 0.275 | 0.241 | 0.296 |
 
 The model beats both baselines on every stat, in the tuning seasons and since.
-Rushing yards run about 1.3 yards low (bias), the largest bias in the table.
+In this walk-forward rushing yards ran about 1.3 yards low (bias), the largest bias in the table.
+**Live in 2026 it is the other way:** on the board's archived projections for weeks 1-13 against box
+scores (players who recorded a stat), rushing yards ran 0.45 ± 0.24 yards **high** a player-game
+(10,972 player-games), and 1.29 ± 0.50 high for running backs (4,551); quarterbacks were level
+(0.69 ± 0.72 low). Passing yards ran 8.4 ± 2.2 high on the same games (checked Dec 4, 2026, fix A8 of
+the Dec 3 review; the level fix is fix E6).
 
 ## What earns its place
 
@@ -128,4 +133,9 @@ Each piece removed in turn, on 2017-2019:
   projected anyway, and a returning starter is not projected until he plays.
 - Transfers and freshmen have no line until their first game for the team.
 - Positions come from ESPN game rosters; players with no listing are placed by usage.
-- Not compared with sportsbook prop lines: there is no free source of college props.
+- Prop lines (corrected Dec 4, 2026): DraftKings and FanDuel college props come from The Odds API
+  (a paid source, the same plan as the NFL props). Live prices have been logged since Nov 7, 2026
+  (`data/props/cfb_prop_log.csv`, weeks 10 on, by the **College props** Action, `cfb-props.yml`), with
+  2023-2025 history from the backfill (`data/props/history_cfb/`). The college Props section and the
+  Parlays page price against them; PROPS.md ("The college Props section") and FEATURES.md ("College
+  props against real lines") have the detail.

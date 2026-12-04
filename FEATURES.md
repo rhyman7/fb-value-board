@@ -2626,7 +2626,7 @@ Limits: 41 tuning games; the report is Friday's, so this is the late-week case; 
 for the mid-week line. The forecast log (`data/forecast_log/`, from Nov 11, 2026) is what a mid-week
 version of this test would read once a season of it exists.
 
-## Offensive-line input: linemen the name match loses (Nov 11, 2026): flat, not kept
+## Offensive-line input: linemen the name match loses (Nov 11, 2026): flat, not kept under the rule; applied anyway (Ryan's call, provisional)
 
 `experiments/ol_name_match_test.py`, rule in the docstring and committed before the first run (Project
 doc `claude/plan-late-availability-2026-11-11.md`). Run without the private PFF data (flat quarterback
@@ -2853,7 +2853,7 @@ Ryan's call (Nov 17, 2026): leave it off and recheck in January. The step traine
 scored on 2026 alone (the four stats' RMSE, game-day and bet-time, and Brier at the 2026 live college
 main lines); it comes back as an apply candidate only if 2026 is better on all ten measures.
 
-## Prop spread that widens after a role change (Nov 17, 2026): trade-offs in both leagues, not kept
+## Prop spread that widens after a role change (Nov 17, 2026): trade-offs in both leagues, not kept under the rule; two pieces applied (Ryan's call, provisional)
 
 `python experiments/role_change_spread_test.py --league cfb|nfl` (rule in the script and the Project doc
 `claude/plan-role-change-spread-test-2026-11-17.md`, written before the run; scores only, results in
