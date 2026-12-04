@@ -539,6 +539,13 @@ boards in detail; this file is the rules.
   `line_source` says so ("CFBD DraftKings"). ESPN's price always comes first, the cfbfastR
   consensus stays the fallback, and without the key or on any failure nothing changes. Never
   print the key or write it to a file.
+- **College lines are put on the frame's home team (Dec 3, 2026).** ESPN and CFBD lines carry their own
+  home and away team ids, and `espn.orient` (used by `espn.apply` and `cfbd.apply`) compares them with
+  the games frame: listed the other way round, the spread flips sign and the two sides' spread prices
+  and moneylines swap; teams that match neither way are not used. At neutral sites the sources can
+  name the other team home: on Dec 1, 2026 ESPN started listing Indiana home for the Big Ten
+  Championship, the frame had UCLA, and the consensus line read UCLA -14 (`data/cfb/line_history.csv`
+  keeps those rows; Pinnacle-anchored numbers were right). Pinned by `tests/test_cfb_lines_orient.py`.
 - **College player projections, defense against each position.** `cfbmodel.players.walk_forward`
   ends with `nflmodel.dvp` applied to `players.DVP_PAIRS`, fitted on the seasons it projected
   before each one (it projects `DVP_FIT_SEASONS` seasons before `first_test` for that and drops
