@@ -1129,7 +1129,7 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   only) and kickoff; every projected player stat and the anytime-TD chance; the model's chance over
   (`p_over`) and mean (`mu`) at each line in this week's Props section, repriced from the rebuilt
   board (the model at today's projection, not the frozen chance logged when the line appeared); the
-  Parlays legs' `pm` and `w`.
+  Parlays legs' `pm` and `w`; the Parlays same-game links (`corr`, every run, no kickoff).
 - **A truer off than the flip:** a row's `shadow.off` (edits and/or a file copied from the shadow-log
   branch, `copy_boards` to scope a copy) replaces its flip for the shadow and for `all_off`. Only
   `role-change-spread` has one: its flip empties `rolechange.APPLIED`, which only steers refits, so
@@ -1137,6 +1137,9 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   the board's NFL prop file with the six role-change fits refitted without the term (decision 0.2),
   and for college the two terms set to 0 (approximate). A copied file stamped `based_on` the board's
   file fails its column once the board's file is refitted: rerun the params.
+- **When two flips can't stack:** a row's `shadow.all_off` replaces its flip inside `all_off` only.
+  `cfb-pff-returning` has one: `cfb-margin-set`'s flip removes the text its flip looks for (the
+  first run's college `all_off` failed on Dec 4, 2026).
 - **Pieces fitted through 2026:** a row's `shadow.variants` adds versions fitted without 2026, so the
   recheck can score a version that never saw it. Only `role-change-spread` needs one: the NFL prop
   widths (and its term) are fitted on 2019-2026, so `@2025-on` / `@2025-off` swap in the same refit
@@ -1155,8 +1158,12 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   differs), `runs.csv` (one line per run and board, including how well the shadow's live build
   matched the published board), `runs_columns.csv` (each column's result per run) and `params/`.
   Separate from the board builds: it never writes `docs/` or `main`, and a red run never stops a board.
-  Each shard rebuilds its own baseline; the merge re-bases every shard's columns on shard 1's live
-  numbers. It is not run after each hourly market refresh (a full pass is about 40 rebuilds); the raw model
+  A `prep` job downloads the inputs once for every shard: the raw data, and for college the live
+  inputs (ESPN/CFBD lines, wind forecasts, starting QBs) recorded once by
+  `scripts/shadow_cfb_build.py` and replayed by every college build. The reach check's college
+  build runs `--offline`, which drops those inputs and matched the published board on only 83% of
+  numbers (Dec 4 first run); shards that fetched on their own also drifted apart (91%). Each shard
+  still builds its own baseline, and the merge re-bases every shard's columns on shard 1's. It is not run after each hourly market refresh (a full pass is about 40 rebuilds); the raw model
   number and the weight are logged so a recheck can re-blend at any line, including the close.
 - **Reading it:** `scripts/shadow_read.py` (`git worktree add ../shadow-log shadow-log`): live vs one
   column per game, player, prop or leg, with snapshot rules `last` (last build before kickoff),

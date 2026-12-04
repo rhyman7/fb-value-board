@@ -52,9 +52,69 @@ jobs:
           name: shadow-params
           path: ${{ runner.temp }}/params/
 
-  run:
+  prep:
+    # One download for every shard, so all of them build from the same inputs: the raw data, and the
+    # college live inputs (ESPN/CFBD lines, wind forecasts, starting QBs) recorded once and replayed
+    # by every college build (scripts/shadow_cfb_build.py).
     needs: params
     if: always() && needs.params.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: PFF data (private)
+        uses: actions/checkout@v5
+        continue-on-error: true
+        with:
+          repository: rhyman7/pff-data
+          token: ${{ secrets.PFF_DATA_TOKEN }}
+          path: .pff-data
+          sparse-checkout: |
+            nfl/**/*_receiving_summary.csv.gz
+            nfl/**/*_passing_summary.csv.gz
+            nfl/**/*_team_overview.csv.gz
+            ncaa/**/*_receiving_summary.csv.gz
+            ncaa/**/*_offense_summary.csv.gz
+            ncaa/**/*_defense_summary.csv.gz
+            ncaa/**/*_passing_summary.csv.gz
+            ncaa/**/*_team_overview.csv.gz
+          sparse-checkout-cone-mode: false
+      - name: Download the inputs (ordinary quick builds), then back to the commit
+        run: |
+          python run.py --no-backtest
+          git checkout -- . && git clean -fdq
+          python run_cfb.py --no-backtest
+          git checkout -- . && git clean -fdq
+      - name: Record the college live inputs once
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          SHADOW_NET: shadow-net
+          SHADOW_NET_MODE: record
+        run: |
+          python scripts/shadow_cfb_build.py
+          git checkout -- . && git clean -fdq
+          ls -la shadow-net
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-inputs
+          retention-days: 1
+          include-hidden-files: true
+          path: |
+            data/raw/
+            data/cfb/raw/
+            shadow-net/
+          if-no-files-found: warn
+
+  run:
+    needs: [params, prep]
+    if: always() && needs.prep.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -101,13 +161,14 @@ jobs:
         with:
           name: shadow-params
           path: shadow-log/params
-      - name: Download the inputs (an ordinary quick build), then back to the commit
-        run: |
-          if [ "${{ matrix.board }}" = nfl ]; then python run.py --no-backtest; else python run_cfb.py --no-backtest; fi
-          git checkout -- . && git clean -fdq     # data/raw/, .pff-data/ and shadow-log/ are ignored, so they stay
+      - name: The inputs prep downloaded (the same for every shard)
+        uses: actions/download-artifact@v4
+        with:
+          name: shadow-inputs
+          path: .
       - name: Switch each row and rebuild (${{ matrix.board }}, shard ${{ matrix.shard }} of 4)
         run: |
-          python scripts/shadow_columns.py run --board ${{ matrix.board }} --shard ${{ matrix.shard }}/4 \
+          SHADOW_NET=shadow-net python scripts/shadow_columns.py run --board ${{ matrix.board }} --shard ${{ matrix.shard }}/4 \
             --out "$RUNNER_TEMP/parts" --log shadow-log || echo "::warning::a column failed; see the summary (the rest is still logged)"
       - uses: actions/upload-artifact@v4
         with:
@@ -116,7 +177,7 @@ jobs:
           if-no-files-found: ignore
 
   merge:
-    needs: [params, run]
+    needs: [params, prep, run]
     if: always() && needs.run.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -24,6 +24,7 @@ What is logged (only for games not yet kicked off, so a game's last row is its p
           section, priced from the rebuilt board's projections and prop parameters. This is the
           model's chance at today's projection, not the frozen chance logged when the line appeared.
   leg     the Parlays page's model chance (pm) and blended chance (w) for each leg
+  corr    the Parlays page's same-game links (`corr`: prop pairs, side/total, TD), every run
 
 Builds are offline, from the same inputs (whats_live_reach.apply_flip and BOARDS): no Odds API
 call, no credits. Nothing here writes docs/ or touches the board: the "Shadow columns" Action runs
@@ -61,6 +62,11 @@ ROOT = R.ROOT
 PY = sys.executable
 LEAGUE_DOCS = {"nfl": ("data.json", "props", "parlays/nfl.json"),
                "cfb": ("cfb/data.json", "cfb/props", "parlays/cfb.json")}
+# The college build replays its live inputs (scripts/shadow_cfb_build.py) instead of the reach
+# check's --offline build, so it matches the published board and every column sees the same lines.
+BUILD = dict(R.BOARDS)
+BUILD["cfb"] = [[PY, "scripts/shadow_cfb_build.py"], R.BOARDS["cfb"][1]]
+NET = Path(os.environ.get("SHADOW_NET") or ROOT / "shadow-net")
 FIELDS = ["built", "col", "kind", "key", "qty", "value"]
 ROUND = 4
 
@@ -163,7 +169,11 @@ def extract(league: str, now: float | None = None) -> dict[str, float]:
 
     pf = docs / parlay_f
     if pf.is_file():
-        for lg in json.loads(pf.read_text()).get("legs", []):
+        par = json.loads(pf.read_text())
+        for sec, tab in (par.get("corr") or {}).items():   # the same-game links (not tied to one game)
+            for k, v in (tab or {}).items() if isinstance(tab, dict) else []:
+                put("corr", f"{sec}:{k}", "rho", v)
+        for lg in par.get("legs", []):
             if lg.get("g") not in upcoming:
                 continue
             key = f"{lg['g']}|{lg.get('m')}|{lg.get('lab')}"
@@ -207,7 +217,8 @@ def columns(data: dict, board: str, pff: bool) -> tuple[list[dict], list[str]]:
         how = {"flips": [fl], "copy": {}} if waiting else _off(e, board)
         cols.append({"col": e["id"], **how, "dir": "on" if waiting else "off"})
         if not waiting:
-            alloff["flips"] += how["flips"]
+            ao = (e.get("shadow") or {}).get("all_off")    # where its flip can't stack with another row's
+            alloff["flips"] += [ao] if ao else how["flips"]
             alloff["copy"].update(how["copy"])
         for v in (e.get("shadow") or {}).get("variants", []):
             if board not in v.get("boards", fl.get("boards", [])):
@@ -218,11 +229,13 @@ def columns(data: dict, board: str, pff: bool) -> tuple[list[dict], list[str]]:
     return cols, notes
 
 
-def _build(board: str, fresh: list[str]) -> str:
+def _build(board: str, fresh: list[str], mode: str = "replay") -> str:
     for p in fresh:
         (ROOT / p).unlink(missing_ok=True)
-    for cmd in R.BOARDS[board]:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    env = {**os.environ, "SHADOW_NET": str(NET), "SHADOW_NET_MODE": mode}
+    env.pop("ODDS_API_KEY", None)
+    for cmd in BUILD[board]:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env)
         if r.returncode:
             return f"{' '.join(cmd[-1:])} failed:\n{(r.stdout + r.stderr)[-1500:]}"
     return ""
@@ -283,7 +296,8 @@ def run(board: str, shard: str | None, out: Path, log_dir: Path | None, only: st
     if err:
         print("could not read the published board:", err)
     season, week = board_week(board)
-    err = _build(board, fresh)
+    rec = board == "cfb" and not (NET / "cfb_live.pkl").exists()   # the Action's prep job records; locally the baseline does
+    err = _build(board, fresh, "record" if rec else "replay")
     if err:
         R.restore()
         print("BASELINE build failed:", err)

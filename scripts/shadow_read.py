@@ -18,6 +18,7 @@ Snapshots (--snap), per game, using only builds before its kickoff:
               for a Thursday or Friday game, the last build at least 24 hours before kickoff
   hours:N     the last build at least N hours before kickoff
   all         every build (for a look at how a number moved)
+--kind corr returns the Parlays same-game links at every build (they belong to no one game).
 Results are not joined here: the keys are the boards' own (game id; game|player id; game|player|
 stat|line|main/alt; game|market|label), so a recheck joins them to its graded results itself.
 """
@@ -68,6 +69,8 @@ def load(log: Path, league: str, col: str, kind: str | None = None, qty: str | N
     out["shadow"] = out["logged"].where(out["has"].fillna(False).astype(bool), out["live"])
     out["game"] = [_game(k, x) for k, x in zip(out["kind"], out["key"])]
     out["kickoff"] = out["game"].map(ko)
+    if kind == "corr":                                     # the same-game links: every build, no kickoff
+        return out[["kind", "key", "qty", "game", "kickoff", "built", "live", "shadow"]].reset_index(drop=True)
     out = out[out["kickoff"].notna() & (out["built"] < out["kickoff"])]
     if after:
         out = out[out["kickoff"] > pd.Timestamp(after, tz="UTC")]
