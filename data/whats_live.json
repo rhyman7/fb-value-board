@@ -387,7 +387,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "cfb-pff-returning",
+      "id": "cfb-pff-returning", "shadow": {"all_off": {"edits": [{"file": "cfbmodel/model.py", "find": "\"d_pffret\"]", "to": "]"}], "note": "In all_off only: cfb-margin-set's flip removes the text this row's flip looks for, so here the off takes out \"d_pffret\" alone (the list keeps a trailing comma, which Python allows). Same result as both flips."}},
       "flip": {"boards": ["cfb"], "needs": ["pff"], "edits": [{"file": "cfbmodel/model.py", "find": "\"d_miss_defcov\", \"d_dve\", \"d_mid\",\n                              # Nov 6, 2026 (Ryan's choice, CFB_FEATURES.md): transfer-aware returning production\n                              # from PFF (cfbmodel/pff_returning.py), margin only\n                              \"d_pffret\"]", "to": "\"d_miss_defcov\", \"d_dve\", \"d_mid\"]"}]},
       "league": "College",
       "area": "Game model",
@@ -520,7 +520,7 @@
     },
     {
       "id": "cfb-questionable-gtd",
-      "flip": {"boards": ["cfb"], "edits": [{"file": "cfbmodel/designations.py", "find": "PLAY_CHANCE = {\"Questionable\": 0.66, \"Game Time Decision\": 0.64}", "to": "PLAY_CHANCE = {}"}]},
+      "flip": {"boards": ["cfb"], "edits": [{"file": "cfbmodel/designations.py", "find": "PLAY_CHANCE = {\"Questionable\": 0.66, \"Game Time Decision\": 0.64}", "to": "PLAY_CHANCE = {}"}], "quiet": "it acts only on college players listed Questionable or Game Time Decision for this week's games (Covers.com, docs/cfb/designations.json); on Dec 4, 2026 the 46 Questionable entries were all from October and none were on the 11 games."},
       "league": "College",
       "area": "Player projections",
       "since": "2026-11-09",
