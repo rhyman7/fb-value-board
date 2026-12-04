@@ -3774,3 +3774,14 @@ season is being built; every other stat keeps the board's fit. Checked on the fu
 2026 passing yards equal the tested six-season fit exactly, attempts, completions, touchdowns, interceptions
 and receiving are unchanged, and the tests' walk-forward is unchanged. Rechecked in January on games after
 the change. College: left as it is, and closed (CFB_FEATURES.md).
+
+## Weather under teasers on forecasts, NFL + CFB (Dec 4, 2026): not kept
+
+Rule set before the run (Project `claude/plan-weather-under-teaser-2026-12-04.md`; `experiments/weather_under_teaser.py`): under teased +6 in outdoor games. NFL: forecast wet (2+ mm or any snow) with recorded kickoff temp above 35F, or forecast wind 15+ mph, 1 day ahead. CFB: forecast wind 15+ mph, 1 day ahead (no college rain forecast). Break-even 73.9% a leg. Tuning 2024 (the only season with 1-day forecasts), holdout 2025, each at the close and the open; holdout must clear by 1 SE.
+
+| | Tuning close | Tuning open | Holdout close | Holdout open | Passed |
+|---|---|---|---|---|---|
+| NFL | 11-4 (73.3%) | 11-4 (73.3%) | 20-5 (80.0% ± 8.0) | 17-4 (81.0% ± 8.6) | 0 of 4 |
+| CFB | 18-7 (72.0%) | 20-5 (80.0%) | 15-10 (60.0%) | 15-10 (60.0%) | 1 of 4 |
+
+Nothing on the boards changed. The NFL lean is the wind half (forecast 15+ mph: 7-0, 16-3, 2-2 in 2024-26); forecast rain is 4-4, 5-2, 3-1. Luck check: 11.5 of 36 NFL cuts would clear tuning by chance, 11 did. Logged DK/FD alternate-total ladders price the under 6 points above the line at about -216 (NFL) and -196 (CFB), well below the teaser's -282-a-leg equivalent: a lead, not tested. Results: `claude/weather-under-teaser-results-2026-12-04.md`.
