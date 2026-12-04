@@ -34,8 +34,9 @@ FIRST_TEST_SEASON = 2014    # first season scored in the walk-forward backtest
 FINAL_WEEK_MARKET = True
 HOLDOUT_FROM = 2019         # settings were chosen on seasons before this one
 
-# NFL win chance, version C of the Dec 3, 2026 log-odds test (Ryan kept it as a trade-off, Dec 3,
-# 2026; provisional [whats_live: nfl-win-chance-c], rechecked on the full 2026 season). The board's own win chance (ties set
+# NFL win chance, version C of the Dec 3, 2026 log-odds test. Applied Dec 3, 2026 on Ryan's call (a
+# trade-off), switched OFF Dec 4, 2026 (decision 0.2, fix D4): waiting [whats_live: nfl-win-chance-c],
+# goes on only if its pre-set recheck on unseen 2026 games passes the keep rule. The board's own win chance (ties set
 # aside) is refitted with the market's power no-vig chance in log-odds:
 #     logit p = a + b * logit(fair_ml) + c * logit(board)
 # Weights per season, each fitted on 2010 through the season before (regular season, final week
@@ -43,7 +44,7 @@ HOLDOUT_FROM = 2019         # settings were chosen on seasons before this one
 # the board's number. Refit once a season, before Week 1 (experiments/nfl_ml_logodds_test.py:
 # fit(..., ["fair", "cur"]) on 2010 to last season with NFL_WIN_ADJ off). Off = the board as before.
 # Project docs: claude/nfl-moneyline-logodds-results-2026-12-03.md.
-NFL_WIN_ADJ = True
+NFL_WIN_ADJ = False
 WIN_ADJ_WEIGHTS = {   # season: [a, b (market), c (board)]
     2014: [-0.0273, 0.2508, 0.8197], 2015: [-0.0556, -0.3031, 1.3857], 2016: [-0.0636, -0.1696, 1.1831],
     2017: [-0.0558, -0.1433, 1.1673], 2018: [-0.0532, 0.0679, 0.9727], 2019: [-0.0389, -0.0204, 1.0477],

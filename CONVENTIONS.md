@@ -691,8 +691,8 @@ boards in detail; this file is the rules.
   **Offensive-line names are matched loosely across the source files** (Nov 11, 2026, Ryan's call
   after a flat pre-set test; `injuries.alias_map`, FEATURES.md "Offensive-line input: linemen the
   name match loses"): a lineman the snap counts, roster and report spell differently (a dropped
-  "Jr.", "DJ" for "Delmar") used to count as missing every week. Provisional like any applied
-  change: re-run `experiments/ol_name_match_test.py` at the January recheck. The other position
+  "Jr.", "DJ" for "Delmar") used to count as missing every week. A data correction, not a model
+  gain (decision 0.2, Dec 4, 2026): it stays on and is not rechecked as a model change. The other position
   groups still use the exact match (`ALIAS_GROUPS`); widening it changes the player projections'
   and the shadow test's inputs and needs its own test with a props check.
   **Late news rows are entered by four Claude scheduled tasks** ("NFL late availability": Saturday
@@ -790,7 +790,8 @@ boards in detail; this file is the rules.
   kind a staked bet would be a new bet type and goes through the pre-set test rule. The Closing
   line value table says "Recorded, never staked" for it. Rows already in the ledger keep the
   stake they were written with.
-- **NFL win chance, version C (Dec 3, 2026; Ryan's call on a trade-off, provisional).** With
+- **NFL win chance, version C (Dec 3, 2026; Ryan's call on a trade-off). Switched off Dec 4, 2026
+  (decision 0.2, fix D4; `NFL_WIN_ADJ = False`, waiting in `data/whats_live.json`).** With
   `config.NFL_WIN_ADJ` on, `bets.curves(source="proj")` refits the board's home win chance (ties set
   aside) with the market's power no-vig chance in log-odds, `logit p = a + b·logit(fair_ml) +
   c·logit(board)`, using `config.WIN_ADJ_WEIGHTS[season]`, which `bets.fit_distribution` puts on the
@@ -1046,10 +1047,10 @@ boards in detail; this file is the rules.
   The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to the
   season being built: the previous season only in the NFL, the previous two in college (where the
   defense-against-position step is then fitted on one earlier season). Tests score the full walk-forward (up to
-  six seasons). Over 2021-26 the two were level on accuracy. **NFL passing yards is the exception from Dec 3,
-  2026 (provisional, Ryan's call on a 5-of-7 trade-off):** `nflmodel/players.OWN_HISTORY = {"pass_yds": 6}`
-  gives it up to six seasons, never before 2013, on the board as in the tests
-  (`experiments/passing_history_test.py`). Don't add a stat to `OWN_HISTORY`, or change either pipeline's
+  six seasons). Over 2021-26 the two were level on accuracy. **NFL passing yards with six seasons**
+  (`nflmodel/players.OWN_HISTORY = {"pass_yds": 6}`, up to six seasons, never before 2013, as in the tests;
+  `experiments/passing_history_test.py`) was applied Dec 3, 2026 on Ryan's call (a 5-of-7 trade-off) and
+  switched off Dec 4, 2026 (decision 0.2, fix D4): `OWN_HISTORY = {}`, waiting in `data/whats_live.json`. Don't add a stat to `OWN_HISTORY`, or change either pipeline's
   `first_test`, without a pre-set test; college passing yards was tested the same day and stays on two seasons.
   A passing-yards test's "current" is therefore the board for the NFL; for every other stat the tests' fit is a
   yard or so from the board's.
@@ -1128,6 +1129,10 @@ boards in detail; this file is the rules.
   `flip.quiet` is for a setting that can do nothing in some weeks (the NFL Questionable shade and the
   college Questionable/GTD chance act only on players listed that week): no change is then QUIET,
   listed but neither passed nor a failure.
+  - A flip's edits to the same file stack, in order (fixed Dec 4, 2026, fix D4: before that each edit
+    started from the file on disk, so only the last edit to a file took effect; the multi-edit flips of
+    `cfb-pff-skill` and `cfb-pff-route-share` were applied only in part by the reach check and the
+    shadow columns until then).
   - Adding or changing a row means writing or updating its flip in the same pull request.
     `python scripts/whats_live_reach.py --static` checks every flip still applies (seconds; part of
     `--check`). The full run is about 2 minutes a row: `--rows id1,id2` for the rows you touched.
@@ -1158,12 +1163,12 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   board (the model at today's projection, not the frozen chance logged when the line appeared); the
   Parlays legs' `pm` and `w`; the Parlays same-game links (`corr`, every run, no kickoff).
 - **A truer off than the flip:** a row's `shadow.off` (edits and/or a file copied from the shadow-log
-  branch, `copy_boards` to scope a copy) replaces its flip for the shadow and for `all_off`. Only
-  `role-change-spread` has one: its flip empties `rolechange.APPLIED`, which only steers refits, so
-  the board's numbers don't move (shadow test run Dec 4, 2026: 0 numbers changed). Its shadow off is
-  the board's NFL prop file with the six role-change fits refitted without the term (decision 0.2),
-  and for college the two terms set to 0 (approximate). A copied file stamped `based_on` the board's
-  file fails its column once the board's file is refitted: rerun the params.
+  branch, `copy_boards` to scope a copy) replaces its flip for the shadow and for `all_off`. A copied
+  file stamped `based_on` the board's file fails its column once the board's file is refitted. No row
+  has one since fix D4 (Dec 4, 2026): `role-change-spread` had one (emptying `rolechange.APPLIED` only
+  steers refits, so it moved 0 numbers), and it now waits. Its "on" flip writes the eight fits with the
+  term back into the prop files (`json_set`) and restores `APPLIED`, so a setting that lives in a
+  fitted file needs its fits in the flip, not just the switch.
 - **When two flips can't stack:** a row's `shadow.all_off` replaces its flip inside `all_off` only.
   `cfb-pff-returning` has one: `cfb-margin-set`'s flip removes the text its flip looks for (the
   first run's college `all_off` failed on Dec 4, 2026).
@@ -1207,7 +1212,8 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   `friday` (bet-time) and `hours:N`. It does not join results; the recheck does.
 - A new provisional row gets a column automatically once its flip works (`whats_live_reach.py
   --static`). A row in the `waiting` list (`"status": "waiting"`, fix D3) gets an "on" column; moving
-  a live row there (fix D4) flips its column from off to on. `fitted` rows are live and get "off"
+  a live row there (fix D4, Dec 4, 2026: NFL win chance C, NFL passing history, role-change spread)
+  flips its column from off to on. `fitted` rows are live and get "off"
   columns like `applied` rows.
 - Coverage starts when the Action first runs (Dec 4-5, 2026): NFL weeks 14-18, college championship
   week and bowls. Games before that are scored the old way (backtests, the forecast log); the
@@ -1620,13 +1626,15 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   file (`experiments/cfb_propdist_test.py --save`) carries it over; don't change the value without a new
   pre-set test. Rechecked in January on the full 2026 season. The Props page's logged rows keep the
   chance they were first priced at; lines first seen after the change carry the shift.
-- **Role change in the prop spread** (Nov 17, 2026, provisional; FEATURES.md "Prop spread that widens
+- **Role change in the prop spread** (Nov 17, 2026; **switched off Dec 4, 2026, decision 0.2, fix D4:
+  waiting.** The fits below were refitted without the term (`experiments/d4_role_change_off.py`) and
+  `rolechange.APPLIED` is empty; `rolechange.ROLE_ON` keeps the list. What follows describes it on. FEATURES.md "Prop spread that widens
   after a role change", `experiments/role_change_spread_test.py`, `nflmodel/rolechange.py`): each player's
   role change u (his share in his last appearance against his decayed share; carries, and targets in the
   NFL / catches in college) widens or narrows the distribution through one term, `CountFit.d` (counts) and
   `YardsFit.e` (yards). It is on only where it passed: **NFL WR/TE/RB receptions and receiving yards**
   (`data/prop_params.json`) and **college RB carries and rushing yards** (`data/cfb/prop_params.json`),
-  listed in `rolechange.APPLIED`; every other fit has the term at 0 and prices as before. The boards write
+  listed in `rolechange.APPLIED` while on; every other fit has the term at 0 and prices as before. The boards write
   u to `why.role_chg_car` / `why.role_chg_rec` (`players.board(..., table=ptable)`), `propmarket.board_players`
   reads it and `props.role` hands it to the fits, so the Props pages, Parlays legs, outlook and floors all
   see it. A refit keeps it: `experiments/props_calibration.py --production` and `--role-change`, and

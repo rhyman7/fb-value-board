@@ -2626,7 +2626,9 @@ Limits: 41 tuning games; the report is Friday's, so this is the late-week case; 
 for the mid-week line. The forecast log (`data/forecast_log/`, from Nov 11, 2026) is what a mid-week
 version of this test would read once a season of it exists.
 
-## Offensive-line input: linemen the name match loses (Nov 11, 2026): flat, not kept under the rule; applied anyway (Ryan's call, provisional)
+## Offensive-line input: linemen the name match loses (Nov 11, 2026): flat, not kept under the rule; applied as a data correction (Ryan's call)
+
+**Relabeled Dec 4, 2026 (decision 0.2, fix D4): a data correction, not a model gain.** It fits nothing to results and fixes an input known to be wrong, so it stays on and is not rechecked as a model change (`data/whats_live.json` row `nfl-ol-name-match`, `kept: fix`).
 
 `experiments/ol_name_match_test.py`, rule in the docstring and committed before the first run (Project
 doc `claude/plan-late-availability-2026-11-11.md`). Run without the private PFF data (flat quarterback
@@ -2853,7 +2855,9 @@ Ryan's call (Nov 17, 2026): leave it off and recheck in January. The step traine
 scored on 2026 alone (the four stats' RMSE, game-day and bet-time, and Brier at the 2026 live college
 main lines); it comes back as an apply candidate only if 2026 is better on all ten measures.
 
-## Prop spread that widens after a role change (Nov 17, 2026): trade-offs in both leagues, not kept under the rule; two pieces applied (Ryan's call, provisional)
+## Prop spread that widens after a role change (Nov 17, 2026): trade-offs in both leagues, not kept under the rule; two pieces applied, switched off Dec 4, 2026 (waiting)
+
+**Switched off Dec 4, 2026 (decision 0.2, fix D4), now waiting.** The stat split was chosen after the results, and the NFL piece was refitted through 2026 and would have been rechecked on 2026. Off is the same refit without the term (decision 0.2): NFL, the six role-change fits in `data/prop_params.json` refitted without it on 2019 to date; college, `carries|RB` and `rush_yds|RB` in `data/cfb/prop_params.json` refitted without it on 2017-2024 with today's projections (`experiments/d4_role_change_off.py`). `rolechange.APPLIED` is empty (`rolechange.ROLE_ON` keeps the list). On the Dec 4 board: NFL receiving prop chances moved 0.45 pts on average (max 4.3), college RB rushing 0.14 (max 1.5); projections unchanged. It goes back on only if its pre-set recheck on unseen data passes the keep rule (Project doc `claude/january-recheck-clean-windows.md`); anything less keeps it off. `data/whats_live.json` lists it under `waiting`, and the shadow columns log the board with it on.
 
 `python experiments/role_change_spread_test.py --league cfb|nfl` (rule in the script and the Project doc
 `claude/plan-role-change-spread-test-2026-11-17.md`, written before the run; scores only, results in
@@ -3705,7 +3709,9 @@ curve was within half a point at -17.5 and -14; on 2020-25 overs cleared 93.7% a
 86.6%. College shows no such gap in either period. A plain normal curve with its width fitted the same way as A and B
 (a reference) is indistinguishable from the board's.
 
-## NFL win chance, version C (Dec 3, 2026): Ryan's call on a trade-off, live and provisional
+## NFL win chance, version C (Dec 3, 2026): Ryan's call on a trade-off; switched off Dec 4, 2026 (waiting)
+
+**Switched off Dec 4, 2026 (decision 0.2, fix D4), now waiting.** It was worse on the 2014-18 tuning seasons. `config.NFL_WIN_ADJ = False`. On the Dec 4 board, NFL moneyline win chances moved 1.1 pts on average (max 2.7); spreads, totals, props, college and stakes did not change. It goes back on only if its pre-set recheck on unseen data passes the keep rule (Project doc `claude/january-recheck-clean-windows.md`); anything less keeps it off. `data/whats_live.json` lists it under `waiting`, and the shadow columns log the board with it on.
 
 From the Benter-style log-odds test (Project docs `claude/plan-nfl-moneyline-logodds-step-test-2026-12-03.md` and
 `claude/nfl-moneyline-logodds-results-2026-12-03.md`; `experiments/nfl_ml_logodds_test.py`, PR #507). Version C refits
@@ -3744,7 +3750,9 @@ rise from 0.09 to 0.31 on the Dec 3 cache and resize every NFL stake the factor 
 code reproduces the test's C to within 0.00003 on all 3,283 games. **Recheck:** the full 2026 regular season against
 the board's number without C (Brier, log loss, EV>0 moneyline return); removed if worse on any.
 
-## How many seasons the passing-yards calibration uses (Dec 3, 2026): NFL six seasons applied (a 5-of-7 trade-off, Ryan's call, provisional)
+## How many seasons the passing-yards calibration uses (Dec 3, 2026): NFL six seasons applied (a 5-of-7 trade-off, Ryan's call), switched off Dec 4, 2026 (waiting)
+
+**Switched off Dec 4, 2026 (decision 0.2, fix D4), now waiting.** Most of 2021-26 was looked at before its plan. `players.OWN_HISTORY = {}`. On the Dec 4 board, QB passing-yards projections fell 4.5 yds on average (max 15.8) and passing-yards over chances 2.0 pts (max 9.5). It goes back on only if its pre-set recheck on unseen data passes the keep rule (Project doc `claude/january-recheck-clean-windows.md`); anything less keeps it off. `data/whats_live.json` lists it under `waiting`, and the shadow columns log the board with it on.
 
 The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to
 the season being built: the previous season only in the NFL, the previous two in college (and one earlier

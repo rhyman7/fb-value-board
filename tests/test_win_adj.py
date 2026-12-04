@@ -1,4 +1,5 @@
-"""Version C of the NFL win chance (config.NFL_WIN_ADJ, Dec 3, 2026)."""
+"""Version C of the NFL win chance (config.NFL_WIN_ADJ, Dec 3, 2026). Off since fix D4 (Dec 4, 2026; waiting):
+the tests switch it on where they test what it does."""
 import numpy as np
 import pandas as pd
 
@@ -18,7 +19,12 @@ def _dist(season):
             "sd_total": 13.0, "sd_win": 13.0, "win_adj": B.win_adj_weights(season)}
 
 
+def test_off_on_the_board():
+    assert C.NFL_WIN_ADJ is False and B.win_adj_weights(2026) is None
+
+
 def test_weights_walk_forward_and_switch(monkeypatch):
+    monkeypatch.setattr(C, "NFL_WIN_ADJ", True)
     assert B.win_adj_weights(2013) is None
     assert B.win_adj_weights(2026) == C.WIN_ADJ_WEIGHTS[2026]
     assert B.win_adj_weights(2027) == C.WIN_ADJ_WEIGHTS[2026]     # until the refit
@@ -26,7 +32,8 @@ def test_weights_walk_forward_and_switch(monkeypatch):
     assert B.win_adj_weights(2026) is None
 
 
-def test_applies_to_proj_only_and_not_final_week():
+def test_applies_to_proj_only_and_not_final_week(monkeypatch):
+    monkeypatch.setattr(C, "NFL_WIN_ADJ", True)
     d = _dist(2026)
     off = dict(d, win_adj=None)
     base = B.curves(_df(), off, "proj")["h_win"][0]

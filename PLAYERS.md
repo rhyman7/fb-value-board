@@ -723,7 +723,9 @@ most; 135 by half a yard or more), because the calibration and the boosted step 
 corrected input. The books' Brier on the same lines is 0.2484 to 0.2489, so neither version is close.
 Run with the PFF data (the production model). Left as is unless Ryan chooses to correct the input.
 
-## Passing yards: six seasons of calibration history on the board (Dec 3, 2026, provisional)
+## Passing yards: six seasons of calibration history on the board (Dec 3, 2026; switched off Dec 4, 2026, waiting)
+
+**Switched off Dec 4, 2026 (decision 0.2, fix D4):** `OWN_HISTORY = {}`, so passing yards is back on the board's one-season fit like every other stat. It goes back on only if its pre-set recheck on NFL games after Dec 3, 2026 passes the keep rule. The text below describes it as applied.
 
 The board builds one season at a time (`players.walk_forward(ptable, first_test=season)`), which had every
 stat's last calibration step fitted on the previous season only. Passing yards now always uses up to six

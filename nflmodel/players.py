@@ -573,12 +573,12 @@ def calib_X(p: pd.DataFrame, stat: str, per_start: bool = False) -> np.ndarray:
 
 # Seasons of history behind a stat's calibration when it has its own. The board builds one season
 # (walk_forward(first_test=season)), which ties every stat's history to the previous season only; passing
-# yards instead always uses up to six, floored at 2013, the fit every passing test scores (Dec 3, 2026,
-# Ryan's call on a 5-of-7 trade-off, provisional [whats_live: nfl-passing-history] until the January recheck;
+# yards with {"pass_yds": 6} uses up to six, floored at 2013, the fit every passing test scores (applied
+# Dec 3, 2026 on Ryan's call on a 5-of-7 trade-off; switched OFF Dec 4, 2026, decision 0.2, fix D4: waiting
+# [whats_live: nfl-passing-history], goes on only if its pre-set recheck on NFL games after Dec 3 passes;
 # experiments/passing_history_test.py, FEATURES.md "How many seasons the passing-yards calibration uses").
-# Level on yards over 2019-25, better at the 2023-25 DK/FD main lines both ways (about 2 SE), level on the
-# 2025 floor rungs. Remove the entry to put the board back. Other stats: not tested, do not add.
-OWN_HISTORY = {"pass_yds": 6}
+# Empty = every stat on the board's one-season history. Other stats: not tested, do not add.
+OWN_HISTORY: dict = {}
 HISTORY_FLOOR = C.FIRST_TEST_SEASON - 1
 
 

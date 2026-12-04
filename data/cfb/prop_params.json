@@ -1441,22 +1441,21 @@
     "note": "a refit of this file (experiments/cfb_propdist_test.py --save) must carry chance_shift over"
    }
   },
-  "role_change": {
-   "keys": [
-    "carries|RB",
-    "rush_yds|RB"
-   ],
-   "fit_seasons": [
-    2017,
-    2024
-   ],
-   "note": "FEATURES.md 'Prop spread that widens after a role change'; provisional, January recheck"
-  },
   "pass_td_correction": {
    "written": "2026-12-01",
    "fit": "2024 DraftKings/FanDuel college passing-TD lines, isotonic, after the NFL correction",
    "test": "2025 lines Brier -0.00323 +- 0.00161; 2026 live wk10-13 -0.00253 +- 0.00237",
    "source": "experiments/cfb_pass_td_calibration.py; provisional, January recheck"
+  },
+  "role_change_off": {
+   "fix": "D4",
+   "decision": "0.2",
+   "written": "2026-12-04",
+   "keys": [
+    "carries|RB",
+    "rush_yds|RB"
+   ],
+   "note": "refitted without the term on 2017-2024 (experiments/d4_role_change_off.py)"
   }
  },
  "family": {
@@ -1500,14 +1499,14 @@
    "d": 0.0
   },
   "carries|RB": {
-   "a": 2.2810626360165056,
-   "b": -1.2421996907845219,
-   "c": -3.6600556173439323,
-   "q": 0.07854795752472464,
-   "f": 0.003168988096360582,
+   "a": 2.759720787233685,
+   "b": -1.7861918357435285,
+   "c": -0.006203338223001148,
+   "q": 0.08573901795624386,
+   "f": 0.004486079509483682,
    "family": "nb",
    "n": 20000,
-   "d": 1.3994733504134618
+   "d": 0.0
   },
   "carries|QB": {
    "a": -0.19849568692233552,
@@ -1623,11 +1622,11 @@
    "e": 0.0
   },
   "rush_yds|RB": {
-   "a": -0.3967522188586955,
-   "b": -0.27188649006581256,
-   "c": -0.4634196413610784,
+   "a": 0.08703680417587965,
+   "b": -0.5387697135013674,
+   "c": 0.1562858303282404,
    "n": 8000,
-   "e": 0.2933848621138437
+   "e": 0.0
   },
   "rush_yds|QB": {
    "a": 0.19099308439666596,

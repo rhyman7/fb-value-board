@@ -1,6 +1,6 @@
 {
   "_about": "Every model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py reads each setting's current value from the code and writes docs/whats-live/index.html. Every row has a \"status\": \"live\" (in force on the boards) or \"waiting\" (a trade-off recorded but not applied: its switch is off and its shadow column logs the board with it on until its recheck; decision 0.3, Dec 3, 2026). Lists: \"applied\" = live provisional model changes; \"waiting\" = trade-offs waiting, switched off; \"fitted\" = fitted values the boards use that are due a check (live; not model changes). Add a row here in the same pull request that applies a provisional change or records a trade-off, and remove or move it when the recheck decides it. A row applied after Dec 3, 2026 also says how it was kept (\"kept\": \"rule\" or \"fix\"); a trade-off is never applied, it waits. Every row gets a shadow column (scripts/shadow_columns.py, CONVENTIONS.md \"Shadow columns\"); a row's optional \"shadow\" block gives a truer off than its flip (\"off\") and versions fitted without the current season (\"variants\"). CONVENTIONS.md, \"What's live\".",
-  "recheck": {"task": "January rechecks (new keep rule)", "date": "2027-01-11", "reads": ["claude/near-misses-and-rechecks.md", "claude/january-recheck-additions.md", "claude/january-recheck-additions-nov20.md"]},
+  "recheck": {"task": "January rechecks (new keep rule)", "date": "2027-01-11", "reads": ["claude/january-recheck-clean-windows.md", "claude/near-misses-and-rechecks.md", "claude/january-recheck-additions.md", "claude/january-recheck-additions-nov20.md"]},
   "applied": [
     {
       "id": "nfl-friday-weight", "status": "live", "league": "NFL", "area": "Game model", "since": "2026-11-19",
@@ -16,17 +16,22 @@
       "docs": ["claude/nfl-friday-weight-test-results-2026-11-19.md", "FEATURES.md: Bet-time information: the Friday weight"], "prs": [349]
     },
     {
-      "id": "nfl-pff-passing", "status": "live", "league": "NFL", "area": "Player projections", "since": "2026-11-13",
+      "id": "nfl-pff-passing",
+      "status": "live",
+      "league": "NFL",
+      "area": "Player projections",
+      "since": "2026-11-13",
       "flip": {"boards": ["nfl"], "needs": ["pff"], "edits": [{"file": "nflmodel/players.py", "find": "\"pass_yds\": [\"wind\", \"pff_pass_grade\", \"pff_opp_cov\"]", "to": "\"pass_yds\": [\"wind\"]"}]},
       "title": "PFF passing grade and opponent coverage in passing yards",
       "basis": "Kept under the rule; Ryan's go-ahead",
       "what": "The quarterback's PFF passing grade and the opponent's PFF coverage grade are extra terms in the passing-yards calibration.",
       "settings": [{"label": "CAL_EXTRA[\"pass_yds\"]", "file": "nflmodel/players.py", "regex": "^    \"pass_yds\": (\\[[^\\]]*\\])"}],
       "off": "Take pff_pass_grade and pff_opp_cov out of CAL_EXTRA[\"pass_yds\"].",
-      "unseen": "The 2026 season.",
-      "rule": "Comes off if worse on 2026's passing-yards RMSE, or on both 2026 Brier measures at the DraftKings/FanDuel passing-yards lines. No refit on 2026.",
+      "unseen": "The 2026 season; the two Brier measures only on games after Nov 17, 2026 (the NFL prop distributions were refitted through week 10).",
+      "rule": "Comes off if worse on 2026's passing-yards RMSE, or on both Brier measures at the DraftKings/FanDuel passing-yards lines for games after Nov 17, 2026. No refit on 2026.",
       "code": ["nflmodel/players.py", "nflmodel/pff_passing.py"],
-      "docs": ["claude/nfl-pff-pairs-test-results-2026-11-13.md", "PLAYERS.md: PFF passing grade and opponent coverage in passing yards"], "prs": [298, 300]
+      "docs": ["claude/nfl-pff-pairs-test-results-2026-11-13.md", "PLAYERS.md: PFF passing grade and opponent coverage in passing yards"],
+      "prs": [298, 300]
     },
     {
       "id": "nfl-wopr-standing", "status": "live", "league": "NFL", "area": "Player projections", "since": "2026-11-18",
@@ -46,31 +51,23 @@
       "docs": ["claude/wopr-standing-test-results-2026-11-18.md", "PLAYERS.md: WOPR standing in WR/TE receiving yards"], "prs": [341, 342]
     },
     {
-      "id": "role-change-spread", "status": "live", "league": "Both", "area": "Props", "since": "2026-11-17",
-      "shadow": {"off": {"copy": {"data/prop_params.json": "params/nfl_prop_params_live_off.json"}, "copy_boards": ["nfl"], "edits": [{"file": "data/cfb/prop_params.json", "json_set": ["counts", "carries|RB", "d"], "value": 0}, {"file": "data/cfb/prop_params.json", "json_set": ["yards", "rush_yds|RB", "e"], "value": 0}], "note": "The flip (rolechange.APPLIED emptied) only steers refits; the board prices from the fits' role-change term, so it moves nothing on the board (shadow run Dec 4, 2026: 0 numbers). The shadow's off: NFL, the board's prop file with the six role-change fits refitted without the term (decision 0.2; shadow-log params/, experiments/shadow_params_2025.py); college, the two terms set to 0 (approximate: those fits were not refitted without it)."}, "variants": [{"name": "2025-on", "boards": ["nfl"], "copy": {"data/prop_params.json": "params/nfl_prop_params_2025_on.json"}}, {"name": "2025-off", "boards": ["nfl"], "copy": {"data/prop_params.json": "params/nfl_prop_params_2025_off.json"}}], "why": "The NFL prop widths and this term are fitted on 2019-2026, so neither the live nor the off number can be judged cleanly on 2026. The 2025 pair is the same refit on 2019-2025, on and off: the January recheck scores on-vs-off there."},
-      "flip": {"boards": ["nfl", "cfb"], "edits": [{"file": "nflmodel/rolechange.py", "find": "APPLIED = {\"nfl\": [(\"receptions\", \"WR\"), (\"receptions\", \"TE\"), (\"receptions\", \"RB\"),\n                   (\"rec_yds\", \"WR\"), (\"rec_yds\", \"TE\"), (\"rec_yds\", \"RB\")],\n           \"cfb\": [(\"carries\", \"RB\"), (\"rush_yds\", \"RB\")]}", "to": "APPLIED = {\"nfl\": [], \"cfb\": []}"}]},
-      "title": "Role change in the prop spread",
-      "basis": "Ryan's call; the two pieces that nearly passed, by stat",
-      "what": "The spread of a prop's distribution widens after a role change: NFL receptions and receiving yards (WR, TE, RB) and college carries and rushing yards (RB).",
-      "settings": [{"label": "rolechange.APPLIED", "file": "nflmodel/rolechange.py", "regex": "^APPLIED = (\\{.*?\\})\\n"}],
-      "off": "Empty the league's list in rolechange.APPLIED and refit the prop parameters.",
-      "unseen": "The 2026 season (the stat split was chosen after seeing 2017-2025).",
-      "rule": "A piece comes off if 2026 is worse on its main lines (game-day and bet-time) or on its floor rungs. Anything mixed goes to Ryan.",
-      "code": ["nflmodel/rolechange.py"],
-      "docs": ["claude/role-change-spread-test-results-2026-11-17.md", "FEATURES.md: Prop spread that widens after a role change"], "prs": [318, 319]
-    },
-    {
-      "id": "nfl-ol-name-match", "status": "live", "league": "NFL", "area": "Game model", "since": "2026-11-11",
+      "id": "nfl-ol-name-match",
+      "status": "live",
+      "league": "NFL",
+      "area": "Game model",
+      "since": "2026-11-11",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/injuries.py", "find": "ALIAS_GROUPS = (\"ol\",)", "to": "ALIAS_GROUPS = ()"}], "fresh": ["data/cache/injury_groups_2026.csv", "data/cache/ol_core_2026.csv"], "note": "The offline build reuses this season's saved injury groups, which the name match feeds; both builds rebuild them (fresh)."},
       "title": "Offensive-line names matched loosely",
-      "basis": "Ryan's call after a flat test",
+      "basis": "A data correction, not a model gain (decision 0.2, Dec 4, 2026; originally Ryan's call after a flat test)",
       "what": "A lineman the snap counts, roster and injury report spell differently (a dropped \"Jr.\", \"DJ\" for \"Delmar\") no longer counts as missing every week.",
       "settings": [{"label": "injuries.ALIAS_GROUPS", "file": "nflmodel/injuries.py", "regex": "^ALIAS_GROUPS = (\\([^)]*\\))"}],
       "off": "Set injuries.ALIAS_GROUPS = ().",
-      "unseen": "The 2026 season, with the PFF data.",
-      "rule": "Removed if worse on 2026 alone (experiments/ol_name_match_test.py).",
+      "unseen": "None: it fits nothing to results.",
+      "rule": "No recheck as a model change (decision 0.2): it corrects an input known to be wrong. Stays on.",
       "code": [],
-      "docs": ["claude/near-misses-and-rechecks.md", "FEATURES.md: Offensive-line input: linemen the name match loses"], "prs": [282]
+      "docs": ["claude/near-misses-and-rechecks.md", "FEATURES.md: Offensive-line input: linemen the name match loses", "claude/fix-decisions.md"],
+      "prs": [282],
+      "kept": "fix"
     },
     {
       "id": "cfb-pff-skill", "status": "live", "league": "College", "area": "Player projections", "since": "2026-11-13",
@@ -107,66 +104,76 @@
       "docs": ["claude/chatgpt-player-changes-test-results-2026-11-19.md"], "prs": [350, 351]
     },
     {
-      "id": "cfb-qb-rush-shift", "status": "live", "league": "College", "area": "Props", "since": "2026-11-13",
+      "id": "cfb-qb-rush-shift",
+      "status": "live",
+      "league": "College",
+      "area": "Props",
+      "since": "2026-11-13",
       "flip": {"boards": ["cfb"], "edits": [{"file": "data/cfb/prop_params.json", "json_del": ["chance_shift", "rush_yds|QB"]}]},
       "title": "QB rushing chance shift",
       "basis": "Kept under the rule; Ryan's go-ahead",
       "what": "The chance on a college quarterback's rushing-yards prop is shifted on the logit scale before it is shown.",
       "settings": [{"label": "chance_shift[\"rush_yds|QB\"]", "file": "data/cfb/prop_params.json", "json": ["chance_shift", "rush_yds|QB"]}],
       "off": "Remove the rush_yds|QB entry from chance_shift in data/cfb/prop_params.json.",
-      "unseen": "The 2026 season's live college QB rushing lines.",
-      "rule": "Comes off if the shifted chance is worse on 2026's main lines. A different refitted value needs a new pre-set test, not a quiet update.",
+      "unseen": "College QB rushing lines for games after Nov 13, 2026 (55 props through Nov 12 were read when it was applied).",
+      "rule": "Comes off if the shifted chance is worse on the main lines of college games after Nov 13, 2026. A different refitted value needs a new pre-set test, not a quiet update.",
       "code": [],
-      "docs": ["claude/cfb-rush-gap-diagnosis-2026-11-13.md", "FEATURES.md: Correcting the college QB rushing chance"], "prs": [301, 302, 303]
+      "docs": ["claude/cfb-rush-gap-diagnosis-2026-11-13.md", "FEATURES.md: Correcting the college QB rushing chance"],
+      "prs": [301, 302, 303]
     },
     {
-      "id": "cfb-props-nudge", "status": "live", "league": "College", "area": "Parlays", "since": "2026-11-13",
+      "id": "cfb-props-nudge",
+      "status": "live",
+      "league": "College",
+      "area": "Parlays",
+      "since": "2026-11-13",
       "flip": {"boards": ["cfb"], "edits": [{"file": "nflmodel/parlays.py", "find": "CFB_NUDGE_STATS = (\"pass_yds\", \"pass_td\", \"rush_yds\", \"rec_yds\")", "to": "CFB_NUDGE_STATS = ()"}]},
       "title": "Model nudge on Parlays main-line legs",
       "basis": "Ryan's call on a 19-of-20 trade-off",
       "what": "Two-sided college main lines on the Parlays page are priced part of the way from the books' number to the model's, up to a cap. Value is still scored on the books' number.",
-      "settings": [
-        {"label": "CFB_W_MAIN", "file": "nflmodel/parlays.py", "regex": "^CFB_W_MAIN = (\\S+)"},
-        {"label": "CFB_PULL_MAX", "file": "nflmodel/parlays.py", "regex": "^CFB_PULL_MAX = (\\S+)"},
-        {"label": "CFB_NUDGE_STATS", "file": "nflmodel/parlays.py", "regex": "^CFB_NUDGE_STATS = (\\([^)]*\\))"}
-      ],
+      "settings": [{"label": "CFB_W_MAIN", "file": "nflmodel/parlays.py", "regex": "^CFB_W_MAIN = (\\S+)"}, {"label": "CFB_PULL_MAX", "file": "nflmodel/parlays.py", "regex": "^CFB_PULL_MAX = (\\S+)"}, {"label": "CFB_NUDGE_STATS", "file": "nflmodel/parlays.py", "regex": "^CFB_NUDGE_STATS = (\\([^)]*\\))"}],
       "off": "A stat comes off through CFB_NUDGE_STATS.",
-      "unseen": "The full 2026 season's logged chances (through Nov 12 was read when it was applied).",
-      "rule": "Removed if the 2026 all-stats Brier is worse than the books. If all-stats is better but one stat is worse by more than 1 standard error, that stat comes off and it goes to Ryan. Same weight and cap: no refit on 2026.",
+      "unseen": "College lines for games after Nov 13, 2026 (lines through Nov 12 were read when it was applied).",
+      "rule": "Removed if, on college games after Nov 13, 2026, the all-stats Brier is worse than the books. If all-stats is better but one stat is worse by more than 1 standard error, that stat comes off and it goes to Ryan. Same weight and cap: no refit on 2026.",
       "code": ["nflmodel/parlays.py"],
-      "docs": ["claude/cfb-props-nudge-test-results-2026-11-13.md", "FEATURES.md: The model nudge on college main lines"], "prs": [291, 292]
+      "docs": ["claude/cfb-props-nudge-test-results-2026-11-13.md", "FEATURES.md: The model nudge on college main lines"],
+      "prs": [291, 292]
     },
     {
-      "id": "nfl-qb-same-game-links", "status": "live", "league": "NFL", "area": "Parlays", "since": "2026-12-01",
+      "id": "nfl-qb-same-game-links",
+      "status": "live",
+      "league": "NFL",
+      "area": "Parlays",
+      "since": "2026-12-01",
       "flip": {"boards": ["nfl"], "note": "The values before pull request #468 are not stored, so the flip removes the quarterback pairs instead: it proves they reach the Parlays page, not what 'off' would show.", "edits": [{"file": "data/prop_params.json", "json_del_match": ["meta", "correlation", "pairs"], "contains": "@QB"}]},
       "title": "Quarterback same-game links",
       "basis": "Kept under the rule; Ryan's go-ahead",
       "what": "The 72 same-game links that involve a quarterback's rushing yards or passing touchdowns were refitted against the legs the Parlays page actually prices. Both quarterbacks' passing touchdowns went from 0.55 to 0.11. The other 280 links are unchanged.",
-      "settings": [
-        {"label": "meta.correlation.qb_piece.kinds", "file": "data/prop_params.json", "json": ["meta", "correlation", "qb_piece", "kinds"]},
-        {"label": "meta.correlation.qb_piece.written", "file": "data/prop_params.json", "json": ["meta", "correlation", "qb_piece", "written"]}
-      ],
+      "settings": [{"label": "meta.correlation.qb_piece.kinds", "file": "data/prop_params.json", "json": ["meta", "correlation", "qb_piece", "kinds"]}, {"label": "meta.correlation.qb_piece.written", "file": "data/prop_params.json", "json": ["meta", "correlation", "qb_piece", "written"]}],
       "off": "Restore the 72 links in data/prop_params.json to their values before pull request #468.",
-      "unseen": "The full 2026 season.",
-      "rule": "The earlier values go back if the refitted links are worse on the full 2026 season on any of the four measures: Brier and log loss, 'both over', scored as the page prices.",
+      "unseen": "NFL games after Dec 1, 2026 (week 13 on; 2026 to date was reported before it was applied).",
+      "rule": "The earlier values go back if the refitted links are worse on NFL games after Dec 1, 2026 on any of the four measures: Brier and log loss, 'both over', scored as the page prices.",
       "code": ["nflmodel/propsim.py"],
-      "docs": ["claude/parlay-links-refit-results-2026-12-01.md", "PROPS.md: Same-game links refit"], "prs": [467, 468]
+      "docs": ["claude/parlay-links-refit-results-2026-12-01.md", "PROPS.md: Same-game links refit"],
+      "prs": [467, 468]
     },
     {
-      "id": "cfb-pass-td-correction", "status": "live", "league": "College", "area": "Props", "since": "2026-12-01",
+      "id": "cfb-pass-td-correction",
+      "status": "live",
+      "league": "College",
+      "area": "Props",
+      "since": "2026-12-01",
       "flip": {"boards": ["cfb"], "edits": [{"file": "data/cfb/prop_params.json", "json_del": ["isotonic", "pass_td|QB"]}]},
       "title": "Passing-touchdown correction",
       "basis": "Ryan's call after a pre-set test",
       "what": "The college model's chance on a quarterback's passing-touchdown line goes through one extra correction, fitted on 2024's DraftKings and FanDuel lines. It lowers the chance by about 2 points around 45 to 50%. Passing touchdowns only; the same fix failed for yardage and anytime touchdowns.",
-      "settings": [
-        {"label": "meta.pass_td_correction.fit", "file": "data/cfb/prop_params.json", "json": ["meta", "pass_td_correction", "fit"]},
-        {"label": "meta.pass_td_correction.written", "file": "data/cfb/prop_params.json", "json": ["meta", "pass_td_correction", "written"]}
-      ],
+      "settings": [{"label": "meta.pass_td_correction.fit", "file": "data/cfb/prop_params.json", "json": ["meta", "pass_td_correction", "fit"]}, {"label": "meta.pass_td_correction.written", "file": "data/cfb/prop_params.json", "json": ["meta", "pass_td_correction", "written"]}],
       "off": "Remove the pass_td|QB entry from the isotonic maps in data/cfb/prop_params.json.",
       "unseen": "College passing-touchdown lines after Dec 1, 2026 (the test read 2025 and weeks 10 to 13 of 2026).",
-      "rule": "Comes off if the corrected chance is worse than the uncorrected one on the full 2026 season's lines (Brier). No refit on 2026.",
+      "rule": "Comes off if the corrected chance is worse than the uncorrected one on college passing-TD lines for games after Dec 1, 2026 (Brier). No refit on 2026. Under about 100 lines in that window: can't be judged cleanly this season; report and ask Ryan about carrying it to 2027.",
       "code": [],
-      "docs": ["claude/plan-cfb-model-leg-calibration-test-2026-12-01.md", "PROPS.md: College passing-TD correction"], "prs": [457]
+      "docs": ["claude/plan-cfb-model-leg-calibration-test-2026-12-01.md", "PROPS.md: College passing-TD correction"],
+      "prs": [457]
     },
     {
       "id": "cfb-side-total-correlation", "status": "live", "league": "College", "area": "Parlays", "since": "2026-12-01",
@@ -184,39 +191,6 @@
       "rule": "Goes back to the NFL values if log loss or Brier of the four-way outcome is worse on those games. Refitted only at the January recheck.",
       "code": ["nflmodel/parlays.py"],
       "docs": ["claude/plan-cfb-parlay-side-total-correlation-2026-12-01.md", "PROPS.md: College side-and-total correlation"], "prs": [456]
-    },
-    {
-      "id": "nfl-win-chance-c", "status": "live", "league": "NFL", "area": "Moneylines", "since": "2026-12-03",
-      "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/config.py", "find": "NFL_WIN_ADJ = True", "to": "NFL_WIN_ADJ = False"}]},
-      "title": "Win chance refitted with the market (version C)",
-      "basis": "Ryan's call on a trade-off",
-      "what": "The board's NFL win chance (ties set aside) is refitted with the market's power no-vig chance in log-odds: about two-thirds the board's number and one-third the market's in 2026, with a small pull away from the home side. It moves moneyline win chances and EV, and parlays with moneyline legs. Spreads, totals, props, first halves, the final week and college are unchanged, and the edge haircut is still measured on the moneylines as priced before it, so stakes don't move.",
-      "settings": [
-        {"label": "NFL_WIN_ADJ", "file": "nflmodel/config.py", "regex": "^NFL_WIN_ADJ = (\\S+)"},
-        {"label": "WIN_ADJ_WEIGHTS[2026]", "file": "nflmodel/config.py", "regex": "^    2026: (\\[[^\\]]*\\])"}
-      ],
-      "off": "Set NFL_WIN_ADJ = False in nflmodel/config.py.",
-      "unseen": "The full 2026 regular season (the test scored 2014-2025).",
-      "rule": "Removed if, on the 2026 regular season, it is worse than the board's number without it on Brier, log loss or the EV>0 moneyline return, graded at the nflverse close. Graded by the Jan 12, 2027 scheduled task.",
-      "code": ["nflmodel/bets.py", "nflmodel/backtest.py", "nflmodel/pipeline.py"],
-      "docs": ["claude/nfl-moneyline-logodds-results-2026-12-03.md", "FEATURES.md: NFL win chance, version C"], "prs": [507]
-    },
-    {
-      "id": "nfl-passing-history", "status": "live",
-      "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/players.py", "find": "OWN_HISTORY = {\"pass_yds\": 6}", "to": "OWN_HISTORY = {}"}]},
-      "league": "NFL",
-      "area": "Player projections",
-      "since": "2026-12-03",
-      "title": "Six seasons of history for the passing-yards calibration",
-      "basis": "Ryan's call on a 5-of-7 trade-off",
-      "what": "The board's NFL passing-yards calibration uses up to six seasons of history (never before 2013) in place of the previous season only. Other stats unchanged.",
-      "settings": [{"label": "players.OWN_HISTORY", "file": "nflmodel/players.py", "regex": "^OWN_HISTORY = (\\{[^}]*\\})"}],
-      "off": "Set players.OWN_HISTORY = {}.",
-      "unseen": "NFL games after Dec 3, 2026 (most of 2021-26 had been looked at before the plan).",
-      "rule": "Decision 0.2 (Dec 3): switched off by fix D4 before the recheck; then goes on only if a pre-set recheck on unseen games passes the keep rule (passing-yards RMSE game-day and bet-time, DK/FD main lines, floor rungs).",
-      "code": ["nflmodel/players.py"],
-      "docs": ["claude/passing-calibration-history-results-2026-12-03.md", "FEATURES.md: How many seasons the passing-yards calibration uses (Dec 3, 2026): NFL six seasons applied (a 5-of-7 trade-off, Ryan's call, provisional)", "claude/fix-decisions.md"],
-      "prs": [511, 512]
     },
     {
       "id": "nfl-turnover-free-ratings", "status": "live",
@@ -585,6 +559,67 @@
       "code": ["cfbmodel/config.py", "cfbmodel/model.py", "nflmodel/slate.py"],
       "why": "Applied Nov 19, 2026 on Ryan's call (an 11-of-12 trade-off; holdout 1.1 SE, the best of 4 versions) but it never reached the game cards: slate.with_market re-blended every game with a line until PR #516 (Dec 3). Switched off Dec 3, 2026 (decision 0.1, fix A3) before it reached the board, so the board keeps the blend weight. PR #516's code stays; turning it on is the flag.",
       "rule": "Goes on only if a pre-set recheck on college games kicked off after Nov 19, 2026 (unseen) passes the keep rule against the blend: better average miss, RMS miss and side win rate, average miss by 1+ SE. Penalty 500 and half-life 4 fixed; no refit on 2026."
+    },
+    {
+      "id": "nfl-win-chance-c",
+      "status": "waiting",
+      "league": "NFL",
+      "area": "Moneylines",
+      "flip": {"boards": ["nfl"], "note": "Waiting, so switched off: the flip turns it on.", "edits": [{"file": "nflmodel/config.py", "find": "NFL_WIN_ADJ = False", "to": "NFL_WIN_ADJ = True"}]},
+      "title": "Win chance refitted with the market (version C)",
+      "basis": "Ryan's call on a trade-off (applied Dec 3, 2026); switched off Dec 4, 2026 by decision 0.2 (fix D4): worse on the 2014-18 tuning seasons",
+      "what": "The board's NFL win chance (ties set aside) is refitted with the market's power no-vig chance in log-odds: about two-thirds the board's number and one-third the market's in 2026, with a small pull away from the home side. It moves moneyline win chances and EV, and parlays with moneyline legs. Spreads, totals, props, first halves, the final week and college are unchanged, and the edge haircut is still measured on the moneylines as priced before it, so stakes don't move.",
+      "settings": [{"label": "NFL_WIN_ADJ", "file": "nflmodel/config.py", "regex": "^NFL_WIN_ADJ = (\\S+)"}, {"label": "WIN_ADJ_WEIGHTS[2026]", "file": "nflmodel/config.py", "regex": "^    2026: (\\[[^\\]]*\\])"}],
+      "off": "It is off: NFL_WIN_ADJ = False in nflmodel/config.py. The flip turns it on.",
+      "unseen": "The full 2026 regular season (the weights for 2026 are fitted on 2010-2025; the test scored 2014-2025).",
+      "rule": "Goes on only if, on the 2026 regular season (final week and ties set aside), the board's win chance with C is better than without it on Brier, log loss and the EV>0 moneyline return at the nflverse close, with Brier and log loss better by at least 1 paired SE (clustered by week). Anything less keeps it off. Graded by the Jan 12, 2027 scheduled task.",
+      "code": ["nflmodel/bets.py", "nflmodel/backtest.py", "nflmodel/pipeline.py"],
+      "docs": ["claude/nfl-moneyline-logodds-results-2026-12-03.md", "FEATURES.md: NFL win chance, version C", "claude/fix-decisions.md", "claude/plan-d4-switch-off-2026-12-04.md"],
+      "prs": [507],
+      "applied_from": "2026-12-03",
+      "since": "2026-12-04",
+      "why": "Applied Dec 3, 2026 on Ryan's call on a trade-off; switched off Dec 4, 2026 (decision 0.2, fix D4) before its recheck: it was worse on the 2014-18 tuning seasons. Switching it off moved NFL moneyline win chances by 1.1 pts on average (max 2.7) on the Dec 4 board; spreads, totals, props and stakes unchanged."
+    },
+    {
+      "id": "nfl-passing-history",
+      "status": "waiting",
+      "flip": {"boards": ["nfl"], "note": "Waiting, so switched off: the flip turns it on.", "edits": [{"file": "nflmodel/players.py", "find": "OWN_HISTORY: dict = {}", "to": "OWN_HISTORY: dict = {\"pass_yds\": 6}"}]},
+      "league": "NFL",
+      "area": "Player projections",
+      "title": "Six seasons of history for the passing-yards calibration",
+      "basis": "Ryan's call on a 5-of-7 trade-off (applied Dec 3, 2026); switched off Dec 4, 2026 by decision 0.2 (fix D4): most of 2021-26 was looked at before its plan",
+      "what": "The board's NFL passing-yards calibration uses up to six seasons of history (never before 2013) in place of the previous season only. Other stats unchanged.",
+      "settings": [{"label": "players.OWN_HISTORY", "file": "nflmodel/players.py", "regex": "^OWN_HISTORY(?:: dict)? = (\\{[^}]*\\})"}],
+      "off": "It is off: players.OWN_HISTORY = {}. The flip turns it on.",
+      "unseen": "NFL games after Dec 3, 2026 (week 13 Sunday on).",
+      "rule": "Goes on only if, on NFL games after Dec 3, 2026, it passes the keep rule: better on all five measures (passing-yards RMSE game-day and bet-time, DK/FD main lines both ways, floor rungs), with bet-time RMSE better by at least 1 paired SE. Anything less keeps it off.",
+      "code": ["nflmodel/players.py"],
+      "docs": ["claude/passing-calibration-history-results-2026-12-03.md", "FEATURES.md: How many seasons the passing-yards calibration uses (Dec 3, 2026): NFL six seasons applied (a 5-of-7 trade-off, Ryan's call, provisional)", "claude/fix-decisions.md", "claude/plan-d4-switch-off-2026-12-04.md"],
+      "prs": [511, 512],
+      "applied_from": "2026-12-03",
+      "since": "2026-12-04",
+      "why": "Applied Dec 3, 2026 on Ryan's call on a 5-of-7 trade-off; switched off Dec 4, 2026 (decision 0.2, fix D4): most of 2021-26 was looked at before its plan. Off moved QB passing-yards projections down 4.5 yds on average (max 15.8) on the Dec 4 board."
+    },
+    {
+      "id": "role-change-spread",
+      "status": "waiting",
+      "league": "Both",
+      "area": "Props",
+      "shadow": {"variants": [{"name": "2025-on", "boards": ["nfl"], "copy": {"data/prop_params.json": "params/nfl_prop_params_2025_on.json"}}, {"name": "2025-off", "boards": ["nfl"], "copy": {"data/prop_params.json": "params/nfl_prop_params_2025_off.json"}}], "why": "The NFL prop widths and this term are fitted on 2019-2026, so neither the live nor the off number can be judged cleanly on 2026. The 2025 pair is the same refit on 2019-2025, on and off: the January recheck scores on-vs-off there. Since fix D4 the row waits: its own column is the board with it on (the flip); the 2025 pair still gives the clean on-vs-off."},
+      "flip": {"boards": ["nfl", "cfb"], "note": "Waiting, so switched off: the flip writes back the eight fits with the term exactly as the board had them on Dec 4, 2026 (before fix D4) and restores APPLIED.", "edits": [{"file": "nflmodel/rolechange.py", "find": "APPLIED = {\"nfl\": [], \"cfb\": []}", "to": "APPLIED = ROLE_ON"}, {"file": "data/prop_params.json", "json_set": ["counts", "receptions|WR"], "value": {"a": 0.5712156754197132, "b": -0.6967620790373927, "c": -15.077541596210466, "q": 0.05596251197996154, "f": 0.2628980132049077, "family": "nb", "n": 15423, "d": 1.903268990889443}}, {"file": "data/prop_params.json", "json_set": ["counts", "receptions|TE"], "value": {"a": -0.7733049162008281, "b": -1.1077930705688588, "c": -4.440143769596117, "q": 0.009810497537404183, "f": 1.928749847963918e-22, "family": "nb", "n": 6791, "d": 6.016106634015348}}, {"file": "data/prop_params.json", "json_set": ["counts", "receptions|RB"], "value": {"a": 0.22902190093196664, "b": 0.18921016002441854, "c": -24.426545962425074, "q": 0.011250909612046537, "f": 1.928749847963918e-22, "family": "nb", "n": 7368, "d": 3.9884958832830026}}, {"file": "data/prop_params.json", "json_set": ["yards", "rec_yds|WR"], "value": {"a": 0.7623565053811686, "b": 0.25570131253171646, "c": -1.8826748232421497, "n": 8000, "e": -1.7011002292955673}}, {"file": "data/prop_params.json", "json_set": ["yards", "rec_yds|TE"], "value": {"a": 0.5775149902758219, "b": 0.14864055861147182, "c": -0.48735866286433227, "n": 6909, "e": -0.8423547141242926}}, {"file": "data/prop_params.json", "json_set": ["yards", "rec_yds|RB"], "value": {"a": 0.8505106743892983, "b": -0.3085828251523556, "c": -3.011564709486956, "n": 5943, "e": -1.782308383061542}}, {"file": "data/cfb/prop_params.json", "json_set": ["counts", "carries|RB"], "value": {"a": 2.2810626360165056, "b": -1.2421996907845219, "c": -3.6600556173439323, "q": 0.07854795752472464, "f": 0.003168988096360582, "family": "nb", "n": 20000, "d": 1.3994733504134618}}, {"file": "data/cfb/prop_params.json", "json_set": ["yards", "rush_yds|RB"], "value": {"a": -0.3967522188586955, "b": -0.27188649006581256, "c": -0.4634196413610784, "n": 8000, "e": 0.2933848621138437}}]},
+      "title": "Role change in the prop spread",
+      "basis": "Ryan's call; the two pieces that nearly passed, by stat (applied Nov 17, 2026); switched off Dec 4, 2026 by decision 0.2 (fix D4): split by stat after the results, and the NFL piece refitted through 2026",
+      "what": "The spread of a prop's distribution widens after a role change: NFL receptions and receiving yards (WR, TE, RB) and college carries and rushing yards (RB).",
+      "settings": [{"label": "rolechange.APPLIED", "file": "nflmodel/rolechange.py", "regex": "^APPLIED = (.*?)\\n"}],
+      "off": "It is off: the eight fits in data/prop_params.json and data/cfb/prop_params.json were refitted without the term (experiments/d4_role_change_off.py) and rolechange.APPLIED is empty. The flip puts the Dec 4 on-fits and the list back.",
+      "unseen": "NFL receiving: all 2026 lines and rungs, scored with the term and the no-term baseline both refitted on 2019-2025 (the shadow's @2025-on / @2025-off columns); if that isn't possible, the as-applied fit on games after Nov 17 only. College rushing: the full 2026 season (fitted 2017-2024).",
+      "rule": "Goes on only if it passes the keep rule on that window: better on its main lines (game-day and bet-time), its rungs and log-likelihood, with log-likelihood better by at least 1 paired SE. Anything less keeps it off.",
+      "code": ["nflmodel/rolechange.py", "data/prop_params.json", "data/cfb/prop_params.json", "experiments/d4_role_change_off.py"],
+      "docs": ["claude/role-change-spread-test-results-2026-11-17.md", "FEATURES.md: Prop spread that widens after a role change", "claude/fix-decisions.md", "claude/plan-d4-switch-off-2026-12-04.md"],
+      "prs": [318, 319],
+      "applied_from": "2026-11-17",
+      "since": "2026-12-04",
+      "why": "Applied Nov 17, 2026 on Ryan's call (the stat split was chosen after the results; the NFL piece was then refitted through 2026); switched off Dec 4, 2026 (decision 0.2, fix D4). Off is the same refit without the term. It moved NFL receiving prop chances by 0.45 pts on average (max 4.3) and college RB rushing by 0.14 (max 1.5) on the Dec 4 board; projections unchanged."
     }
   ]
 }
