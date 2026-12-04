@@ -80,7 +80,9 @@ week is the one played last Thursday to Saturday. Name both by number in the dig
      and in FEATURES.md, CFB_FEATURES.md, PLAYERS.md and PROPS.md, lines added this week
      (`git log --since="7 days ago" -p -- FEATURES.md CFB_FEATURES.md PLAYERS.md PROPS.md`; ignore
      merge commits, which can show a whole file as added) that say "trade-off" and are not followed
-     by "applied", "not kept" or "Ryan's call". Name each in one line.
+     by "applied", "not kept", "waiting" or "Ryan's call". Name each in one line. (Since Dec 3, 2026 a
+     trade-off doesn't go live: Ryan's decision is whether to record it as waiting, switched off with a
+     shadow column, or drop it. CONVENTIONS.md, the keep rule.)
    - Anything failing: for each of the five repos, the latest run of each Action
      (`gh api "repos/rhyman7/<repo>/actions/runs?per_page=40" --jq '.workflow_runs[]|[.name,.status,.conclusion,.created_at]|@tsv'`,
      first row per name) whose conclusion is not success, skipped or cancelled; and one still in

@@ -1,9 +1,9 @@
 {
-  "_about": "Every model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py reads each setting's current value from the code and writes docs/whats-live/index.html. Add a row here in the same pull request that applies a provisional change, and remove or move it when the recheck decides it. Every row gets a shadow column (scripts/shadow_columns.py, CONVENTIONS.md \"Shadow columns\"); a row's optional \"shadow\" block gives a truer off than its flip (\"off\") and versions fitted without the current season (\"variants\"). CONVENTIONS.md, \"What's live\".",
+  "_about": "Every model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py reads each setting's current value from the code and writes docs/whats-live/index.html. Every row has a \"status\": \"live\" (in force on the boards) or \"waiting\" (a trade-off recorded but not applied: its switch is off and its shadow column logs the board with it on until its recheck; decision 0.3, Dec 3, 2026). Lists: \"applied\" = live provisional model changes; \"waiting\" = trade-offs waiting, switched off; \"fitted\" = fitted values the boards use that are due a check (live; not model changes). Add a row here in the same pull request that applies a provisional change or records a trade-off, and remove or move it when the recheck decides it. A row applied after Dec 3, 2026 also says how it was kept (\"kept\": \"rule\" or \"fix\"); a trade-off is never applied, it waits. Every row gets a shadow column (scripts/shadow_columns.py, CONVENTIONS.md \"Shadow columns\"); a row's optional \"shadow\" block gives a truer off than its flip (\"off\") and versions fitted without the current season (\"variants\"). CONVENTIONS.md, \"What's live\".",
   "recheck": {"task": "January rechecks (new keep rule)", "date": "2027-01-11", "reads": ["claude/near-misses-and-rechecks.md", "claude/january-recheck-additions.md", "claude/january-recheck-additions-nov20.md"]},
   "applied": [
     {
-      "id": "nfl-friday-weight", "league": "NFL", "area": "Game model", "since": "2026-11-19",
+      "id": "nfl-friday-weight", "status": "live", "league": "NFL", "area": "Game model", "since": "2026-11-19",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/config.py", "find": "FRIDAY_WEIGHT = True", "to": "FRIDAY_WEIGHT = False"}]},
       "title": "Friday weight for current-line games",
       "basis": "Ryan's call on a trade-off",
@@ -16,7 +16,7 @@
       "docs": ["claude/nfl-friday-weight-test-results-2026-11-19.md", "FEATURES.md: Bet-time information: the Friday weight"], "prs": [349]
     },
     {
-      "id": "nfl-pff-passing", "league": "NFL", "area": "Player projections", "since": "2026-11-13",
+      "id": "nfl-pff-passing", "status": "live", "league": "NFL", "area": "Player projections", "since": "2026-11-13",
       "flip": {"boards": ["nfl"], "needs": ["pff"], "edits": [{"file": "nflmodel/players.py", "find": "\"pass_yds\": [\"wind\", \"pff_pass_grade\", \"pff_opp_cov\"]", "to": "\"pass_yds\": [\"wind\"]"}]},
       "title": "PFF passing grade and opponent coverage in passing yards",
       "basis": "Kept under the rule; Ryan's go-ahead",
@@ -29,7 +29,7 @@
       "docs": ["claude/nfl-pff-pairs-test-results-2026-11-13.md", "PLAYERS.md: PFF passing grade and opponent coverage in passing yards"], "prs": [298, 300]
     },
     {
-      "id": "nfl-wopr-standing", "league": "NFL", "area": "Player projections", "since": "2026-11-18",
+      "id": "nfl-wopr-standing", "status": "live", "league": "NFL", "area": "Player projections", "since": "2026-11-18",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/woprstanding.py", "find": "APPLIED = True", "to": "APPLIED = False"}]},
       "title": "WOPR standing in WR/TE receiving yards",
       "basis": "Ryan's call on a 14-of-15 trade-off",
@@ -46,7 +46,7 @@
       "docs": ["claude/wopr-standing-test-results-2026-11-18.md", "PLAYERS.md: WOPR standing in WR/TE receiving yards"], "prs": [341, 342]
     },
     {
-      "id": "role-change-spread", "league": "Both", "area": "Props", "since": "2026-11-17",
+      "id": "role-change-spread", "status": "live", "league": "Both", "area": "Props", "since": "2026-11-17",
       "shadow": {"off": {"copy": {"data/prop_params.json": "params/nfl_prop_params_live_off.json"}, "copy_boards": ["nfl"], "edits": [{"file": "data/cfb/prop_params.json", "json_set": ["counts", "carries|RB", "d"], "value": 0}, {"file": "data/cfb/prop_params.json", "json_set": ["yards", "rush_yds|RB", "e"], "value": 0}], "note": "The flip (rolechange.APPLIED emptied) only steers refits; the board prices from the fits' role-change term, so it moves nothing on the board (shadow run Dec 4, 2026: 0 numbers). The shadow's off: NFL, the board's prop file with the six role-change fits refitted without the term (decision 0.2; shadow-log params/, experiments/shadow_params_2025.py); college, the two terms set to 0 (approximate: those fits were not refitted without it)."}, "variants": [{"name": "2025-on", "boards": ["nfl"], "copy": {"data/prop_params.json": "params/nfl_prop_params_2025_on.json"}}, {"name": "2025-off", "boards": ["nfl"], "copy": {"data/prop_params.json": "params/nfl_prop_params_2025_off.json"}}], "why": "The NFL prop widths and this term are fitted on 2019-2026, so neither the live nor the off number can be judged cleanly on 2026. The 2025 pair is the same refit on 2019-2025, on and off: the January recheck scores on-vs-off there."},
       "flip": {"boards": ["nfl", "cfb"], "edits": [{"file": "nflmodel/rolechange.py", "find": "APPLIED = {\"nfl\": [(\"receptions\", \"WR\"), (\"receptions\", \"TE\"), (\"receptions\", \"RB\"),\n                   (\"rec_yds\", \"WR\"), (\"rec_yds\", \"TE\"), (\"rec_yds\", \"RB\")],\n           \"cfb\": [(\"carries\", \"RB\"), (\"rush_yds\", \"RB\")]}", "to": "APPLIED = {\"nfl\": [], \"cfb\": []}"}]},
       "title": "Role change in the prop spread",
@@ -60,7 +60,7 @@
       "docs": ["claude/role-change-spread-test-results-2026-11-17.md", "FEATURES.md: Prop spread that widens after a role change"], "prs": [318, 319]
     },
     {
-      "id": "nfl-ol-name-match", "league": "NFL", "area": "Game model", "since": "2026-11-11",
+      "id": "nfl-ol-name-match", "status": "live", "league": "NFL", "area": "Game model", "since": "2026-11-11",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/injuries.py", "find": "ALIAS_GROUPS = (\"ol\",)", "to": "ALIAS_GROUPS = ()"}], "fresh": ["data/cache/injury_groups_2026.csv", "data/cache/ol_core_2026.csv"], "note": "The offline build reuses this season's saved injury groups, which the name match feeds; both builds rebuild them (fresh)."},
       "title": "Offensive-line names matched loosely",
       "basis": "Ryan's call after a flat test",
@@ -73,7 +73,7 @@
       "docs": ["claude/near-misses-and-rechecks.md", "FEATURES.md: Offensive-line input: linemen the name match loses"], "prs": [282]
     },
     {
-      "id": "cfb-pff-skill", "league": "College", "area": "Player projections", "since": "2026-11-13",
+      "id": "cfb-pff-skill", "status": "live", "league": "College", "area": "Player projections", "since": "2026-11-13",
       "flip": {"boards": ["cfb"], "needs": ["pff"], "edits": [{"file": "cfbmodel/players.py", "find": "CAL_EXTRA[\"receptions\"] = CAL_EXTRA[\"receptions\"] + [\"pff_opp_cov\"]\n", "to": ""}, {"file": "cfbmodel/players.py", "find": "CAL_EXTRA[\"rec_yds\"] = CAL_EXTRA[\"rec_yds\"] + [\"pff_yprr\", \"pff_opp_cov\"]\n", "to": ""}, {"file": "cfbmodel/players.py", "find": "CAL_EXTRA[\"pass_yds\"] = CAL_EXTRA[\"pass_yds\"] + [\"pff_pass_grade\", \"pff_opp_cov\"]\n", "to": ""}]},
       "title": "PFF skill and matchup inputs",
       "basis": "Kept under the rule; Ryan's go-ahead",
@@ -90,7 +90,7 @@
       "docs": ["claude/cfb-pff-tables-test-results-2026-11-13.md", "FEATURES.md: PFF tables in the college projections"], "prs": [296, 297]
     },
     {
-      "id": "cfb-qb-underdog", "league": "College", "area": "Player projections", "since": "2026-11-19",
+      "id": "cfb-qb-underdog", "status": "live", "league": "College", "area": "Player projections", "since": "2026-11-19",
       "flip": {"boards": ["cfb"], "delete": ["data/cfb/qb_underdog.json"]},
       "title": "Quarterbacks on big underdogs",
       "basis": "Ryan's call on a 7-of-8 trade-off",
@@ -107,7 +107,7 @@
       "docs": ["claude/chatgpt-player-changes-test-results-2026-11-19.md"], "prs": [350, 351]
     },
     {
-      "id": "cfb-qb-rush-shift", "league": "College", "area": "Props", "since": "2026-11-13",
+      "id": "cfb-qb-rush-shift", "status": "live", "league": "College", "area": "Props", "since": "2026-11-13",
       "flip": {"boards": ["cfb"], "edits": [{"file": "data/cfb/prop_params.json", "json_del": ["chance_shift", "rush_yds|QB"]}]},
       "title": "QB rushing chance shift",
       "basis": "Kept under the rule; Ryan's go-ahead",
@@ -120,7 +120,7 @@
       "docs": ["claude/cfb-rush-gap-diagnosis-2026-11-13.md", "FEATURES.md: Correcting the college QB rushing chance"], "prs": [301, 302, 303]
     },
     {
-      "id": "cfb-props-nudge", "league": "College", "area": "Parlays", "since": "2026-11-13",
+      "id": "cfb-props-nudge", "status": "live", "league": "College", "area": "Parlays", "since": "2026-11-13",
       "flip": {"boards": ["cfb"], "edits": [{"file": "nflmodel/parlays.py", "find": "CFB_NUDGE_STATS = (\"pass_yds\", \"pass_td\", \"rush_yds\", \"rec_yds\")", "to": "CFB_NUDGE_STATS = ()"}]},
       "title": "Model nudge on Parlays main-line legs",
       "basis": "Ryan's call on a 19-of-20 trade-off",
@@ -137,7 +137,7 @@
       "docs": ["claude/cfb-props-nudge-test-results-2026-11-13.md", "FEATURES.md: The model nudge on college main lines"], "prs": [291, 292]
     },
     {
-      "id": "nfl-qb-same-game-links", "league": "NFL", "area": "Parlays", "since": "2026-12-01",
+      "id": "nfl-qb-same-game-links", "status": "live", "league": "NFL", "area": "Parlays", "since": "2026-12-01",
       "flip": {"boards": ["nfl"], "note": "The values before pull request #468 are not stored, so the flip removes the quarterback pairs instead: it proves they reach the Parlays page, not what 'off' would show.", "edits": [{"file": "data/prop_params.json", "json_del_match": ["meta", "correlation", "pairs"], "contains": "@QB"}]},
       "title": "Quarterback same-game links",
       "basis": "Kept under the rule; Ryan's go-ahead",
@@ -153,7 +153,7 @@
       "docs": ["claude/parlay-links-refit-results-2026-12-01.md", "PROPS.md: Same-game links refit"], "prs": [467, 468]
     },
     {
-      "id": "cfb-pass-td-correction", "league": "College", "area": "Props", "since": "2026-12-01",
+      "id": "cfb-pass-td-correction", "status": "live", "league": "College", "area": "Props", "since": "2026-12-01",
       "flip": {"boards": ["cfb"], "edits": [{"file": "data/cfb/prop_params.json", "json_del": ["isotonic", "pass_td|QB"]}]},
       "title": "Passing-touchdown correction",
       "basis": "Ryan's call after a pre-set test",
@@ -169,7 +169,7 @@
       "docs": ["claude/plan-cfb-model-leg-calibration-test-2026-12-01.md", "PROPS.md: College passing-TD correction"], "prs": [457]
     },
     {
-      "id": "cfb-side-total-correlation", "league": "College", "area": "Parlays", "since": "2026-12-01",
+      "id": "cfb-side-total-correlation", "status": "live", "league": "College", "area": "Parlays", "since": "2026-12-01",
       "flip": {"boards": ["cfb"], "delete": ["data/cfb/parlay_corr.json"]},
       "title": "Side-and-total correlation",
       "basis": "Kept under the rule; Ryan's go-ahead",
@@ -186,7 +186,7 @@
       "docs": ["claude/plan-cfb-parlay-side-total-correlation-2026-12-01.md", "PROPS.md: College side-and-total correlation"], "prs": [456]
     },
     {
-      "id": "nfl-win-chance-c", "league": "NFL", "area": "Moneylines", "since": "2026-12-03",
+      "id": "nfl-win-chance-c", "status": "live", "league": "NFL", "area": "Moneylines", "since": "2026-12-03",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/config.py", "find": "NFL_WIN_ADJ = True", "to": "NFL_WIN_ADJ = False"}]},
       "title": "Win chance refitted with the market (version C)",
       "basis": "Ryan's call on a trade-off",
@@ -202,7 +202,7 @@
       "docs": ["claude/nfl-moneyline-logodds-results-2026-12-03.md", "FEATURES.md: NFL win chance, version C"], "prs": [507]
     },
     {
-      "id": "nfl-passing-history",
+      "id": "nfl-passing-history", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/players.py", "find": "OWN_HISTORY = {\"pass_yds\": 6}", "to": "OWN_HISTORY = {}"}]},
       "league": "NFL",
       "area": "Player projections",
@@ -219,7 +219,7 @@
       "prs": [511, 512]
     },
     {
-      "id": "nfl-turnover-free-ratings",
+      "id": "nfl-turnover-free-ratings", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/model.py", "find": "MARGIN_FEATS = [\"d_pnt\", \"d_rnt\",", "to": "MARGIN_FEATS = [\"d_pass\", \"d_rush\","}]},
       "league": "NFL",
       "area": "Game model",
@@ -237,7 +237,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-pass-attempts-proe",
+      "id": "nfl-pass-attempts-proe", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/players.py", "find": "ATT_FEATS = VOL_FEATS + [\"proe_off\", \"opp_proe_def\"]", "to": "ATT_FEATS = VOL_FEATS"}]},
       "league": "NFL",
       "area": "Player projections",
@@ -255,7 +255,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-carries-proe-usual",
+      "id": "nfl-carries-proe-usual", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/players.py", "find": "CAR_FEATS = [f for f in VOL_FEATS if f != \"opp_car_allowed\"] + [\"opp_car_usual\", \"proe_off\", \"opp_proe_def\"]", "to": "CAR_FEATS = VOL_FEATS"}]},
       "league": "NFL",
       "area": "Player projections",
@@ -273,7 +273,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-prop-nudge-cap",
+      "id": "nfl-prop-nudge-cap", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/parlays.py", "find": "\nPULL_MAX = 0.075", "to": "\nPULL_MAX = 0.03"}]},
       "league": "NFL",
       "area": "Parlays",
@@ -291,7 +291,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "cfb-margin-set",
+      "id": "cfb-margin-set", "status": "live",
       "flip": {"boards": ["cfb"], "edits": [{"file": "cfbmodel/model.py", "find": "\"d_miss_defcov\", \"d_dve\", \"d_mid\",", "to": ""}, {"file": "cfbmodel/config.py", "find": "QB_REPLACEMENT = -0.35", "to": "QB_REPLACEMENT = -0.30"}]},
       "league": "College",
       "area": "Game model",
@@ -312,7 +312,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "cfb-total-set",
+      "id": "cfb-total-set", "status": "live",
       "flip": {"boards": ["cfb"], "edits": [{"file": "cfbmodel/model.py", "find": "\"s_def_rtprod\", \"s_snaps\", \"wind_hi\",\n                            \"s_off_rtprod\", \"s_lyd\"]", "to": "\"s_def_rtprod\", \"s_snaps\", \"wind_hi\"]"}]},
       "league": "College",
       "area": "Game model",
@@ -330,7 +330,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "cfb-pff-route-share",
+      "id": "cfb-pff-route-share", "status": "live",
       "flip": {"boards": ["cfb"], "needs": ["pff"], "edits": [{"file": "cfbmodel/players.py", "find": "CAL_EXTRA[\"receptions\"] = [\"route_share\", \"snap_share\"]", "to": "CAL_EXTRA[\"receptions\"] = []"}, {"file": "cfbmodel/players.py", "find": "CAL_EXTRA[\"rec_yds\"] = [\"route_share\", \"snap_share\"]", "to": "CAL_EXTRA[\"rec_yds\"] = []"}]},
       "league": "College",
       "area": "Player projections",
@@ -351,7 +351,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-pff-route-share",
+      "id": "nfl-pff-route-share", "status": "live",
       "flip": {"boards": ["nfl"], "needs": ["pff"], "edits": [{"file": "nflmodel/players_ml.py", "find": "ROUTE_F = list(pff_routes.COLS)", "to": "ROUTE_F = []"}]},
       "league": "NFL",
       "area": "Player projections",
@@ -369,7 +369,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-pff-qb-prior",
+      "id": "nfl-pff-qb-prior", "status": "live",
       "flip": {"boards": ["nfl"], "needs": ["pff"], "edits": [{"file": "nflmodel/pipeline.py", "find": "qb_prior_model=qb_prior)", "to": "qb_prior_model=None)"}]},
       "league": "NFL",
       "area": "Game model",
@@ -387,7 +387,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "cfb-pff-returning", "shadow": {"all_off": {"edits": [{"file": "cfbmodel/model.py", "find": "\"d_pffret\"]", "to": "]"}], "note": "In all_off only: cfb-margin-set's flip removes the text this row's flip looks for, so here the off takes out \"d_pffret\" alone (the list keeps a trailing comma, which Python allows). Same result as both flips."}},
+      "id": "cfb-pff-returning", "status": "live", "shadow": {"all_off": {"edits": [{"file": "cfbmodel/model.py", "find": "\"d_pffret\"]", "to": "]"}], "note": "In all_off only: cfb-margin-set's flip removes the text this row's flip looks for, so here the off takes out \"d_pffret\" alone (the list keeps a trailing comma, which Python allows). Same result as both flips."}},
       "flip": {"boards": ["cfb"], "needs": ["pff"], "edits": [{"file": "cfbmodel/model.py", "find": "\"d_miss_defcov\", \"d_dve\", \"d_mid\",\n                              # Nov 6, 2026 (Ryan's choice, CFB_FEATURES.md): transfer-aware returning production\n                              # from PFF (cfbmodel/pff_returning.py), margin only\n                              \"d_pffret\"]", "to": "\"d_miss_defcov\", \"d_dve\", \"d_mid\"]"}]},
       "league": "College",
       "area": "Game model",
@@ -405,7 +405,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-backup-qb-pick",
+      "id": "nfl-backup-qb-pick", "status": "live",
       "flip": {"skip": "No switch: off means reverting pull request #227, which rewrote players._pick_starter. Give it a switch to have it checked."},
       "league": "NFL",
       "area": "Player projections",
@@ -423,7 +423,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-qb-rush-per-start",
+      "id": "nfl-qb-rush-per-start", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/players.py", "find": "QB_RUSH = (\"carries\", \"rush_yds\")", "to": "QB_RUSH = ()"}]},
       "league": "NFL",
       "area": "Player projections",
@@ -441,7 +441,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-qb-rush-attempts-kneels",
+      "id": "nfl-qb-rush-attempts-kneels", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/propboard.py", "find": "KNEELS_FROM = \"2026-11-10 00:00:00\"", "to": "KNEELS_FROM = \"9999-01-01 00:00:00\""}, {"file": "data/prop_params.json", "json_del": ["counts", "carries_off|QB"]}]},
       "league": "NFL",
       "area": "Props",
@@ -462,7 +462,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-questionable-multiplier",
+      "id": "nfl-questionable-multiplier", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/pipeline.py", "find": "first=C.FIRST_TEST_SEASON, snaps=R.get(\"snaps\"))", "to": "first=C.FIRST_TEST_SEASON)"}]},
       "league": "NFL",
       "area": "Player projections",
@@ -480,7 +480,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-questionable-shade",
+      "id": "nfl-questionable-shade", "status": "live",
       "flip": {"boards": ["nfl"], "delete": ["data/questionable_shade.json"], "quiet": "it shades only RB/WR/TE listed Questionable on this week's report (the board showed 6-7 on Nov 28-29 and none Dec 1-3)."},
       "league": "NFL",
       "area": "Player projections",
@@ -498,7 +498,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "nfl-over-lean-shade",
+      "id": "nfl-over-lean-shade", "status": "live",
       "flip": {"boards": ["nfl"], "edits": [{"file": "data/prop_params.json", "json_del": ["shade"]}]},
       "league": "NFL",
       "area": "Props",
@@ -519,7 +519,7 @@
       "group": "kept-since-nov-4"
     },
     {
-      "id": "cfb-questionable-gtd",
+      "id": "cfb-questionable-gtd", "status": "live",
       "flip": {"boards": ["cfb"], "edits": [{"file": "cfbmodel/designations.py", "find": "PLAY_CHANCE = {\"Questionable\": 0.66, \"Game Time Decision\": 0.64}", "to": "PLAY_CHANCE = {}"}], "quiet": "it acts only on college players listed Questionable or Game Time Decision for this week's games (Covers.com, docs/cfb/designations.json); on Dec 4, 2026 the 46 Questionable entries were all from October and none were on the 11 games."},
       "league": "College",
       "area": "Player projections",
@@ -547,37 +547,39 @@
       "docs": ["claude/near-misses-and-rechecks.md", "claude/keep-rule-rejudge-2026-11-04.md"]
     }
   ],
-  "waiting": [
+  "fitted": [
     {
-      "id": "nfl-totals-cap", "league": "NFL", "title": "Totals cap on the model's weight",
+      "id": "nfl-totals-cap", "status": "live", "league": "NFL", "title": "Totals cap on the model's weight",
       "flip": {"boards": ["nfl"], "note": "A fitted cap, not a switch: the flip sets it to 0 to prove it reaches the board.", "edits": [{"file": "nflmodel/config.py", "find": "TOTAL_WEIGHT_CAP = 0.05", "to": "TOTAL_WEIGHT_CAP = 0.0"}]},
       "settings": [{"label": "TOTAL_WEIGHT_CAP", "file": "nflmodel/config.py", "regex": "^TOTAL_WEIGHT_CAP = (\\S+)"}],
       "why": "Raising it to 0.15 was mixed on the seasons tested (Nov 11, 2026). Ryan: leave at 0.05.",
       "rule": "2026 is the season none of the caps was chosen on: blend total miss and the flagged totals' return at 0.05 against 0.15."
     },
     {
-      "id": "cfb-rung-reading", "league": "College", "title": "Alternate-line reading for ladder rungs",
+      "id": "cfb-rung-reading", "status": "live", "league": "College", "title": "Alternate-line reading for ladder rungs",
       "flip": {"boards": ["cfb"], "note": "A fitted table, not a switch: the flip reads rungs at face value to prove the table reaches the Parlays page.", "edits": [{"file": "nflmodel/parlays.py", "find": "CFB_RUNG_CAL = [", "to": "CFB_RUNG_CAL = [(0.0, 0.0), (1.0, 1.0)] or ["}]},
       "settings": [{"label": "CFB_RUNG_CAL", "file": "nflmodel/parlays.py", "regex": "^CFB_RUNG_CAL = (\\[.*?\\])\\n", "show": "points"}],
       "why": "Fitted on 2025's rungs and never checked on rungs it didn't see. A Nov 13 refit was not kept.",
       "rule": "On 2026's live rungs, in every probability band with 100+ rungs the cleared share must be within 2 standard errors of the reading. Otherwise refit."
     },
     {
-      "id": "cfb-td-margin", "league": "College", "title": "Anytime-TD margin",
+      "id": "cfb-td-margin", "status": "live", "league": "College", "title": "Anytime-TD margin",
       "flip": {"boards": ["cfb"], "note": "A fitted margin, not a switch: the flip sets it to 0.", "edits": [{"file": "nflmodel/parlays.py", "find": "CFB_TD_MARGIN = 0.175", "to": "CFB_TD_MARGIN = 0.0"}]},
       "settings": [{"label": "CFB_TD_MARGIN", "file": "nflmodel/parlays.py", "regex": "^CFB_TD_MARGIN = (\\S+)"}],
       "why": "Fitted on 2025's prices.",
       "rule": "On 2026's live TD prices: is 17.5% still the best-fitting margin?"
     },
     {
-      "id": "cfb-prop-widths", "league": "College", "title": "Prop distribution widths fitted on college misses",
+      "id": "cfb-prop-widths", "status": "live", "league": "College", "title": "Prop distribution widths fitted on college misses",
       "flip": {"skip": "Fitted widths for every college stat (data/cfb/prop_params.json): a recheck of fitted values, not a switch."},
       "settings": [{"label": "fitted_through", "file": "data/cfb/prop_params.json", "json": ["meta", "fitted_through"]}],
       "why": "Applied Nov 4, 2026 (near-miss #6): better on all four stats at the 2025 lines.",
       "rule": "The 2026 live-log recheck still stands: Brier at 2026's live college lines against the earlier widths."
-    },
+    }
+  ],
+  "waiting": [
     {
-      "id": "cfb-market-residual", "league": "College", "title": "Market-residual margin (stacked margin): switched off", "status": "waiting",
+      "id": "cfb-market-residual", "league": "College", "area": "Game model", "since": "2026-12-03", "title": "Market-residual margin (stacked margin)", "status": "waiting",
       "flip": {"boards": ["cfb"], "note": "Waiting, so switched off: the flip turns it on.", "edits": [{"file": "cfbmodel/config.py", "find": "STACK_MARGIN = False", "to": "STACK_MARGIN = True"}]},
       "settings": [{"label": "STACK_MARGIN", "file": "cfbmodel/config.py", "regex": "^STACK_MARGIN = (\\S+)"}, {"label": "STACK_ALPHA", "file": "cfbmodel/config.py", "regex": "^STACK_ALPHA = (\\S+)"}, {"label": "STACK_HALF_LIFE", "file": "cfbmodel/config.py", "regex": "^STACK_HALF_LIFE = (\\S+)"}],
       "code": ["cfbmodel/config.py", "cfbmodel/model.py", "nflmodel/slate.py"],
