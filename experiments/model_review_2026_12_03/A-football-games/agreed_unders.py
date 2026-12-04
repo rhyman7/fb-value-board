@@ -1,0 +1,22 @@
+"""Model-agreed unders (strategy 4 / nfl_prop_under rule) on every 2026 NFL main-line prop the props log priced,
+not only the 36 the Recommended track published: side=under, two-sided main line, model over chance < 0.35,
+stats receptions, rec_yds, and RB rush_yds / rush attempts. Earliest 'flag' snapshot per player/stat/line,
+price = the logged best of DK/FD. Flat ROI, and CLV from prop_results.clv_ev where graded."""
+import os as _os  # review paths: set REVIEW_REPOS (folder holding the repo clones) and REVIEW_WORK (scratch folder)
+REPOS = _os.environ.get("REVIEW_REPOS", _os.path.expanduser("~/rhyman7"))
+WORK = _os.environ.get("REVIEW_WORK", _os.path.expanduser("~/review/work"))
+PFF = _os.environ.get("REVIEW_PFF", _os.path.expanduser("~/pff-data"))
+import pandas as pd, numpy as np
+D=REPOS+'/fb-value-board/data/props/'
+a=pd.read_csv(D+'prop_log.csv',low_memory=False); r=pd.read_csv(D+'prop_results.csv')
+a=a[(a.one_sided==0)&(a.side=='under')&(a.snapshot=='flag')].merge(r,on='row_id')
+print('stats in log:',sorted(a.stat.unique()))
+keep=a.stat.isin(['receptions','rec_yds'])|(a.stat.isin(['rush_yds','carries','rush_att'])&(a.pos=='RB'))
+a=a[keep&a.result.isin(['win','loss','push'])]
+a['p_over']=1-a.our_p-a.our_push.fillna(0)
+a=a.sort_values('time').drop_duplicates(['game_id','player_id','stat','line'])
+dec=lambda o: 1+o/100 if o>0 else 1+100/-o
+se=lambda s: s.std(ddof=1)/np.sqrt(len(s))
+for lab,g in [('agreed (over<0.35)',a[a.p_over<0.35]),('all unders',a),('over 0.35-0.5',a[(a.p_over>=0.35)&(a.p_over<0.5)])]:
+    u=g.profit_flat.astype(float); c=g.clv_ev.dropna().astype(float)
+    print(f'{lab:22s} n={len(g):4d} W-L {(g.result=="win").sum()}-{(g.result=="loss").sum()} ROI {u.mean():+.4f} ± {se(u):.4f} | CLV {c.mean():+.4f} ± {se(c):.4f} (n={len(c)}) | weeks {g.week.min()}-{g.week.max()}')
