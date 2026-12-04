@@ -68,6 +68,7 @@ def parse_game(game: dict) -> dict | None:
         return None
     spread = _num(ln.get("spread"))
     out = {"game_id": gid, "book": f"CFBD {ln.get('provider') or 'line'}",
+           "home_id": _num(game.get("homeTeamId")), "away_id": _num(game.get("awayTeamId")),
            "spread_line": -spread if np.isfinite(spread) else np.nan,
            "total_line": _num(ln.get("overUnder")),
            "home_moneyline": _price(ln.get("homeMoneyline")), "away_moneyline": _price(ln.get("awayMoneyline")),
@@ -117,7 +118,8 @@ def apply(games: pd.DataFrame, lines: pd.DataFrame, have: set | None = None) -> 
     if lines is None or not len(lines):
         return games, 0
     g = games.copy()
-    L = lines.drop_duplicates("game_id").set_index("game_id")
+    from .espn import orient
+    L = orient(g, lines.drop_duplicates("game_id")).set_index("game_id")
     L = L[L["spread_line"].notna() | L["total_line"].notna()]
     skip = set(have or ())
     up = ~g["played"] & g["game_id"].isin(L.index) & ~g["game_id"].isin(skip)

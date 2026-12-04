@@ -42,7 +42,8 @@ def parse_event(ev: dict) -> dict | None:
         return None
     teams = {c.get("homeAway"): (c.get("team") or {}) for c in comp.get("competitors") or []}
     home_abbr = (teams.get("home") or {}).get("abbreviation")
-    out = {"game_id": int(ev["id"]), "book": ((odds.get("provider") or {}).get("name"))}
+    out = {"game_id": int(ev["id"]), "book": ((odds.get("provider") or {}).get("name")),
+           "home_id": _num((teams.get("home") or {}).get("id")), "away_id": _num((teams.get("away") or {}).get("id"))}
     # spread, home team's perspective, positive = home favoured
     spread = np.nan
     ps = odds.get("pointSpread")
@@ -106,11 +107,43 @@ def current_lines(weeks: list[int], postseason: bool = False) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+SWAP = (("home_spread_odds", "away_spread_odds"), ("home_moneyline", "away_moneyline"))
+
+
+def orient(games: pd.DataFrame, lines: pd.DataFrame) -> pd.DataFrame:
+    """Put each line on the games frame's home team. At neutral sites the source can call the
+    other team home (Dec 3, 2026: ESPN listed Indiana home for the Big Ten Championship, the frame
+    UCLA, so UCLA showed as a 14-point favourite). Where the source's home and away are the frame's
+    away and home, the spread flips sign and the two sides' prices swap; where the teams match
+    neither way, the row is dropped. Rows without team ids are kept as they are."""
+    if lines is None or not len(lines) or "home_id" not in lines or "home_id" not in games:
+        return lines
+    L = lines.copy()
+    g = games.drop_duplicates("game_id").set_index("game_id")
+    gh = L["game_id"].map(g["home_id"]).astype(float)
+    ga = L["game_id"].map(g["away_id"]).astype(float)
+    lh, la = L["home_id"].astype(float), L["away_id"].astype(float)
+    known = lh.notna() & la.notna() & gh.notna() & ga.notna()
+    same = known & (lh == gh) & (la == ga)
+    swapped = known & (lh == ga) & (la == gh)
+    if swapped.any():
+        L.loc[swapped, "spread_line"] = -L.loc[swapped, "spread_line"]
+        for a, b in SWAP:
+            if a in L and b in L:
+                L.loc[swapped, [a, b]] = L.loc[swapped, [b, a]].to_numpy()
+        print(f"  {int(swapped.sum())} line(s) listed with home and away the other way round: turned to the frame's home team")
+    bad = known & ~same & ~swapped
+    if bad.any():
+        print(f"  {int(bad.sum())} line(s) whose teams don't match the game: not used")
+    return L[~bad]
+
+
 def apply(games: pd.DataFrame, lines: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     """Use ESPN's spread, total and prices for unplayed games that have them."""
     if lines is None or not len(lines):
         return games, 0
     g = games.copy()
+    lines = orient(g, lines)
     L = lines.set_index("game_id")
     up = ~g["played"] & g["game_id"].isin(L.index)
     n = 0
