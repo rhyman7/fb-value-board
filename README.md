@@ -69,9 +69,10 @@ needs 52.4% at -110. Since 2019, the seasons the settings were not tuned on, the
 spread picks are 52.1%.
 
 So the dashboard prices bets from a market-adjusted projection: the market line,
-moved toward the model by only as much as the model has earned. That weight is
-currently 30% on sides and 5% on totals (totals are capped there; see
-FEATURES.md). Market-adjusted spread bets with EV above 2% went 832-702-33
+moved toward the model by only as much as the model has earned. On sides that is
+15.6% for games priced at the current line (the Friday weight, provisional since Nov 19,
+2026; the game-day weight of 29% is only the fallback), 20.5% for early lines and 0 in
+Week 18 (the market alone); on totals it is 5% (capped there; see FEATURES.md). Market-adjusted spread bets with EV above 2% went 832-702-33
 (54.2%, +5.6% return, standard error 2.4%), but only 52.1% since 2019, so the
 gain comes mostly from seasons the settings were chosen on and is not proof.
 
@@ -109,8 +110,8 @@ and take small bets, so real results would land between the opening and closing
 records.
 
 Games four or more days away are marked on the board as early lines and priced
-with the weight the model has earned against opening spreads (21%, against 30%
-for closing lines): replaying that pricing on past openers flagged 940 bets that
+with the weight the model has earned against opening spreads (20.5%, against 29%
+for closing lines with game-day information and 15.6% with Friday information): replaying that pricing on past openers flagged 940 bets that
 went 495-425-20 (53.8%) and returned +2.7%, against the +3.5% the pricing claimed.
 
 **So the model's value is early in the week.** By kickoff the market has
@@ -228,7 +229,10 @@ and re-runs the full backtest on Tuesdays.
    Refitted each season on earlier seasons only. The margin model has no
    intercept, so a neutral-site game gives neither team a home edge.
 5. **Market blend.** `projection = line + w * (model - line)`, with `w` measured
-   on the previous eight seasons. The totals weight is capped at 5%.
+   on the previous eight seasons. Current-line games use the weight earned with Friday
+   information (`config.FRIDAY_WEIGHT`, `nflmodel/bettime.py`; 0.156 for 2026), early
+   lines the opener weight, and Week 18 spreads and moneylines the market alone
+   (`config.FINAL_WEEK_MARKET`). The totals weight is capped at 5%.
 6. **Wind** (`nflmodel/weather.py`). Upcoming outdoor games within a week get
    the Open-Meteo forecast for the kickoff hour; played games use the recorded
    wind. Every forecast is saved to `data/wind_log.csv`.
