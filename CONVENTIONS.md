@@ -1116,6 +1116,57 @@ boards in detail; this file is the rules.
   improvement" rule are itemised as their own rows (basis "Kept Nov 4-10 ..."; Dec 3, 2026, fix A5),
   and the group card says so.
 
+## Shadow columns (`shadow-log` branch, Dec 4, 2026; fix D1)
+
+Every provisional row in `data/whats_live.json` gets a **shadow column**: the board's numbers rebuilt
+with that row switched, logged next to the live numbers, so its recheck can score it with and without
+on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/fix-decisions.md`).
+- **What:** for each row, the board with its `flip` applied (**off** for a live row, **on** for a row
+  with `"status": "waiting"`), plus `all_off` (every live row's flip at once; waiting rows stay off).
+  Rows with `flip.skip` get no column; `needs: ["pff"]` rows are skipped without the PFF data. Numbers
+  logged, only for games not yet kicked off (a game's last row is its pre-kickoff number): game raw
+  model margin and total, blend weight, board margin and total, win chances, the market line (live
+  only) and kickoff; every projected player stat and the anytime-TD chance; the model's chance over
+  (`p_over`) and mean (`mu`) at each line in this week's Props section, repriced from the rebuilt
+  board (the model at today's projection, not the frozen chance logged when the line appeared); the
+  Parlays legs' `pm` and `w`.
+- **A truer off than the flip:** a row's `shadow.off` (edits and/or a file copied from the shadow-log
+  branch, `copy_boards` to scope a copy) replaces its flip for the shadow and for `all_off`. Only
+  `role-change-spread` has one: its flip empties `rolechange.APPLIED`, which only steers refits, so
+  the board's numbers don't move (shadow test run Dec 4, 2026: 0 numbers changed). Its shadow off is
+  the board's NFL prop file with the six role-change fits refitted without the term (decision 0.2),
+  and for college the two terms set to 0 (approximate). A copied file stamped `based_on` the board's
+  file fails its column once the board's file is refitted: rerun the params.
+- **Pieces fitted through 2026:** a row's `shadow.variants` adds versions fitted without 2026, so the
+  recheck can score a version that never saw it. Only `role-change-spread` needs one: the NFL prop
+  widths (and its term) are fitted on 2019-2026, so `@2025-on` / `@2025-off` swap in the same refit
+  on 2019-2025 with and without the term (`params/` on the shadow-log branch, made by
+  `experiments/shadow_params_2025.py`, the Action's `params` input; rerun it when
+  `data/prop_params.json` is refitted). Checked Dec 4, 2026: every other
+  provisional fit stops at 2025 or earlier (QB underdogs 2017-25, side-total correlation 2015-25, QB
+  links 2013-18, QB rush shift 2017-25, passing-TD map 2024, WOPR 2014-25, college role change
+  2017-24; win chance C and the Friday weight are walk-forward). A new provisional row fitted on the
+  current season needs a variant in the same pull request.
+- **Where:** `scripts/shadow_columns.py` (reuses the reach check's flips and offline builds: no Odds
+  API call, no credits), run by the **Shadow columns** Action (`shadow-columns.yml`) daily at 13:31 UTC
+  (after the morning board, college and props builds) and Saturdays at 17:31 and 21:31 UTC, in 4
+  shards per board. It commits only to the **`shadow-log` branch**: `<league>/<season>_w<WW>.csv.gz`
+  (long format `built, col, kind, key, qty, value`; live in full, every other column only where it
+  differs), `runs.csv` (one line per run and board, including how well the shadow's live build
+  matched the published board), `runs_columns.csv` (each column's result per run) and `params/`.
+  Separate from the board builds: it never writes `docs/` or `main`, and a red run never stops a board.
+  Each shard rebuilds its own baseline; the merge re-bases every shard's columns on shard 1's live
+  numbers. It is not run after each hourly market refresh (a full pass is about 40 rebuilds); the raw model
+  number and the weight are logged so a recheck can re-blend at any line, including the close.
+- **Reading it:** `scripts/shadow_read.py` (`git worktree add ../shadow-log shadow-log`): live vs one
+  column per game, player, prop or leg, with snapshot rules `last` (last build before kickoff),
+  `friday` (bet-time) and `hours:N`. It does not join results; the recheck does.
+- A new provisional row gets a column automatically once its flip works (`whats_live_reach.py
+  --static`). Moving a row to `"status": "waiting"` (fix D3, D4) flips its column from off to on.
+- Coverage starts when the Action first runs (Dec 4-5, 2026): NFL weeks 14-18, college championship
+  week and bowls. Games before that are scored the old way (backtests, the forecast log); the
+  January recheck documents say which window each row uses (fix D2).
+
 ## One site: the shared bar and the dark look (Nov 26, 2026)
 
 - +EDGE is one site with one bar and one look (plan: Project doc
