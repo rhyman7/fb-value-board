@@ -122,6 +122,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     e = frame["early_line"] & frame.spread_line.notna()
     frame.loc[e, "w_margin"] = w_early
     frame.loc[e, "proj_margin"] = frame.loc[e, "spread_line"] + w_early * (frame.loc[e, "model_margin"] - frame.loc[e, "spread_line"])
+    frame.loc[frame["early_line"], ["stack_base", "stack_c_line"]] = np.nan   # early lines keep the opener weight
 
     say("Building game pages ...")
     stats = board.season_stats(games, tg, season, refresh=refresh)
@@ -135,6 +136,17 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
         print(f"  alternate ladders skipped ({exc})")
         alt_quotes = {}
     slate = board.build_slate(cur, dist, engine, builder, records, abbr, names, quotes=quotes, haircut=h_factor, hdist=hdist)
+    # The player projections take the game's margin and total from the frame. Give them the numbers
+    # the board shows: Pinnacle's line where it quotes the game, with the stacked margin at that line
+    # (Dec 3, 2026: before this, players used the consensus-line number and could disagree with the
+    # game card on the side, as in Texas Tech-Utah).
+    try:
+        from nflmodel.slate import with_market as anchor_to_market
+        idx = frame.index[(frame.season == season) & ~frame.played]
+        anchored = anchor_to_market(frame.loc[idx], quotes["latest"])
+        frame.loc[idx, ["proj_margin", "proj_total"]] = anchored[["proj_margin", "proj_total"]].to_numpy()
+    except Exception as exc:  # noqa: BLE001
+        print(f"  players keep the consensus-line margin ({exc})")
     upcoming = frame[~frame.played & frame.spread_line.notna() & (frame.season == season)]
     order_now = int(upcoming.order.min()) if len(upcoming) else int(frame.order.max()) + 1
     r = engine.ratings_at(order_now)

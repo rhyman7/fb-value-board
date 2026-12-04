@@ -122,7 +122,8 @@ def walk_forward(df: pd.DataFrame, alpha: float = ALPHA_MARGIN, alpha_total: flo
     for col in MF + TF:              # a feature the frame lacks (an extra input not loaded) = no information
         if col not in df:
             df[col] = 0.0
-    for col in ("model_margin", "model_total", "proj_margin", "proj_total", "w_margin", "w_total"):
+    for col in ("model_margin", "model_total", "proj_margin", "proj_total", "w_margin", "w_total",
+                "stack_base", "stack_c_line"):
         df[col] = np.nan
     info = {}
     for s in sorted(x for x in df.season.unique() if x >= FIRST_OOS):
@@ -145,6 +146,14 @@ def walk_forward(df: pd.DataFrame, alpha: float = ALPHA_MARGIN, alpha_total: flo
             stack = market_residual(df[(df.season < s) & df.played & df["spread_line"].notna()], MF, s)
             if stack is not None and hl.any():
                 df.loc[hl, "proj_margin"] = df.loc[hl, "spread_line"] + stack.predict(df.loc[hl, MF + ["spread_line"]].to_numpy(float))
+            if stack is not None:
+                # The stack has no intercept and no centring, so its prediction is exactly linear:
+                # residual = stack_base + stack_c_line x line. Kept so a game re-anchored to another
+                # book's line (slate.with_market, Pinnacle) gets the stacked margin at that line too,
+                # instead of the single blend weight (Dec 3, 2026 fix).
+                c = stack.beta / stack.sd
+                df.loc[test, "stack_base"] = df.loc[test, MF].to_numpy(float) @ c[:-1]
+                df.loc[test, "stack_c_line"] = float(c[-1])
         ht = test & df["total_line"].notna()
         df.loc[ht, "proj_total"] = df.loc[ht, "total_line"] + wt * (df.loc[ht, "model_total"] - df.loc[ht, "total_line"])
         info[int(s)] = {"margin_coefs": m.raw_coefs(MF), "total_coefs": t.raw_coefs(TF),

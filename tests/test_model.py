@@ -681,3 +681,19 @@ def test_offensive_line_names_are_matched_across_files(tmp_path, monkeypatch):
     assert got.loc[("AAA", "G2"), "miss_ol"] == 0 and got.loc[("AAA", "G3"), "miss_ol"] == 0     # the Jr. is on the roster
     assert {r["name"]: r["player_id"] for r in core}["Paris Johnson"] == "00-0000004" and not any(r["out"] for r in core)
     assert got.loc[("AAA", "G2"), "miss_db"] == 1        # other groups keep the exact match (untested there)
+
+
+def test_college_stack_survives_the_pinnacle_anchor():
+    """Dec 3, 2026: slate.with_market re-anchors a game to Pinnacle's line. A college game with the
+    market-residual (stacked) margin keeps it at the new line; others keep the blend weight."""
+    import pandas as pd
+    from nflmodel import slate
+    up = pd.DataFrame({"game_id": ["s", "b"], "spread_line": [2.5, 3.0], "total_line": [61.5, 50.0],
+                       "model_margin": [-2.49, 6.0], "model_total": [59.0, 52.0], "w_margin": [0.303, 0.303],
+                       "w_total": [0.05, 0.05], "stack_base": [-1.0, float("nan")], "stack_c_line": [-0.2, float("nan")]})
+    q = {"s": {"pinnacle": {"spread_line": 3.0, "home_spread_odds": -110, "away_spread_odds": -110,
+                            "total_line": 61.5, "over_odds": -110, "under_odds": -110}}}
+    out = slate.with_market(up, q).set_index("game_id")
+    assert abs(out.loc["s", "proj_margin"] - (3.0 - 1.0 - 0.2 * 3.0)) < 1e-9          # stacked, at Pinnacle's 3.0
+    assert abs(out.loc["b", "proj_margin"] - (3.0 + 0.303 * 3.0)) < 1e-9              # no stack: the blend
+    assert abs(out.loc["s", "proj_total"] - (61.5 + 0.05 * (59.0 - 61.5))) < 1e-9      # totals unchanged

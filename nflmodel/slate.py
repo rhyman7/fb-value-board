@@ -114,6 +114,13 @@ def with_market(up: pd.DataFrame, quotes: dict) -> pd.DataFrame:
     for what, line in (("margin", "spread_line"), ("total", "total_line")):
         ok = up[line].notna() & up[f"w_{what}"].notna()
         up.loc[ok, f"proj_{what}"] = up.loc[ok, line] + up.loc[ok, f"w_{what}"] * (up.loc[ok, f"model_{what}"] - up.loc[ok, line])
+    # College market-residual margin (cfbmodel config.STACK_MARGIN): the stacked fit at the anchor's
+    # line, not the single weight. Until Dec 3, 2026 this function re-blended every Pinnacle-anchored
+    # college game with the weight, undoing the stack there. The NFL frame has no stack columns.
+    if "stack_base" in up and "stack_c_line" in up:
+        st = up["spread_line"].notna() & up["stack_base"].notna() & up["stack_c_line"].notna()
+        up.loc[st, "proj_margin"] = (up.loc[st, "spread_line"] + up.loc[st, "stack_base"]
+                                     + up.loc[st, "stack_c_line"] * up.loc[st, "spread_line"])
     return up
 
 
