@@ -1,0 +1,973 @@
+{
+ "plan": "claude/plan-nfl-live-chain-expected-shares-test-2026-12-03.md",
+ "tuning": [
+  2019,
+  2020,
+  2021
+ ],
+ "holdout": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "pff_route_inputs": true,
+ "pieces": {
+  "WR receiving": {
+   "versions": {
+    "A1": {
+     "tuning": {
+      "T1_sq_miss_yards_2019_21": {
+       "n": 6088,
+       "diff": -2.363042140280512,
+       "se": 2.7744060764535434,
+       "rmse_current": 32.50071426084301,
+       "rmse_a": 32.46434021083262,
+       "bias_current": 1.6778960482162757,
+       "bias_a": 1.1598916163700896,
+       "avg_miss_current": 24.536327944955424,
+       "avg_miss_a": 24.566978360019117
+      },
+      "T2_sq_miss_volume_2019_21": {
+       "n": 5711,
+       "diff": -0.001295009157779932,
+       "se": 0.014646633652593721,
+       "rmse_current": 2.1587812236273174,
+       "rmse_a": 2.1584812629087327,
+       "bias_current": 0.1098713793920458,
+       "bias_a": 0.051039691673157896,
+       "avg_miss_current": 1.6704377401475357,
+       "avg_miss_a": 1.6751949787904648
+      },
+      "T3_lines_2023_24_yards": {
+       "props": 3378,
+       "games": 544,
+       "diff": -0.0006939563774867976,
+       "se": 0.0004950848554871372,
+       "brier_current": 0.2564679660317204,
+       "brier_a": 0.25577400965423364,
+       "brier_books": 0.24977725178813887,
+       "over_rate": 0.4843102427471877,
+       "says_current": 0.44739143999048264,
+       "says_a": 0.4581719538077308,
+       "books_say": 0.5008497466180919,
+       "rows_by_season": {
+        "2023": 1623,
+        "2024": 1755
+       }
+      },
+      "T4_lines_2023_24_volume": {
+       "props": 1921,
+       "games": 476,
+       "diff": -0.000986405481691185,
+       "se": 0.0006268774596089447,
+       "brier_current": 0.2521441764688405,
+       "brier_a": 0.2511577709871493,
+       "brier_books": 0.24577352173666217,
+       "over_rate": 0.4836022904737116,
+       "says_current": 0.4442512639172506,
+       "says_a": 0.4598142614058875,
+       "books_say": 0.49714864803541775,
+       "rows_by_season": {
+        "2023": 863,
+        "2024": 1058
+       }
+      }
+     },
+     "tuning_better": {
+      "T1_sq_miss_yards_2019_21": true,
+      "T2_sq_miss_volume_2019_21": true,
+      "T3_lines_2023_24_yards": true,
+      "T4_lines_2023_24_volume": true
+     },
+     "to_holdout": true,
+     "holdout": {
+      "1_sq_miss_yards_2022_25": {
+       "n": 8370,
+       "diff": -3.0415738834488937,
+       "se": 1.339065191046434,
+       "rmse_current": 30.917753540713097,
+       "rmse_a": 30.868526205843203,
+       "bias_current": 1.0616084247007151,
+       "bias_a": 0.3487676442333869,
+       "avg_miss_current": 23.172460678758476,
+       "avg_miss_a": 23.254084151063825
+      },
+      "2_sq_miss_volume_2022_25": {
+       "n": 7805,
+       "diff": -0.0029746036033548224,
+       "se": 0.0074364175140027204,
+       "rmse_current": 2.059205945315965,
+       "rmse_a": 2.058483549028571,
+       "bias_current": 0.08026860738719678,
+       "bias_a": 0.0035263395745156584,
+       "avg_miss_current": 1.5798412407182296,
+       "avg_miss_a": 1.5878796087392781
+      },
+      "3_lines_2025_yards": {
+       "props": 1728,
+       "games": 257,
+       "diff": 0.00032215225387461255,
+       "se": 0.0007447880773460188,
+       "brier_current": 0.2543071516230086,
+       "brier_a": 0.25462930387688326,
+       "brier_books": 0.25008955429679025,
+       "over_rate": 0.4670138888888889,
+       "says_current": 0.44437601653201997,
+       "says_a": 0.4553312828897202,
+       "books_say": 0.5000268527416155,
+       "rows_by_season": {
+        "2025": 1728
+       }
+      },
+      "4_lines_2025_volume": {
+       "props": 1079,
+       "games": 246,
+       "diff": 0.0018585530583274566,
+       "se": 0.0009590362864826573,
+       "brier_current": 0.2473639079379043,
+       "brier_a": 0.24922246099623177,
+       "brier_books": 0.24531614979406777,
+       "over_rate": 0.4541241890639481,
+       "says_current": 0.4301945868505813,
+       "says_a": 0.44765278012458254,
+       "books_say": 0.4922197763555106,
+       "rows_by_season": {
+        "2025": 1079
+       }
+      },
+      "5_floor_rungs_2023_25": {
+       "props": 7306,
+       "games": 653,
+       "diff": -0.0010095813648069382,
+       "se": 0.00036545316123111745,
+       "brier_current": 0.19367618536912015,
+       "brier_a": 0.19266660400431326,
+       "brier_books": 0.1889889084109792,
+       "over_rate": 0.7376129208869422,
+       "says_current": 0.7014131481692871,
+       "says_a": 0.711194786797537,
+       "books_say": 0.8038112930444843,
+       "rows_by_season": {
+        "2023": 1035,
+        "2024": 2435,
+        "2025": 3836
+       }
+      }
+     },
+     "holdout_better_by_1se": {
+      "1_sq_miss_yards_2022_25": true,
+      "2_sq_miss_volume_2022_25": false,
+      "3_lines_2025_yards": false,
+      "4_lines_2025_volume": false,
+      "5_floor_rungs_2023_25": true
+     },
+     "measures_better": 2,
+     "passes": false,
+     "reported_live_2026": {
+      "yards": {
+       "props": 354,
+       "diff": -0.0019512655093570103,
+       "se": 0.0009298895469099787,
+       "brier_board_logged": 0.25966607051384183,
+       "brier_current_chain": 0.26522409771694827,
+       "brier_candidate": 0.2632728322075913,
+       "brier_books": 0.2504813326570622,
+       "over_rate": 0.4971751412429379,
+       "board_logged_proj": 41.79209039548022,
+       "current_chain_proj": 41.483448588964144,
+       "candidate_proj": 42.31537754393732
+      },
+      "volume": {
+       "props": 353,
+       "diff": -0.0005977048385317262,
+       "se": 0.0014839414311512554,
+       "brier_board_logged": 0.2543210818838527,
+       "brier_current_chain": 0.2540152527586704,
+       "brier_candidate": 0.25341754792013865,
+       "brier_books": 0.24182018150339946,
+       "over_rate": 0.4730878186968839,
+       "board_logged_proj": 3.237393767705383,
+       "current_chain_proj": 3.246179797326893,
+       "candidate_proj": 3.327567902084934
+      }
+     }
+    },
+    "A2": {
+     "tuning": {
+      "T1_sq_miss_yards_2019_21": {
+       "n": 6186,
+       "diff": -1.0376433472566744,
+       "se": 4.360855404754754,
+       "rmse_current": 32.32718467065607,
+       "rmse_a": 32.311131601716525,
+       "bias_current": 1.7204034299978872,
+       "bias_a": 0.7133369234134314,
+       "avg_miss_current": 24.34879119292406,
+       "avg_miss_a": 24.443178681366707
+      },
+      "T2_sq_miss_volume_2019_21": {
+       "n": 5820,
+       "diff": -0.00520916600756549,
+       "se": 0.017965157249068803,
+       "rmse_current": 2.1483698093044423,
+       "rmse_a": 2.1471571138422174,
+       "bias_current": 0.1117981341675444,
+       "bias_a": 0.033213915038701955,
+       "avg_miss_current": 1.6576831178618883,
+       "avg_miss_a": 1.665430953588028
+      },
+      "T3_lines_2023_24_yards": {
+       "props": 3378,
+       "games": 544,
+       "diff": -0.0007816186382241441,
+       "se": 0.0009533627965249068,
+       "brier_current": 0.25674278907953374,
+       "brier_a": 0.2559611704413096,
+       "brier_books": 0.2497805313860091,
+       "over_rate": 0.4846062759029011,
+       "says_current": 0.4472719297214586,
+       "says_a": 0.4647381517337699,
+       "books_say": 0.5008464298592172,
+       "rows_by_season": {
+        "2023": 1623,
+        "2024": 1755
+       }
+      },
+      "T4_lines_2023_24_volume": {
+       "props": 1921,
+       "games": 476,
+       "diff": -0.001561993442741179,
+       "se": 0.0010115617548000881,
+       "brier_current": 0.2521441764688405,
+       "brier_a": 0.25058218302609936,
+       "brier_books": 0.24577352173666217,
+       "over_rate": 0.4836022904737116,
+       "says_current": 0.4442512639172506,
+       "says_a": 0.4611999993908457,
+       "books_say": 0.49714864803541775,
+       "rows_by_season": {
+        "2023": 863,
+        "2024": 1058
+       }
+      }
+     },
+     "tuning_better": {
+      "T1_sq_miss_yards_2019_21": true,
+      "T2_sq_miss_volume_2019_21": true,
+      "T3_lines_2023_24_yards": true,
+      "T4_lines_2023_24_volume": true
+     },
+     "to_holdout": true,
+     "holdout": {
+      "1_sq_miss_yards_2022_25": {
+       "n": 8593,
+       "diff": -0.2299731173328585,
+       "se": 2.8586467095973878,
+       "rmse_current": 30.606009266434135,
+       "rmse_a": 30.602252042941537,
+       "bias_current": 1.0066454127526074,
+       "bias_a": -0.36054087065194373,
+       "avg_miss_current": 22.829560713628016,
+       "avg_miss_a": 23.070934101511238
+      },
+      "2_sq_miss_volume_2022_25": {
+       "n": 7998,
+       "diff": 0.009208742469611538,
+       "se": 0.012209585146305792,
+       "rmse_current": 2.046249873835678,
+       "rmse_a": 2.048498789026281,
+       "bias_current": 0.08441478481955449,
+       "bias_a": -0.025009311609908973,
+       "avg_miss_current": 1.5672368025107868,
+       "avg_miss_a": 1.5835623552034928
+      },
+      "3_lines_2025_yards": {
+       "props": 1726,
+       "games": 257,
+       "diff": 0.0009762834827477979,
+       "se": 0.0015832446766100416,
+       "brier_current": 0.2536940009877432,
+       "brier_a": 0.254670284470491,
+       "brier_books": 0.25008965806770195,
+       "over_rate": 0.466396292004635,
+       "says_current": 0.44475779695083845,
+       "says_a": 0.4633451172783727,
+       "books_say": 0.500026883857191,
+       "rows_by_season": {
+        "2025": 1726
+       }
+      },
+      "4_lines_2025_volume": {
+       "props": 1077,
+       "games": 246,
+       "diff": 0.0013170509998872862,
+       "se": 0.0015879466427910027,
+       "brier_current": 0.24772846294942746,
+       "brier_a": 0.24904551394931473,
+       "brier_books": 0.24532682996043395,
+       "over_rate": 0.45496750232126276,
+       "says_current": 0.43059959753160826,
+       "says_a": 0.4531871565408806,
+       "books_say": 0.49225112570680263,
+       "rows_by_season": {
+        "2025": 1077
+       }
+      },
+      "5_floor_rungs_2023_25": {
+       "props": 7303,
+       "games": 653,
+       "diff": -0.0017510779674246755,
+       "se": 0.0008353627093260238,
+       "brier_current": 0.19356118446440157,
+       "brier_a": 0.1918101064969769,
+       "brier_books": 0.18904807870852497,
+       "over_rate": 0.7375051348760783,
+       "says_current": 0.7015718898003088,
+       "says_a": 0.7164677363554298,
+       "books_say": 0.8038131033170466,
+       "rows_by_season": {
+        "2023": 1035,
+        "2024": 2435,
+        "2025": 3833
+       }
+      }
+     },
+     "holdout_better_by_1se": {
+      "1_sq_miss_yards_2022_25": false,
+      "2_sq_miss_volume_2022_25": false,
+      "3_lines_2025_yards": false,
+      "4_lines_2025_volume": false,
+      "5_floor_rungs_2023_25": true
+     },
+     "measures_better": 1,
+     "passes": false,
+     "reported_live_2026": {
+      "yards": {
+       "props": 354,
+       "diff": -0.0009535553409675303,
+       "se": 0.0025458069760705216,
+       "brier_board_logged": 0.25966607051384183,
+       "brier_current_chain": 0.26522409771694827,
+       "brier_candidate": 0.26427054237598074,
+       "brier_books": 0.2504813326570622,
+       "over_rate": 0.4971751412429379,
+       "board_logged_proj": 41.79209039548022,
+       "current_chain_proj": 41.483448588964144,
+       "candidate_proj": 43.52243897103638
+      },
+      "volume": {
+       "props": 353,
+       "diff": 0.001939946412022579,
+       "se": 0.0025885401714666506,
+       "brier_board_logged": 0.2543210818838527,
+       "brier_current_chain": 0.2540152527586704,
+       "brier_candidate": 0.255955199170693,
+       "brier_books": 0.24182018150339946,
+       "over_rate": 0.4730878186968839,
+       "board_logged_proj": 3.237393767705383,
+       "current_chain_proj": 3.246179797326893,
+       "candidate_proj": 3.362781641560692
+      }
+     }
+    }
+   },
+   "kept": null
+  },
+  "RB receiving": {
+   "versions": {
+    "A1": {
+     "tuning": {
+      "T1_sq_miss_yards_2019_21": {
+       "n": 2595,
+       "diff": -1.3098270855642566,
+       "se": 1.592267403560706,
+       "rmse_current": 19.62269039692018,
+       "rmse_a": 19.589286646731658,
+       "bias_current": -0.2944257931050182,
+       "bias_a": -0.8942242749171683,
+       "avg_miss_current": 14.623406637981075,
+       "avg_miss_a": 14.735675788991262
+      },
+      "T2_sq_miss_volume_2019_21": {
+       "n": 2925,
+       "diff": 0.007741440209877347,
+       "se": 0.01554105550288975,
+       "rmse_current": 1.8805126497734335,
+       "rmse_a": 1.8825698569157474,
+       "bias_current": 0.09263748292748689,
+       "bias_a": 0.03371936887750783,
+       "avg_miss_current": 1.4311114740354465,
+       "avg_miss_a": 1.4451597262612028
+      },
+      "T3_lines_2023_24_yards": {
+       "props": 1147,
+       "games": 475,
+       "diff": -0.0010767944301473401,
+       "se": 0.0007149961264990856,
+       "brier_current": 0.25521410989863785,
+       "brier_a": 0.25413731546849055,
+       "brier_books": 0.25041556156596895,
+       "over_rate": 0.4864864864864865,
+       "says_current": 0.43412482971451594,
+       "says_a": 0.4466719117261649,
+       "books_say": 0.5004463935210436,
+       "rows_by_season": {
+        "2023": 528,
+        "2024": 619
+       }
+      },
+      "T4_lines_2023_24_volume": {
+       "props": 733,
+       "games": 395,
+       "diff": -0.0025329097643200546,
+       "se": 0.0009956030951976931,
+       "brier_current": 0.2561137392978421,
+       "brier_a": 0.25358082953352207,
+       "brier_books": 0.24800825082745967,
+       "over_rate": 0.4747612551159618,
+       "says_current": 0.41159650463335473,
+       "says_a": 0.4273954681330972,
+       "books_say": 0.48760284553650474,
+       "rows_by_season": {
+        "2023": 319,
+        "2024": 414
+       }
+      }
+     },
+     "tuning_better": {
+      "T1_sq_miss_yards_2019_21": true,
+      "T2_sq_miss_volume_2019_21": false,
+      "T3_lines_2023_24_yards": true,
+      "T4_lines_2023_24_volume": true
+     },
+     "to_holdout": false,
+     "passes": false,
+     "reported_live_2026": {
+      "yards": {
+       "props": 171,
+       "diff": 0.0001489184645050328,
+       "se": 0.0017910150479659318,
+       "brier_board_logged": 0.25566701265497077,
+       "brier_current_chain": 0.249095091290036,
+       "brier_candidate": 0.24924400975454108,
+       "brier_books": 0.250361061525731,
+       "over_rate": 0.49707602339181284,
+       "board_logged_proj": 16.605263157894736,
+       "current_chain_proj": 17.228472363382824,
+       "candidate_proj": 17.96632365153868
+      },
+      "volume": {
+       "props": 167,
+       "diff": -0.0010481604782617009,
+       "se": 0.002297505790254263,
+       "brier_board_logged": 0.26388537996526945,
+       "brier_current_chain": 0.2604943106439371,
+       "brier_candidate": 0.25944615016567535,
+       "brier_books": 0.25988076000299404,
+       "over_rate": 0.49700598802395207,
+       "board_logged_proj": 2.2508982035928145,
+       "current_chain_proj": 2.2427815875400605,
+       "candidate_proj": 2.3242557975296387
+      }
+     }
+    },
+    "A2": {
+     "tuning": {
+      "T1_sq_miss_yards_2019_21": {
+       "n": 2670,
+       "diff": -0.599615713567501,
+       "se": 2.158079770408893,
+       "rmse_current": 19.38717887957934,
+       "rmse_a": 19.371708473834715,
+       "bias_current": -0.34888291691483975,
+       "bias_a": -0.9401130792352667,
+       "avg_miss_current": 14.424160620691362,
+       "avg_miss_a": 14.58550425332259
+      },
+      "T2_sq_miss_volume_2019_21": {
+       "n": 2993,
+       "diff": 0.03268914650349064,
+       "se": 0.02007438302246114,
+       "rmse_current": 1.8659607127690772,
+       "rmse_a": 1.8746995834269482,
+       "bias_current": 0.0904838154050669,
+       "bias_a": 0.036482927178755745,
+       "avg_miss_current": 1.417844922481018,
+       "avg_miss_a": 1.4341487475729324
+      },
+      "T3_lines_2023_24_yards": {
+       "props": 1139,
+       "games": 475,
+       "diff": -0.0025793151132707374,
+       "se": 0.0013884452594320525,
+       "brier_current": 0.25555641720233024,
+       "brier_a": 0.2529771020890595,
+       "brier_books": 0.2503945152180859,
+       "over_rate": 0.4872695346795435,
+       "says_current": 0.43394893635929493,
+       "says_a": 0.44651505790477397,
+       "books_say": 0.5004225749629149,
+       "rows_by_season": {
+        "2023": 524,
+        "2024": 615
+       }
+      },
+      "T4_lines_2023_24_volume": {
+       "props": 731,
+       "games": 395,
+       "diff": -0.0006457080594942741,
+       "se": 0.0017922462502327349,
+       "brier_current": 0.2558827615751109,
+       "brier_a": 0.25523705351561665,
+       "brier_books": 0.24812361882306033,
+       "over_rate": 0.47332421340629277,
+       "says_current": 0.41155249861441545,
+       "says_a": 0.43375394730377376,
+       "books_say": 0.4874251822919088,
+       "rows_by_season": {
+        "2023": 317,
+        "2024": 414
+       }
+      }
+     },
+     "tuning_better": {
+      "T1_sq_miss_yards_2019_21": true,
+      "T2_sq_miss_volume_2019_21": false,
+      "T3_lines_2023_24_yards": true,
+      "T4_lines_2023_24_volume": true
+     },
+     "to_holdout": false,
+     "passes": false,
+     "reported_live_2026": {
+      "yards": {
+       "props": 171,
+       "diff": -0.0034397728905446387,
+       "se": 0.003096861219447982,
+       "brier_board_logged": 0.25566701265497077,
+       "brier_current_chain": 0.249095091290036,
+       "brier_candidate": 0.24565531839949137,
+       "brier_books": 0.250361061525731,
+       "over_rate": 0.49707602339181284,
+       "board_logged_proj": 16.605263157894736,
+       "current_chain_proj": 17.228472363382824,
+       "candidate_proj": 18.169754858538713
+      },
+      "volume": {
+       "props": 167,
+       "diff": -0.005856820712075169,
+       "se": 0.003882784979035262,
+       "brier_board_logged": 0.26388537996526945,
+       "brier_current_chain": 0.2604943106439371,
+       "brier_candidate": 0.2546374899318619,
+       "brier_books": 0.25988076000299404,
+       "over_rate": 0.49700598802395207,
+       "board_logged_proj": 2.2508982035928145,
+       "current_chain_proj": 2.2427815875400605,
+       "candidate_proj": 2.370930699445272
+      }
+     }
+    }
+   },
+   "kept": null
+  },
+  "RB rushing": {
+   "versions": {
+    "A1": {
+     "tuning": {
+      "T1_sq_miss_yards_2019_21": {
+       "n": 3418,
+       "diff": 8.77689120758176,
+       "se": 5.593391899943413,
+       "rmse_current": 31.60069244984436,
+       "rmse_a": 31.739260459519723,
+       "bias_current": 3.065942042719732,
+       "bias_a": 2.949571723122291,
+       "avg_miss_current": 23.235746057830223,
+       "avg_miss_a": 23.31672921022485
+      },
+      "T2_sq_miss_volume_2019_21": {
+       "n": 3144,
+       "diff": 0.0270444852845728,
+       "se": 0.1840100701483121,
+       "rmse_current": 5.4540444938382695,
+       "rmse_a": 5.456523236095684,
+       "bias_current": 0.5063210185807477,
+       "bias_a": 0.467373831128013,
+       "avg_miss_current": 4.165859117125875,
+       "avg_miss_a": 4.163084680555409
+      },
+      "T3_lines_2023_24_yards": {
+       "props": 1778,
+       "games": 522,
+       "diff": 0.0009556415836993122,
+       "se": 0.0008242881914830712,
+       "brier_current": 0.2633875132898874,
+       "brier_a": 0.2643431548735867,
+       "brier_books": 0.2501963813239893,
+       "over_rate": 0.48256467941507314,
+       "says_current": 0.425762289496581,
+       "says_a": 0.43379625112403586,
+       "books_say": 0.5006760097257029,
+       "rows_by_season": {
+        "2023": 856,
+        "2024": 922
+       }
+      },
+      "T4_lines_2023_24_volume": {
+       "props": 784,
+       "games": 364,
+       "diff": -0.002662365744261993,
+       "se": 0.001186375285738568,
+       "brier_current": 0.26092089114016004,
+       "brier_a": 0.2582585253958981,
+       "brier_books": 0.24694383269239473,
+       "over_rate": 0.475765306122449,
+       "says_current": 0.41329932430008515,
+       "says_a": 0.42685180465154654,
+       "books_say": 0.4999011656064084,
+       "rows_by_season": {
+        "2023": 331,
+        "2024": 453
+       }
+      }
+     },
+     "tuning_better": {
+      "T1_sq_miss_yards_2019_21": false,
+      "T2_sq_miss_volume_2019_21": false,
+      "T3_lines_2023_24_yards": false,
+      "T4_lines_2023_24_volume": true
+     },
+     "to_holdout": false,
+     "passes": false,
+     "reported_live_2026": {
+      "yards": {
+       "props": 226,
+       "diff": -0.0020198059610721515,
+       "se": 0.002158902007653256,
+       "brier_board_logged": 0.2706617305106195,
+       "brier_current_chain": 0.2698523515119481,
+       "brier_candidate": 0.267832545550876,
+       "brier_books": 0.25033600404203543,
+       "over_rate": 0.5,
+       "board_logged_proj": 45.84911504424779,
+       "current_chain_proj": 46.588877172816915,
+       "candidate_proj": 47.52468900953744
+      },
+      "volume": {
+       "props": 174,
+       "diff": 0.0005124664974196207,
+       "se": 0.0021681093828450223,
+       "brier_board_logged": 0.26718600197356324,
+       "brier_current_chain": 0.25511656899339696,
+       "brier_candidate": 0.2556290354908166,
+       "brier_books": 0.24571592005862072,
+       "over_rate": 0.45977011494252873,
+       "board_logged_proj": 12.485057471264366,
+       "current_chain_proj": 12.367646499890308,
+       "candidate_proj": 12.560833847364727
+      }
+     }
+    },
+    "A2": {
+     "tuning": {
+      "T1_sq_miss_yards_2019_21": {
+       "n": 3564,
+       "diff": 11.056912058929907,
+       "se": 7.923987181182987,
+       "rmse_current": 31.20199916150979,
+       "rmse_a": 31.378681676160127,
+       "bias_current": 3.147090009888187,
+       "bias_a": 1.812733697620298,
+       "avg_miss_current": 22.829677784026835,
+       "avg_miss_a": 23.194607394838307
+      },
+      "T2_sq_miss_volume_2019_21": {
+       "n": 3294,
+       "diff": -0.21363938916143374,
+       "se": 0.24094048873725524,
+       "rmse_current": 5.380265849458313,
+       "rmse_a": 5.360375100838182,
+       "bias_current": 0.5090284865200805,
+       "bias_a": 0.16176960679193444,
+       "avg_miss_current": 4.086880244082334,
+       "avg_miss_a": 4.121354231739466
+      },
+      "T3_lines_2023_24_yards": {
+       "props": 1779,
+       "games": 522,
+       "diff": -0.0017021370712014185,
+       "se": 0.002051881770913583,
+       "brier_current": 0.26328782323147804,
+       "brier_a": 0.2615856861602766,
+       "brier_books": 0.25019627093538677,
+       "over_rate": 0.4822934232715008,
+       "says_current": 0.4256878440732361,
+       "says_a": 0.45222435773798664,
+       "books_say": 0.5006756297314783,
+       "rows_by_season": {
+        "2023": 856,
+        "2024": 923
+       }
+      },
+      "T4_lines_2023_24_volume": {
+       "props": 785,
+       "games": 364,
+       "diff": -0.004328348547529617,
+       "se": 0.003177822296724094,
+       "brier_current": 0.26064374276232066,
+       "brier_a": 0.256315394214791,
+       "brier_books": 0.2469477258991561,
+       "over_rate": 0.4751592356687898,
+       "says_current": 0.41303808851823326,
+       "says_a": 0.44878004409289124,
+       "books_say": 0.4999012915100945,
+       "rows_by_season": {
+        "2023": 331,
+        "2024": 454
+       }
+      }
+     },
+     "tuning_better": {
+      "T1_sq_miss_yards_2019_21": false,
+      "T2_sq_miss_volume_2019_21": true,
+      "T3_lines_2023_24_yards": true,
+      "T4_lines_2023_24_volume": true
+     },
+     "to_holdout": false,
+     "passes": false,
+     "reported_live_2026": {
+      "yards": {
+       "props": 226,
+       "diff": -0.003499372745177499,
+       "se": 0.0046294900753204955,
+       "brier_board_logged": 0.2706617305106195,
+       "brier_current_chain": 0.2698523515119481,
+       "brier_candidate": 0.2663529787667706,
+       "brier_books": 0.25033600404203543,
+       "over_rate": 0.5,
+       "board_logged_proj": 45.84911504424779,
+       "current_chain_proj": 46.588877172816915,
+       "candidate_proj": 48.17054729826083
+      },
+      "volume": {
+       "props": 174,
+       "diff": 0.0013105955710289677,
+       "se": 0.006303652940587054,
+       "brier_board_logged": 0.26718600197356324,
+       "brier_current_chain": 0.25511656899339696,
+       "brier_candidate": 0.256427164564426,
+       "brier_books": 0.24571592005862072,
+       "over_rate": 0.45977011494252873,
+       "board_logged_proj": 12.485057471264366,
+       "current_chain_proj": 12.367646499890308,
+       "candidate_proj": 13.125937407818666
+      }
+     }
+    }
+   },
+   "kept": null
+  },
+  "TE receiving": {
+   "versions": {
+    "A1": {
+     "tuning": {
+      "T1_sq_miss_yards_2019_21": {
+       "n": 2669,
+       "diff": 0.11452650045115481,
+       "se": 3.256816594288137,
+       "rmse_current": 24.133608498160417,
+       "rmse_a": 24.135981141087505,
+       "bias_current": 1.6867608298468777,
+       "bias_a": 0.4797302541797221,
+       "avg_miss_current": 17.88971308207401,
+       "avg_miss_a": 18.07473294193784
+      },
+      "T2_sq_miss_volume_2019_21": {
+       "n": 2617,
+       "diff": -0.00968453471660359,
+       "se": 0.014291722688588209,
+       "rmse_current": 1.8663649990167366,
+       "rmse_a": 1.8637687020760216,
+       "bias_current": 0.16347045282531492,
+       "bias_a": 0.05927333161819048,
+       "avg_miss_current": 1.423779925376755,
+       "avg_miss_a": 1.4364573952958044
+      },
+      "T3_lines_2023_24_yards": {
+       "props": 1286,
+       "games": 500,
+       "diff": -0.0028130465953681147,
+       "se": 0.0011649168098444497,
+       "brier_current": 0.2594602444629254,
+       "brier_a": 0.2566471978675573,
+       "brier_books": 0.24998639369652756,
+       "over_rate": 0.5178849144634525,
+       "says_current": 0.4279779771091864,
+       "says_a": 0.4578882993221642,
+       "books_say": 0.5001498490970112,
+       "rows_by_season": {
+        "2023": 612,
+        "2024": 674
+       }
+      },
+      "T4_lines_2023_24_volume": {
+       "props": 734,
+       "games": 414,
+       "diff": -0.002615909847999005,
+       "se": 0.0016030994371069383,
+       "brier_current": 0.25620174754278047,
+       "brier_a": 0.2535858376947815,
+       "brier_books": 0.2461771721242151,
+       "over_rate": 0.5040871934604905,
+       "says_current": 0.4301632072508778,
+       "says_a": 0.46327174388944603,
+       "books_say": 0.4958854828116452,
+       "rows_by_season": {
+        "2023": 333,
+        "2024": 401
+       }
+      }
+     },
+     "tuning_better": {
+      "T1_sq_miss_yards_2019_21": false,
+      "T2_sq_miss_volume_2019_21": true,
+      "T3_lines_2023_24_yards": true,
+      "T4_lines_2023_24_volume": true
+     },
+     "to_holdout": false,
+     "passes": false,
+     "reported_live_2026": {
+      "yards": {
+       "props": 172,
+       "diff": 0.0011609114593118676,
+       "se": 0.002670149823494732,
+       "brier_board_logged": 0.2482991362523256,
+       "brier_current_chain": 0.2508014593680194,
+       "brier_candidate": 0.2519623708273313,
+       "brier_books": 0.24851960552790697,
+       "over_rate": 0.47674418604651164,
+       "board_logged_proj": 31.17209302325581,
+       "current_chain_proj": 31.523791184103715,
+       "candidate_proj": 33.330013994647096
+      },
+      "volume": {
+       "props": 172,
+       "diff": 0.004034400737198852,
+       "se": 0.002778905322015234,
+       "brier_board_logged": 0.22962152005581396,
+       "brier_current_chain": 0.2335767488473813,
+       "brier_candidate": 0.23761114958458018,
+       "brier_books": 0.23538169530406974,
+       "over_rate": 0.37209302325581395,
+       "board_logged_proj": 2.9389534883720927,
+       "current_chain_proj": 3.0233120622032983,
+       "candidate_proj": 3.1713396226073876
+      }
+     }
+    }
+   },
+   "kept": null
+  }
+ },
+ "accounting": {
+  "2019": {
+   "WR": {
+    "expected": 3158,
+    "expected_and_played": 2657
+   },
+   "RB": {
+    "expected": 2266,
+    "expected_and_played": 1980
+   },
+   "TE": {
+    "expected": 1769,
+    "expected_and_played": 1509
+   }
+  },
+  "2020": {
+   "WR": {
+    "expected": 3209,
+    "expected_and_played": 2681
+   },
+   "RB": {
+    "expected": 2363,
+    "expected_and_played": 1920
+   },
+   "TE": {
+    "expected": 1853,
+    "expected_and_played": 1585
+   }
+  },
+  "2021": {
+   "WR": {
+    "expected": 3362,
+    "expected_and_played": 2801
+   },
+   "RB": {
+    "expected": 2367,
+    "expected_and_played": 1940
+   },
+   "TE": {
+    "expected": 1934,
+    "expected_and_played": 1636
+   }
+  },
+  "2022": {
+   "WR": {
+    "expected": 3352,
+    "expected_and_played": 2780
+   },
+   "RB": {
+    "expected": 2353,
+    "expected_and_played": 1995
+   },
+   "TE": {
+    "expected": 1989,
+    "expected_and_played": 1718
+   }
+  },
+  "2023": {
+   "WR": {
+    "expected": 3381,
+    "expected_and_played": 2903
+   },
+   "RB": {
+    "expected": 2221,
+    "expected_and_played": 1868
+   },
+   "TE": {
+    "expected": 1967,
+    "expected_and_played": 1700
+   }
+  },
+  "2024": {
+   "WR": {
+    "expected": 3352,
+    "expected_and_played": 2859
+   },
+   "RB": {
+    "expected": 2210,
+    "expected_and_played": 1872
+   },
+   "TE": {
+    "expected": 2009,
+    "expected_and_played": 1753
+   }
+  },
+  "2025": {
+   "WR": {
+    "expected": 3393,
+    "expected_and_played": 2836
+   },
+   "RB": {
+    "expected": 2261,
+    "expected_and_played": 1898
+   },
+   "TE": {
+    "expected": 2031,
+    "expected_and_played": 1737
+   }
+  }
+ }
+}
