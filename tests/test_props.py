@@ -659,3 +659,45 @@ def test_a_thin_opening_snapshot_is_taken_again():
     log = pd.DataFrame({"event_id": ["a", "b", "b", "b"], "snapshot": "open",
                         "market": ["player_anytime_td", "player_reception_yds", "player_rush_yds", "player_pass_yds"]})
     assert run_props.complete_opens(log) == {"b"}        # 'a' had only the anytime-TD market: try again
+
+
+def test_every_game_is_priced_again_each_day(tmp_path, monkeypatch):
+    """Dec 3, 2026: each day's run prices every game not yet started: 'open' daily while kickoff is
+    more than PROPS_OPEN_DAYS away, the one 'flag' snapshot on the first run inside it, then a
+    'refresh' each later day, never two of the same on one day."""
+    import run_props
+    now = pd.Timestamp("2026-12-03 12:47", tz="UTC")
+    far = (now + pd.Timedelta(days=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    near = (now + pd.Timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    (tmp_path / "events.json").write_text(json.dumps([
+        {"id": "far", "commence_time": far, "home_team": "x", "away_team": "y"},
+        {"id": "near", "commence_time": near, "home_team": "x", "away_team": "y"}]))
+    full = ["player_reception_yds", "player_rush_yds", "player_pass_yds"]
+    log_rows = lambda ev, kind, t: [{"event_id": ev, "snapshot": kind, "time": t, "market": m} for m in full]
+    taken = []
+
+    def fake_snap(client, ev, kind, *a, **k):
+        taken.append((ev["id"], kind))
+        return 1
+
+    def run(log, snaps):
+        taken.clear()
+        monkeypatch.setattr(run_props.PLOG, "read_log", lambda: pd.DataFrame(log))
+        monkeypatch.setattr(run_props.PLOG, "snapshots", lambda: pd.DataFrame(snaps, columns=["event_id", "kind", "time", "markets", "rows"]))
+        run_props.cmd_flag(run_props.Fixture(tmp_path), log_it=False, now=now)
+        return sorted(taken)
+
+    monkeypatch.setattr(run_props, "_snap", fake_snap)
+    monkeypatch.setattr(run_props, "_setup", lambda: (pd.DataFrame(), [], 2026, 13, object()))
+    monkeypatch.setattr(run_props, "markets", lambda: full)
+    yday = "2026-12-02 12:47:00"
+    # yesterday's open and flag: both are priced again today
+    log = log_rows("far", "open", yday) + log_rows("near", "flag", yday)
+    snaps = [["near", "flag", yday, "", 5]]
+    assert run(log, snaps) == [("far", "open"), ("near", "refresh")]
+    # already priced today: nothing more
+    today = "2026-12-03 12:47:00"
+    log += log_rows("far", "open", today) + log_rows("near", "refresh", today)
+    assert run(log, snaps) == []
+    # no flag yet inside the window: the flag snapshot, not a refresh
+    assert run(log_rows("far", "open", yday), []) == [("far", "open"), ("near", "flag")]

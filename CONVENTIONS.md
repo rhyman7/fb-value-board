@@ -432,7 +432,8 @@ boards in detail; this file is the rules.
 - **Player props (NFL) and The Odds API** ([PROPS.md](PROPS.md)). The key is the
   `ODDS_API_KEY` repository secret; never print it or write it to a file. The account has
   5,000,000 credits a month from Nov 29, 2026 (the 5M plan; 20,000 a month before, with 100,000 for one month from Oct 30, 2026 for the backfills), shared with rhyman7/prop-ladder (about 200,000-450,000 a month), rhyman7/bb-value-board and the NFL dashboard. Live logging (DraftKings and FanDuel, ten markets plus
-  the three yardage ladders, open, pricing and closing snapshots) runs about 2,500 a month; every call's cost is in
+  the three yardage ladders, an open snapshot each day before the pricing window, one pricing snapshot, a
+  refresh each later day before kickoff (Dec 3, 2026), and the closing snapshot) runs about 6,000 a month; every call's cost is in
   `data/props/api_usage.csv`. **Ask Ryan before** anything that would use most of the
   month's credits (a backfill), changes what the board shows, or can't be undone.
   `data/props/prop_log.csv`, `prop_log_new.csv`, `prop_log_tags.csv` (the market-only tags,
