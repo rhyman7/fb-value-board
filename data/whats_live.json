@@ -520,7 +520,7 @@
     },
     {
       "id": "cfb-questionable-gtd",
-      "flip": {"boards": ["cfb"], "edits": [{"file": "cfbmodel/designations.py", "find": "PLAY_CHANCE = {\"Questionable\": 0.66, \"Game Time Decision\": 0.64}", "to": "PLAY_CHANCE = {}"}]},
+      "flip": {"boards": ["cfb"], "edits": [{"file": "cfbmodel/designations.py", "find": "PLAY_CHANCE = {\"Questionable\": 0.66, \"Game Time Decision\": 0.64}", "to": "PLAY_CHANCE = {}"}], "quiet": "it acts only on college players listed Questionable or Game Time Decision for this week's games (Covers.com, docs/cfb/designations.json); on Dec 4, 2026 the 46 Questionable entries were all from October and none were on the 11 games."},
       "league": "College",
       "area": "Player projections",
       "since": "2026-11-09",
