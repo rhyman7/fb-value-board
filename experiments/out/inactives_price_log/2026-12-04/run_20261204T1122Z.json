@@ -1,0 +1,32 @@
+{
+ "startedAt": "2026-12-04T11:22:08+00:00",
+ "endedAt": "2026-12-04T11:22:08+00:00",
+ "seconds": 30.0,
+ "before_min": 105,
+ "until_min": 30,
+ "markets": [
+  "player_receptions",
+  "player_reception_yds",
+  "player_rush_attempts",
+  "player_rush_yds",
+  "player_pass_attempts",
+  "player_pass_completions",
+  "player_pass_yds",
+  "player_pass_tds",
+  "player_pass_interceptions",
+  "player_anytime_td",
+  "player_pass_yds_alternate",
+  "player_rush_yds_alternate",
+  "player_reception_yds_alternate"
+ ],
+ "books": [
+  "draftkings",
+  "fanduel"
+ ],
+ "calls": 0,
+ "calls_failed": 0,
+ "http_errors": [],
+ "credits": 0,
+ "remaining": 4930759,
+ "stopped": ""
+}
