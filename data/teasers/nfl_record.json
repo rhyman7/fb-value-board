@@ -37,5 +37,47 @@
    "roi": 0.3275
   }
  },
- "built": "2026-12-04 01:05 UTC"
+ "tags": {
+  "strategy legs": {
+   "thursday": {
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "hit": 1.0
+   },
+   "more rest": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "hit": null
+   },
+   "neither": {
+    "w": 5,
+    "l": 1,
+    "p": 0,
+    "hit": 0.8333
+   }
+  },
+  "all dog legs": {
+   "thursday": {
+    "w": 2,
+    "l": 0,
+    "p": 0,
+    "hit": 1.0
+   },
+   "more rest": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "hit": null
+   },
+   "neither": {
+    "w": 5,
+    "l": 2,
+    "p": 0,
+    "hit": 0.7143
+   }
+  }
+ },
+ "built": "2026-12-04 06:18 UTC"
 }
