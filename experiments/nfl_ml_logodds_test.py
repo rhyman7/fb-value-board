@@ -60,7 +60,8 @@ def build() -> pd.DataFrame:
                   & frame.home_moneyline.notna() & frame.away_moneyline.notna()].reset_index(drop=True)
         if f.empty:
             continue
-        dist = R["dists"].get(s) or B.fit_distribution(games, s)
+        dist = dict(R["dists"].get(s) or B.fit_distribution(games, s))
+        dist.pop("win_adj", None)        # "current" is the board before version C (config.NFL_WIN_ADJ)
         cur = B.curves(f, dist, "proj")
         raw = B.curves(f, dist, "model")
         tie = cur["tie"]

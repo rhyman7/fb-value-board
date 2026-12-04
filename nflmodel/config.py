@@ -34,6 +34,24 @@ FIRST_TEST_SEASON = 2014    # first season scored in the walk-forward backtest
 FINAL_WEEK_MARKET = True
 HOLDOUT_FROM = 2019         # settings were chosen on seasons before this one
 
+# NFL win chance, version C of the Dec 3, 2026 log-odds test (Ryan kept it as a trade-off, Dec 3,
+# 2026; provisional, rechecked on the full 2026 season). The board's own win chance (ties set
+# aside) is refitted with the market's power no-vig chance in log-odds:
+#     logit p = a + b * logit(fair_ml) + c * logit(board)
+# Weights per season, each fitted on 2010 through the season before (regular season, final week
+# left out), so the backtest stays walk-forward. Final-week games and games with no moneyline keep
+# the board's number. Refit once a season, before Week 1 (experiments/nfl_ml_logodds_test.py:
+# fit(..., ["fair", "cur"]) on 2010 to last season with NFL_WIN_ADJ off). Off = the board as before.
+# Project docs: claude/nfl-moneyline-logodds-results-2026-12-03.md.
+NFL_WIN_ADJ = True
+WIN_ADJ_WEIGHTS = {   # season: [a, b (market), c (board)]
+    2014: [-0.0273, 0.2508, 0.8197], 2015: [-0.0556, -0.3031, 1.3857], 2016: [-0.0636, -0.1696, 1.1831],
+    2017: [-0.0558, -0.1433, 1.1673], 2018: [-0.0532, 0.0679, 0.9727], 2019: [-0.0389, -0.0204, 1.0477],
+    2020: [-0.0547, 0.1166, 0.9040], 2021: [-0.0724, 0.1987, 0.8406], 2022: [-0.0803, 0.1778, 0.8470],
+    2023: [-0.0680, 0.3056, 0.7213], 2024: [-0.0540, 0.3201, 0.6918], 2025: [-0.0553, 0.3354, 0.6942],
+    2026: [-0.0552, 0.3557, 0.6673],
+}
+
 # Franchise moves: map old abbreviations to the current one.
 TEAM_ALIASES = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
 
