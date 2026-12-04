@@ -172,7 +172,8 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
 <section aria-label="Summary">
   <div class="tiles">
     <div class="tile"><span class="label">Provisional changes live</span><span class="value">31</span><span class="sub">19 NFL · 11 college · 1 both boards</span></div>
-    <div class="tile"><span class="label">Settings waiting on 2026</span><span class="value">5</span><span class="sub">not changes: fitted values due a check</span></div>
+    <div class="tile"><span class="label">Trade-offs waiting</span><span class="value">1</span><span class="sub">switched off; shadow column until the recheck</span></div>
+    <div class="tile"><span class="label">Fitted settings due a check</span><span class="value">4</span><span class="sub">not model changes; checked on 2026 data</span></div>
     <div class="tile"><span class="label">Rechecked</span><span class="value">Jan 11</span><span class="sub">2027, once the 2026 season is in</span></div>
   </div>
 </section>
@@ -499,7 +500,14 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
 <p class="note">Itemised Dec 3, 2026 (fix A5): the 17 rows above marked &quot;Kept Nov 4-10&quot;, plus the college prop widths under &quot;Settings waiting on a check&quot;. Checked against the code. Display-only changes (every-game floors, the college Props section) and grading fixes are not model changes and aren&#x27;t listed.</p><footer><ul><li><span class="doc">claude/near-misses-and-rechecks.md</span></li><li><span class="doc">claude/keep-rule-rejudge-2026-11-04.md</span></li></ul></footer></article></div>
 </section>
 <section id="waiting">
-  <h2>Settings waiting on a check</h2>
+  <h2>Trade-offs waiting (switched off)</h2>
+  <p class="note">Since Dec 3, 2026 a trade-off (a mixed, flat or under-1-SE result, or a piece split out after the results) is recorded here instead of going live. Its setting stays off; at each board build the shadow log records the board's number with it on. It goes live only if its recheck on games it never saw passes the keep rule.</p>
+  <div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Change</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody><tr id="cfb-market-residual"><td class="l"><span class="chip college">College</span></td>
+<td class="l t"><strong>Market-residual margin (stacked margin)</strong><br><small>Waiting since Dec 3, 2026</small></td><td class="l"><dl class="set"><div><dt>STACK_MARGIN</dt><dd>False</dd><dd class="where">cfbmodel/config.py</dd></div><div><dt>STACK_ALPHA</dt><dd>500.0</dd><dd class="where">cfbmodel/config.py</dd></div><div><dt>STACK_HALF_LIFE</dt><dd>4.0</dd><dd class="where">cfbmodel/config.py</dd></div></dl></td>
+<td class="w">Applied Nov 19, 2026 on Ryan&#x27;s call (an 11-of-12 trade-off; holdout 1.1 SE, the best of 4 versions) but it never reached the game cards: slate.with_market re-blended every game with a line until PR #516 (Dec 3). Switched off Dec 3, 2026 (decision 0.1, fix A3) before it reached the board, so the board keeps the blend weight. PR #516&#x27;s code stays; turning it on is the flag.</td><td class="w">Goes on only if a pre-set recheck on college games kicked off after Nov 19, 2026 (unseen) passes the keep rule against the blend: better average miss, RMS miss and side win rate, average miss by 1+ SE. Penalty 500 and half-life 4 fixed; no refit on 2026.</td></tr></tbody></table></div>
+</section>
+<section id="fitted">
+  <h2>Fitted settings due a check</h2>
   <p class="note">Fitted values the boards use that are due a check on 2026 data. Nothing here was a model change under the keep rule.</p>
   <div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Setting</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody><tr id="nfl-totals-cap"><td class="l"><span class="chip nfl">NFL</span></td>
 <td class="l t"><strong>Totals cap on the model&#x27;s weight</strong></td><td class="l"><dl class="set"><div><dt>TOTAL_WEIGHT_CAP</dt><dd>0.05</dd><dd class="where">nflmodel/config.py</dd></div></dl></td>
@@ -509,9 +517,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
 <td class="l t"><strong>Anytime-TD margin</strong></td><td class="l"><dl class="set"><div><dt>CFB_TD_MARGIN</dt><dd>0.175</dd><dd class="where">nflmodel/parlays.py</dd></div></dl></td>
 <td class="w">Fitted on 2025&#x27;s prices.</td><td class="w">On 2026&#x27;s live TD prices: is 17.5% still the best-fitting margin?</td></tr><tr id="cfb-prop-widths"><td class="l"><span class="chip college">College</span></td>
 <td class="l t"><strong>Prop distribution widths fitted on college misses</strong></td><td class="l"><dl class="set"><div><dt>fitted_through</dt><dd>2026</dd><dd class="where">data/cfb/prop_params.json</dd></div></dl></td>
-<td class="w">Applied Nov 4, 2026 (near-miss #6): better on all four stats at the 2025 lines.</td><td class="w">The 2026 live-log recheck still stands: Brier at 2026&#x27;s live college lines against the earlier widths.</td></tr><tr id="cfb-market-residual"><td class="l"><span class="chip college">College</span></td>
-<td class="l t"><strong>Market-residual margin (stacked margin): switched off</strong></td><td class="l"><dl class="set"><div><dt>STACK_MARGIN</dt><dd>False</dd><dd class="where">cfbmodel/config.py</dd></div><div><dt>STACK_ALPHA</dt><dd>500.0</dd><dd class="where">cfbmodel/config.py</dd></div><div><dt>STACK_HALF_LIFE</dt><dd>4.0</dd><dd class="where">cfbmodel/config.py</dd></div></dl></td>
-<td class="w">Applied Nov 19, 2026 on Ryan&#x27;s call (an 11-of-12 trade-off; holdout 1.1 SE, the best of 4 versions) but it never reached the game cards: slate.with_market re-blended every game with a line until PR #516 (Dec 3). Switched off Dec 3, 2026 (decision 0.1, fix A3) before it reached the board, so the board keeps the blend weight. PR #516&#x27;s code stays; turning it on is the flag.</td><td class="w">Goes on only if a pre-set recheck on college games kicked off after Nov 19, 2026 (unseen) passes the keep rule against the blend: better average miss, RMS miss and side win rate, average miss by 1+ SE. Penalty 500 and half-life 4 fixed; no refit on 2026.</td></tr></tbody></table></div>
+<td class="w">Applied Nov 4, 2026 (near-miss #6): better on all four stats at the 2025 lines.</td><td class="w">The 2026 live-log recheck still stands: Brier at 2026&#x27;s live college lines against the earlier widths.</td></tr></tbody></table></div>
 </section>
 <script>
   // +EDGE look, screen only: the league filter over the cards.

@@ -9,8 +9,8 @@ for repo in ["fb-value-board", "bb-value-board"]:
     ROOT = Path(REPOS+"") / repo
     d = json.loads((ROOT / "data/whats_live.json").read_text())
     print("=====", repo)
-    for sec in ("applied", "waiting"):
-        for e in d[sec]:
+    for sec in ("applied", "waiting", "fitted"):          # "fitted" split out of "waiting" Dec 4, 2026 (fix D3)
+        for e in d.get(sec, []):
             for s in e["settings"]:
                 f = ROOT / s["file"]
                 v = None

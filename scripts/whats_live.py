@@ -12,6 +12,13 @@ the page can't say 0.2 when the code says 0.3) and writes the page.
   - a line under nflmodel/ or cfbmodel/ says "provisional" without "[whats_live: <row id>]" naming a
     row of the list (a provisional change applied without adding it here, including a second one in
     a file another row already names; Dec 3, 2026, fix A4), or names a row that isn't there;
+  - a row's "status" doesn't match its list: "applied" and "fitted" rows are "live", "waiting" rows
+    are "waiting" (decision 0.3, Dec 3, 2026: a trade-off is recorded but not applied);
+  - a "waiting" row has no flip that turns it on (its shadow column is how its recheck scores it),
+    or a row is in two lists;
+  - a row applied after Dec 3, 2026 doesn't say how it was kept ("kept": "rule" for a clean pass of
+    the keep rule, "fix" for a bug fix or input correction), or its basis calls it a trade-off:
+    a trade-off waits, it is never applied;
   - docs/whats-live/index.html is not what this script would write now (a setting changed and
     the page was not regenerated).
 It also runs scripts/whats_live_reach.py --static (every row has a flip that applies). The other
@@ -34,6 +41,9 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "data" / "whats_live.json"
 PAGE = ROOT / "docs" / "whats-live" / "index.html"
 REPO = "https://github.com/rhyman7/fb-value-board"
+SECTIONS = ("applied", "waiting", "fitted")     # live changes, trade-offs waiting (switched off), fitted values due a check
+STATUS = {"applied": "live", "waiting": "waiting", "fitted": "live"}
+WAITING_FROM = "2026-12-03"                     # decision 0.3: rows applied after this date can't be trade-offs
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -70,14 +80,27 @@ def day(iso: str) -> str:
 def problems(data: dict) -> list[str]:
     out = []
     named = set()
-    for sec in ("applied", "waiting"):
-        for e in data[sec]:
+    seen = set()
+    for sec in SECTIONS:
+        for e in data.get(sec, []):
+            if e["id"] in seen:
+                out.append(f"{e['id']}: listed twice")
+            seen.add(e["id"])
+            if e.get("status") != STATUS[sec]:
+                out.append(f"{e['id']}: \"status\" is {e.get('status')!r}; rows in \"{sec}\" are {STATUS[sec]!r}")
+            if sec == "waiting" and (not e.get("flip") or "skip" in e["flip"]):
+                out.append(f"{e['id']}: a waiting row needs a flip that turns it on (its shadow column), not a skip")
+            if sec == "applied" and e.get("since", "") > WAITING_FROM:
+                if e.get("kept") not in ("rule", "fix"):
+                    out.append(f"{e['id']}: applied after Dec 3, 2026 without \"kept\": \"rule\" or \"fix\"; a trade-off waits (decision 0.3)")
+                if "trade-off" in e.get("basis", "").lower():
+                    out.append(f"{e['id']}: its basis says trade-off; since Dec 3, 2026 a trade-off goes in \"waiting\", switched off")
             named.update(e.get("code", []))
             for s in e["settings"]:
                 named.add(s["file"])
                 if value(s) is None:
                     out.append(f"{e['id']}: setting {s['label']} was not found in {s['file']}")
-    ids = {e["id"] for sec in ("applied", "waiting") for e in data[sec]}
+    ids = {e["id"] for sec in SECTIONS for e in data.get(sec, [])}
     for pkg in ("nflmodel", "cfbmodel"):
         for f in sorted((ROOT / pkg).glob("*.py")):
             rel = f.relative_to(ROOT).as_posix()
@@ -148,7 +171,7 @@ def edge_extras(applied: list, rc: dict, by: dict) -> tuple[str, str]:
 
 
 def render(data: dict) -> str:
-    applied, waiting, groups = data["applied"], data["waiting"], data["groups"]
+    applied, waiting, fitted, groups = data["applied"], data.get("waiting", []), data.get("fitted", []), data["groups"]
     rc = data["recheck"]
     order = {"NFL": 0, "College": 1, "Both": 2}
     cards = []
@@ -168,6 +191,9 @@ def render(data: dict) -> str:
 </article>""")
     wait_rows = "".join(f"""<tr id="{esc(e['id'])}"><td class="l"><span class="chip {esc(e['league'].lower())}">{esc(e['league'])}</span></td>
 <td class="l t"><strong>{esc(e['title'])}</strong></td><td class="l">{settings_html(e)}</td>
+<td class="w">{esc(e['why'])}</td><td class="w">{esc(e['rule'])}</td></tr>""" for e in fitted)
+    held_rows = "".join(f"""<tr id="{esc(e['id'])}"><td class="l"><span class="chip {esc(e['league'].lower())}">{esc(e['league'])}</span></td>
+<td class="l t"><strong>{esc(e['title'])}</strong><br><small>Waiting since {day(e['since'])}</small></td><td class="l">{settings_html(e)}</td>
 <td class="w">{esc(e['why'])}</td><td class="w">{esc(e['rule'])}</td></tr>""" for e in waiting)
     group_html = "".join(f"""<article class="item group" id="{esc(g['id'])}"><header><span class="chip both">{esc(g['league'])}</span>
 <h3>{esc(g['title'])}</h3></header><p>{esc(g['what'])}</p><p class="rule"><strong>What decides them:</strong> {esc(g['rule'])}</p>
@@ -348,7 +374,8 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
 <section aria-label="Summary">
   <div class="tiles">
     <div class="tile"><span class="label">Provisional changes live</span><span class="value">{len(applied)}</span><span class="sub">{by['NFL']} NFL · {by['College']} college · {by['Both']} both boards</span></div>
-    <div class="tile"><span class="label">Settings waiting on 2026</span><span class="value">{len(waiting)}</span><span class="sub">not changes: fitted values due a check</span></div>
+    <div class="tile"><span class="label">Trade-offs waiting</span><span class="value">{len(waiting)}</span><span class="sub">switched off; shadow column until the recheck</span></div>
+    <div class="tile"><span class="label">Fitted settings due a check</span><span class="value">{len(fitted)}</span><span class="sub">not model changes; checked on 2026 data</span></div>
     <div class="tile"><span class="label">Rechecked</span><span class="value">{day(rc['date']).split(',')[0]}</span><span class="sub">{day(rc['date']).split(', ')[1]}, once the 2026 season is in</span></div>
   </div>
 </section>
@@ -363,7 +390,12 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
   <div class="items">{group_html}</div>
 </section>
 <section id="waiting">
-  <h2>Settings waiting on a check</h2>
+  <h2>Trade-offs waiting (switched off)</h2>
+  <p class="note">Since Dec 3, 2026 a trade-off (a mixed, flat or under-1-SE result, or a piece split out after the results) is recorded here instead of going live. Its setting stays off; at each board build the shadow log records the board's number with it on. It goes live only if its recheck on games it never saw passes the keep rule.</p>
+  <div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Change</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody>{held_rows}</tbody></table></div>
+</section>
+<section id="fitted">
+  <h2>Fitted settings due a check</h2>
   <p class="note">Fitted values the boards use that are due a check on 2026 data. Nothing here was a model change under the keep rule.</p>
   <div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Setting</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody>{wait_rows}</tbody></table></div>
 </section>
@@ -404,7 +436,7 @@ def main() -> int:
         return 1 if bad else 0
     PAGE.parent.mkdir(parents=True, exist_ok=True)
     PAGE.write_text(page)
-    print(f"Wrote {PAGE.relative_to(ROOT)}: {len(data['applied'])} provisional changes, {len(data['waiting'])} settings waiting.")
+    print(f"Wrote {PAGE.relative_to(ROOT)}: {len(data['applied'])} provisional changes live, {len(data.get('waiting', []))} trade-offs waiting, {len(data.get('fitted', []))} fitted settings due a check.")
     for b in bad:
         print("PROBLEM  " + b)
     return 1 if bad else 0

@@ -1022,16 +1022,25 @@ boards in detail; this file is the rules.
   better on the tested seasons and 0.015 worse on 2026). The January recheck judges everything kept
   since Nov 4, 2026 on the 2026 season alone.
 - A mixed result (better on one measure, worse on another), or better everywhere but under 1 standard
-  error on the holdout, is not kept. It goes to Ryan as a trade-off for him to decide.
+  error on the holdout, is not kept. It goes to Ryan as a trade-off.
+- **Trade-offs wait; they don't go live (from Dec 3, 2026, Ryan, decision 0.3).** A mixed result, a
+  result under 1 SE on the holdout, a flat result, or a piece split out after the results were seen
+  is recorded in `data/whats_live.json` with `"status": "waiting"`. Its switch stays off. At each
+  board build, the shadow log records the board's number with it on, so the recheck can score it on
+  games it never saw. It goes live only if its pre-set recheck passes the keep rule. Pieces already
+  live on Dec 3 stay as decided in `claude/fix-decisions.md` (0.1, 0.2) until their own January
+  rechecks; they are not moved to waiting retroactively. Bug fixes and input corrections are not
+  trade-offs. There is no "apply anyway": `python scripts/whats_live.py --check` fails if a row
+  applied after Dec 3, 2026 calls itself a trade-off or doesn't say `"kept": "rule"` or `"fix"`.
 - **Judge each piece on its own when the change splits (Nov 29, 2026, Ryan).** If a change can be
   switched on for one stat, position or league without the others (it has a per-piece switch, or
   can be given one), the plan says so before the run, lists the pieces, and gives each piece its own
   measures. Each piece is then kept or not under the rule above on its own measures: a piece that
   passes is a clean keep (provisional like any other), not a trade-off, even if another piece fails.
   The props check counts for the piece it touches. A change that cannot split (one weight, one
-  setting that moves everything) is judged whole. Splitting after the results are seen is still
-  allowed, but only as a trade-off for Ryan: the seasons that picked the piece cannot also confirm it
-  (the Nov 17 role-change pieces and the Nov 29 RB rushing-yards lead are examples).
+  setting that moves everything) is judged whole. A piece split out after the results are seen is a
+  trade-off, so it waits (above): the seasons that picked the piece cannot also confirm it (the
+  Nov 17 role-change pieces and the Nov 29 RB rushing-yards lead are examples).
 - Every model test includes a props check where relevant.
 - **The board's player fit is not the tests' fit (found Nov 19, 2026; `claude/board-fit-vs-test-fit-2026-11-19.md`).**
   The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to the
@@ -1059,14 +1068,27 @@ boards in detail; this file is the rules.
   time (PLAYERS.md, `experiments/team_totals_test.py --bettime`).
 - Still run the 2017-2025 walk-forward (or the NFL equivalent) before anything is kept, report results
   plainly including when nothing is kept, and still give Ryan a short plan and wait for his go-ahead
-  before a kept change goes on the live boards.
+  before a kept change goes on the live boards. Recording a trade-off as waiting needs his OK too,
+  but it changes nothing on the boards.
 - Changes kept under the earlier rules stay until the January recheck; they are not re-judged now.
 
 ## What's live (`docs/whats-live/`, Nov 25, 2026)
 
 - **One list of every provisional change:** `data/whats_live.json`. Each row has what the change
   does, where its setting lives (a constant in a `.py` file or a key in a data file), how to turn it
-  off, the stretch it is judged on and the rule that decides it. `python scripts/whats_live.py`
+  off, the stretch it is judged on and the rule that decides it.
+- **Every row has a `status`: `live` or `waiting` (Dec 4, 2026, fix D3; decision 0.3).** Three lists:
+  - `applied`: provisional model changes live on the boards (`"status": "live"`). A row applied after
+    Dec 3, 2026 also says how it was kept: `"kept": "rule"` (passed the keep rule) or `"fix"` (a bug
+    fix or input correction). A trade-off can't be applied.
+  - `waiting`: trade-offs recorded but not applied (`"status": "waiting"`, `since` = the day it was
+    recorded). The switch is off, the flip turns it on, and the shadow column logs the board with it
+    on until the recheck. When the recheck passes, the pull request that switches it on moves the
+    row to `applied` with `"kept": "rule"`; when it fails, the row is removed.
+  - `fitted`: fitted values the boards use that are due a check on new data (the totals cap, the
+    college rung reading, TD margin and prop widths). They are live (`"status": "live"`) and are
+    not model changes. Before Dec 4, 2026 this list was called `waiting`; the name now means the
+    trade-off state only. `python scripts/whats_live.py`
   reads each setting's current value from the code and writes `docs/whats-live/index.html`
   (`/fb-value-board/docs/whats-live/`, not linked from the boards, `noindex`). The page is
   generated: never edit it by hand.
@@ -1075,12 +1097,16 @@ boards in detail; this file is the rules.
   boxes, a "When each went live" timeline up to the recheck date and a league filter over the cards
   (both `.wl-x`, built in `edge_extras()`, hidden in print). Print is the page as before.
 - **Applying a provisional change means adding its row in the same pull request**, with the rule
-  as written before the test, then running the script and committing the page. When a recheck
-  decides a change, remove its row (or move a setting to "waiting") in the pull request that acts
-  on the decision. Changing a listed setting's value needs the page regenerated too.
+  as written before the test, then running the script and committing the page. Recording a
+  trade-off means adding its row to `waiting`, with its switch off, the same way. When a recheck
+  decides a change, remove its row (or move it between `waiting` and `applied`) in the pull request
+  that acts on the decision. Changing a listed setting's value needs the page regenerated too.
 - **`python scripts/whats_live.py --check`** fails if a listed setting is no longer in the code, if
   a line under `nflmodel/` or `cfbmodel/` says "provisional" without naming its row, if a row's flip
-  (below) no longer applies, or if the page is stale. The Smoke test Action runs it on every pull
+  (below) no longer applies, or if the page is stale. Since fix D3 it also fails if a row's `status`
+  doesn't match its list, if a `waiting` row has no flip to turn it on (`flip.skip`), if a row is
+  listed twice, or if a row applied after Dec 3, 2026 has no `"kept": "rule"`/`"fix"` or a basis
+  that says trade-off. The Smoke test Action runs it on every pull
   request. It is not a pytest test on purpose: the board builds run pytest, and a stale list must
   never stop a board from building.
 - **Mark provisional code with its row (Dec 3, 2026, fix A4):** a comment or docstring that says
@@ -1180,7 +1206,9 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   column per game, player, prop or leg, with snapshot rules `last` (last build before kickoff),
   `friday` (bet-time) and `hours:N`. It does not join results; the recheck does.
 - A new provisional row gets a column automatically once its flip works (`whats_live_reach.py
-  --static`). Moving a row to `"status": "waiting"` (fix D3, D4) flips its column from off to on.
+  --static`). A row in the `waiting` list (`"status": "waiting"`, fix D3) gets an "on" column; moving
+  a live row there (fix D4) flips its column from off to on. `fitted` rows are live and get "off"
+  columns like `applied` rows.
 - Coverage starts when the Action first runs (Dec 4-5, 2026): NFL weeks 14-18, college championship
   week and bowls. Games before that are scored the old way (backtests, the forecast log); the
   January recheck documents say which window each row uses (fix D2).
@@ -1574,7 +1602,7 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   it True, the adjusted spread for games priced at the current line would be the line plus a ridge fit of
   (result - line) on `MARGIN_FEATS` and the line, no intercept, each training season weighted 0.5 ** (age /
   `STACK_HALF_LIFE` = 4), penalty `STACK_ALPHA` = 500; raw model, breakdown, totals and early lines unchanged. It
-  is listed in `data/whats_live.json` "waiting" and goes on only if a pre-set recheck on college games kicked off
+  is listed in `data/whats_live.json` `waiting` (`"status": "waiting"`) and goes on only if a pre-set recheck on college games kicked off
   after Nov 19, 2026 passes the keep rule; don't switch it on, or change the penalty or half-life, any other way.
   The page wording follows `meta.blend.stacked` (`site/make_cfb_template.py`), which the build sets from the fit.
   The code that carries it through the anchor stays (PR #516, Dec 3, 2026): `walk_forward` keeps `stack_base` and
@@ -1910,8 +1938,8 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
     in a `.scroll` box from its own heading row, so a new column or table needs nothing. More
     than 20 rows fold behind "Show all N", which stays open through a re-sort or filter.
     Column sorting is desktop-only.
-  - `scripts/whats_live.py`: the waiting-changes table is `table.m-cards`, labels by column
-    position in the script's style block.
+  - `scripts/whats_live.py`: the trade-offs-waiting and fitted-settings tables are `table.m-cards`
+    (same five columns), labels by column position in the script's style block.
 - **Best bets and Model leans on a phone (Nov 28, 2026; pull request 3 of the boards' frame).**
   Every table in `.bb-doc` shows one card per row, each number named from its column
   (`td[data-label]`); a long text cell (`.wrap`) takes the card's full width. The card itself
