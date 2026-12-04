@@ -1063,8 +1063,9 @@ boards in detail; this file is the rules.
   stale. The Smoke test Action runs it on every pull request. It is not a pytest test on purpose:
   the board builds run pytest, and a stale list must never stop a board from building.
 - The list holds changes that are **live**. Tests not kept, leads and forward-only records stay in
-  the January recheck documents. The changes kept Nov 4 to 10, 2026 under the earlier rule are one
-  group row, not itemised.
+  the January recheck documents. The changes kept Nov 4 to 10, 2026 under the earlier "any
+  improvement" rule are itemised as their own rows (basis "Kept Nov 4-10 ..."; Dec 3, 2026, fix A5),
+  and the group card says so.
 
 ## One site: the shared bar and the dark look (Nov 26, 2026)
 
