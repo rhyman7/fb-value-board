@@ -71,3 +71,58 @@ def test_next_check_is_soon_in_report_hours_and_never_past_five_hours():
     just_before = datetime(2026, 11, 30, 14, 40, tzinfo=UTC)     # 5 minutes before the 14:45 check
     assert W.next_sleep(just_before, False) <= 6 * 60 + 60
     assert W.next_sleep(quiet, True) <= 21 * 60 + 60             # after starting a run, look again soon
+
+
+# Fix C1 (Dec 4, 2026): the closing-props clock
+
+
+def test_closing_props_due_from_30_to_8_minutes_before_each_kickoff():
+    k1 = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
+    k2 = datetime(2026, 12, 6, 21, 5, tzinfo=UTC)
+    kicks = [k1, k2]
+    assert W.props_close_due(k1 - timedelta(minutes=31), kicks) is None
+    assert W.props_close_due(k1 - timedelta(minutes=24), kicks) == k1
+    assert W.props_close_due(k1 - timedelta(minutes=8), kicks) == k1
+    assert W.props_close_due(k1 - timedelta(minutes=7), kicks) is None       # too late to be a close worth starting
+    assert W.props_close_due(k2 - timedelta(minutes=20), kicks) == k2
+    assert W.props_close_due(datetime(2026, 5, 10, 17, 35, tzinfo=UTC), [datetime(2026, 5, 10, 18, 0, tzinfo=UTC)]) is None
+
+
+def test_the_chain_wakes_25_minutes_before_each_kickoff_and_soon_after_starting_a_close():
+    k = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
+    now = datetime(2026, 12, 6, 16, 0, tzinfo=UTC)
+    secs = W.next_sleep(now, False, [k])
+    assert secs == int((k - timedelta(minutes=25) - now).total_seconds()) + 60
+    assert W.next_sleep(now, False) > secs                                   # off: no kickoff wake-up
+    assert W.next_sleep(k - timedelta(minutes=24), False, [k], soon=True) == W.MIN_SLEEP
+
+
+def test_kickoffs_are_read_from_the_published_board(tmp_path):
+    p = tmp_path / "data.json"
+    p.write_text('{"slate": {"games": [{"kickoff": "2026-12-06T18:00Z"}, {"kickoff": "2026-12-06T18:00Z"},'
+                 ' {"kickoff": "2026-12-06T21:25Z"}, {"kickoff": null}, {}]}}')
+    assert W.nfl_kickoffs(p) == [datetime(2026, 12, 6, 18, 0, tzinfo=UTC), datetime(2026, 12, 6, 21, 25, tzinfo=UTC)]
+    assert W.nfl_kickoffs(tmp_path / "missing.json") == []
+
+
+def test_clock_is_off_unless_the_variable_says_on(monkeypatch):
+    monkeypatch.delenv("PROPS_CLOSE_CLOCK", raising=False)
+    assert not W.clock_on()
+    monkeypatch.setenv("PROPS_CLOSE_CLOCK", "off")
+    assert not W.clock_on()
+    monkeypatch.setenv("PROPS_CLOSE_CLOCK", "on")
+    assert W.clock_on()
+
+
+def test_a_close_cancelled_in_the_queue_is_started_again(monkeypatch):
+    k = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
+    since = k - timedelta(minutes=30)
+    cancelled = [run(5, k - timedelta(minutes=24), conclusion="cancelled"), run(6, k - timedelta(minutes=19), conclusion="cancelled")]
+    sent = []
+    monkeypatch.setattr(W, "_api", lambda path, method="GET", body=None:
+                        {"workflow_runs": cancelled} if method == "GET" else sent.append((path, body)))
+    assert W.check("props", "props.yml", since, False, inputs={"command": "close"}, ignore_cancelled=True)
+    assert sent == [("actions/workflows/props.yml/dispatches", {"ref": "main", "inputs": {"command": "close"}})]
+    sent.clear()
+    assert not W.check("props", "props.yml", since, False)                   # the market rule still gives up after two
+    assert sent == []

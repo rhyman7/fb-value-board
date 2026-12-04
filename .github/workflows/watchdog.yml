@@ -15,7 +15,9 @@ name: Watchdog
 # (Settings > Secrets and variables > Actions > Variables).
 #
 # It never edits files or commits. It starts only market.yml (no inputs: a plain snapshot, about
-# 6 Odds API credits, the same call the old task made) and cfb-availability.yml.
+# 6 Odds API credits, the same call the old task made), cfb-availability.yml and, while the
+# repository variable PROPS_CLOSE_CLOCK is "on", props.yml with command "close" 25 minutes before
+# each NFL kickoff (the closing prop snapshot, 13 credits a game; fix C1, Dec 4, 2026).
 on:
   workflow_dispatch:
   schedule:
@@ -44,6 +46,7 @@ jobs:
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
+          PROPS_CLOSE_CLOCK: ${{ vars.PROPS_CLOSE_CLOCK }}
         run: |
           set -o pipefail
           python scripts/watchdog.py | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY"

@@ -3,11 +3,15 @@ name: Player props
 # Prices NFL player props from The Odds API (DraftKings and FanDuel), logs every side, and
 # grades finished games. The daily run grades, then takes each game's opening snapshot (once
 # props are posted) and its pricing snapshot (first run within three days of kickoff, where
-# bets are decided). The runs around kickoff take every game's closing prices: every ten
-# minutes in the kickoff windows (plus :07 and :37), and the first run inside 4 hours of a
-# game's kickoff takes its snapshot (GitHub skips or delays most scheduled runs, so the window
-# is wide and the runs frequent; Dec 2, 2026: widened from 90 minutes after Nov 29 got 2 runs). Ten markets plus the three yardage ladders: about 585
-# credits a week. See PROPS.md.
+# bets are decided). The runs around kickoff take every game's closing prices.
+# GitHub starts only a few of the scheduled runs (Nov 29: 2 of about 80), so 43 of 72 games
+# through Dec 3 had no closing snapshot. Fix C1 (Dec 4, 2026): with the repository variable
+# PROPS_CLOSE_CLOCK set to "on", the Watchdog chain (scripts/watchdog.py) starts this workflow
+# with command "close" 25 minutes before each NFL kickoff, and a close is taken only within
+# 30 minutes of kickoff; the cron lines below are then only a backup. With it off (or unset),
+# the old way: every ten minutes in the kickoff windows (plus :07 and :37), and the first run
+# inside 4 hours of a game's kickoff takes its snapshot. Ten markets plus the three yardage
+# ladders: 13 credits a game for the close, about 585 credits a week in all. See PROPS.md.
 
 on:
   schedule:
@@ -58,6 +62,8 @@ jobs:
       - name: Run
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          # the closing window: 30 minutes when the Watchdog's closing clock is on, else 4 hours (fix C1)
+          PROPS_CLOSE_MINUTES: ${{ vars.PROPS_CLOSE_CLOCK == 'on' && '30' || '240' }}
         run: |
           if [ -n "${{ inputs.command }}" ]; then
             python run_props.py "${{ inputs.command }}"

@@ -462,9 +462,20 @@ not in The Odds API's free data, so none are flagged.
     or skips them: the Week 8 Thursday game got no closing snapshot with a 45-minute window, and
     on Nov 29, 2026 only 2 runs fired all Sunday, so 13 of 16 week 12 games had no close. So the
     "close" can be up to 4 hours before kickoff, not the last price. How far before is the gap
-    between the log's `time` and `commence` on the close rows (the run log also prints it). If
-    4 hours turns out too early, the fallback is an external cron service starting the
-    workflow at fixed times (Ryan sets it up).
+    between the log's `time` and `commence` on the close rows (the run log also prints it).
+    **Fix C1 (Dec 4, 2026): the closing clock.** Through Dec 3, 43 of 72 games (weeks 8-13) had
+    no closing snapshot and only 17 had one 5-30 minutes before kickoff. All 43 misses were
+    GitHub not starting a run (31 games had no props run at all in the 4 hours before kickoff;
+    12 had one only 90-240 minutes out, outside the 90-minute window of the time); no close
+    run failed or came back empty. With the repository variable `PROPS_CLOSE_CLOCK` set to
+    `on`, the Watchdog chain (`scripts/watchdog.py`, which keeps itself going instead of waiting
+    for a schedule) wakes 25 minutes before each NFL kickoff time on the published board and,
+    from 30 to 8 minutes before, starts this workflow with command `close` unless a Player props
+    run created since 30 minutes before kickoff is queued, running or succeeded (a run cancelled
+    in the `board-commits` queue is started again); and `props.yml` sets
+    `PROPS_CLOSE_MINUTES` to 30, so every close is 5-30 minutes before kickoff. The cron lines
+    stay as a backup. With the variable unset or `off`, the old way above. Coverage:
+    `python scripts/props_close_coverage.py [--since DATE]`.
   About 15 games x 13 markets x 3 = 585 credits a week, 2,500 a month. Games on unusual
   days (Christmas, a Wednesday) may miss their closing snapshot.
 - **When the API drops a call** (a reset connection, a timeout, a 429 or a 5xx), the client
