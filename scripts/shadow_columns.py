@@ -33,8 +33,9 @@ it apart from the board builds and commits only to the shadow-log branch. CONVEN
 
 Storage (shadow-log branch): <league>/<season>_w<WW>.csv.gz, one file per league per board week,
 long format `built, col, kind, key, qty, value`. The live column is stored in full; every other
-column only where it differs from live (after rounding to 4 decimals; a value live has and the
-column lacks is stored as empty). runs.csv: one line per run and board (columns, notes, how well
+column only where it differs from the baseline of the shard that ran it (after rounding to 4
+decimals; a value the baseline has and the column lacks is stored as empty), with that shard's
+baseline as `live@<k>` where it differs from shard 1's and a `shard` row naming the shard. runs.csv: one line per run and board (columns, notes, how well
 the shadow's live build matches the published board). Read it with scripts/shadow_read.py.
 """
 from __future__ import annotations
@@ -376,9 +377,10 @@ def _read_part(path: Path) -> dict[str, dict]:
 
 
 def merge(parts: Path, log: Path) -> int:
-    """Append each board's run to <league>/<season>_w<WW>.csv.gz, re-basing every shard's columns on
-    shard 1's live numbers (each shard built its own baseline; inputs downloaded a minute apart can
-    differ), and one line per board to runs.csv and per column to runs_columns.csv."""
+    """Append each board's run to <league>/<season>_w<WW>.csv.gz and one line per board to runs.csv
+    and per column to runs_columns.csv. `live` is shard 1's baseline; each other shard's baseline is
+    stored as `live@<k>` where it differs, each column only where it differs from its own shard's
+    baseline, and a `shard` row (kind meta) says which shard ran it. shadow_read.py puts them together."""
     by_board: dict[str, list[dict]] = {}
     for m in sorted(parts.glob("*.json")):
         d = json.loads(m.read_text())
@@ -405,16 +407,21 @@ def merge(parts: Path, log: Path) -> int:
             for d in ds:
                 if not d["_csv"].is_file():
                     continue
+                k_ = int(d["shard"].split("/")[0])
                 part = _read_part(d["_csv"])
                 own = part.get("live", {})
                 shard_eq.append(round(sum(own.get(k) == v for k, v in live.items()) / max(len(live), 1), 4))
+                if k_ > 1:
+                    # This shard's own baseline, where it differs from shard 1's. Runners differ in the last
+                    # rounded digit (Dec 4: about 1 in 12 college numbers, by 0.01 pt), so each column is
+                    # stored against the baseline built on its own runner, never re-based on shard 1's.
+                    lines += [(f"live@{k_}", k, v) for k, v in own.items() if live.get(k) != v]
+                    lines += [(f"live@{k_}", k, None) for k in live if k not in own]
                 for c, st, _det in d["status"]:
                     if st != "OK":
                         continue
-                    full = dict(own)
-                    full.update(part.get(c, {}))
-                    lines += [(c, k, v) for k, v in full.items() if live.get(k) != v]
-                    lines += [(c, k, None) for k in live if k not in full]
+                    lines.append(("shard", f"meta|{c}|shard", float(k_)))
+                    lines += [(c, k, v) for k, v in part.get(c, {}).items()]
             buf = io.StringIO()
             bw = csv.writer(buf, lineterminator="\n")
             for c, k, v in lines:
