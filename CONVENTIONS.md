@@ -1099,8 +1099,9 @@ boards in detail; this file is the rules.
   `"needs": ["pff"]` only do anything with the private PFF data and are SKIPPED without it.
   `flip.fresh` lists saved files the offline build would otherwise reuse (the OL name match feeds
   this season's saved injury groups): the row gets its own baseline and both builds rebuild them.
-  `flip.quiet` is for a setting that can do nothing in some weeks (the Questionable shade acts only
-  on players listed Questionable): no change is then QUIET, listed but neither passed nor a failure.
+  `flip.quiet` is for a setting that can do nothing in some weeks (the NFL Questionable shade and the
+  college Questionable/GTD chance act only on players listed that week): no change is then QUIET,
+  listed but neither passed nor a failure.
   - Adding or changing a row means writing or updating its flip in the same pull request.
     `python scripts/whats_live_reach.py --static` checks every flip still applies (seconds; part of
     `--check`). The full run is about 2 minutes a row: `--rows id1,id2` for the rows you touched.
