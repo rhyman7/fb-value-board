@@ -1005,6 +1005,17 @@ boards in detail; this file is the rules.
   allowed, but only as a trade-off for Ryan: the seasons that picked the piece cannot also confirm it
   (the Nov 17 role-change pieces and the Nov 29 RB rushing-yards lead are examples).
 - Every model test includes a props check where relevant.
+- **The board's player fit is not the tests' fit (found Nov 19, 2026; `claude/board-fit-vs-test-fit-2026-11-19.md`).**
+  The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to the
+  season being built: the previous season only in the NFL, the previous two in college (where the
+  defense-against-position step is then fitted on one earlier season). Tests score the full walk-forward (up to
+  six seasons). Over 2021-26 the two were level on accuracy. **NFL passing yards is the exception from Dec 3,
+  2026 (provisional, Ryan's call on a 5-of-7 trade-off):** `nflmodel/players.OWN_HISTORY = {"pass_yds": 6}`
+  gives it up to six seasons, never before 2013, on the board as in the tests
+  (`experiments/passing_history_test.py`). Don't add a stat to `OWN_HISTORY`, or change either pipeline's
+  `first_test`, without a pre-set test; college passing yards was tested the same day and stays on two seasons.
+  A passing-yards test's "current" is therefore the board for the NFL; for every other stat the tests' fit is a
+  yard or so from the board's.
 - **Murphy decomposition beside every Brier score (Nov 30, 2026, Ryan).** Test results report each
   Brier measure's reliability (calibration error, lower is better), resolution (separation, higher
   is better) and uncertainty, current and candidate, from `nflmodel/scoring.py` (`murphy`,

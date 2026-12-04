@@ -722,3 +722,16 @@ Applying it would move this week's 232 receiving-yards projections by 1.15 yards
 most; 135 by half a yard or more), because the calibration and the boosted step refit on the
 corrected input. The books' Brier on the same lines is 0.2484 to 0.2489, so neither version is close.
 Run with the PFF data (the production model). Left as is unless Ryan chooses to correct the input.
+
+## Passing yards: six seasons of calibration history on the board (Dec 3, 2026, provisional)
+
+The board builds one season at a time (`players.walk_forward(ptable, first_test=season)`), which had every
+stat's last calibration step fitted on the previous season only. Passing yards now always uses up to six
+seasons, never before 2013 (`players.OWN_HISTORY`, `players.history_from`), the fit every passing test has
+scored. Tested against the board's one season (`experiments/passing_history_test.py`, FEATURES.md "How many
+seasons the passing-yards calibration uses"): level on yards over 2019-25, better at the 2023-25 DraftKings /
+FanDuel main lines both ways (0.25508 to 0.25284 at the close, 0.25345 to 0.25088 at the pricing snapshot,
+about 2 SE each; books 0.2502), level on the 2025 floor rungs. A 5-of-7 trade-off applied on Ryan's call.
+A quarterback's projection moves by about 4 yards on average (up to about 12). Attempts, completions,
+touchdowns and interceptions keep the board's one-season fit: not tested. Removing the `OWN_HISTORY` entry
+puts the board back.

@@ -571,6 +571,24 @@ def calib_X(p: pd.DataFrame, stat: str, per_start: bool = False) -> np.ndarray:
     return np.column_stack(cols)
 
 
+# Seasons of history behind a stat's calibration when it has its own. The board builds one season
+# (walk_forward(first_test=season)), which ties every stat's history to the previous season only; passing
+# yards instead always uses up to six, floored at 2013, the fit every passing test scores (Dec 3, 2026,
+# Ryan's call on a 5-of-7 trade-off, provisional until the January recheck;
+# experiments/passing_history_test.py, FEATURES.md "How many seasons the passing-yards calibration uses").
+# Level on yards over 2019-25, better at the 2023-25 DK/FD main lines both ways (about 2 SE), level on the
+# 2025 floor rungs. Remove the entry to put the board back. Other stats: not tested, do not add.
+OWN_HISTORY = {"pass_yds": 6}
+HISTORY_FLOOR = C.FIRST_TEST_SEASON - 1
+
+
+def history_from(stat: str, season: int, first_test: int) -> int:
+    """First season of calibration history for this stat when projecting `season`."""
+    if stat in OWN_HISTORY:
+        return max(HISTORY_FLOOR, season - OWN_HISTORY[stat])
+    return max(first_test - 1, season - 6)
+
+
 def walk_forward(table: pd.DataFrame, first_test: int = 2013, only: set | None = None) -> pd.DataFrame:
     """Fit volume and calibration on earlier seasons, project each season in turn.
     only (optional): project just these seasons (the fits are the same as a full run)."""
@@ -584,8 +602,16 @@ def walk_forward(table: pd.DataFrame, first_test: int = 2013, only: set | None =
         tr_t = tr_t[tr_t["season"] >= s - 8]
         att = Lin(5.0).fit(tr_t.reindex(columns=ATT_FEATS).fillna(0), tr_t["team_att"].to_numpy(float))
         car = Lin(5.0).fit(tr_t.reindex(columns=CAR_FEATS).fillna(0), tr_t["team_car"].to_numpy(float))
-        hist = raw_projection(table[(table["season"] < s) & (table["season"] >= max(first_test - 1, s - 6))], att, car)
+        start = history_from("", s, first_test)
+        hist = raw_projection(table[(table["season"] < s) & (table["season"] >= start)], att, car)
         hist = hist[hist["played"].astype(bool) & (hist["active"] == 1)]
+        own = {}                                   # stats with their own history (OWN_HISTORY), when it differs
+        for stat in OWN_HISTORY:
+            st0 = history_from(stat, s, first_test)
+            if st0 != start:
+                if st0 not in own:
+                    h0 = raw_projection(table[(table["season"] < s) & (table["season"] >= st0)], att, car)
+                    own[st0] = h0[h0["played"].astype(bool) & (h0["active"] == 1)]
         cur = raw_projection(table[table["season"] == s], att, car)
         # Passing is fitted on projected starters who did start. A projected starter who does not
         # start (benched, or a returning starter's backup who keeps the job) throws next to nothing,
@@ -596,6 +622,10 @@ def walk_forward(table: pd.DataFrame, first_test: int = 2013, only: set | None =
         qb_cur = ((cur["group"] == "QB") & (cur["att_share"] > 0.5)).to_numpy()
         for stat in STATS:
             h = qb_fit if stat in PASS_STATS else hist
+            st0 = history_from(stat, s, first_test)
+            if st0 in own:
+                h = own[st0]
+                h = h[(h["att_share"] > 0.5) & (h["started"] == 1)] if stat in PASS_STATS else h
             m = Lin(1.0).fit(calib_X(h, stat), h[stat].to_numpy(float))
             X = calib_X(cur, stat)
             # no projected volume and no history for this stat: zero, not the regression's intercept
