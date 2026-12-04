@@ -449,10 +449,13 @@ not in The Odds API's free data, so none are flagged.
   the main line. Rungs posted over-only assume a 10% two-way margin (`ALT_MARGIN`), to be
   checked against rungs with both sides once the log has them. `PROPS_MARKETS` to change.
 - **Live, three snapshots per game** (`.github/workflows/props.yml`):
-  - open: the daily runs (12:47 UTC) with kickoff 3-8 days away, until the snapshot has the main
-    passing, rushing and receiving yards markets (books often post the anytime-TD market first);
-  - pricing: the first daily run with kickoff 3 days away or less (Friday for Sunday
-    games, when injury reports are mostly out). **Bets are decided here only**;
+  - open: the daily runs with kickoff 3-8 days away, until the snapshot has the main passing,
+    rushing and receiving yards markets (books often post the anytime-TD market first). The daily
+    run is **scheduled** for 12:47 UTC, but GitHub starts it late: from Oct 28 to Dec 2, 2026 the
+    first priced run of the day began between 17:26 and 22:46 UTC on most days, and at 00:36-03:17
+    or 11:25 UTC on a few (the log's `time` column has each run's real time);
+  - pricing: the first daily run with kickoff 3 days away or less (usually Thursday or Friday
+    for Sunday games, at whatever time that run actually starts). **Bets are decided here only**;
   - close: runs every 10 minutes in the usual kickoff windows, plus runs at :07 and :37; the
     first run inside 4 hours of a game's kickoff takes its prices (`PROPS_CLOSE_MINUTES`, 240
     since Dec 2, 2026; it was 90). The window is wide because GitHub starts scheduled runs late
@@ -470,8 +473,10 @@ not in The Odds API's free data, so none are flagged.
   again; any other HTTP error stops the run the same way. Nothing is logged for a failed
   call, so `api_usage.csv` only has calls that answered.
 - **Backfill** (`.github/workflows/props-backfill.yml`, run by hand; `nflmodel/propbackfill.py`):
-  past prices at the same two moments the live run uses, the pricing run (12:47 UTC, first
-  day within 3 days) and the close (10 minutes before kickoff). Historical props start in
+  past prices at two fixed moments: the pricing run as scheduled (12:47 UTC, first day within 3
+  days; `propbackfill.FLAG_HOUR`) and the close (10 minutes before kickoff). The live runs start
+  later than 12:47 (above), so a backfilled pricing price is usually several hours earlier in the
+  day than a live one. Historical props start in
   May 2023. Plan agreed with Ryan (Oct 27, 2026): the 2025 season's three yardage markets
   first (about 17,100 credits, so most of the first month), then 2024 and 2023 only if
   2025 is worth it. `experiments/props_real_lines.py` then scores the model against those
@@ -552,14 +557,17 @@ was priced once when its props opened and once at pricing, so the Props section 
 price beside a Thursday board (Bills-Patriots, week 13). Now: an `open` snapshot each day while kickoff
 is more than `PROPS_OPEN_DAYS` (3) away (the section shows the latest, marked early); the one `flag`
 snapshot on the first run inside that window, where bets are decided, graded and shown, as before; and a
-`refresh` snapshot each later day before kickoff. Refresh rows are logged with no flag and no stake, and
+`refresh` snapshot each later day before kickoff (**none logged yet**: this went in with PR #514, merged
+Dec 4, 2026 01:16 UTC, and `prop_log.csv` had no `refresh` rows when this was written; fix C2 confirms
+they appear). Refresh rows are logged with no flag and no stake, and
 are never graded or shown on the Props section, so the record stays on the pricing snapshot. Readers
 that take the latest pull (the dashboards' ladders, `dashfeed.py`; the wind-under tag's fallback when a
 game has no close, `windtag.py`) pick them up. About 13 credits per game per day.
 
 `data/props/`, committed by the **Player props** Action (`.github/workflows/props.yml`):
 
-- `prop_log.csv` append-only: every side priced at every snapshot (open, pricing, refresh, close;
+- `prop_log.csv` append-only: every side priced at every snapshot (`snapshot` is `open`, `flag` for
+  pricing, `refresh` from Dec 4, 2026, or `close`;
   time, player, game, market,
   line, each book's prices, vig-free chance both ways, ours, edge, EV, stake, flagged, why
   not). Rows are never edited.
