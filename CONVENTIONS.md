@@ -1163,8 +1163,17 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   inputs (ESPN/CFBD lines, wind forecasts, starting QBs) recorded once by
   `scripts/shadow_cfb_build.py` and replayed by every college build. The reach check's college
   build runs `--offline`, which drops those inputs and matched the published board on only 83% of
-  numbers (Dec 4 first run); shards that fetched on their own also drifted apart (91%). Each shard
-  still builds its own baseline, and the merge re-bases every shard's columns on shard 1's. It is not run after each hourly market refresh (a full pass is about 40 rebuilds); the raw model
+  numbers (Dec 4 first run); shards that fetched on their own also drifted apart (91%). Even with
+  the same inputs, runners can differ in the last rounded digit (Dec 4, 7 PM UTC: about 1 college
+  number in 12, by 0.01 pt or 0.1 yd), so each column is stored against the baseline built on its
+  own runner (`live@<k>` where it differs from shard 1's `live`, plus a `shard` row), and
+  `shadow_read.py` compares it with that baseline. The two Dec 4 runs before this were re-based on
+  shard 1's baseline and carry that small drift in shards 2-4.
+- **`match_published` in `runs.csv`** compares the shadow's live build with the board as last
+  committed. It is high right after a board build (99.6% for NFL at 12:29 PM ET on Dec 4) and lower
+  when the inputs have moved since (60% at 2:15 PM ET, when the board was 4 hours old and injuries
+  and weather had updated). It measures input freshness, not a broken shadow: live vs a column is
+  always the same inputs on the same runner. It is not run after each hourly market refresh (a full pass is about 40 rebuilds); the raw model
   number and the weight are logged so a recheck can re-blend at any line, including the close.
 - **Reading it:** `scripts/shadow_read.py` (`git worktree add ../shadow-log shadow-log`): live vs one
   column per game, player, prop or leg, with snapshot rules `last` (last build before kickoff),

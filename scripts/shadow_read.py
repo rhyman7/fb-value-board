@@ -8,6 +8,8 @@
 
 --log is a checkout of the shadow-log branch (`git worktree add ../shadow-log shadow-log`).
 Each output row: kind, key, qty, game, kickoff (UTC), built (the build used), live, shadow.
+`live` is the baseline built on the same runner as the column (runners can differ in the last
+rounded digit), so live vs shadow is the row's effect alone.
 `shadow` is the board's number under that column: the logged value where it differed from live,
 otherwise live's own (the log stores only differences); empty where the column has no number (a
 player the flip took off the board, say).
@@ -61,11 +63,25 @@ def load(log: Path, league: str, col: str, kind: str | None = None, qty: str | N
         live = live[live["kind"] == kind]
     if qty:
         live = live[live["qty"] == qty]
+    # each column is stored against the baseline of the shard that ran it (live@<k>, where it differs
+    # from shard 1's `live`); runs before Dec 4, 2026, 7 PM UTC were re-based on shard 1 instead
+    shard = d[(d["col"] == "shard") & (d["key"] == col)].set_index("built")["value"].to_dict()
     sh = d[d["col"] == col][["built", "kind", "key", "qty", "value"]].rename(columns={"value": "logged"})
     sh["has"] = True
     out = live.rename(columns={"value": "live"}).merge(sh, on=["built", "kind", "key", "qty"], how="left")
     ran = set(d.loc[d["col"] == col, "built"]) | set(_runs_with(log, league, col))
     out = out[out["built"].isin(ran)] if ran else out.iloc[0:0]
+    base = out["live"].copy()
+    for b, k in shard.items():
+        if int(k) <= 1:
+            continue
+        own = d[(d["col"] == f"live@{int(k)}") & (d["built"] == b)][["built", "kind", "key", "qty", "value"]]
+        if len(own):
+            m = out[["built", "kind", "key", "qty"]].merge(own, on=["built", "kind", "key", "qty"], how="left",
+                                                          indicator=True)
+            hit = (m["_merge"] == "both").to_numpy()
+            base = base.where(~hit, m["value"].to_numpy())
+    out["live"] = base
     out["shadow"] = out["logged"].where(out["has"].fillna(False).astype(bool), out["live"])
     out["game"] = [_game(k, x) for k, x in zip(out["kind"], out["key"])]
     out["kickoff"] = out["game"].map(ko)

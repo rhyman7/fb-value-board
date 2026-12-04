@@ -63,22 +63,31 @@ def _meta(path, shard, cols):
                                 "match_published": 1.0}))
 
 
-def test_merge_rebases_on_shard_one(tmp_path):
+def test_merge_keeps_each_column_on_its_own_shard_baseline(tmp_path):
     parts, log = tmp_path / "parts", tmp_path / "log"
     parts.mkdir()
     log.mkdir()
     g1, g2 = "game|G1|proj_margin", "game|G2|proj_margin"
-    _part(parts / "nfl_1of2.csv.gz", [("live", g1, 3.0), ("live", g2, -1.0), ("a", g1, 2.5)])
+    ko = "game|G1|kickoff", "game|G2|kickoff"
+    t = pd.Timestamp("2026-12-06T18:00:00Z").timestamp()
+    _part(parts / "nfl_1of2.csv.gz", [("live", ko[0], t), ("live", ko[1], t), ("live", g1, 3.0), ("live", g2, -1.0),
+                                       ("a", g1, 2.5)])
     _meta(parts / "nfl_1of2.json", "1/2", ["a"])
-    # shard 2's own baseline has G2 at -1.2 (inputs a minute later); its column moved only G1
-    _part(parts / "nfl_2of2.csv.gz", [("live", g1, 3.0), ("live", g2, -1.2), ("b", g1, 4.0)])
+    # shard 2's runner rounds G2 differently (-1.01); its column moved only G1
+    _part(parts / "nfl_2of2.csv.gz", [("live", ko[0], t), ("live", ko[1], t), ("live", g1, 3.0), ("live", g2, -1.01),
+                                       ("b", g1, 4.0)])
     _meta(parts / "nfl_2of2.json", "2/2", ["b"])
     S.merge(parts, log)
     d = pd.read_csv(log / "nfl" / "2026_w14.csv.gz")
-    got = {(r.col, r.key): r.value for r in d.itertuples()}
-    assert got[("live", "G1")] == 3.0 and got[("a", "G1")] == 2.5
-    assert got[("b", "G1")] == 4.0
-    assert got[("b", "G2")] == -1.2                   # re-based: shard 2's G2 differs from shard 1's live
+    got = {(r.col, r.key, r.qty): r.value for r in d.itertuples()}
+    assert got[("live", "G2", "proj_margin")] == -1.0 and got[("live@2", "G2", "proj_margin")] == -1.01
+    assert ("b", "G2", "proj_margin") not in got                    # no drift logged as an effect
+    assert got[("shard", "b", "shard")] == 2.0
+    b = SR.load(log, "nfl", "b", kind="game", qty="proj_margin").set_index("key")
+    assert b.loc["G2", "live"] == -1.01 and b.loc["G2", "shadow"] == -1.01
+    assert b.loc["G1", "live"] == 3.0 and b.loc["G1", "shadow"] == 4.0
+    a_ = SR.load(log, "nfl", "a", kind="game", qty="proj_margin").set_index("key")
+    assert a_.loc["G2", "live"] == -1.0 and a_.loc["G1", "shadow"] == 2.5
     rc = pd.read_csv(log / "runs_columns.csv")
     assert set(rc["col"]) == {"a", "b"}
 
