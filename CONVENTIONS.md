@@ -940,7 +940,14 @@ boards in detail; this file is the rules.
   table shows the "Pinnacle moved our way" column and one note sentence only when `all.disc_n`
   is above zero. It never touches stakes, tiers, the bet sheet or the CLV guard. A separate file,
   not new columns on `ledger_results.csv`, because `recommended.py` appends with the same
-  `RES_COLS`.
+  `RES_COLS`. **Committed by the Update Actions (fix A9, Dec 4, 2026).** Until then neither
+  `update.yml` nor `update-cfb.yml` added the files, so each run rebuilt the whole log from the
+  stored snapshots on the runner and threw it away: the column showed, but the append-only
+  record never existed. Both Actions now commit them with the rest of the ledger. A write
+  failure is no longer swallowed: the pipelines print a `::warning title=Discovery ledger ...`
+  annotation (it shows on the run's summary page) and the traceback, and the rest of the ledger
+  still builds; stored quotes that can't be read (`market.quotes_at` returns None) get the same
+  warning. Keep any new ledger file in the commit step's list when you add one.
 - **Pinnacle since flagged (both boards, Nov 30, 2026; Ryan approved the mockup).** Display only,
   screen only (`.pinmv`, hidden in print). Each build, after `ledger.record`, `ledger.pin_moves`
   puts `pin_move` (`ev`, `pts`, `since`) on every sheet bet that is in the ledger and that Pinnacle
