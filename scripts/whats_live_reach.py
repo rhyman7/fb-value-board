@@ -72,19 +72,20 @@ def _jpath(obj, path):
 def apply_flip(flip: dict, root: Path = ROOT) -> list[str]:
     """Apply a row's flip to the files under root. Returns problems (and applies nothing) if any edit
     would not apply exactly as written."""
-    bad, plan = [], []
+    bad, plan, pending = [], [], {}
     for ed in flip.get("edits", []):
         f = root / ed["file"]
         if not f.is_file():
             bad.append(f"{ed['file']} not found")
             continue
-        text = f.read_text()
+        text = pending.get(f, f.read_text())   # edits to the same file stack (fix D4, Dec 4, 2026)
         if "find" in ed:
             n = text.count(ed["find"])
             if n != 1:
                 bad.append(f"{ed['file']}: the text to flip occurs {n} times, not once: {ed['find']!r}")
                 continue
-            plan.append((f, text.replace(ed["find"], ed["to"])))
+            pending[f] = text.replace(ed["find"], ed["to"])
+            plan.append((f, pending[f]))
         else:
             data = json.loads(text)
             path = ed.get("json_del") or ed.get("json_set") or ed.get("json_del_match")
@@ -106,7 +107,8 @@ def apply_flip(flip: dict, root: Path = ROOT) -> list[str]:
             except (KeyError, IndexError, TypeError):
                 bad.append(f"{ed['file']}: key {path} not found")
                 continue
-            plan.append((f, json.dumps(data, indent=1) + "\n"))
+            pending[f] = json.dumps(data, indent=1) + "\n"
+            plan.append((f, pending[f]))
     for d in flip.get("delete", []):
         if not (root / d).is_file():
             bad.append(f"{d} not found (the flip deletes it)")

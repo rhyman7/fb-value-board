@@ -1129,6 +1129,10 @@ boards in detail; this file is the rules.
   `flip.quiet` is for a setting that can do nothing in some weeks (the NFL Questionable shade and the
   college Questionable/GTD chance act only on players listed that week): no change is then QUIET,
   listed but neither passed nor a failure.
+  - A flip's edits to the same file stack, in order (fixed Dec 4, 2026, fix D4: before that each edit
+    started from the file on disk, so only the last edit to a file took effect; the multi-edit flips of
+    `cfb-pff-skill` and `cfb-pff-route-share` were applied only in part by the reach check and the
+    shadow columns until then).
   - Adding or changing a row means writing or updating its flip in the same pull request.
     `python scripts/whats_live_reach.py --static` checks every flip still applies (seconds; part of
     `--check`). The full run is about 2 minutes a row: `--rows id1,id2` for the rows you touched.
