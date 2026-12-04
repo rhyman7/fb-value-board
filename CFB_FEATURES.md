@@ -225,7 +225,15 @@ Monday open (13-12, CLV −2.6% ± 1.4%, 32% beat the close) and 17 at the close
 the open they did not hold their value: college retail totals that look better than Pinnacle's
 early in the week mostly mean Pinnacle moves first.
 
-## Market-residual margin (Nov 19, 2026): an 11-of-12 trade-off, applied provisionally (Ryan's call)
+## Market-residual margin (Nov 19, 2026): an 11-of-12 trade-off, applied provisionally (Ryan's call); switched off Dec 3, 2026
+
+**Switched off Dec 3, 2026** (`cfbmodel/config.STACK_MARGIN = False`; Project doc `claude/fix-decisions.md`,
+decision 0.1; fix A3). It never reached the game cards (below), the holdout gain (-0.024 ± 0.022, 1.1 SE) was the
+best of 4 versions, which is about what chance alone gives, and 2026 had been read before it was applied. The board
+keeps the single blend weight, so the cards did not change. It now waits (`data/whats_live.json`, "waiting") and
+goes on only if a pre-set recheck on college games kicked off after Nov 19, 2026 passes the keep rule against the
+blend, with the penalty and half-life fixed. The code path (`model.market_residual`, `stack_base`/`stack_c_line`,
+`slate.with_market`) stays, so turning it on is the flag.
 
 Plan written before the run (Project doc `claude/plan-fresh-eyes-structure-tests-2026-11-19.md`), results in
 `claude/fresh-eyes-structure-test-results-2026-11-19.md`; run with the PFF data. The board's two steps (ridge on
@@ -250,16 +258,18 @@ board and nothing changed there (FEATURES.md is unchanged). In the 2026 fit the 
 production carry the weight; points, talent and the market-implied ratings get almost none.
 
 
-**Fix, Dec 3, 2026: the stack now reaches Pinnacle-anchored games.** From Nov 19 to Dec 3, `slate.with_market`
-re-anchored every game Pinnacle quotes to Pinnacle's line and rebuilt the projection with the single blend
-weight (0.303), overwriting the stacked margin; only consensus-anchored games carried it. The player
-projections, built from the frame, kept the stacked margin at the consensus line, so the card and the
-players could disagree on the side (Texas Tech-Utah, week 14: Utah by 0.99 on the card, Texas Tech by 0.5 for
-the players). Now `model.walk_forward` keeps the stack's two parts (`stack_base`, `stack_c_line`: the fit
-has no intercept and no centring, so the residual is exactly base + c x line), `with_market` applies them
-at the anchor's line, and `pipeline.run` hands the anchored margin and total to the player projections.
-Early lines keep the opener weight. For the January recheck: on Pinnacle-anchored games kicked off Nov 20
-to Dec 3 the board showed, logged and priced the plain blend; the recheck rebuilds both arms itself.
+**What the board showed, Nov 19 to Dec 3, and the code fix (PR #516).** From Nov 19 to Dec 3 `slate.with_market`
+re-blended **every** game with a line with the single weight (0.303), Pinnacle- and consensus-anchored alike, so no
+game card, logged forecast, bet, Recommended pick or Parlays leg used the stacked margin (the Dec 3 review: all
+1,642 current-line rows since Nov 20 match the plain blend; PR #516's notes said consensus-anchored games kept it,
+which was wrong). Only the player projections, built from the frame, carried it, at the consensus line, so the
+card and the players could disagree on the side (Texas Tech-Utah, week 14: Utah by 0.99 on the card, Texas Tech
+by 0.5 for the players). PR #516 (merged Dec 3) made `model.walk_forward` keep the stack's two parts
+(`stack_base`, `stack_c_line`: the fit has no intercept and no centring, so the residual is exactly base + c x
+line), had `with_market` apply them at the anchor's line, and has `pipeline.run` hand the anchored margin and total
+to the player projections. The flag was switched off before any board build used that code, so with it off the
+cards and the players both use the blend at the anchor's line. For the recheck: the board showed, logged and
+priced the plain blend on every game since Nov 19; the recheck rebuilds both arms itself.
 
 ## Not tested yet
 

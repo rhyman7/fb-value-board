@@ -1447,23 +1447,23 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   first build of a new season downloads that season's injury reports and rosters once, about a minute).
   A failure keeps the game-day weight. Rechecked in January on the forecast log's logged inputs (Project doc
   `claude/january-recheck-additions.md`); `FRIDAY_WEIGHT = False` puts the board back as it was.
-- **College market-residual margin** (Nov 19, 2026, provisional, Ryan's call on an 11-of-12 trade-off;
-  CFB_FEATURES.md "Market-residual margin"; Project docs `claude/plan-fresh-eyes-structure-tests-2026-11-19.md`,
-  `claude/fresh-eyes-structure-test-results-2026-11-19.md`): `cfbmodel/model.market_residual`. With
-  `cfbmodel/config.STACK_MARGIN = True` the college adjusted spread (`proj_margin`) for games priced at the
-  current line is the line plus a ridge fit of (result - line) on `MARGIN_FEATS` and the line, no intercept,
-  each training season weighted 0.5 ** (age / `STACK_HALF_LIFE` = 4), penalty `STACK_ALPHA` = 500. The raw
-  model (`model_margin`), its breakdown, totals and early lines (the opener weight, `pipeline.py`) are
-  unchanged; `w_margin` is still measured and shown for early lines and as the fallback. The page wording
-  follows `meta.blend.stacked` (`site/make_cfb_template.py`). Don't change the penalty or half-life without a
-  new pre-set test. Rechecked in January on 2026 (Project doc `claude/january-recheck-additions.md`);
-  `STACK_MARGIN = False` puts the board back as it was. NFL not changed (nothing passed there).
-  **It must survive the anchor (Dec 3, 2026 fix).** `walk_forward` keeps the stack as `stack_base` and
-  `stack_c_line` (residual = base + c x line), `slate.with_market` applies them at the anchor's (Pinnacle's)
-  line instead of the weight, and `pipeline.run` passes the anchored margin and total to the player
-  projections, so the card and the players use one number. Early lines clear both columns. Pinned by
-  `tests/test_model.py::test_college_stack_survives_the_pinnacle_anchor`. Nov 19-Dec 3 the Pinnacle-anchored
-  games showed the plain blend (CFB_FEATURES.md).
+- **College market-residual margin: switched off** (applied Nov 19, 2026 on Ryan's call on an 11-of-12 trade-off;
+  **off since Dec 3, 2026**, Project doc `claude/fix-decisions.md` decision 0.1, fix A3; CFB_FEATURES.md
+  "Market-residual margin"; Project docs `claude/plan-fresh-eyes-structure-tests-2026-11-19.md`,
+  `claude/fresh-eyes-structure-test-results-2026-11-19.md`): `cfbmodel/model.market_residual`.
+  `cfbmodel/config.STACK_MARGIN = False`, so the college adjusted spread is the blend weight, as before Nov 19. With
+  it True, the adjusted spread for games priced at the current line would be the line plus a ridge fit of
+  (result - line) on `MARGIN_FEATS` and the line, no intercept, each training season weighted 0.5 ** (age /
+  `STACK_HALF_LIFE` = 4), penalty `STACK_ALPHA` = 500; raw model, breakdown, totals and early lines unchanged. It
+  is listed in `data/whats_live.json` "waiting" and goes on only if a pre-set recheck on college games kicked off
+  after Nov 19, 2026 passes the keep rule; don't switch it on, or change the penalty or half-life, any other way.
+  The page wording follows `meta.blend.stacked` (`site/make_cfb_template.py`), which the build sets from the fit.
+  The code that carries it through the anchor stays (PR #516, Dec 3, 2026): `walk_forward` keeps `stack_base` and
+  `stack_c_line` (residual = base + c x line), `slate.with_market` applies them at the anchor's line instead of
+  the weight, and `pipeline.run` passes the anchored margin and total to the player projections; with the flag off
+  both columns are blank and nothing changes. Pinned by
+  `tests/test_model.py::test_college_stack_survives_the_pinnacle_anchor`. Nov 19-Dec 3 every game with a line
+  showed the plain blend on its card; only the player projections carried the stack (CFB_FEATURES.md).
 - **College QB rushing chance shift** (Nov 13, 2026, provisional; FEATURES.md "Correcting the college QB
   rushing chance", `experiments/cfb_qb_rush_calibration_test.py`): `data/cfb/prop_params.json` carries
   `"chance_shift": {"rush_yds|QB": 0.30}`, a logit shift on the chance of the over that

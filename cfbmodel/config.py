@@ -50,13 +50,16 @@ QB_HALF_LIFE_DROPBACKS = 1400.0
 
 TOTAL_WEIGHT_CAP = 0.05
 BLEND_LOOKBACK = 8
-# Market-residual margin (Nov 19, 2026, Ryan's call on an 11-of-12 trade-off; provisional, January
-# recheck): the adjusted spread is the line plus a ridge fit of (result - line) on the margin inputs
-# and the line itself, each training season weighted 0.5 ** (age / STACK_HALF_LIFE). Replaces the one
-# blend weight for games priced at the current line; early lines keep the opener weight. CFB_FEATURES.md
-# "Market-residual margin"; Project docs claude/plan-fresh-eyes-structure-tests-2026-11-19.md and
-# claude/fresh-eyes-structure-test-results-2026-11-19.md. False restores the blend weight.
-STACK_MARGIN = True
+# Market-residual margin (Nov 19, 2026, Ryan's call on an 11-of-12 trade-off): the adjusted spread is
+# the line plus a ridge fit of (result - line) on the margin inputs and the line itself, each training
+# season weighted 0.5 ** (age / STACK_HALF_LIFE), in place of the one blend weight for games priced at the
+# current line. SWITCHED OFF Dec 3, 2026 (Project doc claude/fix-decisions.md, decision 0.1; fix A3): it
+# never reached the game cards (slate.with_market re-blended every game with a line until PR #516), the
+# holdout gain was 1.1 SE after picking 1 of 4 versions, and 2026 had been read before it was applied. It
+# waits (data/whats_live.json "waiting") and goes on only if a pre-set recheck on college games kicked off
+# after Nov 19, 2026 passes the keep rule. True turns it back on; the code path (PR #516) is kept.
+# CFB_FEATURES.md "Market-residual margin".
+STACK_MARGIN = False
 STACK_ALPHA = 500.0
 STACK_HALF_LIFE = 4.0
 EARLY_DAYS = 4

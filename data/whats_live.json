@@ -67,22 +67,6 @@
       "docs": ["claude/near-misses-and-rechecks.md", "FEATURES.md: Offensive-line input: linemen the name match loses"], "prs": [282]
     },
     {
-      "id": "cfb-market-residual", "league": "College", "area": "Game model", "since": "2026-11-19",
-      "title": "Market-residual margin",
-      "basis": "Ryan's call on an 11-of-12 trade-off",
-      "what": "The adjusted college spread is the line plus a ridge fit of (result − line) on the margin inputs and the line, recent seasons weighted more, in place of one blend weight. Early lines and totals are unchanged. From Dec 3, 2026 it also holds on games anchored to Pinnacle's line (slate.with_market had re-blended those with the single weight since Nov 19), and the player projections use the same anchored margin.",
-      "settings": [
-        {"label": "STACK_MARGIN", "file": "cfbmodel/config.py", "regex": "^STACK_MARGIN = (\\S+)"},
-        {"label": "STACK_ALPHA", "file": "cfbmodel/config.py", "regex": "^STACK_ALPHA = (\\S+)"},
-        {"label": "STACK_HALF_LIFE", "file": "cfbmodel/config.py", "regex": "^STACK_HALF_LIFE = (\\S+)"}
-      ],
-      "off": "Set STACK_MARGIN = False (restores the blend weight).",
-      "unseen": "College games kicked off after Nov 19, 2026 (about 300 with bowls).",
-      "rule": "Comes off if the post-Nov 19 average miss or RMS miss is worse. A mixed result on side win rate or bet-time miss goes to Ryan. No refit of the penalty or half-life on 2026.",
-      "code": ["cfbmodel/config.py"],
-      "docs": ["claude/fresh-eyes-structure-test-results-2026-11-19.md", "CFB_FEATURES.md: Market-residual margin"], "prs": [347]
-    },
-    {
       "id": "cfb-pff-skill", "league": "College", "area": "Player projections", "since": "2026-11-13",
       "title": "PFF skill and matchup inputs",
       "basis": "Kept under the rule; Ryan's go-ahead",
@@ -238,6 +222,13 @@
       "settings": [{"label": "fitted_through", "file": "data/cfb/prop_params.json", "json": ["meta", "fitted_through"]}],
       "why": "Applied Nov 4, 2026 (near-miss #6): better on all four stats at the 2025 lines.",
       "rule": "The 2026 live-log recheck still stands: Brier at 2026's live college lines against the earlier widths."
+    },
+    {
+      "id": "cfb-market-residual", "league": "College", "title": "Market-residual margin (stacked margin): switched off", "status": "waiting",
+      "settings": [{"label": "STACK_MARGIN", "file": "cfbmodel/config.py", "regex": "^STACK_MARGIN = (\\S+)"}, {"label": "STACK_ALPHA", "file": "cfbmodel/config.py", "regex": "^STACK_ALPHA = (\\S+)"}, {"label": "STACK_HALF_LIFE", "file": "cfbmodel/config.py", "regex": "^STACK_HALF_LIFE = (\\S+)"}],
+      "code": ["cfbmodel/config.py", "cfbmodel/model.py", "nflmodel/slate.py"],
+      "why": "Applied Nov 19, 2026 on Ryan's call (an 11-of-12 trade-off; holdout 1.1 SE, the best of 4 versions) but it never reached the game cards: slate.with_market re-blended every game with a line until PR #516 (Dec 3). Switched off Dec 3, 2026 (decision 0.1, fix A3) before it reached the board, so the board keeps the blend weight. PR #516's code stays; turning it on is the flag.",
+      "rule": "Goes on only if a pre-set recheck on college games kicked off after Nov 19, 2026 (unseen) passes the keep rule against the blend: better average miss, RMS miss and side win rate, average miss by 1+ SE. Penalty 500 and half-life 4 fixed; no refit on 2026."
     }
   ]
 }
