@@ -19,6 +19,12 @@ the same inputs, and the check fails if nothing the board writes under docs/ cha
   (run_cfb.py + the college Props section). Both run offline: no download, no Odds API call.
 - `flip.needs: ["pff"]`: the setting only does anything with the private PFF data (.pff-data/). Without
   it the row is reported SKIPPED (never passed); the Action checks the data out with PFF_DATA_TOKEN.
+- `flip.fresh`: saved files the offline build would otherwise reuse (a cache built from inputs the
+  setting reads). The row gets its own baseline: both builds run with these files deleted, so both
+  rebuild them.
+- `flip.quiet`: why the setting can do nothing in some weeks (it acts only on players listed
+  Questionable, say). If nothing changes, the row is reported QUIET: not passed, and not a failure
+  of the run. It is REACHES in a week when it acts.
 - `flip.skip`: a reason the row cannot be flipped (a fitted value, not a switch). Reported, never passed.
 - A `waiting` row is switched off, so its flip turns it ON: the same question, the other way round.
 
@@ -127,6 +133,8 @@ def static_problems(data: dict) -> list[str]:
             continue
         if "skip" in fl:
             continue
+        out += [f"{e['id']}: flip.fresh names {f}, which doesn't exist (a new season's file?)"
+                for f in fl.get("fresh", []) if not (ROOT / f).is_file()]
         if not set(fl.get("boards", [])) <= set(BOARDS) or not fl.get("boards"):
             out.append(f"{e['id']}: flip.boards must name nfl and/or cfb")
         import tempfile, shutil
@@ -212,7 +220,21 @@ def main() -> int:
             results.append((e["id"], "SKIPPED", "needs the private PFF data (.pff-data/), not here"))
             continue
         boards = fl["boards"]
-        for b in boards:                                # the unflipped build, once per board per run
+        fresh = fl.get("fresh", [])
+
+        def clear():
+            for p in fresh:
+                (ROOT / p).unlink(missing_ok=True)
+        if fresh:                                       # this row's own baseline, its caches rebuilt
+            t = time.time()
+            clear()
+            ref, err = build(boards)
+            restore()
+            if err:
+                results.append((e["id"], "FAILED", f"the baseline with {', '.join(fresh)} rebuilt broke: {err}"))
+                continue
+            print(f"  baseline {e['id']} (caches rebuilt): {time.time() - t:.0f} s", flush=True)
+        for b in [] if fresh else boards:               # the unflipped build, once per board per run
             if b not in base:
                 t = time.time()
                 fp, err = build([b])
@@ -224,16 +246,20 @@ def main() -> int:
                 print(f"  baseline {b}: {len(fp)} files, {time.time() - t:.0f} s", flush=True)
         t = time.time()
         apply_flip(fl)
+        clear()
         fp, err = build(boards)
         restore()
         if err:
             results.append((e["id"], "FAILED", f"the build with it flipped broke: {err}"))
         else:
-            ref = {k: v for b in boards for k, v in base[b].items()}
+            ref = ref if fresh else {k: v for b in boards for k, v in base[b].items()}
             moved = sorted(k for k in set(ref) | set(fp) if ref.get(k) != fp.get(k))
-            results.append((e["id"], "REACHES" if moved else "FAILED",
-                            f"{len(moved)} files change: {', '.join(moved[:4])}{' ...' if len(moved) > 4 else ''}" if moved
-                            else "flipping it changes nothing the board writes under docs/"))
+            if moved:
+                results.append((e["id"], "REACHES", f"{len(moved)} files change: {', '.join(moved[:4])}{' ...' if len(moved) > 4 else ''}"))
+            elif fl.get("quiet"):
+                results.append((e["id"], "QUIET", f"nothing changes this week; {fl['quiet']}"))
+            else:
+                results.append((e["id"], "FAILED", "flipping it changes nothing the board writes under docs/"))
         print(f"  {results[-1][0]}: {results[-1][1]} ({time.time() - t:.0f} s)", flush=True)
 
     print()
@@ -241,7 +267,8 @@ def main() -> int:
         print(f"{verdict:8} {rid}: {why}")
     failed = [r for r in results if r[1] == "FAILED"]
     print(f"\n{sum(r[1] == 'REACHES' for r in results)} reach the board, {len(failed)} failed, "
-          f"{sum(r[1] == 'SKIPPED' for r in results)} skipped (listed above, not passed).")
+          f"{sum(r[1] == 'QUIET' for r in results)} quiet this week, "
+          f"{sum(r[1] == 'SKIPPED' for r in results)} skipped (quiet and skipped are listed above, not passed).")
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
         with open(out, "a") as f:

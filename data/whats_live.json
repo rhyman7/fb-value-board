@@ -60,7 +60,7 @@
     },
     {
       "id": "nfl-ol-name-match", "league": "NFL", "area": "Game model", "since": "2026-11-11",
-      "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/injuries.py", "find": "ALIAS_GROUPS = (\"ol\",)", "to": "ALIAS_GROUPS = ()"}]},
+      "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/injuries.py", "find": "ALIAS_GROUPS = (\"ol\",)", "to": "ALIAS_GROUPS = ()"}], "fresh": ["data/cache/injury_groups_2026.csv", "data/cache/ol_core_2026.csv"], "note": "The offline build reuses this season's saved injury groups, which the name match feeds; both builds rebuild them (fresh)."},
       "title": "Offensive-line names matched loosely",
       "basis": "Ryan's call after a flat test",
       "what": "A lineman the snap counts, roster and injury report spell differently (a dropped \"Jr.\", \"DJ\" for \"Delmar\") no longer counts as missing every week.",
@@ -480,7 +480,7 @@
     },
     {
       "id": "nfl-questionable-shade",
-      "flip": {"boards": ["nfl"], "delete": ["data/questionable_shade.json"]},
+      "flip": {"boards": ["nfl"], "delete": ["data/questionable_shade.json"], "quiet": "it shades only RB/WR/TE listed Questionable on this week's report (the board showed 6-7 on Nov 28-29 and none Dec 1-3)."},
       "league": "NFL",
       "area": "Player projections",
       "since": "2026-11-09",

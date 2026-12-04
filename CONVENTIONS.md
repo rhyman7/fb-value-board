@@ -1077,6 +1077,10 @@ boards in detail; this file is the rules.
   exact "off" (a fitted value, old values not kept) `flip.note` says what it does instead; a row with
   no way to flip it has `"flip": {"skip": reason}` and is reported SKIPPED, never passed. Rows marked
   `"needs": ["pff"]` only do anything with the private PFF data and are SKIPPED without it.
+  `flip.fresh` lists saved files the offline build would otherwise reuse (the OL name match feeds
+  this season's saved injury groups): the row gets its own baseline and both builds rebuild them.
+  `flip.quiet` is for a setting that can do nothing in some weeks (the Questionable shade acts only
+  on players listed Questionable): no change is then QUIET, listed but neither passed nor a failure.
   - Adding or changing a row means writing or updating its flip in the same pull request.
     `python scripts/whats_live_reach.py --static` checks every flip still applies (seconds; part of
     `--check`). The full run is about 2 minutes a row: `--rows id1,id2` for the rows you touched.
@@ -1086,8 +1090,7 @@ boards in detail; this file is the rules.
     pull requests that touch the models, the list or the data files, and on Mondays in season. It
     commits nothing and is separate from the board builds: a red run never stops a board, but a
     FAILED row means the setting does nothing on the board, so fix the code or the row before
-    merging. A FAILED row whose effect depends on the week (no Questionable player that week, say)
-    is noted in the row's `flip.note`, not skipped.
+    merging.
 - The list holds changes that are **live**. Tests not kept, leads and forward-only records stay in
   the January recheck documents. The changes kept Nov 4 to 10, 2026 under the earlier "any
   improvement" rule are itemised as their own rows (basis "Kept Nov 4-10 ..."; Dec 3, 2026, fix A5),
