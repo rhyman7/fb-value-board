@@ -1156,3 +1156,19 @@ what had been seen); results `claude/nfl-live-calibration-rerun-results-2026-12-
   Bias on 2022-25 goes from +1.23 yards to -0.33. Reported, 2026 live: receiving yards -0.0015 ± 0.0012.
 - **Rushing (RB): stopped at tuning** (squared miss on rushing yards 2017-21 worse, +1.34 ± 1.77). Not kept.
 - Nothing applied; the receiving trade-off is with Ryan.
+
+## The expected-shares fix in the board's real chain (Dec 3, 2026): not kept
+
+The two entries above scored the plain projection alone. On the board, wide receivers' and running backs' receptions,
+receiving yards, carries and rushing yards come from the boosted model (`players_ml.ADOPT`) on top of it. Plan (with
+that correction): Project doc `claude/plan-nfl-live-chain-expected-shares-test-2026-12-03.md`; results
+`claude/nfl-live-chain-expected-shares-results-2026-12-03.md`. Script `experiments/nfl_live_chain_test.py` (needs
+`PFF_DATA_DIR`; scores only), output `experiments/out/nfl_live_chain_test.json`.
+
+- A1: the plain step from the expected-set fit, boosted model as now. A2: boosted model also trained on expected-set rows.
+- **WR receiving:** passed tuning; holdout 2 of 5 (A1) and 1 of 5 (A2). A1 was worse on the 2025 receptions lines
+  (+0.0019 ± 0.0010) and flat on receiving yards; better on squared miss for yards (-3.04 ± 1.34) and floor rungs.
+- **RB receiving, RB rushing, TE receiving:** stopped at tuning (squared miss worse on at least one stat).
+- Nothing kept and nothing applied. The boosted model reads shares and recent usage directly, so it already absorbs
+  most of what the fix repairs in the plain step. The low lean itself remains (WR receiving yards 1.1 low on 2022-25
+  in the rebuilt chain). **This supersedes the earlier recommendation to apply the receiving piece.**
