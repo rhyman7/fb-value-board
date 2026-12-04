@@ -3744,7 +3744,7 @@ rise from 0.09 to 0.31 on the Dec 3 cache and resize every NFL stake the factor 
 code reproduces the test's C to within 0.00003 on all 3,283 games. **Recheck:** the full 2026 regular season against
 the board's number without C (Brier, log loss, EV>0 moneyline return); removed if worse on any.
 
-## How many seasons the passing-yards calibration uses (Dec 3, 2026): NFL a trade-off (5 of 7), nothing applied
+## How many seasons the passing-yards calibration uses (Dec 3, 2026): NFL six seasons applied (a 5-of-7 trade-off, Ryan's call, provisional)
 
 The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to
 the season being built: the previous season only in the NFL, the previous two in college (and one earlier
@@ -3766,4 +3766,11 @@ the pricing snapshot with bet-time (0.25345 to 0.25088; books 0.25016); the gain
 Lines matched 89-93% a season (under the 95% mark every season; the same props for both fits). Most of
 2021-26 had been looked at for one against six before the plan was written. Two errors in the first run were
 fixed before the report (history reaching before 2013; two-sided alternates counted as main lines); the
-verdict was 5 of 7 before and after. Not applied: Ryan's call.
+verdict was 5 of 7 before and after.
+
+**Applied provisionally on Ryan's call (Dec 3, 2026), NFL passing yards only:** `players.OWN_HISTORY =
+{"pass_yds": 6}`, so the board's passing-yards calibration uses up to six seasons (never before 2013) whatever
+season is being built; every other stat keeps the board's fit. Checked on the full table: the board path's
+2026 passing yards equal the tested six-season fit exactly, attempts, completions, touchdowns, interceptions
+and receiving are unchanged, and the tests' walk-forward is unchanged. Rechecked in January on games after
+the change. College: left as it is, and closed (CFB_FEATURES.md).
