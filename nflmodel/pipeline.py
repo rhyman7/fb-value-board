@@ -228,7 +228,8 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
     w_early = float(opening["weight"]) if opening and opening.get("weight") is not None else float(info[season]["w_margin"])
     # the edge haircut: the share of claimed edge that has shown up in the graded bets of the
     # last eight seasons; stakes are sized from it (config.EDGE_HAIRCUT), EV and probabilities are not
-    haircut = backtest.edge_haircut(graded, season) if with_backtest else (prev.get("meta") or {}).get("haircut")
+    # measured on the moneylines as priced before version C (config.NFL_WIN_ADJ), so C leaves stakes alone
+    haircut = backtest.edge_haircut(backtest.pre_win_adj(graded, frame, dists), season) if with_backtest else (prev.get("meta") or {}).get("haircut")
     h_factor = haircut_factor(haircut, verbose)
     today = pd.Timestamp(dt.datetime.now(dt.timezone.utc).date())
     frame = frame.copy()

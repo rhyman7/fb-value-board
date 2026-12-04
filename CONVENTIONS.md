@@ -769,6 +769,19 @@ boards in detail; this file is the rules.
   kind a staked bet would be a new bet type and goes through the pre-set test rule. The Closing
   line value table says "Recorded, never staked" for it. Rows already in the ledger keep the
   stake they were written with.
+- **NFL win chance, version C (Dec 3, 2026; Ryan's call on a trade-off, provisional).** With
+  `config.NFL_WIN_ADJ` on, `bets.curves(source="proj")` refits the board's home win chance (ties set
+  aside) with the market's power no-vig chance in log-odds, `logit p = a + b·logit(fair_ml) +
+  c·logit(board)`, using `config.WIN_ADJ_WEIGHTS[season]`, which `bets.fit_distribution` puts on the
+  NFL `dist` as `win_adj`. Each season's weights are fitted on 2010 through the season before, so
+  the backtest stays walk-forward; a season not in the table uses the latest earlier one until the
+  refit, which is done once a season before Week 1 (the recipe is in the config comment). It skips
+  final-week games, games with no moneyline, the `model` and `line` sources, and college (the
+  college `dist` never carries `win_adj`). **The edge haircut is measured on the moneylines priced
+  without it** (`backtest.pre_win_adj`), because C's smaller moneyline claims would otherwise
+  raise the NFL factor (0.09 → 0.31 on the Dec 3 cache) and with it every NFL stake the factor
+  sizes. Changing that is Ryan's call. Tests and research scripts that need "the board before C"
+  drop `win_adj` from the dist (`experiments/nfl_ml_logodds_test.py`) or set `NFL_WIN_ADJ = False`.
 - **Stakes (both boards).** Quarter Kelly, capped at 3% a bet, 5% a game, all sides
   together (`config.MAX_GAME_STAKE`, `slate.cap_game`: every stake in the game is scaled
   down by one factor), and 10% a week, everything the sheet flags that week together

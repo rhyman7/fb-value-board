@@ -40,7 +40,21 @@ def fit_distribution(games: pd.DataFrame, before_season: int, lookback: int = 10
     won, mu = (a.result > 0).to_numpy(), a.spread_line.to_numpy(float)
     nll = lambda sd: -np.sum(np.where(won, log_ndtr(mu / sd), log_ndtr(-mu / sd)))
     sd_w = float(minimize_scalar(nll, bounds=(8.0, 16.0), method="bounded").x)
-    return {"margin": mm, "total": tm, "sd_margin": sd_m, "sd_total": sd_t, "sd_win": sd_w, "n": int(len(h))}
+    out = {"margin": mm, "total": tm, "sd_margin": sd_m, "sd_total": sd_t, "sd_win": sd_w, "n": int(len(h))}
+    wa = win_adj_weights(before_season)
+    if wa is not None:
+        out["win_adj"] = wa
+    return out
+
+
+def win_adj_weights(season: int):
+    """Version C weights for a season (config.WIN_ADJ_WEIGHTS), or None when NFL_WIN_ADJ is off or
+    the season is before the first fitted one. A season not yet in the table uses the latest
+    earlier season's weights (each was fitted only on seasons before it) until the refit."""
+    if not getattr(C, "NFL_WIN_ADJ", False):
+        return None
+    keys = [k for k in C.WIN_ADJ_WEIGHTS if k <= season]
+    return list(C.WIN_ADJ_WEIGHTS[max(keys)]) if keys else None
 
 
 def _fmt(x: float, signed: bool = True) -> str:
@@ -90,6 +104,15 @@ def curves(df: pd.DataFrame, dist: dict, source: str = "proj", margins=None, tot
     fair_ml, _ = O.no_vig_power(col("home_moneyline"), col("away_moneyline"))
     implied = np.where(np.isnan(fair_ml), raw_spread, dist["sd_win"] * ndtri(np.clip(fair_ml, 1e-4, 1 - 1e-4)))
     h_win = ndtr((implied + d_margin) / dist["sd_win"]) * (1 - tie)
+    wa = dist.get("win_adj") if source == "proj" else None
+    if wa is not None:     # version C (config.NFL_WIN_ADJ): refit the board's win chance with the market's in log-odds
+        fw = (df["final_week"].fillna(False).astype(bool).to_numpy() if "final_week" in df
+              else np.zeros(len(df), bool))
+        ok = ~np.isnan(fair_ml) & ~fw & (tie < 1)
+        lg = lambda p: np.log(p / (1 - p))
+        p_board = np.clip(h_win / np.where(tie < 1, 1 - tie, 1), 1e-4, 1 - 1e-4)
+        lp = wa[0] + wa[1] * lg(np.clip(np.nan_to_num(fair_ml, nan=0.5), 1e-4, 1 - 1e-4)) + wa[2] * lg(p_board)
+        h_win = np.where(ok, (1 / (1 + np.exp(-lp))) * (1 - tie), h_win)
     a_win = 1 - tie - h_win
     return {"pm": pm, "pt": pt, "tie": tie, "h_win": h_win, "a_win": a_win, "spread": spread, "total": total,
             "margins": MG, "totals": TT, "loc_m": loc_m, "loc_t": loc_t}     # loc_*: the curves' centres (derivs.half_curves)

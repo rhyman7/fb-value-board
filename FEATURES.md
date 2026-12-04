@@ -3704,3 +3704,42 @@ scale 14.3%. The review's gap is a recent NFL pattern, not a shape the earlier s
 curve was within half a point at -17.5 and -14; on 2020-25 overs cleared 93.7% and 88.8% there against 91.8% and
 86.6%. College shows no such gap in either period. A plain normal curve with its width fitted the same way as A and B
 (a reference) is indistinguishable from the board's.
+
+## NFL win chance, version C (Dec 3, 2026): Ryan's call on a trade-off, live and provisional
+
+From the Benter-style log-odds test (Project docs `claude/plan-nfl-moneyline-logodds-step-test-2026-12-03.md` and
+`claude/nfl-moneyline-logodds-results-2026-12-03.md`; `experiments/nfl_ml_logodds_test.py`, PR #507). Version C refits
+the board's win chance with the market's in log-odds, `logit p = a + b·logit(fair_ml) + c·logit(board)`, walk-forward from
+2010. It failed the keep rule: worse on 2014-18 (Brier +0.00033 ± 0.00042, log loss +0.00121 ± 0.00114), better on
+2019-25 by 1.3-1.5 SE on all three measures (Brier −0.00036 ± 0.00024, log loss −0.00075 ± 0.00056, moneyline profit
++0.015 ± 0.010 a game). Ryan kept it as a trade-off on Dec 3, 2026.
+
+By season (C minus the board):
+
+| Season | Brier | Board units | C units |
+|---|---|---|---|
+| 2014 | +0.00040 | +21.0 | +30.8 |
+| 2015 | +0.00006 | +39.7 | +39.9 |
+| 2016 | +0.00023 | +10.1 | +10.1 |
+| 2017 | +0.00039 | −16.6 | −5.2 |
+| 2018 | +0.00055 | +18.3 | +0.9 |
+| 2019 | −0.00034 | −7.6 | −11.4 |
+| 2020 | −0.00121 | −13.3 | +5.9 |
+| 2021 | −0.00085 | +2.3 | +15.7 |
+| 2022 | −0.00028 | −13.3 | −10.6 |
+| 2023 | +0.00052 | −2.5 | −10.8 |
+| 2024 | −0.00010 | −1.9 | +6.0 |
+| 2025 | −0.00028 | −2.0 | −3.4 |
+
+Accuracy improved in 6 of the 7 holdout seasons. Almost all of the moneyline gain came in 2020-21, so don't expect the
+return to repeat. The weights have drifted toward the market (b from −0.30 in 2015 to +0.34 in 2025; 2026: a −0.055,
+b 0.356, c 0.667), so in recent seasons it mostly shrinks the board's number toward the market's. It doesn't fix the
++300-or-longer moneylines (−60% on 48 holdout bets); that is the separate cap test, graded Jan 12, 2027 on the
+number before C.
+
+**What changes:** NFL moneyline win chances and EV (Model leans, the price table and the moneyline rows), and parlays with
+moneyline legs. Moneylines are still never a bet outside the price tier, which needs no model, so no stake changes.
+The edge haircut is measured on the moneylines priced without C (`backtest.pre_win_adj`); measured with C it would
+rise from 0.09 to 0.31 on the Dec 3 cache and resize every NFL stake the factor sizes. On the Dec 3 cache the board's
+code reproduces the test's C to within 0.00003 on all 3,283 games. **Recheck:** the full 2026 regular season against
+the board's number without C (Brier, log loss, EV>0 moneyline return); removed if worse on any.

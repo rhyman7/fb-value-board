@@ -34,6 +34,26 @@ def grade_all(games: pd.DataFrame, frame: pd.DataFrame) -> tuple[pd.DataFrame, d
     return pd.concat(parts, ignore_index=True), dists
 
 
+def pre_win_adj(graded: pd.DataFrame, frame: pd.DataFrame, dists: dict) -> pd.DataFrame:
+    """The graded table with the market-adjusted moneyline rows priced as before version C
+    (config.NFL_WIN_ADJ). The edge haircut is measured on this, so turning version C on changes
+    the moneyline numbers shown but not the stakes the haircut sizes (Ryan, Dec 3, 2026)."""
+    if not any("win_adj" in d for d in dists.values()):
+        return graded
+    parts = []
+    for s, dist in dists.items():
+        played = frame[(frame.season == s) & frame.played & frame.spread_line.notna()]
+        if played.empty:
+            continue
+        b = B.price_games(played, {k: v for k, v in dist.items() if k != "win_adj"}, "proj")
+        b["source"] = "proj"
+        parts.append(b[b.market == "Moneyline"])
+    if not parts:
+        return graded
+    keep = graded[~((graded.source == "proj") & (graded.market == "Moneyline"))]
+    return pd.concat([keep] + parts, ignore_index=True)
+
+
 def _record(b: pd.DataFrame) -> dict:
     w, l, p = int((b.outcome > 0).sum()), int((b.outcome < 0).sum()), int((b.outcome == 0).sum())
     n = len(b)

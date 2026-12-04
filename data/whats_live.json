@@ -187,6 +187,21 @@
       "rule": "Goes back to the NFL values if log loss or Brier of the four-way outcome is worse on those games. Refitted only at the January recheck.",
       "code": ["nflmodel/parlays.py"],
       "docs": ["claude/plan-cfb-parlay-side-total-correlation-2026-12-01.md", "PROPS.md: College side-and-total correlation"], "prs": [456]
+    },
+    {
+      "id": "nfl-win-chance-c", "league": "NFL", "area": "Moneylines", "since": "2026-12-03",
+      "title": "Win chance refitted with the market (version C)",
+      "basis": "Ryan's call on a trade-off",
+      "what": "The board's NFL win chance (ties set aside) is refitted with the market's power no-vig chance in log-odds: about two-thirds the board's number and one-third the market's in 2026, with a small pull away from the home side. It moves moneyline win chances and EV, and parlays with moneyline legs. Spreads, totals, props, first halves, the final week and college are unchanged, and the edge haircut is still measured on the moneylines as priced before it, so stakes don't move.",
+      "settings": [
+        {"label": "NFL_WIN_ADJ", "file": "nflmodel/config.py", "regex": "^NFL_WIN_ADJ = (\\S+)"},
+        {"label": "WIN_ADJ_WEIGHTS[2026]", "file": "nflmodel/config.py", "regex": "^    2026: (\\[[^\\]]*\\])"}
+      ],
+      "off": "Set NFL_WIN_ADJ = False in nflmodel/config.py.",
+      "unseen": "The full 2026 regular season (the test scored 2014-2025).",
+      "rule": "Removed if, on the 2026 regular season, it is worse than the board's number without it on Brier, log loss or the EV>0 moneyline return, graded at the nflverse close. Graded by the Jan 12, 2027 scheduled task.",
+      "code": ["nflmodel/bets.py", "nflmodel/backtest.py", "nflmodel/pipeline.py"],
+      "docs": ["claude/nfl-moneyline-logodds-results-2026-12-03.md", "FEATURES.md: NFL win chance, version C"], "prs": [507]
     }
   ],
   "groups": [
