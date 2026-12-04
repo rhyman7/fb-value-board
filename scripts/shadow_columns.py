@@ -193,8 +193,8 @@ def board_week(league: str) -> tuple[int, int]:
 
 def _off(e: dict, board: str) -> dict:
     """How a row is switched for its own column and for all_off: `shadow.off` where the row has one
-    (the flip doesn't give the true off: role-change-spread's flip empties rolechange.APPLIED, which
-    only steers refits, so the board's numbers don't move), else its reach-check `flip`."""
+    (for a row whose flip doesn't give the true off; none since fix D4 moved role-change-spread to
+    waiting, Dec 4, 2026), else its reach-check `flip`."""
     so = (e.get("shadow") or {}).get("off")
     if not so:
         return {"flips": [e["flip"]], "copy": {}}

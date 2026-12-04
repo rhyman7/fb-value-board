@@ -9,10 +9,12 @@ including the last one. Known before kickoff: only earlier games count. 0 with f
 earlier appearances, or when his last appearance is older than last season.
 
 Read by props.role(): where a fit carries a role-change term (CountFit.d, YardsFit.e) the spread
-widens after a change. Applied Nov 17, 2026, provisional [whats_live: role-change-spread] (FEATURES.md "Prop spread that widens after
-a role change", experiments/role_change_spread_test.py): NFL WR/TE/RB receptions and receiving yards
-(data/prop_params.json) and college RB carries and rushing yards (data/cfb/prop_params.json). Every
-other fit has the term at 0 and prices exactly as before.
+widens after a change. Applied Nov 17, 2026 (FEATURES.md "Prop spread that widens after a role change",
+experiments/role_change_spread_test.py) to NFL WR/TE/RB receptions and receiving yards and college RB
+carries and rushing yards; switched OFF Dec 4, 2026 (decision 0.2, fix D4): waiting
+[whats_live: role-change-spread]. Off means those fits were refitted WITHOUT the term in
+data/prop_params.json and data/cfb/prop_params.json (experiments/d4_role_change_off.py), so every fit
+has the term at 0. APPLIED is empty so a refit doesn't put it back.
 """
 from __future__ import annotations
 
@@ -22,9 +24,12 @@ import pandas as pd
 CAP = 0.30
 HALF_LIFE = 4.0
 COLS = ("role_chg_car", "role_chg_rec")
-# the fits that carry the term (the pieces that passed, Ryan's call Nov 17, 2026); a refit of either
-# parameter file keeps them (props_calibration.py --production / --role-change, cfb_propdist_test.py --save)
-APPLIED = {"nfl": [("receptions", "WR"), ("receptions", "TE"), ("receptions", "RB"),
+# the fits that carry the term; a refit of either parameter file keeps them (props_calibration.py
+# --production / --role-change, cfb_propdist_test.py --save). Empty since Dec 4, 2026 (fix D4). The pieces
+# that were on (Nov 17): nfl receptions and rec_yds for WR/TE/RB; cfb carries and rush_yds for RB
+# (ROLE_ON below, for tests and the waiting row's "on" flip).
+APPLIED = {"nfl": [], "cfb": []}
+ROLE_ON = {"nfl": [("receptions", "WR"), ("receptions", "TE"), ("receptions", "RB"),
                    ("rec_yds", "WR"), ("rec_yds", "TE"), ("rec_yds", "RB")],
            "cfb": [("carries", "RB"), ("rush_yds", "RB")]}
 CATCH = {"nfl": "targets", "cfb": "receptions"}

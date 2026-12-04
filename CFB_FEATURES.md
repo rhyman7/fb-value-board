@@ -634,7 +634,7 @@ and it is the reason these stay unstaked.
 
 Both leagues; written up in FEATURES.md under the same heading. College: the elastic net market-residual
 margin and total failed on tuning; every college props addition that could be scored stays (PFF skill
-pairs, QB rushing shift, role change in rushing, Parlays nudge). The big-underdog QB term and the
+pairs, QB rushing shift, role change in rushing (switched off Dec 4, 2026 by decision 0.2, fix D4; waiting), Parlays nudge). The big-underdog QB term and the
 Questionable/GTD shading cannot be switched off on 2017-25 and stay with their January rechecks.
 
 ## The wind under on archived forecasts (Dec 2, 2026): not proposed; college wind stays a display tag

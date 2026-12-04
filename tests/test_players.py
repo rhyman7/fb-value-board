@@ -1,7 +1,10 @@
-
-
-def test_passing_yards_keeps_six_seasons_of_history_when_the_board_builds_one_season():
+def test_passing_yards_keeps_six_seasons_of_history_when_the_board_builds_one_season(monkeypatch):
     from nflmodel import players as PL
+    # off since fix D4 (Dec 4, 2026): every stat, passing yards included, has the previous season only
+    assert PL.OWN_HISTORY == {}
+    assert PL.history_from("pass_yds", 2026, 2026) == PL.history_from("rec_yds", 2026, 2026) == 2025
+    # the waiting row's "on" (OWN_HISTORY = {"pass_yds": 6}): six seasons for passing yards only
+    monkeypatch.setattr(PL, "OWN_HISTORY", {"pass_yds": 6})
     # the board: walk_forward(first_test=season). Every other stat has the previous season only.
     assert PL.history_from("rec_yds", 2026, 2026) == 2025 and PL.history_from("pass_td", 2026, 2026) == 2025
     assert PL.history_from("pass_yds", 2026, 2026) == 2020

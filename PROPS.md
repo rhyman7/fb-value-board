@@ -42,6 +42,11 @@ Every stat also carries a small fitted chance the player leaves early or loses h
 (injury, blowout, benching): a second component with a fraction of the usual volume. It
 mostly fattens the low end. The mean is kept equal to the projection.
 
+The role-change term that widened the spread after a role change (NFL WR/TE/RB receptions and
+receiving yards, college RB carries and rushing yards; Nov 17, 2026) is off since Dec 4, 2026
+(decision 0.2, fix D4): those fits were refitted without it, and it waits for its recheck
+(`data/whats_live.json`, `role-change-spread`).
+
 Outcomes are whole numbers, so lines settle the way books settle them: on a half-point line
 there is no push; on a whole-number line the push chance is reported separately.
 
