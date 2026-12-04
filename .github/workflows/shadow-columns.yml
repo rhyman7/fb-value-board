@@ -1,0 +1,167 @@
+name: Shadow columns
+
+# Shadow columns (fix D1, Dec 4, 2026; CONVENTIONS.md "Shadow columns"): for every row in
+# data/whats_live.json, the board's numbers rebuilt with that row switched (off for a live row, on
+# for a waiting one), plus one column with every live row off, next to the live numbers. Game
+# margins and totals, win chances, player projections, prop chances and Parlays legs, for games not
+# yet kicked off. The January rechecks read them with scripts/shadow_read.py.
+#
+# Apart from the board builds on purpose: it never writes docs/ or main, and a red run never stops a
+# board. It commits only to the shadow-log branch. Builds are offline from the same inputs (the
+# reach check's flips, scripts/whats_live_reach.py): no Odds API key here, no credits.
+on:
+  schedule:
+    - cron: "31 13 * 9-12,1-2 *"     # daily 13:31 UTC, after Update board (11:17), College props (12:13), Update college board (12:43) and Player props (12:47)
+    - cron: "31 17,21 * 11-12,1 6"   # Saturdays, after the 16:43 and 20:43 college builds (and the late-season NFL Saturday games)
+  workflow_dispatch:
+    inputs:
+      params:
+        description: "Also build the 2025-fitted NFL prop parameters (role-change variants; once)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shadow-columns
+  cancel-in-progress: false
+
+jobs:
+  params:
+    if: github.event_name == 'workflow_dispatch' && inputs.params
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download the inputs (an ordinary quick build), then back to the commit
+        run: |
+          python run.py --no-backtest
+          git checkout -- . && git clean -fdq
+      - name: Fit the NFL prop widths on 2019-2025, role change on and off
+        run: python experiments/shadow_params_2025.py "$RUNNER_TEMP/params"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-params
+          path: ${{ runner.temp }}/params/
+
+  run:
+    needs: params
+    if: always() && needs.params.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [nfl, cfb]
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: PFF data (private)
+        uses: actions/checkout@v5
+        continue-on-error: true
+        with:
+          repository: rhyman7/pff-data
+          token: ${{ secrets.PFF_DATA_TOKEN }}
+          path: .pff-data
+          sparse-checkout: |
+            nfl/**/*_receiving_summary.csv.gz
+            nfl/**/*_passing_summary.csv.gz
+            nfl/**/*_team_overview.csv.gz
+            ncaa/**/*_receiving_summary.csv.gz
+            ncaa/**/*_offense_summary.csv.gz
+            ncaa/**/*_defense_summary.csv.gz
+            ncaa/**/*_passing_summary.csv.gz
+            ncaa/**/*_team_overview.csv.gz
+          sparse-checkout-cone-mode: false
+      - name: The shadow log (for the 2025-fitted parameter files)
+        uses: actions/checkout@v5
+        continue-on-error: true            # the first run, before the branch exists
+        with:
+          ref: shadow-log
+          path: shadow-log
+          sparse-checkout: params
+      - name: 2025-fitted parameters made in this run
+        if: needs.params.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: shadow-params
+          path: shadow-log/params
+      - name: Download the inputs (an ordinary quick build), then back to the commit
+        run: |
+          if [ "${{ matrix.board }}" = nfl ]; then python run.py --no-backtest; else python run_cfb.py --no-backtest; fi
+          git checkout -- . && git clean -fdq     # data/raw/, .pff-data/ and shadow-log/ are ignored, so they stay
+      - name: Switch each row and rebuild (${{ matrix.board }}, shard ${{ matrix.shard }} of 4)
+        run: |
+          python scripts/shadow_columns.py run --board ${{ matrix.board }} --shard ${{ matrix.shard }}/4 \
+            --out "$RUNNER_TEMP/parts" --log shadow-log || echo "::warning::a column failed; see the summary (the rest is still logged)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parts-${{ matrix.board }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/parts/
+          if-no-files-found: ignore
+
+  merge:
+    needs: [params, run]
+    if: always() && needs.run.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: src
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parts-*
+          merge-multiple: true
+          path: parts
+      - uses: actions/download-artifact@v4
+        if: needs.params.result == 'success'
+        with:
+          name: shadow-params
+          path: new-params
+      - name: Append to the shadow-log branch and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$(ls parts 2>/dev/null)" ] || [ -d new-params ] || { echo "no parts"; exit 0; }
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for try in 1 2 3; do
+            rm -rf log
+            if git ls-remote --exit-code --heads "$url" shadow-log >/dev/null; then
+              git clone --quiet --depth 1 --branch shadow-log "$url" log
+            else
+              git init --quiet log && git -C log checkout --quiet --orphan shadow-log
+              git -C log remote add origin "$url"
+              cp src/scripts/shadow_log_README.md log/README.md
+            fi
+            if [ -d new-params ]; then mkdir -p log/params && cp new-params/* log/params/; fi
+            python src/scripts/shadow_columns.py merge --parts parts --log log
+            git -C log add -A
+            git -C log diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+            git -C log commit --quiet -m "Shadow columns $(date -u +%Y-%m-%dT%H:%MZ)"
+            git -C log push --quiet origin shadow-log && exit 0
+            echo "push failed (try $try); retrying from the branch as it is now"
+            sleep 10
+          done
+          exit 1
