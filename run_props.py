@@ -229,6 +229,7 @@ def cmd_backfill(client, season: int, max_credits: int, mk: list[str]):
 
 
 def cmd_grade():
+    _regrade_no_snap_once()
     n = PLOG.grade()
     s = PLOG.summarize()
     print(f"  graded {n} rows")
@@ -236,6 +237,23 @@ def cmd_grade():
         a = s["all"]
         print(f"  flagged bets so far: {a['bets']}, {a['record']}, {a['units_flat']:+.2f} units flat, "
               f"average closing line value (EV at the closing price) {a['avg_clv_ev']}")
+
+
+def _regrade_no_snap_once():
+    """Fix B1 (Dec 4, 2026): void the props already graded as zeros for players who never took a snap,
+    once, on the first grading run after the merge (scripts/regrade_no_snap.py; done marker in
+    data/props/regrade_no_snap.json). Run here rather than in the pull request so the rewrite of
+    prop_results.csv can't clash with the runs that append to it. A failure never stops grading."""
+    mark = PLOG.DIR / "regrade_no_snap.json"
+    if mark.exists():
+        return
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+        import regrade_no_snap
+        n = regrade_no_snap.main(write=True)
+        mark.write_text(json.dumps({"done": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "rows_voided": n}) + "\n")
+    except Exception as exc:   # noqa: BLE001
+        print(f"  no-snap regrade skipped: {exc}")
 
 
 def main():

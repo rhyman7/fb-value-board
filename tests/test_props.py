@@ -701,3 +701,33 @@ def test_every_game_is_priced_again_each_day(tmp_path, monkeypatch):
     assert run(log, snaps) == []
     # no flag yet inside the window: the flag snapshot, not a refresh
     assert run(log_rows("far", "open", yday), []) == [("far", "open"), ("near", "flag")]
+
+
+def test_active_player_with_no_snap_is_void_special_teams_stands(tmp_path, monkeypatch):
+    """Fix B1 (Dec 4, 2026): an active player with no stats is void only if he took no snap at all."""
+    monkeypatch.setattr(PM, "FLAGS_ON", True)
+    for name in ("LOG", "LOG_NEW", "RESULTS", "SNAPS", "WEEKLY", "SUMMARY"):
+        monkeypatch.setattr(PLOG, name, tmp_path / Path(getattr(PLOG, name)).name)
+    board = _toy_board()
+    o = PM.match(_toy_odds(), board, [{"id": "2026_09_DAL_PHI", "home": "PHI", "away": "DAL"}])
+    b = PM.price(PM.consensus(o), board, _toy_model())
+    b["event_id"], b["commence"] = "e1", "2026-11-01T18:00:00Z"
+    PLOG.append_priced(b, "flag", 2026, 9)
+    pg = pd.DataFrame({"game_id": ["2026_09_DAL_PHI"], "player_id": ["00-9"], "rec_yds": [5.0], "receptions": [1.0],
+                       "rec_td": [0], "rush_td": [0]})                         # someone else; 00-1 has no stats
+    av = pd.DataFrame({"season": [2026], "week": [9], "team": ["PHI"], "player_id": ["00-1"], "active": [1]})
+    monkeypatch.setattr(PLOG, "outcomes", lambda seasons: (pg, av))
+    # the game's snap counts aren't in yet and kickoff was recent: wait
+    monkeypatch.setattr(PLOG, "snap_info", lambda seasons: (set(), set(), {"00-1"}))
+    monkeypatch.setattr(PLOG, "NO_SNAP_WAIT_DAYS", 10_000)
+    assert PLOG.grade() == 0
+    # the counts cover the game and he isn't in them: void
+    monkeypatch.setattr(PLOG, "snap_info", lambda seasons: (set(), {"2026_09_DAL_PHI"}, {"00-1"}))
+    assert PLOG.grade() == 2
+    assert set(PLOG.read_results()["result"]) == {"void"}
+
+    r = {"game_id": "2026_09_DAL_PHI", "player_id": "00-1", "commence": "2026-11-01T18:00:00Z"}
+    covered = {"2026_09_DAL_PHI"}
+    assert PLOG.no_stats_status(r, ({("2026_09_DAL_PHI", "00-1")}, covered, {"00-1"})) == "zero"   # special teams only: stands
+    assert PLOG.no_stats_status(r, (set(), covered, set())) == "zero"                              # no pfr id: can't check
+    assert PLOG.no_stats_status(r, (set(), covered, {"00-1"})) == "void"
