@@ -692,3 +692,15 @@ own Typical line, none at posted lines, so it is a Players-page question more th
 ## A skewed curve for totals (Dec 3, 2026): not kept (college half; full entry in FEATURES.md)
 
 College tuning 2018-20: both versions worse than the board's curve; nothing kept. See FEATURES.md, same heading.
+
+## How many seasons the passing-yards calibration uses (Dec 3, 2026): the board's two seasons stand
+
+Full entry in FEATURES.md; `experiments/passing_history_test.py`, results
+`claude/passing-calibration-history-results-2026-12-03.md`. The college board calibrates on the previous
+two seasons (with the defense-against-position step fitted on one earlier season); the tests score up to
+six. One, two (with the fuller defense-against-position fit), three and six seasons were compared for
+passing yards. On 2017-19 only six beat the board, by 0.4 SE (92.888 to 92.879 game-day, 92.732 to 92.723
+bet-time). On 2021-25 six was **worse**: RMSE 88.176 to 88.287 game-day (2.4 SE) and 87.733 to 87.859
+bet-time (2.8 SE). DK/FD lines: 2024 better (−0.00024 ± 0.00033 both ways), 2025 worse (+0.00075 ± 0.00080
+game-day, +0.00100 ± 0.00101 bet-time; reliability 0.0032 to 0.0054). Better on 4 of 8; lines matched 98%.
+Nothing changed.
