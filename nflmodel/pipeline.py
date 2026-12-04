@@ -116,7 +116,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
             print("  PFF route inputs:", "on" if players_ml.feats_for(ml) != players_ml.FEATS else "off (no private PFF data; as before Nov 5, 2026)")
         except Exception as exc:
             print(f"  new projections skipped ({exc})")
-        try:                                      # WOPR standing (woprstanding.py): WR/TE receiving yards, provisional
+        try:                                      # WOPR standing (woprstanding.py): WR/TE receiving yards, provisional [whats_live: nfl-wopr-standing]
             from . import woprstanding
             if new is not None:                   # wide receivers show the New projections, tight ends the current ones
                 new, n_wr = woprstanding.apply(new, ptable, season, groups=("WR",))

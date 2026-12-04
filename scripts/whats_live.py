@@ -9,11 +9,14 @@ the page can't say 0.2 when the code says 0.3) and writes the page.
 
 --check fails when:
   - a setting in the list can't be found in the code any more (renamed, removed, moved);
-  - a file under nflmodel/ or cfbmodel/ says "provisional" and no row in the list names it
-    (a provisional change was applied without adding it here);
+  - a line under nflmodel/ or cfbmodel/ says "provisional" without "[whats_live: <row id>]" naming a
+    row of the list (a provisional change applied without adding it here, including a second one in
+    a file another row already names; Dec 3, 2026, fix A4), or names a row that isn't there;
   - docs/whats-live/index.html is not what this script would write now (a setting changed and
     the page was not regenerated).
-The Smoke test Action runs --check on every pull request. It is deliberately NOT a pytest test:
+It also runs scripts/whats_live_reach.py --static (every row has a flip that applies). The other
+half, whether each setting actually changes the board, is scripts/whats_live_reach.py itself (the
+"What's live reach" Action). The Smoke test Action runs --check on every pull request. It is deliberately NOT a pytest test:
 the board builds run pytest, and a stale list must never stop a board from building.
 
 Needs only the standard library: settings are read as text, nothing is imported.
@@ -74,11 +77,24 @@ def problems(data: dict) -> list[str]:
                 named.add(s["file"])
                 if value(s) is None:
                     out.append(f"{e['id']}: setting {s['label']} was not found in {s['file']}")
+    ids = {e["id"] for sec in ("applied", "waiting") for e in data[sec]}
     for pkg in ("nflmodel", "cfbmodel"):
         for f in sorted((ROOT / pkg).glob("*.py")):
             rel = f.relative_to(ROOT).as_posix()
-            if re.search(r"provisional", f.read_text(), re.I) and rel not in named:
-                out.append(f'{rel} says "provisional" but no row in data/whats_live.json names it')
+            lines = f.read_text().splitlines()
+            for i, line in enumerate(lines):
+                if not re.search(r"provisional", line, re.I):
+                    continue
+                # Each mention names its row (Dec 3, 2026, fix A4): a second provisional change in a file
+                # another row already names is caught too. The tag may sit on the next two lines.
+                tags = re.findall(r"whats_live: ([\w-]+)", " ".join(lines[i:i + 3]))
+                if not tags:
+                    out.append(f'{rel}:{i + 1} says "provisional" without naming its row: add "[whats_live: <row id>]"')
+                for t in tags:
+                    if t not in ids:
+                        out.append(f"{rel}:{i + 1} names whats_live row {t}, which is not in data/whats_live.json")
+                    elif rel not in named:
+                        out.append(f"{rel} is tagged for {t} but no row's settings or code name the file")
     return out
 
 
@@ -376,6 +392,8 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
 def main() -> int:
     data = json.loads(LIST.read_text())
     bad = problems(data)
+    import whats_live_reach                # the reach check's flips still apply (no build; fix A4)
+    bad += [f"reach: {b}" for b in whats_live_reach.static_problems(data)]
     page = render(data)
     if "--check" in sys.argv[1:]:
         if not PAGE.is_file() or PAGE.read_text() != page:

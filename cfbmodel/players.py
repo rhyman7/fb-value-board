@@ -333,7 +333,7 @@ CAL_EXTRA = {s: [] for s in STATS}
 CAL_EXTRA["receptions"] = ["route_share", "snap_share"]
 CAL_EXTRA["rec_yds"] = ["route_share", "snap_share"]
 # PFF skill and matchup inputs (Nov 13, 2026; cfbmodel/pff_skill.py, experiments/cfb_pff_tables_test.py,
-# provisional until the January recheck on the full 2026 season): passing yards get the quarterback's
+# provisional [whats_live: cfb-pff-skill] until the January recheck on the full 2026 season): passing yards get the quarterback's
 # PFF passing grade and the opponent's coverage grade; receiving gets yards per route run (yards only)
 # and the opponent's coverage grade. Each pair better on every measure (walk-forward holdout 4.4 / 4.5
 # SE; the 2024 and 2025 lines, game-day and bet-time). 0 without the private data: no weight.
@@ -361,7 +361,7 @@ GROUP_STATS = tuple(CALIB_GROUPS)
 DVP_PAIRS = [("WR", "rec_yds"), ("WR", "receptions"), ("RB", "rush_yds"), ("RB", "carries"), ("QB", "pass_yds")]
 DVP_FIT_SEASONS = 4     # seasons before first_test also projected (not returned) so the matchup fit has history
 # Starting quarterbacks on teams projected to lose by more than 7 (Nov 19, 2026; from the ChatGPT review
-# Ryan shared, experiments/chatgpt_player_changes_test.py; provisional until the January recheck on the
+# Ryan shared, experiments/chatgpt_player_changes_test.py; provisional [whats_live: cfb-qb-underdog] until the January recheck on the
 # full 2026 season): passing yards come down by a fixed number of yards for each point of projected losing
 # margin beyond 7. The margin already enters through team pass attempts, but only as a straight line, and
 # these projections ran 30 yards high. A 7-of-8 trade-off applied on Ryan's call: RMSE better on tuning

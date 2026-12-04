@@ -2,7 +2,7 @@
 
 Kept under the pre-set rule (FEATURES.md "The college PFF pairs on the NFL projections";
 experiments/nfl_pff_pairs_test.py; Project docs claude/plan-nfl-pff-pairs-test-2026-11-13.md and
-claude/nfl-pff-pairs-test-results-2026-11-13.md), provisional until the January recheck on the full
+claude/nfl-pff-pairs-test-results-2026-11-13.md), provisional [whats_live: nfl-pff-passing] until the January recheck on the full
 2026 season: passing-yards RMSE better on 2014-18 and 2019 on, game-day (3.0 SE holdout) and
 bet-time (1.6 SE), and Brier at the 2023-25 DK/FD lines better at the close and the pricing snapshot.
 

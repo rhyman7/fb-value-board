@@ -1,0 +1,82 @@
+name: What's live reach
+
+# Proves each setting in data/whats_live.json reaches the boards (scripts/whats_live_reach.py; fix A4,
+# Dec 3, 2026). For every row it applies the row's "flip", rebuilds the board offline from the same
+# inputs and fails if nothing the board writes under docs/ changed. Before this, whats_live.py --check
+# only confirmed each setting could be found, and it passed for two weeks while the college stacked
+# margin never reached the board.
+#
+# Separate from the board builds on purpose: a red run here never stops a board, and it commits
+# nothing. The builds are offline: no Odds API call, no credits. PFF rows need PFF_DATA_TOKEN; without
+# it they are reported SKIPPED, never passed.
+on:
+  pull_request:
+    paths:
+      - "data/whats_live.json"
+      - "scripts/whats_live_reach.py"
+      - "nflmodel/**"
+      - "cfbmodel/**"
+      - "data/*.json"
+      - "data/cfb/*.json"
+      - ".github/workflows/whats-live-reach.yml"
+  schedule:
+    - cron: "43 8 * 9-12,1-2 1"     # Mondays 08:43 UTC in season, before the Tuesday backtest build
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whats-live-reach-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Every row has a flip that applies
+        run: python scripts/whats_live_reach.py --static
+
+  reach:
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: PFF data (private)
+        uses: actions/checkout@v5
+        continue-on-error: true
+        with:
+          repository: rhyman7/pff-data
+          token: ${{ secrets.PFF_DATA_TOKEN }}
+          path: .pff-data
+          sparse-checkout: |
+            nfl/**/*_receiving_summary.csv.gz
+            nfl/**/*_passing_summary.csv.gz
+            nfl/**/*_team_overview.csv.gz
+            ncaa/**/*_receiving_summary.csv.gz
+            ncaa/**/*_offense_summary.csv.gz
+            ncaa/**/*_defense_summary.csv.gz
+            ncaa/**/*_passing_summary.csv.gz
+            ncaa/**/*_team_overview.csv.gz
+          sparse-checkout-cone-mode: false
+      - name: Download the inputs (an ordinary quick build), then back to the commit
+        run: |
+          python run.py --no-backtest
+          git checkout -- . && git clean -fdq     # data/raw/ and .pff-data/ are ignored, so they stay
+      - name: Flip each row and rebuild (shard ${{ matrix.shard }} of 6)
+        run: python scripts/whats_live_reach.py --shard ${{ matrix.shard }}/6
