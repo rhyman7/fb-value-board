@@ -157,7 +157,7 @@ boards in detail; this file is the rules.
   only**: never edit or delete a row, never backfill, and never commit rows from a local build
   (they would be sandbox prices). Two sanctioned one-time fills of blank closing columns only:
   fix B2 (`close_novig`) and fix B3 (teaser CLV, `scripts/backfill_teaser_clv.py`, run once by the
-  one-time Action `backfill-teaser-clv.yml`, then the Action is deleted).
+  one-time Action on Dec 5, 2026, since removed; 4 teasers and 8 legs filled).
   **Closing line value on teasers and prop unders (fix B3, Dec 5, 2026, Ryan's choices):** a Wong
   teaser's close is each leg's sharp closing spread with the teased number's cover chance there
   carried through the key-number curve (`recommended.teaser_close`, the ledger's own curve; a raw
