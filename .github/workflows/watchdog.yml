@@ -17,7 +17,11 @@ name: Watchdog
 # It never edits files or commits. It starts only market.yml (no inputs: a plain snapshot, about
 # 6 Odds API credits, the same call the old task made), cfb-availability.yml and, while the
 # repository variable PROPS_CLOSE_CLOCK is "on", props.yml with command "close" 25 minutes before
-# each NFL kickoff (the closing prop snapshot, 13 credits a game; fix C1, Dec 4, 2026).
+# each NFL kickoff (the closing prop snapshot, 13 credits a game; fix C1, Dec 4, 2026), and props.yml
+# with command "all" when GitHub skipped its 12:47 UTC daily run (fix C3, Dec 4, 2026: costs only what
+# the skipped run would have). It also reads docs/props/coverage.json and fails its last step on a new
+# prop-coverage problem (a missed closing snapshot, an unpriced game, the Props week off the board's),
+# so GitHub emails; the chain carries on either way.
 on:
   workflow_dispatch:
   schedule:
@@ -47,10 +51,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PROPS_CLOSE_CLOCK: ${{ vars.PROPS_CLOSE_CLOCK }}
+          ALERT_FILE: ${{ runner.temp }}/coverage_alerts.txt
         run: |
           set -o pipefail
           python scripts/watchdog.py | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY"
           grep '^sleep=' out.txt | tail -1 >> "$GITHUB_OUTPUT"
+      # Fix C3: a new prop-coverage problem fails this job (after the sleep is recorded, so the
+      # chain below still runs), the alert shows in the summary and GitHub emails about the red run.
+      - name: Alert on a prop-coverage problem
+        if: always()
+        run: |
+          f="${{ runner.temp }}/coverage_alerts.txt"
+          [ -s "$f" ] || { echo "No prop-coverage alerts."; exit 0; }
+          { echo "### Prop coverage alerts"; sed 's/^/- /' "$f"; } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do echo "::error title=Prop coverage::$line"; done < "$f"
+          exit 1
 
   next:
     needs: watch

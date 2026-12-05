@@ -71,6 +71,9 @@ jobs:
       - name: Best-bets PDF
         run: python scripts/build_pdf.py nfl
       - run: python -m pytest -q
+      - name: Prop coverage
+        # docs/props/coverage.json for the status page and the Watchdog (fix C3). Never stops the build.
+        run: python scripts/props_coverage.py || echo "prop coverage skipped"
       - name: Commit the result
         run: |
           git config user.name "github-actions[bot]"
