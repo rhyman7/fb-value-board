@@ -1,0 +1,37 @@
+name: One-time teaser CLV fill (fix B3)
+
+# Run once by hand after the fix B3 pull request merges, then delete this file (as fix B2's
+# one-time Action was). Fills closing line value on the 4 Wong teaser Recommended picks graded
+# before the fix (scripts/backfill_teaser_clv.py; CONVENTIONS.md, the Recommended list).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: board-commits      # the queue every board build commits through
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/backfill_teaser_clv.py --write
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/recommended/nfl_results.csv data/recommended/nfl_teaser_legs.csv docs/recommended/nfl.js
+          git diff --cached --quiet && { echo "nothing to fill"; exit 0; }
+          git commit -m "Fix B3: closing line value on the Wong teasers graded before the fix (one-time)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1

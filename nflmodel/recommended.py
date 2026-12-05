@@ -38,7 +38,15 @@ Record rules (the same for every track):
   - graded at the published price on one flat unit (data/recommended/<league>_results.csv,
     append-only); a push is zero units and left out of the win rate; a prop the books void is
     no action;
-  - nothing is backfilled: the record starts with the first build after this module merged.
+  - nothing is backfilled: the record starts with the first build after this module merged
+    (one sanctioned exception each: fix B2's close_novig fill and fix B3's teaser CLV fill,
+    both one-time scripts run by an Action, filling only blank closing columns).
+  - closing line value (fix B3, Dec 5, 2026, Ryan's choices): game lines as the ledger does;
+    a teaser from each leg's sharp closing spread, the teased number's cover chance carried
+    through the key-number curve (a raw no-vig cannot price a teased number), joint chance at
+    TEASER_ODDS, each leg on data/recommended/nfl_teaser_legs.csv; a prop under from
+    DraftKings and FanDuel's own no-vig at the close (no sharp book quotes NFL props), at the
+    same line only.
   - changed mid-trial on Dec 3, 2026 (Ryan's call, dated on the page): an opener pick is never
     published at a price worse than OPEN_PRICE_MIN, and a teaser's two legs are games of the
     same week (TEASER_SAME_WEEK). Picks published before it are unchanged.
@@ -123,6 +131,8 @@ NAMES = {k: n for k, _, n, *_ in TRACKS}
 COLS = ["row_id", "track", "league", "at", "season", "week", "game_id", "data_id", "kickoff", "label", "market", "side",
         "pick", "book", "line", "odds", "model", "opener", "legs", "built"]
 RES_COLS = L.RES_COLS
+LEG_COLS = ["row_id", "game_id", "team", "side", "line", "teased", "close_line", "leg_close_prob", "close_book", "close_novig"]
+PROP_CLOSE_BOOK = "dk_fd"         # a prop's close is DraftKings and FanDuel's own no-vig (fix B3)
 
 
 def picks_path(league: str, root: Path = DIR) -> Path:
@@ -131,6 +141,10 @@ def picks_path(league: str, root: Path = DIR) -> Path:
 
 def results_path(league: str, root: Path = DIR) -> Path:
     return root / f"{league}_results.csv"
+
+
+def teaser_legs_path(root: Path = DIR) -> Path:
+    return root / "nfl_teaser_legs.csv"
 
 
 def _read(path: Path, cols: list[str]) -> pd.DataFrame:
@@ -445,13 +459,22 @@ def grade_props(season: int, now: dt.datetime | None = None, root: Path = DIR, p
             continue
         result = {"loss": "W", "win": "L", "push": "P", "void": "V"}[res]
         units = round(_dec(r.odds) - 1, 4) if result == "W" else -1.0 if result == "L" else 0.0
-        clv = None
-        if _ok(p.get("cfo")) and _ok(p.get("cL")) and float(p["cL"]) == float(r.line):
-            clv = round((1 - float(p["cfo"])) * _dec(r.odds) - 1, 4)
         rows.append({"row_id": r.row_id, "graded_at": now.strftime("%Y-%m-%d %H:%M"), "home_score": None, "away_score": None,
-                     "result": result, "units": units, "close_line": p.get("cL"), "close_prob": (1 - float(p["cfo"])) if _ok(p.get("cfo")) else None, "clv": clv})
+                     "result": result, "units": units, **prop_close(p, float(r.line), float(r.odds))})
     _append(results_path("nfl", root), rows, RES_COLS)
     return len(rows)
+
+
+def prop_close(p: dict, line: float, odds: float) -> dict:
+    """The under's close from a Props record: DraftKings and FanDuel's no-vig at the close (cfo
+    is the over's), CLV only at the pick's own line. A moved line keeps its closing line and no
+    CLV (no model carry). Fix B3, Dec 5, 2026."""
+    out = {"close_line": p.get("cL") if _ok(p.get("cL")) else None, "close_prob": None, "clv": None,
+           "close_book": None, "close_novig": None}
+    if _ok(p.get("cfo")) and _ok(p.get("cL")) and float(p["cL"]) == line:
+        pu = 1 - float(p["cfo"])
+        out.update(close_prob=round(pu, 4), clv=round(pu * _dec(odds) - 1, 4), close_book=PROP_CLOSE_BOOK, close_novig=round(pu, 4))
+    return out
 
 
 # ---------------------------------------------------------------- grading (game lines, teasers)
@@ -468,15 +491,48 @@ def grade_games(league: str, scores: dict, close: dict | None = None, curve=None
     lines["anchor_spread"] = np.nan
     lines["anchor_total"] = np.nan
     n = L.grade_frame(lines, rp, scores, close, curve, now) if len(lines) else 0
-    return n + _grade_teasers(picks[picks["market"] == "Teaser"], rp, scores, now)
+    return n + _grade_teasers(picks[picks["market"] == "Teaser"], rp, scores, now, close, curve, root)
 
 
-def _grade_teasers(picks: pd.DataFrame, rp: Path, scores: dict, now: dt.datetime | None) -> int:
+def teaser_close(legs: list[dict], odds: float, close: dict | None, curve) -> tuple[dict, list[dict]] | None:
+    """A teaser's close (fix B3, Dec 5, 2026, Ryan's choice): each leg's sharp closing spread, the
+    teased number's cover chance there through the key-number curve (the ledger's own curve; a
+    raw no-vig has no price at a teased number), the joint chance (legs are different games) and
+    the EV of the published price at it. Each leg also keeps the closing book's raw no-vig at its
+    own closing spread, as a record. None unless every leg has a close."""
+    if not close or curve is None:
+        return None
+    from . import bets as B
+    joint, rows = 1.0, []
+    for leg in legs:
+        q = close.get(str(leg["game_id"]))
+        if not q or not _ok(q.get("spread_line")):
+            return None
+        row = {"game_id": leg["game_id"], "spread_line": q["spread_line"], "total_line": q.get("total_line"),
+               **{k: q.get(k, np.nan) for k in ("home_spread_odds", "away_spread_odds", "over_odds", "under_odds", "home_moneyline", "away_moneyline")}}
+        cv = curve(pd.DataFrame([row]))
+        teased = float(leg["teased"])
+        pw, push = B._side_prob(cv, 0, "Spread", leg["side"], -teased if leg["side"] == "home" else teased)
+        pc = pw / (1 - push) if push < 1 else np.nan
+        if not np.isfinite(pc):
+            return None
+        joint *= pc
+        own = -float(q["spread_line"]) if leg["side"] == "home" else float(q["spread_line"])   # stored home-favoured-positive
+        rows.append({"game_id": leg["game_id"], "team": leg.get("team"), "side": leg["side"], "line": leg["line"], "teased": teased,
+                     "close_line": own, "leg_close_prob": round(pc, 4), "close_book": q.get("close_book"),
+                     "close_novig": L.raw_close(q, "Spread", leg["side"])["close_novig"]})
+    res = {"close_line": None, "close_prob": round(joint, 4), "clv": round(joint * _dec(odds) - 1, 4),
+           "close_book": rows[0]["close_book"] if len({r["close_book"] for r in rows}) == 1 else "mixed", "close_novig": None}
+    return res, rows
+
+
+def _grade_teasers(picks: pd.DataFrame, rp: Path, scores: dict, now: dt.datetime | None, close: dict | None = None,
+                   curve=None, root: Path = DIR) -> int:
     if picks.empty:
         return 0
     done = set(_read(rp, RES_COLS)["row_id"])
     stamp = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M")
-    rows = []
+    rows, leg_rows = [], []
     for r in picks.itertuples(index=False):
         if r.row_id in done:
             continue
@@ -494,9 +550,13 @@ def _grade_teasers(picks: pd.DataFrame, rp: Path, scores: dict, now: dt.datetime
             continue
         result = "L" if "L" in out else "P" if "P" in out else "W"       # a lost leg loses; else a pushed leg refunds the pair
         units = round(_dec(r.odds) - 1, 4) if result == "W" else -1.0 if result == "L" else 0.0
-        rows.append({"row_id": r.row_id, "graded_at": stamp, "home_score": None, "away_score": None, "result": result, "units": units,
-                     "close_line": None, "close_prob": None, "clv": None})
+        tc = teaser_close(legs, float(r.odds), close, curve)
+        cv = tc[0] if tc else {"close_line": None, "close_prob": None, "clv": None, "close_book": None, "close_novig": None}
+        if tc:
+            leg_rows += [{"row_id": r.row_id, **x} for x in tc[1]]
+        rows.append({"row_id": r.row_id, "graded_at": stamp, "home_score": None, "away_score": None, "result": result, "units": units, **cv})
     _append(rp, rows, RES_COLS)
+    _append(teaser_legs_path(root), leg_rows, LEG_COLS)
     return len(rows)
 
 
@@ -516,6 +576,7 @@ def _rec(x: pd.DataFrame) -> dict:
             "roi": round(float(u.mean()), 4) if len(g) else None,
             "roi_se": round(float(u.std(ddof=1) / np.sqrt(len(g))), 4) if len(g) > 1 else None,
             "clv_n": int(len(cv)), "clv": round(float(cv.mean()), 4) if len(cv) else None,
+            "clv_of": int(len(g)),
             "clv_se": round(float(cv.std(ddof=1) / np.sqrt(len(cv))), 4) if len(cv) > 1 else None}
 
 
@@ -546,7 +607,11 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
     picks = _read(picks_path(league, root), COLS)
     res = _read(results_path(league, root), RES_COLS).drop_duplicates("row_id")
     x = picks.merge(res.drop(columns=["graded_at"]), on="row_id", how="left")
-    for c in ("units", "clv", "odds", "line", "close_line", "home_score", "away_score"):
+    lp = teaser_legs_path(root)
+    legs = pd.read_csv(lp, dtype={"row_id": str, "game_id": str}).drop_duplicates(["row_id", "game_id"]) if league == "nfl" and lp.exists() else pd.DataFrame(columns=LEG_COLS)
+    leg_close = {rid: [{"team": l.team, "line": float(l.line), "close": float(l.close_line), "p": float(l.leg_close_prob)} for l in y.itertuples()]
+                 for rid, y in legs.groupby("row_id", sort=False)}
+    for c in ("units", "clv", "odds", "line", "close_line", "close_novig", "home_score", "away_score"):
         x[c] = pd.to_numeric(x[c], errors="coerce")
     x = x.sort_values(["kickoff", "at", "row_id"], kind="stable").reset_index(drop=True)
     # a bet on two tracks is one bet in the totals: the first to publish it carries it
@@ -558,7 +623,11 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
         if lg != league:
             continue
         rec = _rec(x[x["track"] == key])
-        tracks.append({"key": key, "name": name, "rule": rule, "before": before, "status": STATUS[key], **rec,
+        extra = {}
+        if key == "nfl_wong_teaser":
+            lg_ = legs[legs["row_id"].isin(set(x.loc[(x["track"] == key) & x["result"].isin(["W", "L", "P"]), "row_id"]))]
+            extra = {"legs_close": round(float(lg_["leg_close_prob"].astype(float).mean()), 4) if len(lg_) else None, "legs_close_n": int(len(lg_))}
+        tracks.append({"key": key, "name": name, "rule": rule, "before": before, "status": STATUS[key], **rec, **extra,
                        "to_go": max(0, NEED - rec["graded"])})
     weeks, run = [], 0.0
     for (s, w), y in one.groupby(["season", "week"], sort=True):
@@ -576,6 +645,8 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
                      "dollars": round(float(r["units"]) * UNIT, 2) if graded and _ok(r["units"]) else None,
                      "close": _close_own(r), "close_units": _close_units(r),
                      "clv": float(r["clv"]) if _ok(r["clv"]) else None, "dup": bool(r["dup"]),
+                     "close_legs": leg_close.get(r["row_id"]),
+                     "close_fair": float(r["close_novig"]) if r["track"] == "nfl_prop_under" and _ok(r.get("close_novig")) else None,
                      "game": json.loads(r["legs"]).get("game") if r["track"] == "nfl_prop_under" and isinstance(r["legs"], str) else None})
     return {"league": league, "built": now.strftime("%Y-%m-%d %H:%M UTC"), "unit": UNIT, "need": NEED,
             "since": str(picks["at"].min())[:10] if len(picks) else None,

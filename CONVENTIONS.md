@@ -155,7 +155,19 @@ boards in detail; this file is the rules.
   (`ledger.grade_frame` for game lines; teasers at -120; props from the Props section's results)
   and rewrites `docs/recommended/<league>.js`. Both CSVs are **append-only, written by the Actions
   only**: never edit or delete a row, never backfill, and never commit rows from a local build
-  (they would be sandbox prices). A failure never stops a build. No extra Odds API calls: it reads
+  (they would be sandbox prices). Two sanctioned one-time fills of blank closing columns only:
+  fix B2 (`close_novig`) and fix B3 (teaser CLV, `scripts/backfill_teaser_clv.py`, run once by the
+  one-time Action `backfill-teaser-clv.yml`, then the Action is deleted).
+  **Closing line value on teasers and prop unders (fix B3, Dec 5, 2026, Ryan's choices):** a Wong
+  teaser's close is each leg's sharp closing spread with the teased number's cover chance there
+  carried through the key-number curve (`recommended.teaser_close`, the ledger's own curve; a raw
+  no-vig has no price at a teased number), joint chance at -120 as `close_prob`, its EV as `clv`,
+  `close_novig` blank; each leg (closing line, leg cover chance, the book's raw no-vig at its own
+  spread) goes to the append-only `data/recommended/nfl_teaser_legs.csv`. The review judges
+  teasers on that curve CLV. A prop under's close is DraftKings and FanDuel's own no-vig at the
+  close (`close_book` "dk_fd"; no sharp book quotes NFL props), at the pick's own line only; a
+  moved line keeps `close_line` and no CLV (`recommended.prop_close`). The page's "At the close"
+  shows both, and the track table's CLV cell says how many graded picks had a close. A failure never stops a build. No extra Odds API calls: it reads
   the slate and the Props files the build already made.
   **Rolling total:** $10 (`recommended.UNIT`) on every pick; a bet that lands on two tracks counts
   once in the totals and in each track's own record.
