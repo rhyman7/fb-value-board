@@ -3793,3 +3793,18 @@ Rule set before the run (Project `claude/plan-weather-under-teaser-2026-12-04.md
 | CFB | 18-7 (72.0%) | 20-5 (80.0%) | 15-10 (60.0%) | 15-10 (60.0%) | 1 of 4 |
 
 Nothing on the boards changed. The NFL lean is the wind half (forecast 15+ mph: 7-0, 16-3, 2-2 in 2024-26); forecast rain is 4-4, 5-2, 3-1. Luck check: 11.5 of 36 NFL cuts would clear tuning by chance, 11 did. Logged DK/FD alternate-total ladders price the under 6 points above the line at about -216 (NFL) and -196 (CFB), well below the teaser's -282-a-leg equivalent: a lead, not tested. Results: `claude/weather-under-teaser-results-2026-12-04.md`.
+
+## NFL current-line sides and moneylines at weight 0 (Dec 4, 2026; fix E2): not kept, decided on tuning
+
+Rule set before the run (Project `claude/plan-nfl-current-line-weight-zero-2026-12-04.md`; `experiments/nfl_current_line_weight_zero_test.py`, run twice, identical output). Lead: on 2026 live games the model earned −0.40 ± 0.49 at the current line, and the market alone beat the Friday weight by 0.137 ± 0.076 points after Nov 19 (Dec 3 review). Candidate Z: current-line spreads and moneylines priced from the market alone (projection = line), as the final week already is; current = the walk-forward Friday weight (0.51 in 2014 down to 0.15 in 2025; 0.158 for 2026, matching the board). The board's model on the Friday reconstruction, closing lines, final week left out, Z minus current, SE clustered by game.
+
+| Tuning 2014-18 (1,335 games) | Current | Z | Z − current |
+|---|---|---|---|
+| Average margin miss | 10.053 | 10.080 | +0.027 ± 0.040 (worse) |
+| RMS margin miss | 13.052 | 13.082 | MSE +0.78 ± 1.13 (worse) |
+| Spread Brier (1,297) | 0.24962 | 0.25082 | +0.00119 ± 0.00143 (worse) |
+| Win Brier (1,329) | 0.21191 | 0.21356 | +0.00165 ± 0.00115 (worse) |
+
+Worse on all four tuning measures, so the holdout (2019-25, and the 2023-25 CLV measure) was not read and the props check was not run. Murphy: the current number's edge is separation (spread resolution 0.00117 vs 0; win 0.0334 vs 0.0315), at some cost in calibration (spread reliability 0.00155 vs 0.00028). 2014-18 by season: Z worse in 4 of 5 (better only in 2017, −0.12 ± 0.08). Nothing on the boards changed.
+
+Reported, not judged (2026 is where the lead came from): the forecast log's current-line games, market minus shown, −0.080 ± 0.052 on 99 games and −0.159 ± 0.076 on 30 after Nov 19. Correction to the Nov 19 plan: the opener tier is not independent of the weight (`sheet.annotate` needs EV > 0 at the current line, priced from the weighted projection), so weight 0 would drop most current-line opener-tier sides; 2026 has 14 of them, CLV −3.5% ± 2.3%. Results: `claude/nfl-current-line-weight-zero-results-2026-12-04.md`.
