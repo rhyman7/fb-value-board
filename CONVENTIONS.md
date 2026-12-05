@@ -1126,6 +1126,11 @@ boards in detail; this file is the rules.
   `experiments/passing_history_test.py`) was applied Dec 3, 2026 on Ryan's call (a 5-of-7 trade-off) and
   switched off Dec 4, 2026 (decision 0.2, fix D4): `OWN_HISTORY = {}`, waiting in `data/whats_live.json`. Don't add a stat to `OWN_HISTORY`, or change either pipeline's
   `first_test`, without a pre-set test; college passing yards was tested the same day and stays on two seasons.
+  **Dec 5, 2026: each stat has its own `OWN_HISTORY.update(...)` line**, so each row's flip edits only its
+  own: passing touchdowns six seasons, live (kept under the rule, `nfl-pass-td-history`); completions six
+  seasons, waiting (`nfl-completions-history`); attempts (a trade-off, closed) and interceptions (not kept)
+  stay on one season (`experiments/passing_stats_history_test.py`). The first line,
+  `OWN_HISTORY: dict = {}`, is passing yards' (its waiting flip edits that line).
   A passing-yards test's "current" is therefore the board for the NFL; for every other stat the tests' fit is a
   yard or so from the board's.
 - **NFL posted-player prop offset (Dec 4, 2026, fix E5): waiting, `config.POSTED_OFFSET = False`.**

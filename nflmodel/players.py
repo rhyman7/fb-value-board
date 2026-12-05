@@ -579,7 +579,14 @@ def calib_X(p: pd.DataFrame, stat: str, per_start: bool = False) -> np.ndarray:
 # [whats_live: nfl-passing-history], goes on only if its pre-set recheck on NFL games after Dec 3 passes;
 # experiments/passing_history_test.py, FEATURES.md "How many seasons the passing-yards calibration uses").
 # Empty = every stat on the board's one-season history. Other stats: not tested, do not add.
+# Each stat has its own line so each row's flip edits only its own (Dec 5, 2026):
+# - passing touchdowns: six seasons, provisional, live [whats_live: nfl-pass-td-history]; kept under the rule
+#   (experiments/passing_stats_history_test.py, FEATURES.md "Calibration history for NFL passing touchdowns").
+# - completions: a trade-off, waiting [whats_live: nfl-completions-history]; its flip sets {"completions": 6}.
+# - attempts (a trade-off, closed) and interceptions (not kept) stay on the board's one season.
 OWN_HISTORY: dict = {}
+OWN_HISTORY.update({"pass_td": 6})       # passing touchdowns: live
+OWN_HISTORY.update({})                   # completions: waiting
 HISTORY_FLOOR = C.FIRST_TEST_SEASON - 1
 
 
