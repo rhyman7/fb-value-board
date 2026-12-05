@@ -24,6 +24,7 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -33,6 +34,40 @@ from nflmodel.props import PropModel
 
 OPEN_DAYS = float(os.environ.get("PROPS_OPEN_DAYS", "3"))         # price a game this many days out, or nearer
 CLOSE_MIN = float(os.environ.get("PROPS_CLOSE_MINUTES", "240"))   # closing snapshot within this many minutes of kickoff (4 h since Dec 2, 2026: GitHub skips most of the every-10-minute runs; props.yml sets 30 when the Watchdog's closing clock is on, fix C1)
+EMPTY_RETRY_WAIT = float(os.environ.get("PROPS_EMPTY_RETRY_WAIT", "60"))   # seconds before asking again after an empty answer (fix C2)
+ALERTS_CSV = PLOG.DIR / "alerts.csv"      # every alert, appended (fix C2, Dec 4, 2026)
+ALERT_FILE = os.environ.get("PROPS_ALERT_FILE")   # props.yml: this run's alerts, read by its last step to fail the run
+
+# Fix C2 (Dec 4, 2026): an empty or failed odds answer used to print one line and log nothing,
+# so a missed snapshot only showed up days later. Now a game that should have props (a 'flag',
+# 'refresh' or 'close' snapshot, or an 'open' for a game whose props were posted before) that
+# comes back empty is asked again once, EMPTY_RETRY_WAIT seconds later (an empty answer costs
+# nothing). If it is still empty, or the API fails, or the answer has prices that match none of
+# the board's players, the run raises an alert: a GitHub warning line, a row in
+# data/props/alerts.csv, and (in props.yml) a failed run, which GitHub emails about and the
+# Watchdog retries for a closing snapshot.
+ALERTS: list[dict] = []
+_why_empty = {"text": ""}
+
+
+def alert(problem: str, ev: dict | None = None, kind: str = "", command: str = "") -> None:
+    game = f"{ev['away_team']} at {ev['home_team']}" if ev else ""
+    row = {"time": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "command": command,
+           "event_id": (ev or {}).get("id", ""), "game": game, "kind": kind, "problem": problem}
+    ALERTS.append(row)
+    print(f"::warning title=Player props alert::{(game + ' (' + kind + '): ') if game else ''}{problem}")
+
+
+def _write_alerts(log_it: bool) -> None:
+    if not ALERTS:
+        return
+    if log_it:
+        new = not ALERTS_CSV.exists()
+        pd.DataFrame(ALERTS).to_csv(ALERTS_CSV, mode="a", header=new, index=False)
+    if ALERT_FILE:
+        with open(ALERT_FILE, "a") as f:
+            for a in ALERTS:
+                f.write(f"{a['game'] + ' (' + a['kind'] + '): ' if a['game'] else ''}{a['problem']}\n")
 
 
 class Fixture:
@@ -89,8 +124,13 @@ def price_event(client, ev, mk, players, games, model, margin):
 def _snap(client, ev, kind, mk, players, games, model, margin, season, week, log_it):
     """Price one event and log it as snapshot `kind`. Returns rows priced (0: nothing posted)."""
     priced, n = price_event(client, ev, mk, players, games, model, margin)
-    if priced is None or priced.empty:
+    if priced is None:
+        _why_empty["text"] = "the API answered with no props (empty response)"
         print(f"  {ev['away_team']} at {ev['home_team']} ({kind}): no props posted")
+        return 0
+    if priced.empty:
+        _why_empty["text"] = f"{n} prices came back but none matched the board's players (is the board on this game's week?)"
+        print(f"  {ev['away_team']} at {ev['home_team']} ({kind}): {n} prices, none matched the board's players")
         return 0
     flagged = priced[priced["flagged"]] if kind == "flag" else priced.iloc[0:0]
     print(f"  {ev['away_team']} at {ev['home_team']} ({kind}): {n} prices, {len(priced)} sides priced"
@@ -106,6 +146,30 @@ def _snap(client, ev, kind, mk, players, games, model, margin, season, week, log
     return len(priced)
 
 
+def _take(client, ev, kind, expect, command, *args, wait=None):
+    """_snap with fix C2's retry and alert. `expect`: this game should have props now. Empty with
+    `expect`: ask once more after EMPTY_RETRY_WAIT seconds, then alert. Prices that match no board
+    player always alert (the retry would get the same answer)."""
+    _why_empty["text"] = ""
+    n = _snap(client, ev, kind, *args)
+    if n or not _why_empty["text"]:
+        return n
+    if "none matched" in _why_empty["text"]:
+        alert(_why_empty["text"], ev, kind, command)
+        return 0
+    if not expect:
+        return 0
+    w = EMPTY_RETRY_WAIT if wait is None else wait
+    print(f"    empty where props were expected: asking again in {w:.0f}s")
+    if w > 0:
+        time.sleep(w)
+    _why_empty["text"] = ""
+    n = _snap(client, ev, kind, *args)
+    if not n:
+        alert((_why_empty["text"] or "no props") + ", again on the retry: nothing logged", ev, kind, command)
+    return n
+
+
 def _setup():
     _, players, games, season, week = load_board()
     model = PropModel.load()
@@ -114,14 +178,15 @@ def _setup():
     return players, games, season, week, model
 
 
-def _events(client) -> list[dict]:
-    """The upcoming events, or an empty list (with the reason printed) when the API can't be
-    reached even after the client's retries: a scheduled run then does nothing and the next
-    one tries again, instead of failing the job over a dropped connection."""
+def _events(client, command: str = "") -> list[dict]:
+    """The upcoming events, or an empty list (with the reason printed and an alert, fix C2) when
+    the API can't be reached even after the client's retries: the run then prices nothing, the
+    next one tries again, and the alert fails the run so it is seen."""
     try:
         return client.events()
     except oddsapi.ApiError as e:
         print(f"  The Odds API is not answering ({e}): nothing priced this run")
+        alert(f"the events list failed: {e}", command=command)
         return []
 
 
@@ -150,6 +215,18 @@ def priced_on(log: pd.DataFrame, kinds: tuple, day: str) -> set:
     return set(x["event_id"])
 
 
+def _board_has_games(games: list, now) -> bool:
+    """The board lists a game that hasn't kicked off (its 'kickoff' or 'commence' time, if any)."""
+    for g in games or []:
+        t = g.get("kickoff") or g.get("commence") or g.get("commence_time") or g.get("gameday")
+        try:
+            if t and _when(t) > now:
+                return True
+        except (ValueError, TypeError):
+            continue
+    return False
+
+
 def cmd_flag(client, log_it=True, now=None):
     """The daily run. Every game not yet started is priced once a day from the board's latest
     projections (Ryan, Dec 3, 2026: the prices had lagged the board by days):
@@ -170,11 +247,14 @@ def cmd_flag(client, log_it=True, now=None):
     open_today = complete_opens(log, today)
     priced_today = priced_on(log, ("flag", "refresh"), today)
     margin = PM.fit_one_sided_margin(log)
+    posted_before = set(snaps[snaps["rows"].astype(int) > 0]["event_id"]) if not snaps.empty else set()
     mk = markets()
-    for ev in _events(client):
+    evs = _events(client, "flag")
+    upcoming = [e for e in evs if 0 < (_when(e["commence_time"]) - now).total_seconds() / 86400 <= 8]
+    if evs and not upcoming and _board_has_games(games, now):
+        alert("the events list has no NFL game in the next 8 days, but the board has games to come", command="flag")
+    for ev in upcoming:
         days = (_when(ev["commence_time"]) - now).total_seconds() / 86400
-        if days <= 0 or days > 8:
-            continue
         if days > OPEN_DAYS:
             kind = "open"
             if ev["id"] in open_today:
@@ -185,13 +265,17 @@ def cmd_flag(client, log_it=True, now=None):
             kind = "refresh"
             if ev["id"] in priced_today:
                 continue
+        # an empty opening answer is normal (props not posted yet) unless they were posted before
+        expect = kind != "open" or ev["id"] in posted_before
         try:
-            _snap(client, ev, kind, mk, players, games, model, margin, season, week, log_it)
+            _take(client, ev, kind, expect, "flag", mk, players, games, model, margin, season, week, log_it)
         except oddsapi.BudgetError as e:
             print(f"  {e}")
+            alert(f"out of credits: {e}", ev, kind, "flag")
             break
         except oddsapi.ApiError as e:
             print(f"  {e}: stopping this run, the next one tries again")
+            alert(f"the API failed: {e}", ev, kind, "flag")
             break
     print(f"  credits used this run: {client.used_this_run}, left: {client.remaining}")
 
@@ -206,18 +290,22 @@ def cmd_close(client, log_it=True, now=None):
     done = set(snaps[snaps["kind"] == "close"]["event_id"])
     margin = PM.fit_one_sided_margin(PLOG.read_log())
     mk = markets()
-    for ev in _events(client):
+    for ev in _events(client, "close"):
         mins = (_when(ev["commence_time"]) - now).total_seconds() / 60
         if ev["id"] in done or not (0 < mins <= CLOSE_MIN):
             continue
         print(f"  close for {ev['away_team']} at {ev['home_team']}: {mins:.0f} minutes before kickoff")
+        # a retry must still land before kickoff: wait at most a third of the time left
+        wait = min(EMPTY_RETRY_WAIT, max(0.0, mins * 60 / 3))
         try:
-            _snap(client, ev, "close", mk, players, games, model, margin, season, week, log_it)
+            _take(client, ev, "close", True, "close", mk, players, games, model, margin, season, week, log_it, wait=wait)
         except oddsapi.BudgetError as e:
             print(f"  {e}")
+            alert(f"out of credits: {e}", ev, "close", "close")
             break
         except oddsapi.ApiError as e:
             print(f"  {e}: stopping this run, the next one tries again")
+            alert(f"the API failed: {e}", ev, "close", "close")
             break
     print(f"  credits used this run: {client.used_this_run}, left: {client.remaining}")
 
@@ -289,6 +377,7 @@ def main():
         cmd_flag(client, log_it, now)
     if args.cmd in ("close", "all") and client:
         cmd_close(client, log_it, now)
+    _write_alerts(log_it)
     if log_it:
         ix = propboard.build()          # the board's Props section (docs/props/)
         print(f"  board props: {len(ix['weeks'])} weeks on file")

@@ -484,10 +484,28 @@ not in The Odds API's free data, so none are flagged.
   About 15 games x 13 markets x 3 = 585 credits a week, 2,500 a month. Games on unusual
   days (Christmas, a Wednesday) may miss their closing snapshot.
 - **When the API drops a call** (a reset connection, a timeout, a 429 or a 5xx), the client
-  retries three times (2, 6 and 15 seconds apart). If it still fails, a scheduled run prints
-  why and ends without pricing anything, so the job stays green and the next run tries
-  again; any other HTTP error stops the run the same way. Nothing is logged for a failed
+  retries three times (2, 6 and 15 seconds apart). If it still fails, the run prints why and
+  stops pricing; any other HTTP error stops the run the same way. Nothing is logged for a failed
   call, so `api_usage.csv` only has calls that answered.
+- **Empty or failed answers alert (fix C2, Dec 4, 2026; `run_props._take`, `alert`).** Before, an
+  empty answer printed "no props posted", logged nothing and left the run green, so a missed
+  snapshot showed up only days later. Now a game that should have props (a `flag`, `refresh` or
+  `close` snapshot, or an `open` for a game whose props were posted before) that comes back empty
+  is asked again once, `PROPS_EMPTY_RETRY_WAIT` (60) seconds later (an empty answer costs nothing;
+  for a close, at most a third of the time left to kickoff). An `open` for a game never posted is
+  normal and does not alert. An **alert** is raised if it is still empty, if prices come back that
+  match none of the board's players (no retry: the board is likely on another week), if the
+  events list fails or has no game in the next 8 days while the board has games to come, or if a
+  call fails or runs out of credits. Each alert is a GitHub warning line, a row in
+  `data/props/alerts.csv` (append-only: time, command, event, game, snapshot kind, problem), and a
+  line in the run's alert file (`PROPS_ALERT_FILE`); `props.yml`'s last step, after the log is
+  committed, shows them in the run summary and **fails the run**, so GitHub emails about it and,
+  for a closing snapshot inside its window, the Watchdog starts the close again (at most twice).
+  Why the Dec 3, 2026 run logged nothing: it ran the code from before PR #514, which priced a game
+  once at open and once at pricing; the week 13 games already had their opens (Dec 2) and were
+  not yet inside 3 days, so they were skipped by design, and the one game asked (Vikings at
+  Patriots, a later week) had no props posted, an empty answer at 0 credits. The API was
+  answering normally.
 - **Backfill** (`.github/workflows/props-backfill.yml`, run by hand; `nflmodel/propbackfill.py`):
   past prices at two fixed moments: the pricing run as scheduled (12:47 UTC, first day within 3
   days; `propbackfill.FLAG_HOUR`) and the close (10 minutes before kickoff). The live runs start
@@ -573,9 +591,11 @@ was priced once when its props opened and once at pricing, so the Props section 
 price beside a Thursday board (Bills-Patriots, week 13). Now: an `open` snapshot each day while kickoff
 is more than `PROPS_OPEN_DAYS` (3) away (the section shows the latest, marked early); the one `flag`
 snapshot on the first run inside that window, where bets are decided, graded and shown, as before; and a
-`refresh` snapshot each later day before kickoff (**none logged yet**: this went in with PR #514, merged
-Dec 4, 2026 01:16 UTC, and `prop_log.csv` had no `refresh` rows when this was written; fix C2 confirms
-they appear). Refresh rows are logged with no flag and no stake, and
+`refresh` snapshot each later day before kickoff (PR #514, merged Dec 4, 2026 01:16 UTC). The first
+daily run after the merge (Dec 4, started 21:14 UTC, 8.5 hours after its 12:47 slot) took the week 13
+`flag` snapshots, as it should; the first `refresh` rows come on Dec 5's daily run (a dry run of
+`cmd_flag` on the log as of Dec 4 picks a `refresh` for all 12 games still to play on Dec 5 and Dec 6;
+fix C2). Refresh rows are logged with no flag and no stake, and
 are never graded or shown on the Props section, so the record stays on the pricing snapshot. Readers
 that take the latest pull (the dashboards' ladders, `dashfeed.py`; the wind-under tag's fallback when a
 game has no close, `windtag.py`) pick them up. About 13 credits per game per day.
@@ -599,6 +619,8 @@ game has no close, `windtag.py`) pick them up. About 13 credits per game per day
 - `weekly_summary.csv`, `summary.json`: record, units, return, average closing line value,
   share of bets that beat the close, and calibration of every live probability so far.
 - `snapshots.csv`, `api_usage.csv`: which games have had which snapshot, and credits.
+- `alerts.csv` append-only (fix C2, Dec 4, 2026): every empty or failed odds answer that raised an
+  alert ("Empty or failed answers alert" above). Absent until the first alert.
 - `history/<season>/`: past prices from the backfill, one file per game and snapshot.
 
 Results come from the board's box-score and availability caches, which **Update board**

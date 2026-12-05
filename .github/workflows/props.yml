@@ -64,6 +64,8 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           # the closing window: 30 minutes when the Watchdog's closing clock is on, else 4 hours (fix C1)
           PROPS_CLOSE_MINUTES: ${{ vars.PROPS_CLOSE_CLOCK == 'on' && '30' || '240' }}
+          # fix C2: this run's alerts (an empty or failed odds answer after one retry); the last step fails the run on any
+          PROPS_ALERT_FILE: ${{ runner.temp }}/props_alerts.txt
         run: |
           if [ -n "${{ inputs.command }}" ]; then
             python run_props.py "${{ inputs.command }}"
@@ -88,3 +90,15 @@ jobs:
             [ "$i" = 4 ] && { echo "could not push after 4 attempts"; exit 1; }
             echo "push failed (attempt $i); retrying in 15 s"; git rebase --abort 2>/dev/null || true; sleep 15
           done
+      # Fix C2 (Dec 4, 2026): after the log is committed, fail the run if any game that should have had
+      # props came back empty after one retry, or the API failed. GitHub then emails about the red run,
+      # the alert shows in the run's summary, and for a closing snapshot the Watchdog starts another run.
+      # Every alert is also kept in data/props/alerts.csv.
+      - name: Alert on an empty or failed odds answer
+        if: always()
+        run: |
+          f="${{ runner.temp }}/props_alerts.txt"
+          [ -s "$f" ] || { echo "No alerts."; exit 0; }
+          { echo "### Player props alerts"; sed 's/^/- /' "$f"; } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do echo "::error title=Player props alert::$line"; done < "$f"
+          exit 1

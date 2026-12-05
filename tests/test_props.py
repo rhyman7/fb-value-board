@@ -731,3 +731,58 @@ def test_active_player_with_no_snap_is_void_special_teams_stands(tmp_path, monke
     assert PLOG.no_stats_status(r, ({("2026_09_DAL_PHI", "00-1")}, covered, {"00-1"})) == "zero"   # special teams only: stands
     assert PLOG.no_stats_status(r, (set(), covered, set())) == "zero"                              # no pfr id: can't check
     assert PLOG.no_stats_status(r, (set(), covered, {"00-1"})) == "void"
+
+
+def test_empty_answer_is_retried_once_then_alerts(tmp_path, monkeypatch):
+    """Fix C2 (Dec 4, 2026): a game that should have props and comes back empty is asked again
+    once; still empty, it raises an alert (data/props/alerts.csv and props.yml's alert file).
+    An empty opening answer for a game whose props were never posted is normal: no retry, no alert."""
+    import run_props as R
+    now = pd.Timestamp("2026-12-05 12:47", tz="UTC")
+    evs = [{"id": "near", "commence_time": (now + pd.Timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "home_team": "x", "away_team": "y"},
+           {"id": "far", "commence_time": (now + pd.Timedelta(days=6)).strftime("%Y-%m-%dT%H:%M:%SZ"), "home_team": "a", "away_team": "b"}]
+    (tmp_path / "events.json").write_text(json.dumps(evs))
+    asked = []
+
+    class Empty(R.Fixture):
+        def event_odds(self, eid, *a, **k):
+            asked.append(eid)
+            return {}
+    monkeypatch.setattr(R, "_setup", lambda: (pd.DataFrame(), [], 2026, 13, object()))
+    monkeypatch.setattr(R.PLOG, "read_log", lambda: pd.DataFrame(columns=["event_id", "snapshot", "time", "market"]))
+    monkeypatch.setattr(R.PLOG, "snapshots", lambda: pd.DataFrame([["near", "flag", "2026-12-04 21:17:00", "", 300]],
+                                                                  columns=["event_id", "kind", "time", "markets", "rows"]))
+    monkeypatch.setattr(R.PM, "fit_one_sided_margin", lambda log: 0.05)
+    monkeypatch.setattr(R, "EMPTY_RETRY_WAIT", 0)
+    monkeypatch.setattr(R, "ALERTS_CSV", tmp_path / "alerts.csv")
+    monkeypatch.setattr(R, "ALERT_FILE", str(tmp_path / "run_alerts.txt"))
+    monkeypatch.setattr(R, "ALERTS", [])
+    R.cmd_flag(Empty(tmp_path), log_it=True, now=now)
+    assert asked == ["near", "near", "far"]                 # the refresh asked twice, the first open once
+    assert [(a["event_id"], a["kind"]) for a in R.ALERTS] == [("near", "refresh")]
+    R._write_alerts(log_it=True)
+    assert "again on the retry" in (tmp_path / "run_alerts.txt").read_text()
+    assert pd.read_csv(tmp_path / "alerts.csv")["event_id"].tolist() == ["near"]
+
+
+def test_events_failure_and_unmatched_prices_alert(tmp_path, monkeypatch):
+    """Fix C2: the events list failing, and prices that match none of the board's players, alert."""
+    import run_props as R
+    from nflmodel import oddsapi as OA
+    monkeypatch.setattr(R, "ALERTS", [])
+
+    class Down:
+        ready, used_this_run, remaining = True, 0, None
+
+        def events(self):
+            raise OA.ApiError("events: HTTP 500, after 3 retries")
+    assert R._events(Down(), "close") == [] and "events list failed" in R.ALERTS[0]["problem"]
+
+    ev = {"id": "e1", "home_team": "x", "away_team": "y"}
+    monkeypatch.setattr(R, "price_event", lambda *a, **k: (pd.DataFrame(), 412))
+    calls = []
+    real = R._snap
+    monkeypatch.setattr(R, "_snap", lambda *a, **k: calls.append(1) or real(*a, **k))
+    assert R._take(None, ev, "close", True, "close", [], None, [], None, 0.05, 2026, 13, False, wait=0) == 0
+    assert len(calls) == 1                                   # no retry: the same answer would come back
+    assert "none matched the board's players" in R.ALERTS[-1]["problem"]
