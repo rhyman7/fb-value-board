@@ -149,6 +149,10 @@ def extract(league: str, now: float | None = None) -> dict[str, float]:
             lines += [r for r in json.loads(f.read_text()).get("props", []) if r.get("g") in upcoming]
     if model is not None and lines:
         players = PM.board_players(payload)
+        from nflmodel import config as NC
+        if league == "nfl" and NC.POSTED_OFFSET:   # waiting row nfl-posted-offset: as propmarket.price does live
+            from nflmodel import postedoffset
+            players = postedoffset.apply(players, postedoffset.posted_from_props(lines))
         if len(players):
             pl = players.drop_duplicates(["game_id", "player_id"]).set_index(["game_id", "player_id"])
             df = pd.DataFrame(lines)[["g", "id", "s", "L", "alt"]].drop_duplicates()

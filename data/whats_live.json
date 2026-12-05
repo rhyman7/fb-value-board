@@ -620,6 +620,25 @@
       "applied_from": "2026-11-17",
       "since": "2026-12-04",
       "why": "Applied Nov 17, 2026 on Ryan's call (the stat split was chosen after the results; the NFL piece was then refitted through 2026); switched off Dec 4, 2026 (decision 0.2, fix D4). Off is the same refit without the term. It moved NFL receiving prop chances by 0.45 pts on average (max 4.3) and college RB rushing by 0.14 (max 1.5) on the Dec 4 board; projections unchanged."
+    },
+    {
+      "id": "nfl-posted-offset",
+      "status": "waiting",
+      "league": "NFL",
+      "area": "Props",
+      "title": "Posted-player level offset for skill-player props (version B2)",
+      "basis": "Passed tuning on 2024-25 in all four pieces (7 of 7 each); holdout not yet read. Recorded waiting on Ryan's OK, Dec 4, 2026 (fix E5)",
+      "what": "For a WR, RB or TE with a two-sided DraftKings or FanDuel main line for either stat of a piece, the projection used to price that player's props is raised by half the 2023-25 average of result minus projection for such players: WR +1.27 receiving yds / +0.10 receptions; RB receiving +0.88 / +0.10; RB rushing +1.63 rush yds / +0.38 carries; TE +2.14 / +0.18. It moves prop chances, edges and EV on the Props section (and so the Parlays legs read from it). The Players tab, Typical, quarterbacks, unposted players, college and the game model are unchanged.",
+      "flip": {"boards": ["nfl"], "reach": "shadow", "note": "Waiting, so switched off: the flip turns it on. Its effect shows in live pricing and the shadow columns, not in an offline rebuild of docs/ (flip.reach shadow).", "quiet": "it acts only on WR/RB/TE with a posted main line in this week's Props section for a game not yet kicked off", "edits": [{"file": "nflmodel/config.py", "find": "POSTED_OFFSET = False", "to": "POSTED_OFFSET = True"}]},
+      "settings": [{"label": "POSTED_OFFSET", "file": "nflmodel/config.py", "regex": "^POSTED_OFFSET = (\\S+)"}],
+      "off": "It is off: POSTED_OFFSET = False in nflmodel/config.py. The flip turns it on.",
+      "unseen": "NFL games kicked off from Thu Dec 10, 2026 (week 14 on) through the regular season (the offsets are fitted on 2023-25 and never refitted on 2026; week 13 was under way when it was recorded).",
+      "rule": "Goes on only if, on posted WR/RB/TE props in NFL games kicked off from Dec 10, 2026, weeks 14-18 (shadow column against live, pre-kickoff rows), it is better on all 7 measures, each by at least 1 paired SE clustered by game: Brier at the pricing-snapshot main lines (yards, volume), Brier at the closing main lines (yards, volume), Brier at the floor rungs (over-only alternate yardage rungs read 65-95%), and squared miss of the logged mean for posted player-games who played (yards, volume). Each piece (WR receiving, RB receiving, RB rushing, TE receiving) judged on its own. Better but under 1 SE on any measure: it stays waiting and the same rule runs on 2027 weeks 1-8 with the same offsets. Worse on any: the row is removed. Never switched on without Ryan's OK.",
+      "code": ["nflmodel/postedoffset.py", "nflmodel/config.py", "nflmodel/propmarket.py", "scripts/shadow_columns.py"],
+      "docs": ["claude/plan-nfl-posted-player-offset-2026-12-04.md", "claude/nfl-posted-player-offset-results-2026-12-04.md", "PROPS.md: Posted-player level offset"],
+      "prs": [547],
+      "since": "2026-12-04",
+      "why": "Fix E5 (NFL skill-player projections run low on props). The expected-shares fix was not kept on Dec 3; this goes after the lead that was left: players the books post land above the projection. Tuning passed; the holdout can only be read on games not yet played, so it waits in shadow."
     }
   ]
 }

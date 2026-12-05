@@ -1093,6 +1093,13 @@ boards in detail; this file is the rules.
   `first_test`, without a pre-set test; college passing yards was tested the same day and stays on two seasons.
   A passing-yards test's "current" is therefore the board for the NFL; for every other stat the tests' fit is a
   yard or so from the board's.
+- **NFL posted-player prop offset (Dec 4, 2026, fix E5): waiting, `config.POSTED_OFFSET = False`.**
+  `nflmodel/postedoffset.py` raises the projection used to price a WR/RB/TE's props when either stat of the
+  piece has a two-sided DraftKings/FanDuel main line (version B2: half the 2023-25 result-minus-projection
+  of such players). The offsets are fixed: never refit them on 2026, and don't change them, the pieces or
+  the "posted" test before the recheck. It is read in two places only, `propmarket.price` and
+  `scripts/shadow_columns.extract`; the Players tab, Typical and the outlook keep the board's projection.
+  Row `nfl-posted-offset` in `data/whats_live.json` holds the recheck rule (games from Dec 10, 2026: weeks 14-18).
 - **Murphy decomposition beside every Brier score (Nov 30, 2026, Ryan).** Test results report each
   Brier measure's reliability (calibration error, lower is better), resolution (separation, higher
   is better) and uncertainty, current and candidate, from `nflmodel/scoring.py` (`murphy`,
@@ -1165,6 +1172,12 @@ boards in detail; this file is the rules.
   `"needs": ["pff"]` only do anything with the private PFF data and are SKIPPED without it.
   `flip.fresh` lists saved files the offline build would otherwise reuse (the OL name match feeds
   this season's saved injury groups): the row gets its own baseline and both builds rebuild them.
+  `flip.reach: "shadow"` (Dec 4, 2026, fix E5) is for a setting that acts only where prop chances are
+  priced against live odds (`propmarket.price`, which needs the Odds API) and in the shadow columns:
+  an offline rebuild of `docs/` can't show it, so the check also hashes what
+  `scripts/shadow_columns.extract` logs (the model's chance and mean at every Props line) and the row
+  REACHES if that changes. Such a row gets its own baseline. Use it only when the setting really can't
+  reach `docs/` offline; first row: `nfl-posted-offset`.
   `flip.quiet` is for a setting that can do nothing in some weeks (the NFL Questionable shade and the
   college Questionable/GTD chance act only on players listed that week): no change is then QUIET,
   listed but neither passed nor a failure.

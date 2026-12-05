@@ -45,6 +45,12 @@ HOLDOUT_FROM = 2019         # settings were chosen on seasons before this one
 # fit(..., ["fair", "cur"]) on 2010 to last season with NFL_WIN_ADJ off). Off = the board as before.
 # Project docs: claude/nfl-moneyline-logodds-results-2026-12-03.md.
 NFL_WIN_ADJ = False
+
+# Posted-player level offset for skill-player props (fix E5, Dec 4, 2026; nflmodel/postedoffset.py).
+# Passed tuning (version B2, 2024-25); waiting [whats_live: nfl-posted-offset], switched off. The shadow
+# columns log it switched on for games from Dec 10, 2026 (week 14 on); it goes on only if that recheck passes the keep rule and
+# Ryan says so. Only prop prices move. Project docs: claude/nfl-posted-player-offset-results-2026-12-04.md.
+POSTED_OFFSET = False
 WIN_ADJ_WEIGHTS = {   # season: [a, b (market), c (board)]
     2014: [-0.0273, 0.2508, 0.8197], 2015: [-0.0556, -0.3031, 1.3857], 2016: [-0.0636, -0.1696, 1.1831],
     2017: [-0.0558, -0.1433, 1.1673], 2018: [-0.0532, 0.0679, 0.9727], 2019: [-0.0389, -0.0204, 1.0477],

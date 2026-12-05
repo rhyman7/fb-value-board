@@ -25,6 +25,11 @@ the same inputs, and the check fails if nothing the board writes under docs/ cha
 - `flip.quiet`: why the setting can do nothing in some weeks (it acts only on players listed
   Questionable, say). If nothing changes, the row is reported QUIET: not passed, and not a failure
   of the run. It is REACHES in a week when it acts.
+- `flip.reach: "shadow"`: the setting acts only where prop chances are priced against live odds
+  (propmarket.price, which needs the Odds API) and in the shadow columns, so an offline build can't
+  show it under docs/. Both builds then also hash what scripts/shadow_columns.extract logs for each
+  board (the model's chance and mean at every Props line, re-priced from the rebuilt board), and the
+  row REACHES if that changes. The row gets its own baseline. (Dec 4, 2026, fix E5: nfl-posted-offset.)
 - `flip.skip`: a reason the row cannot be flipped (a fitted value, not a switch). Reported, never passed.
 - A `waiting` row is switched off, so its flip turns it ON: the same question, the other way round.
 
@@ -169,13 +174,21 @@ def fingerprint() -> dict[str, str]:
             for f in sorted((ROOT / "docs").rglob("*")) if f.suffix in (".json", ".js") and f.is_file()}
 
 
-def build(boards: list[str]) -> tuple[dict[str, str], str]:
+def build(boards: list[str], shadow: bool = False) -> tuple[dict[str, str], str]:
     for b in boards:
         for cmd in BOARDS[b]:
             r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             if r.returncode:
                 return {}, f"{' '.join(cmd[-1:])} failed:\n{(r.stdout + r.stderr)[-1500:]}"
-    return fingerprint(), ""
+    fp = fingerprint()
+    for b in boards if shadow else []:      # flip.reach "shadow": what the shadow columns would log
+        code = ("import sys, json, hashlib; sys.path.insert(0, 'scripts'); import shadow_columns as S; "
+                f"x = S.extract({b!r}); print(len(x), hashlib.sha1(json.dumps(x, sort_keys=True).encode()).hexdigest())")
+        r = subprocess.run([PY, "-c", code], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            return {}, f"shadow extract {b} failed:\n{(r.stdout + r.stderr)[-1500:]}"
+        fp[f"shadow:{b}"] = r.stdout.strip().splitlines()[-1]
+    return fp, ""
 
 
 def main() -> int:
@@ -223,20 +236,22 @@ def main() -> int:
             continue
         boards = fl["boards"]
         fresh = fl.get("fresh", [])
+        shadow = fl.get("reach") == "shadow"
+        own = bool(fresh) or shadow                     # this row needs its own baseline
 
         def clear():
             for p in fresh:
                 (ROOT / p).unlink(missing_ok=True)
-        if fresh:                                       # this row's own baseline, its caches rebuilt
+        if own:                                         # this row's own baseline (caches rebuilt, shadow hash)
             t = time.time()
             clear()
-            ref, err = build(boards)
+            ref, err = build(boards, shadow)
             restore()
             if err:
-                results.append((e["id"], "FAILED", f"the baseline with {', '.join(fresh)} rebuilt broke: {err}"))
+                results.append((e["id"], "FAILED", f"the row's own baseline broke: {err}"))
                 continue
-            print(f"  baseline {e['id']} (caches rebuilt): {time.time() - t:.0f} s", flush=True)
-        for b in [] if fresh else boards:               # the unflipped build, once per board per run
+            print(f"  baseline {e['id']} (own): {time.time() - t:.0f} s", flush=True)
+        for b in [] if own else boards:               # the unflipped build, once per board per run
             if b not in base:
                 t = time.time()
                 fp, err = build([b])
@@ -249,12 +264,12 @@ def main() -> int:
         t = time.time()
         apply_flip(fl)
         clear()
-        fp, err = build(boards)
+        fp, err = build(boards, shadow)
         restore()
         if err:
             results.append((e["id"], "FAILED", f"the build with it flipped broke: {err}"))
         else:
-            ref = ref if fresh else {k: v for b in boards for k, v in base[b].items()}
+            ref = ref if own else {k: v for b in boards for k, v in base[b].items()}
             moved = sorted(k for k in set(ref) | set(fp) if ref.get(k) != fp.get(k))
             if moved:
                 results.append((e["id"], "REACHES", f"{len(moved)} files change: {', '.join(moved[:4])}{' ...' if len(moved) > 4 else ''}"))

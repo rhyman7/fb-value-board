@@ -1259,7 +1259,8 @@ Plan: Project doc `claude/plan-nfl-posted-player-offset-2026-12-04.md`; results
   rushing, TE receiving): Brier at pricing-snapshot and closing main lines, floor rungs, squared miss. Gains are
   calibration (Murphy reliability); the books still beat both. B1 failed WR (squared miss on yards worse, overshoots)
   and TE (closing-line Brier on yards, flat).
-- **Holdout: 2026 week 15 on, forward, not read yet.** Needs a switch (off on the board) and a `waiting` row so the
-  shadow columns log it; that waits on Ryan's OK. Holdout offsets (B2 applies half): WR +2.53 yds / +0.19 rec;
+- **Holdout: NFL games from Dec 10, 2026 (week 14 on), forward, not read yet.** Recorded waiting Dec 4, 2026 with Ryan's OK:
+  `config.POSTED_OFFSET = False`, `nflmodel/postedoffset.py`, row `nfl-posted-offset` in `data/whats_live.json`
+  (rule there). The shadow columns log it switched on. Holdout offsets (B2 applies half): WR +2.53 yds / +0.19 rec;
   RB receiving +1.76 / +0.19; RB rushing +3.26 yds / +0.75 carries; TE +4.27 / +0.37.
 - Nothing kept and nothing applied.
