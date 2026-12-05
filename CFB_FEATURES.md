@@ -781,8 +781,8 @@ On 2024-25 lines (game-day and bet-time), the books' no-vig (A) and A + 20% towa
 Pre-set test (Project doc `claude/plan-cfb-qgtd-volume-shade-2026-12-05.md`; `experiments/cfb_qgtd_volume_test.py`, aggregate
 scores in `experiments/out/cfb_qgtd_volume_test.json`; results `claude/cfb-qgtd-volume-results-2026-12-05.md`). Lead: the Dec 3
 review found official-report Questionable/GTD players did 0.45 ± 0.09 of their shaded volume (weeks 10-13). Separated first,
-with PFF snaps (weeks 11-13, 35 listed RB/WR/TE): 20 played (1 without a stat), 15 had no offensive snap, so the played rate
-(57%) is close to the 0.65 the shading uses; the shortfall is the role when he plays (0.77 of usual snaps) on top of the
+with PFF snaps (weeks 11-13, 35 listed RB/WR/TE): 21 played (1 without a stat), 14 had no offensive snap, so the played rate
+(60%) is close to the 0.65 the shading uses; the shortfall is the role when he plays (0.77 of usual snaps) on top of the
 projections' general high level (undesignated players 0.75-0.83 of projection those weeks). Versions: the listed player's
 projection given he plays × m (A) or half the step (B), m = listed-played actual/projection over undesignated players',
 walk-forward from weeks 1..w−1 (m by week 9: receiving 0.94, rushing 0.78), the extra volume to undesignated teammates. Two
