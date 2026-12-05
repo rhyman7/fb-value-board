@@ -737,3 +737,13 @@ about 2 SE each; books 0.2502), level on the 2025 floor rungs. A 5-of-7 trade-of
 A quarterback's projection moves by about 4 yards on average (up to about 12). Attempts, completions,
 touchdowns and interceptions keep the board's one-season fit: not tested. Removing the `OWN_HISTORY` entry
 puts the board back.
+
+## Passing touchdowns: six seasons of calibration history on the board (Dec 5, 2026, provisional)
+
+Kept under the rule (`experiments/passing_stats_history_test.py`, FEATURES.md "Calibration history for NFL
+passing touchdowns"): RMSE better on 2014-18 (1.0 and 1.5 SE) and 2019-25 (3.4 and 3.5 SE), game-day and
+bet-time. The 2026 live lines were too few to judge (125 props). `players.OWN_HISTORY.update({"pass_td": 6})`
+gives passing touchdowns up to six seasons, never before 2013, whatever season is being built; every other
+stat keeps the board's fit. Completions (a trade-off) is recorded as waiting on its own line; attempts and
+interceptions stay on one season. Rechecked after the 2026 season on games kicked off after Dec 5, 2026
+(`data/whats_live.json`, `nfl-pass-td-history`).

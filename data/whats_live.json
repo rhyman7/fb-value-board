@@ -509,6 +509,20 @@
       "docs": ["CONVENTIONS.md: Official conference reports over Covers", "claude/near-misses-and-rechecks.md", "claude/keep-rule-rejudge-2026-11-04.md"],
       "prs": [253, 254],
       "group": "kept-since-nov-4"
+    },
+    {
+      "id": "nfl-pass-td-history", "status": "live", "kept": "rule", "league": "NFL", "area": "Player projections", "since": "2026-12-05",
+      "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/players.py", "find": "OWN_HISTORY.update({\"pass_td\": 6})       # passing touchdowns: live", "to": "OWN_HISTORY.update({})                   # passing touchdowns: live"}]},
+      "title": "Six seasons of history for the passing-touchdowns calibration",
+      "basis": "Kept under the rule (Dec 5, 2026): better on all four judged measures, both holdout RMSE gains over 1 SE; the 2026 live lines were too few to judge (125 props, bar 200); Ryan's go-ahead",
+      "what": "The board's NFL passing-touchdowns calibration uses up to six seasons of history (never before 2013) in place of the previous season only. About 0.05 touchdowns a quarterback. Other stats unchanged.",
+      "settings": [{"label": "players.OWN_HISTORY (passing touchdowns)", "file": "nflmodel/players.py", "regex": "^OWN_HISTORY\\.update\\((\\{[^}]*\\})\\)\\s+# passing touchdowns"}],
+      "off": "In nflmodel/players.py change the passing-touchdowns line to OWN_HISTORY.update({}).",
+      "unseen": "NFL games kicked off after Dec 5, 2026 (week 13 Sunday on).",
+      "rule": "After the 2026 season, on NFL games kicked off after Dec 5, 2026 alone, against the same code with the line switched off, no refit: passing-touchdowns RMSE game-day and bet-time (quarterbacks with 10+ projected attempts who played), and Brier at the live DK/FD passing-TD main lines in data/props/prop_log.csv (first pricing with bet-time, close with game-day). Comes off if it is worse on both line measures, or worse on any of the four by 1+ paired SE. Mixed otherwise goes to Ryan; otherwise it stays and is judged again on full 2027.",
+      "code": ["nflmodel/players.py"],
+      "docs": ["claude/nfl-passing-stats-history-results-2026-12-05.md", "claude/plan-nfl-passing-stats-history-test-2026-12-05.md", "FEATURES.md: Calibration history for NFL passing touchdowns, completions, attempts and interceptions (Dec 5, 2026)"],
+      "prs": [558]
     }
   ],
   "groups": [
@@ -639,6 +653,21 @@
       "prs": [547],
       "since": "2026-12-04",
       "why": "Fix E5 (NFL skill-player projections run low on props). The expected-shares fix was not kept on Dec 3; this goes after the lead that was left: players the books post land above the projection. Tuning passed; the holdout can only be read on games not yet played, so it waits in shadow."
+    },
+    {
+      "id": "nfl-completions-history", "status": "waiting", "league": "NFL", "area": "Player projections", "since": "2026-12-05",
+      "flip": {"boards": ["nfl"], "note": "Waiting, so switched off: the flip turns it on.", "edits": [{"file": "nflmodel/players.py", "find": "OWN_HISTORY.update({})                   # completions: waiting", "to": "OWN_HISTORY.update({\"completions\": 6})  # completions: waiting"}]},
+      "title": "Six seasons of history for the completions calibration",
+      "basis": "A trade-off (Dec 5, 2026): better on all four judged measures, but the game-day holdout gain was 0.2 SE; recorded as waiting on Ryan's OK",
+      "what": "Would calibrate NFL quarterback completions on up to six seasons of history (never before 2013) in place of the previous season only.",
+      "settings": [{"label": "players.OWN_HISTORY (completions)", "file": "nflmodel/players.py", "regex": "^OWN_HISTORY\\.update\\((\\{[^}]*\\})\\)\\s+# completions"}],
+      "off": "It is off: the completions line reads OWN_HISTORY.update({}). The flip turns it on.",
+      "unseen": "NFL games kicked off after Dec 5, 2026 (week 13 Sunday on).",
+      "rule": "Goes on only if, on NFL games kicked off after Dec 5, 2026 alone (scored after the 2026 season, no refit), it passes the keep rule against the board: better on completions RMSE game-day and bet-time (quarterbacks with 10+ projected attempts who played) and on Brier at the live DK/FD completions main lines (first pricing with bet-time, close with game-day), each RMSE gain at least 1 paired SE. Anything less keeps it off.",
+      "code": ["nflmodel/players.py"],
+      "docs": ["claude/nfl-passing-stats-history-results-2026-12-05.md", "claude/plan-nfl-passing-stats-history-test-2026-12-05.md"],
+      "prs": [558],
+      "why": "Dec 5, 2026 test: six seasons against the board's one, better on 2014-18 (2.4 and 1.6 SE) and 2019-25 (0.2 SE game-day, 1.5 SE bet-time); two and three seasons were better on 2019-25 (2.5 to 3.1 SE) but were not chosen on tuning. 2026 lines (125 props, not judged): -0.0064 +/- 0.0047."
     }
   ]
 }

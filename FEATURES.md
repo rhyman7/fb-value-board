@@ -3840,7 +3840,7 @@ Rule set before the run (Project `claude/plan-e8-books-price-props-2026-12-05.md
 
 On the NFL Props section the model reads overs 3-5 points low at the books' lines (says 44-45% where 48-50% went over); nearly all of A's gain is reliability (Murphy). The holdout is NFL games from Thu Dec 10, 2026 (weeks 14-18), read from `data/props/prop_log.csv` (both numbers are already logged on every row): yardage and volume at first pricing and at the last pricing before kickoff, A better than the model on all 4 by at least 1 SE. If it passes, Ryan gets a plan and mockup before the Props section changes. 2026 live through Dec 4 (reported; the review used it): NFL A minus model −0.0082 ± 0.0031 (2,944 lines), college −0.0036 ± 0.0024 (2,532). Nothing on the boards changed. Results: `claude/e8-books-price-props-results-2026-12-05.md`.
 
-## Calibration history for NFL passing touchdowns, completions, attempts and interceptions (Dec 5, 2026): touchdowns kept (provisional, not applied); completions and attempts trade-offs; interceptions not kept
+## Calibration history for NFL passing touchdowns, completions, attempts and interceptions (Dec 5, 2026): touchdowns kept and applied (provisional); completions waiting; attempts closed; interceptions not kept
 
 The follow-on to the Dec 3 passing-yards test: the board calibrates these four on the previous season only.
 Two, three or six seasons compared with the board's one, each stat its own piece. Rule written first
@@ -3859,3 +3859,10 @@ results `claude/nfl-passing-stats-history-results-2026-12-05.md`.
 No 2023-25 lines exist for these stats. The game-day holdout had been seen on Dec 3. First-pricing lines
 matched 75.8% (the same props for both fits). A tie-break on rounded RMSE picked the wrong touchdown version
 in the first run and was fixed before the report; the verdict did not change. Nothing on the boards changed.
+
+**Ryan's calls (Dec 5, 2026):** touchdowns applied provisionally (`OWN_HISTORY.update({"pass_td": 6})`, row
+`nfl-pass-td-history`, `"kept": "rule"`); checked on the full table that the board path's 2026 passing
+touchdowns equal the tested six-season fit exactly and no other stat moves. On the week 13 board it moves a
+quarterback's projection by 0.10 touchdowns on average (−0.16 to +0.21). Completions recorded as waiting
+(`nfl-completions-history`, its flip sets `{"completions": 6}`). Attempts closed; interceptions not to be
+re-tested unless Ryan asks.
