@@ -1243,3 +1243,23 @@ that correction): Project doc `claude/plan-nfl-live-chain-expected-shares-test-2
 - Nothing kept and nothing applied. The boosted model reads shares and recent usage directly, so it already absorbs
   most of what the fix repairs in the plain step. The low lean itself remains (WR receiving yards 1.1 low on 2022-25
   in the rebuilt chain). **This supersedes the earlier recommendation to apply the receiving piece.**
+
+## Posted-player level offset (Dec 4, 2026, fix E5): tuning passed, holdout pending
+
+Plan: Project doc `claude/plan-nfl-posted-player-offset-2026-12-04.md`; results
+`claude/nfl-posted-player-offset-results-2026-12-04.md`. Script `experiments/nfl_posted_offset_test.py` (needs
+`PFF_DATA_DIR` and pyarrow; scores only), output `experiments/out/nfl_posted_offset_test.json`; holdout offsets
+`experiments/out/nfl_posted_offset_2026_offsets.json`.
+
+- The lead left after the expected-shares tests: players the books post land above the board's chain projection
+  (P5, section 5). Candidates shift the projection only for player-games with a posted DK/FD main line (either stat of
+  the piece) at the pricing snapshot, by the average result-minus-projection of such players in earlier line seasons.
+  B1 the full offset, B2 half. Prop prices only; Players tab unchanged.
+- **Tuning (2024-25, walk-forward offsets): B2 passed 7 of 7 in all four pieces** (WR receiving, RB receiving, RB
+  rushing, TE receiving): Brier at pricing-snapshot and closing main lines, floor rungs, squared miss. Gains are
+  calibration (Murphy reliability); the books still beat both. B1 failed WR (squared miss on yards worse, overshoots)
+  and TE (closing-line Brier on yards, flat).
+- **Holdout: 2026 week 15 on, forward, not read yet.** Needs a switch (off on the board) and a `waiting` row so the
+  shadow columns log it; that waits on Ryan's OK. Holdout offsets (B2 applies half): WR +2.53 yds / +0.19 rec;
+  RB receiving +1.76 / +0.19; RB rushing +3.26 yds / +0.75 carries; TE +4.27 / +0.37.
+- Nothing kept and nothing applied.
