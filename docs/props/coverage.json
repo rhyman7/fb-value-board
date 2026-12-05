@@ -1,0 +1,390 @@
+{
+ "written": "2026-12-05T02:29:51Z",
+ "rules": {
+  "nfl": {
+   "daily_utc": [
+    12,
+    47
+   ],
+   "pricing_hours": 72,
+   "close_minutes": 30
+  },
+  "cfb": {
+   "daily_utc": [
+    12,
+    13
+   ],
+   "pricing_hours": 40,
+   "close_hours": 5
+  },
+  "grace_hours": 3,
+  "stale_hours": 26
+ },
+ "nfl": {
+  "board_week": 13,
+  "board_built": "2026-12-04T23:08:00Z",
+  "props_week": 13,
+  "newest_price": "2026-12-04T21:17:54Z",
+  "games": [
+   {
+    "id": "2026_13_CIN_CLE",
+    "week": 13,
+    "label": "CIN at CLE",
+    "kickoff": "2026-12-06T18:00:00Z",
+    "open": "2026-12-01T03:17:16Z",
+    "pricing": "2026-12-04T21:17:33Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_DET_ATL",
+    "week": 13,
+    "label": "DET at ATL",
+    "kickoff": "2026-12-06T18:00:00Z",
+    "open": "2026-12-01T03:17:15Z",
+    "pricing": "2026-12-04T21:17:29Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_GB_NO",
+    "week": 13,
+    "label": "GB at NO",
+    "kickoff": "2026-12-06T18:00:00Z",
+    "open": "2026-12-01T03:17:16Z",
+    "pricing": "2026-12-04T21:17:35Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_JAX_CHI",
+    "week": 13,
+    "label": "JAX at CHI",
+    "kickoff": "2026-12-06T18:00:00Z",
+    "open": "2026-12-01T03:17:15Z",
+    "pricing": "2026-12-04T21:17:31Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_LAC_TB",
+    "week": 13,
+    "label": "LAC at TB",
+    "kickoff": "2026-12-06T18:00:00Z",
+    "open": "2026-12-02T11:25:59Z",
+    "pricing": "2026-12-04T21:17:38Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_SF_NYG",
+    "week": 13,
+    "label": "SF at NYG",
+    "kickoff": "2026-12-06T18:00:00Z",
+    "open": "2026-12-01T03:17:16Z",
+    "pricing": "2026-12-04T21:17:39Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_WAS_TEN",
+    "week": 13,
+    "label": "WAS at TEN",
+    "kickoff": "2026-12-06T18:00:00Z",
+    "open": "2026-12-01T03:17:16Z",
+    "pricing": "2026-12-04T21:17:42Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_MIA_DEN",
+    "week": 13,
+    "label": "MIA at DEN",
+    "kickoff": "2026-12-06T21:05:00Z",
+    "open": "2026-12-01T03:17:16Z",
+    "pricing": "2026-12-04T21:17:45Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_PHI_ARI",
+    "week": 13,
+    "label": "PHI at ARI",
+    "kickoff": "2026-12-06T21:05:00Z",
+    "open": "2026-12-01T03:17:17Z",
+    "pricing": "2026-12-04T21:17:43Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_BUF_NE",
+    "week": 13,
+    "label": "BUF at NE",
+    "kickoff": "2026-12-06T21:25:00Z",
+    "open": "2026-12-01T03:17:17Z",
+    "pricing": "2026-12-04T21:17:47Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_CAR_MIN",
+    "week": 13,
+    "label": "CAR at MIN",
+    "kickoff": "2026-12-06T21:25:00Z",
+    "open": "2026-12-02T11:26:07Z",
+    "pricing": "2026-12-04T21:17:49Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_HOU_PIT",
+    "week": 13,
+    "label": "HOU at PIT",
+    "kickoff": "2026-12-07T01:20:00Z",
+    "open": "2026-12-01T03:17:17Z",
+    "pricing": "2026-12-04T21:17:52Z",
+    "close": null
+   },
+   {
+    "id": "2026_13_DAL_SEA",
+    "week": 13,
+    "label": "DAL at SEA",
+    "kickoff": "2026-12-08T01:15:00Z",
+    "open": "2026-12-01T03:17:18Z",
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_MIN_NE",
+    "week": 14,
+    "label": "MIN at NE",
+    "kickoff": "2026-12-11T01:15:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_ATL_CLE",
+    "week": 14,
+    "label": "ATL at CLE",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_CHI_MIA",
+    "week": 14,
+    "label": "CHI at MIA",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_DEN_NYJ",
+    "week": 14,
+    "label": "DEN at NYJ",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_HOU_WAS",
+    "week": 14,
+    "label": "HOU at WAS",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_IND_PHI",
+    "week": 14,
+    "label": "IND at PHI",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_KC_CIN",
+    "week": 14,
+    "label": "KC at CIN",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_NO_CAR",
+    "week": 14,
+    "label": "NO at CAR",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_TB_BAL",
+    "week": 14,
+    "label": "TB at BAL",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_TEN_DET",
+    "week": 14,
+    "label": "TEN at DET",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_LAC_LV",
+    "week": 14,
+    "label": "LAC at LV",
+    "kickoff": "2026-12-13T21:05:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_LA_SF",
+    "week": 14,
+    "label": "LA at SF",
+    "kickoff": "2026-12-13T21:25:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_NYG_SEA",
+    "week": 14,
+    "label": "NYG at SEA",
+    "kickoff": "2026-12-13T21:25:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_BUF_GB",
+    "week": 14,
+    "label": "BUF at GB",
+    "kickoff": "2026-12-14T01:20:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_PIT_JAX",
+    "week": 14,
+    "label": "PIT at JAX",
+    "kickoff": "2026-12-15T01:15:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   }
+  ]
+ },
+ "cfb": {
+  "board_week": 14,
+  "board_built": "2026-12-05T00:29:00Z",
+  "props_week": 14,
+  "newest_price": "2026-12-04T20:46:01Z",
+  "games": [
+   {
+    "id": "2026_14_JVST_LIB",
+    "week": 14,
+    "label": "JVST at LIB",
+    "kickoff": "2026-12-04T23:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-03T15:02:44Z",
+    "close": "2026-12-04T20:46:01Z"
+   },
+   {
+    "id": "2026_14_LT_GASO",
+    "week": 14,
+    "label": "LT at GASO",
+    "kickoff": "2026-12-05T00:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-03T15:02:44Z",
+    "close": "2026-12-04T20:46:01Z"
+   },
+   {
+    "id": "2026_14_TTU_UTAH",
+    "week": 14,
+    "label": "TTU at UTAH",
+    "kickoff": "2026-12-05T01:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-03T15:02:44Z",
+    "close": "2026-12-04T20:46:01Z"
+   },
+   {
+    "id": "2026_14_SDSU_BOIS",
+    "week": 14,
+    "label": "SDSU at BOIS",
+    "kickoff": "2026-12-05T01:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-03T15:02:44Z",
+    "close": "2026-12-04T20:46:01Z"
+   },
+   {
+    "id": "2026_14_NDSU_UNM",
+    "week": 14,
+    "label": "NDSU at UNM",
+    "kickoff": "2026-12-05T02:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-03T15:02:44Z",
+    "close": null
+   },
+   {
+    "id": "2026_14_WAKE_MIA",
+    "week": 14,
+    "label": "WAKE at MIA",
+    "kickoff": "2026-12-05T17:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-04T20:46:01Z",
+    "close": null
+   },
+   {
+    "id": "2026_14_TOL_BUFF",
+    "week": 14,
+    "label": "TOL at BUFF",
+    "kickoff": "2026-12-05T17:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-04T20:46:01Z",
+    "close": null
+   },
+   {
+    "id": "2026_14_TEX_UGA",
+    "week": 14,
+    "label": "TEX at UGA",
+    "kickoff": "2026-12-05T21:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-04T20:46:01Z",
+    "close": null
+   },
+   {
+    "id": "2026_14_UNT_UTSA",
+    "week": 14,
+    "label": "UNT at UTSA",
+    "kickoff": "2026-12-06T01:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-04T20:46:01Z",
+    "close": null
+   },
+   {
+    "id": "2026_14_IU_UCLA",
+    "week": 14,
+    "label": "IU at UCLA",
+    "kickoff": "2026-12-06T01:00:00Z",
+    "posted": true,
+    "pricing": "2026-12-04T20:46:01Z",
+    "close": null
+   },
+   {
+    "id": "2026_15_NAVY_ARMY",
+    "week": 15,
+    "label": "NAVY at ARMY",
+    "kickoff": "2026-12-12T20:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   }
+  ]
+ }
+}

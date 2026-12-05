@@ -126,3 +126,45 @@ def test_a_close_cancelled_in_the_queue_is_started_again(monkeypatch):
     sent.clear()
     assert not W.check("props", "props.yml", since, False)                   # the market rule still gives up after two
     assert sent == []
+
+
+# ---- fix C3: the daily Player props run and the prop-coverage alerts
+
+def test_props_daily_slot_is_checked_from_40_minutes_to_3_hours_after_12_47():
+    d = lambda h, m: datetime(2026, 12, 4, h, m, tzinfo=UTC)
+    assert W.props_daily_slot(d(13, 10)) is None
+    assert W.props_daily_slot(d(13, 30)) == d(12, 47)
+    assert W.props_daily_slot(d(15, 40)) == d(12, 47)
+    assert W.props_daily_slot(d(15, 50)) is None
+    assert W.props_daily_slot(datetime(2026, 6, 4, 13, 30, tzinfo=UTC)) is None   # out of season
+
+
+def test_coverage_alert_for_a_missed_close_is_raised_once():
+    ko = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
+    g = {"label": "CIN at CLE", "kickoff": ko.strftime("%Y-%m-%dT%H:%M:%SZ"), "pricing": "2026-12-04T21:17:00Z", "close": None}
+    cov = {"nfl": {"board_week": 13, "props_week": 13, "games": [g]}}
+    now = ko + timedelta(minutes=10)
+    a = W.coverage_alerts(cov, ko - timedelta(minutes=15), now, clock=True)
+    assert len(a) == 1 and "CIN at CLE" in a[0]
+    assert W.coverage_alerts(cov, ko + timedelta(minutes=5), now + timedelta(minutes=20), clock=True) == []   # next check: already raised
+    assert W.coverage_alerts(cov, ko - timedelta(minutes=15), now, clock=False) == []                       # clock off: no close expected
+
+
+def test_coverage_alert_for_an_unpriced_game_and_a_week_mismatch():
+    now = datetime(2026, 12, 4, 15, 50, tzinfo=UTC)                     # just after 12:47 + 3 h
+    g = {"label": "A at B", "kickoff": "2026-12-06T18:00:00Z", "pricing": None, "close": None}
+    cov = {"nfl": {"board_week": 13, "props_week": 13, "games": [g]}}
+    assert len(W.coverage_alerts(cov, now - timedelta(minutes=20), now, clock=True)) == 1
+    cov = {"nfl": {"board_week": 14, "props_week": 13, "board_built": "2026-12-04T12:40:00Z", "games": []}}
+    a = W.coverage_alerts(cov, now - timedelta(minutes=20), now, clock=True)
+    assert len(a) == 1 and "Week 13" in a[0]
+    assert W.coverage_alerts(None, now, now, clock=True) == []
+
+
+def test_watchdog_wakes_after_each_kickoff_and_for_the_daily_props_check():
+    now = datetime(2026, 12, 6, 17, 40, tzinfo=UTC)
+    ko = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
+    secs = W.next_sleep(now, False, [ko - timedelta(hours=1), ko])
+    assert secs <= 31 * 60 + 60                                              # kickoff + 10 minutes at the latest
+    morning = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
+    assert W.next_sleep(morning, False) <= int((timedelta(minutes=87)).total_seconds()) + 60

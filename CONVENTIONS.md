@@ -505,7 +505,18 @@ boards in detail; this file is the rules.
   `PROPS_CLOSE_CLOCK` is `on`, the NFL closing prop snapshot (Player props with command `close`,
   from 30 to 8 minutes before each kickoff time on `docs/data.json`, waking 25 minutes before;
   `props.yml` then takes closes within 30 minutes of kickoff, not 4 hours; fix C1, Dec 4, 2026,
-  PROPS.md), and edits nothing. **The Watchdog
+  PROPS.md), and the Player props daily run (`props.yml` with command `all`) from 40 minutes to 3
+  hours after 12:47 UTC when GitHub skipped it (fix C3, Dec 4, 2026; `props.yml`'s `run-name` ends
+  "(all)" or "(close)" so the two can be told apart: keep it), and edits nothing. **Prop coverage
+  (fix C3):** `scripts/props_coverage.py` writes `docs/props/coverage.json` at the end of Player
+  props, College props, Update board and Update college board: each board game's opening, pricing
+  and closing prop snapshot times, the newest prop price, the board's build time and both weeks.
+  Its `judge()` holds the rules; the status page (rhyman7.github.io/status/) repeats them in
+  JavaScript, so change both together. The Watchdog reads the file and raises each new problem once
+  (a missed NFL close while the closing clock is on, a game unpriced 3 hours after its daily run, the
+  Props week off the board's 3 hours after a build): its last step fails so GitHub emails, and the
+  chain carries on. With the closing clock on, the chain also wakes 10 minutes after each kickoff for
+  this check. **The Watchdog
   keeps itself going:** each run ends by waiting until the next check is due and starting the
   next run, since a schedule can't fix a schedule that doesn't fire; a two-hourly cron only
   revives the chain. To stop it, set the repository variable `WATCHDOG_CHAIN` to `off`. If the

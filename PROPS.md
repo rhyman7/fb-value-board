@@ -506,6 +506,16 @@ not in The Odds API's free data, so none are flagged.
   not yet inside 3 days, so they were skipped by design, and the one game asked (Vikings at
   Patriots, a later week) had no props posted, an empty answer at 0 credits. The API was
   answering normally.
+- **Coverage and the daily run's backup (fix C3, Dec 4, 2026).** GitHub can skip the 12:47 UTC
+  daily run (opening and pricing snapshots) like any other; the Watchdog starts it (command `all`)
+  from 40 minutes to 3 hours after when no run named "Player props (all)" is waiting, running or
+  done, at most two failed retries. `scripts/props_coverage.py` writes `docs/props/coverage.json`
+  after every props run and board build (NFL and college): each board game's opening, pricing and
+  closing snapshot times against the rules in its `judge()` (NFL pricing due once a daily run had the
+  game inside 3 days, plus 3 hours; NFL close 30 to 8 minutes before kickoff, "missed" after kickoff
+  without one, "early" if over 30 minutes before; college close: a snapshot in the last 5 hours). The
+  status page shows it under "Player props", and the Watchdog fails a run (GitHub emails) once for
+  each new problem.
 - **Backfill** (`.github/workflows/props-backfill.yml`, run by hand; `nflmodel/propbackfill.py`):
   past prices at two fixed moments: the pricing run as scheduled (12:47 UTC, first day within 3
   days; `propbackfill.FLAG_HOUR`) and the close (10 minutes before kickoff). The live runs start

@@ -7,6 +7,8 @@ GitHub often drops scheduled runs. Three of this repo's Actions matter too much 
                                             10+ hours old.
   College availability (cfb-availability.yml)  the conferences' Game Day injury reports, posted a
                                             few hours before kickoff on Saturdays and weeknights.
+  Player props, daily (props.yml, command all)  the 12:47 UTC run that takes each NFL game's opening
+                                            and pricing snapshots and grades (fix C3, Dec 4, 2026).
   NFL closing props (props.yml, command close)  each game's closing prop snapshot, 5 to 30 minutes
                                             before kickoff (fix C1, Dec 4, 2026). Through Dec 3,
                                             43 of 72 games had none: GitHub started 2 to 4 of the
@@ -34,6 +36,18 @@ Rules (market and availability: the same ones the tasks followed):
                  again; two real failures and it is left alone. After starting one, look again in
                  5 minutes.
 
+  Daily props    From 40 minutes to 3 hours after 12:47 UTC (September to February): if no Player
+                 props run named "(all)" created since 20 minutes before is queued, running or
+                 succeeded, start one with command "all". Two failures and it is left alone. It
+                 costs only what the skipped run would have (opening and pricing snapshots).
+  Prop coverage  Reads docs/props/coverage.json (scripts/props_coverage.py) and raises each problem
+                 once, at the first check after it appears (since the previous Watchdog run): an
+                 NFL game that kicked off with no closing snapshot (only while the closing clock
+                 is on), a game left unpriced 3 hours after its daily run (NFL and college), or the
+                 Props section's week not matching the board's 3 hours after a build. Each is
+                 written to ALERT_FILE; the Action then fails its last step, so GitHub emails, and
+                 the chain carries on. It starts nothing for these.
+
     python scripts/watchdog.py            # check, start what is due, print what happened
     python scripts/watchdog.py --dry-run  # check and print only
 
@@ -60,6 +74,9 @@ MIN_SLEEP, MAX_SLEEP = 300, 5 * 3600            # a job may run 6 hours; stay we
 PROPS_MONTHS = {9, 10, 11, 12, 1, 2}            # props.yml's season
 PROPS_LEAD = 25                                 # wake this many minutes before each NFL kickoff
 PROPS_FROM, PROPS_UNTIL = 30, 8                 # start a close run from 30 to 8 minutes before kickoff
+PROPS_DAILY = (12, 47)                          # UTC, the daily "all" run in props.yml
+PROPS_AFTER = 10                                # with the clock on, wake this many minutes after each kickoff (coverage alert)
+COVERAGE = Path(__file__).resolve().parent.parent / "docs" / "props" / "coverage.json"
 NFL_BOARD = Path(__file__).resolve().parent.parent / "docs" / "data.json"
 
 
@@ -111,6 +128,46 @@ def market_slot(now: datetime) -> datetime | None:
     return None
 
 
+def props_daily_slot(now: datetime) -> datetime | None:
+    """The daily Player props run this check is for: today's 12:47 UTC if it was 40 minutes to 3 hours ago."""
+    if now.month not in PROPS_MONTHS:
+        return None
+    slot = datetime(now.year, now.month, now.day, *PROPS_DAILY, tzinfo=UTC)
+    return slot if timedelta(minutes=40) <= now - slot < timedelta(hours=3) else None
+
+
+def _coverage_rules():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("props_coverage", Path(__file__).resolve().parent / "props_coverage.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def coverage_alerts(cov: dict, since: datetime, now: datetime, clock: bool) -> list[str]:
+    """Each prop-coverage problem that appeared in (since, now], once. `cov` is docs/props/coverage.json."""
+    if not cov:
+        return []
+    R = _coverage_rules()
+    out = []
+    names = {"nfl": "NFL", "cfb": "College"}
+    for lg in ("nfl", "cfb"):
+        b = cov.get(lg) or {}
+        slot = R.last_daily(now, R.RULES[lg]["daily_utc"])
+        slot_due = slot + timedelta(hours=R.RULES["grace_hours"])
+        for g in b.get("games") or []:
+            st = R.judge(lg, g, now)
+            ko = R._t(g.get("kickoff"))
+            if lg == "nfl" and clock and st["close"] == "missed" and ko and since < ko <= now:
+                out.append(f"NFL props: {g['label']} kicked off {ko:%a %H:%M} UTC with no closing snapshot")
+            if st["pricing"] == "missing" and since < slot_due <= now:
+                out.append(f"{names[lg]} props: {g['label']} ({ko:%a %H:%M} UTC) has no pricing snapshot after the {slot:%a %H:%M} UTC run")
+        built = R._t(b.get("board_built"))
+        if built and b.get("props_week") != b.get("board_week") and since < built + timedelta(hours=3) <= now:
+            out.append(f"{names[lg]} props: the Props section is on Week {b.get('props_week')}, the board on Week {b.get('board_week')}")
+    return out
+
+
 def availability_window(now: datetime) -> bool:
     """Is this a time the conferences post Game Day reports? (The old tasks' hours.)"""
     et = now.astimezone(ET)
@@ -153,7 +210,12 @@ def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: 
     if acted or availability_window(now):
         cands.append(now + timedelta(minutes=20))
     for k in kickoffs:
-        t = k - timedelta(minutes=PROPS_LEAD)
+        for t in (k - timedelta(minutes=PROPS_LEAD), k + timedelta(minutes=PROPS_AFTER)):
+            if t > now and t.month in PROPS_MONTHS:
+                cands.append(t)
+    for back in (0, 1):                           # the next daily props check: 12:47 UTC + 40 minutes
+        day = (now + timedelta(days=back)).date()
+        t = datetime(day.year, day.month, day.day, *PROPS_DAILY, tzinfo=UTC) + timedelta(minutes=40)
         if t > now and t.month in PROPS_MONTHS:
             cands.append(t)
     for back in (-1, 0, 1):                       # the next market check: a slot + 40 minutes
@@ -185,8 +247,10 @@ def _api(path: str, method: str = "GET", body: dict | None = None):
 
 
 def check(name: str, workflow: str, since: datetime, dry: bool, inputs: dict | None = None,
-          ignore_cancelled: bool = False) -> bool:
-    runs = _api(f"actions/workflows/{workflow}/runs?per_page=15")["workflow_runs"]
+          ignore_cancelled: bool = False, title_has: str | None = None) -> bool:
+    runs = _api(f"actions/workflows/{workflow}/runs?per_page={40 if title_has else 15}")["workflow_runs"]
+    if title_has:              # props.yml's run-name says which command it ran: count only those
+        runs = [r for r in runs if title_has in (r.get("display_title") or "")]
     if ignore_cancelled:       # cancelled in the shared queue before it ran: no credits spent, try again
         runs = [r for r in runs if r.get("conclusion") != "cancelled"]
     start, why = decide(runs, since)
@@ -204,6 +268,18 @@ def check(name: str, workflow: str, since: datetime, dry: bool, inputs: dict | N
     return True
 
 
+def previous_check(now: datetime) -> datetime:
+    """When the previous Watchdog run started, so each coverage problem is raised once; an hour ago if unknown."""
+    try:
+        me = str(os.environ.get("GITHUB_RUN_ID", ""))
+        for r in _api("actions/workflows/watchdog.yml/runs?per_page=5")["workflow_runs"]:
+            if str(r.get("id")) != me and _t(r["created_at"]) < now:
+                return max(_t(r["created_at"]), now - timedelta(hours=6))
+    except Exception:
+        pass
+    return now - timedelta(hours=1)
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv[1:]
     now = datetime.now(UTC)
@@ -218,9 +294,28 @@ def main() -> int:
         acted |= check("College availability", "cfb-availability.yml", now - timedelta(minutes=40), dry)
     else:
         print("College availability: outside the Game Day report hours.")
+    pslot = props_daily_slot(now)
+    if pslot:
+        acted |= check(f"Player props, {pslot:%H:%M} UTC daily run", "props.yml", pslot - timedelta(minutes=20), dry,
+                       inputs={"command": "all"}, title_has="(all)")
+    else:
+        print("Player props daily run: not due (checked from 40 minutes to 3 hours after 12:47 UTC).")
+    alerts = []
+    try:
+        cov = json.loads(COVERAGE.read_text()) if COVERAGE.exists() else None
+        alerts = coverage_alerts(cov, previous_check(now), now, clock_on())
+    except Exception as e:                        # the check must never stop the Watchdog
+        print(f"Prop coverage: could not be checked ({str(e)[:120]}).")
+    for a in alerts:
+        print(f"ALERT {a}")
+    if alerts and os.environ.get("ALERT_FILE"):
+        with open(os.environ["ALERT_FILE"], "a") as f:
+            f.write("".join(a + "\n" for a in alerts))
+    if not alerts:
+        print("Prop coverage: no new problems.")
     kicks, soon = [], False
     if clock_on():
-        kicks = [k for k in nfl_kickoffs() if k > now]
+        kicks = [k for k in nfl_kickoffs() if k > now - timedelta(minutes=PROPS_AFTER)]
         k = props_close_due(now, kicks)
         if k:
             soon = check(f"NFL closing props, {k:%a %H:%M} UTC kickoff", "props.yml", k - timedelta(minutes=PROPS_FROM),
