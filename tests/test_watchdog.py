@@ -168,3 +168,50 @@ def test_watchdog_wakes_after_each_kickoff_and_for_the_daily_props_check():
     assert secs <= 31 * 60 + 60                                              # kickoff + 10 minutes at the latest
     morning = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
     assert W.next_sleep(morning, False) <= int((timedelta(minutes=87)).total_seconds()) + 60
+
+
+# ---- fix C7: injury-file gaps
+def _item(last, limit_h=24, report_only=False, kicks=None):
+    kicks = kicks if kicks is not None else [datetime(2026, 11, 28, 17, 0, tzinfo=UTC), datetime(2026, 12, 5, 17, 0, tzinfo=UTC)]
+    return {"name": "X", "last": last, "limit_h": limit_h, "report_only": report_only, "kickoffs": kicks}
+
+
+def test_the_nov_29_college_gap_is_raised_once_then_daily():
+    # the college injury tags: last written Sun Nov 29 07:42 UTC, next Tue Dec 1 14:47 UTC (55 h)
+    last = datetime(2026, 11, 29, 7, 42, tzinfo=UTC)
+    it = [_item(last, limit_h=26)]
+    t = last + timedelta(hours=26)
+    assert W.injury_alerts(it, t - timedelta(hours=2), t - timedelta(minutes=5)) == []      # not yet
+    a = W.injury_alerts(it, t - timedelta(hours=2), t + timedelta(minutes=30))
+    assert len(a) == 1 and "over 26 h" in a[0]
+    assert W.injury_alerts(it, t + timedelta(minutes=30), t + timedelta(hours=3)) == []      # raised once
+    assert len(W.injury_alerts(it, t + timedelta(hours=23), t + timedelta(hours=25))) == 1   # and again a day later
+
+
+def test_a_once_a_day_write_a_few_minutes_late_is_not_raised():
+    last = datetime(2026, 11, 22, 14, 50, tzinfo=UTC)
+    assert W.injury_alerts([_item(last, limit_h=26)], last + timedelta(hours=20), last + timedelta(hours=24, minutes=10)) == []
+
+
+def test_no_alert_outside_a_game_week():
+    last = datetime(2026, 12, 20, 0, 0, tzinfo=UTC)
+    kicks = [datetime(2026, 12, 5, 17, 0, tzinfo=UTC)]                                   # last game over a week ago
+    assert W.injury_alerts([_item(last, kicks=kicks)], last + timedelta(hours=20), last + timedelta(hours=30)) == []
+    assert W.game_week(datetime(2026, 12, 1, tzinfo=UTC), kicks)
+    assert not W.game_week(datetime(2026, 12, 13, tzinfo=UTC), kicks)
+
+
+def test_availability_counts_only_wednesday_to_sunday_morning():
+    et = lambda d, h: datetime(2026, 12, d, h, 0, tzinfo=W.ET).astimezone(UTC)
+    assert not W.report_days(et(6, 12)) and not W.report_days(et(7, 20)) and not W.report_days(et(8, 23))   # Sun noon, Mon, Tue
+    assert W.report_days(et(9, 0)) and W.report_days(et(12, 23)) and W.report_days(et(13, 5))             # Wed .. Sun 5 am
+    last = et(5, 22)                                                                                  # Saturday night's last run
+    it = [_item(last, report_only=True, kicks=[et(12, 15)])]
+    assert W.injury_alerts(it, et(7, 18), et(8, 22)) == []          # Sun-Tue: no reports, no alert
+    assert len(W.injury_alerts(it, et(8, 22), et(9, 1))) == 1       # still stale once Wednesday starts
+
+
+def test_a_file_with_no_time_counts_as_overdue_and_is_raised_only_once():
+    now = datetime(2026, 12, 2, 12, 0, tzinfo=UTC)
+    assert len(W.injury_alerts([_item(None)], now - timedelta(hours=1), now)) == 0     # was already due an hour ago
+    assert W.injury_overdue(now, None, 24, False, _item(None)["kickoffs"]) == 0

@@ -47,6 +47,15 @@ Rules (market and availability: the same ones the tasks followed):
                  Props section's week not matching the board's 3 hours after a build. Each is
                  written to ALERT_FILE; the Action then fails its last step, so GitHub emails, and
                  the chain carries on. It starts nothing for these.
+  Injury files   (fix C7, Dec 4, 2026; the college injury tags once went 55 hours, Nov 29 - Dec 1.)
+                 In a game week (a game on that league's board kicks off within 7 days either way),
+                 raise an alert when a dashboard's injury file has not been refreshed for longer than
+                 its limit (INJURY_FILES), and once more for each further 24 hours. "Refreshed" is the
+                 newer of the file's own time and the last successful run of the Action that writes
+                 it, since those Actions commit only when something changed. The conference
+                 availability file counts only from Wednesday 00:00 to Sunday 06:00 ET, when reports
+                 are posted (none run Saturday night to Monday evening). Same rules as the status
+                 page (rhyman7.github.io/status/): change both together. Alerts only; starts nothing.
 
     python scripts/watchdog.py            # check, start what is due, print what happened
     python scripts/watchdog.py --dry-run  # check and print only
@@ -78,6 +87,18 @@ PROPS_DAILY = (12, 47)                          # UTC, the daily "all" run in pr
 PROPS_AFTER = 10                                # with the clock on, wake this many minutes after each kickoff (coverage alert)
 COVERAGE = Path(__file__).resolve().parent.parent / "docs" / "props" / "coverage.json"
 NFL_BOARD = Path(__file__).resolve().parent.parent / "docs" / "data.json"
+CFB_BOARD = Path(__file__).resolve().parent.parent / "docs" / "cfb" / "data.json"
+
+# Fix C7: the dashboards' injury files. (name, league, published file, its time field, repo and
+# workflow that writes it or None, limit in hours, only in the availability report days?)
+# College injury tags: written once a day by the CFB daily update (lands 9:40-9:55 am ET), so 24 h
+# plus 2 h for its run time; the other two are written by Actions that run several times a day.
+INJURY_FILES = (
+    ("NFL injury tags", "nfl", "https://rhyman7.github.io/nfl/data/injuries.json", "generatedAt", ("nfl", "fetch-injuries.yml"), 24, False),
+    ("College injury tags", "cfb", "https://rhyman7.github.io/cfb/data/injuries.json", "generatedAt", None, 26, False),
+    ("College conference availability reports", "cfb", "https://rhyman7.github.io/cfb/data/availability.json", "fetched", ("cfb", "fetch-availability.yml"), 24, True),
+)
+GAME_WEEK_DAYS = 7
 
 
 def clock_on() -> bool:
@@ -166,6 +187,83 @@ def coverage_alerts(cov: dict, since: datetime, now: datetime, clock: bool) -> l
         if built and b.get("props_week") != b.get("board_week") and since < built + timedelta(hours=3) <= now:
             out.append(f"{names[lg]} props: the Props section is on Week {b.get('props_week')}, the board on Week {b.get('board_week')}")
     return out
+
+
+def game_week(t: datetime, kickoffs: list[datetime]) -> bool:
+    """A league is in a game week when a game on its board kicks off within 7 days of `t`, either way."""
+    return any(abs(k - t) <= timedelta(days=GAME_WEEK_DAYS) for k in kickoffs)
+
+
+def report_days(t: datetime) -> bool:
+    """Wednesday 00:00 to Sunday 06:00 ET: when the conference availability reports are posted."""
+    et = t.astimezone(ET)
+    return et.weekday() in (2, 3, 4, 5) or (et.weekday() == 6 and et.hour < 6)
+
+
+def injury_overdue(t: datetime, last: datetime | None, limit_h: float, report_only: bool,
+                   kickoffs: list[datetime]) -> int | None:
+    """At time `t`: None if the file is within its limit (or the rule doesn't apply then); otherwise
+    how many whole days past the limit it is (0 in the first 24 hours)."""
+    if not game_week(t, kickoffs) or (report_only and not report_days(t)):
+        return None
+    if last is None:
+        return 0
+    over = t - last - timedelta(hours=limit_h)
+    return int(over / timedelta(hours=24)) if over > timedelta(0) else None
+
+
+def injury_alerts(items: list[dict], since: datetime, now: datetime) -> list[str]:
+    """Each injury file newly overdue in (since, now], plus once more for each further 24 hours.
+    `items`: dicts with name, last (datetime or None), limit_h, report_only, kickoffs."""
+    out = []
+    for it in items:
+        args = (it["last"], it["limit_h"], it["report_only"], it["kickoffs"])
+        n_now, n_then = injury_overdue(now, *args), injury_overdue(since, *args)
+        if n_now is None or (n_then is not None and n_then >= n_now):
+            continue
+        last = it["last"]
+        when = f"last refreshed {last:%a %b %-d %H:%M} UTC, {(now - last).total_seconds() / 3600:.0f} h ago" if last else "no refresh time found"
+        out.append(f"{it['name']}: not refreshed in over {it['limit_h']} h during a game week ({when})")
+    return out
+
+
+def _get_json(url: str, token: bool = False):
+    h = {"Accept": "application/vnd.github+json", "User-Agent": "fb-value-board-watchdog"}
+    if token and os.environ.get("GH_TOKEN"):
+        h["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+        return json.loads(r.read())
+
+
+def injury_items(now: datetime) -> list[dict]:
+    """Read each dashboard injury file and its Action's last successful run (public, no credits)."""
+    kicks = {"nfl": nfl_kickoffs(NFL_BOARD), "cfb": nfl_kickoffs(CFB_BOARD)}
+    items = []
+    for name, lg, url, field, wf, limit_h, report_only in INJURY_FILES:
+        times = []
+        try:
+            t = (_get_json(f"{url}?t={int(now.timestamp())}") or {}).get(field)
+            if t:
+                times.append(_t(str(t)))
+        except Exception as e:
+            print(f"{name}: file could not be read ({str(e)[:80]}).")
+        if wf:
+            try:
+                runs = _get_json(f"https://api.github.com/repos/rhyman7/{wf[0]}/actions/workflows/{wf[1]}/runs?status=success&per_page=1",
+                                 token=True).get("workflow_runs") or []
+                if runs:
+                    times.append(_t(runs[0].get("updated_at") or runs[0]["created_at"]))
+            except Exception as e:
+                print(f"{name}: {wf[1]} runs could not be read ({str(e)[:80]}).")
+        if not times:                             # nothing could be read: say so, raise nothing
+            print(f"{name}: no refresh time could be read; not checked.")
+            continue
+        last = max(times)
+        print(f"{name}: last refreshed {last:%a %H:%M} UTC ({(now - last).total_seconds() / 3600:.1f} h ago; "
+              f"limit {limit_h} h{', Wed-Sat report days only' if report_only else ''}; "
+              f"{'game week' if game_week(now, kicks[lg]) else 'no game within 7 days'}).")
+        items.append({"name": name, "last": last, "limit_h": limit_h, "report_only": report_only, "kickoffs": kicks[lg]})
+    return items
 
 
 def availability_window(now: datetime) -> bool:
@@ -301,18 +399,26 @@ def main() -> int:
     else:
         print("Player props daily run: not due (checked from 40 minutes to 3 hours after 12:47 UTC).")
     alerts = []
+    since = previous_check(now)
     try:
         cov = json.loads(COVERAGE.read_text()) if COVERAGE.exists() else None
-        alerts = coverage_alerts(cov, previous_check(now), now, clock_on())
+        alerts = coverage_alerts(cov, since, now, clock_on())
     except Exception as e:                        # the check must never stop the Watchdog
         print(f"Prop coverage: could not be checked ({str(e)[:120]}).")
+    if not alerts:
+        print("Prop coverage: no new problems.")
+    try:                                          # fix C7: the dashboards' injury files
+        inj = injury_alerts(injury_items(now), since, now)
+        alerts += inj
+        if not inj:
+            print("Injury files: no new problems.")
+    except Exception as e:
+        print(f"Injury files: could not be checked ({str(e)[:120]}).")
     for a in alerts:
         print(f"ALERT {a}")
     if alerts and os.environ.get("ALERT_FILE"):
         with open(os.environ["ALERT_FILE"], "a") as f:
             f.write("".join(a + "\n" for a in alerts))
-    if not alerts:
-        print("Prop coverage: no new problems.")
     kicks, soon = [], False
     if clock_on():
         kicks = [k for k in nfl_kickoffs() if k > now - timedelta(minutes=PROPS_AFTER)]

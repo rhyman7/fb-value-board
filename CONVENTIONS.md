@@ -516,7 +516,14 @@ boards in detail; this file is the rules.
   (a missed NFL close while the closing clock is on, a game unpriced 3 hours after its daily run, the
   Props week off the board's 3 hours after a build): its last step fails so GitHub emails, and the
   chain carries on. With the closing clock on, the chain also wakes 10 minutes after each kickoff for
-  this check. **The Watchdog
+  this check. **Injury files (fix C7, Dec 4, 2026):** the Watchdog also reads the dashboards'
+  published injury files (rhyman7.github.io/nfl/data/injuries.json, /cfb/data/injuries.json,
+  /cfb/data/availability.json) and their Actions' last successful runs (public, no credits), and
+  raises an alert when one goes longer than its limit without a refresh in a game week (a game on
+  that league's board within 7 days either way): 24 hours for the NFL tags and the availability
+  reports (those only Wednesday 00:00 to Sunday 06:00 ET), 26 for the once-a-day college tags; then
+  once more for each further day. `INJURY_FILES` holds the rules; the status page repeats them in
+  JavaScript, so change both together. Same email route as the prop-coverage alerts. **The Watchdog
   keeps itself going:** each run ends by waiting until the next check is due and starting the
   next run, since a schedule can't fix a schedule that doesn't fire; a two-hourly cron only
   revives the chain. To stop it, set the repository variable `WATCHDOG_CHAIN` to `off`. If the
