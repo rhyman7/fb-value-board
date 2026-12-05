@@ -195,7 +195,8 @@ boards in detail; this file is the rules.
   its earlier away game. `def_missing_2017/2024/2025.csv` were rebuilt (11 postseason rows
   changed, nothing else). The other inputs that sort on `order` were not changed. (7) A
   moneyline's `close_line` is blank in `ledger._clv` and `archive.closing_value` (it held the
-  game's closing total); the Live record's Close column hides it on the rows already written.
+  game's closing total); the Live record's Close column hides it on the rows already written,
+  and fix B2 (Dec 4, 2026) cleared those old values.
   (8) `archive.closing_value` values a Kalshi best price after its fee
   (`odds.kalshi_effective_odds`): it read `best_odds_net`, which nothing writes. (9) Role data
   goes through the Dec 1 guard: `roles.load_guarded` (live builds) retries and raises `BuildStop`
@@ -889,7 +890,18 @@ boards in detail; this file is the rules.
   basis, or a price, opener or wind tier) is written down the first time it is flagged, at
   the retail book, line and net price it would be taken at, and never changed; results are
   appended once the game is played (W/L/P, units at the price taken, and closing line value
-  against Pinnacle's last quote before kickoff through the key-number curve). Derivative rows
+  against Pinnacle's last quote before kickoff through the key-number curve). **Raw close beside
+  the curve (fix B2, Dec 4, 2026):** every graded game-line row also carries `close_book` (the
+  book whose quote is the close: Pinnacle, else the fallback) and `close_novig`, that book's own
+  no-vig chance for the bet's side at its own closing line with no curve (`ledger.raw_close`:
+  power method on moneylines, proportional on spreads and totals, as `bets.curves` anchors them).
+  `close_prob` and `clv` are unchanged and still go through the curve; `close_novig` is a record
+  only (nothing picks, stakes or grades on it). The same two columns land in the Best Bets and
+  Recommended results, which grade through `ledger.grade_frame`. `ledger._append_results` adds
+  any new results column to an older file's header before appending. The rows graded before the
+  fix were filled, and their moneyline `close_line` (the game's closing total) cleared, once by
+  `scripts/backfill_close_novig.py` (the one-time "Backfill raw no-vig close" Action, so it runs
+  in the board-commits queue); `tests/test_close_novig.py` holds it. Derivative rows
   (market `Team total`, `1H Spread`, `1H Total`, `1H Moneyline`) are graded on the team's points
   or the half-time score and carry no closing line value yet. Append-only:
   the Update Actions write them, never edit or delete a row by hand, and a local build run

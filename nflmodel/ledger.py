@@ -21,7 +21,15 @@ ledger_status.csv (append-only, beside ledger.csv; from Oct 31, 2026): one row e
     at kickoff (the board's last word), so the news process can be judged.
 ledger_results.csv (append-only, one row per graded row_id):
     row_id, graded_at, home_score, away_score, result (W/L/P), units (on one unit risked),
-    close_line, close_prob, clv
+    close_line, close_prob, clv, close_book, close_novig
+    close_prob is the sharp close carried to the bet's own line and price through the
+    key-number curve (what clv is measured on); close_novig is the closing book's raw no-vig
+    chance for the bet's side at its own closing line (power method on moneylines,
+    proportional on spreads and totals, as bets.curves anchors them), and close_book names
+    that book (Pinnacle, else the fallback that closed the game). Added Dec 4, 2026 (fix B2),
+    backfilled on the rows graded before by scripts/backfill_close_novig.py. A moneyline's
+    close_line is blank (before Dec 3, 2026 it held the game's closing total; the backfill
+    cleared those).
 
 Derivative bets (nflmodel/derivs.py, from Oct 30, 2026) are rows like any other, with market
 "Team total" (side home_over, home_under, away_over, away_under; `line` the team's total),
@@ -42,7 +50,8 @@ COLS = ["row_id", "flagged_at", "season", "week", "game_id", "data_id", "kickoff
         "book", "line", "odds", "odds_net", "ev", "stake", "anchor", "anchor_spread", "anchor_total",
         "model_margin", "model_total"]
 STATUS_COLS = ["row_id", "at", "on_sheet"]
-RES_COLS = ["row_id", "graded_at", "home_score", "away_score", "result", "units", "close_line", "close_prob", "clv"]
+RES_COLS = ["row_id", "graded_at", "home_score", "away_score", "result", "units", "close_line", "close_prob", "clv",
+            "close_book", "close_novig"]
 FLAG_TIERS = ("price", "opener", "wind")       # flagged even with no stake sized
 
 
@@ -228,14 +237,25 @@ def grade_frame(led: pd.DataFrame, results_path: Path, scores: dict, close: dict
         cv = _clv(r, close.get(r.data_id), curve)
         rows.append({"row_id": r.row_id, "graded_at": stamp, "home_score": hs, "away_score": as_, "result": res, "units": u, **cv})
     if rows:
-        pd.DataFrame(rows, columns=RES_COLS).to_csv(results_path, mode="a", header=not results_path.exists(), index=False)
+        _append_results(results_path, rows)
     return len(rows)
+
+
+def _append_results(results_path: Path, rows: list[dict]) -> None:
+    """Append graded rows under RES_COLS. A file written before a column was added (close_book
+    and close_novig, Dec 4, 2026) is first rewritten with the new columns empty, so the appended
+    rows never run past its header; no existing value changes."""
+    if results_path.exists():
+        have = list(pd.read_csv(results_path, nrows=0).columns)
+        if have != RES_COLS:
+            _read(results_path, RES_COLS).to_csv(results_path, index=False)
+    pd.DataFrame(rows, columns=RES_COLS).to_csv(results_path, mode="a", header=not results_path.exists(), index=False)
 
 
 def _clv(r, close: dict | None, curve) -> dict:
     """The EV of the price taken at the sharp book's closing no-vig chance, carried to the
     bet's own line through the key-number curve (archive.closing_value, on the ledger's row)."""
-    empty = {"close_line": None, "close_prob": None, "clv": None}
+    empty = {"close_line": None, "close_prob": None, "clv": None, "close_book": None, "close_novig": None}
     if not close or curve is None:
         return empty
     mk, side = r.market, r.side
@@ -251,7 +271,34 @@ def _clv(r, close: dict | None, curve) -> dict:
     p, push = B._side_prob(cv, 0, mk, side, line)
     # a moneyline has no closing line: it used to carry the game's closing total (fixed Dec 3, 2026)
     return {"close_line": close.get("spread_line") if mk == "Spread" else close.get("total_line") if mk == "Total" else None,
-            "close_prob": round(p / (1 - push), 4), "clv": round(float(O.expected_value(p, float(r.odds_net), push)), 4)}
+            "close_prob": round(p / (1 - push), 4), "clv": round(float(O.expected_value(p, float(r.odds_net), push)), 4),
+            **raw_close(close, mk, side)}
+
+
+def raw_close(close: dict | None, mk: str, side: str) -> dict:
+    """The closing book's own no-vig chance for the bet's side at its own closing line, with no
+    key-number curve (fix B2, Dec 4, 2026): power method on moneylines, proportional on spreads
+    and totals, the way bets.curves anchors each market. Stored beside the curve-adjusted
+    close_prob so the two can be compared; it is not used for clv or for picking bets."""
+    out = {"close_book": None, "close_novig": None}
+    if not close:
+        return out
+    pair = {"Spread": ("home_spread_odds", "away_spread_odds", "home"), "Total": ("over_odds", "under_odds", "over"),
+            "Moneyline": ("home_moneyline", "away_moneyline", "home")}.get(mk)
+    if pair is None:
+        return out
+    a, b = close.get(pair[0], np.nan), close.get(pair[1], np.nan)
+    try:
+        a, b = float(a), float(b)
+    except (TypeError, ValueError):
+        return out
+    if not (np.isfinite(a) and np.isfinite(b)):
+        return out
+    fa, fb = (O.no_vig_power if mk == "Moneyline" else O.no_vig)(a, b)
+    p = float(fa if side == pair[2] else fb)
+    if not np.isfinite(p):
+        return out
+    return {"close_book": close.get("close_book"), "close_novig": round(p, 4)}
 
 
 DISC_COLS = ["row_id", "at", "ref", "flag_prob", "disc"]
