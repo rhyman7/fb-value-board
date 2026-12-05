@@ -201,3 +201,56 @@ def test_kalshi_counts_on_game_lines_at_its_price_after_the_fee_but_not_for_teas
     assert R.teaser_legs(dog) == {}
     dog2 = game("2026_12_CCC_DDD", 0.0, 44.0, [bet("Spread", "away", [quote("kalshi", 2.5, -105), quote("fanduel", 2.5, -110)], opener_gap=0.0)])
     assert list(R.teaser_legs(dog2)) == ["fanduel"]
+
+
+# ---------------------------------------------------------------- closing line value (fix B3, Dec 5, 2026)
+
+def test_a_teaser_records_each_legs_close_and_clv_at_minus_120(tmp_path):
+    from nflmodel import bets as B
+    legs = [{"game_id": "g1", "side": "away", "team": "AAA", "line": 2.5, "teased": 8.5},
+            {"game_id": "g2", "side": "away", "team": "CCC", "line": 1.5, "teased": 7.5}]
+    close = {g: {"spread_line": sl, "home_spread_odds": -110, "away_spread_odds": -110, "close_book": "pinnacle"}
+             for g, sl in (("g1", 1.0), ("g2", 3.5))}
+    curve = lambda df: {"pm": [[0.5, 0.5]], "margins": [0.0, 20.0]}    # noqa: E731
+    orig = B._side_prob
+    B._side_prob = lambda cv, i, mk, side, line: (0.8, 0.0)
+    try:
+        cv, rows = R.teaser_close(legs, -120, close, curve)
+        assert R.teaser_close(legs, -120, {"g1": close["g1"]}, curve) is None   # a leg with no close: nothing recorded
+        assert R.teaser_close(legs, -120, None, curve) is None
+    finally:
+        B._side_prob = orig
+    assert cv["close_prob"] == 0.64 and abs(cv["clv"] - (0.64 * (1 + 100 / 120) - 1)) < 1e-4
+    assert cv["close_book"] == "pinnacle" and cv["close_novig"] is None and cv["close_line"] is None
+    assert [r["close_line"] for r in rows] == [1.0, 3.5]                    # away side: the stored home-favoured line as is
+    assert rows[0]["close_novig"] == 0.5 and rows[0]["leg_close_prob"] == 0.8
+
+
+def test_grading_a_teaser_writes_its_legs_and_the_page_shows_them(tmp_path, monkeypatch):
+    legs = [{"game_id": "g1", "side": "away", "team": "AAA", "line": 2.5, "teased": 8.5, "kickoff": "2026-11-29T18:00Z"},
+            {"game_id": "g2", "side": "home", "team": "DDD", "line": 1.5, "teased": 7.5, "kickoff": "2026-11-29T18:00Z"}]
+    R._append(R.picks_path("nfl", tmp_path), [{"row_id": "nfl_wong_teaser|g1+g2", "track": "nfl_wong_teaser", "league": "nfl", "at": "2026-11-23 12:00",
+              "season": 2026, "week": 12, "game_id": "g1", "data_id": "g1", "kickoff": "2026-11-29T18:00Z", "label": "x", "market": "Teaser",
+              "side": "pair", "pick": "AAA +8.5 and DDD +7.5", "book": "fanduel", "line": None, "odds": -120, "model": None, "opener": None,
+              "legs": json.dumps(legs), "built": "b"}], R.COLS)
+    monkeypatch.setattr(R, "teaser_close", lambda lg, o, c, cu: ({"close_line": None, "close_prob": 0.6, "clv": 0.1, "close_book": "pinnacle", "close_novig": None},
+                        [{"game_id": "g1", "team": "AAA", "side": "away", "line": 2.5, "teased": 8.5, "close_line": 1.0, "leg_close_prob": 0.8, "close_book": "pinnacle", "close_novig": 0.5},
+                         {"game_id": "g2", "team": "DDD", "side": "home", "line": 1.5, "teased": 7.5, "close_line": 3.5, "leg_close_prob": 0.75, "close_book": "pinnacle", "close_novig": 0.5}]))
+    assert R.grade_games("nfl", {"g1": (20, 24), "g2": (20, 24)}, close={"g1": {}}, curve=lambda df: None, root=tmp_path) == 1
+    res = pd.read_csv(R.results_path("nfl", tmp_path)).iloc[0]
+    assert res["clv"] == 0.1 and res["close_book"] == "pinnacle"
+    assert len(pd.read_csv(R.teaser_legs_path(tmp_path))) == 2
+    s = R.summary("nfl", tmp_path, NOW)
+    t = next(t for t in s["tracks"] if t["key"] == "nfl_wong_teaser")
+    assert t["clv"] == 0.1 and t["clv_n"] == 1 and t["clv_of"] == 1 and t["legs_close"] == 0.775
+    p = s["picks"][0]
+    assert p["close_legs"] == [{"team": "AAA", "line": 2.5, "close": 1.0, "p": 0.8}, {"team": "DDD", "line": 1.5, "close": 3.5, "p": 0.75}]
+
+
+def test_a_prop_under_close_is_the_books_no_vig_at_the_same_line_only():
+    same = R.prop_close({"cL": 42.5, "cfo": 0.45}, 42.5, -114)
+    assert same["close_novig"] == 0.55 and same["close_book"] == R.PROP_CLOSE_BOOK
+    assert abs(same["clv"] - (0.55 * (1 + 100 / 114) - 1)) < 1e-4
+    moved = R.prop_close({"cL": 41.5, "cfo": 0.5}, 42.5, -114)
+    assert moved["close_line"] == 41.5 and moved["clv"] is None and moved["close_novig"] is None
+    assert R.prop_close({"cL": None, "cfo": None}, 42.5, -114)["close_line"] is None

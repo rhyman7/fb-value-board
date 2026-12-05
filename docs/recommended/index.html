@@ -320,6 +320,14 @@ const minus = (s) => String(s).replace(/-/g, "−");
 const money = (d) => d == null ? "" : (d < 0 ? "−$" : "+$") + Math.abs(d).toFixed(2);
 const pct = (x, d = 1) => x == null ? "" : (x * 100).toFixed(d) + "%";
 const spct = (x) => x == null ? "" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(1) + "%";
+// the track table's CLV cell: the figure, then how many graded picks had a close (fix B3, Dec 5, 2026)
+const clvCell = (t) => {
+  if (!t.graded) return "";
+  const of = t.clv_of != null ? t.clv_of : t.graded;
+  if (t.clv == null) return `<span style="color:var(--ink-2)">none: ${t.clv_n || 0} of ${of} had a close</span>`;
+  const sub = `${t.clv_n} of ${of}` + (t.legs_close != null ? ` · legs at close ${pct(t.legs_close)}` : "");
+  return `${pm(t.clv, t.clv_se)}<br><span style="color:var(--ink-2);font-size:12px">${sub}</span>`;
+};
 const pm = (x, se) => x == null ? "Too few yet" : spct(x) + (se == null ? "" : " ± " + (se * 100).toFixed(1) + "%");
 const price = (o) => o == null ? "" : minus(o > 0 ? "+" + Math.round(o) : String(Math.round(o)));
 const units = (u) => u == null ? "" : (u >= 0 ? "+" : "−") + Math.abs(u).toFixed(2);
@@ -427,7 +435,7 @@ ${tracks.map(card).join("\n")}
 <details class="row"><summary><span><strong>Return, closing line value and backtest for each track</strong><small>The live record counts only picks published here before kickoff. Backtests are kept apart and never added in.</small></span></summary>
 <div class="in"><div class="scroll"><table class="m-cards m-tracks">
 <thead><tr><th class="l">Track</th><th class="l">Status</th><th>Live record</th><th>Win rate</th><th>$10 a pick</th><th>Return</th><th>Closing line value</th><th>Picks to 100</th><th class="l">Before going live (not part of the record)</th></tr></thead><tbody>
-${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong><br><span style="color:var(--ink-2);font-size:13px">${esc(t.rule)}</span></td><td class="l">${chip(t.status)}</td><td>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</td><td>${t.win_pct == null ? "" : pct(t.win_pct)}</td><td>${t.graded ? money(t.dollars) : ""}</td><td>${t.graded ? pm(t.roi, t.roi_se) : ""}</td><td>${t.clv == null ? "" : pm(t.clv, t.clv_se)}</td><td>${t.status === "held" ? "Stopped: no new picks" : t.to_go ? t.to_go : "0, needs a full season"}</td><td class="w">${esc(minus(t.before))}</td></tr>`).join("\n")}
+${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong><br><span style="color:var(--ink-2);font-size:13px">${esc(t.rule)}</span></td><td class="l">${chip(t.status)}</td><td>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</td><td>${t.win_pct == null ? "" : pct(t.win_pct)}</td><td>${t.graded ? money(t.dollars) : ""}</td><td>${t.graded ? pm(t.roi, t.roi_se) : ""}</td><td>${clvCell(t)}</td><td>${t.status === "held" ? "Stopped: no new picks" : t.to_go ? t.to_go : "0, needs a full season"}</td><td class="w">${esc(minus(t.before))}</td></tr>`).join("\n")}
 </tbody></table></div></div></details>
 </section>
 <section aria-labelledby="week-h">
@@ -489,6 +497,19 @@ function reportPage(lg, season, week) {
   const r = rec(mine), openN = mine.filter((p) => !p.result && !p.dup).length;
   const col = (t) => t.key === "nfl_prop_under" ? "Player, market" : t.key === "nfl_wong_teaser" ? "Games" : "Game";
   const close = (p) => {
+    const by = (d) => d === 0 ? "same" : Math.abs(d) + (d > 0 ? " better" : " worse");   // points the pick beat the close by
+    const sl = (x) => minus((x > 0 ? "+" : "") + x);
+    if (p.market === "Teaser") {                     // fix B3: each leg's closing spread and its teased cover chance there
+      if (!p.close_legs) return p.result ? `<span style="color:#555">No close stored</span>` : "";
+      return p.close_legs.map((l) => `${esc(l.team)} ${sl(l.close)} (${by(l.line - l.close)})`).join(", ")
+        + `<br><span style="color:#555">Teased at the close: ${p.close_legs.map((l) => pct(l.p, 0)).join(" and ")}.${p.clv == null ? "" : " CLV " + spct(p.clv)}</span>`;
+    }
+    if (p.track === "nfl_prop_under") {              // fix B3: DraftKings and FanDuel's fair price at the close
+      if (!p.result) return "";
+      if (p.close == null) return `<span style="color:#555">No closing snapshot for this game</span>`;
+      const line = Number(String(p.pick).replace(/[^0-9.]/g, ""));
+      return `Under ${p.close} (${by(line - p.close)})` + (p.close_fair == null ? "" : `<br><span style="color:#555">DK/FD fair at the close: ${pct(p.close_fair, 0)}.${p.clv == null ? "" : " CLV " + spct(p.clv)}</span>`);
+    }
     if (p.close == null) return "";
     const line = p.market === "Spread" ? (p.close > 0 ? "+" : "") + p.close : String(p.close);
     return minus(line) + (p.close_units == null ? "" : ", " + (p.close_units > 0 ? "won" : p.close_units < 0 ? "lost" : "push") + " at −110");
@@ -527,7 +548,7 @@ ${rows.map((p) => `<tr><td class="nw">${when(p.at)}</td><td>${game(p)}</td><td c
     h += `</section>`;
   }
   h += `<footer>
-<p>Dollars are at the published price, $10 risked on each pick. “At the close” is the sharp book’s line at kickoff and how the same side did there at −110, for anyone betting late. A bet that lands on two tracks is counted once in the totals. Teasers are graded at −120; check the price in the app.</p>
+<p>Dollars are at the published price, $10 risked on each pick. “At the close” is the sharp book’s line at kickoff and how the same side did there at −110, for anyone betting late. For a teaser it is each leg’s closing spread and the chance the teased leg covers at the close; CLV is the teaser’s value at −120 at those chances. For a prop under it is the DraftKings and FanDuel fair price at the close (there is no sharp book for props); a prop whose line moved shows the new line and no CLV. A bet that lands on two tracks is counted once in the totals. Teasers are graded at −120; check the price in the app.</p>
 <p>Full record and rules: the Recommended page. For research and entertainment. Past results do not predict future results, and nothing here is betting advice.</p>
 </footer>
 </div>`;
