@@ -1,0 +1,326 @@
+{
+ "plan": "claude/plan-nfl-current-line-weight-zero-2026-12-04.md",
+ "friday_weights": {
+  "2014": 0.513,
+  "2015": 0.532,
+  "2016": 0.474,
+  "2017": 0.486,
+  "2018": 0.395,
+  "2019": 0.392,
+  "2020": 0.34,
+  "2021": 0.374,
+  "2022": 0.342,
+  "2023": 0.237,
+  "2024": 0.157,
+  "2025": 0.148,
+  "2026": 0.158
+ },
+ "accounting": {
+  "2014": {
+   "played": 267,
+   "closing_spread": 267,
+   "final_week_dropped": 0,
+   "default_spread_price": 0,
+   "both_moneylines": 267,
+   "ties": 1,
+   "unknown_friday_qb": 0,
+   "scored_margin": 267,
+   "spread_pushes_dropped": 6,
+   "win_brier_rows": 266
+  },
+  "2015": {
+   "played": 267,
+   "closing_spread": 267,
+   "final_week_dropped": 0,
+   "default_spread_price": 0,
+   "both_moneylines": 267,
+   "ties": 0,
+   "unknown_friday_qb": 0,
+   "scored_margin": 267,
+   "spread_pushes_dropped": 10,
+   "win_brier_rows": 267
+  },
+  "2016": {
+   "played": 267,
+   "closing_spread": 267,
+   "final_week_dropped": 0,
+   "default_spread_price": 0,
+   "both_moneylines": 267,
+   "ties": 2,
+   "unknown_friday_qb": 0,
+   "scored_margin": 267,
+   "spread_pushes_dropped": 5,
+   "win_brier_rows": 265
+  },
+  "2017": {
+   "played": 267,
+   "closing_spread": 267,
+   "final_week_dropped": 0,
+   "default_spread_price": 1,
+   "both_moneylines": 266,
+   "ties": 0,
+   "unknown_friday_qb": 0,
+   "scored_margin": 267,
+   "spread_pushes_dropped": 8,
+   "win_brier_rows": 266
+  },
+  "2018": {
+   "played": 267,
+   "closing_spread": 267,
+   "final_week_dropped": 0,
+   "default_spread_price": 0,
+   "both_moneylines": 267,
+   "ties": 2,
+   "unknown_friday_qb": 0,
+   "scored_margin": 267,
+   "spread_pushes_dropped": 9,
+   "win_brier_rows": 265
+  },
+  "2019": {
+   "played": 267,
+   "closing_spread": 267,
+   "final_week_dropped": 0,
+   "default_spread_price": 0,
+   "both_moneylines": 267,
+   "ties": 1,
+   "unknown_friday_qb": 0,
+   "scored_margin": 267,
+   "spread_pushes_dropped": 10,
+   "win_brier_rows": 266
+  },
+  "2020": {
+   "played": 269,
+   "closing_spread": 269,
+   "final_week_dropped": 0,
+   "default_spread_price": 0,
+   "both_moneylines": 269,
+   "ties": 1,
+   "unknown_friday_qb": 0,
+   "scored_margin": 269,
+   "spread_pushes_dropped": 0,
+   "win_brier_rows": 268
+  },
+  "2021": {
+   "played": 285,
+   "closing_spread": 285,
+   "final_week_dropped": 16,
+   "default_spread_price": 0,
+   "both_moneylines": 285,
+   "ties": 1,
+   "unknown_friday_qb": 0,
+   "scored_margin": 269,
+   "spread_pushes_dropped": 4,
+   "win_brier_rows": 268
+  },
+  "2022": {
+   "played": 284,
+   "closing_spread": 284,
+   "final_week_dropped": 16,
+   "default_spread_price": 0,
+   "both_moneylines": 284,
+   "ties": 2,
+   "unknown_friday_qb": 0,
+   "scored_margin": 268,
+   "spread_pushes_dropped": 9,
+   "win_brier_rows": 266
+  },
+  "2023": {
+   "played": 285,
+   "closing_spread": 285,
+   "final_week_dropped": 16,
+   "default_spread_price": 0,
+   "both_moneylines": 285,
+   "ties": 0,
+   "unknown_friday_qb": 0,
+   "scored_margin": 269,
+   "spread_pushes_dropped": 14,
+   "win_brier_rows": 269
+  },
+  "2024": {
+   "played": 285,
+   "closing_spread": 285,
+   "final_week_dropped": 16,
+   "default_spread_price": 0,
+   "both_moneylines": 285,
+   "ties": 0,
+   "unknown_friday_qb": 0,
+   "scored_margin": 269,
+   "spread_pushes_dropped": 4,
+   "win_brier_rows": 269
+  },
+  "2025": {
+   "played": 285,
+   "closing_spread": 285,
+   "final_week_dropped": 16,
+   "default_spread_price": 0,
+   "both_moneylines": 285,
+   "ties": 1,
+   "unknown_friday_qb": 0,
+   "scored_margin": 269,
+   "spread_pushes_dropped": 1,
+   "win_brier_rows": 268
+  }
+ },
+ "check_z_spread_equals_market_max_abs": 0.002527,
+ "tuning": {
+  "margin": {
+   "n": 1335,
+   "avg_miss_current": 10.0531,
+   "avg_miss_z": 10.0801,
+   "avg_diff": 0.027,
+   "avg_se": 0.0395,
+   "avg_z": 0.68,
+   "rms_current": 13.0523,
+   "rms_z": 13.0822,
+   "mse_diff": 0.7813,
+   "mse_se": 1.1253,
+   "mse_z": 0.69
+  },
+  "spread_brier": {
+   "n": 1297,
+   "current": 0.24962,
+   "z": 0.25082,
+   "diff": 0.001193,
+   "se": 0.001427,
+   "z_score": 0.84,
+   "market": 0.25086,
+   "murphy_current": {
+    "reliability": 0.00155,
+    "resolution": 0.00117,
+    "uncertainty": 0.24986
+   },
+   "murphy_z": {
+    "reliability": 0.00028,
+    "resolution": 0.0,
+    "uncertainty": 0.24986
+   }
+  },
+  "win_brier": {
+   "n": 1329,
+   "current": 0.21191,
+   "z": 0.21356,
+   "diff": 0.001645,
+   "se": 0.001153,
+   "z_score": 1.43,
+   "market": 0.21356,
+   "murphy_current": {
+    "reliability": 0.00088,
+    "resolution": 0.03336,
+    "uncertainty": 0.24462
+   },
+   "murphy_z": {
+    "reliability": 0.0005,
+    "resolution": 0.03145,
+    "uncertainty": 0.24462
+   }
+  }
+ },
+ "tuning_better": "0 of 4",
+ "by_season": {
+  "2014": {
+   "w": 0.513,
+   "n": 267,
+   "avg_miss_current": 11.1973,
+   "avg_miss_z": 11.2846,
+   "avg_diff": 0.0873,
+   "avg_se": 0.0852,
+   "avg_z": 1.02,
+   "rms_current": 14.3342,
+   "rms_z": 14.4222,
+   "mse_diff": 2.5299,
+   "mse_se": 2.6912,
+   "mse_z": 0.94
+  },
+  "2015": {
+   "w": 0.532,
+   "n": 267,
+   "avg_miss_current": 10.0425,
+   "avg_miss_z": 10.118,
+   "avg_diff": 0.0754,
+   "avg_se": 0.1263,
+   "avg_z": 0.6,
+   "rms_current": 12.8904,
+   "rms_z": 12.9612,
+   "mse_diff": 1.8298,
+   "mse_se": 3.344,
+   "mse_z": 0.55
+  },
+  "2016": {
+   "w": 0.474,
+   "n": 267,
+   "avg_miss_current": 9.0108,
+   "avg_miss_z": 9.0431,
+   "avg_diff": 0.0323,
+   "avg_se": 0.068,
+   "avg_z": 0.47,
+   "rms_current": 11.6743,
+   "rms_z": 11.7549,
+   "mse_diff": 1.8886,
+   "mse_se": 1.6236,
+   "mse_z": 1.16
+  },
+  "2017": {
+   "w": 0.486,
+   "n": 267,
+   "avg_miss_current": 10.1962,
+   "avg_miss_z": 10.0805,
+   "avg_diff": -0.1157,
+   "avg_se": 0.0831,
+   "avg_z": -1.39,
+   "rms_current": 13.2681,
+   "rms_z": 13.1412,
+   "mse_diff": -3.3508,
+   "mse_se": 2.4161,
+   "mse_z": -1.39
+  },
+  "2018": {
+   "w": 0.395,
+   "n": 267,
+   "avg_miss_current": 9.8187,
+   "avg_miss_z": 9.8745,
+   "avg_diff": 0.0558,
+   "avg_se": 0.0644,
+   "avg_z": 0.87,
+   "rms_current": 12.9556,
+   "rms_z": 12.9945,
+   "mse_diff": 1.0089,
+   "mse_se": 2.1615,
+   "mse_z": 0.47
+  }
+ },
+ "verdict": "Not kept: better on 0 of 4 tuning measures; holdout not read, props check not run.",
+ "reported": {
+  "2026 forecast log": {
+   "current-line games, all 2026": {
+    "n": 99,
+    "avg_miss_shown": 8.974,
+    "avg_miss_market": 8.894,
+    "z_minus_shown": -0.08,
+    "se": 0.052
+   },
+   "current-line games after Nov 19": {
+    "n": 30,
+    "avg_miss_shown": 8.043,
+    "avg_miss_market": 7.883,
+    "z_minus_shown": -0.159,
+    "se": 0.076
+   }
+  },
+  "2026 opener-tier spread bets": {
+   "current-line (under 4 days)": {
+    "bets": 14,
+    "graded_clv": 14,
+    "clv_mean": -0.035,
+    "clv_se": 0.0225,
+    "units": 3.4
+   },
+   "early (4+ days)": {
+    "bets": 42,
+    "graded_clv": 29,
+    "clv_mean": -0.0062,
+    "clv_se": 0.0294,
+    "units": -2.1
+   }
+  }
+ }
+}
