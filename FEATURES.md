@@ -3825,3 +3825,17 @@ A 3 of 6, B 2 of 6: nothing went to the holdout (2026 weeks 14-18 stay unread fo
 **The nudge.** `W_RUNG = 0` against 0.25, 2026 weeks 8-13 live log, one row per rung (18,787 in 73 games): all rungs +0.00004 ± 0.00029, floor −0.00036 ± 0.00053. 1 of 2, flat: not to the holdout; `W_RUNG` stays. It moves 98.5% of rungs by 1.25 points on average; the model's chance alone is worse than the books' reading by +0.0055 ± 0.0012. Value is scored on the books' number, so the nudge has never made an edge. Nothing on the boards changed.
 
 College: `CFB_RUNG_CAL` can be tested now. The grades live in `docs/cfb/props/2026_w<week>.json` (weeks 11-13, about 27,800 graded rungs, are unused by any rung-reading test; week 10 was the Nov 13 test's holdout). Not run here; its January recheck should score weeks 11 on. Results: `claude/rung-cal-flat-margin-results-2026-12-04.md`.
+
+## The books' no-vig or a capped blend as the prop price (Dec 5, 2026; fix E8): NFL Props section passed tuning (holdout in January); the rest not kept or trade-offs
+
+Rule set before the run (Project `claude/plan-e8-books-price-props-2026-12-05.md`; `experiments/e8_books_price_test.py --nfl` / `--cfb`, each run twice, identical output; `experiments/out/e8_books_price_test_{nfl,cfb}.json`; NBA in bb-value-board `experiments/e8_books_price_nba.py`). Lead: the Dec 3 review found the model's prop chance worse than the books' in all three leagues. **A** = the books' no-vig over chance (power method, DK/FD averaged; NFL with the live over-lean shade). **B** = A moved 20% toward the model, at most 3 points (legs 25+ points apart stay at A). Five pieces, judged separately; version minus current, Brier, SE clustered by game. Tuning: 2024 and 2025 lines. Holdout: forward, read in January.
+
+| Piece (current) | A | B | Verdict |
+|---|---|---|---|
+| P1 NFL Props section headline (the model) | 5 of 5 (−0.005 to −0.011, 3-10 SE) | 5 of 5 | **A to the holdout** (B − A −0.0001 ± 0.0002, so the tie-break picks A) |
+| P2 NFL Parlays two-sided legs (20% blend, 7.5-point cap) | 2 of 5 | 2 of 5 | not kept; the blend stays |
+| P3 College Props section headline (the model) | 7 of 8 | 7 of 8 | trade-off: both miss on passing TDs (A +0.0022 ± 0.0021, B +0.0011 ± 0.0017) |
+| P4 College Parlays legs (the Nov 13 nudge = B) | 0 of 8 | (current) | not kept; the nudge stays |
+| P5 NBA prop picks (0.3 model + 0.7 market) | 5 of 6 | 5 of 6 | trade-off: both miss on assists |
+
+On the NFL Props section the model reads overs 3-5 points low at the books' lines (says 44-45% where 48-50% went over); nearly all of A's gain is reliability (Murphy). The holdout is NFL games from Thu Dec 10, 2026 (weeks 14-18), read from `data/props/prop_log.csv` (both numbers are already logged on every row): yardage and volume at first pricing and at the last pricing before kickoff, A better than the model on all 4 by at least 1 SE. If it passes, Ryan gets a plan and mockup before the Props section changes. 2026 live through Dec 4 (reported; the review used it): NFL A minus model −0.0082 ± 0.0031 (2,944 lines), college −0.0036 ± 0.0024 (2,532). Nothing on the boards changed. Results: `claude/e8-books-price-props-results-2026-12-05.md`.

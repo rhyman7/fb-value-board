@@ -771,3 +771,7 @@ Version A did no better on any piece. The factor fixes the yardage level for eve
 receiving, 2021-25) but not at the books' lines: posted players were not high in 2023-25, so moving them down made the line and
 rung chances worse. Nothing changed on the boards. Run twice, identical output. The 2023 line history matches only ~60% of names
 (FanDuel added team suffixes that season); 2024-25 match 97-99%.
+
+## The books' no-vig or a capped blend as the college prop price (Dec 5, 2026, fix E8): Props section a trade-off (7 of 8), Parlays nudge stays (full entry in FEATURES.md)
+
+On 2024-25 lines (game-day and bet-time), the books' no-vig (A) and A + 20% toward the model capped at 3 points (B) both beat the model's chance on 7 of 8 measures for the college Props section's headline. Both lose on passing TDs, where the model carries the provisional `pass_td|QB` map (fitted on 2024, so in-sample there). B beats A by 0.0009 ± 0.0002. A trade-off: per decision 0.3 nothing goes live. On the Parlays legs, A is worse than the current nudge on all 8, so the nudge stays as tested on Nov 13. Results: `claude/e8-books-price-props-results-2026-12-05.md`.
