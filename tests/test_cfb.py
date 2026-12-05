@@ -393,6 +393,43 @@ def test_rushing_is_calibrated_per_position_group():
     assert np.allclose(wr.rush_yds_proj / wr.rush_yds_p, 3.0, atol=0.3)       # receivers on receivers: about 3x, not dragged toward 1x
 
 
+def test_live_fit_reads_the_expected_set_for_share_stats():
+    """Fix C9 (Dec 5, 2026): with fit_expected, the share-based stats calibrate on the earlier seasons'
+    expected set (bet_time), exactly as if the whole history were bet-time; passing keeps the box-score
+    fit; the default changes nothing."""
+    from cfbmodel import players as P
+    assert set(P.FIT_EXPECTED) == {"carries", "rush_yds", "rush_td", "receptions", "rec_yds", "rec_td"}
+    assert not set(P.FIT_EXPECTED) & set(P.PASS_STATS)
+    rng = np.random.default_rng(1)
+    rows = []
+    for season in (2015, 2016, 2017):
+        for g in range(80):
+            u = rng.uniform(0.6, 1.4)
+            # a back everyone expected, and a surprise back nobody expected who still ran (box-score set only)
+            for pid, share, exp in (("RB", 0.5, 1), ("SUR", 0.3, 0 if season < 2017 else 1)):
+                r = {s: 0.0 for s in P.STATS}
+                r.update({s + "_p": 0.0 for s in P.STATS}); r.update({s + "_sum": 0.0 for s in P.STATS}); r.update({s + "_st_sum": 0.0 for s in P.STATS})
+                chain = share / 0.85 * 35 * 5 * u
+                r.update({"season": season, "game_id": f"{season}_{g}", "team": "A", "player_id": f"{pid}{g}", "group": "RB", "active": 1,
+                          "expected": exp, "played": season < 2017, "appeared": 1, "started": 0, "att_share_raw": 0.0, "car_share_raw": share,
+                          "rec_share_raw": 0.1, "one_sum": 4.0, "start_sum": 0.0, "proj_total": 50.0, "team_att": 30.0, "team_car": 35.0,
+                          "team_car_avg": 35.0, "team_att_avg": 30.0, "opp_att_allowed": 30.0, "opp_car_allowed": 35.0, "margin": 0.0, "home": 1,
+                          "wind": 5.0, "ypc": 5 * u, "ypr": 8.0, "ypa": 7.0, "comp": 0.6, "def_ypc": 1.0, "def_ypa": 1.0, "def_comp": 1.0,
+                          "team_comp_rate": 0.6, "imp_pts": 28.0, "ptd_share": 0.5, "ctd_rate": 0.02, "rtd_rate": 0.05, "int_rate": 0.02,
+                          "rush_yds_sum": 4 * chain, "carries_sum": 4 * chain / 5,
+                          "rush_yds": chain + rng.normal(0, 2), "carries": chain / 5})
+                rows.append(r)
+    t = pd.DataFrame(rows)
+    key = ["game_id", "player_id"]
+    plain = P.walk_forward(t, first_test=2017).sort_values(key).reset_index(drop=True)
+    live = P.walk_forward(t, first_test=2017, fit_expected=P.FIT_EXPECTED).sort_values(key).reset_index(drop=True)
+    allbt = P.walk_forward(P.bet_time(t), first_test=2017).sort_values(key).reset_index(drop=True)
+    assert np.allclose(live.rush_yds_proj, allbt.rush_yds_proj)                 # share stats: the expected-set fit
+    assert not np.allclose(live.rush_yds_proj, plain.rush_yds_proj)             # and it differs from the box-score fit
+    assert np.allclose(live.pass_yds_proj, plain.pass_yds_proj, equal_nan=True)  # passing: unchanged
+    assert np.allclose(P.walk_forward(t, first_test=2017).rush_yds_proj.sort_index(), P.walk_forward(t, first_test=2017, fit_expected=()).rush_yds_proj.sort_index())
+
+
 def test_coach_change_flag_is_mid_season_only(tmp_path):
     """extra.coach_flags: 1 for a team whose head coach changed after Aug 31 of the season and before
     the game; an offseason change is not a mid-season one; home minus away for the margin."""

@@ -1113,6 +1113,12 @@ boards in detail; this file is the rules.
   board, mid-week, does not and counts about one more receiver per team. Scaling receivers to fit
   the quarterback was better on every measure on played games and worse on every measure at bet
   time (PLAYERS.md, `experiments/team_totals_test.py --bettime`).
+- **The board's fit reads what the board feeds it (Dec 5, 2026, fix C9).** A calibration or volume fit
+  used on the live board is fitted on the same kind of input the board gives it for an upcoming game.
+  The college board calibrates its share-based stats on the expected set (`cfbmodel/players.FIT_EXPECTED`,
+  `walk_forward(..., fit_expected=...)`), not on the box-score set; passing keeps the box-score fit
+  because the board names the starter. A new live input or fit checks this; a mismatch found later is a
+  fix (Ryan's OK if it moves a board), not a trade-off. The NFL board's version is fix E5's question.
 - Still run the 2017-2025 walk-forward (or the NFL equivalent) before anything is kept, report results
   plainly including when nothing is kept, and still give Ryan a short plan and wait for his go-ahead
   before a kept change goes on the live boards. Recording a trade-off as waiting needs his OK too,
