@@ -110,7 +110,7 @@ TRACKS = [
      "Main-line under where the model gives the over less than 35%. Receptions, receiving yards, and a running back's rushing yards and attempts.",
      "+5.4% (plus or minus 1.9%) at the close on 4,920 props in 2023-25. 2026 before this record began was against it (51-72)."),
 ]
-STATUS = {k: "trial" for k, *_ in TRACKS}      # trial | recommended | proven | paused: changed by hand at a season review only
+STATUS = {k: "trial" for k, *_ in TRACKS}      # trial | recommended | proven | paused: changed by hand at a season review only, judged on CLV first (fix B8; CONVENTIONS.md)
 # Stopped on its first day (Nov 20, 2026, Ryan's call after the pre-set test in the Project doc
 # claude/nfl-prop-unders-improvement-results-2026-11-20.md: the rule's return rests on 2025 alone and
 # no tested change improved it). A held track publishes no new picks. The picks it had already

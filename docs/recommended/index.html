@@ -457,11 +457,11 @@ ${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, 
 <details class="row"><summary><span><strong>What each status means</strong><small>On trial, Recommended, Proven, Stopped and Paused.</small></span></summary>
 <div class="in"><div class="status">
 <div><span class="k">${chip("trial")}</span><p>Published and graded in the open. Not yet a recommendation.</p></div>
-<div><span class="k">${chip("recommended")}</span><p>100+ graded picks across a full season, return above zero by at least one standard error, closing line value not below zero. Rechecked the next season.</p></div>
-<div><span class="k">${chip("proven")}</span><p>The same, with the return above zero by at least two standard errors.</p></div>
+<div><span class="k">${chip("recommended")}</span><p>100+ graded picks across a full season. Judged first on closing line value: the picks beat the market’s final price by at least one standard error. Then on return: not below zero by more than one standard error. Teasers also need legs clearing 73.9%. Rechecked the next season.</p></div>
+<div><span class="k">${chip("proven")}</span><p>The same, with closing line value above zero by at least two standard errors and the return above zero.</p></div>
 <div><span class="k">${chip("held")}</span><p>Stopped by hand because its rule did not hold up in testing. It publishes no new picks; the ones already published stay on the record and in the totals.</p></div>
-<div><span class="k">${chip("paused")}</span><p>After 100+ picks the return or the closing line value is clearly below zero. Off the list until the next season’s review.</p></div>
-</div></div></details>
+<div><span class="k">${chip("paused")}</span><p>After 100+ picks, closing line value is below zero by one standard error, or the return is below zero by two. Off the list until the next season’s review.</p></div>
+</div><p style="max-width:900px;font-size:13.5px;color:var(--ink-2);margin-top:10px">Closing line value comes first because it shows a real edge after about 60–100 picks; the return needs about 1,400 picks to show a 5% edge. A track is judged against the sharp book’s no-vig closing price. A track with no closing line value recorded stays on trial. (Rule from Dec 4, 2026; reviews happen after the season.)</p></div></details>
 <details class="row"><summary><span><strong>Every pick ever published (${ps.length})</strong><small>The full list, and the pick files to download.</small></span></summary>
 <div class="in"><div class="scroll"><table class="m-cards m-graded">
 <thead><tr><th class="l">Published</th><th class="l">Week</th><th class="l">Track</th><th class="l">Game</th><th class="l">Pick</th><th class="l">Book</th><th>Price</th><th class="l">Result</th><th>$10</th><th>Rolling total</th></tr></thead><tbody>
