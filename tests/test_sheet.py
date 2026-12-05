@@ -449,7 +449,7 @@ def test_rows_with_no_book_price_are_listed_but_not_counted(tmp_path):
         led["book"], led["line"], led["odds"], led["odds_net"], led["ev"], led["stake"] = books, -3.0, -110.0, -110.0, 0.02, 0.01
         res = pd.DataFrame({"row_id": led["row_id"], "graded_at": "2026-11-09 01:00", "home_score": 24, "away_score": 17,
                             "result": "W", "units": 0.9091, "close_line": 4.0, "close_prob": 0.55,
-                            "clv": [0.5 if b == "consensus" else 0.01 for b in books]})
+                            "clv": [0.5 if b == "consensus" else 0.01 for b in books], "close_book": "pinnacle", "close_novig": 0.54})
         d = tmp_path / str(len(books)); d.mkdir()
         led[LG.COLS].to_csv(d / "ledger.csv", index=False); res[LG.RES_COLS].to_csv(d / "ledger_results.csv", index=False)
         return LG.summary(d / "ledger.csv", d / "ledger_results.csv")
