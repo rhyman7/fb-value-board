@@ -3808,3 +3808,20 @@ Rule set before the run (Project `claude/plan-nfl-current-line-weight-zero-2026-
 Worse on all four tuning measures, so the holdout (2019-25, and the 2023-25 CLV measure) was not read and the props check was not run. Murphy: the current number's edge is separation (spread resolution 0.00117 vs 0; win 0.0334 vs 0.0315), at some cost in calibration (spread reliability 0.00155 vs 0.00028). 2014-18 by season: Z worse in 4 of 5 (better only in 2017, −0.12 ± 0.08). Nothing on the boards changed.
 
 Reported, not judged (2026 is where the lead came from): the forecast log's current-line games, market minus shown, −0.080 ± 0.052 on 99 games and −0.159 ± 0.076 on 30 after Nov 19. Correction to the Nov 19 plan: the opener tier is not independent of the weight (`sheet.annotate` needs EV > 0 at the current line, priced from the weighted projection), so weight 0 would drop most current-line opener-tier sides; 2026 has 14 of them, CLV −3.5% ± 2.3%. Results: `claude/nfl-current-line-weight-zero-results-2026-12-04.md`.
+
+## The NFL rung reading (RUNG_CAL) refit or a flat margin, and the Parlays rung nudge at 0 (Dec 4, 2026; fix E4): not kept, decided on tuning
+
+Rule set before the run (Project `claude/plan-rung-cal-flat-margin-2026-12-04.md`; `experiments/rung_cal_flat_margin_test.py tuning`, run twice, identical output; `experiments/out/rung_cal_flat_margin_test.json`). Lead: the Dec 3 review found `parlays.RUNG_CAL` no better than a flat 10% margin on 2026's rungs, reading 1-2 points low below 50%, and the rung nudge (`W_RUNG`) adding nothing. Two pieces, judged separately. Version minus current, Brier, SE clustered by game, each DK/FD price a row (negative = better).
+
+**The reading.** A: isotonic refit on 2025 + 2026 weeks 8-13 (the stored 2026 weeks 1-7 snapshots hold no alternate markets), read at `RUNG_CAL`'s points. B: implied / 1.10. Tuning 2023 (10,601 prices, 137 games) and 2024 (42,949, 277).
+
+| | 2023 all | 2023 floor 65-95% | 2023 below 50% | 2024 all | 2024 floor | 2024 below 50% |
+|---|---|---|---|---|---|---|
+| A refit | +0.00004 ± 0.00017 | −0.00003 ± 0.00007 | +0.00002 ± 0.00015 | −0.00010 ± 0.00011 | +0.00008 ± 0.00004 | −0.00016 ± 0.00010 |
+| B flat 10% | +0.00011 ± 0.00014 | +0.00070 ± 0.00043 | −0.00002 ± 0.00021 | −0.00010 ± 0.00010 | +0.00019 ± 0.00031 | −0.00020 ± 0.00015 |
+
+A 3 of 6, B 2 of 6: nothing went to the holdout (2026 weeks 14-18 stay unread for this question). The flat margin is level overall but worse on the floor rungs in all three seasons (2026 weeks 8-13, reported: +0.00057 ± 0.00049): it reads a 90% implied rung at about 84% when 87-92% cleared. `RUNG_CAL` does read long shots low in every season (2024, 35-50% implied: read 37.7%, cleared 40.0%); A fixes most of that (38.9%) and gives a little back on the floor rungs. `RUNG_CAL` stays.
+
+**The nudge.** `W_RUNG = 0` against 0.25, 2026 weeks 8-13 live log, one row per rung (18,787 in 73 games): all rungs +0.00004 ± 0.00029, floor −0.00036 ± 0.00053. 1 of 2, flat: not to the holdout; `W_RUNG` stays. It moves 98.5% of rungs by 1.25 points on average; the model's chance alone is worse than the books' reading by +0.0055 ± 0.0012. Value is scored on the books' number, so the nudge has never made an edge. Nothing on the boards changed.
+
+College: `CFB_RUNG_CAL` can be tested now. The grades live in `docs/cfb/props/2026_w<week>.json` (weeks 11-13, about 27,800 graded rungs, are unused by any rung-reading test; week 10 was the Nov 13 test's holdout). Not run here; its January recheck should score weeks 11 on. Results: `claude/rung-cal-flat-margin-results-2026-12-04.md`.
