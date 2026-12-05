@@ -139,9 +139,13 @@ boards in detail; this file is the rules.
   starts on trial.** One was stopped on its first day: NFL prop unders (`STATUS` "held", Nov 20, 2026).
   A held track publishes no new picks; the picks it had already published stay in the files, are
   graded and count in the totals, and it shows on the page as "Stopped". It starts again only on
-  Ryan's word. `recommended.STATUS` is changed by hand at a season review only (100+ graded
-  picks across a full season; return above zero by 1 standard error and closing line value not
-  below zero for Recommended, 2 standard errors for Proven), never mid-season and never by code.
+  Ryan's word. `recommended.STATUS` is changed by hand at a season review only, never mid-season and never by code.
+  **Judged on closing line value first (fix B8, Dec 4, 2026, Ryan's call):** after 100+ graded
+  picks across a full season, Recommended needs CLV against the sharp book's raw no-vig close
+  (`close_novig`) above zero by 1 standard error and return at the published price not below zero
+  by more than 1 (teasers: legs clearing 73.9% too); Proven needs CLV above zero by 2 and return
+  above zero; Paused is CLV below zero by 1 or return below zero by 2. A track with no CLV recorded
+  stays on trial. Why: CLV shows a 2% edge in about 60-100 picks, return needs about 1,400 for 5%.
   **Don't change a rule constant, a track or `STATUS` without Ryan**; a rule change waits for the
   next season and starts a new track key so the old record stays.
   Every Update board and Update college board run (`recommended.update_games`) and every Player
