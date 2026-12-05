@@ -1703,6 +1703,19 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   books do not allow this combination" (196 of 1,144 both-quarterback groups were). No two-leg
   chance changes. `tests/test_parlays.py` runs the page's own code in node (skipped where node
   is missing) and checks `docs/parlays.html` is the same file.
+- **Same-game pairs record** (`nflmodel/sgplog.py`, Dec 4, 2026, fix B5; records only). The Parlays
+  record logs only different-game parlays, so the same-game links had no live record. Each time the
+  leg files are written, `parlaylog.update` also logs, for this week's games still to kick off, one
+  pair per game and kind of link (`gg` side+total, `gl` prop+game, `self`, `team`, `opp`; `qb` marks a
+  quarterback in it): the pair the fitted link lifts most over the legs' product, joint chance at
+  least 10%, from the record's own leg pool (DK/FD price, chance 35-95%). Key `sgp|<game>|<kind>`,
+  logged once, never rewritten (`data/parlays/<league>_sgp_log.csv`); graded W/L/P from the weekly
+  archive with `parlaylog.leg_result` (`<league>_sgp_results.csv`). **No stake and no units.** The
+  joint chance is the page's own two-leg pricing ported line for line (`pair_rho`, `both_win`,
+  `td_nested`); `tests/test_sgplog.py` checks it against `jointGroup` run in node, so **a change to
+  the page's two-leg pricing must be made in `sgplog.py` too**. The summary (both won against the
+  joint chance and the plain product, with Brier for each, per kind and for QB pairs) goes into
+  `docs/parlays/record_<league>.json` under `sgp`; the page does not show it yet.
 - **NFL alternate rung labels** (`parlays.rung_label`, Dec 3, 2026): over 49.5 reads "50+". All
   1,422 NFL rung labels read one low ("49+") until then; the chance, prices and the logged keys
   were always the line's own, and the college labels were right.
