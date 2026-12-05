@@ -1,6 +1,6 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-12-05T16:14Z",
+ "fetched": "2026-12-05T20:12Z",
  "today": "2026-12-05",
  "teams": {
   "Buffalo": {
@@ -39,6 +39,60 @@
      "pos": "DT",
      "number": "96",
      "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Georgia": {
+   "conf": "SEC",
+   "abbr": "UGA",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "13:30:00",
+   "game_date": "2026-12-05",
+   "game_time": "15:00:00",
+   "opponent": "Texas",
+   "players": [
+    {
+     "name": "Nate Frazier",
+     "pos": "RB",
+     "number": "3",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Landon Roldan",
+     "pos": "WR",
+     "number": "8",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "AJ Kruah",
+     "pos": "ILB",
+     "number": "13",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Amaris Williams",
+     "pos": "OLB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kyron Jones",
+     "pos": "DB",
+     "number": "31",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Drew Bobo",
+     "pos": "OL",
+     "number": "74",
+     "status": "Game Time Decision",
      "season_out": false
     }
    ]
@@ -85,6 +139,53 @@
      "name": "Luka Gilbert",
      "pos": "TE",
      "number": "88",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Texas": {
+   "conf": "SEC",
+   "abbr": "TEX",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "13:30:00",
+   "game_date": "2026-12-05",
+   "game_time": "15:00:00",
+   "opponent": "Georgia",
+   "players": [
+    {
+     "name": "Hollywood Smothers",
+     "pos": "RB",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kobe Black",
+     "pos": "DB",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Trevor Goosby",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nick Townsend",
+     "pos": "TE",
+     "number": "81",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Hero Kanu",
+     "pos": "DL",
+     "number": "93",
      "status": "Out",
      "season_out": false
     }
