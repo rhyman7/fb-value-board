@@ -1,0 +1,56 @@
+{
+ "what": "fix E6 late-season factor, k frozen for the January recheck: fitted on 2017-2025 (2020 left out), weeks 8+, bet-time chain; never refit on 2026",
+ "versions": {
+  "A": "projection x (1 + k)",
+  "B": "projection x (1 + k/2)"
+ },
+ "applies_from_week": 8,
+ "k": {
+  "QB passing": {
+   "pass_yds": {
+    "k": -0.051804667090136265,
+    "n": 6060
+   }
+  },
+  "WR receiving": {
+   "rec_yds": {
+    "k": -0.04182337075446883,
+    "n": 21728
+   },
+   "receptions": {
+    "k": -0.030563766798054632,
+    "n": 21728
+   }
+  },
+  "TE receiving": {
+   "rec_yds": {
+    "k": -0.045426997367279724,
+    "n": 5668
+   },
+   "receptions": {
+    "k": -0.023901968098699235,
+    "n": 5668
+   }
+  },
+  "RB receiving": {
+   "rec_yds": {
+    "k": -0.044052802953943516,
+    "n": 4117
+   },
+   "receptions": {
+    "k": -0.014012740013514638,
+    "n": 4117
+   }
+  },
+  "RB rushing": {
+   "rush_yds": {
+    "k": 0.0025210533794079054,
+    "n": 15243
+   },
+   "carries": {
+    "k": -0.016863995255464958,
+    "n": 15243
+   }
+  }
+ }
+}
