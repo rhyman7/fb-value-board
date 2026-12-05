@@ -1,0 +1,743 @@
+{
+ "sample_accounting": [
+  {
+   "week": 1,
+   "rb_wr_te": 2008,
+   "matched_designation": 11,
+   "listed_qgtd": 0,
+   "pff_played": 0,
+   "pff_no_snap": 0,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 0,
+   "universe_rows": 0,
+   "universe_team_games": 0
+  },
+  {
+   "week": 2,
+   "rb_wr_te": 1256,
+   "matched_designation": 12,
+   "listed_qgtd": 4,
+   "pff_played": 4,
+   "pff_no_snap": 0,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 0,
+   "universe_rows": 32,
+   "universe_team_games": 3
+  },
+  {
+   "week": 3,
+   "rb_wr_te": 1414,
+   "matched_designation": 25,
+   "listed_qgtd": 6,
+   "pff_played": 4,
+   "pff_no_snap": 2,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 0,
+   "universe_rows": 78,
+   "universe_team_games": 6
+  },
+  {
+   "week": 4,
+   "rb_wr_te": 1384,
+   "matched_designation": 52,
+   "listed_qgtd": 16,
+   "pff_played": 11,
+   "pff_no_snap": 5,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 1,
+   "universe_rows": 163,
+   "universe_team_games": 13
+  },
+  {
+   "week": 5,
+   "rb_wr_te": 1294,
+   "matched_designation": 49,
+   "listed_qgtd": 18,
+   "pff_played": 13,
+   "pff_no_snap": 5,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 1,
+   "universe_rows": 197,
+   "universe_team_games": 16
+  },
+  {
+   "week": 6,
+   "rb_wr_te": 1320,
+   "matched_designation": 49,
+   "listed_qgtd": 17,
+   "pff_played": 14,
+   "pff_no_snap": 3,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 1,
+   "universe_rows": 162,
+   "universe_team_games": 14
+  },
+  {
+   "week": 7,
+   "rb_wr_te": 1312,
+   "matched_designation": 64,
+   "listed_qgtd": 17,
+   "pff_played": 10,
+   "pff_no_snap": 7,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 1,
+   "universe_rows": 174,
+   "universe_team_games": 15
+  },
+  {
+   "week": 8,
+   "rb_wr_te": 1064,
+   "matched_designation": 62,
+   "listed_qgtd": 11,
+   "pff_played": 6,
+   "pff_no_snap": 5,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 0,
+   "universe_rows": 91,
+   "universe_team_games": 9
+  },
+  {
+   "week": 9,
+   "rb_wr_te": 1079,
+   "matched_designation": 56,
+   "listed_qgtd": 11,
+   "pff_played": 5,
+   "pff_no_snap": 6,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 1,
+   "universe_rows": 108,
+   "universe_team_games": 11
+  },
+  {
+   "week": 10,
+   "rb_wr_te": 1211,
+   "matched_designation": 70,
+   "listed_qgtd": 12,
+   "pff_played": 6,
+   "pff_no_snap": 6,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 1,
+   "universe_rows": 111,
+   "universe_team_games": 11
+  },
+  {
+   "week": 11,
+   "rb_wr_te": 1286,
+   "matched_designation": 42,
+   "listed_qgtd": 4,
+   "pff_played": 1,
+   "pff_no_snap": 2,
+   "box_played": 1,
+   "unknown": 0,
+   "played_no_stat": 0,
+   "universe_rows": 41,
+   "universe_team_games": 4
+  },
+  {
+   "week": 12,
+   "rb_wr_te": 1253,
+   "matched_designation": 60,
+   "listed_qgtd": 14,
+   "pff_played": 9,
+   "pff_no_snap": 5,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 1,
+   "universe_rows": 115,
+   "universe_team_games": 13
+  },
+  {
+   "week": 13,
+   "rb_wr_te": 1312,
+   "matched_designation": 50,
+   "listed_qgtd": 17,
+   "pff_played": 10,
+   "pff_no_snap": 7,
+   "box_played": 0,
+   "unknown": 0,
+   "played_no_stat": 0,
+   "universe_rows": 113,
+   "universe_team_games": 13
+  }
+ ],
+ "acc": {
+  "archived_player_games": 19689,
+  "report_qgtd_on_archived_games": 246,
+  "report_qgtd_matched_to_board_player": 165,
+  "report_qgtd_unmatched_by_week": {
+   "3": 2,
+   "4": 4,
+   "5": 4,
+   "6": 8,
+   "7": 8,
+   "8": 8,
+   "9": 9,
+   "10": 11,
+   "11": 6,
+   "12": 8,
+   "13": 13
+  },
+  "report_qgtd_by_week": {
+   "2": 4,
+   "3": 8,
+   "4": 20,
+   "5": 22,
+   "6": 25,
+   "7": 25,
+   "8": 19,
+   "9": 20,
+   "10": 23,
+   "11": 17,
+   "12": 27,
+   "13": 36
+  },
+  "rb_wr_te_player_games": 17193
+ },
+ "name_mismatch_rate": 0.03949662648775681,
+ "m_week": {
+  "1": {
+   "rec": {
+    "m": 1.0,
+    "n": 0,
+    "raw": null
+   },
+   "rush": {
+    "m": 1.0,
+    "n": 0,
+    "raw": null
+   }
+  },
+  "2": {
+   "rec": {
+    "m": 1.0,
+    "n": 0,
+    "raw": null
+   },
+   "rush": {
+    "m": 1.0,
+    "n": 0,
+    "raw": null
+   }
+  },
+  "3": {
+   "rec": {
+    "m": 1.0,
+    "n": 4,
+    "raw": null
+   },
+   "rush": {
+    "m": 1.0,
+    "n": 2,
+    "raw": null
+   }
+  },
+  "4": {
+   "rec": {
+    "m": 1.0,
+    "n": 8,
+    "raw": null
+   },
+   "rush": {
+    "m": 1.0,
+    "n": 4,
+    "raw": null
+   }
+  },
+  "5": {
+   "rec": {
+    "m": 1.0,
+    "n": 19,
+    "raw": 1.0423120205095402,
+    "listed_ratio": 1.0650567669850421,
+    "base_ratio": 1.0218214373699568
+   },
+   "rush": {
+    "m": 1.0,
+    "n": 6,
+    "raw": null
+   }
+  },
+  "6": {
+   "rec": {
+    "m": 0.9273899312537763,
+    "n": 32,
+    "raw": 0.9273899312537763,
+    "listed_ratio": 0.9261002588844435,
+    "base_ratio": 0.9986093526294929
+   },
+   "rush": {
+    "m": 1.0,
+    "n": 12,
+    "raw": null
+   }
+  },
+  "7": {
+   "rec": {
+    "m": 0.8735882063364542,
+    "n": 46,
+    "raw": 0.8735882063364542,
+    "listed_ratio": 0.8547602501737318,
+    "base_ratio": 0.9784475614183475
+   },
+   "rush": {
+    "m": 0.7275335712266564,
+    "n": 16,
+    "raw": 0.7275335712266564,
+    "listed_ratio": 0.7214340701638623,
+    "base_ratio": 0.9916161929785452
+   }
+  },
+  "8": {
+   "rec": {
+    "m": 0.9274545362116509,
+    "n": 56,
+    "raw": 0.9274545362116509,
+    "listed_ratio": 0.9012261156407543,
+    "base_ratio": 0.9717199932214132
+   },
+   "rush": {
+    "m": 0.7383732856448662,
+    "n": 22,
+    "raw": 0.7383732856448662,
+    "listed_ratio": 0.7211647834989002,
+    "base_ratio": 0.9766940347375423
+   }
+  },
+  "9": {
+   "rec": {
+    "m": 0.9711628213941396,
+    "n": 62,
+    "raw": 0.9711628213941396,
+    "listed_ratio": 0.9301027244305493,
+    "base_ratio": 0.9577206869341981
+   },
+   "rush": {
+    "m": 0.7709898150608421,
+    "n": 25,
+    "raw": 0.7709898150608421,
+    "listed_ratio": 0.7403462050599201,
+    "base_ratio": 0.9602541960966063
+   }
+  },
+  "10": {
+   "rec": {
+    "m": 0.9408781365560129,
+    "n": 67,
+    "raw": 0.9408781365560129,
+    "listed_ratio": 0.8893875017902324,
+    "base_ratio": 0.945273853472399
+   },
+   "rush": {
+    "m": 0.7832820196341588,
+    "n": 25,
+    "raw": 0.7832820196341588,
+    "listed_ratio": 0.7403462050599201,
+    "base_ratio": 0.9451847310445192
+   }
+  },
+  "11": {
+   "rec": {
+    "m": 0.9408781365560129,
+    "n": 67,
+    "raw": 0.9408781365560129,
+    "listed_ratio": 0.8893875017902324,
+    "base_ratio": 0.945273853472399
+   },
+   "rush": {
+    "m": 0.7832820196341588,
+    "n": 25,
+    "raw": 0.7832820196341588,
+    "listed_ratio": 0.7403462050599201,
+    "base_ratio": 0.9451847310445192
+   }
+  },
+  "12": {
+   "rec": {
+    "m": 0.9408781365560129,
+    "n": 67,
+    "raw": 0.9408781365560129,
+    "listed_ratio": 0.8893875017902324,
+    "base_ratio": 0.945273853472399
+   },
+   "rush": {
+    "m": 0.7832820196341588,
+    "n": 25,
+    "raw": 0.7832820196341588,
+    "listed_ratio": 0.7403462050599201,
+    "base_ratio": 0.9451847310445192
+   }
+  },
+  "13": {
+   "rec": {
+    "m": 0.9408781365560129,
+    "n": 67,
+    "raw": 0.9408781365560129,
+    "listed_ratio": 0.8893875017902324,
+    "base_ratio": 0.945273853472399
+   },
+   "rush": {
+    "m": 0.7832820196341588,
+    "n": 25,
+    "raw": 0.7832820196341588,
+    "listed_ratio": 0.7403462050599201,
+    "base_ratio": 0.9451847310445192
+   }
+  }
+ },
+ "m_1_9": {
+  "rec": {
+   "m": 0.9408781365560129,
+   "n": 67,
+   "raw": 0.9408781365560129,
+   "listed_ratio": 0.8893875017902324,
+   "base_ratio": 0.945273853472399
+  },
+  "rush": {
+   "m": 0.7832820196341588,
+   "n": 25,
+   "raw": 0.7832820196341588,
+   "listed_ratio": 0.7403462050599201,
+   "base_ratio": 0.9451847310445192
+  }
+ },
+ "m_1_13": {
+  "rec": {
+   "m": 0.8387604829867926,
+   "n": 94,
+   "raw": 0.8387604829867926,
+   "listed_ratio": 0.7726473877616231,
+   "base_ratio": 0.9211776227347486
+  },
+  "rush": {
+   "m": 0.6980726216557162,
+   "n": 32,
+   "raw": 0.6980726216557162,
+   "listed_ratio": 0.6558736041351733,
+   "base_ratio": 0.9395492442885761
+  }
+ },
+ "versions": {
+  "A": {
+   "tuning": {
+    "p1_universe:receptions": {
+     "n": 1005,
+     "games": 76,
+     "mse_cur": 2.9694387600600702,
+     "mse_new": 2.9794012678790347,
+     "diff": 0.009962507818964739,
+     "se": 0.010517874324578765,
+     "z": 0.9471978378448377,
+     "mean_cur": 1.9211711115475996,
+     "mean_new": 1.9211711115475993,
+     "mean_actual": 1.5731343283582089
+    },
+    "p1_universe:rec_yds": {
+     "n": 1005,
+     "games": 76,
+     "mse_cur": 531.4004345011593,
+     "mse_new": 532.8064803858199,
+     "diff": 1.406045884660455,
+     "se": 1.7228149444364569,
+     "z": 0.816132858146515,
+     "mean_cur": 22.716709485771517,
+     "mean_new": 22.716709485771513,
+     "mean_actual": 18.144278606965173
+    },
+    "p1_universe:carries": {
+     "n": 361,
+     "games": 76,
+     "mse_cur": 22.93670053690432,
+     "mse_new": 23.379115575132282,
+     "diff": 0.4424150382279576,
+     "se": 0.6805704664849731,
+     "z": 0.6500649969619656,
+     "mean_cur": 7.101173269312545,
+     "mean_new": 7.094459512441592,
+     "mean_actual": 5.770083102493075
+    },
+    "p1_universe:rush_yds": {
+     "n": 361,
+     "games": 76,
+     "mse_cur": 897.927330083544,
+     "mse_new": 898.6559656916999,
+     "diff": 0.728635608155825,
+     "se": 16.311493907995448,
+     "z": 0.0446700720526075,
+     "mean_cur": 34.15226741528041,
+     "mean_new": 34.12875067808108,
+     "mean_actual": 27.60387811634349
+    },
+    "p1_listed:receptions": {
+     "n": 100,
+     "games": 76,
+     "mse_cur": 6.282263760000001,
+     "mse_new": 6.318732642538069,
+     "diff": 0.036468882538068216,
+     "se": 0.10061698667362437,
+     "z": 0.36245254150140566,
+     "mean_cur": 1.6307999999999998,
+     "mean_new": 1.5560353190466583,
+     "mean_actual": 1.59
+    },
+    "p1_listed:rec_yds": {
+     "n": 100,
+     "games": 76,
+     "mse_cur": 837.37259808,
+     "mse_new": 837.0532778154708,
+     "diff": -0.3193202645293465,
+     "se": 16.440603999544624,
+     "z": -0.01942266017344564,
+     "mean_cur": 19.405680000000004,
+     "mean_new": 18.499224833886334,
+     "mean_actual": 18.63
+    },
+    "p1_listed:carries": {
+     "n": 40,
+     "games": 35,
+     "mse_cur": 30.823046800000004,
+     "mse_new": 31.010720055423974,
+     "diff": 0.1876732554239716,
+     "se": 3.5346120152963403,
+     "z": 0.05309585737042688,
+     "mean_cur": 6.7692000000000005,
+     "mean_new": 5.973171287277042,
+     "mean_actual": 5.85
+    },
+    "p1_listed:rush_yds": {
+     "n": 40,
+     "games": 35,
+     "mse_cur": 1202.4168807,
+     "mse_new": 1164.8711696628313,
+     "diff": -37.54571103716861,
+     "se": 101.36856994665494,
+     "z": -0.3703880902820961,
+     "mean_cur": 35.504450000000006,
+     "mean_new": 31.394001443839294,
+     "mean_actual": 27.8
+    },
+    "p2_played:receptions": {
+     "n": 67,
+     "games": 52,
+     "mse_cur": 7.475074626865672,
+     "mse_new": 7.49641304298221,
+     "diff": 0.021338416116538368,
+     "se": 0.2319484000683645,
+     "z": 0.09199639277636354,
+     "mean_cur": 2.595522388059701,
+     "mean_new": 2.4830096450313346,
+     "mean_actual": 2.373134328358209
+    },
+    "p2_played:rec_yds": {
+     "n": 67,
+     "games": 52,
+     "mse_cur": 1036.3568656716416,
+     "mse_new": 1016.1055513957351,
+     "diff": -20.25131427590679,
+     "se": 40.863198997622185,
+     "z": -0.495588078581053,
+     "mean_cur": 31.264179104477616,
+     "mean_new": 29.863285070237563,
+     "mean_actual": 27.80597014925373
+    },
+    "p2_played:carries": {
+     "n": 25,
+     "games": 22,
+     "mse_cur": 25.2588,
+     "mse_new": 24.5598614603923,
+     "diff": -0.698938539607704,
+     "se": 2.8343242812921083,
+     "z": -0.24659794372190635,
+     "mean_cur": 11.427999999999997,
+     "mean_new": 10.196233251272382,
+     "mean_actual": 9.36
+    },
+    "p2_played:rush_yds": {
+     "n": 25,
+     "games": 22,
+     "mse_cur": 1478.2631999999999,
+     "mse_new": 1351.5173433768216,
+     "diff": -126.74585662317804,
+     "se": 192.82657150707217,
+     "z": -0.657304932782718,
+     "mean_cur": 60.08,
+     "mean_new": 53.69984269275587,
+     "mean_actual": 44.48
+    }
+   },
+   "lead": {},
+   "tuning_pass": {
+    "piece1": false,
+    "piece2": false
+   },
+   "props_lead": {
+    "not_read": "piece 2 failed tuning"
+   }
+  },
+  "B": {
+   "tuning": {
+    "p1_universe:receptions": {
+     "n": 1005,
+     "games": 76,
+     "mse_cur": 2.9694387600600702,
+     "mse_new": 2.9739599762077846,
+     "diff": 0.004521216147714231,
+     "se": 0.005270602588239549,
+     "z": 0.8578176920040517,
+     "mean_cur": 1.9211711115475996,
+     "mean_new": 1.9211711115475996,
+     "mean_actual": 1.5731343283582089
+    },
+    "p1_universe:rec_yds": {
+     "n": 1005,
+     "games": 76,
+     "mse_cur": 531.4004345011593,
+     "mse_new": 532.0281420387447,
+     "diff": 0.6277075375852924,
+     "se": 0.8632112385421655,
+     "z": 0.7271772071056402,
+     "mean_cur": 22.716709485771517,
+     "mean_new": 22.716709485771513,
+     "mean_actual": 18.144278606965173
+    },
+    "p1_universe:carries": {
+     "n": 361,
+     "games": 76,
+     "mse_cur": 22.93670053690432,
+     "mse_new": 23.06534354020966,
+     "diff": 0.12864300330533915,
+     "se": 0.31644357641371473,
+     "z": 0.40652745985007055,
+     "mean_cur": 7.101173269312545,
+     "mean_new": 7.0978163908770675,
+     "mean_actual": 5.770083102493075
+    },
+    "p1_universe:rush_yds": {
+     "n": 361,
+     "games": 76,
+     "mse_cur": 897.927330083544,
+     "mse_new": 895.6467264635553,
+     "diff": -2.2806036199886908,
+     "se": 7.698594603194025,
+     "z": -0.2962363570933459,
+     "mean_cur": 34.15226741528041,
+     "mean_new": 34.14050904668075,
+     "mean_actual": 27.60387811634349
+    },
+    "p1_listed:receptions": {
+     "n": 100,
+     "games": 76,
+     "mse_cur": 6.282263760000001,
+     "mse_new": 6.296608538684247,
+     "diff": 0.01434477868424754,
+     "se": 0.05046128336164098,
+     "z": 0.28427296589828654,
+     "mean_cur": 1.6307999999999998,
+     "mean_new": 1.5934176595233291,
+     "mean_actual": 1.59
+    },
+    "p1_listed:rec_yds": {
+     "n": 100,
+     "games": 76,
+     "mse_cur": 837.37259808,
+     "mse_new": 836.5823993386767,
+     "diff": -0.790198741323289,
+     "se": 8.258638080724005,
+     "z": -0.09568148326630814,
+     "mean_cur": 19.405680000000004,
+     "mean_new": 18.95245241694317,
+     "mean_actual": 18.63
+    },
+    "p1_listed:carries": {
+     "n": 40,
+     "games": 35,
+     "mse_cur": 30.823046800000004,
+     "mse_new": 30.420618477067553,
+     "diff": -0.40242832293245295,
+     "se": 1.7142157499279247,
+     "z": -0.23475943617328993,
+     "mean_cur": 6.7692000000000005,
+     "mean_new": 6.371185643638522,
+     "mean_actual": 5.85
+    },
+    "p1_listed:rush_yds": {
+     "n": 40,
+     "games": 35,
+     "mse_cur": 1202.4168807,
+     "mse_new": 1170.1776477647566,
+     "diff": -32.23923293524346,
+     "se": 50.635601558837706,
+     "z": -0.6366910225759246,
+     "mean_cur": 35.504450000000006,
+     "mean_new": 33.449225721919646,
+     "mean_actual": 27.8
+    },
+    "p2_played:receptions": {
+     "n": 67,
+     "games": 52,
+     "mse_cur": 7.475074626865672,
+     "mse_new": 7.475951971115102,
+     "diff": 0.0008773442494305741,
+     "se": 0.11711720369619132,
+     "z": 0.007491164591894244,
+     "mean_cur": 2.595522388059701,
+     "mean_new": 2.539266016545518,
+     "mean_actual": 2.373134328358209
+    },
+    "p2_played:rec_yds": {
+     "n": 67,
+     "games": 52,
+     "mse_cur": 1036.3568656716416,
+     "mse_new": 1024.541516906736,
+     "diff": -11.81534876490564,
+     "se": 20.72470707143756,
+     "z": -0.5701093252695162,
+     "mean_cur": 31.264179104477616,
+     "mean_new": 30.563732087357593,
+     "mean_actual": 27.80597014925373
+    },
+    "p2_played:carries": {
+     "n": 25,
+     "games": 22,
+     "mse_cur": 25.2588,
+     "mse_new": 23.62004180486063,
+     "diff": -1.6387581951393693,
+     "se": 1.3830338172104542,
+     "z": -1.1849010304351812,
+     "mean_cur": 11.427999999999997,
+     "mean_new": 10.81211662563619,
+     "mean_actual": 9.36
+    },
+    "p2_played:rush_yds": {
+     "n": 25,
+     "games": 22,
+     "mse_cur": 1478.2631999999999,
+     "mse_new": 1379.7761350709757,
+     "diff": -98.48706492902426,
+     "se": 103.2667087064646,
+     "z": -0.9537155406876918,
+     "mean_cur": 60.08,
+     "mean_new": 56.88992134637795,
+     "mean_actual": 44.48
+    }
+   },
+   "lead": {},
+   "tuning_pass": {
+    "piece1": false,
+    "piece2": false
+   },
+   "props_lead": {
+    "not_read": "piece 2 failed tuning"
+   }
+  }
+ }
+}

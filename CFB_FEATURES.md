@@ -775,3 +775,23 @@ rung chances worse. Nothing changed on the boards. Run twice, identical output. 
 ## The books' no-vig or a capped blend as the college prop price (Dec 5, 2026, fix E8): Props section a trade-off (7 of 8), Parlays nudge stays (full entry in FEATURES.md)
 
 On 2024-25 lines (game-day and bet-time), the books' no-vig (A) and A + 20% toward the model capped at 3 points (B) both beat the model's chance on 7 of 8 measures for the college Props section's headline. Both lose on passing TDs, where the model carries the provisional `pass_td|QB` map (fitted on 2024, so in-sample there). B beats A by 0.0009 ± 0.0002. A trade-off: per decision 0.3 nothing goes live. On the Parlays legs, A is worse than the current nudge on all 8, so the nudge stays as tested on Nov 13. Results: `claude/e8-books-price-props-results-2026-12-05.md`.
+
+## A "smaller role when he plays" factor for Questionable/GTD players (Dec 5, 2026, fix E9): not kept, nothing went to the holdout
+
+Pre-set test (Project doc `claude/plan-cfb-qgtd-volume-shade-2026-12-05.md`; `experiments/cfb_qgtd_volume_test.py`, aggregate
+scores in `experiments/out/cfb_qgtd_volume_test.json`; results `claude/cfb-qgtd-volume-results-2026-12-05.md`). Lead: the Dec 3
+review found official-report Questionable/GTD players did 0.45 ± 0.09 of their shaded volume (weeks 10-13). Separated first,
+with PFF snaps (weeks 11-13, 35 listed RB/WR/TE): 20 played (1 without a stat), 15 had no offensive snap, so the played rate
+(57%) is close to the 0.65 the shading uses; the shortfall is the role when he plays (0.77 of usual snaps) on top of the
+projections' general high level (undesignated players 0.75-0.83 of projection those weeks). Versions: the listed player's
+projection given he plays × m (A) or half the step (B), m = listed-played actual/projection over undesignated players',
+walk-forward from weeks 1..w−1 (m by week 9: receiving 0.94, rushing 0.78), the extra volume to undesignated teammates. Two
+pieces: the shown (expected) projection, 8 measures; the projection given he plays (props), 5 measures. Tuning weeks 1-9.
+
+Both versions fail tuning on both pieces, so the lead weeks were not read. Expected projection: receptions, receiving yards and
+carries worse on all player-games on those team-games (A z +0.95 / +0.82 / +0.65; giving teammates more volume hurts, since
+they already run high). Given he plays: receiving yards, carries and rushing yards better but within noise (A z −0.50 / −0.25 /
+−0.66; 67 receiving, 25 rushing rows), receptions worse (A +0.021 ± 0.232, B +0.001 ± 0.117). The given-played gap is real in
+direction (listed players 0.77 receiving, 0.66 rushing of their projection over weeks 1-13, against 0.92-0.94 for everyone else)
+but too small a sample to show at the measures. The 0.66 / 0.64 chances stay; their refit is the January recheck's. Nothing
+changed on the boards. Run twice, identical output.
