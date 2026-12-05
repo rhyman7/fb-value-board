@@ -1,0 +1,1382 @@
+{
+ "plan": "claude/plan-nfl-passing-stats-history-test-2026-12-05.md",
+ "board_history": 1,
+ "versions": {
+  "A": 2,
+  "B": 3,
+  "C": 6
+ },
+ "stats": {
+  "pass_td": {
+   "check_six_equals_tests_fit_max_abs_diff": {
+    "gameday": 0.0,
+    "bettime": 0.0
+   },
+   "tuning": {
+    "A": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 1.136,
+      "rmse_new": 1.135,
+      "mse_diff": -0.001,
+      "mse_se": 0.001,
+      "z": -0.54,
+      "mae_board": 0.919,
+      "mae_new": 0.919,
+      "mae_z": 0.21,
+      "bias_board": -0.06,
+      "bias_new": -0.06,
+      "avg_abs_change": 0.02
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 1.139,
+      "rmse_new": 1.139,
+      "mse_diff": -0.002,
+      "mse_se": 0.002,
+      "z": -1.18,
+      "mae_board": 0.922,
+      "mae_new": 0.921,
+      "mae_z": -1.22,
+      "bias_board": -0.07,
+      "bias_new": -0.07,
+      "avg_abs_change": 0.03
+     }
+    },
+    "B": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 1.136,
+      "rmse_new": 1.135,
+      "mse_diff": -0.001,
+      "mse_se": 0.002,
+      "z": -0.88,
+      "mae_board": 0.919,
+      "mae_new": 0.918,
+      "mae_z": -0.1,
+      "bias_board": -0.06,
+      "bias_new": -0.06,
+      "avg_abs_change": 0.02
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 1.139,
+      "rmse_new": 1.138,
+      "mse_diff": -0.003,
+      "mse_se": 0.002,
+      "z": -1.41,
+      "mae_board": 0.922,
+      "mae_new": 0.921,
+      "mae_z": -1.33,
+      "bias_board": -0.07,
+      "bias_new": -0.07,
+      "avg_abs_change": 0.03
+     }
+    },
+    "C": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 1.136,
+      "rmse_new": 1.135,
+      "mse_diff": -0.001,
+      "mse_se": 0.001,
+      "z": -0.96,
+      "mae_board": 0.919,
+      "mae_new": 0.919,
+      "mae_z": -0.03,
+      "bias_board": -0.06,
+      "bias_new": -0.06,
+      "avg_abs_change": 0.02
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 1.139,
+      "rmse_new": 1.138,
+      "mse_diff": -0.003,
+      "mse_se": 0.002,
+      "z": -1.51,
+      "mae_board": 0.922,
+      "mae_new": 0.921,
+      "mae_z": -1.58,
+      "bias_board": -0.07,
+      "bias_new": -0.07,
+      "avg_abs_change": 0.03
+     }
+    }
+   },
+   "better_on_both_tuning": [
+    "A",
+    "B",
+    "C"
+   ],
+   "tuning_gameday_mse_unrounded": {
+    "A": 1.2890644408541643,
+    "B": 1.2882920036680323,
+    "C": 1.2882515711054134
+   },
+   "chosen": "C",
+   "holdout": {
+    "gameday (seen Dec 3)": {
+     "n": 3920,
+     "games": 1960,
+     "rmse_board": 1.119,
+     "rmse_new": 1.115,
+     "mse_diff": -0.01,
+     "mse_se": 0.003,
+     "z": -3.43,
+     "mae_board": 0.918,
+     "mae_new": 0.915,
+     "mae_z": -2.97,
+     "bias_board": -0.06,
+     "bias_new": -0.05,
+     "avg_abs_change": 0.05
+    },
+    "bettime": {
+     "n": 3657,
+     "games": 1951,
+     "rmse_board": 1.129,
+     "rmse_new": 1.124,
+     "mse_diff": -0.01,
+     "mse_se": 0.003,
+     "z": -3.45,
+     "mae_board": 0.926,
+     "mae_new": 0.921,
+     "mae_z": -3.48,
+     "bias_board": -0.05,
+     "bias_new": -0.04,
+     "avg_abs_change": 0.05
+    }
+   },
+   "lines_2026_first_pricing_bettime": {
+    "n": 246,
+    "games": 68,
+    "board": 0.22986,
+    "new": 0.22929,
+    "diff": -0.00057,
+    "se": 0.003699,
+    "z": -0.15,
+    "books": 0.23357,
+    "over_rate": 0.4106,
+    "model_over_board": 0.4811,
+    "model_over_new": 0.4732,
+    "murphy_board": {
+     "reliability": 0.00874,
+     "resolution": 0.01768,
+     "uncertainty": 0.242
+    },
+    "murphy_new": {
+     "reliability": 0.01316,
+     "resolution": 0.02597,
+     "uncertainty": 0.242
+    },
+    "thin": false,
+    "accounting": {
+     "two_sided_book_lines_in": 323,
+     "props_in": 165,
+     "book_lines_priced": 246,
+     "pushes_dropped": 0,
+     "props_scored": 125,
+     "not_priced_no_match_or_not_played_or_not_eligible": 77,
+     "matched_pct": 76.2
+    },
+    "props": 125,
+    "judged": false
+   },
+   "reported": {
+    "lines_2026_close_gameday": {
+     "n": 105,
+     "games": 28,
+     "board": 0.24608,
+     "new": 0.24867,
+     "diff": 0.002598,
+     "se": 0.004851,
+     "z": 0.54,
+     "books": 0.24902,
+     "over_rate": 0.4571,
+     "model_over_board": 0.4891,
+     "model_over_new": 0.4807,
+     "murphy_board": {
+      "reliability": 0.02017,
+      "resolution": 0.02624,
+      "uncertainty": 0.24816
+     },
+     "murphy_new": {
+      "reliability": 0.04578,
+      "resolution": 0.04856,
+      "uncertainty": 0.24816
+     },
+     "thin": true,
+     "accounting": {
+      "two_sided_book_lines_in": 110,
+      "props_in": 56,
+      "book_lines_priced": 105,
+      "pushes_dropped": 0,
+      "props_scored": 53,
+      "not_priced_no_match_or_not_played_or_not_eligible": 5,
+      "matched_pct": 95.5
+     },
+     "props": 53,
+     "judged": false
+    },
+    "holdout, every version": {
+     "A": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 1.119,
+       "rmse_new": 1.117,
+       "mse_diff": -0.005,
+       "mse_se": 0.002,
+       "z": -2.37,
+       "mae_board": 0.918,
+       "mae_new": 0.916,
+       "mae_z": -2.21,
+       "bias_board": -0.06,
+       "bias_new": -0.05,
+       "avg_abs_change": 0.05
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 1.129,
+       "rmse_new": 1.126,
+       "mse_diff": -0.005,
+       "mse_se": 0.002,
+       "z": -2.2,
+       "mae_board": 0.926,
+       "mae_new": 0.923,
+       "mae_z": -2.54,
+       "bias_board": -0.05,
+       "bias_new": -0.04,
+       "avg_abs_change": 0.05
+      }
+     },
+     "B": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 1.119,
+       "rmse_new": 1.116,
+       "mse_diff": -0.007,
+       "mse_se": 0.003,
+       "z": -2.45,
+       "mae_board": 0.918,
+       "mae_new": 0.916,
+       "mae_z": -2.11,
+       "bias_board": -0.06,
+       "bias_new": -0.05,
+       "avg_abs_change": 0.06
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 1.129,
+       "rmse_new": 1.126,
+       "mse_diff": -0.007,
+       "mse_se": 0.003,
+       "z": -2.26,
+       "mae_board": 0.926,
+       "mae_new": 0.923,
+       "mae_z": -2.35,
+       "bias_board": -0.05,
+       "bias_new": -0.04,
+       "avg_abs_change": 0.06
+      }
+     },
+     "C": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 1.119,
+       "rmse_new": 1.115,
+       "mse_diff": -0.01,
+       "mse_se": 0.003,
+       "z": -3.43,
+       "mae_board": 0.918,
+       "mae_new": 0.915,
+       "mae_z": -2.97,
+       "bias_board": -0.06,
+       "bias_new": -0.05,
+       "avg_abs_change": 0.05
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 1.129,
+       "rmse_new": 1.124,
+       "mse_diff": -0.01,
+       "mse_se": 0.003,
+       "z": -3.45,
+       "mae_board": 0.926,
+       "mae_new": 0.921,
+       "mae_z": -3.48,
+       "bias_board": -0.05,
+       "bias_new": -0.04,
+       "avg_abs_change": 0.05
+      }
+     }
+    },
+    "2026 so far": {
+     "A": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 1.091,
+       "rmse_new": 1.083,
+       "mse_diff": -0.017,
+       "mse_se": 0.009,
+       "z": -1.85,
+       "mae_board": 0.9,
+       "mae_new": 0.887,
+       "mae_z": -3.28,
+       "bias_board": -0.07,
+       "bias_new": -0.07,
+       "avg_abs_change": 0.06
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 1.101,
+       "rmse_new": 1.094,
+       "mse_diff": -0.015,
+       "mse_se": 0.009,
+       "z": -1.63,
+       "mae_board": 0.909,
+       "mae_new": 0.898,
+       "mae_z": -2.8,
+       "bias_board": -0.05,
+       "bias_new": -0.06,
+       "avg_abs_change": 0.06
+      }
+     },
+     "B": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 1.091,
+       "rmse_new": 1.083,
+       "mse_diff": -0.017,
+       "mse_se": 0.009,
+       "z": -1.94,
+       "mae_board": 0.9,
+       "mae_new": 0.886,
+       "mae_z": -3.66,
+       "bias_board": -0.07,
+       "bias_new": -0.06,
+       "avg_abs_change": 0.06
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 1.101,
+       "rmse_new": 1.094,
+       "mse_diff": -0.015,
+       "mse_se": 0.01,
+       "z": -1.52,
+       "mae_board": 0.909,
+       "mae_new": 0.896,
+       "mae_z": -2.98,
+       "bias_board": -0.05,
+       "bias_new": -0.05,
+       "avg_abs_change": 0.06
+      }
+     },
+     "C": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 1.091,
+       "rmse_new": 1.084,
+       "mse_diff": -0.016,
+       "mse_se": 0.012,
+       "z": -1.36,
+       "mae_board": 0.9,
+       "mae_new": 0.885,
+       "mae_z": -3.01,
+       "bias_board": -0.07,
+       "bias_new": -0.05,
+       "avg_abs_change": 0.08
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 1.101,
+       "rmse_new": 1.095,
+       "mse_diff": -0.012,
+       "mse_se": 0.013,
+       "z": -0.96,
+       "mae_board": 0.909,
+       "mae_new": 0.895,
+       "mae_z": -2.42,
+       "bias_board": -0.05,
+       "bias_new": -0.04,
+       "avg_abs_change": 0.08
+      }
+     }
+    }
+   },
+   "better_on": "4 of 4",
+   "lines_judged": false,
+   "verdict": "KEPT (provisional)"
+  },
+  "completions": {
+   "check_six_equals_tests_fit_max_abs_diff": {
+    "gameday": 0.0,
+    "bettime": 0.0
+   },
+   "tuning": {
+    "A": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 7.397,
+      "rmse_new": 7.392,
+      "mse_diff": -0.073,
+      "mse_se": 0.142,
+      "z": -0.52,
+      "mae_board": 5.436,
+      "mae_new": 5.431,
+      "mae_z": -0.6,
+      "bias_board": -0.96,
+      "bias_new": -1.09,
+      "avg_abs_change": 0.32
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 7.471,
+      "rmse_new": 7.469,
+      "mse_diff": -0.031,
+      "mse_se": 0.13,
+      "z": -0.24,
+      "mae_board": 5.472,
+      "mae_new": 5.468,
+      "mae_z": -0.42,
+      "bias_board": -1.1,
+      "bias_new": -1.22,
+      "avg_abs_change": 0.27
+     }
+    },
+    "B": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 7.397,
+      "rmse_new": 7.383,
+      "mse_diff": -0.22,
+      "mse_se": 0.153,
+      "z": -1.43,
+      "mae_board": 5.436,
+      "mae_new": 5.428,
+      "mae_z": -0.81,
+      "bias_board": -0.96,
+      "bias_new": -1.08,
+      "avg_abs_change": 0.34
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 7.471,
+      "rmse_new": 7.464,
+      "mse_diff": -0.098,
+      "mse_se": 0.143,
+      "z": -0.69,
+      "mae_board": 5.472,
+      "mae_new": 5.47,
+      "mae_z": -0.24,
+      "bias_board": -1.1,
+      "bias_new": -1.23,
+      "avg_abs_change": 0.29
+     }
+    },
+    "C": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 7.397,
+      "rmse_new": 7.369,
+      "mse_diff": -0.413,
+      "mse_se": 0.175,
+      "z": -2.36,
+      "mae_board": 5.436,
+      "mae_new": 5.422,
+      "mae_z": -1.29,
+      "bias_board": -0.96,
+      "bias_new": -1.08,
+      "avg_abs_change": 0.38
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 7.471,
+      "rmse_new": 7.453,
+      "mse_diff": -0.257,
+      "mse_se": 0.163,
+      "z": -1.58,
+      "mae_board": 5.472,
+      "mae_new": 5.464,
+      "mae_z": -0.72,
+      "bias_board": -1.1,
+      "bias_new": -1.23,
+      "avg_abs_change": 0.34
+     }
+    }
+   },
+   "better_on_both_tuning": [
+    "A",
+    "B",
+    "C"
+   ],
+   "tuning_gameday_mse_unrounded": {
+    "A": 54.64762304584809,
+    "B": 54.50135728019459,
+    "C": 54.308185448927986
+   },
+   "chosen": "C",
+   "holdout": {
+    "gameday (seen Dec 3)": {
+     "n": 3920,
+     "games": 1960,
+     "rmse_board": 7.48,
+     "rmse_new": 7.478,
+     "mse_diff": -0.037,
+     "mse_se": 0.168,
+     "z": -0.22,
+     "mae_board": 5.556,
+     "mae_new": 5.545,
+     "mae_z": -1.18,
+     "bias_board": -1.12,
+     "bias_new": -1.26,
+     "avg_abs_change": 0.48
+    },
+    "bettime": {
+     "n": 3657,
+     "games": 1951,
+     "rmse_board": 7.28,
+     "rmse_new": 7.264,
+     "mse_diff": -0.241,
+     "mse_se": 0.162,
+     "z": -1.49,
+     "mae_board": 5.421,
+     "mae_new": 5.403,
+     "mae_z": -1.84,
+     "bias_board": -0.94,
+     "bias_new": -1.07,
+     "avg_abs_change": 0.47
+    }
+   },
+   "lines_2026_first_pricing_bettime": {
+    "n": 125,
+    "games": 68,
+    "board": 0.27083,
+    "new": 0.26441,
+    "diff": -0.006417,
+    "se": 0.004675,
+    "z": -1.37,
+    "books": 0.24973,
+    "over_rate": 0.472,
+    "model_over_board": 0.4387,
+    "model_over_new": 0.4636,
+    "murphy_board": {
+     "reliability": 0.03073,
+     "resolution": 0.01407,
+     "uncertainty": 0.24922
+    },
+    "murphy_new": {
+     "reliability": 0.01918,
+     "resolution": 0.00526,
+     "uncertainty": 0.24922
+    },
+    "thin": true,
+    "accounting": {
+     "two_sided_book_lines_in": 165,
+     "props_in": 165,
+     "book_lines_priced": 125,
+     "pushes_dropped": 0,
+     "props_scored": 125,
+     "not_priced_no_match_or_not_played_or_not_eligible": 40,
+     "matched_pct": 75.8
+    },
+    "props": 125,
+    "judged": false
+   },
+   "reported": {
+    "lines_2026_close_gameday": {
+     "n": 53,
+     "games": 28,
+     "board": 0.25152,
+     "new": 0.25071,
+     "diff": -0.000804,
+     "se": 0.007306,
+     "z": -0.11,
+     "books": 0.24273,
+     "over_rate": 0.4151,
+     "model_over_board": 0.4326,
+     "model_over_new": 0.4684,
+     "murphy_board": {
+      "reliability": 0.01729,
+      "resolution": 0.01179,
+      "uncertainty": 0.24279
+     },
+     "murphy_new": {
+      "reliability": 0.01729,
+      "resolution": 0.00723,
+      "uncertainty": 0.24279
+     },
+     "thin": true,
+     "accounting": {
+      "two_sided_book_lines_in": 56,
+      "props_in": 56,
+      "book_lines_priced": 53,
+      "pushes_dropped": 0,
+      "props_scored": 53,
+      "not_priced_no_match_or_not_played_or_not_eligible": 3,
+      "matched_pct": 94.6
+     },
+     "props": 53,
+     "judged": false
+    },
+    "holdout, every version": {
+     "A": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 7.48,
+       "rmse_new": 7.458,
+       "mse_diff": -0.335,
+       "mse_se": 0.133,
+       "z": -2.52,
+       "mae_board": 5.556,
+       "mae_new": 5.547,
+       "mae_z": -1.32,
+       "bias_board": -1.12,
+       "bias_new": -1.1,
+       "avg_abs_change": 0.36
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 7.28,
+       "rmse_new": 7.253,
+       "mse_diff": -0.394,
+       "mse_se": 0.129,
+       "z": -3.05,
+       "mae_board": 5.421,
+       "mae_new": 5.408,
+       "mae_z": -1.79,
+       "bias_board": -0.94,
+       "bias_new": -0.93,
+       "avg_abs_change": 0.35
+      }
+     },
+     "B": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 7.48,
+       "rmse_new": 7.455,
+       "mse_diff": -0.373,
+       "mse_se": 0.152,
+       "z": -2.46,
+       "mae_board": 5.556,
+       "mae_new": 5.545,
+       "mae_z": -1.32,
+       "bias_board": -1.12,
+       "bias_new": -1.1,
+       "avg_abs_change": 0.41
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 7.28,
+       "rmse_new": 7.249,
+       "mse_diff": -0.45,
+       "mse_se": 0.152,
+       "z": -2.97,
+       "mae_board": 5.421,
+       "mae_new": 5.405,
+       "mae_z": -1.87,
+       "bias_board": -0.94,
+       "bias_new": -0.93,
+       "avg_abs_change": 0.42
+      }
+     },
+     "C": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 7.48,
+       "rmse_new": 7.478,
+       "mse_diff": -0.037,
+       "mse_se": 0.168,
+       "z": -0.22,
+       "mae_board": 5.556,
+       "mae_new": 5.545,
+       "mae_z": -1.18,
+       "bias_board": -1.12,
+       "bias_new": -1.26,
+       "avg_abs_change": 0.48
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 7.28,
+       "rmse_new": 7.264,
+       "mse_diff": -0.241,
+       "mse_se": 0.162,
+       "z": -1.49,
+       "mae_board": 5.421,
+       "mae_new": 5.403,
+       "mae_z": -1.84,
+       "bias_board": -0.94,
+       "bias_new": -1.07,
+       "avg_abs_change": 0.47
+      }
+     }
+    },
+    "2026 so far": {
+     "A": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 7.117,
+       "rmse_new": 7.072,
+       "mse_diff": -0.633,
+       "mse_se": 0.272,
+       "z": -2.32,
+       "mae_board": 5.368,
+       "mae_new": 5.323,
+       "mae_z": -2.22,
+       "bias_board": -0.33,
+       "bias_new": -0.52,
+       "avg_abs_change": 0.31
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 6.788,
+       "rmse_new": 6.75,
+       "mse_diff": -0.516,
+       "mse_se": 0.316,
+       "z": -1.64,
+       "mae_board": 5.181,
+       "mae_new": 5.136,
+       "mae_z": -1.95,
+       "bias_board": 0.05,
+       "bias_new": -0.13,
+       "avg_abs_change": 0.33
+      }
+     },
+     "B": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 7.117,
+       "rmse_new": 7.11,
+       "mse_diff": -0.101,
+       "mse_se": 0.397,
+       "z": -0.25,
+       "mae_board": 5.368,
+       "mae_new": 5.329,
+       "mae_z": -1.37,
+       "bias_board": -0.33,
+       "bias_new": -0.73,
+       "avg_abs_change": 0.43
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 6.788,
+       "rmse_new": 6.774,
+       "mse_diff": -0.193,
+       "mse_se": 0.399,
+       "z": -0.48,
+       "mae_board": 5.181,
+       "mae_new": 5.137,
+       "mae_z": -1.58,
+       "bias_board": 0.05,
+       "bias_new": -0.31,
+       "avg_abs_change": 0.41
+      }
+     },
+     "C": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 7.117,
+       "rmse_new": 7.056,
+       "mse_diff": -0.86,
+       "mse_se": 0.378,
+       "z": -2.28,
+       "mae_board": 5.368,
+       "mae_new": 5.31,
+       "mae_z": -2.05,
+       "bias_board": -0.33,
+       "bias_new": -0.6,
+       "avg_abs_change": 0.43
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 6.788,
+       "rmse_new": 6.728,
+       "mse_diff": -0.818,
+       "mse_se": 0.41,
+       "z": -2.0,
+       "mae_board": 5.181,
+       "mae_new": 5.119,
+       "mae_z": -2.06,
+       "bias_board": 0.05,
+       "bias_new": -0.24,
+       "avg_abs_change": 0.45
+      }
+     }
+    }
+   },
+   "better_on": "4 of 4",
+   "lines_judged": false,
+   "verdict": "Trade-off (waits): better on all 4 judged measures, a holdout gain under 1 SE"
+  },
+  "pass_att": {
+   "check_six_equals_tests_fit_max_abs_diff": {
+    "gameday": 0.0,
+    "bettime": 0.0
+   },
+   "tuning": {
+    "A": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 11.243,
+      "rmse_new": 11.212,
+      "mse_diff": -0.686,
+      "mse_se": 0.291,
+      "z": -2.36,
+      "mae_board": 8.11,
+      "mae_new": 8.094,
+      "mae_z": -1.27,
+      "bias_board": -1.63,
+      "bias_new": -1.72,
+      "avg_abs_change": 0.46
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 11.371,
+      "rmse_new": 11.358,
+      "mse_diff": -0.284,
+      "mse_se": 0.292,
+      "z": -0.97,
+      "mae_board": 8.18,
+      "mae_new": 8.164,
+      "mae_z": -1.38,
+      "bias_board": -1.85,
+      "bias_new": -1.95,
+      "avg_abs_change": 0.39
+     }
+    },
+    "B": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 11.243,
+      "rmse_new": 11.185,
+      "mse_diff": -1.289,
+      "mse_se": 0.34,
+      "z": -3.79,
+      "mae_board": 8.11,
+      "mae_new": 8.077,
+      "mae_z": -2.33,
+      "bias_board": -1.63,
+      "bias_new": -1.69,
+      "avg_abs_change": 0.51
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 11.371,
+      "rmse_new": 11.344,
+      "mse_diff": -0.61,
+      "mse_se": 0.353,
+      "z": -1.73,
+      "mae_board": 8.18,
+      "mae_new": 8.154,
+      "mae_z": -1.91,
+      "bias_board": -1.85,
+      "bias_new": -1.97,
+      "avg_abs_change": 0.47
+     }
+    },
+    "C": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 11.243,
+      "rmse_new": 11.162,
+      "mse_diff": -1.804,
+      "mse_se": 0.397,
+      "z": -4.55,
+      "mae_board": 8.11,
+      "mae_new": 8.07,
+      "mae_z": -2.51,
+      "bias_board": -1.63,
+      "bias_new": -1.64,
+      "avg_abs_change": 0.56
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 11.371,
+      "rmse_new": 11.327,
+      "mse_diff": -0.979,
+      "mse_se": 0.363,
+      "z": -2.7,
+      "mae_board": 8.18,
+      "mae_new": 8.15,
+      "mae_z": -2.07,
+      "bias_board": -1.85,
+      "bias_new": -1.94,
+      "avg_abs_change": 0.46
+     }
+    }
+   },
+   "better_on_both_tuning": [
+    "A",
+    "B",
+    "C"
+   ],
+   "tuning_gameday_mse_unrounded": {
+    "A": 125.7181913060423,
+    "B": 125.11452209841045,
+    "C": 124.59966063034788
+   },
+   "chosen": "C",
+   "holdout": {
+    "gameday (seen Dec 3)": {
+     "n": 3920,
+     "games": 1960,
+     "rmse_board": 11.032,
+     "rmse_new": 11.069,
+     "mse_diff": 0.812,
+     "mse_se": 0.289,
+     "z": 2.81,
+     "mae_board": 8.005,
+     "mae_new": 8.016,
+     "mae_z": 0.95,
+     "bias_board": -1.69,
+     "bias_new": -1.94,
+     "avg_abs_change": 0.58
+    },
+    "bettime": {
+     "n": 3657,
+     "games": 1951,
+     "rmse_board": 10.657,
+     "rmse_new": 10.678,
+     "mse_diff": 0.443,
+     "mse_se": 0.291,
+     "z": 1.52,
+     "mae_board": 7.752,
+     "mae_new": 7.756,
+     "mae_z": 0.29,
+     "bias_board": -1.4,
+     "bias_new": -1.63,
+     "avg_abs_change": 0.59
+    }
+   },
+   "lines_2026_first_pricing_bettime": {
+    "n": 125,
+    "games": 68,
+    "board": 0.26485,
+    "new": 0.25859,
+    "diff": -0.006255,
+    "se": 0.002258,
+    "z": -2.77,
+    "books": 0.24848,
+    "over_rate": 0.472,
+    "model_over_board": 0.4435,
+    "model_over_new": 0.4493,
+    "murphy_board": {
+     "reliability": 0.01808,
+     "resolution": 0.00436,
+     "uncertainty": 0.24922
+    },
+    "murphy_new": {
+     "reliability": 0.0126,
+     "resolution": 0.00298,
+     "uncertainty": 0.24922
+    },
+    "thin": true,
+    "accounting": {
+     "two_sided_book_lines_in": 165,
+     "props_in": 165,
+     "book_lines_priced": 125,
+     "pushes_dropped": 0,
+     "props_scored": 125,
+     "not_priced_no_match_or_not_played_or_not_eligible": 40,
+     "matched_pct": 75.8
+    },
+    "props": 125,
+    "judged": false
+   },
+   "reported": {
+    "lines_2026_close_gameday": {
+     "n": 53,
+     "games": 28,
+     "board": 0.26604,
+     "new": 0.25905,
+     "diff": -0.006997,
+     "se": 0.004496,
+     "z": -1.56,
+     "books": 0.24909,
+     "over_rate": 0.4906,
+     "model_over_board": 0.4465,
+     "model_over_new": 0.4647,
+     "murphy_board": {
+      "reliability": 0.01986,
+      "resolution": 0.0069,
+      "uncertainty": 0.24991
+     },
+     "murphy_new": {
+      "reliability": 0.01136,
+      "resolution": 0.00499,
+      "uncertainty": 0.24991
+     },
+     "thin": true,
+     "accounting": {
+      "two_sided_book_lines_in": 56,
+      "props_in": 56,
+      "book_lines_priced": 53,
+      "pushes_dropped": 0,
+      "props_scored": 53,
+      "not_priced_no_match_or_not_played_or_not_eligible": 3,
+      "matched_pct": 94.6
+     },
+     "props": 53,
+     "judged": false
+    },
+    "holdout, every version": {
+     "A": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 11.032,
+       "rmse_new": 11.028,
+       "mse_diff": -0.091,
+       "mse_se": 0.234,
+       "z": -0.39,
+       "mae_board": 8.005,
+       "mae_new": 8.006,
+       "mae_z": 0.12,
+       "bias_board": -1.69,
+       "bias_new": -1.71,
+       "avg_abs_change": 0.44
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 10.657,
+       "rmse_new": 10.648,
+       "mse_diff": -0.194,
+       "mse_se": 0.231,
+       "z": -0.84,
+       "mae_board": 7.752,
+       "mae_new": 7.75,
+       "mae_z": -0.3,
+       "bias_board": -1.4,
+       "bias_new": -1.42,
+       "avg_abs_change": 0.44
+      }
+     },
+     "B": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 11.032,
+       "rmse_new": 11.032,
+       "mse_diff": -0.001,
+       "mse_se": 0.253,
+       "z": -0.01,
+       "mae_board": 8.005,
+       "mae_new": 8.006,
+       "mae_z": 0.09,
+       "bias_board": -1.69,
+       "bias_new": -1.73,
+       "avg_abs_change": 0.5
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 10.657,
+       "rmse_new": 10.649,
+       "mse_diff": -0.174,
+       "mse_se": 0.249,
+       "z": -0.7,
+       "mae_board": 7.752,
+       "mae_new": 7.747,
+       "mae_z": -0.53,
+       "bias_board": -1.4,
+       "bias_new": -1.44,
+       "avg_abs_change": 0.49
+      }
+     },
+     "C": {
+      "gameday": {
+       "n": 3920,
+       "games": 1960,
+       "rmse_board": 11.032,
+       "rmse_new": 11.069,
+       "mse_diff": 0.812,
+       "mse_se": 0.289,
+       "z": 2.81,
+       "mae_board": 8.005,
+       "mae_new": 8.016,
+       "mae_z": 0.95,
+       "bias_board": -1.69,
+       "bias_new": -1.94,
+       "avg_abs_change": 0.58
+      },
+      "bettime": {
+       "n": 3657,
+       "games": 1951,
+       "rmse_board": 10.657,
+       "rmse_new": 10.678,
+       "mse_diff": 0.443,
+       "mse_se": 0.291,
+       "z": 1.52,
+       "mae_board": 7.752,
+       "mae_new": 7.756,
+       "mae_z": 0.29,
+       "bias_board": -1.4,
+       "bias_new": -1.63,
+       "avg_abs_change": 0.59
+      }
+     }
+    },
+    "2026 so far": {
+     "A": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 10.573,
+       "rmse_new": 10.512,
+       "mse_diff": -1.273,
+       "mse_se": 0.372,
+       "z": -3.42,
+       "mae_board": 7.811,
+       "mae_new": 7.758,
+       "mae_z": -3.13,
+       "bias_board": -0.96,
+       "bias_new": -0.92,
+       "avg_abs_change": 0.26
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 9.985,
+       "rmse_new": 9.944,
+       "mse_diff": -0.813,
+       "mse_se": 0.41,
+       "z": -1.98,
+       "mae_board": 7.473,
+       "mae_new": 7.433,
+       "mae_z": -1.89,
+       "bias_board": -0.47,
+       "bias_new": -0.42,
+       "avg_abs_change": 0.31
+      }
+     },
+     "B": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 10.573,
+       "rmse_new": 10.555,
+       "mse_diff": -0.369,
+       "mse_se": 0.614,
+       "z": -0.6,
+       "mae_board": 7.811,
+       "mae_new": 7.744,
+       "mae_z": -2.32,
+       "bias_board": -0.96,
+       "bias_new": -1.17,
+       "avg_abs_change": 0.46
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 9.985,
+       "rmse_new": 9.969,
+       "mse_diff": -0.32,
+       "mse_se": 0.571,
+       "z": -0.56,
+       "mae_board": 7.473,
+       "mae_new": 7.416,
+       "mae_z": -2.09,
+       "bias_board": -0.47,
+       "bias_new": -0.63,
+       "avg_abs_change": 0.43
+      }
+     },
+     "C": {
+      "gameday": {
+       "n": 358,
+       "games": 179,
+       "rmse_board": 10.573,
+       "rmse_new": 10.49,
+       "mse_diff": -1.74,
+       "mse_se": 0.567,
+       "z": -3.07,
+       "mae_board": 7.811,
+       "mae_new": 7.729,
+       "mae_z": -2.84,
+       "bias_board": -0.96,
+       "bias_new": -1.06,
+       "avg_abs_change": 0.47
+      },
+      "bettime": {
+       "n": 331,
+       "games": 177,
+       "rmse_board": 9.985,
+       "rmse_new": 9.918,
+       "mse_diff": -1.328,
+       "mse_se": 0.579,
+       "z": -2.29,
+       "mae_board": 7.473,
+       "mae_new": 7.406,
+       "mae_z": -2.24,
+       "bias_board": -0.47,
+       "bias_new": -0.57,
+       "avg_abs_change": 0.46
+      }
+     }
+    }
+   },
+   "better_on": "2 of 4",
+   "lines_judged": false,
+   "verdict": "Trade-off (waits): better on 2 of 4"
+  },
+  "ints": {
+   "check_six_equals_tests_fit_max_abs_diff": {
+    "gameday": 0.0,
+    "bettime": 0.0
+   },
+   "tuning": {
+    "A": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 0.916,
+      "rmse_new": 0.917,
+      "mse_diff": 0.001,
+      "mse_se": 0.002,
+      "z": 0.58,
+      "mae_board": 0.741,
+      "mae_new": 0.74,
+      "mae_z": -1.02,
+      "bias_board": -0.07,
+      "bias_new": -0.08,
+      "avg_abs_change": 0.03
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 0.912,
+      "rmse_new": 0.913,
+      "mse_diff": 0.001,
+      "mse_se": 0.002,
+      "z": 0.77,
+      "mae_board": 0.738,
+      "mae_new": 0.738,
+      "mae_z": -0.64,
+      "bias_board": -0.08,
+      "bias_new": -0.09,
+      "avg_abs_change": 0.03
+     }
+    },
+    "B": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 0.916,
+      "rmse_new": 0.917,
+      "mse_diff": 0.001,
+      "mse_se": 0.002,
+      "z": 0.37,
+      "mae_board": 0.741,
+      "mae_new": 0.74,
+      "mae_z": -1.49,
+      "bias_board": -0.07,
+      "bias_new": -0.09,
+      "avg_abs_change": 0.04
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 0.912,
+      "rmse_new": 0.913,
+      "mse_diff": 0.002,
+      "mse_se": 0.002,
+      "z": 0.79,
+      "mae_board": 0.738,
+      "mae_new": 0.737,
+      "mae_z": -0.85,
+      "bias_board": -0.08,
+      "bias_new": -0.1,
+      "avg_abs_change": 0.04
+     }
+    },
+    "C": {
+     "gameday": {
+      "n": 2670,
+      "games": 1335,
+      "rmse_board": 0.916,
+      "rmse_new": 0.918,
+      "mse_diff": 0.003,
+      "mse_se": 0.002,
+      "z": 1.45,
+      "mae_board": 0.741,
+      "mae_new": 0.74,
+      "mae_z": -0.86,
+      "bias_board": -0.07,
+      "bias_new": -0.1,
+      "avg_abs_change": 0.04
+     },
+     "bettime": {
+      "n": 2563,
+      "games": 1333,
+      "rmse_board": 0.912,
+      "rmse_new": 0.914,
+      "mse_diff": 0.005,
+      "mse_se": 0.002,
+      "z": 2.1,
+      "mae_board": 0.738,
+      "mae_new": 0.738,
+      "mae_z": -0.05,
+      "bias_board": -0.08,
+      "bias_new": -0.12,
+      "avg_abs_change": 0.04
+     }
+    }
+   },
+   "better_on_both_tuning": [],
+   "chosen": null,
+   "verdict": "No version better than the board on both tuning measures: the holdout is not read, nothing kept."
+  }
+ },
+ "rows": {
+  "gameday": {
+   "projected_starter_rows_2014_25": 6590,
+   "of_which_played": 6590
+  },
+  "bettime": {
+   "projected_starter_rows_2014_25": 6554,
+   "of_which_played": 6220
+  }
+ }
+}

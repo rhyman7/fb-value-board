@@ -3839,3 +3839,23 @@ Rule set before the run (Project `claude/plan-e8-books-price-props-2026-12-05.md
 | P5 NBA prop picks (0.3 model + 0.7 market) | 5 of 6 | 5 of 6 | trade-off: both miss on assists |
 
 On the NFL Props section the model reads overs 3-5 points low at the books' lines (says 44-45% where 48-50% went over); nearly all of A's gain is reliability (Murphy). The holdout is NFL games from Thu Dec 10, 2026 (weeks 14-18), read from `data/props/prop_log.csv` (both numbers are already logged on every row): yardage and volume at first pricing and at the last pricing before kickoff, A better than the model on all 4 by at least 1 SE. If it passes, Ryan gets a plan and mockup before the Props section changes. 2026 live through Dec 4 (reported; the review used it): NFL A minus model −0.0082 ± 0.0031 (2,944 lines), college −0.0036 ± 0.0024 (2,532). Nothing on the boards changed. Results: `claude/e8-books-price-props-results-2026-12-05.md`.
+
+## Calibration history for NFL passing touchdowns, completions, attempts and interceptions (Dec 5, 2026): touchdowns kept (provisional, not applied); completions and attempts trade-offs; interceptions not kept
+
+The follow-on to the Dec 3 passing-yards test: the board calibrates these four on the previous season only.
+Two, three or six seasons compared with the board's one, each stat its own piece. Rule written first
+(`claude/plan-nfl-passing-stats-history-test-2026-12-05.md`); `experiments/passing_stats_history_test.py`;
+results `claude/nfl-passing-stats-history-results-2026-12-05.md`.
+
+- **Touchdowns, six seasons: kept under the rule, provisional, not applied.** RMSE 1.136 to 1.135 (1.0 SE)
+  and 1.139 to 1.138 (1.5 SE) on 2014-18; 1.119 to 1.115 (3.4 SE) and 1.129 to 1.124 (3.5 SE) on 2019-25.
+  The props check could not be judged: 125 props at the 2026 live lines (bar 200), −0.0006 ± 0.0037.
+- **Completions, six seasons: a trade-off.** Better on all four, but 7.480 to 7.478 on the game-day holdout
+  is 0.2 SE. 2026 lines (thin): −0.0064 ± 0.0047.
+- **Attempts, six seasons: a trade-off, 2 of 4.** Better on tuning (4.6 and 2.7 SE), worse on the holdout
+  (11.032 to 11.069, 2.8 SE; 10.657 to 10.678, 1.5 SE). 2026 lines (thin): −0.0063 ± 0.0023.
+- **Interceptions: not kept.** No version beat the board on tuning; the holdout was not read.
+
+No 2023-25 lines exist for these stats. The game-day holdout had been seen on Dec 3. First-pricing lines
+matched 75.8% (the same props for both fits). A tie-break on rounded RMSE picked the wrong touchdown version
+in the first run and was fixed before the report; the verdict did not change. Nothing on the boards changed.
