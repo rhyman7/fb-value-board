@@ -726,3 +726,23 @@ bet-time). On 2021-25 six was **worse**: RMSE 88.176 to 88.287 game-day (2.4 SE)
 bet-time (2.8 SE). DK/FD lines: 2024 better (−0.00024 ± 0.00033 both ways), 2025 worse (+0.00075 ± 0.00080
 game-day, +0.00100 ± 0.00101 bet-time; reliability 0.0032 to 0.0054). Better on 4 of 8; lines matched 98%.
 Nothing changed.
+
+## College totals at weight 0 at the current line (Dec 4, 2026, fix E3): trade-off, 3 of 7; the 5% weight stands
+
+Pre-set test (Project doc `claude/plan-cfb-totals-weight-zero-2026-12-04.md`; `experiments/cfb_totals_weight_zero_test.py`,
+scores in `experiments/out/cfb_totals_weight_zero.json`; results `claude/cfb-totals-weight-zero-results-2026-12-04.md`).
+Lead: the Dec 3 review found the 2026 board total (line + 5% of the model's gap) 2.5 SE worse than the line. Candidate Z:
+the total at the current line is the line (weight 0). Played FBS games with a closing total, Z minus current, SE by game.
+
+| Measure | Tuning 2017-19 | Holdout 2021-25 |
+|---|---|---|
+| Average total miss | −0.0002 ± 0.0003 (Z better) | **+0.0059 ± 0.0027 (Z worse, 2.2 SE)** |
+| RMS total miss (paired MSE) | −0.009 ± 0.010 | **+0.296 ± 0.084 (3.5 SE)** |
+| Total Brier at the closing total | −0.000005 ± 0.000007 | **+0.00017 ± 0.00007 (2.5 SE)** |
+| Brier at DK/FD closing totals 2024-25 (3,117 rows, 1,579 games) | — | **+0.00031 ± 0.00010 (3.1 SE)** |
+
+Better on 3 of 7, and the three are hollow: the walk-forward weight was 0, 0.007 and 0 in 2017-19, so the two versions
+are the same number in 2017 and 2019. Where the board actually used 0.05 (2021-25) the line alone was worse on every
+measure by 2-3.5 SE. Not applied; the cap stays at 0.05. The 2026 lead (market − board −0.017 ± 0.008 points of average
+miss on 376 current-line games) is the season the January recheck of the totals cap already covers. Uncapped weights,
+reported only: 0.12 (2021-22), 0.09 (2023), 0.13 (2024), 0.19 (2025), 0.25 (2026). Run twice, identical output.
