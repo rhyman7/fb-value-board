@@ -226,6 +226,9 @@ def price(cons: pd.DataFrame, players: pd.DataFrame, model: PropModel) -> pd.Dat
         return cons
     cons = cons.copy()
     cons["stat"] = cons["market"].map(MARKET_STAT)
+    if C.POSTED_OFFSET:   # waiting, off: provisional [whats_live: nfl-posted-offset] (postedoffset.py)
+        from . import postedoffset
+        players = postedoffset.apply(players, postedoffset.posted_from_cons(cons))
     # a player can be on the board for two games (this week's and next week's), so look him up by game too
     pl = players.drop_duplicates(["game_id", "player_id"]).set_index(["game_id", "player_id"])
     cons = cons[pd.MultiIndex.from_frame(cons[["game_id", "player_id"]]).isin(pl.index)]
