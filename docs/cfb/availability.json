@@ -1,6 +1,6 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-12-05T20:12Z",
+ "fetched": "2026-12-05T23:19Z",
  "today": "2026-12-05",
  "teams": {
   "Buffalo": {
@@ -97,6 +97,46 @@
     }
    ]
   },
+  "Indiana": {
+   "conf": "Big Ten",
+   "abbr": "IU",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "17:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "19:00:00",
+   "opponent": "UCLA",
+   "players": [
+    {
+     "name": "A.J. Harris",
+     "pos": "DB",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Drew Clausen",
+     "pos": "LS",
+     "number": "49",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Joe Brunner",
+     "pos": "OL",
+     "number": "56",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bray Lynch",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Miami": {
    "conf": "ACC",
    "abbr": "MIA",
@@ -139,6 +179,123 @@
      "name": "Luka Gilbert",
      "pos": "TE",
      "number": "88",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "North Texas": {
+   "conf": "American",
+   "abbr": "UNT",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "17:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "19:00:00",
+   "opponent": "UTSA",
+   "players": [
+    {
+     "name": "Corri Milliner",
+     "pos": "WR",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Tayven Jackson",
+     "pos": "QB",
+     "number": "2",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Taye Seymore",
+     "pos": "S",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Shandon King",
+     "pos": "WR",
+     "number": "8",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Caden Jenkins",
+     "pos": "CB",
+     "number": "8",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Chaston Ditta",
+     "pos": "QB",
+     "number": "9",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Chris Jimerson Jr.",
+     "pos": "QB",
+     "number": "12",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Zach Johnson",
+     "pos": "CB",
+     "number": "27",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Aaden Little",
+     "pos": "S",
+     "number": "31",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kailer Pettijohn",
+     "pos": "LB",
+     "number": "40",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Michael Taylor II",
+     "pos": "K",
+     "number": "48",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Neto Umeozulu",
+     "pos": "OL",
+     "number": "72",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Drew Clemens",
+     "pos": "TE",
+     "number": "85",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Amarion Berry",
+     "pos": "OL",
+     "number": "98",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Avion Carter",
+     "pos": "DL",
+     "number": "99",
      "status": "Out",
      "season_out": false
     }
@@ -290,6 +447,156 @@
      "pos": "DT",
      "number": "91",
      "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "UCLA": {
+   "conf": "Big Ten",
+   "abbr": "UCLA",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "17:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "19:00:00",
+   "opponent": "Indiana",
+   "players": [
+    {
+     "name": "Mikey Matthews",
+     "pos": "WR",
+     "number": "7",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Nico Iamaleava",
+     "pos": "QB",
+     "number": "9",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Jalen Woods",
+     "pos": "LB",
+     "number": "9",
+     "status": "Game Time Decision",
+     "season_out": false
+    },
+    {
+     "name": "Ryan McCulloch",
+     "pos": "OLB",
+     "number": "19",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Shane Rosenthal",
+     "pos": "WR",
+     "number": "20",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jonah Smith",
+     "pos": "WR",
+     "number": "24",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ashton Sanders",
+     "pos": "DL",
+     "number": "44",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Hall Schmidt",
+     "pos": "OL",
+     "number": "65",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Jalen Saint Paul",
+     "pos": "WR",
+     "number": "86",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  },
+  "UTSA": {
+   "conf": "American",
+   "abbr": "UTSA",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "17:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "19:00:00",
+   "opponent": "North Texas",
+   "players": [
+    {
+     "name": "David Amador II",
+     "pos": "WR",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Mekhi Anderson",
+     "pos": "WR",
+     "number": "4",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Marcellus Wilkerson",
+     "pos": "S",
+     "number": "12",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "DJ Allen Jr.",
+     "pos": "WR",
+     "number": "15",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Chris Bryson II",
+     "pos": "MB",
+     "number": "16",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Johnny Bowens III",
+     "pos": "DL",
+     "number": "19",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Bryson Donnell",
+     "pos": "RB",
+     "number": "22",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Mykha Green",
+     "pos": "RB",
+     "number": "23",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "A'Marion Peterson",
+     "pos": "RB",
+     "number": "28",
+     "status": "Questionable",
      "season_out": false
     }
    ]
