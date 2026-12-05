@@ -253,6 +253,11 @@ def update(data: dict, league: str) -> dict:
     n_new = snapshot(data, league)
     n_graded = grade(league)
     s = summary(league)
+    try:                                          # same-game pairs, record only (sgplog.py, fix B5)
+        from . import sgplog
+        s["sgp"] = sgplog.update(data, league)
+    except Exception as exc:
+        print(f"  same-game pairs skipped ({exc})")
     out = C.DOCS / "parlays" / f"record_{league}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(s, separators=(",", ":")))
