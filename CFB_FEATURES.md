@@ -795,3 +795,17 @@ they already run high). Given he plays: receiving yards, carries and rushing yar
 direction (listed players 0.77 receiving, 0.66 rushing of their projection over weeks 1-13, against 0.92-0.94 for everyone else)
 but too small a sample to show at the measures. The 0.66 / 0.64 chances stay; their refit is the January recheck's. Nothing
 changed on the boards. Run twice, identical output.
+
+## Handing on a known-absent player's share (Dec 5, 2026, fix C9 section 5): not kept; two trade-offs
+
+Pre-set test (Project doc `claude/plan-cfb-out-player-share-2026-12-05.md`; `experiments/cfb_out_share_test.py`,
+scores `experiments/out/cfb_out_share_test.json`; results `claude/cfb-out-player-share-results-2026-12-05.md`).
+Stand-in for "listed Out": expected (stat last game) but didn't appear. Current (L) = the live practice: the fit never
+sees a hand-off, the projection hands the share on in full. A: hand on in full with the fit seeing it; B: half; C: none.
+C was clearly worse on tuning (handing on nothing loses); A was chosen in both pieces.
+- Carries piece (car_share): A 8 of 13. Better on every RMSE except bet-time rushing yards on the holdout (−0.68 ± 0.76,
+  under 1 SE); worse at the DK/FD rushing main lines on all four (2024/2025, game-day and bet-time; up to +0.00137 ± 0.00101).
+- Catches piece (rec_share): A 11 of 13. Misses: receiving main lines at game-day 2024 (+0.00054 ± 0.00051) and 2025
+  (+0.00034 ± 0.00048); floor rungs 2025 −0.0055 ± 0.0007.
+Reported: 2026 weeks 8-13 with the frozen board's real designations (82 listed players in the counted set): teammates
+not projected high under L (rushing +1.3 ± 2.4, receiving −1.9 ± 1.5). Nothing on the boards changed.
