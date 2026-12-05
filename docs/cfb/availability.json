@@ -1,8 +1,48 @@
 {
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "fetched": "2026-12-05T15:30Z",
+ "fetched": "2026-12-05T16:14Z",
  "today": "2026-12-05",
  "teams": {
+  "Buffalo": {
+   "conf": "MAC",
+   "abbr": "BUFF",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "11:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "12:00:00",
+   "opponent": "Toledo",
+   "players": [
+    {
+     "name": "Ramari Taylor",
+     "pos": "CB",
+     "number": "8",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Elijah Holmes",
+     "pos": "QB",
+     "number": "16",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dylan Cleary",
+     "pos": "S",
+     "number": "38",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Charlton Goodell",
+     "pos": "DT",
+     "number": "96",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Miami": {
    "conf": "ACC",
    "abbr": "MIA",
@@ -45,6 +85,109 @@
      "name": "Luka Gilbert",
      "pos": "TE",
      "number": "88",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Toledo": {
+   "conf": "MAC",
+   "abbr": "TOL",
+   "report": "Game Day",
+   "published": "2026-12-05",
+   "posted": "11:00:00",
+   "game_date": "2026-12-05",
+   "game_time": "12:00:00",
+   "opponent": "Buffalo",
+   "players": [
+    {
+     "name": "Trenton Jones",
+     "pos": "WR",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Langston Long",
+     "pos": "DE",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Corey Smith",
+     "pos": "RB",
+     "number": "20",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dane Nauman",
+     "pos": "RB",
+     "number": "27",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Sam Smith Jr.",
+     "pos": "LB",
+     "number": "28",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Emilio Duran",
+     "pos": "P",
+     "number": "36",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nathan Gersh",
+     "pos": "LB",
+     "number": "36",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Cam Gwinn",
+     "pos": "DT",
+     "number": "41",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ibrahim Traore",
+     "pos": "OL",
+     "number": "55",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Grant Zimmerly",
+     "pos": "OL",
+     "number": "63",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Stephen Gales",
+     "pos": "OL",
+     "number": "65",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Brian Mahoney III",
+     "pos": "OL",
+     "number": "72",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Laith Shamma",
+     "pos": "DT",
+     "number": "91",
      "status": "Out",
      "season_out": false
     }
