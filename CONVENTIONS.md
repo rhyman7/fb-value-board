@@ -900,8 +900,9 @@ boards in detail; this file is the rules.
   Recommended results, which grade through `ledger.grade_frame`. `ledger._append_results` adds
   any new results column to an older file's header before appending. The rows graded before the
   fix were filled, and their moneyline `close_line` (the game's closing total) cleared, once by
-  `scripts/backfill_close_novig.py` (the one-time "Backfill raw no-vig close" Action, so it runs
-  in the board-commits queue); `tests/test_close_novig.py` holds it. Derivative rows
+  `scripts/backfill_close_novig.py` (run Dec 5, 2026 by a one-time Action in the board-commits
+  queue, since removed; 1,264 rows filled, 244 moneyline close_line values cleared);
+  `tests/test_close_novig.py` holds it. Derivative rows
   (market `Team total`, `1H Spread`, `1H Total`, `1H Moneyline`) are graded on the team's points
   or the half-time score and carry no closing line value yet. Append-only:
   the Update Actions write them, never edit or delete a row by hand, and a local build run
