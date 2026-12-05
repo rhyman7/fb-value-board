@@ -92,7 +92,9 @@ In this walk-forward rushing yards ran about 1.3 yards low (bias), the largest b
 scores (players who recorded a stat), rushing yards ran 0.45 ± 0.24 yards **high** a player-game
 (10,972 player-games), and 1.29 ± 0.50 high for running backs (4,551); quarterbacks were level
 (0.69 ± 0.72 low). Passing yards ran 8.4 ± 2.2 high on the same games (checked Dec 4, 2026, fix A8 of
-the Dec 3 review; the level fix is fix E6).
+the Dec 3 review; the level fix is fix E6). Fix E6 (Dec 5, 2026) found weeks 1-7 of the 2026 archive were backfilled,
+not frozen live, and live rushing sits about 2 yards above the rebuilt chain; its late-season level factor was not kept
+(CFB_FEATURES.md, "A late-season level factor").
 
 ## What earns its place
 

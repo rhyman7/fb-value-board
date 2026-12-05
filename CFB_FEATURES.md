@@ -746,3 +746,28 @@ are the same number in 2017 and 2019. Where the board actually used 0.05 (2021-2
 measure by 2-3.5 SE. Not applied; the cap stays at 0.05. The 2026 lead (market − board −0.017 ± 0.008 points of average
 miss on 376 current-line games) is the season the January recheck of the totals cap already covers. Uncapped weights,
 reported only: 0.12 (2021-22), 0.09 (2023), 0.13 (2024), 0.19 (2025), 0.25 (2026). Run twice, identical output.
+
+## A late-season level factor for player projections (Dec 5, 2026, fix E6): not kept, nothing went to the holdout
+
+Pre-set test (Project doc `claude/plan-cfb-late-season-level-2026-12-05.md`; `experiments/cfb_late_season_level_test.py`, scores in
+`experiments/out/cfb_late_season_level_test.json`; diagnosis `experiments/cfb_late_season_level_diag.py`; results
+`claude/cfb-late-season-level-results-2026-12-05.md`). Lead: the Dec 3 review found the board's 2026 college projections high
+(passing −7.78 ± 2.31, receiving −2.59 ± 0.39 yards, result minus projection). Traced before the plan: the archive's weeks 1-7 are
+backfilled, not live; live rushing sits 2.2 yards above the rebuilt chain (an input gap, not tested); and receiving runs high in
+weeks 8+ in all ten seasons (passing in 2022-26). Versions, weeks 8+ only: A projection × (1 + k), k = earlier seasons' weeks-8+
+Σ(result − projection) / Σ projection per piece and stat; B half of it. Seven measures a piece (six for passing): squared miss
+(bet-time yards and volume, game-day yards, 2021-25; bet-time yards 2018-19), Brier at the DK/FD main lines 2023-25 (bet-time,
+game-day) and at the floor rungs.
+
+| Piece | B (tie-break) | Fails on |
+|---|---|---|
+| QB passing yards | 4 of 6 | main lines, both ways (+0.00023 ± 0.00084, +0.00048 ± 0.00085) |
+| WR receiving | 3 of 7 | main lines, floor rungs (+0.00048 ± 0.00015), 2018-19 |
+| TE receiving | 5 of 7 | floor rungs, 2018-19 |
+| RB receiving | 3 of 7 | main lines, floor rungs, 2018-19 |
+| RB rushing | 1 of 7 | all but the game-day lines (k ≈ 0) |
+
+Version A did no better on any piece. The factor fixes the yardage level for everyone (squared miss better for passing and
+receiving, 2021-25) but not at the books' lines: posted players were not high in 2023-25, so moving them down made the line and
+rung chances worse. Nothing changed on the boards. Run twice, identical output. The 2023 line history matches only ~60% of names
+(FanDuel added team suffixes that season); 2024-25 match 97-99%.
