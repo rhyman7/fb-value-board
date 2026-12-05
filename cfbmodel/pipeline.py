@@ -162,7 +162,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
         des_all = DES.drop_played(des_all, DES.played_from_box(pg, pinfo, games), verbose=verbose)  # everyone else
         des_out = DES.outs(des_all, abbr)
         ptable = players.build(games, frame, pg, pinfo, des_out, qb_picks)
-        pproj = players.walk_forward(ptable, first_test=season)
+        pproj = players.walk_forward(ptable, first_test=season, fit_expected=players.FIT_EXPECTED)   # fix C9, Dec 5, 2026
         keys = {g["game_id"]: g["id"] for g in slate["games"]}
         pboard = players.board(pproj, ptable, pinfo, keys, abbr, des_all)
         try:                                      # every-game floors (nflmodel/floors.py): display only

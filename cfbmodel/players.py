@@ -384,11 +384,34 @@ def calib_X(p: pd.DataFrame, stat: str) -> np.ndarray:
     return np.column_stack(cols)
 
 
-def walk_forward(table: pd.DataFrame, first_test: int = C.FIRST_TEST_SEASON, lookback: int = 6) -> pd.DataFrame:
+# The board's fit reads what the board feeds it (fix C9, Dec 5, 2026; Ryan chose option 1). In played
+# games the table counts a player active if he was expected OR turned up in the box score; an upcoming
+# game only has the expected set (plus the designations). Fitting the share-based stats on the box-score
+# set and feeding them the expected set ran the live rushing 1.5 yards high (receiving 0.6) on the frozen
+# weeks 8-13 of 2026. These stats calibrate on the expected set (bet_time) on the live build; passing keeps
+# the box-score fit, since the live build names the starting quarterback (starters.json).
+# Project doc claude/c9-cfb-live-rush-gap-2026-12-05.md; experiments/cfb_live_rush_gap_*.py.
+FIT_EXPECTED = ("carries", "rush_yds", "rush_td", "receptions", "rec_yds", "rec_td")
+
+
+def bet_time(table: pd.DataFrame) -> pd.DataFrame:
+    """The table as it stood before each kickoff: in played games a player is active only if he was
+    expected to play (player_rows), not because he turned up in the box score."""
+    tb = table.copy()
+    m = tb["played"].astype(bool)
+    tb.loc[m, "active"] = tb.loc[m, "expected"].astype(int)
+    return tb
+
+
+def walk_forward(table: pd.DataFrame, first_test: int = C.FIRST_TEST_SEASON, lookback: int = 6,
+                 fit_expected: tuple = ()) -> pd.DataFrame:
     """Fit team volume and calibration on earlier seasons and project each season in turn.
     Only games in the game-model frame (FBS against FBS) have projections. The last step is the
     defense-against-position multiplier (DVP_PAIRS), fitted on the seasons projected before each
-    one; so the DVP_FIT_SEASONS seasons before first_test are projected too and dropped."""
+    one; so the DVP_FIT_SEASONS seasons before first_test are projected too and dropped.
+    fit_expected: stats whose calibration is fitted on the expected set (bet_time) of the earlier
+    seasons instead of the box-score set; empty (the default, every test and backtest) changes nothing.
+    The live board passes FIT_EXPECTED."""
     from nflmodel import dvp
     out = []
     tg = table.drop_duplicates(["game_id", "team"])
@@ -402,19 +425,24 @@ def walk_forward(table: pd.DataFrame, first_test: int = C.FIRST_TEST_SEASON, loo
         past = table[(table["season"] < s) & (table["season"] >= max(first_test - 2, s - lookback)) & table["proj_total"].notna()]
         hist = raw_projection(past, att, car)
         hist = hist[hist["played"].astype(bool) & (hist["appeared"] == 1)]
+        hist_x = None
+        if fit_expected:
+            hist_x = raw_projection(bet_time(past), att, car)
+            hist_x = hist_x[hist_x["played"].astype(bool) & (hist_x["appeared"] == 1)]
         cur = raw_projection(table[(table["season"] == s) & table["proj_total"].notna()], att, car)
         qb_fit = hist[(hist["att_share"] > 0.5) & (hist["started"] == 1)]
         for stat in STATS:
+            hfit = hist_x if (hist_x is not None and stat in fit_expected) else hist
             if stat in GROUP_STATS:
-                cur[stat + "_proj"] = _calibrate(hist, cur, stat)          # the pooled fit, for groups not listed
+                cur[stat + "_proj"] = _calibrate(hfit, cur, stat)          # the pooled fit, for groups not listed
                 for grps in CALIB_GROUPS[stat]:
-                    h = hist[hist["group"].isin(grps)]
+                    h = hfit[hfit["group"].isin(grps)]
                     sel = cur["group"].isin(grps).to_numpy()
                     if h.empty or not sel.any():
                         continue
                     cur.loc[sel, stat + "_proj"] = _calibrate(h, cur[sel], stat)
                 continue
-            h = qb_fit if stat in PASS_STATS else hist
+            h = qb_fit if stat in PASS_STATS else hfit
             if h.empty:                           # nothing to fit on: the same blanks as before, without numpy's warnings
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore", RuntimeWarning)

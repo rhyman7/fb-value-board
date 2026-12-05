@@ -53,6 +53,13 @@ Opportunity times efficiency, using only what was known before each game.
    passing yards the opponent's PFF coverage grade; passing yards the quarterback's PFF passing
    grade (`cfbmodel/pff_skill.py`, Nov 13, 2026, provisional until the January recheck).
    Without current PFF data (no token, or PFF more than a week behind) they are left out.
+   **What the fit reads (Dec 5, 2026, fix C9):** in past games the table counts a player as
+   playing if he was expected or turned up in the box score; an upcoming game only has the
+   expected set. On the live board, carries, rushing and receiving (and their TDs) are
+   calibrated on the earlier seasons' expected set (`players.FIT_EXPECTED`, `bet_time`), so the
+   fit reads what it is fed; fitted on the box-score set, live rushing ran 1.5 yards high on
+   the frozen weeks 8-13 of 2026. Passing keeps the box-score fit: the live board names the
+   starting quarterback. The tests and the backtest panel are unchanged (`fit_expected` off).
 
 8. **Matchup.** Defense against each position (`nflmodel/dvp.py`, the NFL board's rating):
    the log of what this defense has allowed to the position over what the projections
