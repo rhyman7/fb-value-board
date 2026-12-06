@@ -1,106 +1,106 @@
 {
  "rule": "paper record only; read after the 2027 season; see nflmodel/olwatch.py",
  "all": {
-  "n": 11,
+  "n": 13,
   "vs_flag_total": {
-   "n": 11,
-   "mean": -3.18,
-   "se": 2.42
+   "n": 13,
+   "mean": -1.73,
+   "se": 2.26
   },
   "vs_last_total": {
-   "n": 11,
-   "mean": -2.95,
-   "se": 2.38
+   "n": 13,
+   "mean": -1.46,
+   "se": 2.25
   },
   "cover_flag": {
-   "w": 5,
+   "w": 7,
    "l": 6,
    "p": 0,
-   "rate": 0.4545
+   "rate": 0.5385
   },
   "cover_last": {
-   "w": 4,
+   "w": 6,
    "l": 6,
    "p": 1,
-   "rate": 0.4
+   "rate": 0.5
   }
  },
  "late news among the linemen out": {
-  "n": 1,
+  "n": 2,
   "vs_flag_total": {
-   "n": 1,
-   "mean": -9.0,
-   "se": null
+   "n": 2,
+   "mean": -1.75,
+   "se": 7.25
   },
   "vs_last_total": {
-   "n": 1,
-   "mean": -7.75,
-   "se": null
+   "n": 2,
+   "mean": -1.12,
+   "se": 6.62
   },
   "cover_flag": {
-   "w": 0,
+   "w": 1,
    "l": 1,
-   "p": 0,
-   "rate": 0.0
-  },
-  "cover_last": {
-   "w": 0,
-   "l": 1,
-   "p": 0,
-   "rate": 0.0
-  }
- },
- "injury report and roster only": {
-  "n": 10,
-  "vs_flag_total": {
-   "n": 10,
-   "mean": -2.6,
-   "se": 2.59
-  },
-  "vs_last_total": {
-   "n": 10,
-   "mean": -2.48,
-   "se": 2.58
-  },
-  "cover_flag": {
-   "w": 5,
-   "l": 5,
    "p": 0,
    "rate": 0.5
   },
   "cover_last": {
-   "w": 4,
+   "w": 1,
+   "l": 1,
+   "p": 0,
+   "rate": 0.5
+  }
+ },
+ "injury report and roster only": {
+  "n": 11,
+  "vs_flag_total": {
+   "n": 11,
+   "mean": -1.73,
+   "se": 2.5
+  },
+  "vs_last_total": {
+   "n": 11,
+   "mean": -1.52,
+   "se": 2.52
+  },
+  "cover_flag": {
+   "w": 6,
+   "l": 5,
+   "p": 0,
+   "rate": 0.5455
+  },
+  "cover_last": {
+   "w": 5,
    "l": 5,
    "p": 1,
-   "rate": 0.4444
+   "rate": 0.5
   }
  },
  "by_season": {
   "2026": {
-   "n": 11,
+   "n": 13,
    "vs_flag_total": {
-    "n": 11,
-    "mean": -3.18,
-    "se": 2.42
+    "n": 13,
+    "mean": -1.73,
+    "se": 2.26
    },
    "vs_last_total": {
-    "n": 11,
-    "mean": -2.95,
-    "se": 2.38
+    "n": 13,
+    "mean": -1.46,
+    "se": 2.25
    },
    "cover_flag": {
-    "w": 5,
+    "w": 7,
     "l": 6,
     "p": 0,
-    "rate": 0.4545
+    "rate": 0.5385
    },
    "cover_last": {
-    "w": 4,
+    "w": 6,
     "l": 6,
     "p": 1,
-    "rate": 0.4
+    "rate": 0.5
    }
   }
  },
- "built": "2026-12-06 20:49 UTC"
+ "built": "2026-12-06 21:35 UTC"
 }
