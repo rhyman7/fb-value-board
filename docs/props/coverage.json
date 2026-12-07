@@ -1,5 +1,5 @@
 {
- "written": "2026-12-06T21:36:09Z",
+ "written": "2026-12-07T00:50:17Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -22,46 +22,10 @@
  },
  "nfl": {
   "board_week": 13,
-  "board_built": "2026-12-06T21:35:00Z",
+  "board_built": "2026-12-07T00:49:00Z",
   "props_week": 13,
   "newest_price": "2026-12-06T21:02:29Z",
   "games": [
-   {
-    "id": "2026_13_MIA_DEN",
-    "week": 13,
-    "label": "MIA at DEN",
-    "kickoff": "2026-12-06T21:05:00Z",
-    "open": "2026-12-01T03:17:16Z",
-    "pricing": "2026-12-04T21:17:45Z",
-    "close": "2026-12-06T20:42:32Z"
-   },
-   {
-    "id": "2026_13_PHI_ARI",
-    "week": 13,
-    "label": "PHI at ARI",
-    "kickoff": "2026-12-06T21:05:00Z",
-    "open": "2026-12-01T03:17:17Z",
-    "pricing": "2026-12-04T21:17:43Z",
-    "close": "2026-12-06T20:42:31Z"
-   },
-   {
-    "id": "2026_13_BUF_NE",
-    "week": 13,
-    "label": "BUF at NE",
-    "kickoff": "2026-12-06T21:25:00Z",
-    "open": "2026-12-01T03:17:17Z",
-    "pricing": "2026-12-04T21:17:47Z",
-    "close": "2026-12-06T21:02:28Z"
-   },
-   {
-    "id": "2026_13_CAR_MIN",
-    "week": 13,
-    "label": "CAR at MIN",
-    "kickoff": "2026-12-06T21:25:00Z",
-    "open": "2026-12-02T11:26:07Z",
-    "pricing": "2026-12-04T21:17:49Z",
-    "close": "2026-12-06T21:02:29Z"
-   },
    {
     "id": "2026_13_HOU_PIT",
     "week": 13,
@@ -78,6 +42,141 @@
     "kickoff": "2026-12-08T01:15:00Z",
     "open": "2026-12-01T03:17:18Z",
     "pricing": "2026-12-05T13:30:01Z",
+    "close": null
+   },
+   {
+    "id": "2026_14_MIN_NE",
+    "week": 14,
+    "label": "MIN at NE",
+    "kickoff": "2026-12-11T01:15:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_ATL_CLE",
+    "week": 14,
+    "label": "ATL at CLE",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_CHI_MIA",
+    "week": 14,
+    "label": "CHI at MIA",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_DEN_NYJ",
+    "week": 14,
+    "label": "DEN at NYJ",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_HOU_WAS",
+    "week": 14,
+    "label": "HOU at WAS",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_IND_PHI",
+    "week": 14,
+    "label": "IND at PHI",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_KC_CIN",
+    "week": 14,
+    "label": "KC at CIN",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_NO_CAR",
+    "week": 14,
+    "label": "NO at CAR",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_TB_BAL",
+    "week": 14,
+    "label": "TB at BAL",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_TEN_DET",
+    "week": 14,
+    "label": "TEN at DET",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_LAC_LV",
+    "week": 14,
+    "label": "LAC at LV",
+    "kickoff": "2026-12-13T21:05:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_LA_SF",
+    "week": 14,
+    "label": "LA at SF",
+    "kickoff": "2026-12-13T21:25:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_NYG_SEA",
+    "week": 14,
+    "label": "NYG at SEA",
+    "kickoff": "2026-12-13T21:25:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_BUF_GB",
+    "week": 14,
+    "label": "BUF at GB",
+    "kickoff": "2026-12-14T01:20:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_PIT_JAX",
+    "week": 14,
+    "label": "PIT at JAX",
+    "kickoff": "2026-12-15T01:15:00Z",
+    "open": null,
+    "pricing": null,
     "close": null
    }
   ]
