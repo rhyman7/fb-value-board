@@ -7,12 +7,16 @@
     from shadow_read import load; df = load(log, "nfl", "role-change-spread@2025-on", kind="prop")
 
 --log is a checkout of the shadow-log branch (`git worktree add ../shadow-log shadow-log`).
-Each output row: kind, key, qty, game, kickoff (UTC), built (the build used), live, shadow.
+Each output row: kind, key, qty, game, kickoff (UTC), built (the build used), live, shadow, drift.
 `live` is the baseline built on the same runner as the column (runners can differ in the last
 rounded digit), so live vs shadow is the row's effect alone.
 `shadow` is the board's number under that column: the logged value where it differed from live,
 otherwise live's own (the log stores only differences); empty where the column has no number (a
 player the flip took off the board, say).
+`drift` is True where that shard's control column (noop@<k>, from Dec 7, 2026) changed the same
+number in the same build: an input moved between builds, so live vs shadow there is not the row's
+effect. A recheck leaves drift rows out (--drop-drift) and reports how many there were. Builds
+before the control existed have drift False (unknown): restrict those to rows the switch can touch.
 
 Snapshots (--snap), per game, using only builds before its kickoff:
   last        the last build before kickoff (game-day)
@@ -83,15 +87,25 @@ def load(log: Path, league: str, col: str, kind: str | None = None, qty: str | N
             base = base.where(~hit, m["value"].to_numpy())
     out["live"] = base
     out["shadow"] = out["logged"].where(out["has"].fillna(False).astype(bool), out["live"])
+    # drift: numbers the same shard's control (noop@<k>) changed in the same build
+    noop = d[d["col"].str.startswith("noop@")][["built", "col", "kind", "key", "qty"]]
+    if len(noop):
+        want = out["built"].map(lambda b: f"noop@{int(shard.get(b, 1))}")
+        flag = noop.assign(drift=True).rename(columns={"col": "ctl"})
+        m = out[["built", "kind", "key", "qty"]].assign(ctl=want.to_numpy()).merge(
+            flag, on=["built", "ctl", "kind", "key", "qty"], how="left")
+        out["drift"] = m["drift"].fillna(False).astype(bool).to_numpy()
+    else:
+        out["drift"] = False
     out["game"] = [_game(k, x) for k, x in zip(out["kind"], out["key"])]
     out["kickoff"] = out["game"].map(ko)
     if kind == "corr":                                     # the same-game links: every build, no kickoff
-        return out[["kind", "key", "qty", "game", "kickoff", "built", "live", "shadow"]].reset_index(drop=True)
+        return out[["kind", "key", "qty", "game", "kickoff", "built", "live", "shadow", "drift"]].reset_index(drop=True)
     out = out[out["kickoff"].notna() & (out["built"] < out["kickoff"])]
     if after:
         out = out[out["kickoff"] > pd.Timestamp(after, tz="UTC")]
     out = _snapshot(out, snap)
-    return out[["kind", "key", "qty", "game", "kickoff", "built", "live", "shadow"]].reset_index(drop=True)
+    return out[["kind", "key", "qty", "game", "kickoff", "built", "live", "shadow", "drift"]].reset_index(drop=True)
 
 
 def _runs_with(log: Path, league: str, col: str) -> list:
@@ -132,12 +146,18 @@ def main() -> int:
     ap.add_argument("--snap", default="last")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--drop-drift", action="store_true", help="leave out numbers the shard's control changed")
     a = ap.parse_args()
     if a.list:
         d = read_league(a.log, a.league)
         print(d.groupby("col")["built"].agg(["nunique", "min", "max"]).rename(columns={"nunique": "builds"}).to_string())
         return 0
     df = load(a.log, a.league, a.col, a.kind, a.qty, a.after, a.snap)
+    nd = int(df["drift"].sum()) if len(df) else 0
+    print(f"drift: {nd} of {len(df)} rows changed by the shard's control column"
+          + (" (left out)" if a.drop_drift and nd else ""))
+    if a.drop_drift:
+        df = df[~df["drift"]]
     if a.out:
         df.to_csv(a.out, index=False)
         print(f"{len(df)} rows -> {a.out}")

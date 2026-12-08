@@ -16,7 +16,7 @@ the page can't say 0.2 when the code says 0.3) and writes the page.
     are "waiting" (decision 0.3, Dec 3, 2026: a trade-off is recorded but not applied);
   - a "waiting" row has no flip that turns it on (its shadow column is how its recheck scores it),
     or a row is in two lists;
-  - a row applied after Dec 3, 2026 doesn't say how it was kept ("kept": "rule" for a clean pass of
+  - a row applied on or after Dec 3, 2026 (not marked "before_0_3") doesn't say how it was kept ("kept": "rule" for a clean pass of
     the keep rule, "fix" for a bug fix or input correction), or its basis calls it a trade-off:
     a trade-off waits, it is never applied;
   - docs/whats-live/index.html is not what this script would write now (a setting changed and
@@ -43,7 +43,9 @@ PAGE = ROOT / "docs" / "whats-live" / "index.html"
 REPO = "https://github.com/rhyman7/fb-value-board"
 SECTIONS = ("applied", "waiting", "fitted")     # live changes, trade-offs waiting (switched off), fitted values due a check
 STATUS = {"applied": "live", "waiting": "waiting", "fitted": "live"}
-WAITING_FROM = "2026-12-03"                     # decision 0.3: rows applied after this date can't be trade-offs
+WAITING_FROM = "2026-12-03"                     # decision 0.3: rows applied on or after this date can't be trade-offs
+#   (from Dec 7, 2026; it was "after"). A row applied on Dec 3 before the decision (about 10:10 PM ET) carries
+#   "before_0_3": true and is exempt; decision 0.3 is not retroactive.
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -90,9 +92,9 @@ def problems(data: dict) -> list[str]:
                 out.append(f"{e['id']}: \"status\" is {e.get('status')!r}; rows in \"{sec}\" are {STATUS[sec]!r}")
             if sec == "waiting" and (not e.get("flip") or "skip" in e["flip"]):
                 out.append(f"{e['id']}: a waiting row needs a flip that turns it on (its shadow column), not a skip")
-            if sec == "applied" and e.get("since", "") > WAITING_FROM:
+            if sec == "applied" and e.get("since", "") >= WAITING_FROM and not e.get("before_0_3"):
                 if e.get("kept") not in ("rule", "fix"):
-                    out.append(f"{e['id']}: applied after Dec 3, 2026 without \"kept\": \"rule\" or \"fix\"; a trade-off waits (decision 0.3)")
+                    out.append(f"{e['id']}: applied on or after Dec 3, 2026 without \"kept\": \"rule\" or \"fix\"; a trade-off waits (decision 0.3)")
                 if "trade-off" in e.get("basis", "").lower():
                     out.append(f"{e['id']}: its basis says trade-off; since Dec 3, 2026 a trade-off goes in \"waiting\", switched off")
             named.update(e.get("code", []))

@@ -1086,7 +1086,18 @@ boards in detail; this file is the rules.
   live on Dec 3 stay as decided in `claude/fix-decisions.md` (0.1, 0.2) until their own January
   rechecks; they are not moved to waiting retroactively. Bug fixes and input corrections are not
   trade-offs. There is no "apply anyway": `python scripts/whats_live.py --check` fails if a row
-  applied after Dec 3, 2026 calls itself a trade-off or doesn't say `"kept": "rule"` or `"fix"`.
+  applied on or after Dec 3, 2026 calls itself a trade-off or doesn't say `"kept": "rule"` or `"fix"`
+  (it said "after" until Dec 7; a row applied on Dec 3 before the decision carries `"before_0_3": true`).
+  A waiting piece with no code switch, whose two numbers are both already logged on every row (the
+  college Props headline, fix E8 P3, Dec 5), has no whats_live row: its January row in
+  `claude/january-recheck-clean-windows.md` scores it offline.
+- **One bar in January (from Dec 7, 2026, Ryan).** Every live row in `"applied"` is judged at its
+  recheck by the same bar as a waiting row: it stays on only if it passes the keep rule on the window
+  it is judged on (better on every measure, the main one by at least 1 paired SE); anything less, or
+  under about 100 scored units, moves it to waiting (switched off, its shadow column keeps logging)
+  for 2027. Its old "comes off if worse" text now only names the measures. Not the OL name match
+  (relabelled a data fix) or the `"fitted"` values. The Friday weight is also judged against weight 0
+  (the market alone), on games from Dec 10, 2026 only. `whats_live.json` `recheck.bar` says the same.
 - **Judge each piece on its own when the change splits (Nov 29, 2026, Ryan).** If a change can be
   switched on for one stat, position or league without the others (it has a per-piece switch, or
   can be given one), the plan says so before the run, lists the pieces, and gives each piece its own
@@ -1273,6 +1284,16 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   own runner (`live@<k>` where it differs from shard 1's `live`, plus a `shard` row), and
   `shadow_read.py` compares it with that baseline. The two Dec 4 runs before this were re-based on
   shard 1's baseline and carry that small drift in shards 2-4.
+- **Drift control (Dec 7, 2026).** Each shard builds one more column last, `noop@<k>`: the baseline
+  again with nothing switched. It should differ from the baseline nowhere; any number it changes is
+  drift (an input that moved between builds in the run), and `shadow_read.py` marks those numbers
+  `drift` in that shard's columns (`--drop-drift` leaves them out; a recheck reports the count). The
+  drift found Dec 5 (8 NFL game totals and about 16 QB passing projections moving in columns that
+  can't touch them) was the wind and rain forecast, fetched again by every NFL build: with
+  `SHADOW_NET` set (shadow builds only), `nflmodel/weather.py` saves the first build's forecast to
+  `SHADOW_NET/nfl_weather.json` and every later build in the shard reads it. Board builds don't set
+  `SHADOW_NET` and always fetch. Runs before Dec 7 have no control: restrict them to the rows the
+  switch can touch (Project doc `claude/shadow-drift-finding-2026-12-05.md`).
 - **`match_published` in `runs.csv`** compares the shadow's live build with the board as last
   committed. It is high right after a board build (99.6% for NFL at 12:29 PM ET on Dec 4) and lower
   when the inputs have moved since (60% at 2:15 PM ET, when the board was 4 hours old; totals and
