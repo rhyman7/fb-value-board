@@ -215,3 +215,39 @@ def test_a_file_with_no_time_counts_as_overdue_and_is_raised_only_once():
     now = datetime(2026, 12, 2, 12, 0, tzinfo=UTC)
     assert len(W.injury_alerts([_item(None)], now - timedelta(hours=1), now)) == 0     # was already due an hour ago
     assert W.injury_overdue(now, None, 24, False, _item(None)["kickoffs"]) == 0
+
+
+def test_the_dec_3_cfb_dashboard_gap_is_raised_at_54_hours():
+    # the CFB dashboard data: written Thu Dec 3 14:44 UTC, next Sun Dec 6 14:37 UTC (72 h)
+    last = datetime(2026, 12, 3, 14, 44, tzinfo=UTC)
+    kicks = [datetime(2026, 12, 5, 1, 0, tzinfo=UTC)]
+    it = [{"name": "CFB dashboard data", "last": last, "limit_h": 54, "report_only": False, "kickoffs": kicks}]
+    t = last + timedelta(hours=54)
+    assert W.injury_alerts(it, t - timedelta(hours=2), t - timedelta(minutes=5)) == []
+    a = W.injury_alerts(it, t - timedelta(hours=2), t + timedelta(minutes=30))
+    assert len(a) == 1 and "CFB dashboard data" in a[0] and "over 54 h" in a[0]
+    assert [x[0] for x in W.DASHBOARD_FILES] == ["NFL dashboard data", "CFB dashboard data"]
+
+
+def test_games_through_is_the_end_of_that_day_eastern():
+    assert W._through("Nov 28, 2026") == datetime(2026, 11, 29, 5, 0, tzinfo=UTC)
+    assert W._through("") is None and W._through(None) is None
+
+
+def test_ungraded_college_week_14_is_raised_once_then_daily():
+    # college board on Dec 7: graded through Nov 28; week 14 kicked off Fri Dec 4 (01:00 UTC Dec 5) to Sat Dec 5
+    through = W._through("Nov 28, 2026")
+    kicks = [datetime(2026, 12, 5, 1, 0, tzinfo=UTC), datetime(2026, 12, 5, 17, 0, tzinfo=UTC), datetime(2026, 12, 6, 0, 30, tzinfo=UTC)]
+    b = [{"name": "College Value Board results", "through": through, "through_text": "Nov 28, 2026", "kickoffs": kicks}]
+    first = kicks[0] + timedelta(hours=48)
+    assert W.results_alerts(b, first - timedelta(hours=2), first - timedelta(minutes=5)) == []      # within 48 h: normal
+    a = W.results_alerts(b, first - timedelta(hours=2), first + timedelta(minutes=30))
+    assert len(a) == 1 and "1 game(s)" in a[0] and "graded through Nov 28, 2026" in a[0]
+    assert W.results_alerts(b, first + timedelta(minutes=30), first + timedelta(hours=6)) == []      # raised once
+    assert len(W.results_alerts(b, first + timedelta(hours=23), first + timedelta(hours=25))) == 1   # and again a day later
+
+
+def test_graded_games_raise_nothing():
+    kicks = [datetime(2026, 12, 6, 18, 0, tzinfo=UTC)]
+    b = [{"name": "NFL Value Board results", "through": W._through("Dec 6, 2026"), "through_text": "Dec 6, 2026", "kickoffs": kicks}]
+    assert W.results_alerts(b, datetime(2026, 12, 9, tzinfo=UTC), datetime(2026, 12, 10, tzinfo=UTC)) == []

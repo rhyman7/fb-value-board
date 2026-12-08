@@ -56,6 +56,17 @@ Rules (market and availability: the same ones the tasks followed):
                  availability file counts only from Wednesday 00:00 to Sunday 06:00 ET, when reports
                  are posted (none run Saturday night to Monday evening). Same rules as the status
                  page (rhyman7.github.io/status/): change both together. Alerts only; starts nothing.
+  Dashboards     (Dec 7, 2026; the CFB dashboard went Dec 3 - Dec 6 without a data refresh over
+                 championship weekend.) In a game week, raise an alert when a dashboard's data file
+                 (data/data.json, written by its Claude daily update task) is older than 54 hours, the
+                 status page's red line, and once more for each further 24 hours. Same machinery as
+                 the injury files (DASHBOARD_FILES). A scheduled task can't be restarted from here:
+                 alerts only.
+  Results        (Dec 7, 2026; college week 14 was still ungraded on Dec 7.) Raise an alert when a game
+                 on a value board kicked off more than 48 hours ago and the board is still graded only
+                 through an earlier date (meta.games_through), and once more for each further 24 hours.
+                 Usually the results source (nflverse, cfbfastR) hasn't published yet; the alert says
+                 so rather than starting a build. Same rule as the status page's "Results graded" rows.
 
     python scripts/watchdog.py            # check, start what is due, print what happened
     python scripts/watchdog.py --dry-run  # check and print only
@@ -99,6 +110,13 @@ INJURY_FILES = (
     ("College conference availability reports", "cfb", "https://rhyman7.github.io/cfb/data/availability.json", "fetched", ("cfb", "fetch-availability.yml"), 24, True),
 )
 GAME_WEEK_DAYS = 7
+# Dec 7, 2026: the dashboards' data files, written once a day by the dashboard daily update tasks
+# (Claude scheduled tasks, so there is no Action run to read). 54 h is the status page's red line.
+DASHBOARD_FILES = (
+    ("NFL dashboard data", "nfl", "https://rhyman7.github.io/nfl/data/data.json", "generatedAt", None, 54, False),
+    ("CFB dashboard data", "cfb", "https://rhyman7.github.io/cfb/data/data.json", "generatedAt", None, 54, False),
+)
+RESULTS_LIMIT_H = 48     # a finished game still ungraded this long after kickoff is raised
 
 
 def clock_on() -> bool:
@@ -235,11 +253,12 @@ def _get_json(url: str, token: bool = False):
         return json.loads(r.read())
 
 
-def injury_items(now: datetime) -> list[dict]:
-    """Read each dashboard injury file and its Action's last successful run (public, no credits)."""
+def injury_items(now: datetime, files=INJURY_FILES) -> list[dict]:
+    """Read each dashboard injury file (or, with files=DASHBOARD_FILES, each dashboard data file) and the
+    last successful run of the Action that writes it (public, no credits)."""
     kicks = {"nfl": nfl_kickoffs(NFL_BOARD), "cfb": nfl_kickoffs(CFB_BOARD)}
     items = []
-    for name, lg, url, field, wf, limit_h, report_only in INJURY_FILES:
+    for name, lg, url, field, wf, limit_h, report_only in files:
         times = []
         try:
             t = (_get_json(f"{url}?t={int(now.timestamp())}") or {}).get(field)
@@ -264,6 +283,55 @@ def injury_items(now: datetime) -> list[dict]:
               f"{'game week' if game_week(now, kicks[lg]) else 'no game within 7 days'}).")
         items.append({"name": name, "last": last, "limit_h": limit_h, "report_only": report_only, "kickoffs": kicks[lg]})
     return items
+
+
+def _through(s) -> datetime | None:
+    """meta.games_through ("Dec 6, 2026") as the end of that day, US Eastern."""
+    try:
+        d = datetime.strptime(str(s).strip(), "%b %d, %Y")
+    except ValueError:
+        return None
+    return (d + timedelta(days=1)).replace(tzinfo=ET).astimezone(UTC)
+
+
+def results_overdue(t: datetime, through: datetime | None, kickoffs: list[datetime],
+                    limit_h: float = RESULTS_LIMIT_H) -> int | None:
+    """At time `t`: None when every game that kicked off more than limit_h ago is on or before the
+    graded date; otherwise how many whole days past the limit the oldest such game is."""
+    late = [k for k in kickoffs if (through is None or k >= through) and t - k > timedelta(hours=limit_h)]
+    if not late:
+        return None
+    return int((t - min(late) - timedelta(hours=limit_h)) / timedelta(hours=24))
+
+
+def results_alerts(boards: list[dict], since: datetime, now: datetime) -> list[str]:
+    """Each value board newly behind on grading in (since, now], plus once more for each further 24 h.
+    `boards`: dicts with name, through (datetime or None), through_text, kickoffs."""
+    out = []
+    for b in boards:
+        n_now = results_overdue(now, b["through"], b["kickoffs"])
+        n_then = results_overdue(since, b["through"], b["kickoffs"])
+        if n_now is None or (n_then is not None and n_then >= n_now):
+            continue
+        late = [k for k in b["kickoffs"] if (b["through"] is None or k >= b["through"]) and now - k > timedelta(hours=RESULTS_LIMIT_H)]
+        out.append(f"{b['name']}: {len(late)} game(s) that kicked off over {RESULTS_LIMIT_H} h ago are still ungraded "
+                   f"(graded through {b['through_text'] or 'unknown'}; first kickoff {min(late):%a %b %-d %H:%M} UTC). "
+                   "Usually the results source hasn't published yet; the next board build grades them once it has.")
+    return out
+
+
+def results_boards() -> list[dict]:
+    """The two value boards' graded-through date and the kickoffs on their slates (the committed files)."""
+    out = []
+    for name, path in (("NFL Value Board results", NFL_BOARD), ("College Value Board results", CFB_BOARD)):
+        try:
+            meta = json.loads(Path(path).read_text()).get("meta") or {}
+        except (OSError, ValueError):
+            print(f"{name}: board file could not be read; not checked.")
+            continue
+        txt = meta.get("games_through")
+        out.append({"name": name, "through": _through(txt), "through_text": txt, "kickoffs": nfl_kickoffs(path)})
+    return out
 
 
 def availability_window(now: datetime) -> bool:
@@ -414,6 +482,20 @@ def main() -> int:
             print("Injury files: no new problems.")
     except Exception as e:
         print(f"Injury files: could not be checked ({str(e)[:120]}).")
+    try:                                          # Dec 7, 2026: the dashboards' data files
+        dsh = injury_alerts(injury_items(now, DASHBOARD_FILES), since, now)
+        alerts += dsh
+        if not dsh:
+            print("Dashboard data: no new problems.")
+    except Exception as e:
+        print(f"Dashboard data: could not be checked ({str(e)[:120]}).")
+    try:                                          # Dec 7, 2026: finished games still ungraded
+        res = results_alerts(results_boards(), since, now)
+        alerts += res
+        if not res:
+            print("Results: no new problems.")
+    except Exception as e:
+        print(f"Results: could not be checked ({str(e)[:120]}).")
     for a in alerts:
         print(f"ALERT {a}")
     if alerts and os.environ.get("ALERT_FILE"):

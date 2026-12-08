@@ -49,7 +49,7 @@ def _game(g: dict) -> dict:
     return {"id": g["id"], "away": g["away"], "home": g["home"],
             "margin": _r(g["proj"]["margin"]), "total": _r(g["proj"]["total"]),   # home minus away
             "mkt_spread": _r((g.get("market") or {}).get("spread")), "mkt_total": _r((g.get("market") or {}).get("total")),
-            "bets": flagged, "open": _open(g)}
+            "bets": flagged, "open": _open(g), "ko": g.get("kickoff")}
 
 
 def _open(g: dict) -> dict | None:
@@ -160,8 +160,10 @@ def build(league: str, data: dict | None = None) -> dict:
         if (p["team"], norm(p["name"])) in ladders:
             row["R"] = ladders[(p["team"], norm(p["name"]))]
         players[k] = row
+    # games_through and each game's kickoff (ko) let the status page and the Watchdog see when finished
+    # games are still ungraded (Dec 7, 2026: college week 14 was still ungraded two days after its games).
     return {"league": league, "season": meta.get("season"), "week": week, "generated": meta.get("generated"),
-            "games": games, "players": players}
+            "games_through": meta.get("games_through"), "games": games, "players": players}
 
 
 def write(league: str, data: dict | None = None) -> Path:
