@@ -1,5 +1,5 @@
 {
- "written": "2026-12-08T20:52:18Z",
+ "written": "2026-12-08T22:32:29Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -22,7 +22,7 @@
  },
  "nfl": {
   "board_week": 14,
-  "board_built": "2026-12-08T20:51:00Z",
+  "board_built": "2026-12-08T22:31:00Z",
   "props_week": 14,
   "newest_price": "2026-12-08T13:29:39Z",
   "games": [
@@ -216,6 +216,15 @@
     "close": null
    },
    {
+    "id": "2026_15_CLE_NYG",
+    "week": 15,
+    "label": "CLE at NYG",
+    "kickoff": "2026-12-20T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
     "id": "2026_15_IND_TEN",
     "week": 15,
     "label": "IND at TEN",
@@ -247,6 +256,15 @@
     "week": 15,
     "label": "NO at TB",
     "kickoff": "2026-12-20T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_15_NYJ_ARI",
+    "week": 15,
+    "label": "NYJ at ARI",
+    "kickoff": "2026-12-20T21:05:00Z",
     "open": null,
     "pricing": null,
     "close": null
