@@ -1,5 +1,5 @@
 {
- "written": "2026-12-07T15:22:01Z",
+ "written": "2026-12-08T00:39:05Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -22,19 +22,10 @@
  },
  "nfl": {
   "board_week": 13,
-  "board_built": "2026-12-07T02:51:00Z",
+  "board_built": "2026-12-08T00:38:00Z",
   "props_week": 14,
   "newest_price": "2026-12-07T13:29:54Z",
   "games": [
-   {
-    "id": "2026_13_HOU_PIT",
-    "week": 13,
-    "label": "HOU at PIT",
-    "kickoff": "2026-12-07T01:20:00Z",
-    "open": "2026-12-01T03:17:17Z",
-    "pricing": "2026-12-04T21:17:52Z",
-    "close": "2026-12-07T00:57:23Z"
-   },
    {
     "id": "2026_13_DAL_SEA",
     "week": 13,
@@ -75,6 +66,15 @@
     "id": "2026_14_DEN_NYJ",
     "week": 14,
     "label": "DEN at NYJ",
+    "kickoff": "2026-12-13T18:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_HOU_WAS",
+    "week": 14,
+    "label": "HOU at WAS",
     "kickoff": "2026-12-13T18:00:00Z",
     "open": null,
     "pricing": null,
@@ -157,6 +157,15 @@
     "week": 14,
     "label": "BUF at GB",
     "kickoff": "2026-12-14T01:20:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_14_PIT_JAX",
+    "week": 14,
+    "label": "PIT at JAX",
+    "kickoff": "2026-12-15T01:15:00Z",
     "open": null,
     "pricing": null,
     "close": null
