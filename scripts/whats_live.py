@@ -371,7 +371,7 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
   </div>
 </header>
 <header class="top-note">
-  <p class="note">The settings are read from the code each time this page is built, so they are what the boards are running. The rules were written before each test and are judged in the <strong>{esc(rc['task'])}</strong> run on {day(rc['date'])}.</p>
+  <p class="note">The settings are read from the code each time this page is built, so they are what the boards are running. The rules were written before each test and are judged in the <strong>{esc(rc['task'])}</strong> run on {day(rc['date'])}. Basketball's list is on its own page: <a href="/bb-value-board/docs/whats-live/">What's live: basketball</a>.</p>
 </header>
 <section aria-label="Summary">
   <div class="tiles">
