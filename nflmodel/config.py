@@ -51,6 +51,13 @@ NFL_WIN_ADJ = False
 # columns log it switched on for games from Dec 10, 2026 (week 14 on); it goes on only if that recheck passes the keep rule and
 # Ryan says so. Only prop prices move. Project docs: claude/nfl-posted-player-offset-results-2026-12-04.md.
 POSTED_OFFSET = False
+
+# Target share without the 0.85 floor (Dec 2, 2026; experiments/vacated_usage_test.py, piece nfl_tgt, version
+# A): a 12-of-13 trade-off, so it waits [whats_live: nfl-tgt-share-no-floor], switched off (decision 0.3; Ryan,
+# Dec 9, 2026). True divides the active players' target shares by their actual total instead of max(total, 0.85),
+# so a missing receiver's targets are all passed on. The shadow columns log it on for NFL games from Dec 10, 2026.
+# Project doc claude/vacated-usage-test-results-2026-12-02.md.
+TGT_SHARE_NO_FLOOR = False
 WIN_ADJ_WEIGHTS = {   # season: [a, b (market), c (board)]
     2014: [-0.0273, 0.2508, 0.8197], 2015: [-0.0556, -0.3031, 1.3857], 2016: [-0.0636, -0.1696, 1.1831],
     2017: [-0.0558, -0.1433, 1.1673], 2018: [-0.0532, 0.0679, 0.9727], 2019: [-0.0389, -0.0204, 1.0477],

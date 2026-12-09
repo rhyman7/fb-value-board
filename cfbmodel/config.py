@@ -62,6 +62,13 @@ BLEND_LOOKBACK = 8
 STACK_MARGIN = False
 STACK_ALPHA = 500.0
 STACK_HALF_LIFE = 4.0
+
+# Carry projections that follow last game's carry share (Dec 2, 2026; experiments/cfb_carry_recency_test.py,
+# version B): a 13-of-15 trade-off, so it waits [whats_live: cfb-carry-swing], switched off (decision 0.3; Ryan,
+# Dec 9, 2026). True adds one column to the carries and rushing-yards calibration: raw projection x s, s = (last
+# appearance's carry share this season - decayed carry share) / max(decayed share, 0.05), clipped to +-1.
+# Project doc claude/cfb-carry-recency-test-results-2026-12-02.md.
+CARRY_SWING = False
 EARLY_DAYS = 4
 
 KELLY_FRACTION = 0.25

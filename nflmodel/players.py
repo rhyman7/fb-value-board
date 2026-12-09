@@ -485,7 +485,8 @@ def raw_projection(p: pd.DataFrame, att_model: Lin, car_model: Lin) -> pd.DataFr
         raw = p[f"{c}_raw"].where(act, 0.0)
         tot = raw.groupby([p["game_id"], p["team"]]).transform("sum")
         # vacated usage goes to those available, but not all of it (some goes to players with no history)
-        p[c] = np.where(tot > 0, raw / tot.clip(lower=0.85), 0.0)
+        floor = 0.0 if (c == "tgt_share" and C.TGT_SHARE_NO_FLOOR) else 0.85   # waiting: nfl-tgt-share-no-floor
+        p[c] = np.where(tot > 0, raw / tot.where(tot > 0, 1.0).clip(lower=floor), 0.0)
     # One starting quarterback takes the passes: last game's starter if he is active, unless
     # another active quarterback is clearly the regular (80%+ of the team's recent passes), as when
     # a starter returns from injury; with neither, the active quarterback with the most recent pass
