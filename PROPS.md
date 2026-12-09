@@ -1264,3 +1264,25 @@ Plan: Project doc `claude/plan-nfl-posted-player-offset-2026-12-04.md`; results
   (rule there). The shadow columns log it switched on. Holdout offsets (B2 applies half): WR +2.53 yds / +0.19 rec;
   RB receiving +1.76 / +0.19; RB rushing +3.26 yds / +0.75 carries; TE +4.27 / +0.37.
 - Nothing kept and nothing applied.
+
+## Re-reading the model's floor-rung chance (frozen Nov 18, scored Dec 9, 2026): passes, provisional, not applied
+
+- Rule written before any run: Project doc `claude/plan-rung-recalibration-test-2026-11-18.md`. Script
+  `experiments/rung_recalibration_test.py`; map frozen Nov 18 in `experiments/frozen/rung_recalibration_map.json`
+  (version C: per stat, a logistic of the model's chance, the rung's share of the main line and position; fitted on
+  2025 plus 2026 weeks 8-10). Scored once week 13 was fully graded; run twice, identical output
+  (`experiments/out/rung_recalibration_test.json`). Results: `claude/rung-recalibration-results-2026-12-09.md`.
+- **Holdout 2026 weeks 11-13, 1,937 floor rungs (books' reading 65-95%), 43 games. Re-read minus raw, positive =
+  better:** Brier +0.00512 ± 0.00313 (0.1717 → 0.1666), log loss +0.0508 ± 0.0294. Tuning (2025 cross-fitted): Brier
+  +0.00388 ± 0.00102, log loss +0.0082 ± 0.0026. **Better on all four, holdout Brier gain 1.6 SE: passes.**
+- The gain is calibration (Murphy calibration miss 0.0129 → 0.0071; sorting 0.0062 → 0.0060). Raw said 73.8%, the
+  re-read 78.9%, the rungs cleared 79.1%. By stat (reported): rushing +0.0124 ± 0.0066, passing +0.0078 ± 0.0041,
+  receiving +0.0008 ± 0.0037.
+- **The books still read these rungs better** (Brier 0.1594; re-read minus books +0.0071 ± 0.0041), and rungs the
+  re-read puts 5+ points above the books lost 7.5% ± 3.6% (361 bets). It is a truer model chance, not an edge.
+- Weeks 11-12 were scored early by mistake on Dec 2 (`claude/rung-recalibration-early-read-2026-12-02.md`); nothing
+  was changed after it. Week 13 alone, never seen: +0.0060 ± 0.0063 (566 rungs).
+- 14 rungs (two quarterbacks, weeks 11 and 13) had a logged projection and chance of zero and the player played.
+  Without them the result is the same (Brier +0.0047 ± 0.0031).
+- **Not applied.** Provisional: recheck on 2026 weeks 14-18 with the same frozen map and rule. Where it would go
+  (the model's rung chance behind the Parlays nudge and the Props section) is Ryan's decision.
