@@ -5,11 +5,20 @@
                                    books' prices, our chances, the vig-free market chance,
                                    the edge, the closing line and the result
   docs/props/index.json            the weeks on file with a summary each, and the season
+  docs/props/pricing/<season>_w<WW>.json   the same week at the pricing snapshot only (the
+                                   record's view), for the machine readers: the Recommended
+                                   list's prop unders, the shadow columns and the dashboards'
+                                   main lines (recommended.py, scripts/shadow_columns.py,
+                                   dashfeed.py)
 
 Rebuilt from data/props/ on every props run (run_props.py), so it always matches the log.
 The page fetches these files when the Props section is opened (they are too big to inline).
-What a week shows for a prop is its pricing snapshot (where bets are decided); before a
-game has one, its latest opening snapshot, marked as early.
+What a week shows (Dec 9, 2026, Ryan's call): each game's latest daily price run, its
+`flag` (pricing) snapshot or a later `refresh`, so lines and prices are the newest the
+books had; a flagged bet whose line is gone by then keeps its pricing row. Before a game has
+a pricing snapshot, its latest opening snapshot, marked as early. The week's summary (record,
+Brier against the books, line moves), the wind-under tag and grading stay on the pricing
+snapshot, where bets are decided (records(view="pricing")).
 """
 from __future__ import annotations
 
@@ -61,20 +70,68 @@ def _books(s) -> dict:
         return {}
 
 
-def records(log: pd.DataFrame, res: pd.DataFrame) -> pd.DataFrame:
-    """One row per prop (both sides together) at its pricing snapshot, or latest open one."""
+def _is_flagged(s: pd.Series) -> pd.Series:
+    return s.astype(str).str.lower().isin(["true", "1", "1.0"])
+
+
+def _base_pricing(log: pd.DataFrame) -> pd.DataFrame:
+    """Per prop: the pricing snapshot if there is one, else the latest opening snapshot."""
+    rank = {"flag": 2, "open": 1}
+    base = log[log["snapshot"].isin(rank)].copy()
+    base["rk"] = base["snapshot"].map(rank)
+    base = base.sort_values(["rk", "time"]).groupby(KEY + ["side"], as_index=False).tail(1)
+    best = base.groupby(KEY)["rk"].transform("max")
+    return base[base["rk"] == best]
+
+
+def _base_latest(log: pd.DataFrame) -> pd.DataFrame:
+    """Per game: its latest daily price run (the `flag` snapshot or a later `refresh`), whole, so
+    the lines are the ones the books had then; plus both sides of any flagged bet whose line is
+    gone by that run. A game with no pricing snapshot yet: its latest opening snapshot, per prop."""
+    pr = log[log["snapshot"].isin(["flag", "refresh"])]
+    cur = pr[pr["time"] == pr.groupby("game_id")["time"].transform("max")]
+    have = pd.MultiIndex.from_frame(cur[KEY])
+    fl = pr[(pr["snapshot"] == "flag") & _is_flagged(pr["flagged"])]
+    bet_keys = pd.MultiIndex.from_frame(fl[KEY]).difference(have) if len(fl) else have[:0]
+    kept = pr[(pr["snapshot"] == "flag") & pd.MultiIndex.from_frame(pr[KEY]).isin(bet_keys)] if len(bet_keys) else pr.iloc[0:0]
+    op = log[(log["snapshot"] == "open") & ~log["game_id"].isin(set(pr["game_id"]))]
+    op = op.sort_values("time").groupby(KEY + ["side"], as_index=False).tail(1)
+    return pd.concat([cur, kept, op], ignore_index=True)
+
+
+def _results_by_line(out: pd.DataFrame, log: pd.DataFrame, res: pd.DataFrame) -> pd.DataFrame:
+    """Rows shown at a line the pricing snapshot didn't grade (a refresh line): the result from the
+    player's graded stat for that game, as grading would settle it (void if he didn't play)."""
+    if not len(res) or not len(out):
+        return out
+    g = log[log["snapshot"] == "flag"][["row_id", "game_id", "player_id", "stat"]].merge(res[["row_id", "result", "actual"]], on="row_id")
+    if g.empty:
+        return out
+    void = set(zip(*[g.loc[g["result"] == "void", c] for c in ("game_id", "player_id")]))
+    act = g[g["actual"].notna()].groupby(["game_id", "player_id", "stat"])["actual"].first()
+    need = out["result"].isna() | (out["result"] == "") if "result" in out else pd.Series(True, index=out.index)
+    for i in out.index[need.to_numpy()]:
+        k = (out.at[i, "game_id"], out.at[i, "player_id"])
+        if (k + (out.at[i, "stat"],)) in act.index:
+            y = float(act.loc[k + (out.at[i, "stat"],)])
+            L = float(out.at[i, "line"])
+            out.at[i, "actual"] = y
+            out.at[i, "result"] = "push" if y == L else ("win" if y > L else "loss")
+        elif k in void:
+            out.at[i, "result"] = "void"
+    return out
+
+
+def records(log: pd.DataFrame, res: pd.DataFrame, view: str = "pricing") -> pd.DataFrame:
+    """One row per prop (both sides together). view="pricing": at its pricing snapshot, or latest
+    open one (the record's view). view="latest": each game's latest daily price run (_base_latest),
+    what the page shows; bet marks and stakes still come from the pricing snapshot."""
     if log.empty:
         return pd.DataFrame()
     log = log.copy()
     log["line"] = log["line"].astype(float)
     log["week"] = log["game_id"].map(_week)
-    rank = {"flag": 2, "open": 1}
-    base = log[log["snapshot"].isin(rank)].copy()
-    base["rk"] = base["snapshot"].map(rank)
-    # the pricing snapshot if there is one, else the latest opening snapshot
-    base = base.sort_values(["rk", "time"]).groupby(KEY + ["side"], as_index=False).tail(1)
-    best = base.groupby(KEY)["rk"].transform("max")
-    base = base[base["rk"] == best]
+    base = _base_latest(log) if view == "latest" else _base_pricing(log)
     over = base[base["side"] == "over"].set_index(KEY)
     under = base[base["side"] == "under"].set_index(KEY)
     idx = over.index.union(under.index)
@@ -147,6 +204,16 @@ def records(log: pd.DataFrame, res: pd.DataFrame) -> pd.DataFrame:
         out.loc[out["result"].isin(["void"]), "actual"] = np.nan
     else:
         out["actual"], out["result"] = np.nan, None
+    if view == "latest":
+        # bet marks and stakes are decided at the pricing snapshot: carry them to the same prop
+        fl = log[log["snapshot"] == "flag"]
+        for side in ("over", "under"):
+            f = fl[fl["side"] == side].sort_values("time").groupby(KEY).tail(1).set_index(KEY)
+            j = pd.MultiIndex.from_frame(out[KEY])
+            out[f"flag_{side}"] = _is_flagged(f["flagged"]).reindex(j).fillna(False).astype(bool).to_numpy()
+            out[f"stake_{side}"] = f["stake"].reindex(j).to_numpy()
+        out["result"] = out["result"].astype(object)
+        out = _results_by_line(out, log, res)
     return out
 
 
@@ -265,27 +332,39 @@ def _rec(r) -> dict:
     }
 
 
+def _rows(x: pd.DataFrame) -> list[dict]:
+    return [_rec(r) for r in x.sort_values(["game_id", "player", "stat", "market", "line"]).to_dict("records")]
+
+
 def build(out_dir=OUT) -> dict:
     log, res = PLOG.read_log(), PLOG.read_results()
     out_dir.mkdir(parents=True, exist_ok=True)
-    rec = records(log, res)
+    (out_dir / "pricing").mkdir(exist_ok=True)
+    rec = records(log, res)                       # the pricing view: summaries, wind tag, machine readers
+    shown = records(log, res, view="latest")      # what the page shows (Dec 9, 2026)
     wind = {}
     try:   # the tracked wind-under tag; a failure never stops the props board
         wlog = windtag.update(rec)
         wt = windtag.tags(wlog)
-        if len(rec):
-            rec["wu"] = [wt.get((g, str(p), s)) for g, p, s in zip(rec["game_id"], rec["player_id"], rec["stat"])]
+        for x in (rec, shown):
+            if len(x):
+                x["wu"] = [wt.get((g, str(p), s)) for g, p, s in zip(x["game_id"], x["player_id"], x["stat"])]
         wind = windtag.record(windtag.grade(wlog, log, res))
     except Exception as exc:   # noqa: BLE001
         print(f"  wind tag skipped: {exc}")
     weeks = []
     if len(rec):
+        sh = dict(iter(shown.groupby(["season", "week"]))) if len(shown) else {}
         for (season, week), x in rec.groupby(["season", "week"]):
             f = f"{int(season)}_w{int(week):02d}.json"
-            body = {"season": int(season), "week": int(week), "summary": summary(x),
-                    "props": [_rec(r) for r in x.sort_values(["game_id", "player", "stat", "market", "line"]).to_dict("records")]}
+            summ = summary(x)
+            _dump(out_dir / "pricing" / f, {"season": int(season), "week": int(week), "view": "pricing", "props": _rows(x)})
+            y = sh.get((season, week), x)
+            pt = y.loc[y["snapshot"].isin(["flag", "refresh"]), "time"]
+            body = {"season": int(season), "week": int(week), "view": "latest",
+                    "priced_at": str(pt.max()) if len(pt) else None, "summary": summ, "props": _rows(y)}
             _dump(out_dir / f, body)
-            weeks.append({"file": f, "season": int(season), "week": int(week), **{k: v for k, v in body["summary"].items() if not k.startswith("calibration")}})
+            weeks.append({"file": f, "season": int(season), "week": int(week), **{k: v for k, v in summ.items() if not k.startswith("calibration")}})
     ix = {"updated": PLOG._now(), "flags_on": _flags_on(), "weeks": weeks, "wind_tag": wind,
           "season": summary(rec) if len(rec) else {"props": 0}}
     _dump(out_dir / "index.json", ix)

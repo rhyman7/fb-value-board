@@ -148,7 +148,9 @@ def extract(league: str, now: float | None = None) -> dict[str, float]:
     weeks = payload.get("slate", {}).get("weeks", [])
     season = payload.get("meta", {}).get("season")
     for w in weeks:
-        f = docs / props_dir / f"{season}_w{int(w):02d}.json"
+        f = docs / props_dir / "pricing" / f"{season}_w{int(w):02d}.json"   # the pricing view (Dec 9, 2026)
+        if not f.is_file():
+            f = docs / props_dir / f"{season}_w{int(w):02d}.json"
         if f.is_file():
             lines += [r for r in json.loads(f.read_text()).get("props", []) if r.get("g") in upcoming]
     if model is not None and lines:

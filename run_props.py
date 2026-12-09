@@ -234,8 +234,9 @@ def cmd_flag(client, log_it=True, now=None):
         shows the latest one, marked early);
       the first run with kickoff PROPS_OPEN_DAYS away or less: the one 'flag' snapshot, where bets
         are decided, graded and shown;
-      every later day before kickoff: a 'refresh' snapshot, logged only. It is never flagged,
-        graded or shown, so the record and the Props section stay on the pricing snapshot."""
+      every later day before kickoff: a 'refresh' snapshot. It is never flagged or graded, so the
+        record stays on the pricing snapshot; the Props section's rows show the latest one (Dec 9,
+        2026, propboard.records(view="latest"))."""
     players, games, season, week, model = _setup()
     if model is None:
         return
