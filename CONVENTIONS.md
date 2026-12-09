@@ -535,7 +535,16 @@ boards in detail; this file is the rules.
   that league's board within 7 days either way): 24 hours for the NFL tags and the availability
   reports (those only Wednesday 00:00 to Sunday 06:00 ET), 26 for the once-a-day college tags; then
   once more for each further day. `INJURY_FILES` holds the rules; the status page repeats them in
-  JavaScript, so change both together. Same email route as the prop-coverage alerts. **The Watchdog
+  JavaScript, so change both together. Same email route as the prop-coverage alerts.
+  **Dashboards and results (Dec 7, 2026; the CFB dashboard went Dec 3-6 without a data refresh and
+  college week 14 was still ungraded on Dec 7):** the Watchdog also raises an alert when a dashboard's
+  `data/data.json` (written by its Claude daily update task) is over 54 hours old in a game week
+  (`DASHBOARD_FILES`, the status page's red line), and when a game on a value board kicked off more
+  than 48 hours ago but the board is graded only through an earlier date (`meta.games_through`;
+  `RESULTS_LIMIT_H`), each once more per further day. Alerts only: a Claude task can't be restarted
+  from an Action, and an ungraded week is usually the results source (nflverse, cfbfastR) not having
+  published yet. The feed (`docs/feed/<league>.json`) now carries `games_through` and each game's
+  kickoff (`ko`), which the status page's "Results graded" rows read. **The Watchdog
   keeps itself going:** each run ends by waiting until the next check is due and starting the
   next run, since a schedule can't fix a schedule that doesn't fire; a two-hourly cron only
   revives the chain. To stop it, set the repository variable `WATCHDOG_CHAIN` to `off`. If the
