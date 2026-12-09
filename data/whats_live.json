@@ -127,7 +127,7 @@
       "league": "College",
       "area": "Parlays",
       "since": "2026-11-13",
-      "flip": {"boards": ["cfb"], "edits": [{"file": "nflmodel/parlays.py", "find": "CFB_NUDGE_STATS = (\"pass_yds\", \"pass_td\", \"rush_yds\", \"rec_yds\")", "to": "CFB_NUDGE_STATS = ()"}]},
+      "flip": {"boards": ["cfb"], "edits": [{"file": "nflmodel/parlays.py", "find": "CFB_NUDGE_STATS = (\"pass_yds\", \"pass_td\", \"rush_yds\", \"rec_yds\")", "to": "CFB_NUDGE_STATS = ()"}], "quiet": "it acts only on college Parlays legs with two-sided DraftKings/FanDuel main lines for games not yet kicked off; weeks with no college prop lines logged (after the conference championships until bowl props post; none after Dec 5, 2026) leave it nothing to move."},
       "title": "Model nudge on Parlays main-line legs",
       "basis": "Ryan's call on a 19-of-20 trade-off",
       "what": "Two-sided college main lines on the Parlays page are priced part of the way from the books' number to the model's, up to a cap. Value is still scored on the books' number.",
