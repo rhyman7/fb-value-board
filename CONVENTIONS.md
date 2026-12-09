@@ -1665,7 +1665,17 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   its count when adding one). Each page reads `props/` next to it, one file per week plus
   `index.json` and `outlook.json`:
   - NFL: `docs/props/`, written by `nflmodel/propboard.py` on every props run from the
-    append-only prop log.
+    append-only prop log. **Two views (Dec 9, 2026, Ryan's call):** the week files the page reads
+    (`docs/props/<season>_w<WW>.json`, `"view": "latest"`) show each game's latest daily price run
+    (its `flag` snapshot or a later `refresh`, whole, so the lines are the newest the books had; a
+    flagged bet whose line is gone keeps its pricing row; a refresh line is settled from the
+    player's graded stat). Their `summary`, `index.json`, the wind-under tag and grading stay on the
+    pricing snapshot. `docs/props/pricing/<season>_w<WW>.json` holds the same weeks at the pricing
+    snapshot only (`propboard.records(view="pricing")`, identical to the week files before Dec 9):
+    the machine readers use it, so they stay where bets are decided. These are the Recommended
+    list's prop unders (`recommended.PROPS`), the shadow columns (`scripts/shadow_columns.py`, incl.
+    the E5 posted-player input) and the dashboards' main lines (`dashfeed._lines`). Point any new
+    reader that grades, records or tests something at `pricing/`, not at the page's files.
   - College: `docs/cfb/props/`, written by `nflmodel/cfbpropboard.py` in **Update college board**
     (after the build; a failure never stops it). It spends no Odds API credits: it reads the
     files the **College props** Action pulls (`data/props/history_cfb_live/`). The first time a

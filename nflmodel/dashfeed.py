@@ -67,7 +67,9 @@ def _lines(week: int | None, season: int | None) -> dict:
     """Main-line NFL props for the week: {(team, norm name, stat): {L, fo}} (fo = books' no-vig over chance)."""
     if week is None:
         return {}
-    f = DOCS / "props" / f"{season}_w{int(week):02d}.json"
+    f = DOCS / "props" / "pricing" / f"{season}_w{int(week):02d}.json"   # the pricing view (Dec 9, 2026)
+    if not f.exists():
+        f = DOCS / "props" / f"{season}_w{int(week):02d}.json"
     if not f.exists():
         return {}
     out = {}

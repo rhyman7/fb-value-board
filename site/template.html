@@ -3593,8 +3593,9 @@ const historyView = (function () {
 
 
 /* ---------------- player props (both boards; college from Nov 7, 2026) ----------------
-   Every prop the books posted (main lines and ladder rungs), as priced at the pricing
-   snapshot, with the closing line and the result. One file per week in props/, built
+   Every prop the books posted (main lines and ladder rungs), at each game's latest daily
+   price run (NFL from Dec 9, 2026: d.view "latest"; the week's summary stays on the pricing
+   snapshot), with the closing line and the result. One file per week in props/, built
    from the prop log by run_props.py; fetched when the section opens. */
 const propsView = (function () {
   let loaded = false, index = null, cur = null;
@@ -3626,6 +3627,9 @@ const propsView = (function () {
   const opp = p => { const [, , a, h] = p.g.split("_"); return p.t === h ? "vs " + a : "at " + h; };
   const bookTxt = (p, b) => { const x = (p.bk || {})[b]; if (!x) return "–"; return (x[0] != null ? odds(x[0]) : "–") + " / " + (x[1] != null ? odds(x[1]) : "–"); };
   const pts = g => (Math.abs(g) * 100).toFixed(0) + " pts";
+  // when the newest daily price run was taken (d.priced_at, UTC), for the table's note
+  const latestAt = d => { const t = d.priced_at ? new Date(d.priced_at.replace(" ", "T") + "Z") : null;
+    return t && !isNaN(t) ? " (newest " + t.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET)" : ""; };
   /* player outlook (props/outlook.json): P(at least k x step) for this week's board players */
   let OUTLOOK = null;
   const look = p => OUTLOOK && OUTLOOK.players && OUTLOOK.players[p.g + "|" + p.id + "|" + p.s] || null;
@@ -3846,7 +3850,7 @@ const propsView = (function () {
     $("#props-table").replaceChildren(thead, tbody);
     $("#props-table").classList.add("m-cards"); foldTable($("#props-table"), 20, "props");
     $("#props-foot").textContent = rows.length
-      ? `${rows.length} props${rows.length > 500 ? " (first 500 shown)" : ""}.${deadN ? " " + deadN + " line" + (deadN === 1 ? "" : "s") + " on players ruled out (or passing lines with no starter) hidden." : ""} Range: where about 80% of his outcomes land, from the model; open a row for his whole outlook (the chance of reaching any number) and the ladder. Ours, over: our chance the over hits. Books': their chance with the vig taken out, shaded toward the under on receptions, receiving yards and running-back rushing (−2.7 points) and toward the over on passing yards (+1.2), by how 2023-2025 lines settled (hover a shaded cell for the plain number; rows priced before Nov 10, 2026 are unshaded). Lean: the side our chance favours and by how many percentage points (a lean is not a bet). DK and FD: DraftKings' and FanDuel's over and under prices, with the book's own line when it differs from the row's. Close: the closing line and how far it moved. Result: what happened; green when it went the way we leaned. "Early" means the game has only its opening prices so far. Quarterback lines assume he starts; a prop is void if the player does not play.`
+      ? `${rows.length} props${rows.length > 500 ? " (first 500 shown)" : ""}.${deadN ? " " + deadN + " line" + (deadN === 1 ? "" : "s") + " on players ruled out (or passing lines with no starter) hidden." : ""} Range: where about 80% of his outcomes land, from the model; open a row for his whole outlook (the chance of reaching any number) and the ladder. Ours, over: our chance the over hits. Books': their chance with the vig taken out, shaded toward the under on receptions, receiving yards and running-back rushing (−2.7 points) and toward the over on passing yards (+1.2), by how 2023-2025 lines settled (hover a shaded cell for the plain number; rows priced before Nov 10, 2026 are unshaded). Lean: the side our chance favours and by how many percentage points (a lean is not a bet). DK and FD: DraftKings' and FanDuel's over and under prices, with the book's own line when it differs from the row's. Close: the closing line and how far it moved. Result: what happened; green when it went the way we leaned. "Early" means the game has only its opening prices so far.${d.view === "latest" ? " Lines and prices are each game's latest daily pricing" + latestAt(d) + "; the record and the numbers above stay on the pricing run, where bets are decided." : ""} Quarterback lines assume he starts; a prop is void if the player does not play.`
       : "No props match.";
   }
 

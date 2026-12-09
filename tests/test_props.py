@@ -786,3 +786,59 @@ def test_events_failure_and_unmatched_prices_alert(tmp_path, monkeypatch):
     assert R._take(None, ev, "close", True, "close", [], None, [], None, 0.05, 2026, 13, False, wait=0) == 0
     assert len(calls) == 1                                   # no retry: the same answer would come back
     assert "none matched the board's players" in R.ALERTS[-1]["problem"]
+
+
+def _lrow(snap, time, line, side, flagged=0, price=-110, game="2026_14_DAL_PHI", pid="p1", stat="rec_yds"):
+    return {"row_id": f"{snap}|{time}|{line}|{side}|{pid}", "time": time, "snapshot": snap, "season": 2026, "week": 14,
+            "game_id": game, "event_id": "e", "commence": "2026-12-14 18:00:00", "player_id": pid, "player": "A",
+            "team": "PHI", "pos": "WR", "market": "player_reception_yds", "stat": stat, "line": line, "side": side,
+            "proj": 60.0, "books": "{}", "n_books": 2, "one_sided": 0, "hold": 0.04, "our_p": 0.5, "our_push": 0.0,
+            "fair": 0.5, "edge": 0.0, "ev": 0.0, "price": price, "book": "draftkings", "flagged": flagged,
+            "stake": 0.01 if flagged else 0.0, "why_not": ""}
+
+
+def test_props_section_shows_latest_daily_run_and_keeps_record_on_pricing(tmp_path, monkeypatch):
+    """Dec 9, 2026: the page rows are each game's latest flag/refresh run; a flagged bet whose line
+    moved keeps its pricing row; the pricing view (summary, machine readers) is unchanged."""
+    for name in ("LOG_NEW", "LOG_TAGS"):
+        monkeypatch.setattr(PLOG, name, tmp_path / Path(getattr(PLOG, name)).name)
+    from nflmodel import propboard
+    rows = [_lrow("open", "2026-12-08 13:00:00", 55.5, s) for s in ("over", "under")]
+    rows += [_lrow("flag", "2026-12-10 13:00:00", 60.5, "over", flagged=1), _lrow("flag", "2026-12-10 13:00:00", 60.5, "under")]
+    rows += [_lrow("flag", "2026-12-10 13:00:00", 30.5, s, pid="p2") for s in ("over", "under")]
+    rows += [_lrow("refresh", "2026-12-11 13:00:00", 62.5, s, price=-120) for s in ("over", "under")]
+    rows += [_lrow("refresh", "2026-12-11 13:00:00", 30.5, s, price=-125, pid="p2") for s in ("over", "under")]
+    # another game with opens only stays early
+    rows += [_lrow("open", "2026-12-11 13:00:00", 40.5, s, game="2026_14_NYG_WAS", pid="p3") for s in ("over", "under")]
+    log = pd.DataFrame(rows)
+    res = pd.DataFrame({"row_id": [rows[2]["row_id"], rows[3]["row_id"]], "result": ["win", "loss"], "actual": [64.0, 64.0]})
+
+    pr = propboard.records(log, res)
+    # the pricing view as before: per prop, its pricing snapshot, else its latest opening one
+    assert sorted(zip(pr["player_id"], pr["line"], pr["snapshot"])) == [("p1", 55.5, "open"), ("p1", 60.5, "flag"), ("p2", 30.5, "flag"), ("p3", 40.5, "open")]
+
+    sh = propboard.records(log, res, view="latest").set_index(["player_id", "line"])
+    assert sorted(sh.index) == [("p1", 60.5), ("p1", 62.5), ("p2", 30.5), ("p3", 40.5)]
+    assert sh.loc[("p1", 62.5), "snapshot"] == "refresh" and sh.loc[("p1", 62.5), "price_over"] == -120
+    assert sh.loc[("p1", 60.5), "snapshot"] == "flag" and bool(sh.loc[("p1", 60.5), "flag_over"])   # the bet stays
+    assert sh.loc[("p2", 30.5), "snapshot"] == "refresh" and sh.loc[("p2", 30.5), "price_over"] == -125
+    assert sh.loc[("p3", 40.5), "snapshot"] == "open"
+    # the refresh line is settled from the player's graded stat: 64 over 62.5
+    assert sh.loc[("p1", 62.5), "result"] == "win" and sh.loc[("p1", 62.5), "actual"] == 64.0
+    assert sh.loc[("p1", 60.5), "result"] == "win"
+
+
+def test_props_build_writes_latest_rows_and_pricing_copy(tmp_path, monkeypatch):
+    for name in ("LOG", "LOG_NEW", "LOG_TAGS", "RESULTS"):
+        monkeypatch.setattr(PLOG, name, tmp_path / Path(getattr(PLOG, name)).name)
+    from nflmodel import propboard, windtag
+    monkeypatch.setattr(windtag, "update", lambda rec, now=None: pd.DataFrame())
+    rows = [_lrow("flag", "2026-12-10 13:00:00", 60.5, s) for s in ("over", "under")]
+    rows += [_lrow("refresh", "2026-12-11 13:29:00", 62.5, s) for s in ("over", "under")]
+    pd.DataFrame(rows).to_csv(PLOG.LOG, index=False)
+    propboard.build(tmp_path / "props")
+    body = json.loads((tmp_path / "props" / "2026_w14.json").read_text())
+    pricing = json.loads((tmp_path / "props" / "pricing" / "2026_w14.json").read_text())
+    assert body["view"] == "latest" and body["priced_at"] == "2026-12-11 13:29:00"
+    assert [p["L"] for p in body["props"]] == [62.5] and [p["L"] for p in pricing["props"]] == [60.5]
+    assert pricing["props"][0]["snap"] == "flag"

@@ -580,6 +580,19 @@ the books' by band, and a week-by-week table. Past weeks stay selectable. The fi
 `docs/props/`, rebuilt by `nflmodel/propboard.py` on every props run, and fetched when the
 section opens (so it works on the published site, not from a copy opened from disk).
 
+**Latest daily prices (Dec 9, 2026, Ryan's call).** The rows show each game's latest daily price
+run: its `flag` (pricing) snapshot, or the newest `refresh` after it, taken whole, so the lines and
+prices are the newest the books had (in week 13 about 27% of main lines and 15% of ladder rungs had
+moved between pricing and the last refresh). A flagged bet whose line is gone by then keeps its
+pricing row, so a bet never drops off. A refresh line is settled from the player's graded stat for
+that game, as grading would settle it. Bet marks and stakes come from the pricing snapshot. The
+section's summary numbers (record, Brier against the books, line moves, calibration), the
+wind-under tag, grading, the Recommended list and the shadow columns all stay on the pricing
+snapshot, where bets are decided. The page's note says so, with the newest run's time. The
+pricing view is also written to `docs/props/pricing/` for those readers (CONVENTIONS.md "Props").
+A game with no pricing snapshot yet still shows its latest opening prices, marked early. A side
+effect is that a priced game no longer lists opening-only lines it had dropped by pricing.
+
 **Player outlook (Oct 30, 2026).** A line asks one question; the model holds the whole
 distribution behind the projection. `nflmodel/propoutlook.py` writes
 `docs/props/outlook.json`: for every player and stat on the board, the median, the range
@@ -606,7 +619,8 @@ daily run after the merge (Dec 4, started 21:14 UTC, 8.5 hours after its 12:47 s
 `flag` snapshots, as it should; the first `refresh` rows come on Dec 5's daily run (a dry run of
 `cmd_flag` on the log as of Dec 4 picks a `refresh` for all 12 games still to play on Dec 5 and Dec 6;
 fix C2). Refresh rows are logged with no flag and no stake, and
-are never graded or shown on the Props section, so the record stays on the pricing snapshot. Readers
+are never graded, so the record stays on the pricing snapshot; since Dec 9, 2026 the Props section's
+rows show the latest of them ("On the board", "Latest daily prices"). Other readers
 that take the latest pull (the dashboards' ladders, `dashfeed.py`; the wind-under tag's fallback when a
 game has no close, `windtag.py`) pick them up. About 13 credits per game per day.
 

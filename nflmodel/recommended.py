@@ -73,7 +73,7 @@ from . import config as C, ledger as L, sheet as SH
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "data" / "recommended"
 OUT = ROOT / "docs" / "recommended"
-PROPS = ROOT / "docs" / "props"
+PROPS = ROOT / "docs" / "props" / "pricing"   # the pricing-snapshot view (propboard.build; Dec 9, 2026)
 
 UNIT = 10.0                       # dollars a pick, for the rolling total
 MY_BOOKS = L.MY_BOOKS          # game-line tracks: DraftKings, FanDuel and, from KALSHI_FROM, Kalshi
@@ -363,6 +363,8 @@ STAT_LABEL = {"receptions": "receptions", "rec_yds": "receiving yards", "rush_yd
 
 
 def _prop_weeks(props_dir: Path, season: int) -> dict:
+    if props_dir.name == "pricing" and not props_dir.is_dir():   # before the first build with the pricing view
+        props_dir = props_dir.parent
     out = {}
     for f in sorted(props_dir.glob(f"{season}_w*.json")):
         try:
