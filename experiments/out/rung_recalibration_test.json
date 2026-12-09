@@ -1,0 +1,213 @@
+{
+ "frozen": {
+  "written": "2026-11-18T16:31-05:00",
+  "chosen": "C",
+  "last_2026_week_in_fit": 10
+ },
+ "holdout_weeks": [
+  11,
+  12,
+  13
+ ],
+ "holdout_rungs": 1937,
+ "holdout_games": 43,
+ "tuning": {
+  "brier": {
+   "raw": 0.16777,
+   "re_read": 0.16389,
+   "gain": 0.00388,
+   "se": 0.00102
+  },
+  "log_loss": {
+   "raw": 0.51441,
+   "re_read": 0.50622,
+   "gain": 0.00819,
+   "se": 0.00259
+  }
+ },
+ "holdout": {
+  "brier": {
+   "raw": 0.1717,
+   "re_read": 0.16658,
+   "gain": 0.00512,
+   "se": 0.00313
+  },
+  "log_loss": {
+   "raw": 0.57021,
+   "re_read": 0.51937,
+   "gain": 0.05083,
+   "se": 0.02943
+  }
+ },
+ "better_on": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "verdict": "kept (provisional)",
+ "reported": {
+  "books_brier_holdout": 0.15944,
+  "bands_raw": [
+   {
+    "says": "50%-55%",
+    "n": 53,
+    "said": 0.526,
+    "cleared": 0.717
+   },
+   {
+    "says": "55%-60%",
+    "n": 96,
+    "said": 0.577,
+    "cleared": 0.604
+   },
+   {
+    "says": "60%-65%",
+    "n": 158,
+    "said": 0.624,
+    "cleared": 0.728
+   },
+   {
+    "says": "65%-70%",
+    "n": 255,
+    "said": 0.68,
+    "cleared": 0.757
+   },
+   {
+    "says": "70%-75%",
+    "n": 292,
+    "said": 0.725,
+    "cleared": 0.757
+   },
+   {
+    "says": "75%-80%",
+    "n": 387,
+    "said": 0.774,
+    "cleared": 0.786
+   },
+   {
+    "says": "80%-85%",
+    "n": 313,
+    "said": 0.824,
+    "cleared": 0.869
+   },
+   {
+    "says": "85%-90%",
+    "n": 225,
+    "said": 0.873,
+    "cleared": 0.907
+   },
+   {
+    "says": "90%-95%",
+    "n": 88,
+    "said": 0.918,
+    "cleared": 0.864
+   }
+  ],
+  "bands_re_read": [
+   {
+    "says": "60%-65%",
+    "n": 68,
+    "said": 0.631,
+    "cleared": 0.632
+   },
+   {
+    "says": "65%-70%",
+    "n": 170,
+    "said": 0.677,
+    "cleared": 0.682
+   },
+   {
+    "says": "70%-75%",
+    "n": 294,
+    "said": 0.727,
+    "cleared": 0.721
+   },
+   {
+    "says": "75%-80%",
+    "n": 361,
+    "said": 0.776,
+    "cleared": 0.776
+   },
+   {
+    "says": "80%-85%",
+    "n": 481,
+    "said": 0.825,
+    "cleared": 0.798
+   },
+   {
+    "says": "85%-90%",
+    "n": 438,
+    "said": 0.874,
+    "cleared": 0.881
+   },
+   {
+    "says": "90%-95%",
+    "n": 94,
+    "said": 0.914,
+    "cleared": 0.915
+   }
+  ],
+  "by_stat": {
+   "pass_yds": {
+    "brier": {
+     "raw": 0.19316,
+     "re_read": 0.18539,
+     "gain": 0.00777,
+     "se": 0.00411
+    },
+    "log_loss": {
+     "raw": 0.78541,
+     "re_read": 0.58888,
+     "gain": 0.19653,
+     "se": 0.12361
+    }
+   },
+   "rec_yds": {
+    "brier": {
+     "raw": 0.15425,
+     "re_read": 0.15342,
+     "gain": 0.00083,
+     "se": 0.00371
+    },
+    "log_loss": {
+     "raw": 0.48122,
+     "re_read": 0.4796,
+     "gain": 0.00162,
+     "se": 0.00969
+    }
+   },
+   "rush_yds": {
+    "brier": {
+     "raw": 0.19159,
+     "re_read": 0.17914,
+     "gain": 0.01244,
+     "se": 0.00655
+    },
+    "log_loss": {
+     "raw": 0.5731,
+     "re_read": 0.54555,
+     "gain": 0.02755,
+     "se": 0.01607
+    }
+   }
+  },
+  "money_re_read_5plus_above_books": {
+   "bets": 361,
+   "games": 43,
+   "cleared": 0.7258,
+   "avg_decimal_price": 1.2748,
+   "return_per_dollar": -0.0754,
+   "se": 0.0356,
+   "price_clv": {
+    "n": 198,
+    "mean": 0.0022,
+    "se": 0.0033
+   },
+   "three_leg_parlay_from_average_leg": {
+    "no_boost": -0.2081,
+    "boost_25pct": -0.1057
+   }
+  }
+ }
+}
