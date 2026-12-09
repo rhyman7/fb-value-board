@@ -64,16 +64,18 @@ def _open(g: dict) -> dict | None:
 
 
 def _lines(week: int | None, season: int | None) -> dict:
-    """Main-line NFL props for the week: {(team, norm name, stat): {L, fo}} (fo = books' no-vig over chance)."""
+    """Main-line NFL props for the week: {(team, norm name, stat): {L, fo}} (fo = books' no-vig over chance).
+    From the Props section's page file: each game's latest daily price run (Dec 9, 2026, Ryan's call), the
+    same prices the section and the ladders (_ladders, latest pull) show. Where a player has more than one
+    main line on file (a flagged bet kept at a line that has since moved), the newest priced one wins."""
     if week is None:
         return {}
-    f = DOCS / "props" / "pricing" / f"{season}_w{int(week):02d}.json"   # the pricing view (Dec 9, 2026)
-    if not f.exists():
-        f = DOCS / "props" / f"{season}_w{int(week):02d}.json"
+    f = DOCS / "props" / f"{season}_w{int(week):02d}.json"
     if not f.exists():
         return {}
     out = {}
-    for r in json.loads(f.read_text()).get("props", []):
+    rows = json.loads(f.read_text()).get("props", [])
+    for r in sorted(rows, key=lambda r: str(r.get("at") or "")):   # stable: same time keeps file order
         if r.get("alt") or r.get("s") not in LINE_STATS or r.get("L") is None:
             continue
         out[(r["t"], norm(r["n"]), r["s"])] = {"L": r["L"], "fo": _r(r.get("fo"), 3)}

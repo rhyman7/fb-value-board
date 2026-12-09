@@ -111,3 +111,19 @@ def test_feed_is_for_the_week_the_board_is_on(tmp_path, monkeypatch):
             assert f["week"] == 8
             assert list(f["players"]) == ["KC|kenneth walker"]
             assert f["players"]["KC|kenneth walker"]["g"] == "g" and f["players"]["KC|kenneth walker"]["p"]["rush_yds"] == 116.8
+
+
+def test_main_lines_follow_the_latest_price_run(tmp_path, monkeypatch):
+    """Dec 9, 2026: the dashboards' main lines come from the Props section's page file (each game's
+    latest daily run); where a player has two main lines on file, the newest priced one wins."""
+    import json
+    monkeypatch.setattr(dashfeed, "DOCS", tmp_path)
+    (tmp_path / "props").mkdir()
+    rows = [{"t": "CIN", "n": "Ja'Marr Chase", "s": "rec_yds", "alt": False, "L": 85.5, "fo": 0.473, "at": "2026-12-11 13:29:00"},
+            {"t": "CIN", "n": "Ja'Marr Chase", "s": "rec_yds", "alt": False, "L": 90.5, "fo": 0.469, "at": "2026-12-10 13:29:00"},
+            {"t": "CIN", "n": "Ja'Marr Chase", "s": "rec_yds", "alt": True, "L": 99.5, "fo": 0.3, "at": "2026-12-11 13:29:00"}]
+    (tmp_path / "props" / "2026_w14.json").write_text(json.dumps({"props": rows}))
+    (tmp_path / "props" / "pricing").mkdir()
+    (tmp_path / "props" / "pricing" / "2026_w14.json").write_text(json.dumps({"props": rows[1:2]}))
+    got = dashfeed._lines(14, 2026)
+    assert list(got.values()) == [{"L": 85.5, "fo": 0.473}]

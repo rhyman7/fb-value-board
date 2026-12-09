@@ -588,7 +588,8 @@ pricing row, so a bet never drops off. A refresh line is settled from the player
 that game, as grading would settle it. Bet marks and stakes come from the pricing snapshot. The
 section's summary numbers (record, Brier against the books, line moves, calibration), the
 wind-under tag, grading, the Recommended list and the shadow columns all stay on the pricing
-snapshot, where bets are decided. The page's note says so, with the newest run's time. The
+snapshot, where bets are decided. The NFL dashboard's main prop lines (`dashfeed._lines`; college has none)
+follow the latest run too (Dec 9, 2026), matching their ladders. The page's note says so, with the newest run's time. The
 pricing view is also written to `docs/props/pricing/` for those readers (CONVENTIONS.md "Props").
 A game with no pricing snapshot yet still shows its latest opening prices, marked early. A side
 effect is that a priced game no longer lists opening-only lines it had dropped by pricing.
