@@ -11,6 +11,10 @@ number:
   <row id>   the board rebuilt with that row's `flip` applied: OFF for a live row, ON for a row with
              "status": "waiting" (the college stacked margin today)
   all_off    every live row's flip at once (waiting rows stay off)
+  noop@<k>   control, last in shard k: the baseline built again with nothing switched. Any number it
+             changes is drift (an input that moved between builds in the run), not a row's effect;
+             shadow_read.py flags those numbers in that shard's columns (Dec 7, 2026). The NFL
+             weather forecast, the drift found Dec 5, is now fetched once per run (SHADOW_NET).
   <row id>@<variant>  a row's `shadow.variants`: extra versions, for a piece fitted through 2026,
              the same piece fitted through 2025 on and off, so the recheck can score a version that
              never saw 2026 (only role-change-spread today; nothing else provisional saw 2026)
@@ -288,6 +292,11 @@ def run(board: str, shard: str | None, out: Path, log_dir: Path | None, only: st
         mine = cols[(i - 1) * k:i * k]
     else:
         i, n, mine = 1, 1, cols
+    if not only:
+        # Control (Dec 7, 2026): the baseline built again with nothing switched, last in the shard.
+        # It should differ from the baseline nowhere; whatever it changes is drift (an input that
+        # moved between builds), which shadow_read.py flags in the shard's other columns.
+        mine = mine + [{"col": f"noop@{i}", "flips": [], "copy": {}, "dir": "control"}]
     fresh = sorted({p for e in R.rows(data) for p in (e.get("flip") or {}).get("fresh", [])
                     if board in (e.get("flip") or {}).get("boards", [])})
     if R._git("status", "--porcelain").strip():
@@ -296,6 +305,7 @@ def run(board: str, shard: str | None, out: Path, log_dir: Path | None, only: st
     built = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     now = built.timestamp()
     t0 = time.time()
+    (NET / "nfl_weather.json").unlink(missing_ok=True)   # the baseline fetches this run's forecast; columns reuse it
 
     published, err = _extract_sub(board, now)          # the board as committed (published)
     if err:

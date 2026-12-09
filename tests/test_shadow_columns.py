@@ -108,3 +108,26 @@ def test_reader_snapshots(tmp_path):
     assert list(fri["live"]) == [1.0]                                       # Friday Dec 4 build
     sat = SR.load(log, "nfl", "a", kind="game", qty="proj_margin", snap="hours:24")
     assert list(sat["live"]) == [2.0]
+
+
+def test_reader_flags_drift_from_the_shard_control(tmp_path):
+    """A number the shard's noop@<k> control changed in a build is drift, not the column's effect (Dec 7, 2026)."""
+    log = tmp_path / "log"
+    (log / "nfl").mkdir(parents=True)
+    ko = pd.Timestamp("2026-12-13T18:00:00Z")
+    b = "2026-12-11T13:31:00Z"
+    rows = [[b, "live", "game", g, "kickoff", ko.timestamp()] for g in ("G", "H")]
+    rows += [[b, "live", "game", "G", "proj_total", 44.0], [b, "live", "game", "H", "proj_total", 47.0],
+             [b, "a", "game", "G", "proj_total", 44.5], [b, "a", "game", "H", "proj_total", 47.6],
+             [b, "shard", "meta", "a", "shard", 2.0], [b, "live@2", "game", "H", "proj_total", 47.0],
+             [b, "noop@2", "game", "H", "proj_total", 47.6], [b, "noop@1", "game", "G", "proj_total", 44.5]]
+    pd.DataFrame(rows, columns=S.FIELDS).to_csv(log / "nfl" / "2026_w15.csv.gz", index=False, compression="gzip")
+    got = SR.load(log, "nfl", "a", kind="game", qty="proj_total").set_index("key")
+    assert not got.loc["G", "drift"]          # noop@1 is shard 1's control, not this column's shard
+    assert got.loc["H", "drift"]              # shard 2's control moved H the same way: drift
+
+
+def test_run_adds_a_control_column_per_shard():
+    import inspect
+    src = inspect.getsource(S.run)
+    assert 'f"noop@{i}"' in src and '"dir": "control"' in src

@@ -17,6 +17,7 @@ keeps a blank wind and the model treats it as a typical day.
 from __future__ import annotations
 
 import json
+import os
 import math
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -43,10 +44,28 @@ MAX_DAYS = 7
 
 
 def _fetch(lat: float, lon: float, day: str) -> dict | None:
-    """The day's hourly series: {"wind_speed_10m": [...24], "wind_gusts_10m": [...], "wind_direction_10m": [...]}."""
+    """The day's hourly series: {"wind_speed_10m": [...24], "wind_gusts_10m": [...], "wind_direction_10m": [...]}.
+
+    Inside a Shadow columns run (SHADOW_NET set; scripts/shadow_columns.py), the first build's
+    forecast is saved to SHADOW_NET/nfl_weather.json and every later build in that run reads it:
+    the forecast moves between builds minutes apart, which moved game totals and QB passing in
+    columns whose switch can't touch them (the Dec 5, 2026 drift finding). Board builds don't set
+    SHADOW_NET and always fetch."""
+    net = os.environ.get("SHADOW_NET")
+    cache, key = (Path(net) / "nfl_weather.json", f"{lat},{lon},{day}") if net else (None, None)
+    if cache is not None and cache.is_file():
+        saved = json.loads(cache.read_text())
+        if key in saved:
+            return saved[key]
     req = urllib.request.Request(URL.format(lat=lat, lon=lon, d=day), headers={"User-Agent": "nfl-model"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read())["hourly"]
+        hourly = json.loads(r.read())["hourly"]
+    if cache is not None:
+        saved = json.loads(cache.read_text()) if cache.is_file() else {}
+        saved[key] = hourly
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(saved))
+    return hourly
 
 
 def _num(v) -> float | None:
