@@ -1178,7 +1178,7 @@ boards in detail; this file is the rules.
     not model changes. Before Dec 4, 2026 this list was called `waiting`; the name now means the
     trade-off state only. `python scripts/whats_live.py`
   reads each setting's current value from the code and writes `docs/whats-live/index.html`
-  (`/fb-value-board/docs/whats-live/`, not linked from the boards, `noindex`). The page is
+  (`/fb-value-board/docs/whats-live/`, not linked from the boards, `noindex`). Its top note links to basketball's page (`/bb-value-board/docs/whats-live/`, Dec 9, 2026), which links back. The page is
   generated: never edit it by hand.
 - **In the +EDGE look (Nov 30, 2026; mockup approved by Ryan).** The script writes the page with
   `data-look="edge"`. On screen only: navy cards, league tags, each change's setting and rule as two
