@@ -1,9 +1,19 @@
 {
- "checked_utc": "2026-12-08T04:54:08Z",
- "games": 16,
- "compared": 2,
- "not_in_nfelo": 29,
- "disagree": [],
+ "checked_utc": "2026-12-09T01:45:36Z",
+ "games": 17,
+ "compared": 30,
+ "not_in_nfelo": 2,
+ "disagree": [
+  {
+   "game_id": "2026_14_CHI_MIA",
+   "team": "MIA",
+   "board": "Kyle McCord",
+   "nfelo": "Malik Willis",
+   "kickoff": "2026-12-13T18:00Z"
+  }
+ ],
  "changed": true,
- "key": []
+ "key": [
+  "2026_14_CHI_MIA|MIA|Kyle McCord|Malik Willis"
+ ]
 }
