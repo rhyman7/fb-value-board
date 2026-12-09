@@ -1674,8 +1674,10 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
     snapshot only (`propboard.records(view="pricing")`, identical to the week files before Dec 9):
     the machine readers use it, so they stay where bets are decided. These are the Recommended
     list's prop unders (`recommended.PROPS`), the shadow columns (`scripts/shadow_columns.py`, incl.
-    the E5 posted-player input) and the dashboards' main lines (`dashfeed._lines`). Point any new
-    reader that grades, records or tests something at `pricing/`, not at the page's files.
+    the E5 posted-player input). The dashboards' main lines (`dashfeed._lines`) read the page's
+    files instead (Dec 9, 2026, Ryan's call: display only, and they then agree with the ladders, which
+    already used the latest pull; a player's newest priced main line wins). Point any new reader that
+    grades, records or tests something at `pricing/`, not at the page's files.
   - College: `docs/cfb/props/`, written by `nflmodel/cfbpropboard.py` in **Update college board**
     (after the build; a failure never stops it). It spends no Odds API credits: it reads the
     files the **College props** Action pulls (`data/props/history_cfb_live/`). The first time a
