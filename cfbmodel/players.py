@@ -270,7 +270,23 @@ def build(games: pd.DataFrame, frame: pd.DataFrame, pg: pd.DataFrame, info: pd.D
         out["forced_qb"] = [f.get((g, t)) for g, t in zip(out["game_id"], out["team"])]
     out["started"] = out["start"]      # did he start (half the team's passes)? an outcome, used to fit and score passing
     out = pff_roles.add(out, info)     # PFF route and snap share (0 without the private data)
+    out["carry_swing"] = carry_swing(out)    # waiting: cfb-carry-swing (used only when C.CARRY_SWING)
     return pff_skill.add(out, info)    # PFF yards per route run, passing grade, opponent coverage (Nov 13, 2026)
+
+
+def carry_swing(t: pd.DataFrame) -> np.ndarray:
+    """(last appearance's carry share this season - decayed carry share) / max(decayed, 0.05), clipped to
+    +-1; 0 with no earlier appearance this season. Waiting row cfb-carry-swing (Dec 2, 2026 test, version B)."""
+    a = t[["player_id", "t", "season", "carries", "team_car", "appeared", "played", "car_share_sum", "one_sum"]].copy()
+    a["_i"] = np.arange(len(a))
+    use = (a["appeared"] == 1) & a["played"].astype(bool) & (a["team_car"] > 0)
+    a["sh"] = np.where(use, a["carries"] / a["team_car"].where(a["team_car"] > 0), np.nan)
+    a = a.sort_values(["player_id", "t"])
+    a["last"] = a.groupby(["player_id", "season"])["sh"].transform(lambda s: s.shift().ffill())
+    dec = a["car_share_sum"] / a["one_sum"].replace(0, np.nan)
+    s = ((a["last"] - dec) / dec.clip(lower=0.05)).clip(-1, 1)
+    s = s.where(a["last"].notna() & dec.notna(), 0.0).fillna(0.0)
+    return pd.Series(s.to_numpy(), index=a["_i"].to_numpy()).sort_index().to_numpy()
 
 
 def _pick_starter(d: pd.DataFrame):
@@ -340,6 +356,10 @@ CAL_EXTRA["rec_yds"] = ["route_share", "snap_share"]
 CAL_EXTRA["receptions"] = CAL_EXTRA["receptions"] + ["pff_opp_cov"]
 CAL_EXTRA["rec_yds"] = CAL_EXTRA["rec_yds"] + ["pff_yprr", "pff_opp_cov"]
 CAL_EXTRA["pass_yds"] = CAL_EXTRA["pass_yds"] + ["pff_pass_grade", "pff_opp_cov"]
+# Waiting row cfb-carry-swing (decision 0.3): on only when C.CARRY_SWING (the shadow column's flip).
+if C.CARRY_SWING:
+    CAL_EXTRA["carries"] = CAL_EXTRA["carries"] + ["carry_swing"]
+    CAL_EXTRA["rush_yds"] = CAL_EXTRA["rush_yds"] + ["carry_swing"]
 # Rushing is calibrated per position group (Nov 3, 2026, experiments/cfb_rush_group_calib_test.py):
 # one fit on everyone who appeared is mostly receivers and quarterbacks with a few carries and
 # settles on about 0.71 x chain + 0.43 x recent, where running backs alone want about 0.76 /

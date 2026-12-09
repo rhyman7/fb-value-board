@@ -639,6 +639,98 @@
       "prs": [547],
       "since": "2026-12-04",
       "why": "Fix E5 (NFL skill-player projections run low on props). The expected-shares fix was not kept on Dec 3; this goes after the lead that was left: players the books post land above the projection. Tuning passed; the holdout can only be read on games not yet played, so it waits in shadow."
+    },
+    {
+      "id": "nfl-tgt-share-no-floor",
+      "status": "waiting",
+      "league": "NFL",
+      "area": "Player projections",
+      "title": "Target share without the 0.85 floor (version A)",
+      "basis": "Trade-off, 12 of 13 (Dec 2, 2026 pre-set test, piece nfl_tgt): better on all three line measures (floor rungs 2.8 SE) and every projection measure but bet-time holdout receiving yards (+0.017 ± 0.013). Recorded waiting on Ryan's OK, Dec 9, 2026 (decision 0.3)",
+      "what": "Active players' target shares are divided by their actual total instead of max(total, 0.85), so when a receiver is out all of his targets are passed on, in proportion to the others' shares. It moves WR/TE/RB receptions and receiving yards (Players, Props, Parlays legs, Prop Ladder) in games with a regular pass-catcher out. Carries, quarterbacks, college and the game model are unchanged.",
+      "flip": {
+        "boards": [
+          "nfl"
+        ],
+        "note": "Waiting, so switched off: the flip turns it on.",
+        "edits": [
+          {
+            "file": "nflmodel/config.py",
+            "find": "TGT_SHARE_NO_FLOOR = False",
+            "to": "TGT_SHARE_NO_FLOOR = True"
+          }
+        ]
+      },
+      "settings": [
+        {
+          "label": "TGT_SHARE_NO_FLOOR",
+          "file": "nflmodel/config.py",
+          "regex": "^TGT_SHARE_NO_FLOOR = (\\S+)"
+        }
+      ],
+      "off": "It is off: TGT_SHARE_NO_FLOOR = False in nflmodel/config.py. The flip turns it on.",
+      "unseen": "NFL games kicked off from Thu Dec 10, 2026 (week 14 on); the Dec 2 test read 2014-25 and 2026 to week 12.",
+      "rule": "Goes on only if, on WR/TE/RB in NFL games kicked off from Dec 10, 2026 through week 18 (shadow column against live, pre-kickoff rows), it is better on all 5 measures: squared miss of receptions and of receiving yards for expected players who played, each by at least 1 paired SE clustered by game; Brier at the pricing-snapshot main lines and at the closing main lines (receptions and receiving yards pooled); Brier at the floor rungs (over-only alternate receiving-yard rungs read 65-95%). Better but under 1 SE on either squared miss: it stays waiting and the same rule runs on 2027 weeks 1-8. Worse on any: the row is removed. Never switched on without Ryan's OK.",
+      "code": [
+        "nflmodel/config.py",
+        "nflmodel/players.py"
+      ],
+      "docs": [
+        "claude/vacated-usage-test-results-2026-12-02.md",
+        "claude/plan-vacated-usage-allocation-test-2026-12-02.md",
+        "FEATURES.md: Passing on a missing player's usage"
+      ],
+      "prs": [
+        490
+      ],
+      "since": "2026-12-09",
+      "why": "Dec 2 usage look: the 0.85 floor drops vacated usage, so team projected targets fall when regulars are out while actual targets don't. Outside evidence says only about 22% of a vacated target share reaches the remaining regulars, and the test was mixed, so it waits in shadow."
+    },
+    {
+      "id": "cfb-carry-swing",
+      "status": "waiting",
+      "league": "College",
+      "area": "Player projections",
+      "title": "Carry projections that follow last game's carry share (version B)",
+      "basis": "Trade-off, 13 of 15 (Dec 2, 2026 pre-set test): better on all 10 projection measures (holdout carries 10 SE, rushing yards 5 SE; 2026 better too) but slightly worse at the 2024 DK/FD rush-yard lines (both under 1 SE). Recorded waiting on Ryan's OK, Dec 9, 2026 (decision 0.3)",
+      "what": "One more column in the college carries and rushing-yards calibration: raw projection x s, s = (last appearance's carry share this season - decayed carry share) / max(decayed share, 0.05), clipped to +-1. A back whose share jumped last game is projected for more carries, one whose share fell for fewer. It moves college RB carries and rushing yards (Players, Props, Parlays legs, Prop Ladder). The NFL, receiving and the game model are unchanged.",
+      "flip": {
+        "boards": [
+          "cfb"
+        ],
+        "note": "Waiting, so switched off: the flip turns it on.",
+        "edits": [
+          {
+            "file": "cfbmodel/config.py",
+            "find": "CARRY_SWING = False",
+            "to": "CARRY_SWING = True"
+          }
+        ]
+      },
+      "settings": [
+        {
+          "label": "CARRY_SWING",
+          "file": "cfbmodel/config.py",
+          "regex": "^CARRY_SWING = (\\S+)"
+        }
+      ],
+      "off": "It is off: CARRY_SWING = False in cfbmodel/config.py. The flip turns it on.",
+      "unseen": "College games kicked off from Thu Dec 10, 2026 (bowls and playoff) and 2027 weeks 1-8; the Dec 2 test read 2017-25 and 2026 to week 14.",
+      "rule": "Goes on only if, on college RBs in games kicked off from Dec 10, 2026 through 2027 week 8 (shadow column against live, pre-kickoff rows), it is better on all 4 measures: squared miss of carries and of rushing yards for expected backs who played, each by at least 1 paired SE clustered by game; Brier at the DK/FD rush-yard main lines; Brier at the floor rungs (over-only alternate rush-yard rungs read 65-95%). Read after 2027 week 8 (bowls alone are too few). Worse on any: the row is removed. Never switched on without Ryan's OK.",
+      "code": [
+        "cfbmodel/config.py",
+        "cfbmodel/players.py"
+      ],
+      "docs": [
+        "claude/cfb-carry-recency-test-results-2026-12-02.md",
+        "claude/plan-college-carry-recency-test-2026-12-02.md",
+        "CFB_FEATURES.md: College carries following last game's carry share"
+      ],
+      "prs": [
+        491
+      ],
+      "since": "2026-12-09",
+      "why": "Dec 2 usage look 1b: college carry projections under-react to last game's carry-share swing (+0.54 carries per 10 share points next game, 12 SE). The fix removed most of it but the lines didn't move beyond noise, so it waits in shadow."
     }
   ]
 }
