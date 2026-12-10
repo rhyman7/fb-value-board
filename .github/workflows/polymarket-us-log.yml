@@ -6,7 +6,9 @@ name: Polymarket US log
 # are kept, in data/polymarket_us/<league>/<UTC date>.csv.gz. Nothing on the boards, ledger, alerts
 # or grades reads these files. Four a day, plus hourly on college Saturdays and NFL Sundays.
 # From Dec 1, 2026 the same runs also log order-book depth on Kalshi and Polymarket US for games in
-# the next 24 hours (nflmodel/exchdepth.py, data/exchange_depth/; record only).
+# the next 24 hours, 12 for college basketball (nflmodel/exchdepth.py, data/exchange_depth/; record only).
+# GitHub skips many of the scheduled runs: from Dec 10, 2026 the Watchdog (scripts/watchdog.py) starts
+# one from 40 minutes after any run GitHub skipped. Keep its PM_DAILY and PM_HOURLY matching the cron below.
 
 on:
   schedule:

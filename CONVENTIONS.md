@@ -368,12 +368,16 @@ boards in detail; this file is the rules.
   Each market is a Yes/No contract: `yes_ask` is the best ask, `no_ask` is 1 − best bid, before the
   fee (`fee_coef`, 0.11 on Nov 30, 2026; fee = coef × p × (1 − p) a contract). Only changed rows
   are kept, in `data/polymarket_us/<league>/<UTC date>.csv.gz`; it commits only that folder, in
-  its own concurrency group (`polymarket-us-log`, not `board-commits`). **Record only:** nothing on
+  its own concurrency group (`polymarket-us-log`, not `board-commits`). GitHub skips most of its
+  scheduled runs (Dec 2-5, 2026: 1 of ~4 a day, 3 of ~14 on a Saturday), so the Watchdog starts one
+  from 40 minutes after any skipped run (Dec 10, 2026; `PM_DAILY` and `PM_HOURLY` in
+  `scripts/watchdog.py` must match the workflow's cron). **Record only:** nothing on
   the boards, ledger, alerts or grades reads it. Football and basketball both live here for now;
   the comparison against DraftKings, FanDuel and Kalshi comes after about two weeks. Watch the
   folder's size; if it grows too fast, drop college basketball's far-off games or snapshot less.
 - **Exchange depth (Dec 1, 2026; `nflmodel/exchdepth.py`, a step in the Polymarket US log Action).**
-  For games in the next 24 hours, the size at the best price and the average price paid for $10 and
+  For games in the next 24 hours (12 for college basketball from Dec 10, 2026, `WINDOW_BY_LEAGUE`:
+  the Dec 5 overnight run spent 17 of its 20 minutes, almost all on Saturday's college slate), the size at the best price and the average price paid for $10 and
   $20 (walking the book) on Kalshi (game series: moneyline, spread, total per league; the order book is
   fetched only when the best price doesn't hold $20) and Polymarket US (game lines, plus prop rungs
   whose Yes or No ask is 0.50-0.95: Ryan's "comparison set only", Dec 1). One row per market per run,
@@ -513,7 +517,8 @@ boards in detail; this file is the rules.
   "Market lines backup") checks from 40 minutes after each one and starts one plain snapshot (no
   derivatives, no alternates, about 6 credits) unless a Market lines run created since the slot
   succeeded or one is queued or running. A failed run is retried, at most twice per slot. It
-  starts nothing but this, the College availability check and, while the repository variable
+  starts nothing but this, the Polymarket US log (Dec 10, 2026: same rule for each of that log's
+  scheduled runs; no Odds API credits), the College availability check and, while the repository variable
   `PROPS_CLOSE_CLOCK` is `on`, the NFL closing prop snapshot (Player props with command `close`,
   from 30 to 8 minutes before each kickoff time on `docs/data.json`, waking 25 minutes before;
   `props.yml` then takes closes within 30 minutes of kickoff, not 4 hours; fix C1, Dec 4, 2026,
