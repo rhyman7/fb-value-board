@@ -731,7 +731,12 @@ boards in detail; this file is the rules.
   still stores the numbers, so a test that reads it should drop rows whose `why_not` has `starter`. (2) **The
   board against itself:** the QB check (`qbcheck.own_conflicts`) lists teams where the game card's
   quarterback is not the one the player projections give the passes to; with (1) it goes into
-  `data/qb_check/latest.json` (`own`, `books`), the check's log and its issue text. A `starter` row in
+  `data/qb_check/latest.json` (`own`, `books`), the check's log and its issue text. **To the phone, once
+  each (Dec 10, 2026, Ryan's choice):** the QB check keeps the conflicts it has already seen in
+  `latest.json` (`conflict_key`) and sends the ones it sees for the first time through ntfy (`conflict_new`,
+  `qbcheck.push_text`, the "Push new starter conflicts to the phone" step of `qb-check.yml`; the
+  `NTFY_TOPIC` secret, the same topic as the line-movement alerts). A conflict that goes away and comes
+  back is sent again. The push changes no override and nothing on the board. A `starter` row in
   `data/overrides.csv` settles either. Not a model change: no row in `data/whats_live.json`.
 - **Hand overrides (NFL board): `data/overrides.csv`.** One row per player per game:
   `starter` sets that game's starting quarterback for the game model and makes him the

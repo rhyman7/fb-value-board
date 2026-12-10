@@ -3,7 +3,8 @@ name: QB starter check (nfelo)
 # Monday to Saturday from noon Eastern (once a day): compare the board's projected starting quarterbacks with
 # nfelo's (nflmodel/qbcheck.py), and where they differ take nfelo's pick as a starter override in
 # data/overrides.csv (never over a starter row entered by hand, and never for a QB with an out row). If anything changed, start the
-# Update board Action so the board uses it right away. Free: nfelo's public GitHub file; no Odds API.
+# Update board Action so the board uses it right away. A starter conflict the check sees for the first time (the board
+# against itself, or against the books' passing lines) goes to the phone through ntfy; it changes no override. Free: nfelo's public GitHub file; no Odds API.
 # GitHub schedules run in UTC (16:00 and 17:00 cover daylight and standard time) and often start
 # late; the gate step runs the check on the first scheduled run at or after noon ET each day.
 
@@ -58,7 +59,21 @@ jobs:
         run: pip install -r requirements.txt
       - name: Compare and apply
         if: steps.gate.outputs.run == 'yes'
-        run: python -m nflmodel.qbcheck --apply
+        run: python -m nflmodel.qbcheck --apply --push /tmp/qb_push.txt
+      - name: Push new starter conflicts to the phone
+        # ntfy, the same topic as the line-movement alerts (secret NTFY_TOPIC). Sent once per conflict,
+        # on the first check that sees it: the game card and the player projections name different
+        # quarterbacks, or the books post passing lines for a quarterback the board has at 0 passes.
+        if: steps.gate.outputs.run == 'yes'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -s /tmp/qb_push.txt ] || { echo "no new starter conflicts"; exit 0; }
+          if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC not set: no push"; exit 0; fi
+          title=$(head -n 1 /tmp/qb_push.txt)
+          tail -n +2 /tmp/qb_push.txt | head -c 3800 > /tmp/qb_push_body.txt
+          curl -sS --fail -H "Title: $title" -H "Tags: football" -H "Click: https://rhyman7.github.io/fb-value-board/docs/" \
+            --data-binary @/tmp/qb_push_body.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"
       - name: Commit, then rebuild the board if a starter changed
         if: steps.gate.outputs.run == 'yes'
         env:
