@@ -73,6 +73,43 @@ def board_starters(today: dt.date) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def own_conflicts(today: dt.date, payload: dict | None = None) -> list[dict]:
+    """Teams where the board disagrees with itself (Dec 10, 2026): the game card's quarterback (the game
+    model's pick) is not the one the player projections give the passes to (last week's starter unless a
+    `starter` override says otherwise). Washington in week 14 of 2026: Daniels on the card, Mariota's passes."""
+    d = payload or json.loads((C.DOCS / "data.json").read_text())
+    passer = {}
+    for p in (d.get("players") or {}).get("players", []):
+        att = (p.get("proj") or {}).get("pass_att") or 0
+        if p.get("pos") == "QB" and att > passer.get((p["game"], p["team"]), ("", 0))[1]:
+            passer[(p["game"], p["team"])] = (p["name"], att)
+    out = []
+    for g in (d.get("slate") or {}).get("games", []):
+        if pd.Timestamp(g["kickoff"]).date() < today:
+            continue
+        for side in ("home", "away"):
+            card, proj = (g.get(f"{side}_qb") or {}).get("name"), passer.get((g["id"], g[side]), (None, 0))[0]
+            if card and proj and norm(card) != norm(proj):
+                out.append({"game_id": g["id"], "team": g[side], "card": card, "passes_to": proj})
+    return out
+
+
+def book_conflicts(today: dt.date) -> list[dict]:
+    """Quarterbacks the books post a passing line for while the board gives them no passes: the prop rows
+    carrying the reason "starter" (propmarket.starter_conflict), from the latest props week on file."""
+    ix = C.DOCS / "props" / "index.json"
+    if not ix.exists():
+        return []
+    weeks = sorted(json.loads(ix.read_text()).get("weeks") or [], key=lambda w: (w["season"], w["week"]))
+    if not weeks or not (C.DOCS / "props" / weeks[-1]["file"]).exists():
+        return []
+    seen = {}
+    for r in json.loads((C.DOCS / "props" / weeks[-1]["file"]).read_text()).get("props", []):
+        if "starter" in str(r.get("wn") or "").split(",") and str(r.get("ko") or "9")[:10] >= today.isoformat():
+            seen[(r["g"], r["t"], r["n"])] = True
+    return [{"game_id": g, "team": t, "posted": n} for g, t, n in sorted(seen)]
+
+
 def compare(board: pd.DataFrame, nfelo: pd.DataFrame) -> pd.DataFrame:
     # each team's next game in nfelo's file (its game ids can spell the Raiders and Rams differently)
     nxt = nfelo.sort_values("date").drop_duplicates("team")[["team", "nfelo_qb"]]
@@ -98,11 +135,20 @@ def run(now: dt.datetime | None = None) -> dict:
            "disagree": [{"game_id": r.game_id, "team": r.team, "board": r.board_qb, "nfelo": r.nfelo_qb, "kickoff": r.kickoff}
                         for r in diff.itertuples()],
            "changed": key != prev, "key": key}
+    try:        # two more things to raise, neither of which changes an override (Dec 10, 2026)
+        res["own"], res["books"] = own_conflicts(today), book_conflicts(today)
+    except Exception as e:  # noqa: BLE001  (the check itself must not fail on these)
+        print(f"  own / books starter conflicts not read: {e!r}")
+        res["own"], res["books"] = [], []
     last.write_text(json.dumps(res, indent=1))
     print(f"QB check: {res['compared']} starters compared over {res['games']} games, "
           f"{len(res['disagree'])} disagree{' (changed)' if res['changed'] else ''}, {res['not_in_nfelo']} not in nfelo's file yet")
     for x in res["disagree"]:
         print(f"  {x['game_id']} {x['team']}: board {x['board']}, nfelo {x['nfelo']}")
+    for x in res["own"]:
+        print(f"  STARTER CONFLICT (board with itself) {x['game_id']} {x['team']}: the game card has {x['card']}, the player projections give the passes to {x['passes_to']}")
+    for x in res["books"]:
+        print(f"  STARTER CONFLICT (books) {x['game_id']} {x['team']}: the books post passing lines for {x['posted']}, the board has him at 0 passes")
     return res
 
 
@@ -171,14 +217,17 @@ def apply(res: dict, season: int, path=None) -> dict:
 
 def issue_body(res: dict) -> str:
     """Markdown for the GitHub issue the workflow opens or updates."""
+    extra = [f"- {x['game_id']} {x['team']}: the game card has **{x['card']}**, the player projections give the passes to **{x['passes_to']}**." for x in res.get("own") or []]
+    extra += [f"- {x['game_id']} {x['team']}: the books post passing lines for **{x['posted']}**, and the board has him at 0 passes." for x in res.get("books") or []]
+    extra = (["", "Starter conflicts (a `starter` row in data/overrides.csv settles each):"] + extra) if extra else []
     if not res["disagree"]:
-        return f"Board and nfelo agree on every projected starter ({res['compared']} compared, checked {res['checked_utc']})."
+        return "\n".join([f"Board and nfelo agree on every projected starter ({res['compared']} compared, checked {res['checked_utc']})."] + extra)
     lines = [f"Checked {res['checked_utc']}: the board and nfelo disagree on {len(res['disagree'])} projected starter(s).", "",
              "| Game | Team | Board | nfelo |", "|---|---|---|---|"]
     lines += [f"| {x['game_id']} | {x['team']} | {x['board']} | {x['nfelo']} |" for x in res["disagree"]]
     lines += ["", "If the board is wrong, add a `starter` row to data/overrides.csv. nfelo updates its list Tuesday and Thursday mornings, "
               "so on other days its pick can be the stale one."]
-    return "\n".join(lines)
+    return "\n".join(lines + extra)
 
 
 if __name__ == "__main__":

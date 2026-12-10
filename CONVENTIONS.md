@@ -722,6 +722,17 @@ boards in detail; this file is the rules.
 - **CFBD player data: `data/cfb/cfbd/`** (`recruits_`, `portal_`, `returning_`, `roster_<season>.csv`),
   written by the manual **CFBD player data** Action (`cfbmodel/cfbd_pull.py`, `CFBD_API_KEY`).
   Inputs to experiments only (role prior, Nov 3, 2026: not kept); the board does not read them.
+- **Starter conflicts (Dec 10, 2026; `claude/plan-nfl-qb-starter-conflict-2026-12-10.md`).** Two things are
+  raised and neither changes who the board starts. (1) **The books against the board:** a quarterback with
+  a DraftKings or FanDuel passing-yards main line whom the board gives no passes gets the reason `starter`
+  on every one of his prop rows (`propmarket.starter_conflict`, a line in the build log). The Props section
+  hides his props and says "Starter unclear: the books have passing lines for X (TEAM), and the board has Y
+  starting"; his rows are left out of the Props record and calibration (`propboard.summary`). The prop log
+  still stores the numbers, so a test that reads it should drop rows whose `why_not` has `starter`. (2) **The
+  board against itself:** the QB check (`qbcheck.own_conflicts`) lists teams where the game card's
+  quarterback is not the one the player projections give the passes to; with (1) it goes into
+  `data/qb_check/latest.json` (`own`, `books`), the check's log and its issue text. A `starter` row in
+  `data/overrides.csv` settles either. Not a model change: no row in `data/whats_live.json`.
 - **Hand overrides (NFL board): `data/overrides.csv`.** One row per player per game:
   `starter` sets that game's starting quarterback for the game model and makes him the
   quarterback who takes the team's passes in the player projections (whoever started the

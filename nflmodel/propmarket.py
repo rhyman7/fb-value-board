@@ -265,7 +265,27 @@ def price(cons: pd.DataFrame, players: pd.DataFrame, model: PropModel) -> pd.Dat
     out = pd.DataFrame(rows)
     if out.empty:
         return out
-    return market_tags(flag(out))
+    return market_tags(flag(starter_conflict(out)))
+
+
+PASSING = ("pass_yds", "pass_att", "completions", "pass_td", "ints")
+
+
+def starter_conflict(b: pd.DataFrame) -> pd.DataFrame:
+    """Mark a quarterback the books post a passing-yards main line for while the board gives him no
+    passes (Dec 10, 2026; claude/plan-nfl-qb-starter-conflict-2026-12-10.md). The board has another
+    quarterback starting, so its numbers for this one (0% on every passing over, a non-starter's
+    rushing) are not a view worth showing: every row of his gets the reason "starter" in why_not.
+    In 2026 the books were right in two of three such cases (Mayfield week 11, Purdy week 13)."""
+    b = b.copy()
+    main_yds = (b["stat"] == "pass_yds") & ~b["market"].astype(str).str.endswith("_alternate")
+    hit = b[main_yds & (b["pos"] == "QB") & (b["proj"] == 0)]
+    keys = set(zip(hit["game_id"], hit["player_id"]))
+    b["starter_conflict"] = [k in keys for k in zip(b["game_id"], b["player_id"])]
+    for g, pid in sorted(keys):
+        nm = b.loc[(b["game_id"] == g) & (b["player_id"] == pid), "player"].iloc[0] if "player" in b else pid
+        print(f"  STARTER CONFLICT {g}: the books post a passing line for {nm}; the board has him at 0 passes")
+    return b
 
 
 TAG_COLS = ["book_gap", "middle", "ladder_gap", "tag_book", "take"]
@@ -379,7 +399,8 @@ def flag(b: pd.DataFrame) -> pd.DataFrame:
     liquid = ((posted >= MIN_BOOKS) | b["sharp"]) & ((b["hold"].isna()) | (b["hold"] <= MAX_HOLD))
     in_range = b["price"].abs() <= MAX_ODDS
     reasons = []
-    for e, lq, rc, ir, ev in zip(b["edge"], liquid, b["role_clear"], in_range, b["ev"]):
+    conflict = b["starter_conflict"] if "starter_conflict" in b else pd.Series(False, index=b.index)
+    for e, lq, rc, ir, ev, sc in zip(b["edge"], liquid, b["role_clear"], in_range, b["ev"], conflict):
         r = []
         if e < MIN_EDGE:
             r.append("edge")
@@ -389,6 +410,8 @@ def flag(b: pd.DataFrame) -> pd.DataFrame:
             r.append("liquidity")
         if not rc:
             r.append("role")
+        if sc:
+            r.append("starter")
         if not ir:
             r.append("price")
         if not FLAGS_ON:
