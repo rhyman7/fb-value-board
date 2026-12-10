@@ -19,7 +19,8 @@ name: Watchdog
 # repository variable PROPS_CLOSE_CLOCK is "on", props.yml with command "close" 25 minutes before
 # each NFL kickoff (the closing prop snapshot, 13 credits a game; fix C1, Dec 4, 2026), and props.yml
 # with command "all" when GitHub skipped its 12:47 UTC daily run (fix C3, Dec 4, 2026: costs only what
-# the skipped run would have). It also reads docs/props/coverage.json and fails its last step on a new
+# the skipped run would have), and polymarket-us-log.yml (no inputs) when GitHub skipped one of its
+# runs (Dec 10, 2026: record only, no Odds API credits). It also reads docs/props/coverage.json and fails its last step on a new
 # prop-coverage problem (a missed closing snapshot, an unpriced game, the Props week off the board's),
 # so GitHub emails; the chain carries on either way. Fix C7 (Dec 4, 2026): it does the same when a
 # dashboard injury file (NFL injury tags, college injury tags, college availability reports) goes

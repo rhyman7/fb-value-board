@@ -80,3 +80,14 @@ def test_polymarket_parallel_matches_serial():
     a = X.polymarket("nfl", NOW, getter, workers=1)
     b = X.polymarket("nfl", NOW, getter, workers=5)
     assert a == b and len(a) == 12 and a[3]["yes_ask"] == 0.53
+
+
+def test_college_basketball_window_is_12_hours():
+    assert X.window_hours("cbb") == 12 and X.window_hours("nba") == 24 and X.window_hours("nfl") == 24
+    base = {"event_ticker": "E", "title": "x", "yes_ask_dollars": "0.55", "yes_ask_size_fp": "500",
+            "yes_bid_dollars": "0.53", "yes_bid_size_fp": "400"}
+    soon = {**base, "ticker": "A", "occurrence_datetime": "2026-12-07T05:00:00Z"}     # 14 h out: listed time + 4
+    later = {**base, "ticker": "B", "occurrence_datetime": "2026-12-07T08:00:00Z"}    # 17 h out
+    getter = lambda path, params=None: {"markets": [soon, later]} if params["series_ticker"] == "KXNCAAMBGAME" else {}
+    assert [r["market"] for r in X.kalshi("cbb", NOW, getter)] == ["A"]
+    assert [r["market"] for r in X.kalshi("nba", NOW, lambda p, q=None: {"markets": [soon, later]} if q["series_ticker"] == "KXNBAGAME" else {})] == ["A", "B"]

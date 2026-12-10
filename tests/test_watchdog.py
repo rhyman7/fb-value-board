@@ -89,8 +89,8 @@ def test_closing_props_due_from_30_to_8_minutes_before_each_kickoff():
 
 
 def test_the_chain_wakes_25_minutes_before_each_kickoff_and_soon_after_starting_a_close():
-    k = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
-    now = datetime(2026, 12, 6, 16, 0, tzinfo=UTC)
+    k = datetime(2026, 12, 8, 1, 15, tzinfo=UTC)                  # a Monday night game (Sunday afternoons now
+    now = datetime(2026, 12, 8, 0, 0, tzinfo=UTC)                 # also wake for the hourly Polymarket runs)
     secs = W.next_sleep(now, False, [k])
     assert secs == int((k - timedelta(minutes=25) - now).total_seconds()) + 60
     assert W.next_sleep(now, False) > secs                                   # off: no kickoff wake-up
@@ -251,3 +251,39 @@ def test_graded_games_raise_nothing():
     kicks = [datetime(2026, 12, 6, 18, 0, tzinfo=UTC)]
     b = [{"name": "NFL Value Board results", "through": W._through("Dec 6, 2026"), "through_text": "Dec 6, 2026", "kickoffs": kicks}]
     assert W.results_alerts(b, datetime(2026, 12, 9, tzinfo=UTC), datetime(2026, 12, 10, tzinfo=UTC)) == []
+
+
+# Dec 10, 2026: the Polymarket US log backup
+def test_polymarket_slots_four_a_day_plus_weekend_hours():
+    thu = datetime(2026, 12, 10, tzinfo=UTC).date()
+    sat = datetime(2026, 12, 12, tzinfo=UTC).date()
+    sun = datetime(2026, 12, 13, tzinfo=UTC).date()
+    assert [f"{t:%H:%M}" for t in W.pm_slots(thu)] == ["02:12", "14:12", "20:12", "23:12"]
+    assert len(W.pm_slots(sat)) == 4 + 10 and len(W.pm_slots(sun)) == 4 + 7
+    assert f"{W.pm_slots(sat)[-1]:%H:%M}" == "23:52"
+
+
+def test_polymarket_slot_is_the_latest_one_40_minutes_to_3_hours_ago():
+    d = lambda day, h, m: datetime(2026, 12, day, h, m, tzinfo=UTC)
+    assert W.pm_slot(d(10, 14, 40)) is None                        # 28 minutes after 14:12: too soon
+    assert W.pm_slot(d(10, 14, 52)) == d(10, 14, 12)
+    assert W.pm_slot(d(10, 17, 20)) is None                        # over 3 hours, before 20:52
+    assert W.pm_slot(d(11, 0, 10)) == d(10, 23, 12)                # across midnight UTC
+    assert W.pm_slot(d(12, 16, 35)) == d(12, 15, 52)               # Saturday: the hourly run
+    assert W.pm_slot(d(12, 16, 25)) == d(12, 14, 52)               # :52 run not yet 40 minutes old
+
+
+def test_a_skipped_polymarket_run_is_started_and_a_late_one_counts():
+    slot = datetime(2026, 12, 5, 2, 12, tzinfo=UTC)
+    assert W.decide([], slot - timedelta(minutes=20))[0]
+    late = [run(1, datetime(2026, 12, 5, 2, 50, tzinfo=UTC), "in_progress", None)]
+    assert not W.decide(late, slot - timedelta(minutes=20))[0]
+    gw403 = [run(2, slot, conclusion="failure"), run(3, slot + timedelta(minutes=45), conclusion="failure")]
+    assert not W.decide(gw403, slot - timedelta(minutes=20))[0]   # two failures: left alone
+
+
+def test_the_chain_wakes_40_minutes_after_each_polymarket_run():
+    now = datetime(2026, 12, 10, 21, 0, tzinfo=UTC)                # a Thursday: 20:52 market check is next
+    assert W.next_sleep(now, False) <= 53 * 60 + 60
+    sat = datetime(2026, 12, 12, 15, 10, tzinfo=UTC)               # 14:52 + 40 = 15:32
+    assert W.next_sleep(sat, False) <= 22 * 60 + 60

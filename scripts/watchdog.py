@@ -13,6 +13,10 @@ GitHub often drops scheduled runs. Three of this repo's Actions matter too much 
                                             before kickoff (fix C1, Dec 4, 2026). Through Dec 3,
                                             43 of 72 games had none: GitHub started 2 to 4 of the
                                             ~80 scheduled runs on a Sunday.
+  Polymarket US log (polymarket-us-log.yml)  record-only Polymarket US prices and Kalshi/Polymarket
+                                            order-book depth for the Dec 28, 2026 comparison (Dec 10,
+                                            2026: GitHub started 1 of ~4 runs a day Dec 2-4 and 3 of
+                                            ~14 on Saturday Dec 5).
 
 Until Nov 25, 2026 three Claude scheduled tasks did this ("Market lines backup", "College
 availability backup (Saturdays)" and "(weeknights)"). It needs no judgement, so it is plain code
@@ -40,6 +44,12 @@ Rules (market and availability: the same ones the tasks followed):
                  props run named "(all)" created since 20 minutes before is queued, running or
                  succeeded, start one with command "all". Two failures and it is left alone. It
                  costs only what the skipped run would have (opening and pricing snapshots).
+  Polymarket US  (Dec 10, 2026.) Slots: 02:12, 14:12, 20:12 and 23:12 UTC daily, plus :52 past each
+                 hour 14-23 UTC Saturdays and 14-20 UTC Sundays (the workflow's own cron). From 40
+                 minutes to 3 hours after the latest slot: if no run created since 20 minutes before
+                 it is queued, running or succeeded, start one (no inputs: all four leagues). No Odds
+                 API credits: it reads Polymarket US's and Kalshi's public APIs. Two failures per slot
+                 (e.g. Polymarket's gateway answering 403, as on Dec 4) and it is left alone.
   Prop coverage  Reads docs/props/coverage.json (scripts/props_coverage.py) and raises each problem
                  once, at the first check after it appears (since the previous Watchdog run): an
                  NFL game that kicked off with no closing snapshot (only while the closing clock
@@ -91,6 +101,8 @@ MARKET_MONTHS = {8, 9, 10, 11, 12, 1, 2}
 AVAIL_MONTHS = {8, 9, 10, 11, 12, 1}
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
 MIN_SLEEP, MAX_SLEEP = 300, 5 * 3600            # a job may run 6 hours; stay well under it
+PM_DAILY = ((2, 12), (14, 12), (20, 12), (23, 12))   # UTC, polymarket-us-log.yml's "four a day" cron
+PM_HOURLY = {5: range(14, 24), 6: range(14, 21)}     # weekday (Sat=5, Sun=6) -> UTC hours with a :52 run
 PROPS_MONTHS = {9, 10, 11, 12, 1, 2}            # props.yml's season
 PROPS_LEAD = 25                                 # wake this many minutes before each NFL kickoff
 PROPS_FROM, PROPS_UNTIL = 30, 8                 # start a close run from 30 to 8 minutes before kickoff
@@ -164,6 +176,22 @@ def market_slot(now: datetime) -> datetime | None:
             slot = datetime(day.year, day.month, day.day, h, m, tzinfo=UTC)
             if timedelta(minutes=40) <= now - slot < timedelta(hours=3):
                 return slot
+    return None
+
+
+def pm_slots(day) -> list[datetime]:
+    """The Polymarket US log's scheduled times on one UTC date, in order."""
+    out = [datetime(day.year, day.month, day.day, h, m, tzinfo=UTC) for h, m in PM_DAILY]
+    out += [datetime(day.year, day.month, day.day, h, 52, tzinfo=UTC) for h in PM_HOURLY.get(day.weekday(), ())]
+    return sorted(out)
+
+
+def pm_slot(now: datetime) -> datetime | None:
+    """The Polymarket US log slot this check is for: the latest one at least 40 minutes ago, if under 3 hours ago."""
+    past = [t for back in (1, 0) for t in pm_slots((now - timedelta(days=back)).date())
+            if now - t >= timedelta(minutes=40)]
+    if past and now - past[-1] < timedelta(hours=3):
+        return past[-1]
     return None
 
 
@@ -390,6 +418,10 @@ def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: 
             t = datetime(day.year, day.month, day.day, h, m, tzinfo=UTC) + timedelta(minutes=40)
             if t > now and t.month in MARKET_MONTHS:
                 cands.append(t)
+    for back in (0, 1):                           # the next Polymarket US log check: a slot + 40 minutes
+        for t in pm_slots((now + timedelta(days=back)).date()):
+            if t + timedelta(minutes=40) > now:
+                cands.append(t + timedelta(minutes=40))
     probe = now                                   # the next availability window, by 20-minute steps
     for _ in range(3 * 24 * 7):
         probe += timedelta(minutes=20)
@@ -466,6 +498,11 @@ def main() -> int:
                        inputs={"command": "all"}, title_has="(all)")
     else:
         print("Player props daily run: not due (checked from 40 minutes to 3 hours after 12:47 UTC).")
+    pm = pm_slot(now)
+    if pm:
+        acted |= check(f"Polymarket US log, {pm:%a %H:%M} UTC run", "polymarket-us-log.yml", pm - timedelta(minutes=20), dry)
+    else:
+        print("Polymarket US log: not due (checked from 40 minutes after each of its runs).")
     alerts = []
     since = previous_check(now)
     try:

@@ -7,7 +7,9 @@ best ask). This log records, for each market in scope, the size at the best pric
 price actually paid for $10 and $20, walking the book. Project docs:
 `claude/plan-exchange-fillability-check-2026-12-01.md`, `claude/exchange-depth-probe-results-2026-12-01.md`.
 
-Scope (Ryan's choice, Dec 1, 2026: "comparison set only"), games starting within WINDOW_HOURS:
+Scope (Ryan's choice, Dec 1, 2026: "comparison set only"), games starting within WINDOW_HOURS (12 hours
+for college basketball from Dec 10, 2026, Ryan: a full Saturday slate took the step to 17 of its 20
+minutes; the comparison needs prices near tip, not a day out):
 - Polymarket US: full-game moneylines, spreads, totals and team totals, and player prop rungs whose
   Yes or No ask is 0.50-0.95 (where the Prop Ladder sweet-spot rungs sit). One /v1/markets/{slug}/book
   call per market.
@@ -37,6 +39,11 @@ from . import polymarketus as PM
 
 DIR = C.DATA / "exchange_depth"
 WINDOW_HOURS = 24
+WINDOW_BY_LEAGUE = {"cbb": 12}   # Dec 10, 2026: headroom under the step's 20-minute limit
+
+
+def window_hours(league: str) -> int:
+    return WINDOW_BY_LEAGUE.get(league, WINDOW_HOURS)
 PM_WORKERS = 5          # parallel book requests: about 15-20 a second, under the public 20-25 limit
 BAND = (0.50, 0.95)
 AMOUNTS = (10, 20)
@@ -115,7 +122,7 @@ def pm_book_levels(book: dict):
 
 def polymarket(league: str, now: dt.datetime, getter=PM.get, workers: int = PM_WORKERS) -> list[dict]:
     stamp = now.strftime("%Y-%m-%d %H:%M")
-    end = now + dt.timedelta(hours=WINDOW_HOURS)
+    end = now + dt.timedelta(hours=window_hours(league))
     todo = []
     for e in PM.upcoming(league, now, getter):
         s = e.get("startTime") or e.get("startDate")
@@ -182,7 +189,7 @@ def _kx_time(m: dict):
 
 def kalshi(league: str, now: dt.datetime, getter=kx_get) -> list[dict]:
     stamp = now.strftime("%Y-%m-%d %H:%M")
-    end = now + dt.timedelta(hours=WINDOW_HOURS + 4)   # the listed time can be the expected finish
+    end = now + dt.timedelta(hours=window_hours(league) + 4)   # the listed time can be the expected finish
     rows = []
     for series in KX_SERIES[league]:
         cursor, markets = None, []
