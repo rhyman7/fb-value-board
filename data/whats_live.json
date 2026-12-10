@@ -523,6 +523,53 @@
       "code": ["nflmodel/players.py"],
       "docs": ["claude/nfl-passing-stats-history-results-2026-12-05.md", "claude/plan-nfl-passing-stats-history-test-2026-12-05.md", "FEATURES.md: Calibration history for NFL passing touchdowns, completions, attempts and interceptions (Dec 5, 2026)"],
       "prs": [558]
+    },
+    {
+      "id": "nfl-car-share-no-floor",
+      "status": "live",
+      "kept": "rule",
+      "league": "NFL",
+      "area": "Player projections",
+      "since": "2026-12-10",
+      "flip": {
+        "boards": [
+          "nfl"
+        ],
+        "edits": [
+          {
+            "file": "nflmodel/config.py",
+            "find": "CAR_SHARE_NO_FLOOR = True",
+            "to": "CAR_SHARE_NO_FLOOR = False"
+          }
+        ]
+      },
+      "title": "Carry share without the 0.85 floor (version A)",
+      "basis": "Kept under the rule, 13 of 13 (Dec 2, 2026 pre-set test, piece nfl_car): holdout carries 7.7 SE, closing lines 3.8 SE, floor rungs 3.0 SE better; 2026 to week 12 better. A no-harm check on receiving, written before its run, passed Dec 10, 2026 (no receiving measure worse by 1 SE). Applied on Ryan's go-ahead, Dec 10, 2026",
+      "what": "Active players' carry shares are divided by their actual total instead of max(total, 0.85), so when a back is out all of his carries are passed on, in proportion to the others' shares. Because the calibration and the boosted step are refitted on history built this way, every RB's carries and rushing yards move a little (week 14: mean size 0.6 carries, 3.0 yards) and WR receiving yards move too (mean 1.4 yards). Players, Props, Parlays legs. Targets, quarterbacks, college, Prop Ladder and the game model are unchanged.",
+      "settings": [
+        {
+          "label": "CAR_SHARE_NO_FLOOR",
+          "file": "nflmodel/config.py",
+          "regex": "^CAR_SHARE_NO_FLOOR = (\\S+)"
+        }
+      ],
+      "off": "Set CAR_SHARE_NO_FLOOR = False in nflmodel/config.py.",
+      "unseen": "NFL games kicked off from Fri Dec 11, 2026, and no earlier than the first board build with it on (the merge of its pull request), through week 18. The Dec 2 test read 2014-25 and 2026 to week 12; the Dec 10 diagnosis and no-harm check read 2026 through week 14.",
+      "rule": "In January, on NFL games in the unseen window (shadow column with the switch off against live, pre-kickoff rows), the keep-rule bar for live rows: it stays on only if it is better on all 4 measures, the two squared-miss measures each by at least 1 paired SE clustered by game: squared miss of RB carries and of RB rushing yards for expected players who played (game-day projections); Brier at the pricing-snapshot main lines and at the closing main lines (rush attempts and rushing yards pooled). Receiving yards and receptions (WR/TE/RB) are reported beside it, not judged. Otherwise it moves to waiting (switch off, shadow column on) and the same rule runs on 2027 weeks 1-8.",
+      "code": [
+        "nflmodel/config.py",
+        "nflmodel/players.py"
+      ],
+      "docs": [
+        "claude/apply-plan-nfl-carries-no-floor-2026-12-10.md",
+        "claude/vacated-usage-test-results-2026-12-02.md",
+        "FEATURES.md: Passing on a missing player's usage (the 0.85 share floor)"
+      ],
+      "prs": [
+        490,
+        589,
+        590
+      ]
     }
   ],
   "groups": [

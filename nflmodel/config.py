@@ -58,6 +58,15 @@ POSTED_OFFSET = False
 # so a missing receiver's targets are all passed on. The shadow columns log it on for NFL games from Dec 10, 2026.
 # Project doc claude/vacated-usage-test-results-2026-12-02.md.
 TGT_SHARE_NO_FLOOR = False
+
+# Carry share without the 0.85 floor (Dec 2, 2026; experiments/vacated_usage_test.py, piece nfl_car, version
+# A): kept under the rule, 13 of 13, plus a no-harm check on receiving that passed (Dec 10, 2026;
+# experiments/carries_no_floor_receiving_check.py). Live, provisional [whats_live: nfl-car-share-no-floor];
+# applied on Ryan's go-ahead, Dec 10, 2026. True divides the active players' carry shares by their actual total
+# instead of max(total, 0.85), so a missing back's carries are all passed on. The calibration and the boosted
+# step are refitted on history built this way, so every RB moves a little (and WR receiving yards, within
+# noise on the check). Project doc claude/apply-plan-nfl-carries-no-floor-2026-12-10.md.
+CAR_SHARE_NO_FLOOR = True
 WIN_ADJ_WEIGHTS = {   # season: [a, b (market), c (board)]
     2014: [-0.0273, 0.2508, 0.8197], 2015: [-0.0556, -0.3031, 1.3857], 2016: [-0.0636, -0.1696, 1.1831],
     2017: [-0.0558, -0.1433, 1.1673], 2018: [-0.0532, 0.0679, 0.9727], 2019: [-0.0389, -0.0204, 1.0477],
