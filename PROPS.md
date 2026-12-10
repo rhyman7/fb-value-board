@@ -1310,7 +1310,7 @@ Plan: Project doc `claude/plan-nfl-posted-player-offset-2026-12-04.md`; results
   or staked (the role gate), and the Props table already hid the passing rows, but they were scored in the Props
   record and calibration and sat in the prop log (14 of them were in the Dec 9 rung test).
 - From Dec 10 those rows carry the reason `starter` (`propmarket.starter_conflict`): the Props section hides all of
-  that quarterback's props with a "Starter unclear" note, and they are left out of the record and calibration. The
+  that quarterback's props with a "Starter unclear" note (above the Props table since Dec 10, 2026), and they are left out of the record and calibration. The
   QB check also lists teams where the game card and the player projections name different quarterbacks. Who the
   board starts is unchanged. Rows logged before Dec 10 are not re-marked.
 - Not tested: letting the books' posted line choose the starter. That would be a model change and needs a pre-set test.
