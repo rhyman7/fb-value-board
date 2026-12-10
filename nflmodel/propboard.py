@@ -229,7 +229,10 @@ def summary(x: pd.DataFrame) -> dict:
     if x.empty:
         return {"props": 0}
     main = x[~x["market"].str.endswith("_alternate")]
-    dec = x[x["result"].isin(["win", "loss"]) & x["fair_over"].notna() & x["p_over"].notna()]
+    # a quarterback the books post passing lines for while the board has him at 0 passes (why_not "starter",
+    # propmarket.starter_conflict, from Dec 10, 2026): his numbers are not the board's view, so they are not in its record
+    conflict = x["why_not"].astype(str).str.contains(r"(?:^|,)starter(?:,|$)") if "why_not" in x else pd.Series(False, index=x.index)
+    dec = x[~conflict & x["result"].isin(["win", "loss"]) & x["fair_over"].notna() & x["p_over"].notna()]
     hit = (dec["result"] == "win").astype(float)
     ours = dec["p_over"] / (dec["p_over"] + dec["p_under"])
     old = ours

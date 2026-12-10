@@ -3637,7 +3637,10 @@ const propsView = (function () {
   const get = f => cache[f] ? Promise.resolve(cache[f]) : fetch("props/" + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => { (d.props || []).forEach(adoptNewProp); return (cache[f] = d); });
   const dec = p => (p.po == null || p.pu == null) ? p.po : p.po / Math.max(p.po + p.pu, 1e-9);     // our chance of the over, pushes set aside
-  const gap = p => p.fo == null || dec(p) == null ? null : dec(p) - p.fo;                          // ours minus the books', on the over
+  /* starter conflict (nflmodel/propmarket.starter_conflict, Dec 10, 2026): the books post a passing line for a quarterback
+     the board gives no passes to. His rows carry the reason "starter"; the board has no view on him, so no lean. */
+  const starterConflict = p => /(^|,)starter(,|$)/.test(p.wn || "");
+  const gap = p => p.fo == null || dec(p) == null || starterConflict(p) ? null : dec(p) - p.fo;    // ours minus the books', on the over
   const lineTxt = p => p.s === "anytime_td" ? "Scores" : (p.alt ? Math.ceil(p.L) + "+" : String(p.L));
   const opp = p => { const [, , a, h] = p.g.split("_"); return p.t === h ? "vs " + a : "at " + h; };
   const bookTxt = (p, b) => { const x = (p.bk || {})[b]; if (!x) return "–"; return (x[0] != null ? odds(x[0]) : "–") + " / " + (x[1] != null ? odds(x[1]) : "–"); };
@@ -3818,8 +3821,13 @@ const propsView = (function () {
     let rows = mainRows(d).filter(p => (ps.stat === "all" || (ps.stat === "wind" ? p.wu != null : p.s === ps.stat)) && (!ps.team || p.t === ps.team) && (!ps.q || p.n.toLowerCase().includes(ps.q)));
     // a line on a player the board has ruled out (or a passing line with no projection: not the starter) is dead, not a lean
     const outs = new Set(((DATA.players && DATA.players.teams) || []).flatMap(t => (t.out || []).map(o => dzKey(t.team, o.name))));
-    const dead = p => { const z = dzFromStatus(dzStatus(p.g, p.t, p.n)); return z === "O" || z === "D" || z === "IR" || outs.has(dzKey(p.t, p.n)) || (p.mu === 0 && /^pass_|^completions$|^ints$/.test(p.s)); };
+    const dead = p => { const z = dzFromStatus(dzStatus(p.g, p.t, p.n)); return z === "O" || z === "D" || z === "IR" || outs.has(dzKey(p.t, p.n)) || (p.mu === 0 && /^pass_|^completions$|^ints$/.test(p.s)) || starterConflict(p); };
     const deadN = rows.filter(dead).length;
+    // who the board has starting for each conflicted quarterback's team (from this week's player projections)
+    const conflicts = [...new Map(mainRows(d).filter(starterConflict).map(p => [p.g + "|" + p.n, p])).values()].map(p => {
+      const qb = ((DATA.players && DATA.players.players) || []).find(q => q.game === p.g && q.team === p.t && q.pos === "QB" && q.proj && q.proj.pass_att > 0);
+      return `Starter unclear: the books have passing lines for ${p.n} (${p.t}), and the board has ${qb ? qb.name : "another quarterback"} starting. His props are hidden until that is settled.`; });
+    const conflictNote = conflicts.length ? conflicts.join(" ") + " " : "";
     rows = rows.filter(p => !dead(p));
     // every column sorts on what it shows; a blank ("–") always sorts last, whichever way
     const rng = p => { const o = p.s === "anytime_td" ? null : look(p); return o ? [o.lo, o.hi] : null; };
@@ -3865,7 +3873,7 @@ const propsView = (function () {
     $("#props-table").replaceChildren(thead, tbody);
     $("#props-table").classList.add("m-cards"); foldTable($("#props-table"), 20, "props");
     $("#props-foot").textContent = rows.length
-      ? `${rows.length} props${rows.length > 500 ? " (first 500 shown)" : ""}.${deadN ? " " + deadN + " line" + (deadN === 1 ? "" : "s") + " on players ruled out (or passing lines with no starter) hidden." : ""} Range: where about 80% of his outcomes land, from the model; open a row for his whole outlook (the chance of reaching any number) and the ladder. Ours, over: our chance the over hits. Books': their chance with the vig taken out, shaded toward the under on receptions, receiving yards and running-back rushing (−2.7 points) and toward the over on passing yards (+1.2), by how 2023-2025 lines settled (hover a shaded cell for the plain number; rows priced before Nov 10, 2026 are unshaded). Lean: the side our chance favours and by how many percentage points (a lean is not a bet). DK and FD: DraftKings' and FanDuel's over and under prices, with the book's own line when it differs from the row's. Close: the closing line and how far it moved. Result: what happened; green when it went the way we leaned. "Early" means the game has only its opening prices so far.${d.view === "latest" ? " Lines and prices are each game's latest daily pricing" + latestAt(d) + "; the record and the numbers above stay on the pricing run, where bets are decided." : ""} Quarterback lines assume he starts; a prop is void if the player does not play.`
+      ? `${conflictNote}${rows.length} props${rows.length > 500 ? " (first 500 shown)" : ""}.${deadN ? " " + deadN + " line" + (deadN === 1 ? "" : "s") + " on players ruled out (or passing lines with no starter) hidden." : ""} Range: where about 80% of his outcomes land, from the model; open a row for his whole outlook (the chance of reaching any number) and the ladder. Ours, over: our chance the over hits. Books': their chance with the vig taken out, shaded toward the under on receptions, receiving yards and running-back rushing (−2.7 points) and toward the over on passing yards (+1.2), by how 2023-2025 lines settled (hover a shaded cell for the plain number; rows priced before Nov 10, 2026 are unshaded). Lean: the side our chance favours and by how many percentage points (a lean is not a bet). DK and FD: DraftKings' and FanDuel's over and under prices, with the book's own line when it differs from the row's. Close: the closing line and how far it moved. Result: what happened; green when it went the way we leaned. "Early" means the game has only its opening prices so far.${d.view === "latest" ? " Lines and prices are each game's latest daily pricing" + latestAt(d) + "; the record and the numbers above stay on the pricing run, where bets are decided." : ""} Quarterback lines assume he starts; a prop is void if the player does not play.`
       : "No props match.";
   }
 
