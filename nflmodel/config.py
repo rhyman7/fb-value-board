@@ -104,6 +104,11 @@ EDGE_HAIRCUT = True         # size stakes from the model probability shrunk towa
                             # of claimed edge that has shown up in past results (backtest.edge_haircut: realized
                             # profit on claimed EV, last 8 seasons, clipped to [0, 1]); EV and probabilities shown
                             # are still the model's (FEATURES.md, "Edge tests, late October 2026")
+HAIRCUT_CAP = 0.0           # ceiling on the measured haircut (Ryan, Dec 9, 2026), as on the college board
+                            # (cfbmodel/config.HAIRCUT_CAP). The measured share is 0.10 +/- 0.27 (2018-2025, 2,346
+                            # graded bets): not distinguishable from zero, and it moves with each refit. At 0 no stake
+                            # is sized from the model's own edge, and the Parlays page's game legs and the Kalshi
+                            # ceiling use the market's number. None lets the measured factor through.
 
 TEAM_NAMES = {
     "ARI": "Arizona Cardinals", "ATL": "Atlanta Falcons", "BAL": "Baltimore Ravens", "BUF": "Buffalo Bills",

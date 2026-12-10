@@ -616,6 +616,15 @@ wanted; the number is honest either way. The Update board Actions refit it on th
 runs (Tuesday NFL, Monday college) and carry it from the previous `data.json` otherwise. The
 factor's standard error is large (0.3-0.4 on 2,400 bets), so it will move season to season.
 
+**NFL cap at 0 (Dec 9, 2026, Ryan's call; `nflmodel/config.HAIRCUT_CAP = 0.0`).** By December the
+refits measured 0.10 ± 0.27 (2,346 bets, 2018-2025; moneylines −0.06 ± 0.39, spreads +0.29 ± 0.39),
+so the board had quietly gone back to sizing stakes, the Kalshi ceiling and the Parlays page's game
+legs from 10% of the model's claimed edge. That share is not distinguishable from zero, so it is
+capped at 0, as the college board's has been since Nov 1. On the board of Dec 9 that touched three
+small book-level stakes (0.1% to 0.7% of bankroll) and moved the chance behind the Kalshi ceilings by
+a few tenths of a point. Not a model change: the measured factor is still computed and shown, and
+`HAIRCUT_CAP = None` lets it through again.
+
 ### 3. Per-game stake cap
 
 `config.MAX_GAME_STAKE = 0.05` (both boards): when the stakes the page shows for one game,

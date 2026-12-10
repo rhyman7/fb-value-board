@@ -864,6 +864,10 @@ boards in detail; this file is the rules.
   the last eight seasons' graded bets (`backtest.edge_haircut`, `meta.haircut`); the EV and
   probabilities shown are never shrunk. On the NFL board that share is 0 as of Oct 29, 2026,
   so no NFL stake is sized until it moves (FEATURES.md, "Edge tests, late October 2026");
+  later refits measured 0.10 ± 0.27, so since Dec 9, 2026 the NFL factor is capped at 0
+  (`nflmodel/config.HAIRCUT_CAP`, Ryan's call, as `cfbmodel/config.HAIRCUT_CAP` does for college):
+  the measured share is still in `meta.haircut`, `meta.haircut_factor` is the capped one and
+  `meta.haircut_note` gives the page its sentence. Lifting the cap is Ryan's call;
   turning the switch off is Ryan's call. **The haircut fails closed** (`pipeline.haircut_factor`):
   it is only measured on a full-backtest run, and a quick refresh with no measured factor on
   hand (the first refresh after a change, or a lost `meta.haircut`) sizes no model stake at
