@@ -3667,7 +3667,19 @@ the main lines (close; pricing), Brier and log loss on the floor rungs (books' r
   lognormal stopped short; fixed (fit to convergence) before any verdict; 2A/2B receiving numbers moved a
   little, no verdict changed. Run twice after the fix, identical output.
 
-## Passing on a missing player's usage: the 0.85 share floor (Dec 2, 2026): NFL carries kept (provisional, not applied); NFL targets a trade-off
+## Passing on a missing player's usage: the 0.85 share floor (Dec 2, 2026): NFL carries kept, applied Dec 10, 2026 (provisional); NFL targets a trade-off (waiting)
+
+**NFL carries applied Dec 10, 2026 on Ryan's go-ahead** (`config.CAR_SHARE_NO_FLOOR = True`; `data/whats_live.json` row
+`nfl-car-share-no-floor`, live, kept by the rule; January recheck on games from Dec 11, 2026). Before applying, a
+diagnosis and a no-harm check (Project doc `claude/apply-plan-nfl-carries-no-floor-2026-12-10.md`; PRs #589, #590):
+- Why bet-time moved little: in 45% of the backup slice the regular played the week before, so the bet-time arm
+  (last week's roster status) didn't know he was out and neither version moved; with the absence known, those
+  backups go 5.95 -> 6.98 carries (actual 7.68). The boosted step keeps about 70% of the share-step change.
+- On the week-14 board the change moves every RB a little (refitted calibration and boosted step; mean 0.6
+  carries, 3.0 rushing yards) and WR receiving yards (mean 1.4).
+- No-harm check on receiving (rule written before the run, `experiments/carries_no_floor_receiving_check.py`):
+  passes, no receiving measure worse by 1 SE (12 measures; 2026 receiving yards +0.023 +/- 0.034 on the point
+  estimate). Run twice, identical.
 
 Plan written before the run: Project doc `claude/plan-vacated-usage-allocation-test-2026-12-02.md`.
 Script `experiments/vacated_usage_test.py` (committed before its first run), scores
