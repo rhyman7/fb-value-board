@@ -239,6 +239,17 @@ def test_board_data_carries_the_sheet():
             assert d["meta"]["haircut_factor"] == 0.0                     # fails closed
 
 
+def test_nfl_haircut_is_capped_like_college():
+    """nflmodel/config.HAIRCUT_CAP (Ryan, Dec 9, 2026): the measured share never sizes a stake above the cap."""
+    from cfbmodel import config as CC
+    assert C.HAIRCUT_CAP == 0.0 == CC.HAIRCUT_CAP
+    src = (ROOT / "nflmodel" / "pipeline.py").read_text()
+    assert "h_factor = float(C.HAIRCUT_CAP)" in src and '"haircut_note"' in src
+    d = json.loads((C.DOCS / "data.json").read_text()) if (C.DOCS / "data.json").exists() else None
+    if d and "haircut_note" in d["meta"]:                              # a board built since the cap
+        assert d["meta"]["haircut_factor"] <= C.HAIRCUT_CAP
+
+
 def test_best_bets_card_is_wired():
     """Both templates carry the best-bets view, its print page style and the buttons; the PDF
     script parses and names both boards."""

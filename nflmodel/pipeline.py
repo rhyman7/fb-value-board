@@ -231,6 +231,11 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
     # measured on the moneylines as priced before version C (config.NFL_WIN_ADJ), so C leaves stakes alone
     haircut = backtest.edge_haircut(backtest.pre_win_adj(graded, frame, dists), season) if with_backtest else (prev.get("meta") or {}).get("haircut")
     h_factor = haircut_factor(haircut, verbose)
+    h_capped = bool(C.EDGE_HAIRCUT and getattr(C, "HAIRCUT_CAP", None) is not None and h_factor > C.HAIRCUT_CAP)
+    if h_capped:
+        if verbose:
+            print(f"  edge haircut {h_factor:.2f} capped at {C.HAIRCUT_CAP:.2f} (nflmodel/config.HAIRCUT_CAP)")
+        h_factor = float(C.HAIRCUT_CAP)
     today = pd.Timestamp(dt.datetime.now(dt.timezone.utc).date())
     frame = frame.copy()
     frame["early"] = (~frame.played) & ((frame.gameday - today).dt.days >= C.EARLY_DAYS)
@@ -268,6 +273,8 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
             "seasons_of_data": f"{C.FIRST_SEASON}-{season}",
             "kelly_fraction": C.KELLY_FRACTION, "max_stake": C.MAX_STAKE, "max_game_stake": C.MAX_GAME_STAKE,
             "haircut": haircut, "haircut_on": bool(C.EDGE_HAIRCUT), "haircut_factor": h_factor,
+            "haircut_note": ("the share of its claimed edge that showed up in the last eight seasons' graded bets is too small to tell from zero"
+                             if h_capped else None),
             "colors": {k: list(v) for k, v in C.TEAM_COLORS.items()},
             "blend": {"margin": info[season]["w_margin"], "total": info[season]["w_total"], "lookback": C.BLEND_LOOKBACK,
                       "early": round(w_early, 3), "early_days": C.EARLY_DAYS, "friday": friday},
