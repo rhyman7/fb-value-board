@@ -3866,3 +3866,18 @@ touchdowns equal the tested six-season fit exactly and no other stat moves. On t
 quarterback's projection by 0.10 touchdowns on average (−0.16 to +0.21). Completions recorded as waiting
 (`nfl-completions-history`, its flip sets `{"completions": 6}`). Attempts closed; interceptions not to be
 re-tested unless Ryan asks.
+
+## One book's low rungs priced off the other book's main line (Dec 9, 2026): not a strategy
+
+The item left open on Nov 19 (`experiments/cross_book_props_test.py` Part R, whose one-bet-per-player rule
+let long shots crowd out the low rungs). Rule written first (`claude/plan-cross-book-low-rungs-test-2026-12-03.md`;
+committed in PR #515 before the holdout was read); `experiments/cross_book_low_rungs_test.py`; results
+`claude/cross-book-low-rungs-results-2026-12-08.md`. A DK or FD alternate over rung (passing, rushing,
+receiving yards) below the other book's main line, priced −100 to −499, bet at +3% against the other book's
+main line carried through the curve frozen Nov 19; one bet per player and stat.
+
+- 2025 (tuning): 67 bets, 46-21, +4.2% ± 8.3%; price move to the close +1.8% ± 0.8%. Passed.
+- **2026 weeks 8-13 (holdout): 71 bets, 46-25, −3.0% ± 7.8%**; price move +2.2% ± 0.8% on only 18 bets with a
+  closing rung price. Not a strategy.
+- Same rungs not flagged: −7.8% (2025), −4.5% (2026). The 2025 DraftKings 20-2 did not repeat (2026: 23-14,
+  −5.0%). Nothing on the boards changed.

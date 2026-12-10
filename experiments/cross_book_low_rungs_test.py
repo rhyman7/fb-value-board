@@ -109,6 +109,8 @@ def log_2026(weeks=range(8, 14)) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFra
     """Rungs (flag, with results), main lines (flag) and closing rung prices from the live prop log."""
     log = pd.read_csv(C.DATA / "props" / "prop_log.csv", low_memory=False)
     log = log[log["week"].isin(list(weeks)) & log["stat"].isin(X.STATS)]
+    # the log files the next week's early games under the current board week: keep games whose own id is in range
+    log = log[log["game_id"].str.slice(5, 7).astype(int).isin(list(weeks))]
     res = pd.read_csv(C.DATA / "props" / "prop_results.csv", low_memory=False).drop_duplicates("row_id", keep="last")
     main = log[(log["snapshot"] == "flag") & log["market"].isin(K.MAIN) & (log["side"] == "over")].sort_values("time").drop_duplicates(["game_id", "player_id", "stat", "line"], keep="last")
     rows = []

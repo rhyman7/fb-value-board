@@ -326,5 +326,327 @@
   }
  },
  "tuning_passes": true,
- "verdict": "Tuning passes: the holdout (2026 weeks 8-13) is scored once week 13 is graded."
+ "verdict": "Not a strategy: the holdout return or price move is at or below zero.",
+ "holdout_2026_weeks_8_13": {
+  "accounting": {
+   "rungs_in": 22597,
+   "rungs_with_a_result": 22088,
+   "with_the_other_books_main_line": 21575,
+   "below_it": 6525,
+   "in_the_price_range": 4422,
+   "flagged_rungs": 93,
+   "bets_one_per_player_and_stat": 71
+  },
+  "rule": {
+   "bets": 71,
+   "games": 45,
+   "record": "46-25",
+   "return": {
+    "n": 71,
+    "games": 45,
+    "mean": -0.0299,
+    "se": 0.0778
+   },
+   "avg_price_decimal": 1.573,
+   "said": 0.6918,
+   "books_implied": 0.6561,
+   "cleared": 0.6479,
+   "price_move_to_close": {
+    "n": 18,
+    "games": 14,
+    "mean": 0.0221,
+    "se": 0.0078
+   },
+   "bets_with_a_closing_price": 18,
+   "boost_25pct_return": {
+    "n": 71,
+    "games": 45,
+    "mean": 0.0507,
+    "se": 0.0863
+   },
+   "by_stat": {
+    "pass_yds": {
+     "bets": 1,
+     "games": 1,
+     "record": "1-0",
+     "return": {
+      "n": 1,
+      "games": 1,
+      "mean": 0.9804,
+      "se": NaN
+     },
+     "avg_price_decimal": 1.98,
+     "said": 0.521,
+     "books_implied": 0.505,
+     "cleared": 1.0,
+     "price_move_to_close": {
+      "n": 0
+     },
+     "bets_with_a_closing_price": 0,
+     "boost_25pct_return": {
+      "n": 1,
+      "games": 1,
+      "mean": 1.2255,
+      "se": NaN
+     }
+    },
+    "rush_yds": {
+     "bets": 13,
+     "games": 13,
+     "record": "7-6",
+     "return": {
+      "n": 13,
+      "games": 13,
+      "mean": -0.06,
+      "se": 0.2569
+     },
+     "avg_price_decimal": 1.76,
+     "said": 0.6072,
+     "books_implied": 0.578,
+     "cleared": 0.5385,
+     "price_move_to_close": {
+      "n": 2,
+      "games": 2,
+      "mean": 0.0755,
+      "se": 0.0103
+     },
+     "bets_with_a_closing_price": 2,
+     "boost_25pct_return": {
+      "n": 13,
+      "games": 13,
+      "mean": 0.0404,
+      "se": 0.286
+     }
+    },
+    "rec_yds": {
+     "bets": 57,
+     "games": 40,
+     "record": "38-19",
+     "return": {
+      "n": 57,
+      "games": 40,
+      "mean": -0.0407,
+      "se": 0.0869
+     },
+     "avg_price_decimal": 1.524,
+     "said": 0.7141,
+     "books_implied": 0.6766,
+     "cleared": 0.6667,
+     "price_move_to_close": {
+      "n": 16,
+      "games": 14,
+      "mean": 0.0154,
+      "se": 0.0076
+     },
+     "bets_with_a_closing_price": 16,
+     "boost_25pct_return": {
+      "n": 57,
+      "games": 40,
+      "mean": 0.0324,
+      "se": 0.0938
+     }
+    }
+   },
+   "by_book": {
+    "draftkings": {
+     "bets": 37,
+     "games": 30,
+     "record": "23-14",
+     "return": {
+      "n": 37,
+      "games": 30,
+      "mean": -0.0502,
+      "se": 0.1187
+     },
+     "avg_price_decimal": 1.645,
+     "said": 0.6621,
+     "books_implied": 0.627,
+     "cleared": 0.6216,
+     "price_move_to_close": {
+      "n": 9,
+      "games": 9,
+      "mean": 0.028,
+      "se": 0.0165
+     },
+     "bets_with_a_closing_price": 9,
+     "boost_25pct_return": {
+      "n": 37,
+      "games": 30,
+      "mean": 0.0319,
+      "se": 0.1292
+     }
+    },
+    "fanduel": {
+     "bets": 34,
+     "games": 25,
+     "record": "23-11",
+     "return": {
+      "n": 34,
+      "games": 25,
+      "mean": -0.0077,
+      "se": 0.121
+     },
+     "avg_price_decimal": 1.496,
+     "said": 0.7241,
+     "books_implied": 0.6879,
+     "cleared": 0.6765,
+     "price_move_to_close": {
+      "n": 9,
+      "games": 8,
+      "mean": 0.0162,
+      "se": 0.0107
+     },
+     "bets_with_a_closing_price": 9,
+     "boost_25pct_return": {
+      "n": 34,
+      "games": 25,
+      "mean": 0.0712,
+      "se": 0.1339
+     }
+    }
+   },
+   "by_depth": {
+    "under 60% of the main line": {
+     "bets": 41,
+     "games": 31,
+     "record": "32-9",
+     "return": {
+      "n": 41,
+      "games": 31,
+      "mean": 0.0351,
+      "se": 0.0853
+     },
+     "avg_price_decimal": 1.345,
+     "said": 0.7895,
+     "books_implied": 0.7475,
+     "cleared": 0.7805,
+     "price_move_to_close": {
+      "n": 14,
+      "games": 11,
+      "mean": 0.0169,
+      "se": 0.0093
+     },
+     "bets_with_a_closing_price": 14,
+     "boost_25pct_return": {
+      "n": 41,
+      "games": 31,
+      "mean": 0.0988,
+      "se": 0.0893
+     }
+    },
+    "60-80%": {
+     "bets": 10,
+     "games": 10,
+     "record": "4-6",
+     "return": {
+      "n": 10,
+      "games": 10,
+      "mean": -0.2908,
+      "se": 0.2901
+     },
+     "avg_price_decimal": 1.834,
+     "said": 0.5815,
+     "books_implied": 0.5462,
+     "cleared": 0.4,
+     "price_move_to_close": {
+      "n": 3,
+      "games": 3,
+      "mean": 0.0552,
+      "se": 0.0276
+     },
+     "bets_with_a_closing_price": 3,
+     "boost_25pct_return": {
+      "n": 10,
+      "games": 10,
+      "mean": -0.2135,
+      "se": 0.3218
+     }
+    },
+    "80%+": {
+     "bets": 20,
+     "games": 17,
+     "record": "10-10",
+     "return": {
+      "n": 20,
+      "games": 17,
+      "mean": -0.0326,
+      "se": 0.1986
+     },
+     "avg_price_decimal": 1.911,
+     "said": 0.5467,
+     "books_implied": 0.5237,
+     "cleared": 0.5,
+     "price_move_to_close": {
+      "n": 1,
+      "games": 1,
+      "mean": -0.0043,
+      "se": NaN
+     },
+     "bets_with_a_closing_price": 1,
+     "boost_25pct_return": {
+      "n": 20,
+      "games": 17,
+      "mean": 0.0842,
+      "se": 0.2262
+     }
+    }
+   }
+  },
+  "not_flagged_same_range_best_per_player": {
+   "bets": 1321,
+   "games": 86,
+   "record": "813-508",
+   "return": {
+    "n": 1321,
+    "games": 86,
+    "mean": -0.0448,
+    "se": 0.0236
+   },
+   "avg_price_decimal": 1.587,
+   "said": 0.6268,
+   "books_implied": 0.6476,
+   "cleared": 0.6154,
+   "price_move_to_close": {
+    "n": 397,
+    "games": 42,
+    "mean": 0.0051,
+    "se": 0.0022
+   },
+   "bets_with_a_closing_price": 397,
+   "boost_25pct_return": {
+    "n": 1321,
+    "games": 86,
+    "mean": 0.0401,
+    "se": 0.026
+   }
+  },
+  "rule_without_the_price_range": {
+   "bets": 89,
+   "games": 53,
+   "record": "63-26",
+   "return": {
+    "n": 89,
+    "games": 53,
+    "mean": 0.0008,
+    "se": 0.0609
+   },
+   "avg_price_decimal": 1.506,
+   "said": 0.7289,
+   "books_implied": 0.6929,
+   "cleared": 0.7079,
+   "price_move_to_close": {
+    "n": 27,
+    "games": 19,
+    "mean": 0.0181,
+    "se": 0.0059
+   },
+   "bets_with_a_closing_price": 27,
+   "boost_25pct_return": {
+    "n": 89,
+    "games": 53,
+    "mean": 0.074,
+    "se": 0.0673
+   }
+  }
+ }
 }
