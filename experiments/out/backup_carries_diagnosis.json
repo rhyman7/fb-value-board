@@ -1,0 +1,201 @@
+{
+ "note": "diagnosis only; nothing judged",
+ "stages": {
+  "bettime": {
+   "regular known out at bet-time": {
+    "rows": 1280,
+    "games": 433,
+    "actual_carries": 7.509,
+    "actual_rush_yds": 32.3,
+    "share_step_current": 0.2321,
+    "share_step_A": 0.2443,
+    "carries plain: current -> A": [
+     6.534,
+     6.608
+    ],
+    "rush_yds plain: current -> A": [
+     27.87,
+     28.15
+    ],
+    "carries boosted: current -> A": [
+     6.955,
+     7.064
+    ],
+    "rush_yds boosted: current -> A": [
+     29.57,
+     29.58
+    ],
+    "carries final: current -> A": [
+     6.956,
+     7.066
+    ],
+    "rush_yds final: current -> A": [
+     29.58,
+     29.6
+    ]
+   },
+   "regular NOT known at bet-time (played last week)": {
+    "rows": 1038,
+    "games": 383,
+    "actual_carries": 7.675,
+    "actual_rush_yds": 31.91,
+    "share_step_current": 0.1474,
+    "share_step_A": 0.1474,
+    "carries plain: current -> A": [
+     4.722,
+     4.703
+    ],
+    "rush_yds plain: current -> A": [
+     19.42,
+     19.34
+    ],
+    "carries boosted: current -> A": [
+     5.127,
+     5.075
+    ],
+    "rush_yds boosted: current -> A": [
+     21.32,
+     21.17
+    ],
+    "carries final: current -> A": [
+     5.128,
+     5.077
+    ],
+    "rush_yds final: current -> A": [
+     21.33,
+     21.18
+    ]
+   },
+   "all": {
+    "rows": 2318,
+    "games": 761,
+    "actual_carries": 7.583,
+    "actual_rush_yds": 32.13,
+    "share_step_current": 0.1942,
+    "share_step_A": 0.2009,
+    "carries plain: current -> A": [
+     5.723,
+     5.755
+    ],
+    "rush_yds plain: current -> A": [
+     24.09,
+     24.21
+    ],
+    "carries boosted: current -> A": [
+     6.136,
+     6.173
+    ],
+    "rush_yds boosted: current -> A": [
+     25.87,
+     25.81
+    ],
+    "carries final: current -> A": [
+     6.138,
+     6.175
+    ],
+    "rush_yds final: current -> A": [
+     25.89,
+     25.83
+    ]
+   }
+  },
+  "gameday": {
+   "regular known out at bet-time": {
+    "rows": 1280,
+    "games": 433,
+    "actual_carries": 7.509,
+    "actual_rush_yds": 32.3,
+    "share_step_current": 0.2529,
+    "share_step_A": 0.2803,
+    "carries plain: current -> A": [
+     6.909,
+     7.306
+    ],
+    "rush_yds plain: current -> A": [
+     29.45,
+     30.92
+    ],
+    "carries boosted: current -> A": [
+     7.19,
+     7.323
+    ],
+    "rush_yds boosted: current -> A": [
+     30.28,
+     30.82
+    ],
+    "carries final: current -> A": [
+     7.189,
+     7.321
+    ],
+    "rush_yds final: current -> A": [
+     30.29,
+     30.83
+    ]
+   },
+   "regular NOT known at bet-time (played last week)": {
+    "rows": 1038,
+    "games": 383,
+    "actual_carries": 7.675,
+    "actual_rush_yds": 31.91,
+    "share_step_current": 0.2161,
+    "share_step_A": 0.2807,
+    "carries plain: current -> A": [
+     5.799,
+     7.007
+    ],
+    "rush_yds plain: current -> A": [
+     24.33,
+     29.01
+    ],
+    "carries boosted: current -> A": [
+     5.954,
+     6.982
+    ],
+    "rush_yds boosted: current -> A": [
+     24.66,
+     28.54
+    ],
+    "carries final: current -> A": [
+     5.952,
+     6.98
+    ],
+    "rush_yds final: current -> A": [
+     24.66,
+     28.55
+    ]
+   },
+   "all": {
+    "rows": 2318,
+    "games": 761,
+    "actual_carries": 7.583,
+    "actual_rush_yds": 32.13,
+    "share_step_current": 0.2364,
+    "share_step_A": 0.2805,
+    "carries plain: current -> A": [
+     6.412,
+     7.172
+    ],
+    "rush_yds plain: current -> A": [
+     27.16,
+     30.06
+    ],
+    "carries boosted: current -> A": [
+     6.636,
+     7.17
+    ],
+    "rush_yds boosted: current -> A": [
+     27.77,
+     29.79
+    ],
+    "carries final: current -> A": [
+     6.635,
+     7.169
+    ],
+    "rush_yds final: current -> A": [
+     27.77,
+     29.8
+    ]
+   }
+  }
+ }
+}
