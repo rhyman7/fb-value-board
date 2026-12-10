@@ -612,6 +612,8 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .hist-rec { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 6px 0 4px; }
 .props-banner { border-left: 4px solid var(--flag); background: var(--raised); padding: 10px 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); max-width: 82ch; margin: 4px 0 14px; }
 .props-banner strong { color: var(--ink); }
+/* "Starter unclear": above the Props table, where a reader sees why a quarterback's props are missing (Dec 10, 2026) */
+.props-alert { margin: 0 0 10px; padding: 9px 12px; border-left: 3px solid var(--eg-warn, #f2b45a); background: rgba(242, 180, 90, .10); color: var(--ink); font-size: 14px; line-height: 1.45; max-width: 46em; }
 #props-table .lean { font-weight: 700; } #props-table .lean.o, #props-table .lean.u { white-space: nowrap; }
 #props-table td.px { color: var(--ink-2); } #props-table td.px b { color: var(--ink); font-weight: 600; }
 #props-table td.ladder { white-space: normal; text-align: left; padding: 8px 0 14px; background: var(--raised); }
@@ -1368,6 +1370,7 @@ td .act { font-weight: 700; }
           <label class="field-label" for="pr-search">Player<input class="money p-search" id="pr-search" type="search" placeholder="Search" autocomplete="off"></label>
         </div>
         <div class="hist-rec" id="props-rec"></div>
+        <p class="props-alert" id="props-alert" hidden></p>
         <div class="scroll props-wide"><table id="props-table" class="compact players" aria-labelledby="props-h"></table></div>
         <p class="note" id="props-foot"></p>
       </section>
@@ -3827,7 +3830,7 @@ const propsView = (function () {
     const conflicts = [...new Map(mainRows(d).filter(starterConflict).map(p => [p.g + "|" + p.n, p])).values()].map(p => {
       const qb = ((DATA.players && DATA.players.players) || []).find(q => q.game === p.g && q.team === p.t && q.pos === "QB" && q.proj && q.proj.pass_att > 0);
       return `Starter unclear: the books have passing lines for ${p.n} (${p.t}), and the board has ${qb ? qb.name : "another quarterback"} starting. His props are hidden until that is settled.`; });
-    const conflictNote = conflicts.length ? conflicts.join(" ") + " " : "";
+    $("#props-alert").replaceChildren(...conflicts.map(t => H("div", { text: t }))); $("#props-alert").hidden = !conflicts.length;    // above the table, not in the footnote
     rows = rows.filter(p => !dead(p));
     // every column sorts on what it shows; a blank ("–") always sorts last, whichever way
     const rng = p => { const o = p.s === "anytime_td" ? null : look(p); return o ? [o.lo, o.hi] : null; };
@@ -3873,7 +3876,7 @@ const propsView = (function () {
     $("#props-table").replaceChildren(thead, tbody);
     $("#props-table").classList.add("m-cards"); foldTable($("#props-table"), 20, "props");
     $("#props-foot").textContent = rows.length
-      ? `${conflictNote}${rows.length} props${rows.length > 500 ? " (first 500 shown)" : ""}.${deadN ? " " + deadN + " line" + (deadN === 1 ? "" : "s") + " on players ruled out (or passing lines with no starter) hidden." : ""} Range: where about 80% of his outcomes land, from the model; open a row for his whole outlook (the chance of reaching any number) and the ladder. Ours, over: our chance the over hits. Books': their chance with the vig taken out, shaded toward the under on receptions, receiving yards and running-back rushing (−2.7 points) and toward the over on passing yards (+1.2), by how 2023-2025 lines settled (hover a shaded cell for the plain number; rows priced before Nov 10, 2026 are unshaded). Lean: the side our chance favours and by how many percentage points (a lean is not a bet). DK and FD: DraftKings' and FanDuel's over and under prices, with the book's own line when it differs from the row's. Close: the closing line and how far it moved. Result: what happened; green when it went the way we leaned. "Early" means the game has only its opening prices so far.${d.view === "latest" ? " Lines and prices are each game's latest daily pricing" + latestAt(d) + "; the record and the numbers above stay on the pricing run, where bets are decided." : ""} Quarterback lines assume he starts; a prop is void if the player does not play.`
+      ? `${rows.length} props${rows.length > 500 ? " (first 500 shown)" : ""}.${deadN ? " " + deadN + " line" + (deadN === 1 ? "" : "s") + " on players ruled out (or passing lines with no starter) hidden." : ""} Range: where about 80% of his outcomes land, from the model; open a row for his whole outlook (the chance of reaching any number) and the ladder. Ours, over: our chance the over hits. Books': their chance with the vig taken out, shaded toward the under on receptions, receiving yards and running-back rushing (−2.7 points) and toward the over on passing yards (+1.2), by how 2023-2025 lines settled (hover a shaded cell for the plain number; rows priced before Nov 10, 2026 are unshaded). Lean: the side our chance favours and by how many percentage points (a lean is not a bet). DK and FD: DraftKings' and FanDuel's over and under prices, with the book's own line when it differs from the row's. Close: the closing line and how far it moved. Result: what happened; green when it went the way we leaned. "Early" means the game has only its opening prices so far.${d.view === "latest" ? " Lines and prices are each game's latest daily pricing" + latestAt(d) + "; the record and the numbers above stay on the pricing run, where bets are decided." : ""} Quarterback lines assume he starts; a prop is void if the player does not play.`
       : "No props match.";
   }
 

@@ -727,7 +727,8 @@ boards in detail; this file is the rules.
   a DraftKings or FanDuel passing-yards main line whom the board gives no passes gets the reason `starter`
   on every one of his prop rows (`propmarket.starter_conflict`, a line in the build log). The Props section
   hides his props and says "Starter unclear: the books have passing lines for X (TEAM), and the board has Y
-  starting"; his rows are left out of the Props record and calibration (`propboard.summary`). The prop log
+  starting" in its own strip above the table (`#props-alert`, `.props-alert`; moved out of the footnote on
+  Dec 10, 2026, Ryan approved the mockup; hidden when there is no conflict); his rows are left out of the Props record and calibration (`propboard.summary`). The prop log
   still stores the numbers, so a test that reads it should drop rows whose `why_not` has `starter`. (2) **The
   board against itself:** the QB check (`qbcheck.own_conflicts`) lists teams where the game card's
   quarterback is not the one the player projections give the passes to; with (1) it goes into
