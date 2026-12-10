@@ -56,3 +56,27 @@ def test_apply_never_starts_a_quarterback_with_an_out_row(tmp_path, monkeypatch)
     out = qbcheck.apply(res, 2026, path)
     assert out["applied"] == [] and out["skipped"][0]["why"].startswith("nfelo's quarterback has an out row")
     assert (pd.read_csv(path, dtype=str).kind == "starter").sum() == 0
+
+
+def test_starter_conflicts_reach_the_phone_once(tmp_path, monkeypatch):
+    own = [{"game_id": "2026_14_HOU_WAS", "team": "WAS", "card": "Jayden Daniels", "passes_to": "Marcus Mariota"}]
+    books = [{"game_id": "2026_14_HOU_WAS", "team": "WAS", "posted": "Jayden Daniels"}]
+    empty = pd.DataFrame({"game_id": ["g"], "team": ["KC"], "board_qb": ["A"], "kickoff": ["2026-12-13T18:00Z"]})
+    monkeypatch.setattr(qbcheck, "OUT", tmp_path)
+    monkeypatch.setattr(qbcheck, "board_starters", lambda today: empty)
+    monkeypatch.setattr(qbcheck, "nfelo_starters", lambda today: pd.DataFrame({"game_id": ["g"], "date": ["2026-12-13"], "team": ["KC"], "nfelo_qb": ["A"]}))
+    monkeypatch.setattr(qbcheck, "own_conflicts", lambda today: own)
+    monkeypatch.setattr(qbcheck, "book_conflicts", lambda today: [])
+    first = qbcheck.run()
+    text = qbcheck.push_text(first)
+    assert text.splitlines()[0] == "Starter unclear: WAS"
+    assert "the game card has Jayden Daniels, the player projections give the passes to Marcus Mariota" in text
+    assert qbcheck.push_text(qbcheck.run()) == ""                      # same conflict next day: nothing sent
+    monkeypatch.setattr(qbcheck, "book_conflicts", lambda today: books)
+    third = qbcheck.push_text(qbcheck.run())                           # a new kind of conflict: only that one
+    assert "the books post passing lines for Jayden Daniels" in third and "game card" not in third
+    monkeypatch.setattr(qbcheck, "own_conflicts", lambda today: [])
+    monkeypatch.setattr(qbcheck, "book_conflicts", lambda today: [])
+    assert qbcheck.push_text(qbcheck.run()) == ""                      # settled: nothing sent
+    monkeypatch.setattr(qbcheck, "own_conflicts", lambda today: own)
+    assert qbcheck.push_text(qbcheck.run()).startswith("Starter unclear: WAS")   # back again: sent again

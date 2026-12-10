@@ -140,6 +140,11 @@ def run(now: dt.datetime | None = None) -> dict:
     except Exception as e:  # noqa: BLE001  (the check itself must not fail on these)
         print(f"  own / books starter conflicts not read: {e!r}")
         res["own"], res["books"] = [], []
+    # the phone hears about a starter conflict once, on the first check that sees it (Dec 10, 2026)
+    res["conflict_key"] = sorted([f"own|{x['game_id']}|{x['team']}|{x['card']}|{x['passes_to']}" for x in res["own"]]
+                                 + [f"books|{x['game_id']}|{x['team']}|{x['posted']}" for x in res["books"]])
+    seen = set(json.loads(last.read_text()).get("conflict_key", [])) if last.exists() else set()
+    res["conflict_new"] = [k for k in res["conflict_key"] if k not in seen]
     last.write_text(json.dumps(res, indent=1))
     print(f"QB check: {res['compared']} starters compared over {res['games']} games, "
           f"{len(res['disagree'])} disagree{' (changed)' if res['changed'] else ''}, {res['not_in_nfelo']} not in nfelo's file yet")
@@ -215,6 +220,22 @@ def apply(res: dict, season: int, path=None) -> dict:
     return out
 
 
+def push_text(res: dict) -> str:
+    """The phone push for starter conflicts this check saw for the first time: the title on the first
+    line, then one line per conflict. Empty when there is nothing new, so nothing is sent."""
+    new = set(res.get("conflict_new") or [])
+    own = [x for x in res.get("own") or [] if f"own|{x['game_id']}|{x['team']}|{x['card']}|{x['passes_to']}" in new]
+    books = [x for x in res.get("books") or [] if f"books|{x['game_id']}|{x['team']}|{x['posted']}" in new]
+    if not own and not books:
+        return ""
+    teams = sorted({x["team"] for x in own + books})
+    lines = [f"Starter unclear: {', '.join(teams)}"]
+    lines += [f"{x['game_id']} {x['team']}: the game card has {x['card']}, the player projections give the passes to {x['passes_to']}." for x in own]
+    lines += [f"{x['game_id']} {x['team']}: the books post passing lines for {x['posted']}, and the board has him at 0 passes. His props are hidden." for x in books]
+    lines += ["A starter row in data/overrides.csv settles it."]
+    return "\n".join(lines)
+
+
 def issue_body(res: dict) -> str:
     """Markdown for the GitHub issue the workflow opens or updates."""
     extra = [f"- {x['game_id']} {x['team']}: the game card has **{x['card']}**, the player projections give the passes to **{x['passes_to']}**." for x in res.get("own") or []]
@@ -236,5 +257,8 @@ if __name__ == "__main__":
     if "--apply" in sys.argv[1:]:
         from .data import current_season
         apply(r, current_season())
+    if "--push" in sys.argv[1:]:        # the workflow sends this file through ntfy when it is not empty
+        from pathlib import Path
+        Path(sys.argv[sys.argv.index("--push") + 1]).write_text(push_text(r))
     if "--issue-body" in sys.argv[1:]:
         (OUT / "issue.md").write_text(issue_body(r))
