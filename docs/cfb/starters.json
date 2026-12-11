@@ -1,128 +1,20 @@
 {
  "_about": "This week's starting QB for every FBS team playing, checked on every daily run (WEEKLY_PROMPT.md step 7e). scripts/build_data.py uses it for the game header (this week and later unplayed weeks) and the EPA page, only while 'week' matches the build's current week. status: confirmed / reported (a change from the last game's starter), uncertain (open question; the listed QB is the default and the note names the alternative), no change.",
  "season": 2026,
- "week": 14,
- "checked": "2026-12-04",
+ "week": 15,
+ "checked": "2026-12-11",
  "starters": {
-  "Jacksonville State": {
-   "qb": "Caden Creel",
-   "status": "no change",
-   "source": "ABC 33/40, Nov 21, 2026",
-   "note": "Creel led comeback to clinch CUSA title game; no injury or QB-change reports found"
-  },
-  "Liberty": {
-   "qb": "Deshawn Purdie",
-   "status": "no change",
-   "source": "WDBJ7, Nov 29, 2026",
-   "note": "Called starting QB; 21/25, 361 yds vs Missouri State Nov 28; no injury mentioned"
-  },
-  "Louisiana Tech": {
-   "qb": "Blake Baker",
-   "status": "no change",
-   "source": "no new 2026 report found",
-   "note": "No injury or QB-change reporting after 41-3 loss at Georgia Southern Nov 28"
-  },
-  "Georgia Southern": {
-   "qb": "Max Johnson",
-   "status": "no change",
-   "source": "WTOC, Nov 28, 2026",
-   "note": "Weston Bryan had 2 pass TD + 54-yd rush TD in situational role vs La Tech; no Johnson injury reported; Questionable tag looks stale"
-  },
-  "Texas Tech": {
-   "qb": "Thomas Castellanos",
-   "status": "no change",
-   "source": "Deseret News, Nov 30, 2026",
-   "note": "Starter for 5 straight games since Hammond benched; no injury reported"
-  },
-  "Utah": {
-   "qb": "Devon Dampier",
-   "status": "no change",
-   "source": "KUTV (AP), Nov 28, 2026",
-   "note": "5 TDs vs WVU Nov 27; sat 2nd half to stay healthy, no injury reported"
-  },
-  "San Diego State": {
-   "qb": "Stone Saunders",
-   "status": "no change",
-   "source": "SportsGrid, Nov 22, 2026",
-   "note": "Saunders started vs Boise in Nov 21 win; backup Jayden Denegal doubtful (ankle)"
-  },
-  "Boise State": {
-   "qb": "Maddux Madsen",
-   "status": "no change",
-   "source": "SportsGrid, Nov 22, 2026",
-   "note": "Madsen starter; no injury news"
-  },
-  "North Dakota State": {
-   "qb": "Preston Brown",
-   "status": "uncertain",
-   "source": "no new reporting found after Nov 28, 2026",
-   "note": "Nathan Hayes questionable (oblique), could return to start; Brown started last week"
-  },
-  "New Mexico": {
-   "qb": "Luke Moga",
-   "status": "no change",
-   "source": "Albuquerque Journal, Nov 29, 2026",
-   "note": "Moga led offense vs Air Force; no QB injury news; Toa Fa'avae alternative"
-  },
-  "Wake Forest": {
-   "qb": "Gio Lopez",
-   "status": "no change",
-   "source": "SI (Wake Forest), Nov 30, 2026",
-   "note": "Dickert praised Lopez at ACC title media availability; no injury mentioned. ACC report lists him Probable"
-  },
-  "Miami": {
-   "qb": "Darian Mensah",
-   "status": "no change",
-   "source": "SI (Wake Forest), Nov 30, 2026",
-   "note": "Named as Miami QB in ACC title preview; no injury news"
-  },
-  "Toledo": {
-   "qb": "John Alan Richter",
-   "status": "no change",
-   "source": "web search, Dec 4, 2026",
-   "note": "No 2026 reports of a QB injury or change found"
-  },
-  "Buffalo": {
-   "qb": "Jason Wright",
-   "status": "no change",
-   "source": "ESPN player page, Dec 4, 2026",
-   "note": "Listed Active; backup Elijah Holmes out (knee)"
-  },
-  "Texas": {
-   "qb": "Arch Manning",
-   "status": "no change",
-   "source": "TSN, Nov 30, 2026",
-   "note": "Named a headline QB in SEC title preview; no injury mentioned"
-  },
-  "Georgia": {
-   "qb": "Gunner Stockton",
-   "status": "no change",
-   "source": "no new 2026 report found, Dec 4 2026",
-   "note": "No injury or change reported; search only returned 2024 SEC title stories"
-  },
-  "North Texas": {
-   "qb": "James Tyre",
-   "status": "uncertain",
-   "source": "Heavy, Nov 29 2026; A to Z Sports, Nov 15 2026",
-   "note": "WR-turned-QB Tyre led win over UAB; starter for title game not named. Alt Tayven Jackson (collarbone, feared season-ending, questionable at best)"
-  },
-  "UTSA": {
-   "qb": "Owen McCown",
-   "status": "no change",
-   "source": "PickDawgz preview, ~Dec 2 2026",
-   "note": "Listed as UTSA QB; no injury reported"
-  },
-  "Indiana": {
-   "qb": "Josh Hoover",
+  "Navy": {
+   "qb": "Jackson Gutierrez",
    "status": "reported",
-   "source": "TSN/AP, Dec 1 2026; ClutchPoints, Nov 29 2026",
-   "note": "Throwing shoulder near 100% per Cignetti; expected to start. Alt Grant Wilson"
+   "source": "American Legion (legion.org), Dec 9, 2026",
+   "note": "Gutierrez named as Navy QB who took over the starting role (Newberry quoted); Evan Blouir tagged Out (injury); no report of a Woodson start"
   },
-  "UCLA": {
-   "qb": "Ty Dieffenbach",
-   "status": "reported",
-   "source": "TSN/AP, Dec 1 2026",
-   "note": "Playing through hip/left leg injury; AP says UCLA relying on him. Alt Madden Iamaleava; Nico Iamaleava out (ACL)"
+  "Army": {
+   "qb": "Cale Hellums",
+   "status": "no change",
+   "source": "American Legion (legion.org), Dec 9, 2026",
+   "note": "Hellums listed as Army QB in game preview; no 2026 injury or benching reports found"
   }
  }
 }

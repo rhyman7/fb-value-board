@@ -1,5 +1,5 @@
 {
- "written": "2026-12-11T14:42:47Z",
+ "written": "2026-12-11T14:50:42Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -299,100 +299,343 @@
   ]
  },
  "cfb": {
-  "board_week": 14,
-  "board_built": "2026-12-11T06:12:00Z",
+  "board_week": 15,
+  "board_built": "2026-12-11T14:49:00Z",
   "props_week": 15,
   "newest_price": "2026-12-11T05:50:15Z",
   "games": [
    {
-    "id": "2026_14_JVST_LIB",
-    "week": 14,
-    "label": "JVST at LIB",
-    "kickoff": "2026-12-04T23:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-03T15:02:44Z",
-    "close": "2026-12-04T20:46:01Z"
-   },
-   {
-    "id": "2026_14_LT_GASO",
-    "week": 14,
-    "label": "LT at GASO",
-    "kickoff": "2026-12-05T00:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-03T15:02:44Z",
-    "close": "2026-12-04T20:46:01Z"
-   },
-   {
-    "id": "2026_14_TTU_UTAH",
-    "week": 14,
-    "label": "TTU at UTAH",
-    "kickoff": "2026-12-05T01:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-03T15:02:44Z",
-    "close": "2026-12-04T20:46:01Z"
-   },
-   {
-    "id": "2026_14_SDSU_BOIS",
-    "week": 14,
-    "label": "SDSU at BOIS",
-    "kickoff": "2026-12-05T01:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-03T15:02:44Z",
-    "close": "2026-12-04T20:46:01Z"
-   },
-   {
-    "id": "2026_14_NDSU_UNM",
-    "week": 14,
-    "label": "NDSU at UNM",
-    "kickoff": "2026-12-05T02:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-03T15:02:44Z",
+    "id": "2026_01_KENN_TLSA",
+    "week": 1,
+    "label": "KENN at TLSA",
+    "kickoff": "2026-12-15T22:30:00Z",
+    "posted": false,
+    "pricing": null,
     "close": null
    },
    {
-    "id": "2026_14_WAKE_MIA",
-    "week": 14,
-    "label": "WAKE at MIA",
-    "kickoff": "2026-12-05T17:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-04T20:46:01Z",
+    "id": "2026_01_BUFF_UNT",
+    "week": 1,
+    "label": "BUFF at UNT",
+    "kickoff": "2026-12-16T02:00:00Z",
+    "posted": false,
+    "pricing": null,
     "close": null
    },
    {
-    "id": "2026_14_TOL_BUFF",
-    "week": 14,
-    "label": "TOL at BUFF",
-    "kickoff": "2026-12-05T17:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-04T20:46:01Z",
+    "id": "2026_01_USA_FRES",
+    "week": 1,
+    "label": "USA at FRES",
+    "kickoff": "2026-12-17T00:30:00Z",
+    "posted": false,
+    "pricing": null,
     "close": null
    },
    {
-    "id": "2026_14_TEX_UGA",
-    "week": 14,
-    "label": "TEX at UGA",
-    "kickoff": "2026-12-05T21:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-04T20:46:01Z",
-    "close": "2026-12-05T20:25:45Z"
+    "id": "2026_01_CONN_FAU",
+    "week": 1,
+    "label": "CONN at FAU",
+    "kickoff": "2026-12-18T16:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
    },
    {
-    "id": "2026_14_UNT_UTSA",
-    "week": 14,
-    "label": "UNT at UTSA",
-    "kickoff": "2026-12-06T01:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-04T20:46:01Z",
-    "close": "2026-12-05T20:25:45Z"
+    "id": "2026_01_CIN_ALA",
+    "week": 1,
+    "label": "CIN at ALA",
+    "kickoff": "2026-12-18T19:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
    },
    {
-    "id": "2026_14_IU_UCLA",
-    "week": 14,
-    "label": "IU at UCLA",
-    "kickoff": "2026-12-06T01:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-04T20:46:01Z",
-    "close": "2026-12-05T20:25:45Z"
+    "id": "2026_01_IU_BYU",
+    "week": 1,
+    "label": "IU at BYU",
+    "kickoff": "2026-12-19T01:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_IOWA_TENN",
+    "week": 1,
+    "label": "IOWA at TENN",
+    "kickoff": "2026-12-19T17:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_BOIS_TEX",
+    "week": 1,
+    "label": "BOIS at TEX",
+    "kickoff": "2026-12-19T20:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_TTU_MIA",
+    "week": 1,
+    "label": "TTU at MIA",
+    "kickoff": "2026-12-20T00:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_APP_MTSU",
+    "week": 1,
+    "label": "APP at MTSU",
+    "kickoff": "2026-12-21T16:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_WMU_TXST",
+    "week": 1,
+    "label": "WMU at TXST",
+    "kickoff": "2026-12-21T19:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_DEL_M-OH",
+    "week": 1,
+    "label": "DEL at M-OH",
+    "kickoff": "2026-12-22T18:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_TOL_GASO",
+    "week": 1,
+    "label": "TOL at GASO",
+    "kickoff": "2026-12-22T22:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_ASU_WASH",
+    "week": 1,
+    "label": "ASU at WASH",
+    "kickoff": "2026-12-23T01:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_UTSA_AFA",
+    "week": 1,
+    "label": "UTSA at AFA",
+    "kickoff": "2026-12-23T22:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_STAN_ORST",
+    "week": 1,
+    "label": "STAN at ORST",
+    "kickoff": "2026-12-24T00:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_LIB_UNM",
+    "week": 1,
+    "label": "LIB at UNM",
+    "kickoff": "2026-12-24T02:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_WYO_TULN",
+    "week": 1,
+    "label": "WYO at TULN",
+    "kickoff": "2026-12-24T19:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_SDSU_UNLV",
+    "week": 1,
+    "label": "SDSU at UNLV",
+    "kickoff": "2026-12-25T00:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_UVA_NU",
+    "week": 1,
+    "label": "UVA at NU",
+    "kickoff": "2026-12-26T17:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_JMU_PITT",
+    "week": 1,
+    "label": "JMU at PITT",
+    "kickoff": "2026-12-26T19:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_ILL_UNC",
+    "week": 1,
+    "label": "ILL at UNC",
+    "kickoff": "2026-12-26T20:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_MRSH_CMU",
+    "week": 1,
+    "label": "MRSH at CMU",
+    "kickoff": "2026-12-26T22:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_MINN_UCF",
+    "week": 1,
+    "label": "MINN at UCF",
+    "kickoff": "2026-12-27T00:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_DUKE_ARIZ",
+    "week": 1,
+    "label": "DUKE at ARIZ",
+    "kickoff": "2026-12-28T22:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_ECU_SC",
+    "week": 1,
+    "label": "ECU at SC",
+    "kickoff": "2026-12-29T19:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_HOU_ORE",
+    "week": 1,
+    "label": "HOU at ORE",
+    "kickoff": "2026-12-30T02:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_LOU_AUB",
+    "week": 1,
+    "label": "LOU at AUB",
+    "kickoff": "2026-12-30T16:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_PSU_UK",
+    "week": 1,
+    "label": "PSU at UK",
+    "kickoff": "2026-12-30T20:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_FLA_NEB",
+    "week": 1,
+    "label": "FLA at NEB",
+    "kickoff": "2026-12-31T17:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_SMU_UCLA",
+    "week": 1,
+    "label": "SMU at UCLA",
+    "kickoff": "2026-12-31T19:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_USC_MISS",
+    "week": 1,
+    "label": "USC at MISS",
+    "kickoff": "2026-12-31T20:45:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_BAY_MIZ",
+    "week": 1,
+    "label": "BAY at MIZ",
+    "kickoff": "2027-01-01T00:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_OU_WIS",
+    "week": 1,
+    "label": "OU at WIS",
+    "kickoff": "2027-01-02T17:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_MEM_LT",
+    "week": 1,
+    "label": "MEM at LT",
+    "kickoff": "2027-01-02T20:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_OHIO_NDSU",
+    "week": 1,
+    "label": "OHIO at NDSU",
+    "kickoff": "2027-01-02T21:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_ISU_LSU",
+    "week": 1,
+    "label": "ISU at LSU",
+    "kickoff": "2027-01-03T00:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
    },
    {
     "id": "2026_15_NAVY_ARMY",
