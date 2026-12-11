@@ -1,5 +1,5 @@
 {
- "written": "2026-12-11T04:26:30Z",
+ "written": "2026-12-11T05:50:15Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -293,7 +293,7 @@
   "board_week": 14,
   "board_built": "2026-12-10T15:29:00Z",
   "props_week": 14,
-  "newest_price": "2026-12-05T20:25:45Z",
+  "newest_price": "2026-12-11T05:50:15Z",
   "games": [
    {
     "id": "2026_14_JVST_LIB",
@@ -390,8 +390,8 @@
     "week": 15,
     "label": "NAVY at ARMY",
     "kickoff": "2026-12-12T20:00:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-11T05:50:15Z",
     "close": null
    }
   ]
