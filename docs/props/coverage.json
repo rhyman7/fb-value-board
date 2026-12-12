@@ -1,5 +1,5 @@
 {
- "written": "2026-12-12T05:51:06Z",
+ "written": "2026-12-12T06:13:51Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -300,7 +300,7 @@
  },
  "cfb": {
   "board_week": 15,
-  "board_built": "2026-12-11T15:32:00Z",
+  "board_built": "2026-12-12T06:11:00Z",
   "props_week": 15,
   "newest_price": "2026-12-12T05:51:05Z",
   "games": [
@@ -534,6 +534,15 @@
     "week": 1,
     "label": "ECU at SC",
     "kickoff": "2026-12-29T19:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_01_OKST_CLEM",
+    "week": 1,
+    "label": "OKST at CLEM",
+    "kickoff": "2026-12-29T22:30:00Z",
     "posted": false,
     "pricing": null,
     "close": null
