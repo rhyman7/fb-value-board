@@ -1,12 +1,12 @@
 name: QB starter check (nfelo)
 
-# Monday to Saturday from noon Eastern (once a day): compare the board's projected starting quarterbacks with
+# Monday to Saturday, scheduled for noon Eastern (once a day, whenever GitHub starts the run): compare the board's projected starting quarterbacks with
 # nfelo's (nflmodel/qbcheck.py), and where they differ take nfelo's pick as a starter override in
 # data/overrides.csv (never over a starter row entered by hand, and never for a QB with an out row). If anything changed, start the
 # Update board Action so the board uses it right away. A starter conflict the check sees for the first time (the board
 # against itself, or against the books' passing lines) goes to the phone through ntfy; it changes no override. Free: nfelo's public GitHub file; no Odds API.
 # GitHub schedules run in UTC (16:00 and 17:00 cover daylight and standard time) and often start
-# late; the gate step runs the check on the first scheduled run at or after noon ET each day.
+# many hours late; the gate step runs the check on any scheduled run when the last check is 18 hours old or more.
 
 on:
   schedule:
@@ -29,26 +29,25 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
-      - name: Noon or later in New York, and not checked yet today?
+      - name: No check in the last 18 hours?
         id: gate
-        # GitHub often starts scheduled runs hours late (Nov 3 and 4, 2026: about 4:40 PM ET), so
-        # an exact-noon gate skipped every run. Any scheduled run from noon ET on goes ahead once a
-        # day: data/qb_check/latest.json records the last check.
+        # GitHub often starts scheduled runs hours late. Until Dec 11, 2026 the gate wanted "noon ET or
+        # later, and not checked yet today"; on Dec 10 and 11 the noon runs started after 1 AM ET the next
+        # day, read as "before noon" and were skipped, so no check ran for three days. Now any scheduled
+        # run goes ahead when the last check (data/qb_check/latest.json) is 18 hours old or more: once a
+        # day however late the run starts, and the second of the two scheduled runs still skips.
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=yes" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          hour=$(TZ=America/New_York date +%H); today=$(TZ=America/New_York date +%F)
-          last=""
+          age=999
           if [ -f data/qb_check/latest.json ]; then
-            last=$(python3 -c "import json,datetime as d,zoneinfo as z; t=json.load(open('data/qb_check/latest.json'))['checked_utc']; print(d.datetime.strptime(t,'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=d.timezone.utc).astimezone(z.ZoneInfo('America/New_York')).date())")
+            age=$(python3 -c "import json,datetime as d; t=json.load(open('data/qb_check/latest.json'))['checked_utc']; print(int((d.datetime.now(d.timezone.utc)-d.datetime.strptime(t,'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=d.timezone.utc)).total_seconds()//3600))")
           fi
-          if [ "$hour" -lt 12 ]; then
-            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Before noon Eastern; skipping."
-          elif [ "$last" = "$today" ]; then
-            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Already checked today ($today); skipping."
+          if [ "$age" -lt 18 ]; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Checked $age hours ago; skipping."
           else
-            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "run=yes" >> "$GITHUB_OUTPUT"; echo "Last check $age hours ago; running."
           fi
       - uses: actions/setup-python@v6
         if: steps.gate.outputs.run == 'yes'

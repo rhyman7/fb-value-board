@@ -783,8 +783,10 @@ boards in detail; this file is the rules.
   only touch games not yet played, so they lapse by themselves; delete stale rows when you
   see them. Hand edits go through a PR like any other change; after merging, run **Update
   board** so the board picks them up. One Action writes this file: the **QB starter check**
-  (`qb-check.yml`, `nflmodel/qbcheck.py`; Mon-Sat, once a day from noon ET, since GitHub often
-  starts scheduled runs hours late) commits nfelo's pick as a `starter` row marked
+  (`qb-check.yml`, `nflmodel/qbcheck.py`; Mon-Sat, scheduled for noon ET; any scheduled run goes
+  ahead when the last check is 18 hours old or more, since GitHub often starts scheduled runs many
+  hours late: until Dec 11, 2026 the gate wanted "noon ET or later", runs that started after
+  midnight were skipped, and no check ran Dec 9-11) commits nfelo's pick as a `starter` row marked
   "(auto, qbcheck)" where nfelo and the board disagree, then starts Update board. It never
   replaces a hand-entered starter row and never starts a quarterback with an `out` row for
   that game, so when nfelo's list is behind the news, a hand `starter` row (or `out` row) wins.
