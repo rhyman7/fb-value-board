@@ -612,6 +612,22 @@ boards in detail; this file is the rules.
   name the other team home: on Dec 1, 2026 ESPN started listing Indiana home for the Big Ten
   Championship, the frame had UCLA, and the consensus line read UCLA -14 (`data/cfb/line_history.csv`
   keeps those rows; Pinnacle-anchored numbers were right). Pinned by `tests/test_cfb_lines_orient.py`.
+- **Late college finals come from ESPN's scoreboard, for grading only (fix G3, Dec 11, 2026).** cfbfastR
+  usually posts a final 8-16 h after kickoff, but took up to 96 h in week 10 and 134-159 h in week 14 of
+  2026. `cfbmodel/espnfinal.fill`, called in `cfbmodel/pipeline.py` after the model has run, takes a
+  board game with no cfbfastR final that kicked off 30+ h ago (`HOURS`; at most `MAX_DAYS` back) and,
+  if ESPN's scoreboard marks it completed, fills its score (and half-time score) into a copy of the
+  games frame, `graded_games`. Matched by `game_id` (ESPN's event id) and put on the frame's home team
+  by team id; teams that match neither way are skipped. Only the records grade from `graded_games`:
+  the ledger, Best Bets, the Recommended list, the archive and `meta.games_through`. **The model never
+  sees ESPN's score** (ratings and player projections wait for cfbfastR), and **college props are not
+  graded from it** (they need cfbfastR's player box score; ESPN's football box lists only players with
+  a stat). Each game filled is logged once in `data/cfb/espn_finals.csv` (committed by
+  `update-cfb.yml`; `meta.espn_finals` lists this build's). Once cfbfastR posts, its final is used;
+  `espnfinal.check` compares the two, and a difference raises a GitHub warning and `meta.espn_mismatch`.
+  Rows already graded on ESPN's score are **not** regraded automatically: that is a records change
+  and needs Ryan's OK. Any failure leaves games ungraded, as before. Pinned by
+  `tests/test_cfb_espn_finals.py`.
 - **College player projections, defense against each position.** `cfbmodel.players.walk_forward`
   ends with `nflmodel.dvp` applied to `players.DVP_PAIRS`, fitted on the seasons it projected
   before each one (it projects `DVP_FIT_SEASONS` seasons before `first_test` for that and drops

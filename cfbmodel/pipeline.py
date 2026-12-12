@@ -192,11 +192,29 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
         traceback.print_exc()
         print(f"  player projections skipped ({exc})")
 
+    # Fix G3 (Dec 11, 2026): late college finals from ESPN's scoreboard, for grading only. The
+    # model above used `games` as cfbfastR has it; the records below grade from `graded_games`.
+    graded_games, espn_halves, espn_note = games, {}, {}
+    try:
+        from . import espnfinal
+        graded_games, espn_halves = espnfinal.fill(games)
+        newly = graded_games["played"] & ~games["played"]
+        espn_note = {"espn_finals": sorted(int(x) for x in graded_games.loc[newly, "game_id"])}
+        bad = espnfinal.check(games)
+        if bad:
+            espn_note["espn_mismatch"] = bad
+            print(f"::warning title=College finals (ESPN vs cfbfastR)::{len(bad)} game(s) graded from ESPN now have a "
+                  f"different cfbfastR final: {bad}. Their records were graded on ESPN's score; regrade them only with Ryan's OK.")
+    except Exception as exc:
+        print(f"  ESPN finals skipped ({exc})")
+        graded_games, espn_halves = games, {}
+
     out = {
         "meta": {
             "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "season": season, "week": int(order_now % 100),
-            "games_through": pd.Timestamp(games[games.played].kickoff.max()).tz_convert("America/New_York").strftime("%b %-d, %Y"),
+            "games_through": pd.Timestamp(graded_games[graded_games.played].kickoff.max()).tz_convert("America/New_York").strftime("%b %-d, %Y"),
+            **espn_note,
             "seasons_of_data": f"{C.FIRST_SEASON}-{season}",
             "kelly_fraction": C.KELLY_FRACTION, "max_stake": C.MAX_STAKE, "max_game_stake": C.MAX_GAME_STAKE, "colors": colors,
             "haircut": haircut, "haircut_on": bool(C.EDGE_HAIRCUT), "haircut_factor": h_factor,
@@ -253,10 +271,12 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
                     ledger.pin_moves(slate["games"], C.DATA / "ledger.csv", flag, now_q, lambda df: bets.curves(df, dist, "line"))
         except Exception as exc:
             print(f"  Pinnacle since flagged skipped ({exc})")
-        done = cur[cur.played]
+        gcur = graded_games[graded_games.season == season]     # cfbfastR finals plus any late ESPN finals (fix G3)
+        done = gcur[gcur.played]
         close = market.closing_quotes(done, "cfb", {g.game_id: pd.Timestamp(g.kickoff) for g in done.itertuples()}, names={v: k for k, v in names.items()})
         scores = {str(int(g.game_id)): (g.home_score, g.away_score) for g in done.itertuples()}
         halves = {str(int(h.game_id)): (h.home_h1, h.away_h1) for h in half.itertuples()} if len(half) else {}
+        halves.update({k: v for k, v in espn_halves.items() if k not in halves})
         n_graded = ledger.grade(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", scores, close_by_id(close),
                                 lambda df: bets.curves(df, dist, "line"), halves=halves)
         try:                                      # Pinnacle moved our way (ledger.fill_discovery): display only
@@ -312,10 +332,10 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     try:
         week_now = int(order_now % 100)
         have_past = any(int(f.stem.split("_w")[1]) < week_now for f in archive.ARCH.glob(f"{season}_w*.json"))
-        done = games[games.played & (games.season == season)]
+        done = graded_games[graded_games.played & (graded_games.season == season)]   # incl. late ESPN finals (fix G3)
         close = market.closing_quotes(done, "cfb", {g.game_id: pd.Timestamp(g.kickoff) for g in done.itertuples()},
                                       names={v: k for k, v in names.items()})
-        archive.update(out, games, pg, verbose=verbose, close=close,
+        archive.update(out, graded_games, pg, verbose=verbose, close=close,
                        curve=lambda df: bets.curves(df, dist, "line"), info=pinfo)
         if not have_past or with_backtest:
             backfill(out, frame, games, dist, engine, abbr, names, season, ptable, pg, verbose)
