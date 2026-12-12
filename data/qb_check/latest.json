@@ -1,8 +1,8 @@
 {
- "checked_utc": "2026-12-09T01:45:36Z",
- "games": 17,
- "compared": 30,
- "not_in_nfelo": 2,
+ "checked_utc": "2026-12-12T08:07:27Z",
+ "games": 18,
+ "compared": 28,
+ "not_in_nfelo": 4,
  "disagree": [
   {
    "game_id": "2026_14_CHI_MIA",
@@ -12,8 +12,23 @@
    "kickoff": "2026-12-13T18:00Z"
   }
  ],
- "changed": true,
+ "changed": false,
  "key": [
   "2026_14_CHI_MIA|MIA|Kyle McCord|Malik Willis"
+ ],
+ "own": [
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": "WAS",
+   "card": "Jayden Daniels",
+   "passes_to": "Marcus Mariota"
+  }
+ ],
+ "books": [],
+ "conflict_key": [
+  "own|2026_15_ATL_WAS|WAS|Jayden Daniels|Marcus Mariota"
+ ],
+ "conflict_new": [
+  "own|2026_15_ATL_WAS|WAS|Jayden Daniels|Marcus Mariota"
  ]
 }
