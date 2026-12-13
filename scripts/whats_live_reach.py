@@ -12,7 +12,8 @@ found. It passed for two weeks while the college stacked margin never reached th
 the same inputs, and the check fails if nothing the board writes under docs/ changed.
 
 - `flip.edits`: text replacements, each `find` must occur exactly once in its file (`to` replaces it);
-  `json_del` / `json_set` edit a key of a JSON file, `json_del_match` removes every key under a path
+  `json_del` / `json_set` edit a key of a JSON file (`json_set` needs the key to exist, unless
+  `"create": true`: a waiting row writing back a key it removed), `json_del_match` removes every key under a path
   that contains `contains`; `flip.delete` removes a file. `flip.note` says when the flip is not
   exactly the row's "off" (a fitted value has no off; the old values were not kept).
 - `flip.boards`: which builds to rerun, `nfl` (nflmodel.pipeline + the Props section) and/or `cfb`
@@ -106,7 +107,7 @@ def apply_flip(flip: dict, root: Path = ROOT) -> list[str]:
                 elif "json_del" in ed:
                     del parent[path[-1]]
                 else:
-                    if path[-1] not in parent:
+                    if path[-1] not in parent and not ed.get("create"):   # create: write back a removed key
                         raise KeyError(path[-1])
                     parent[path[-1]] = ed["value"]
             except (KeyError, IndexError, TypeError):

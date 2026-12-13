@@ -454,7 +454,7 @@ def test_college_legs_read_the_college_prop_widths():
     cfb = C.DATA / "cfb" / "prop_params.json"
     assert parlays.prop_params_path("cfb") == cfb and cfb.exists()
     a, b = json.loads(P.PARAMS_PATH.read_text()), json.loads(cfb.read_text())
-    # the correction is the NFL's, plus the college passing-TD map (Dec 1, 2026), which only adds a key
+    # the correction is the NFL's (the college passing-TD map, Dec 1, 2026, was switched off by fix H2, Dec 13)
     assert {k: v for k, v in b["isotonic"].items() if k != "pass_td|QB"} == a["isotonic"] and b["family"] == a["family"]
     assert b["yards"] != a["yards"] and set(b["yards"]) == set(a["yards"])
 

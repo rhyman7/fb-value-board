@@ -774,7 +774,7 @@ rung chances worse. Nothing changed on the boards. Run twice, identical output. 
 
 ## The books' no-vig or a capped blend as the college prop price (Dec 5, 2026, fix E8): Props section a trade-off (7 of 8), Parlays nudge stays (full entry in FEATURES.md)
 
-On 2024-25 lines (game-day and bet-time), the books' no-vig (A) and A + 20% toward the model capped at 3 points (B) both beat the model's chance on 7 of 8 measures for the college Props section's headline. Both lose on passing TDs, where the model carries the provisional `pass_td|QB` map (fitted on 2024, so in-sample there). B beats A by 0.0009 ± 0.0002. A trade-off: per decision 0.3 nothing goes live. On the Parlays legs, A is worse than the current nudge on all 8, so the nudge stays as tested on Nov 13. Results: `claude/e8-books-price-props-results-2026-12-05.md`.
+On 2024-25 lines (game-day and bet-time), the books' no-vig (A) and A + 20% toward the model capped at 3 points (B) both beat the model's chance on 7 of 8 measures for the college Props section's headline. Both lose on passing TDs, where the model carries the provisional `pass_td|QB` map (fitted on 2024, so in-sample there; switched off Dec 13, 2026 by fix H2 for clipping its tails to 0.1% and 99.9%). B beats A by 0.0009 ± 0.0002. A trade-off: per decision 0.3 nothing goes live. On the Parlays legs, A is worse than the current nudge on all 8, so the nudge stays as tested on Nov 13. Results: `claude/e8-books-price-props-results-2026-12-05.md`.
 
 ## A "smaller role when he plays" factor for Questionable/GTD players (Dec 5, 2026, fix E9): not kept, nothing went to the holdout
 

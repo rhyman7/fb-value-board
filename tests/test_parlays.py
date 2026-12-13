@@ -1,5 +1,6 @@
 """The Parlays page's legs (nflmodel/parlays.py): push math, the haircut, prop guards."""
 import numpy as np
+import pandas as pd
 
 from nflmodel import parlays as X
 
@@ -97,16 +98,20 @@ def test_college_uses_its_own_side_total_pairs():
     assert {k: v for k, v in nfl.items() if not k.startswith("gg|")} == {k: v for k, v in cfb.items() if not k.startswith("gg|")}
 
 
-def test_college_passing_td_correction_lowers_the_chance():
-    """College QB passing TDs carry their own correction (Dec 1, 2026); it only ever lowers the middle a little."""
-    from nflmodel import props as P
+def test_college_passing_td_map_is_off_and_nothing_is_clipped():
+    """The college pass_td|QB map (Dec 1, 2026) clipped chances <= 0.223 to 0.001 and >= 0.777 to 0.999;
+    fix H2 (Dec 13, 2026) switched it off. College QBs use the college pass_td map, which doesn't clip."""
+    import json
+    from nflmodel import config as C, props as P
     m = P.PropModel.load(X.prop_params_path("cfb"))
-    assert "pass_td|QB" in m.iso
-    base = m.iso["pass_td"]
-    x = np.linspace(0.35, 0.6, 26)
-    fixed, before = m.iso["pass_td|QB"](x), base(x)
-    assert np.all(np.diff(m.iso["pass_td|QB"](np.linspace(0, 1, 101))) >= 0)
-    assert np.mean(fixed - before) < 0 and np.mean(np.abs(fixed - before)) < 0.08
+    assert "pass_td|QB" not in m.iso and "pass_td" in m.iso
+    d = pd.DataFrame({"pass_td_proj": [0.3, 0.9, 1.3, 1.7, 2.1, 3.0], "pass_att_proj": [20.0, 26, 30, 33, 36, 40]})
+    over, _, _ = m.probs(d, "pass_td", "QB", np.full(len(d), 0.5))
+    assert np.all((over > 0.01) & (over < 0.99)) and np.all(np.diff(over) > 0)
+    # the waiting row's flip still holds the old map, so it can be written back
+    row = next(r for r in json.loads((C.DATA / "whats_live.json").read_text())["waiting"] if r["id"] == "cfb-pass-td-correction")
+    old = row["flip"]["edits"][0]["value"]
+    assert row["flip"]["edits"][0]["create"] and len(old["x"]) == len(old["y"]) == 1001
 
 
 def test_alternate_rung_label_is_the_number_needed():
