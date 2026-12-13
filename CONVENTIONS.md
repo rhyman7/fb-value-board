@@ -1178,6 +1178,12 @@ boards in detail; this file is the rules.
   for 2027. Its old "comes off if worse" text now only names the measures. Not the OL name match
   (relabelled a data fix) or the `"fitted"` values. The Friday weight is also judged against weight 0
   (the market alone), on games from Dec 10, 2026 only. `whats_live.json` `recheck.bar` says the same.
+- **Named fallback for a window too small to judge (Dec 13, 2026, Ryan, decision H-D2/G1).** A live
+  row under about 100 scored units falls back to its documented `off`, unless its row's `rule`
+  names a different fallback, decided in writing before the recheck runs. Only `nfl-friday-weight`
+  names one: it keeps its live value (0.156) until its 2027 recheck, with its shadow columns
+  logging, because both the 2019-25 walk-forward and the clean post-Nov 19 games favour it over
+  0.290. A new named fallback needs Ryan's OK before the run, never after seeing which way it cuts.
 - **Judge each piece on its own when the change splits (Nov 29, 2026, Ryan).** If a change can be
   switched on for one stat, position or league without the others (it has a per-piece switch, or
   can be given one), the plan says so before the run, lists the pieces, and gives each piece its own
@@ -1790,7 +1796,9 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   cached per past season in `data/cache/bettime_qb_<season>.csv` and `injury_groups_bt_<season>.csv` (the
   first build of a new season downloads that season's injury reports and rosters once, about a minute).
   A failure keeps the game-day weight. Rechecked in January on the forecast log's logged inputs (Project doc
-  `claude/january-recheck-additions.md`); `FRIDAY_WEIGHT = False` puts the board back as it was.
+  `claude/january-recheck-additions.md`); `FRIDAY_WEIGHT = False` puts the board back as it was. If
+  January's window (about 63 games) is too small to judge, it stays on at 0.156 until the 2027 recheck
+  (named fallback, decision H-D2/G1, Dec 13, 2026), not 0.290.
 - **College market-residual margin: switched off** (applied Nov 19, 2026 on Ryan's call on an 11-of-12 trade-off;
   **off since Dec 3, 2026**, Project doc `claude/fix-decisions.md` decision 0.1, fix A3; CFB_FEATURES.md
   "Market-residual margin"; Project docs `claude/plan-fresh-eyes-structure-tests-2026-11-19.md`,
