@@ -20,6 +20,7 @@ def bet(market, side, books, gap=0.0, opener_gap=None):
 
 def game(gid, margin, total, bets, week=12, mtotal=44.5, **kw):
     away, home = gid.split("_")[2:4]
+    kw.setdefault("anchor", "pinnacle")                   # the sharp book priced it, unless a test says not
     return {"id": gid, "week": week, "home": home, "away": away, "market": {"spread": 3.0, "total": mtotal},
             "model": {"margin": margin, "total": total}, "opening_spread": 3.0, "opening_total": mtotal, "bets": bets, **kw}
 
@@ -58,6 +59,18 @@ def test_price_pick_needs_one_of_the_two_books_and_the_model_on_its_side():
     b_thin = bet("Moneyline", "home", [quote("fanduel", None, -150, ev_line=0.005)], gap=0.5)
     got = R.price_picks(game("2026_12_AAA_BBB", 3.5, 44.0, [b_ok, b_no, b_thin]))
     assert [(b["market"], q["book"]) for _, b, q, _ in got] == [("Spread", "draftkings")]
+
+
+def test_price_pick_needs_a_pinnacle_line():
+    # fix H3 (Dec 13, 2026): on a consensus-anchored game ev_line is against an average nobody can bet
+    b_ok = bet("Moneyline", "away", [quote("fanduel", None, -370, ev_line=0.02)], gap=0.5)
+    assert R.price_picks(game("2026_15_SEA_PHI", -8.8, 44.0, [b_ok], anchor="consensus")) == []
+    bare = game("2026_15_SEA_PHI", -8.8, 44.0, [b_ok]); bare.pop("anchor")
+    assert R.price_picks(bare) == []                                                        # no anchor recorded: consensus
+    assert len(R.price_picks(game("2026_15_SEA_PHI", -8.8, 44.0, [b_ok], anchor="pinnacle"))) == 1
+    # the opener tracks are not affected by the anchor
+    g = game("2026_12_AAA_BBB", 6.0, 44.0, [bet("Spread", "home", [quote("fanduel", -3.0, -112)], opener_gap=3.0)], anchor="consensus")
+    assert len(R.opener_picks(g, "nfl")) == 1
 
 
 def test_record_is_written_once_and_never_changes(tmp_path):

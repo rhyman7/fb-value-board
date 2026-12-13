@@ -188,6 +188,16 @@ boards in detail; this file is the rules.
   `_teasers` pairs legs only within one NFL week; a leg with no partner in its week waits for a
   later build. Three of the first six teasers spanned two weeks. `tests/test_recommended.py`
   pins both, with the rule text.
+- **NFL price picks need Pinnacle's line (fix H3, Dec 13, 2026; Ryan approved).** The Dec 3
+  board rule (a price bet needs Pinnacle's line, below) never reached the Recommended list:
+  `recommended.price_picks` read each book's `ev_line` without checking the anchor, and on a
+  consensus-anchored game `ev_line` is measured against the consensus line. Picks like SEA to win
+  -370 (Dec 11, week 15) were published that way. Now `price_picks` returns nothing on a game where
+  `sheet.sharp_anchored(g)` is False (no `anchor` counts as consensus); the opener and teaser tracks
+  don't read the anchor and are unchanged. Same track key: this makes the code meet the track's
+  own written rule ("beats the sharp book's fair price"), dated on the page. Picks published before
+  it are unchanged in the files (append-only); what happens to them is decision H-D5
+  (`claude/fix-decisions.md`). `tests/test_recommended.py` pins it.
 - **Opener totals are sized from the totals record (Dec 3, 2026; Ryan's choice A).** `sheet._rate`
   read the totals record only under `openers["total"]`, the college report's name; the NFL report
   calls it `openers["totals"]`, so an NFL total flagged off the opener fell through to the spread

@@ -17,6 +17,9 @@ by hand then, never by this code):
   nfl_price_agree   A DraftKings, FanDuel or Kalshi price beats the sharp book's no-vig number by
                     sheet.PRICE_MIN and the model is on the same side of the sharp line
                     (claude/betting-strategies.md, strategy 3). Spread, total or moneyline.
+                    Only on a game Pinnacle has priced (sheet.sharp_anchored; from Dec 13, 2026,
+                    fix H3): on a consensus-anchored game ev_line is measured against an average
+                    nobody can bet, which the board itself stopped counting on Dec 3.
   nfl_wong_teaser   Wong underdog teasers (strategy 2): underdogs +1.5 to +2.5 at one of the two
                     books, total 49.5 or less, teased 6, two legs from different games at the
                     same book. Teaser prices are not fetched: graded at -120, the worst price
@@ -109,7 +112,7 @@ TRACKS = [
      "The model is 2+ points off the opening spread, and still 2+ off the spread at the best of DraftKings, FanDuel and Kalshi. The pick is the model's side. From Dec 3, 2026: never at a price worse than -120.",
      "54.7%, +4.3% (plus or minus 3.7%) since 2019. The edge is in the very first number."),
     ("nfl_price_agree", "nfl", "NFL price, model agrees",
-     "DraftKings, FanDuel or Kalshi beats the sharp book's fair price by 1% or more, and the model is on the same side.",
+     "DraftKings, FanDuel or Kalshi beats the sharp book's fair price by 1% or more, and the model is on the same side. From Dec 13, 2026: only on a game Pinnacle has priced.",
      "24-14 in 2024-25, closing line value +4.4% (plus or minus 1.8%). Missed its pre-set test on one cell."),
     ("nfl_wong_teaser", "nfl", "Wong underdog teasers",
      "Underdogs of +1.5 to +2.5 teased 6 points, total 49.5 or less, two teams at -120 or better. Graded at -120. From Dec 3, 2026: both teams play in the same week.",
@@ -253,7 +256,11 @@ def opener_picks(g: dict, league: str) -> list[tuple[str, dict, dict, float]]:
 
 def price_picks(g: dict) -> list[tuple[str, dict, dict, float]]:
     """NFL price, model agrees: a DraftKings, FanDuel or Kalshi price that beats the sharp no-vig number
-    by sheet.PRICE_MIN, on a side the model's number is on (gap above zero)."""
+    by sheet.PRICE_MIN, on a side the model's number is on (gap above zero). Nothing on a game the
+    sharp book has not priced (fix H3, Dec 13, 2026): there `ev_line` is against the consensus line,
+    the same reason sheet.annotate gives such a side no price tier (Dec 3, 2026)."""
+    if not SH.sharp_anchored(g):
+        return []
     out = []
     for b in g.get("bets") or []:
         if b["market"] not in ("Spread", "Total", "Moneyline") or not _ok(b.get("gap")) or float(b["gap"]) <= 0:
