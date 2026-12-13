@@ -979,6 +979,23 @@ boards in detail; this file is the rules.
   marked. Derivative and alternate snapshots are fetched for some games only and are not in
   the log. `quotes_at` (Pinnacle moved our way, display only) does not read it.
   `tests/test_market.py` holds it.
+- **College postseason week (fix H1, Dec 13, 2026).** Bowls and playoff games are week
+  `config.POSTSEASON_WEEK` (20) everywhere the week is shown or keyed: the board's `week` and
+  `id` (`board.board_key`: `2026_20_CIN_ALA`), the archive file (`2026_w20.json`), Recommended
+  (so `cfb_spread_open`'s week >= 5 gate admits them), and the touchdown tracker's box scores.
+  Always go through `config.board_week(week, postseason)`; never write a games-frame `week`
+  straight to the board. The games frame keeps ESPN's raw week (1 for every postseason game),
+  because ESPN (`seasontype=3`) and CFBD (`seasonType=postseason`) number the postseason that
+  way: `pipeline.upcoming_weeks` splits the unplayed weeks into regular and postseason and
+  `pipeline.lines_for` asks each source for both. Before H1 the bowls were labelled week 1, in
+  `2026_w01.json`, and the line calls asked for regular-season week 1. **Sanctioned relabel:**
+  `cfbmodel/relabel_postseason.py` renamed the 38 bowls' records once (`2026_01_X` to
+  `2026_20_X`, week 1 to 20) in the Recommended picks, ledger and ledger status, Best Bets, the
+  parlay and forecast logs, and moved their archive entries from `w01` to `w20`. Bets, prices,
+  times and results were untouched. It ran at the first college build after the merge (marker
+  `data/cfb/relabel_postseason_done.json`, which keeps the id map) and then for `data/market` at
+  the first market alerts run (marker `data/market/relabel_postseason_done.json`). Don't run it
+  again or extend it to other seasons; 2027's bowls are labelled 20 from the start.
 - **The ledger (both boards): `data/ledger.csv`, `data/ledger_results.csv`, and the same
   under `data/cfb/`** (`nflmodel/ledger.py`). Every bet the sheet flags (a stake on the shown
   basis, or a price, opener or wind tier) is written down the first time it is flagged, at

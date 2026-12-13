@@ -37,6 +37,13 @@ def game_key(season, week, away, home) -> str:
     return f"{int(season)}_{int(week):02d}_{away}_{home}"
 
 
+def board_key(g, away: str, home: str) -> tuple[str, int]:
+    """(board id, week) for a games-frame row. Bowls and playoff games are week
+    config.POSTSEASON_WEEK, not ESPN's postseason week 1 (fix H1, Dec 13, 2026)."""
+    wk = C.board_week(g.week, getattr(g, "postseason", 0))
+    return game_key(g.season, wk, away, home), wk
+
+
 # --------------------------------------------------------------------------
 # Season box-score stats for the matchup ranks
 # --------------------------------------------------------------------------
@@ -377,8 +384,9 @@ def entries(up, dist, engine, builder, records_for, abbr, names, opened, quotes=
                            "value": _f(getattr(g, f"{side}_qb_val"), 3), "delta": _f(getattr(g, f"{side}_qb_delta"), 3)}
         w = wins.loc[g.game_id]
         src = getattr(g, "wind_source", "")
+        gkey, wk = board_key(g, aa, ha)
         games.append({
-            "id": game_key(g.season, g.week, aa, ha), "game_id": int(g.game_id), "week": int(g.week),
+            "id": gkey, "game_id": int(g.game_id), "week": wk,
             "date": when.strftime("%a %b %-d"), "time": when.strftime("%H:%M"),
             "kickoff": pd.Timestamp(g.kickoff).tz_convert("UTC").strftime("%Y-%m-%dT%H:%MZ"),
             "away": aa, "home": ha, "neutral": bool(g.neutral),

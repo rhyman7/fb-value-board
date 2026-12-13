@@ -44,21 +44,46 @@ def carry_players(prev: dict, stop: Exception) -> tuple[dict, str]:
     return board, as_of
 
 
+def upcoming_weeks(games: pd.DataFrame, season: int) -> tuple[list[int], list[int]]:
+    """The next two unplayed regular-season weeks, and the unplayed postseason weeks in ESPN's
+    numbering (bowls and the playoff are week 1 of season type 3). Before H1 (Dec 13, 2026) the
+    postseason's week 1 was asked for as regular-season week 1, which has no unplayed games."""
+    up = games[~games.played & (games.season == season)]
+    post = up["postseason"] == 1
+    return (sorted(int(w) for w in up.loc[~post, "week"].unique())[:2],
+            sorted(int(w) for w in up.loc[post, "week"].unique()))
+
+
+def lines_for(fetch, up_weeks: list[int], post_weeks: list[int]) -> pd.DataFrame:
+    """One source's lines for the upcoming regular-season weeks and the postseason
+    (fetch(weeks, postseason=...): espn.current_lines or cfbd.current_lines)."""
+    parts = [fetch(up_weeks)] if up_weeks else []
+    if post_weeks:
+        parts.append(fetch(post_weeks, postseason=True))
+    parts = [p for p in parts if p is not None and len(p)]
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
 def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, live: bool = True) -> dict:
     say = print if verbose else (lambda *a, **k: None)
+    try:                     # fix H1: relabel the bowls' week-1 records to week 20, once (Ryan chose option A, Dec 13, 2026)
+        from . import relabel_postseason
+        relabel_postseason.college(verbose=verbose)
+    except Exception as exc:
+        print(f"  H1 relabel skipped ({type(exc).__name__}: {exc}); it runs again next build")
     say("Loading college data ...")
     games, tg, qb = data.load_all(refresh=refresh, verbose=verbose)
     season = int(games[games.played].season.max())
-    up_weeks = sorted(games[~games.played & (games.season == season)].week.unique())[:2]
+    up_weeks, post_weeks = upcoming_weeks(games, season)
     n_espn = n_cfbd = 0
-    if live and up_weeks:
-        espn_lines = espn.current_lines(up_weeks)
+    if live and (up_weeks or post_weeks):
+        espn_lines = lines_for(espn.current_lines, up_weeks, post_weeks)
         games, n_espn = espn.apply(games, espn_lines)
         say(f"  ESPN lines for {n_espn} upcoming games")
         if cfbd.enabled():       # second source, only with the CFBD_API_KEY secret: games ESPN did not price
             try:
                 have = set(espn_lines.loc[espn_lines.spread_line.notna(), "game_id"]) if len(espn_lines) else set()
-                games, n_cfbd = cfbd.apply(games, cfbd.current_lines(season, up_weeks), have)
+                games, n_cfbd = cfbd.apply(games, lines_for(lambda w, **k: cfbd.current_lines(season, w, **k), up_weeks, post_weeks), have)
                 say(f"  CFBD lines for {n_cfbd} more upcoming games")
             except Exception as exc:
                 print(f"  CFBD lines skipped ({type(exc).__name__}: {exc})")
