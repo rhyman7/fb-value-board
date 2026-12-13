@@ -1852,11 +1852,16 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   books' number (`wv`), never the nudged one. Ladders and anytime TD are not nudged. It is rechecked
   in the January 2027 pass on the full 2026 season's live lines (Project doc
   `claude/january-recheck-additions.md`) and removed if it is worse than the books there.
-- **College passing-TD correction** (Dec 1, 2026, Ryan's call after a pre-set test; provisional): the
-  college model's passing-TD chance goes through an extra map, `pass_td|QB` in the isotonic maps of
-  `data/cfb/prop_params.json` (`experiments/cfb_pass_td_calibration.py --save`; PROPS.md "College
-  passing-TD correction"). Only passing TDs: the same fix failed for the yardage stats and anytime TD.
-  Keep it across refits (`cfb_propdist_test.py --save` does); rechecked in January.
+- **College passing-TD correction: off since Dec 13, 2026 (fix H2, review F-10; waiting).** The Dec 1
+  map `pass_td|QB` (`experiments/cfb_pass_td_calibration.py --save`) was fitted on 2024 alone with
+  `y_min=0.001, y_max=0.999`, so it turned any raw chance at or below 0.223 into 0.1% and at or above
+  0.777 into 99.9%; the docs had described only its 2-point effect in the middle. It is removed from
+  `data/cfb/prop_params.json`, so college QBs use the college `pass_td` map (the Dec 1 baseline). The
+  old map is kept only in the flip of `data/whats_live.json` row `cfb-pass-td-correction` (waiting,
+  `json_set` with `"create": true`). Don't run `cfb_pass_td_calibration.py --save` or carry the map
+  over in a refit: it comes back only as a refit version that passes plan T1 (no bounds, identity
+  outside the fitted range, or a logit shift), with Ryan's OK. Any isotonic map with fixed floors and
+  ceilings must say what it does at the tails.
 - **Parlays page joint chance: never above a pair inside it (both leagues, Dec 3, 2026; a
   correctness fix from the outside review, F-02 and F-12, not a model test).** `jointGroup` in
   `site/parlays.html` priced any group of three or more legs holding a nested TD pair

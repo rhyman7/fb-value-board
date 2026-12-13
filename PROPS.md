@@ -788,7 +788,19 @@ and −0.00210 ± 0.00066 on tuning. Passed. The board's file is refitted on 201
 3.5-7 −0.022, 7.5-13 −0.023, 13.5-20.5 +0.191, 21+ +0.260. College prop-with-game pairs still use the
 NFL values; checking them is the next step.
 
-## College passing-TD correction (Dec 1, 2026): applied, provisional
+## College passing-TD correction (Dec 1, 2026): switched off Dec 13, 2026 (fix H2)
+
+**Off since Dec 13, 2026 (fix H2, Ryan's OK; review finding F-10).** The map below was fitted with
+`y_min=0.001, y_max=0.999`, and its tails were clipped: any raw chance at or below 0.223 became 0.1%,
+and any at or above 0.777 became 99.9%. The text below described only the middle. On the Dec 13 bowl
+slate 26 of 75 college QBs showed 99.9% for 1+ TD and 55 showed 3+ TDs under 0.5% (so the outlook
+dropped the rung); every QB projected 0.9 to 1.4 TDs showed the same 62.6% for 1+. With it off, college
+QBs use the college `pass_td` map (no clipping): for example a 1.7-TD projection reads 85.2% / 54.0% /
+24.9% for 1+ / 2+ / 3+, where it read 99.9% / 54.1% / 14.3%. The old map is kept in the waiting row's
+flip (`data/whats_live.json`, `cfb-pass-td-correction`) and its shadow column; plan T1 tests refit
+versions. Plan: Project doc `claude/plan-h2-cfb-pass-td-map-off-2026-12-13.md`. The record below is
+kept as written.
+
 
 The college model's chance of a quarterback going over his passing-TD line ran high in every season
 with stored DraftKings/FanDuel lines: 2024 47.4% said / 45.1% happened (625 lines), 2025 47.7% / 45.0%
