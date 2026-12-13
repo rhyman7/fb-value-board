@@ -64,7 +64,9 @@ def _shown(arch: list[dict]) -> pd.DataFrame:
 def _box(season: int) -> pd.DataFrame:
     """Every player-game this season with its week and team abbreviation-free team id."""
     pg = pd.read_csv(C.CACHE / f"player_games_{season}.csv", dtype={"player_id": str})
-    gw = pd.read_csv(C.CACHE / f"games_{season}.csv", usecols=["game_id", "week"])
+    gw = pd.read_csv(C.CACHE / f"games_{season}.csv")
+    post = gw["postseason"] if "postseason" in gw else 0
+    gw = pd.DataFrame({"game_id": gw["game_id"], "week": C.board_week(gw["week"], post)})   # bowls: POSTSEASON_WEEK (H1)
     return pg.merge(gw, on="game_id", how="inner")
 
 

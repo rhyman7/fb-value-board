@@ -30,6 +30,16 @@ HOLDOUT_FROM = 2021         # settings are chosen on 2017-2019; 2021 on is the c
 SKIP_TUNING = (2020,)       # the shortened 2020 season is scored but is in neither set
 
 POSTSEASON_WEEK = 20        # postseason games are ordered after the regular season
+
+
+def board_week(week, postseason):
+    """The week the boards, archive, Recommended and touchdown tracker use (H1, Dec 13, 2026):
+    POSTSEASON_WEEK for bowls and playoff games (ESPN and cfbfastR number them week 1 of
+    season type 3), the schedule's week otherwise. The games frame keeps the raw week, which
+    the ESPN and CFBD postseason calls need. Works on scalars and arrays."""
+    import numpy as np
+    out = np.where(np.asarray(postseason).astype(float) == 1, POSTSEASON_WEEK, np.asarray(week))
+    return int(out) if out.ndim == 0 else out
 SEASON_LEN = 22             # weeks per season on the running clock used for decay
 
 # Garbage time: a lead bigger than this in the quarter (the usual college cutoffs).
