@@ -392,6 +392,22 @@ boards in detail; this file is the rules.
   `store()`'s dedupe and research do). No board, game page, ledger, alert or grade sees them.
   Putting one on the boards is Ryan's call and needs its fee in `bets.py` (as Kalshi's), plus
   `RETAIL`, `ledger.MY_BOOKS` and the kickoff alert.
+- **BetMGM is a price to see, never a book that bets (H-D1, Dec 13, 2026; Ryan's call).** BetMGM
+  stays in `market.BOOKS` and `market.RETAIL`, so it is snapshotted, shopped and shown in every
+  "Every book" table, tagged "Not your book" and greyed (`bookTag`/`isMine` in both templates).
+  The only books that may qualify or stake are `bets.BET_BOOKS`, which is `ledger.MY_BOOKS`
+  (DraftKings, FanDuel, Kalshi): `bets.with_post_at` marks every quote `mine` and sets any other
+  book's `stake` to 0 (his books sort first); `slate.bet_books` picks `best*`, `beats_sharp` and
+  `sharp_ev` from his books only, for game lines and derivatives on both boards; Kalshi's
+  `post_match` matches DraftKings and FanDuel only; `sheet.bucket_stakes` picks `bucket_book` from
+  his books; `sheet.no_book_no_stake` treats a side quoted only at BetMGM as unquoted. So BetMGM
+  never sets a tier, a stake, the Best book, "Bet now" or cap use. A side whose price beats the
+  sharp line by `PRICE_MIN` only at BetMGM gets `other_beats` {book, ev_line}; `sheet._other_only`
+  leaves it untiered at no stake and marks it `other_only` and `tracked`; `ledger.record` writes
+  it at BetMGM's price, stake 0, as its own kind `ledger.PRICE_OTHER` ("price_other"), so the
+  price record and `sheet.clv_guard` hold his books only and the "Other books (BetMGM)" line keeps
+  growing. Ledger and Best Bets rows from before Dec 13 are unchanged (append-only). Adding a
+  book that may bet means adding it to `ledger.MY_BOOKS` (Ryan's call).
 - **Frozen test fits: `experiments/frozen/`.** A pre-set test that is scored on weeks still to
   be played freezes its fit here before those weeks are scored (first: the NFL floor-rung
   re-reading, `rung_recalibration_map.json`, Nov 18, 2026, fitted on data through 2026 week 10
@@ -988,7 +1004,7 @@ boards in detail; this file is the rules.
   `ledger_status.csv` beside each ledger (append-only, written by `ledger.track` inside
   `record`) logs each time a row leaves the sheet or comes back before kickoff, so the record
   reads both ways: `kept` (still on the sheet at kickoff) and `withdrawn`; each summary row
-  has `kept`. The record is also split by where the bet would be placed (`by_books`, `ledger.by_books`, Nov 11, 2026): `mine` is DraftKings, FanDuel and, since Nov 26, 2026, Kalshi, where Ryan bets (applied to every row, so the Kalshi rows flagged earlier moved from `other`; `ledger.MY_BOOKS`; `ledger.SPORTSBOOKS` is the two sportsbooks, for teasers and props, the same pair as `kickoff.MY_BOOKS`), `other` is BetMGM; both records' tables on the Model record page show the two rows, and the Best Bets record carries the same split. **College closing line value** (Nov 11, 2026): `cfbmodel/pipeline.close_by_id` keys the closing quotes by the whole-number ESPN id before grading; until then they were keyed "401856733.0" and no college row had a `clv`. One sanctioned correction: `scripts/backfill_cfb_clv.py --write` filled `close_line`, `close_prob` and `clv` (those three columns only) on the 151 college ledger results and 86 Best Bets results graded before the fix; `tests/test_cfb.py` fails if most graded college rows lack one. `data.json` carries the summary as
+  has `kept`. The record is also split by where the bet would be placed (`by_books`, `ledger.by_books`, Nov 11, 2026): `mine` is DraftKings, FanDuel and, since Nov 26, 2026, Kalshi, where Ryan bets (applied to every row, so the Kalshi rows flagged earlier moved from `other`; `ledger.MY_BOOKS`; `ledger.SPORTSBOOKS` is the two sportsbooks, for teasers and props; `kickoff.MY_BOOKS` is `ledger.MY_BOOKS`, with Kalshi), `other` is BetMGM; both records' tables on the Model record page show the two rows, and the Best Bets record carries the same split. **College closing line value** (Nov 11, 2026): `cfbmodel/pipeline.close_by_id` keys the closing quotes by the whole-number ESPN id before grading; until then they were keyed "401856733.0" and no college row had a `clv`. One sanctioned correction: `scripts/backfill_cfb_clv.py --write` filled `close_line`, `close_prob` and `clv` (those three columns only) on the 151 college ledger results and 86 Best Bets results graded before the fix; `tests/test_cfb.py` fails if most graded college rows lack one. `data.json` carries the summary as
   `ledger` (records overall, kept, withdrawn, by tier, by market and by week, plus every row) and the Model
   record page leads with it as **Live record**; `tests/test_sheet.py` checks the files.
   **Rows with no book price are listed, not counted (both boards, Dec 3, 2026; Ryan approved

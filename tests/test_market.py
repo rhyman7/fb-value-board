@@ -345,3 +345,11 @@ def test_record_only_books_stored_but_not_loaded(tmp_path):
     assert "polymarket_us" not in set(M.load("nfl", tmp_path)["book"])
     assert "polymarket_us" in set(M.load("nfl", tmp_path, all_books=True)["book"])
     assert len(M.BOOKS + M.LOG_ONLY) <= 10 and "circasports" in M.LOG_ONLY       # one region's worth of named books
+
+
+def test_betmgm_is_shopped_but_only_ryans_books_qualify():
+    """H-D1 (Dec 13, 2026): BetMGM stays in the snapshot and the shopping list, so its quotes
+    still show in "Every book"; the books that may qualify or stake are ledger.MY_BOOKS."""
+    from nflmodel import bets as B, ledger as L, market as MK
+    assert "betmgm" in MK.BOOKS and "betmgm" in MK.RETAIL
+    assert B.BET_BOOKS == L.MY_BOOKS == ("draftkings", "fanduel", "kalshi")

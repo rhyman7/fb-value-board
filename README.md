@@ -385,7 +385,8 @@ college on Fridays, about 1,500 credits a month on top of the main snapshots' 1,
 
 On the boards, a game Pinnacle quotes is anchored to Pinnacle's line and prices rather than
 the consensus (its card and page say so), each side's table shows the best price among
-DraftKings, FanDuel, BetMGM and Kalshi at that book's own line with a "beats Pinnacle" chip
+DraftKings, FanDuel and Kalshi (the books Ryan bets; BetMGM is listed in Every book as "Not your
+book" and never makes a bet or a stake, H-D1, Dec 13, 2026) at that book's own line with a "beats Pinnacle" chip
 when the price is better than the sharp no-vig number on its own, and Past weeks grade every
 flagged bet's closing line value against Pinnacle's close. The Market lines Action pushes
 line-movement alerts to the phone (ntfy) and posts them to a GitHub issue labelled `opener-alerts`.
