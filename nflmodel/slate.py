@@ -125,15 +125,26 @@ def with_market(up: pd.DataFrame, quotes: dict) -> pd.DataFrame:
 
 
 def bet_books(shopped: dict, gid, market: str, side: str) -> dict:
-    """The per-book quotes for one side, with the best price and whether any beats the sharp line."""
+    """The per-book quotes for one side, with the best price and whether any beats the sharp line.
+
+    Only Ryan's books (bets.BET_BOOKS: DraftKings, FanDuel, Kalshi) can be `best` or
+    `beats_sharp` (H-D1, Dec 13, 2026). Every quote stays in `books`; when a book he does not
+    bet (BetMGM) beats the sharp line and none of his does, it is kept as `other_beats`
+    {book, ev_line} for the record (sheet.annotate marks the side tracked, untiered)."""
     q = shopped.get((gid, market, side)) or []
     if not q:
         return {}
-    lined = [x for x in q if x.get("ev_line") is not None]
+    mine = [x for x in q if x.get("mine", x["book"] in B.BET_BOOKS)]
+    top = mine[0] if mine else None
+    lined = [x for x in mine if x.get("ev_line") is not None]
     by_line = max(lined, key=lambda x: x["ev_line"]) if lined else None
-    return {"books": q, "best": q[0]["book"], "best_odds": q[0]["odds"], "best_line": q[0]["line"], "best_ev": q[0]["ev"],
-            "beats_sharp": by_line["book"] if by_line and by_line["ev_line"] > 0 else None,
-            "sharp_ev": by_line["ev_line"] if by_line else None}
+    beats = by_line["book"] if by_line and by_line["ev_line"] > 0 else None
+    other = [x for x in q if x not in mine and x.get("ev_line") is not None and x["ev_line"] > 0]
+    ob = max(other, key=lambda x: x["ev_line"]) if other and not beats else None
+    return {"books": q, "best": top["book"] if top else None, "best_odds": top["odds"] if top else None,
+            "best_line": top["line"] if top else None, "best_ev": top["ev"] if top else None,
+            "beats_sharp": beats, "sharp_ev": by_line["ev_line"] if by_line else None,
+            "other_beats": {"book": ob["book"], "ev_line": ob["ev_line"]} if ob else None}
 
 
 def shown_stake(b: dict) -> float:

@@ -588,3 +588,79 @@ def test_model_no_stake_clears_stakes_outside_the_staked_tiers_and_keeps_the_rec
     assert price["stake"] == 0.008 and price["books"][0]["stake"] == 0.008 and opener["books"][0]["stake"] == 0.002
     assert [ledger.flagged(b) for b in (model, untiered, price, opener, plain)] == was == [True, False, True, True, False]
     assert sheet.taken_stake(model) == 0.0
+
+
+# ---------------- H-D1 (Dec 13, 2026): BetMGM is a price to see, never a bet ----------------
+
+def _hd1_quotes(mgm_line_ev, dk_line_ev, mgm_ev=0.05, dk_ev=0.02):
+    """with_post_at output for one side: BetMGM better on EV, DraftKings and Kalshi behind."""
+    out = {("g1", "Spread", "home"): [
+        {"book": "betmgm", "line": -3.0, "odds": -105.0, "odds_net": -105.0, "prob": 0.55, "p_push": 0.0, "ev": mgm_ev,
+         "ev_line": mgm_line_ev, "stake": 0.02, "p_post": 0.55},
+        {"book": "draftkings", "line": -3.0, "odds": -110.0, "odds_net": -110.0, "prob": 0.55, "p_push": 0.0, "ev": dk_ev,
+         "ev_line": dk_line_ev, "stake": 0.01, "p_post": 0.55},
+        {"book": "kalshi", "line": -3.0, "odds": -115.0, "odds_net": -125.0, "prob": 0.55, "p_push": 0.0, "ev": -0.01,
+         "ev_line": None, "stake": 0.0, "p_post": 0.55}]}
+    return B.with_post_at(out)
+
+
+def test_betmgm_never_best_or_beats_sharp_but_still_in_books():
+    from nflmodel.slate import bet_books
+    sh = _hd1_quotes(mgm_line_ev=0.03, dk_line_ev=0.015)
+    r = bet_books(sh, "g1", "Spread", "home")
+    assert [q["book"] for q in r["books"]] == ["draftkings", "kalshi", "betmgm"]     # his books first, BetMGM still listed
+    mgm = next(q for q in r["books"] if q["book"] == "betmgm")
+    assert mgm["mine"] is False and mgm["stake"] == 0.0
+    assert all(q["mine"] for q in r["books"] if q["book"] != "betmgm")
+    assert r["best"] == "draftkings" and r["best_ev"] == 0.02
+    assert r["beats_sharp"] == "draftkings" and r["sharp_ev"] == 0.015 and r["other_beats"] is None
+
+
+def test_kalshi_post_match_ignores_betmgm():
+    sh = _hd1_quotes(mgm_line_ev=0.03, dk_line_ev=0.015, mgm_ev=0.08, dk_ev=0.02)
+    k = next(q for q in sh[("g1", "Spread", "home")] if q["book"] == "kalshi")
+    from nflmodel import odds as O
+    want = O.kalshi_post_at(0.55, 0.0, float(O.expected_value(0.55, -110.0, 0.0)))["post_match"]
+    assert k["post_match"] == want
+
+
+def test_betmgm_only_price_beat_is_untiered_unstaked_and_logged_tracked(tmp_path):
+    from nflmodel.slate import bet_books
+    sh = _hd1_quotes(mgm_line_ev=0.03, dk_line_ev=-0.01, mgm_ev=0.05, dk_ev=-0.02)
+    b = {"market": "Spread", "side": "home", "pick": "BUF -3", "odds": -110, "ev": -0.03, "stake": 0.0, **bet_books(sh, "g1", "Spread", "home")}
+    assert b["beats_sharp"] is None and b["other_beats"] == {"book": "betmgm", "ev_line": 0.03}
+    g = _game(bets=[b], derivs=[], wind=None, open=None, opening_spread=None, sharp_open=None)
+    SH.annotate(g, "nfl")
+    assert b["tier"] is None and b["other_only"] and b["tracked"]
+    assert b["stake"] == 0.0 and all(q["stake"] == 0.0 for q in b["books"])
+    SH.bucket_stakes([g], None, None, 0.25, 0.03)
+    assert b["bucket_book"] is None and SH.taken_stake(b) == 0.0
+    path = tmp_path / "ledger.csv"
+    ko = {g["id"]: pd.Timestamp("2099-01-01", tz="UTC")}
+    assert LG.record([g], 2026, ko, path) == 1
+    row = pd.read_csv(path).iloc[0]
+    assert row["tier"] == LG.PRICE_OTHER and row["book"] == "betmgm" and float(row["stake"]) == 0.0
+    s = LG.summary(path, tmp_path / "res.csv")
+    assert LG.PRICE_OTHER in s["by_tier"] and "price" not in s["by_tier"]      # the price record holds his books only
+    assert s["by_books"]["other"]["n"] == 1 and s["by_books"]["mine"]["n"] == 0
+
+
+def test_betmgm_under_the_bar_is_not_tracked():
+    from nflmodel.slate import bet_books
+    sh = _hd1_quotes(mgm_line_ev=0.004, dk_line_ev=-0.01, mgm_ev=0.01, dk_ev=-0.02)
+    b = {"market": "Spread", "side": "home", "pick": "BUF -3", "odds": -110, "ev": -0.03, "stake": 0.0, **bet_books(sh, "g1", "Spread", "home")}
+    g = _game(bets=[b], derivs=[], wind=None, open=None, opening_spread=None, sharp_open=None)
+    SH.annotate(g, "nfl")
+    assert b["tier"] is None and not b["other_only"] and not LG.flagged(b)
+
+
+def test_bucket_book_is_never_betmgm():
+    g = _game()
+    b = g["bets"][0]                          # BUF -3.5: an opener bet the model sizes nothing for
+    b["books"] = [{"book": "betmgm", "mine": False, "line": -3.0, "odds": -102, "odds_net": -102, "ev": 0.09, "ev_line": 0.02, "stake": 0.0, "p_push": 0.0},
+                  {"book": "fanduel", "mine": True, "line": -3.0, "odds": -112, "odds_net": -112, "ev": 0.08, "ev_line": -0.005, "stake": 0.0, "p_push": 0.0}]
+    SH.annotate(g, "nfl")
+    assert b["tier"] == "opener"
+    SH.bucket_stakes([g], {"rows": [{"threshold": 2, "win_pct": 0.6, "close_win_pct": 0.56, "holdout": {"n": 300, "win_pct": 0.6, "close_win_pct": 0.56}}]},
+                     None, 0.25, 0.03)
+    assert b["bucket_book"] in (None, "fanduel")

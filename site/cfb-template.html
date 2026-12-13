@@ -432,6 +432,9 @@ th button[aria-sort]::after { content: " \2193"; } th button[aria-sort="ascendin
 .qb-warn { border-left: 3px solid var(--flag); background: color-mix(in srgb, var(--flag) 12%, transparent); padding: 8px 10px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); margin: 0; }
 .qb-warn strong { color: var(--ink); }
 .chip { display: inline-block; padding: 1px 8px; border-radius: 3px; background: var(--flag); color: var(--flag-ink); font-weight: 800; }
+.nyb { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--ink-3); border-radius: 3px; color: var(--ink-3); font-size: 11px; font-weight: 600; white-space: nowrap; }   /* H-D1: a book Ryan does not bet */
+tr.other td { color: var(--ink-3); }
+tr.other td:not(:nth-child(2)) > * { opacity: .55; }   /* its EV badge and Kalshi note stay muted: not a place to bet */
 /* bet sheet */
 .asof { margin: -6px 0 10px; font-size: 12.5px; color: var(--ink-3); }
 #sheet { min-width: 0; }
@@ -1868,6 +1871,13 @@ const games = () => ALL.filter(g => g.week === state.week);
    best of them (b.best*), and the book whose price beats the sharp anchor's no-vig number on
    its own, with no model (b.beats_sharp). The market-adjusted EV uses the best price. */
 const BOOK = { pinnacle: "Pinnacle", draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", kalshi: "Kalshi" };
+/* H-D1 (Dec 13, 2026): only these books make a bet, a stake or the Best book. Any other (BetMGM) is a price to compare,
+   tagged "Not your book" (the NBA prop picks wording); bets.with_post_at marks each quote `mine`. */
+const MY_BOOKS = ["draftkings", "fanduel", "kalshi"];
+const isMine = q => q.mine != null ? !!q.mine : MY_BOOKS.includes(q.book);
+const mineFirst = (x, y) => (isMine(y) - isMine(x)) || (y.ev - x.ev);
+const bookTag = q => isMine(q) || q.sharp ? bookName(q.book) + (q.sharp ? " (sharp)" : "")
+  : H("span", {}, document.createTextNode(bookName(q.book)), H("span", { class: "nyb", text: "Not your book", title: "Shown for comparison. You don't bet here, so it never makes a bet, sets a stake or counts as Best book." }));
 const bookName = k => BOOK[k] || k;
 const shopped = b => state.basis === "adj" && b.best != null;
 const evOf = b => state.basis === "adj" ? (b.best != null ? Math.max(b.ev, b.best_ev) : b.ev) : b.raw_ev;
@@ -2062,7 +2072,7 @@ const priceRow = b => { const p = probOf(b); return [{ v: b.pick, cls: "strong" 
 const priceNote = () => (state.basis === "adj"
     ? "Priced from the market-adjusted projection. "
     : "Priced from the raw model alone, which has overstated its edge in every season tested. Stakes are only sized from the market-adjusted numbers. ")
-    + "Odds and EV are at the anchor line; Best book is the best price across DraftKings, FanDuel, BetMGM and Kalshi at that book's own line (Kalshi net of its fee), and the EV shown is the better of the two. A \u201cbeats\u201d chip means the book's price beats the sharp anchor's no-vig number before the model says anything. Fair price is the odds at which the bet breaks even, so any book offering better is value. Stake is " + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly, capped at " + pct(M.max_stake, 0) + " of bankroll" + (M.max_game_stake ? " and at " + pct(M.max_game_stake, 0) + " on one game, all sides together" : "") + "."
+    + "Odds and EV are at the anchor line; Best book is the best price across DraftKings, FanDuel and Kalshi, the books you bet, at that book's own line (Kalshi net of its fee), and the EV shown is the better of the two. BetMGM's prices are shown in Every book, tagged \u201cNot your book\u201d, but never make a bet, a stake or the Best book. A \u201cbeats\u201d chip means the book's price beats the sharp anchor's no-vig number before the model says anything. Fair price is the odds at which the bet breaks even, so any book offering better is value. Stake is " + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly, capped at " + pct(M.max_stake, 0) + " of bankroll" + (M.max_game_stake ? " and at " + pct(M.max_game_stake, 0) + " on one game, all sides together" : "") + "."
     + (M.haircut_on && M.haircut_factor != null && M.haircut_factor < 1 && M.haircut_note ? " No stake is sized from the model: " + M.haircut_note + ". The EV column leads with the record-adjusted figure (the model's edge counted at that share); the model's own claim is the small figure under it."
     : M.haircut_on && M.haircut_factor != null && M.haircut_factor < 1 ? (M.haircut_factor > 0 ? " Stakes are sized as if only " + pct(M.haircut_factor, 0) + " of the claimed edge were real" : " No stake is sized, because none of the claimed edge")
       + (M.haircut_factor > 0 ? ", the share that" : "") + " showed up in the graded bets of the last eight seasons (" + (M.haircut && M.haircut.seasons ? M.haircut.seasons + ", " : "") + "realized profit regressed on claimed EV); the EV and chances shown are still the model's." : "");
@@ -2139,9 +2149,10 @@ const TIER = {
   opener: { h: "Model off the opener", d: LG === "nfl" ? "The model is 2 or more points off the opening spread (3 on totals): historically the line has then tended to move its way. The one edge the backtests have found; it is an edge against the opener, so it is worth more the earlier it is bet." : "The model is 3 or more points off the opening total. In college the edge is on totals, which have beaten the opener since 2021; spreads off the opener have not (below 5 points), so they are listed with the model edges. It is an edge against the opener, so bet it early or not at all: once the line has moved to the model it is marked Missed." },
   wind: { h: "Wind unders", d: "Outdoor game with 10 to 19 mph of wind forecast. Unders at the closing total in that band have won far more than they should have since 2014; a lead, graded on recorded wind rather than forecasts." },
   price_cons: { h: "Price, no Pinnacle line (ended Dec 3)", d: "A book's price beat the consensus line on a game Pinnacle had not quoted yet. Flagged as a price bet until Dec 3, 2026; the board no longer flags or stakes these. Kept here as their own record." },
+  price_other: { h: "Price at BetMGM only (not your book)", d: "A price beat Pinnacle's no-vig number by 1% or more only at BetMGM, where you don't bet. Since Dec 13, 2026 the board gives these no tier and no stake; they are logged at no stake as their own kind, so the price record and its stake rule hold only your books." },
   model: { h: "Model edges", d: "Priced +EV by the market-adjusted projection on its own. The bucket's own record is shown on every row: read it before the EV." },
 };
-const LEDGER_KINDS = ["price", "price_cons", "opener", "wind", "model"];   // the record's kinds (ledger.summary by_tier); price_cons is past rows only
+const LEDGER_KINDS = ["price", "price_cons", "price_other", "opener", "wind", "model"];   // the record's kinds (ledger.summary by_tier); price_cons is past rows only
 const tierOf = b => b.tier || null;
 /* on the NFL board the model's own edges carry no stake (haircut 0: none of their claimed edge has shown up in the
    graded bets), so they are not on the card: they are in Model leans (#leans), with every game's lean */
@@ -2158,6 +2169,7 @@ const isStale = b => tierOf(b) === "price" && priceAgeH() != null && priceAgeH()
 function timing(g, b) {
   const h = hoursTo(g), mv = b.move;
   if (h != null && h < 0) return { t: "Kicked off", d: "", cls: "" };
+  if (b.other_only) return { t: "No bet", d: "The price beats Pinnacle only at BetMGM, which isn't your book (recorded at no stake).", cls: "wait" };   // H-D1
   if (isStale(b)) return { t: "Check the price", d: "These prices are " + Math.round(priceAgeH()) + " hours old: a price edge is usually gone within hours. Take it only if the book still shows this price or better.", cls: "wait" };
   if (h != null && h < 6) return { t: "Now or never", d: "Kickoff " + hoursText(h) + ".", cls: "" };
   if (tierOf(b) === "price") return { t: "Bet now", d: "Off-market prices get corrected within hours.", cls: "" };
@@ -2732,8 +2744,8 @@ function renderGame(g) {
     const bt = H("table", { class: "m-cards g-books" }), rows = [];   // phones: a compact card per book, grouped under its pick
     g.bets.slice().sort((a, b) => evOf(b) - evOf(a)).forEach(b => {
       if (!b.books || !b.books.length) return;
-      b.books.forEach((q, i) => rows.push({ cls: i === 0 ? "group" : "", cells: [
-        { v: i === 0 ? b.pick : "", cls: "strong" }, bookName(q.book), b.market === "Moneyline" ? "" : (b.market === "Total" ? String(q.line) : line(q.line)),
+      b.books.slice().sort(mineFirst).forEach((q, i) => rows.push({ cls: (i === 0 ? "group" : "") + (isMine(q) ? "" : " other"), cells: [
+        { v: i === 0 ? b.pick : "", cls: "strong" }, bookTag(q), b.market === "Moneyline" ? "" : (b.market === "Total" ? String(q.line) : line(q.line)),
         odds(Math.round(q.odds)) + (q.odds_net != null && q.odds_net !== q.odds ? " (" + odds(Math.round(q.odds_net)) + " net)" : ""),
         pct(q.prob), evCell(q.ev), state.basis === "adj" && q.stake > 0 ? stakeText({ stake: q.stake }) : "—",
         H("span", {}, b.beats_sharp === q.book ? H("span", { class: "chip", text: "beats " + bookName(M.sharp_book || "pinnacle"), title: "This price beats the sharp book's no-vig number at this line on its own, before the model: " + spct(b.sharp_ev) + " per dollar" }) : null,
@@ -2752,16 +2764,16 @@ function renderGame(g) {
     const dt = H("table", { class: "m-cards g-books all" });   // every row: its first row per pick is the sharp book, not the best price
     const rows = [];
     g.derivs.forEach(b => {
-      const qs = (b.books || []).slice().sort((x, y) => y.ev - x.ev);
+      const qs = (b.books || []).slice().sort(mineFirst);
       const all = b.sharp ? [{ ...b.sharp, book: M.sharp_book || "pinnacle", sharp: true }, ...qs] : qs;
-      all.forEach((q, i) => rows.push({ cls: i === 0 ? "group" : "", cells: [
+      all.forEach((q, i) => rows.push({ cls: (i === 0 ? "group" : "") + (q.sharp || isMine(q) ? "" : " other"), cells: [
         { v: i === 0 ? b.pick : "", cls: "strong" },
-        bookName(q.book) + (q.sharp ? " (sharp)" : ""),
+        bookTag(q),
         b.market === "1H Moneyline" ? "" : (isTotalMk(b.market) ? String(q.line) : line(q.line)),
         odds(Math.round(q.odds)) + (q.odds_net != null && q.odds_net !== q.odds ? " (" + odds(Math.round(q.odds_net)) + " net)" : ""),
         pct(q.prob), pct(q.prob_line), q.sharp ? "" : evCell(q.ev),
-        q.sharp ? "" : H("span", {}, b.beats_sharp === q.book && b.sharp_ev >= 0.01 ? H("span", { class: "chip", text: "beats " + sharpName, title: "This price beats the sharp book's no-vig number on its own derivative quote, carried to this line by the curve: " + spct(b.sharp_ev) + " per dollar" }) : (q.ev_line != null && q.ev_line > 0 ? document.createTextNode("beats " + sharpName + " (" + spct(q.ev_line) + ")") : null),
-          postNode(q, (b.beats_sharp === q.book && b.sharp_ev >= 0.01) || (q.ev_line != null && q.ev_line > 0) ? " " : "")),
+        q.sharp ? "" : H("span", {}, b.beats_sharp === q.book && b.sharp_ev >= 0.01 ? H("span", { class: "chip", text: "beats " + sharpName, title: "This price beats the sharp book's no-vig number on its own derivative quote, carried to this line by the curve: " + spct(b.sharp_ev) + " per dollar" }) : (q.ev_line != null && q.ev_line > 0 && isMine(q) ? document.createTextNode("beats " + sharpName + " (" + spct(q.ev_line) + ")") : null),
+          postNode(q, (b.beats_sharp === q.book && b.sharp_ev >= 0.01) || (q.ev_line != null && q.ev_line > 0 && isMine(q)) ? " " : "")),
       ] }));
     });
     table(dt, [{ t: "Pick", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Model" }, { t: "Market, no vig" }, { t: "EV per $1" }, { t: "", l: 1 }], rows);
@@ -2984,6 +2996,7 @@ function clvStakeRule(t, st) {
   const N = CLV_N, Z = CLV_Z, muted = M.muted_tiers || {};
   return muted[t] ? { v: "No stake: losing to the close", cls: "dim" }
     : t === "price_cons" ? "Ended Dec 3: no longer flagged"
+    : t === "price_other" ? "Recorded, never staked (not your book)"
     : t === "model" ? "Recorded, never staked"     // since Nov 26, 2026 (sheet.model_no_stake): the row is kept to see whether the kind beats the close
     : st.n < N ? `Watching (${st.n} of ${N})` : (st.m - Z * st.se < 0 && st.m < 0 ? "Close to the line" : "Staked") + (t === "wind" && LG === "nfl" ? ", half stake" : "");
 }
@@ -4626,8 +4639,8 @@ function egDetails(g, b) {
   if ((b.books || []).length) {
     const tb = H("table", { class: "eg-tbl" }, H("thead", {}, H("tr", {}, ...["Book", "Line", "Price", "After fee", "EV per $1"].map(t => H("th", { text: t })))));
     const body = H("tbody");
-    b.books.slice().sort((x, y) => y.ev - x.ev).forEach(x => body.append(H("tr", { class: q && x.book === q.book ? "on" : "" },
-      H("td", { text: bookName(x.book) }), H("td", { text: isTot ? String(x.line) : line(x.line) }), H("td", { text: odds(x.odds) }), H("td", { text: x.odds_net != null ? odds(Math.round(x.odds_net)) : "" }),
+    b.books.slice().sort(mineFirst).forEach(x => body.append(H("tr", { class: q && x.book === q.book ? "on" : (isMine(x) ? "" : "other") },
+      H("td", {}, bookTag(x)), H("td", { text: isTot ? String(x.line) : line(x.line) }), H("td", { text: odds(x.odds) }), H("td", { text: x.odds_net != null ? odds(Math.round(x.odds_net)) : "" }),
       H("td", { class: q && x.book === q.book ? "" : egCls(x.ev), text: spct(x.ev) }))));
     tb.append(body);
     left.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("Every book"), H("small", { text: "model's EV per $1 at each price" })), H("div", { style: "overflow-x:auto" }, tb)));
@@ -4737,7 +4750,8 @@ function egModel() {
   const counted = ledgerCounted(L), a = L.all, cl = egStat(counted.filter(r => r.clv != null).map(r => r.clv));
   const KD = { price: "A book's price beats the sharp no-vig line", opener: LG === "nfl" ? "The model sits 2 or more points off the opening line" : "The model sits 3 or more points off the opening total",
     wind: "Unders with 10 to 19 mph of wind forecast", model: "The model's own number against the price",
-    price_cons: "A book's price beat the consensus on a game Pinnacle had not quoted; no longer flagged" };
+    price_cons: "A book's price beat the consensus on a game Pinnacle had not quoted; no longer flagged",
+    price_other: "A price beat Pinnacle only at BetMGM, where you don't bet; recorded at no stake" };
   const kinds = LEDGER_KINDS.filter(t => counted.some(r => r.tier === t)).map(t => {
     const st = egStat(counted.filter(r => r.tier === t && r.clv != null).map(r => r.clv)); return { t, st, rec: L.by_tier[t] || {} }; });
   // the verdict: closing line value against two standard errors, as the stake rule reads it
@@ -4745,7 +4759,7 @@ function egModel() {
   if (cl.n < 30 || !cl.se) vh = "Too early to tell";
   else if (cl.m - CLV_Z * cl.se > 0) { vk = "good"; vh = "Beating the close"; }
   else if (cl.m + CLV_Z * cl.se < 0) { vk = "bad"; vh = "Losing to the close"; }
-  const clear = kinds.filter(k => k.t !== "price_cons" && k.st.n >= 10 && k.st.se && k.st.m - k.st.se > 0);
+  const clear = kinds.filter(k => k.t !== "price_cons" && k.t !== "price_other" && k.st.n >= 10 && k.st.se && k.st.m - k.st.se > 0);
   const vp = (a.graded ? egRecTxt(a) + " on " + a.graded + " graded bets, " + spct(a.roi) + " a unit. " : "") +
     (cl.n ? "The prices taken beat the close by " + spct(cl.m) + " on average, give or take " + pct(cl.se || 0) + (vk === "good" ? ": more than two standard errors above zero." : vk === "bad" ? ": more than two standard errors below zero." : ": inside the noise.") : "") +
     (cl.n >= 30 ? (clear.length ? " " + (clear.length > 1 ? clear.map(k => TIER[k.t].h).join(" and ") + " are the only kinds" : TIER[clear[0].t].h + " is the only kind") + " more than one standard error above zero, on " + clear.map(k => k.st.n).join(" and ") + " bets." : " No kind of bet sits clearly above zero yet.") : "");

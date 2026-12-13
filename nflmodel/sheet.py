@@ -115,6 +115,7 @@ def annotate(g: dict, league: str = "nfl") -> None:
         for b in g.get("bets") or []:
             if b.get("beats_sharp"):
                 b["beats_sharp"], b["no_sharp"] = None, True
+            b["other_beats"] = None
     for b in g.get("bets") or []:
         mk, side = b["market"], b["side"]
         s = _sgn(side)
@@ -155,6 +156,7 @@ def annotate(g: dict, league: str = "nfl") -> None:
         else:
             b["tier"] = "model" if plus else None
             b["missed"] = taken or priced         # the market has moved to the model, or priced the wind
+        _other_only(b)
     # derivatives (nflmodel/derivs.py): a price bet when a retail price beats the sharp book's
     # own derivative quote by PRICE_MIN; never an opener, wind or model bet, since the curve's
     # opinion on derivatives has no graded history yet (FEATURES.md, "Derivative markets")
@@ -163,6 +165,21 @@ def annotate(g: dict, league: str = "nfl") -> None:
         b["missed"] = False
         b["why"] = []
         b["tier"] = "price" if b.get("beats_sharp") and (b.get("sharp_ev") or 0.0) >= PRICE_MIN else None
+        _other_only(b)
+
+
+def _other_only(b: dict) -> None:
+    """H-D1 (Dec 13, 2026): a side whose price beats the sharp line by PRICE_MIN only at a book
+    Ryan does not bet (slate.bet_books: `other_beats`, BetMGM) is no bet: no tier, no stake, no
+    "Bet now". It is marked `tracked` and `other_only` so the ledger still writes it, at no stake,
+    as its own kind (ledger.PRICE_OTHER), and the "Other books (BetMGM)" record keeps growing."""
+    ob = b.get("other_beats")
+    b["other_only"] = bool(not b.get("tier") and ob and (ob.get("ev_line") or 0.0) >= PRICE_MIN)
+    if b["other_only"]:
+        b["tracked"] = True
+        b["stake"] = 0.0
+        for q in b.get("books") or []:
+            q["stake"] = 0.0
 
 
 def inputs_stamp(generated: str, **as_of) -> dict:
@@ -224,7 +241,7 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
             sized = (best["stake"] if best else b.get("stake", 0.0)) or 0.0
             if sized > 0:
                 continue
-            priced = [x for x in b.get("books") or [] if x.get("ev_line") is not None]
+            priced = [x for x in b.get("books") or [] if x.get("ev_line") is not None and x.get("mine", True)]   # his books only (H-D1)
             q = max(priced, key=lambda x: x["ev_line"]) if priced else best
             w = _rate(openers, wind, b)
             if w is None or w <= BREAKEVEN:
@@ -262,7 +279,7 @@ def no_book_no_stake(games: list[dict]) -> int:
     n = 0
     for g in games:
         for b in g.get("bets") or []:
-            if b.get("books"):
+            if any(q.get("mine", True) for q in b.get("books") or []):   # quoted at one of his books (H-D1: BetMGM alone is no book)
                 continue
             had = float(b.get("stake") or 0) > 0 or float(b.get("bucket_stake") or 0) > 0
             b["stake"] = 0.0

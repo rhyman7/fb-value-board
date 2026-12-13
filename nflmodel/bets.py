@@ -12,7 +12,13 @@ from scipy.special import log_ndtr, ndtr, ndtri
 
 from . import config as C
 from . import distributions as D
+from . import ledger as L
 from . import odds as O
+
+# The only books that may make a bet, take a stake or headline a side (H-D1, Dec 13, 2026, Ryan's call):
+# DraftKings, FanDuel and Kalshi, where he bets (ledger.MY_BOOKS). Every other retail book (BetMGM)
+# is still shopped and shown in "Every book", marked `mine: False` at stake 0, as a price to compare.
+BET_BOOKS = L.MY_BOOKS
 
 DEFAULT_PRICE = -110.0  # used when a spread or total has no recorded price
 
@@ -261,12 +267,21 @@ def with_post_at(out: dict) -> dict:
     stake_prob: the model shrunk toward the sharp no-vig number by the haircut), so on a board
     whose haircut is 0 (the NFL's) a resting order is +EV against Pinnacle's own number, not
     against a model the graded bets say adds nothing; quotes without `p_post` (derivatives)
-    use the model's chance. The retail EV matched is on the same chance."""
+    use the model's chance. The retail EV matched is on the same chance, at DraftKings and
+    FanDuel only. Every quote gets `mine` (one of BET_BOOKS); any other book's stake is 0 and its
+    quotes sort after his (H-D1, Dec 13, 2026)."""
     def chance(q):
         return q["p_post"] if q.get("p_post") is not None else q["prob"] * (1 - q["p_push"])
     for k, qs in out.items():
-        qs.sort(key=lambda x: -x["ev"])
-        retail = [float(O.expected_value(chance(q), q["odds_net"], q["p_push"])) for q in qs if q["book"] not in ("kalshi", "pinnacle")]
+        # H-D1 (Dec 13, 2026): a book Ryan does not bet (BetMGM) is a price to see, never a stake.
+        # The sharp book keeps its own quote untouched (derivs.entries reads it as the reference).
+        for q in qs:
+            q["mine"] = q["book"] in BET_BOOKS
+            if not q["mine"] and q["book"] != "pinnacle":
+                q["stake"] = 0.0
+        qs.sort(key=lambda x: (not x["mine"], -x["ev"]))      # his books first, best EV first
+        retail = [float(O.expected_value(chance(q), q["odds_net"], q["p_push"])) for q in qs
+                  if q["mine"] and q["book"] != "kalshi"]   # post_match: DraftKings and FanDuel only
         for q in qs:
             if q["book"] == "kalshi":
                 q.update(O.kalshi_post_at(chance(q), q["p_push"], max(retail) if retail else None))

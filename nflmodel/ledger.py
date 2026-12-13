@@ -69,6 +69,11 @@ def _taken(b: dict, g: dict) -> dict:
     """The book, line and price the bet would be placed at: the retail book with the best
     price (the one beating the sharp line, for a price bet); the anchor's own line and price
     only when no book quotes the side."""
+    if b.get("other_only") and b.get("books"):              # H-D1: logged at the other book's price, at no stake
+        q = next((x for x in b["books"] if x["book"] == (b.get("other_beats") or {}).get("book")), None)
+        if q:
+            return {"book": q["book"], "line": q.get("line"), "odds": q["odds"], "odds_net": q.get("odds_net", q["odds"]),
+                    "ev": q["ev"], "stake": 0.0}
     if b.get("books") and b.get("best") is not None:
         pick = (b.get("beats_sharp") if b.get("tier") == "price" and b.get("beats_sharp")
                 else b.get("bucket_book") or b["best"])     # a bucket stake is placed at the book chosen on price (sheet.bucket_stakes)
@@ -89,7 +94,10 @@ def sheet_bets(g: dict) -> list[dict]:
 
 def flagged(b: dict) -> bool:
     """A bet the board records: a stake on the market-adjusted basis, a price or opener or
-    wind flag (sized or not), or a tracked model-tier side (no stake)."""
+    wind flag (sized or not), a tracked model-tier side (no stake), or a side that beats the
+    sharp line only at a book Ryan does not bet (`other_only`, H-D1; no stake)."""
+    if b.get("other_only"):
+        return True                 # beats the sharp line only at a book Ryan does not bet (H-D1): recorded, no stake
     if not b.get("tier"):
         return False
     stake = max(float(b.get("stake") or 0), max((float(q.get("stake") or 0) for q in b.get("books") or []), default=0.0))
@@ -119,7 +127,7 @@ def record(slate_games: list[dict], season: int, kickoffs: dict, path: Path, now
                 t["stake"] = b["bucket_stake"]          # sized from the bucket's record (sheet.bucket_stakes)
             rows.append({"row_id": rid, "flagged_at": stamp, "season": season, "week": g.get("week"), "game_id": gid,
                          "data_id": str(g.get("game_id", gid)), "kickoff": pd.Timestamp(ko).strftime("%Y-%m-%dT%H:%MZ"), "market": b["market"], "side": b["side"],
-                         "pick": b["pick"], "tier": b.get("tier") or "", **t,
+                         "pick": b["pick"], "tier": PRICE_OTHER if b.get("other_only") else (b.get("tier") or ""), **t,
                          "anchor": g.get("anchor"), "anchor_spread": g["market"]["spread"], "anchor_total": g["market"]["total"],
                          "model_margin": g["model"]["margin"], "model_total": g["model"]["total"]})
             have.add(rid)
@@ -400,6 +408,8 @@ MY_BOOKS = SPORTSBOOKS + ("kalshi",)           # everywhere he bets game lines (
 
 
 PRICE_NO_SHARP = "price_cons"                  # the record's name for a price bet flagged on a game the sharp book did not quote
+PRICE_OTHER = "price_other"                    # beat the sharp line only at a book Ryan does not bet (BetMGM); logged at no stake
+                                               # from Dec 13, 2026 (H-D1), its own kind so the price record and clv_guard hold his books only
 NO_BOOK = "consensus"                          # the book logged when no sportsbook quoted the side (`_taken`)
 
 

@@ -1138,6 +1138,25 @@ Two rules, approved by Ryan, in `nflmodel/sheet.py` (both boards):
   comes back once it recovers. `meta.muted_tiers` names the kinds and the numbers; the Bet sheet
   says so. As of this change no kind has 50 graded bets yet.
 
+## BetMGM: a price you see, never a book that bets (H-D1, Dec 13, 2026)
+
+Ryan's call (Project doc claude/fix-decisions.md, H-D1, option A), both boards. He never bets at
+BetMGM, so a stake sized there is one he won't place, and it used up week and game cap room. Its
+record gives no reason to keep it as a qualifier: ledger "Other books" closing line value NFL
+−3.1% ± 3.0% (23 rows), college −1.1% ± 2.1% (21 rows), against +1.5% ± 1.1% at his books (NFL).
+
+BetMGM is still snapshotted and shown in every "Every book" table, tagged "Not your book". Only
+DraftKings, FanDuel and Kalshi (`bets.BET_BOOKS = ledger.MY_BOOKS`) can make a side a price bet
+(`beats_sharp`), be the Best book, the bucket book or the staked book, set Kalshi's post-at match,
+count toward the caps or show "Bet now". A side that beats Pinnacle by 1% or more only at BetMGM
+is untiered and unstaked, and is written to the ledger at no stake as its own kind, `price_other`,
+so the "Price beats Pinnacle" record and its stake rule hold only his books, and the "Other books
+(BetMGM)" line keeps growing. Rules in CONVENTIONS.md.
+
+Effect on the boards when it went in (builds of Dec 13 02:55 UTC NFL, 06:38 UTC college): no stake
+or cap moved; the headline book changed on 64 rows (NFL 18, college 46); one college model-tier
+side (OU@WIS, WIS +4, +EV only at BetMGM) left the model tier.
+
 ## Closing line value dashboard (Nov 1, 2026)
 
 The Model record page of both boards now opens with a closing-line-value section: how many graded bets
