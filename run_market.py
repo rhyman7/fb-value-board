@@ -156,6 +156,11 @@ def cmd_alerts(args) -> int:
     changed (Live -> Partly gone -> Missed), is an alert: logged to data/market/gaps.csv,
     written as Markdown to --out (the issue comment) and as a phone push to --push (first
     line the title)."""
+    try:                     # fix H1: the bowls' week-1 ids in data/market, once, after the college build relabelled
+        from cfbmodel import relabel_postseason
+        relabel_postseason.market()
+    except Exception as exc:
+        print(f"  H1 relabel (market) skipped ({type(exc).__name__}: {exc})")
     from nflmodel import sheet as SH
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.strftime("%Y-%m-%d %H:%M")
