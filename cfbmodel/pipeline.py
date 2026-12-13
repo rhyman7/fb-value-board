@@ -258,6 +258,13 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     except Exception as exc:
         print(f"  CLV guard skipped ({exc})")
         out["meta"]["muted_tiers"] = {}
+    if getattr(C, "PRICE_STAKE_RULE", None) == "clv_release":   # H-D3: price bets tracked at no stake until their CLV is above zero by 1 SE
+        try:
+            stat = sheet.price_release_stat(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv")
+        except Exception as exc:                  # can't read the record: hold (no stake), never release blind
+            print(f"::warning title=Price stake rule (college)::record unreadable, price bets held at no stake ({exc})")
+            stat = None
+        out["meta"]["price_rule"] = sheet.price_hold(slate["games"], stat)
     out["meta"]["max_week_stake"] = C.MAX_WEEK_STAKE
     sheet.no_book_no_stake(slate["games"])         # a side no sportsbook quotes cannot be bet: no stake
     sheet.model_no_stake(slate["games"])        # no stake outside the price, opener and wind tiers; the model tier is still recorded
