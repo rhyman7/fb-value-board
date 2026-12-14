@@ -664,3 +664,73 @@ def test_bucket_book_is_never_betmgm():
     SH.bucket_stakes([g], {"rows": [{"threshold": 2, "win_pct": 0.6, "close_win_pct": 0.56, "holdout": {"n": 300, "win_pct": 0.6, "close_win_pct": 0.56}}]},
                      None, 0.25, 0.03)
     assert b["bucket_book"] in (None, "fanduel")
+
+
+# ---- H-D3 (Dec 13, 2026): the college price tier is tracked at no stake until its CLV is above zero by 1 SE ----
+
+def _price_games():
+    return [{"bets": [{"tier": "price", "stake": 0.01, "bucket_stake": 0.004, "books": [{"book": "fanduel", "stake": 0.01}, {"book": "kalshi", "stake": 0.002}]},
+                      {"tier": "opener", "stake": 0.0, "bucket_stake": 0.01, "books": [{"book": "draftkings", "stake": 0.0}]}],
+             "derivs": [{"tier": "price", "stake": 0.005, "books": [{"book": "draftkings", "stake": 0.005}]}]}]
+
+
+def test_price_hold_unstakes_price_bets_while_clv_is_not_above_zero_by_one_se():
+    from nflmodel import sheet as S
+    g = _price_games()
+    rule = S.price_hold(g, {"n": 143, "clv": -0.0009, "se": 0.0059})
+    assert rule["state"] == "tracked" and rule["n"] == 143
+    p, o = g[0]["bets"]
+    d = g[0]["derivs"][0]
+    for b in (p, d):
+        assert b["price_hold"] and b["tracked"] and b["tier"] == "price" and b["stake"] == 0
+        assert all(q["stake"] == 0 for q in b["books"])
+    assert p["bucket_stake"] == 0
+    assert o["bucket_stake"] == 0.01 and not o.get("price_hold")          # other tiers untouched
+
+
+def test_price_hold_releases_once_clv_is_above_zero_by_one_se():
+    from nflmodel import sheet as S
+    g = _price_games()
+    assert S.price_hold(g, {"n": 60, "clv": 0.008, "se": 0.006})["state"] == "staked"
+    p = g[0]["bets"][0]
+    assert p["stake"] == 0.01 and p["books"][0]["stake"] == 0.01 and not p.get("price_hold")
+    # positive but within 1 SE, too few bets, or no record: held
+    for stat in ({"n": 60, "clv": 0.005, "se": 0.006}, {"n": 49, "clv": 0.02, "se": 0.005}, None, {"n": 60, "clv": 0.01, "se": None}):
+        g2 = _price_games()
+        assert S.price_hold(g2, stat)["state"] == "tracked" and g2[0]["bets"][0]["stake"] == 0
+
+
+def test_price_release_stat_uses_his_books_pinnacle_price_rows_clustered_by_game(tmp_path):
+    from nflmodel import sheet as S
+    led = tmp_path / "ledger.csv"
+    res = tmp_path / "ledger_results.csv"
+    led.write_text("row_id,game_id,tier,book,anchor\n"
+                   "a,g1,price,fanduel,pinnacle\nb,g1,price,kalshi,pinnacle\nc,g2,price,draftkings,pinnacle\n"
+                   "d,g3,price,betmgm,pinnacle\ne,g4,price,fanduel,consensus\nf,g5,price_other,betmgm,pinnacle\ng,g6,opener,fanduel,pinnacle\n")
+    res.write_text("row_id,clv\na,0.02\nb,0.04\nc,-0.03\nd,0.5\ne,0.5\nf,0.5\ng,0.5\n")
+    st = S.price_release_stat(led, res)
+    assert st["n"] == 3 and abs(st["clv"] - 0.01) < 1e-9
+    # game-clustered: residuals summed per game (g1: 0.01+0.03 = 0.04, g2: -0.04); sqrt(2/1 * 0.0032)/3
+    assert abs(st["se"] - round((2 * 0.0032) ** 0.5 / 3, 4)) < 1e-9
+    assert S.price_release_stat(tmp_path / "none.csv", res) == {"n": 0, "clv": None, "se": None}
+
+
+def test_held_price_bet_is_still_logged_as_price_at_no_stake(tmp_path):
+    import pandas as pd
+    from nflmodel import ledger as L, sheet as S
+    b = {"market": "Spread", "side": "home", "pick": "BBB -3", "odds": -110, "ev": 0.02, "stake": 0.01, "tier": "price",
+         "best": "fanduel", "beats_sharp": "fanduel", "sharp_ev": 0.015,
+         "books": [{"book": "fanduel", "mine": True, "line": -3.0, "odds": -110.0, "odds_net": -110.0, "ev": 0.02, "ev_line": 0.015, "stake": 0.01, "p_push": 0.0}]}
+    g = {"id": "2026_20_AAA_BBB", "week": 20, "away": "AAA", "home": "BBB", "anchor": "pinnacle", "roof": "outdoors",
+         "market": {"spread": 3.0, "total": 44.0}, "model": {"margin": 3.5, "total": 44.0}, "bets": [b], "derivs": []}
+    S.price_hold([g], {"n": 143, "clv": -0.0009, "se": 0.0059})
+    path = tmp_path / "ledger.csv"
+    assert L.record([g], 2026, {"2026_20_AAA_BBB": pd.Timestamp("2099-01-01", tz="UTC")}, path) == 1
+    r = pd.read_csv(path).iloc[0]
+    assert (r["tier"], r["book"], float(r["stake"])) == ("price", "fanduel", 0.0)
+
+
+def test_price_rule_is_college_only():
+    from cfbmodel import config as CC
+    from nflmodel import config as NC
+    assert CC.PRICE_STAKE_RULE == "clv_release" and getattr(NC, "PRICE_STAKE_RULE", None) is None

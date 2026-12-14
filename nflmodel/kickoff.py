@@ -202,6 +202,11 @@ def message(windows_: list[tuple[str, dt.datetime]], paths: dict | None = None,
         bets = _board_bets((boards or PATHS).get(lg))
         when = first.astimezone(ET).strftime("%a %-I:%M %p ET")
         heads.append(f"{NAMES[lg]} {when}")
+        # a price bet held at no stake (H-D3, college: sheet.price_hold) is not a bet to place: left out
+        d = d[[not (bets.get((str(r["game_id"]), r["market"], r["side"])) or {}).get("price_hold") for _, r in d.iterrows()]]
+        if d.empty:
+            heads.pop()
+            continue
         rows = [_bet_line(r, bets.get((str(r["game_id"]), r["market"], r["side"]))) for _, r in d.iterrows()]
         rows.sort(key=lambda x: not x[1])                 # the bets first, then the ones that aren't
         n += sum(ok for _, ok in rows)

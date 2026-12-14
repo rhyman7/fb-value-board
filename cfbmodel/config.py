@@ -85,6 +85,11 @@ KELLY_FRACTION = 0.25
 MAX_STAKE = 0.03
 MAX_GAME_STAKE = 0.05       # cap on one game's flagged stakes together (nflmodel/config.py)
 MAX_WEEK_STAKE = 0.10       # cap on one week's flagged stakes together (nflmodel/config.py)
+# H-D3 (Dec 13, 2026; Ryan's call): the college price tier ("Price beats Pinnacle") carries no stake
+# until its closing line value at his books is above zero by 1 SE on 50+ graded bets (sheet.price_hold).
+# 148 Pinnacle-anchored bets to Dec 5: CLV +0.06% +- 0.58%, flat -9.5% +- 7.3% (claude/fix-decisions.md).
+# None turns the rule off (the tier is staked as before).
+PRICE_STAKE_RULE = "clv_release"
 EDGE_HAIRCUT = True         # stakes from the model probability shrunk toward the market's (nflmodel/config.py)
 # Ceiling on the measured haircut (Nov 1, 2026). The backtest measures the share of claimed edge
 # that showed up against consensus lines (0.52); graded against Pinnacle's real 2024-2025 numbers

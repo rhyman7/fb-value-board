@@ -337,6 +337,14 @@ at the open: 220 bets, +0.6% ± 5.9%, closing line value −0.9% ± 0.6%. Agains
 price tier by book, `claude/near-misses-and-rechecks.md`) this is one more reason the January recheck
 should look at college price bets by market.
 
+**Since Dec 13, 2026 the college price tier carries no stake until it beats the close (H-D3, Ryan's
+call).** The live record agreed with the backfill: 148 Pinnacle-anchored price bets (Oct 30 - Dec 5)
+closed at +0.06% ± 0.58% CLV (game-clustered) with a flat return of −9.5% ± 7.3%, and bets with a
+bigger flagged edge closed no better (2%+: 37 bets, −0.2% ± 1.1%; 3%+: 9 bets, −1.7% ± 3.2%). The bets
+stay on the sheet and in the ledger at no stake ("Track only") and are staked again automatically once
+their CLV at DraftKings, FanDuel and Kalshi is above zero by 1 SE on 50+ bets (`sheet.price_hold`;
+CONVENTIONS.md). The NFL price tier is unchanged.
+
 The same run, on today's model, moved the opener-gap totals slightly: total 3+ 404 bets +11.5% ±
 4.7%, line moved +0.66 pts toward the model, closing line value against Pinnacle still −1.4% ± 0.4%.
 Spreads unchanged (no edge).

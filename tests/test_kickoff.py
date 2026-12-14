@@ -94,3 +94,19 @@ def test_alert_takes_kalshi_when_it_is_the_best_of_the_three_and_shows_its_price
     title, body = K.message([("nfl", t("2026-11-08 18:00"))], {"nfl": p}, {"nfl": b})
     assert title == "Best bets: NFL Sun 1:00 PM ET (1 bet)"
     assert body.splitlines()[1:] == ["DAL ML +101 after fee · Kalshi · stake 0.6% · EV +3.0%"]
+
+
+def test_alert_leaves_out_a_price_bet_held_at_no_stake(tmp_path):
+    """H-D3 (college): a price bet tracked at no stake (sheet.price_hold) is not a bet to place."""
+    import copy
+    import json
+    p, b = tmp_path / "bestbets.csv", tmp_path / "data.json"
+    p.write_text(CSV)
+    board = copy.deepcopy(BOARD)
+    board["slate"]["games"][0]["bets"][0]["price_hold"] = True
+    b.write_text(json.dumps(board))
+    title, body = K.message([("nfl", t("2026-11-08 18:00"))], {"nfl": p}, {"nfl": b})
+    assert "SEA -5.5" not in body and title == "Best bets: NFL Sun 1:00 PM ET (0 bets, 1 not at your books)"
+    board["slate"]["games"][1]["bets"][0]["price_hold"] = True          # nothing left on the card: no alert
+    b.write_text(json.dumps(board))
+    assert K.message([("nfl", t("2026-11-08 18:00"))], {"nfl": p}, {"nfl": b}) is None

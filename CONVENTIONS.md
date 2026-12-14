@@ -418,6 +418,24 @@ boards in detail; this file is the rules.
   price record and `sheet.clv_guard` hold his books only and the "Other books (BetMGM)" line keeps
   growing. Ledger and Best Bets rows from before Dec 13 are unchanged (append-only). Adding a
   book that may bet means adding it to `ledger.MY_BOOKS` (Ryan's call).
+- **College price tier: tracked at no stake until it beats the close (H-D3, Dec 13, 2026; Ryan's
+  call; staking rule).** `cfbmodel/config.PRICE_STAKE_RULE = "clv_release"` (the NFL board has no
+  such setting and is unchanged). At each college build, after `sheet.clv_guard`,
+  `sheet.price_release_stat` measures the tier's closing line value over graded Pinnacle-anchored
+  `price` rows at `ledger.MY_BOOKS` (not `price_cons`, `price_other` or BetMGM), with the standard
+  error clustered by game, and `sheet.price_hold` keeps every `price` bet and derivative on the
+  sheet, tiered, at no stake (model, book and bucket stakes 0), marked `tracked` and `price_hold`,
+  until that CLV is above zero by 1 SE (`PRICE_RELEASE_Z`) on `CLV_GUARD_N` (50) or more bets;
+  then the stakes come back by themselves, and go away again if it falls back. A record that
+  can't be read holds (never releases blind). `meta.price_rule` carries the state, n, CLV and SE.
+  The ledger writes held bets as `price` at stake 0 (`FLAG_TIERS`), so the record that releases
+  them keeps growing; Best Bets logs the stake change as a new entry; the kickoff alert leaves
+  `price_hold` bets out. The page shows "Track only" and "— tracked", one sentence in the Bet
+  sheet note (`priceRuleText`), and "Tracked until CLV > 0 by 1 SE" on the closing line value
+  table. Evidence when decided: 148 Pinnacle-anchored bets, CLV +0.06% ± 0.58%, flat −9.5% ±
+  7.3%; raising `PRICE_MIN` to 2% or 3% did not close better (`claude/fix-decisions.md`, H-D3).
+  Latent, as for `clv_guard`: this runs after `slate.cap_game`, so a game with a held price bet and
+  another staked bet over the game cap keeps the other bet scaled down (0 cases on Dec 13).
 - **Frozen test fits: `experiments/frozen/`.** A pre-set test that is scored on weeks still to
   be played freezes its fit here before those weeks are scored (first: the NFL floor-rung
   re-reading, `rung_recalibration_map.json`, Nov 18, 2026, fitted on data through 2026 week 10
