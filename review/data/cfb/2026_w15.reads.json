@@ -1,0 +1,37 @@
+{
+ "by": "claude",
+ "week_by": "claude",
+ "week_notes": [
+  "One game: Army-Navy. Side lean 1-0 and total lean 1-0, both on the merits.",
+  "Model 0.6 off the margin and 2.4 off the total; the market missed by 6 and 14. The model's total was 16.4 above the line, and the game went over with a quarter and a half to play.",
+  "The running-QB projection missed again: Cale Hellums 36 rushing yards against 90 projected while Bryson Luter ran for 188.",
+  "Players: 3 of 15 scored projections were met and 6 reached the model's typical number; 2 players left early and 4 projected players didn't play. Best Matchups: 1 of 2 picks met its projection and both cleared the books' O/U. The shut-out scorecard wasn't built (the private snap data wasn't reachable).",
+  "No bets were staked."
+ ],
+ "games": {
+  "2026_15_NAVY_ARMY": {
+   "by": "claude",
+   "headline": "ARMY beat NAVY 27-24, and the model was nearly exact: ARMY by 2.4 against the result's 3, and a total of 53.4 against 51. The market had NAVY by 3 and 37. Both leans, ARMY +3 and the over 37, won on the merits.",
+   "verdict": {
+    "spread": "W",
+    "total": "W"
+   },
+   "right": [
+    "The total: the model's 53.4 was 16.4 above the line, the biggest gap of the week, and the game went over by the third quarter's first minute (24-17). Both offences scored 3.4-4 points a drive (NAVY 3 TDs in 6 drives; ARMY 3 TDs and 3 FGs in 8).",
+    "The side: ARMY was closer than the market's NAVY by 3 all game; the 24-24 TD at 14:53 of the fourth and a FG at 7:26 settled it.",
+    "Bryson Luter ran for 188 (37 projected); Jackson Gutierrez threw for 173 (121)."
+   ],
+   "wrong": [
+    "Cale Hellums ran for 36 on 11 carries against 90 on 20 projected (97 a game this season): ARMY gave the ball to Luter instead.",
+    "Vic Listorti (NAVY) had 1 carry for 2 against 38 on 7.7; Jordan Collins caught 5 against 33. ARMY's Samari Howard and Zach Mundell had no targets (25 projected each)."
+   ],
+   "chance": [
+    "Nothing big: fumble bounces about even (1.5), no return TDs, no QB exit."
+   ],
+   "improve": [
+    "Possibility: the board's published total (37.8) sat on the market while the model said 53.4. One game is not evidence, but service-academy totals where the model and the market are 10+ apart is a candidate to log.",
+    "Possibility: both teams off a bye, in the season's last regular game; ARMY was 3-6-1 against the spread coming in."
+   ]
+  }
+ }
+}

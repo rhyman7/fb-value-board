@@ -1,0 +1,262 @@
+{
+ "by": "claude",
+ "week_by": "claude",
+ "week_notes": [
+  "Conference championship week, 10 games (the Big Ten title game is listed twice in the archive with home and away flipped; the duplicate is marked and its leans are not counted here, but the page's tiles still count it). Side leans 3-6-1 and total leans 6-4. On the merits: sides 2-6-1 (SDSU's cover came only from garbage-time points), totals 5-3 (TTU-UTAH lost to a pick-six, IU-UCLA won with two fumble-return TDs).",
+  "Average miss without the duplicate: margin model 8.93, market 7.60 (model closer in 3 of 10); total model 10.0, market 11.55 (model closer in 6 of 10). The overs did the work: the model's totals were higher than the market in 9 of 10 games and 6 went over.",
+  "Biggest real misses on the side: JVST beating LIB as an 11.5-point underdog (LIB 47 plays, season-low 273 yards), LT-GASO again (GASO by 24 after 41-3 six days earlier; both numbers 20 off for a second week), NDSU-UNM with a backup QB, and TOL-BUFF (2.6 points a drive, two missed TOL FGs).",
+  "Unpriced personnel again, as in weeks 12 and 13: UNT's starting QB had been out since Nov 14 and was still projected for 242 yards; NDSU's QB and lead back didn't play; MIA's Malachi Toney returned unprojected and caught 16 while the teammates projected in his place came up short; TOL's CJ Miller left on a cart and isn't in the left-early count. The candidate check is the same: when the college board learns of a starter change or return.",
+  "Players: 88 of 205 scored projections were met (43%), 108 (53%) reached the model's typical number; 6 players (7 stat lines) left early and aren't counted, and 38 projected players didn't play. These counts include the duplicate Big Ten game's players twice. Best Matchups: 2 of 6 picks met their projection (one didn't play), and 2 of 4 with a ladder cleared the books' O/U. The shut-out scorecard wasn't built (the private snap data wasn't reachable).",
+  "No bets were staked; these are the model's leans, not money."
+ ],
+ "games": {
+  "2026_14_SDSU_BOIS": {
+   "by": "claude",
+   "headline": "BOIS led 21-3 after three quarters and 28-10 with 5:32 left, a cover of the 16.5 for most of the night. SDSU's two fourth-quarter TDs, both with BOIS up 17+, took the margin to 11, so the SDSU +16.5 lean won on a late backdoor. The over 55 was never close: 45.",
+   "verdict": {
+    "spread": "chance",
+    "total": "L"
+   },
+   "right": [
+    "Javion Kinnard ran for 117 (68 projected), including the 1-yard TD with 2:38 left (AP)."
+   ],
+   "wrong": [
+    "Over 55 (model 57.2) lost by 10. SDSU managed 1.7 points a drive with a missed FG and a turnover on downs; AP: SDSU was outgained 217-48 in the first half and was stopped twice on fourth down in BOIS territory in the third quarter, once at the 3.",
+    "Lucky Sutton (SDSU): 7 rushing yards on 7 carries against 96 on 20 projected. SDSU trailed by 9+ on 88% of its plays and Kinnard took the work. Stone Saunders threw for 134 against 170 projected.",
+    "Dylan Riley (BOIS): 43 yards on 11 carries against 121 on 21.7. Sire Gaines got a career-high 26 carries for 105 and three TDs (AP), so the split moved to Gaines, not the yards per carry alone (3.9 against 5.6)."
+   ],
+   "chance": [
+    "All 14 of SDSU's points in the fourth quarter came with BOIS up 17+. Without them BOIS wins by 25 and SDSU +16.5 loses: the cover belongs to chance.",
+    "Fumble bounces about even (1.5); no return TDs."
+   ],
+   "improve": [
+    "Possibility: a rematch two weeks after SDSU won 22-20 at BOIS; the line moved to 16.5, and BOIS played the way the line said. A rematch-in-a-title-game check is a candidate, not evidence.",
+    "Possibility: wind 15 mph at 40 degrees in Boise; both passing games came in under (134 and 183). College totals in 10+ mph wind has come up before (week 13)."
+   ]
+  },
+  "2026_14_WAKE_MIA": {
+   "by": "claude",
+   "headline": "WAKE +3 and the over 58.5 both won on the merits: WAKE 34-31, 65 points. The model had MIA by only 1.6 and was closer than the market on both numbers.",
+   "verdict": {
+    "spread": "W",
+    "total": "W"
+   },
+   "right": [
+    "Both offences scored at will: WAKE 4.25 points a drive (4 TDs, 2 FGs in 8), MIA 3.9. The total passed 58.5 at 12:56 of the fourth, before the deciding FG.",
+    "Gio Lopez ran for 82 against 33 projected and threw for 206 with two TDs (AP)."
+   ],
+   "wrong": [
+    "MIA's receivers behind Malachi Toney came up short: Cooper Barkate 16 (63 projected), Daylyn Upshaw 11 (50), Vandrevius Jacobs 3 (41). AP: Toney, back from a four-game absence, caught 16 for 152, and the board had no projection for him. The targets went to him, not the others.",
+    "Jamar Searcy (WAKE): 6 yards on 7 carries (0.9 a carry) against 29."
+   ],
+   "chance": [
+    "AP: tied 31-31 with about six minutes left, MIA passed up a short FG and ran a fake on fourth-and-5 at the 18; the kicker was stopped for a loss. A made kick likely changes the side (WAKE +3 needed MIA to win by fewer than 3). A coaching call the model can't see."
+   ],
+   "improve": [
+    "Data fix: a receiver back from a multi-week absence (Toney) had no projection, and his teammates' projections assumed his targets. Check how the board handles a player returning from injury in college.",
+    "Possibility: a rematch of MIA's 33-20 win in week 3."
+   ]
+  },
+  "2026_14_TTU_UTAH": {
+   "by": "claude",
+   "headline": "UTAH by 1 on a TD with 3 seconds left: the TTU +1 lean pushed. The under 62.5 lost with 67, but 7 of those points were a TTU pick-six; without it the game lands at 60, so the total goes to chance.",
+   "verdict": {
+    "spread": "push",
+    "total": "chance"
+   },
+   "right": [
+    "Devon Dampier threw for 401 (238 projected) and ran for 94 (57). AP: Braden Pegan caught 10 for a Big 12-record 244 yards."
+   ],
+   "wrong": [
+    "The market (UTAH by 1) was exact on the margin; the model had TTU by 2.5.",
+    "TTU's rushing came up short: J'Koby Williams 36 on 13 carries (86 projected, 2.8 a carry against 6.4), Cameron Dickey 22. TTU's success rate was 31%, with 7 punts in 13 drives.",
+    "Malcolm Simmons (-3 on 3 targets, 35.5 projected) and Terrance Carter Jr. (4, 40 projected): AP has Castellanos at 206 yards and three TDs, so the passing game worked through others."
+   ],
+   "chance": [
+    "AP: LB John Curry returned an INT 27 yards for a TD after a tipped pass, TTU's sixth INT-return TD of the season. Even luck puts the margin at UTAH by 8.",
+    "UTAH trailed 33-14 late in the third and scored 20 straight; the total went over at 0:03 of the fourth on the winning TD."
+   ],
+   "improve": [
+    "Possibility: TTU's sixth pick-six of the season. Return TDs are mostly chance, but a defense this good at them may be worth a look in totals (a candidate, not a finding).",
+    "Possibility: Dampier was sacked seven times (AP) and still threw for 401: a big, high-variance passing game is what makes a fixed total fragile."
+   ]
+  },
+  "2026_14_TOL_BUFF": {
+   "by": "claude",
+   "headline": "Both leans lost on the merits. TOL won 17-16 on a 1-yard TD with 2:51 left, short of the 7.5, and the game finished at 33 against 49. The market missed too, but the model was further off on both.",
+   "verdict": {
+    "spread": "L",
+    "total": "L"
+   },
+   "right": [
+    "Beat their projections: Adjatay Dabbs 97 (68 projected); Daryl Barnett Jr. 108 (41 projected); Patrick Clacks III 56 (27 projected)."
+   ],
+   "wrong": [
+    "Under 49 by 16: the teams combined for 2.6 points a drive (TOL 13 drives, BUFF 12, 11 punts). AP: TOL kicker Reice Griffith missed from 47 and 41. Even with both made the total is 39.",
+    "BUFF's run game vanished: Messiah Burch 20 on 11 carries (101 on 20.2 projected; 120 a game this season), Terrance Shelton Jr. -5 on 3. Jason Wright went 11 of 28 (AP). BUFF ran 53 plays at -0.24 EPA a play.",
+    "CJ Miller (TOL): 50 yards on 10 carries against 84. AP: he was hurt near the end of the first half and left on a cart, so this is an early exit the play-by-play flag missed."
+   ],
+   "chance": [
+    "Missed FGs from 45 or closer cost TOL about 1.4 points of margin; fixing them still leaves TOL short of 7.5."
+   ],
+   "improve": [
+    "Data fix: Miller's exit on a cart isn't in the left-early count, so his line counts as a miss. Check the college early-exit rule for running backs.",
+    "Possibility: a rematch of BUFF's 23-8 win in week 6 in a 15 mph wind. Low-scoring first meetings and wind both point under; college totals in 10+ mph wind is a candidate test that keeps coming up."
+   ]
+  },
+  "2026_14_JVST_LIB": {
+   "by": "claude",
+   "headline": "LIB was 11.5-point favorite and lost 20-17 on a FG as time expired. Both leans lost on the merits and neither number was close: model and market both missed the margin by about 15 and the total by 14.",
+   "verdict": {
+    "spread": "L",
+    "total": "L"
+   },
+   "right": [
+    "Beat their projections: Kam Davis 102 (71 projected); Luke Gilbert 64 (44 projected); Darius Copeland 59 (31 projected)."
+   ],
+   "wrong": [
+    "LIB ran only 47 plays in 7 drives (2 TDs, 1 FG, 2 turnovers on downs) and finished with 273 yards, its season low (AP). Coach Jamey Chadwell: 'I did a bad job today of executing the game plan.'",
+    "Deshawn Purdie threw for 112 on 18 attempts against 192 on 22.8 projected (6.2 a throw); Makai Jackson caught 3 yards against 52 (77.3 season average). JVST held the ball for 69 plays.",
+    "Under 50.5 by 13.5: two slow first quarters (0-0) and 15 total drives."
+   ],
+   "chance": [
+    "Nothing big: fumble bounces about even (1.5), no return TDs, no QB exit. AP: a defensive holding on third-and-goal extended JVST's tying drive."
+   ],
+   "improve": [
+    "Possibility: LIB came in on an 11-game win streak (Liberty Champion) and 9-2 against the spread; the line already held that. Look for what changed instead: LIB's plays fell from its usual pace.",
+    "Possibility: JVST came off a 17-point cover against DEL; in college only about a tenth of a miss carries into the next game."
+   ]
+  },
+  "2026_14_LT_GASO": {
+   "by": "claude",
+   "headline": "GASO won 41-17, six days after beating LT 41-3. GASO -3.5 and the over 50.5 both won; the GASO pick-six helped, but the side and total land on the right side without it.",
+   "verdict": {
+    "spread": "W",
+    "total": "W"
+   },
+   "right": [
+    "GASO scored 3.7 points a drive with 10 explosive plays; the cover was settled by the 14-21 TD in the second quarter. AP: Max Johnson threw for 309 and two TDs.",
+    "Josh Dallas caught 140 (46 projected), Tyrese Woodgett ran for 75 (36) including a 65-yard run (AP)."
+   ],
+   "wrong": [
+    "Both numbers missed the margin by about 20 for the second week running: the market only moved to GASO by 3.5 after a 38-point win.",
+    "Eli Finley (LT): 19 yards on 8 targets against 63; Andre Greene Jr. (GASO): 6 against 45 (a Best Matchups pick)."
+   ],
+   "chance": [
+    "MJ Stroud's 47-yard INT return TD (AP) was worth 7 on the margin and the total. Without it GASO by 17 and 51 points: both leans still win."
+   ],
+   "improve": [
+    "Possibility: a rematch six days after a 38-point win. Both the model (GASO by 5.2) and the market leaned hard toward the first result being a fluke. A candidate check: title-game rematches after a blowout.",
+    "Possibility: GASO ran a fake punt on its opening drive (AP)."
+   ]
+  },
+  "2026_14_UNT_UTSA": {
+   "by": "claude",
+   "headline": "UTSA won in overtime on a TD and a two-point pass, short of the 4.5: the side lean lost. The over 57.5 was won in regulation (31-31). UNT started an emergency third-string QB, James Tyre, and still played the better game per play.",
+   "verdict": {
+    "spread": "L",
+    "total": "W"
+   },
+   "right": [
+    "Over 57.5 (model 62.6): the total passed it at 1:52 of the fourth; the model was 5 points closer than the market."
+   ],
+   "wrong": [
+    "UTSA -4.5 lost. AP: Tyre ran for 109 on 18 carries and threw two TDs; UTSA needed a 47-yard FG at 0:05 to force OT.",
+    "UNT's projections were built for Tayven Jackson: he was projected for 242 passing yards but, per AP, broke his collarbone in the Nov 14 loss to UTSA, with backups Chris Jimerson Jr. and Chaston Ditta also out. Kyle Koch (0 on 37) and Jahiem White (34 rushing on 12 carries, 0 receiving) fell short with the backup.",
+    "Will Henderson III (UTSA): 25 on 8 carries against 78.5 on 14.6."
+   ],
+   "chance": [
+    "Fumble bounces went UTSA's way, about 3.1 points; with even luck the margin is UNT by 2.1.",
+    "AP gives the final as 38-37; the play-by-play here has 39-38. Both sides of the lean and the total come out the same either way."
+   ],
+   "improve": [
+    "Data fix: a starting QB out since Nov 14 was still projected for 242 yards three weeks later. When does the college board drop a starter who hasn't played?",
+    "Possibility: Brandon Young Jr. (UTSA TE) faced his 2024-2025 team; a rematch of UTSA's 35-16 win in week 11."
+   ]
+  },
+  "2026_14_TEX_UGA": {
+   "by": "claude",
+   "headline": "UGA won 34-17, two scores past the 8. The TEX +8 lean lost on the merits; the over 43.5 won by 7.5, and the model was 5 points closer than the market on the total.",
+   "verdict": {
+    "spread": "L",
+    "total": "W"
+   },
+   "right": [
+    "Over 43.5 (model 48.3): UGA scored 24 in the first half. Gunner Stockton went 20 of 25 for 255 and ran for 43 (22 projected)."
+   ],
+   "wrong": [
+    "TEX +8: TEX managed 1.4 points a drive with 2 turnovers and 3 turnovers on downs; AP: 289 total yards. Arch Manning played the second half 'with a pad on his aching collarbone' (AP).",
+    "Raleek Brown 6 on 3 carries (47 on 11.5 projected) and Michael Terry III 6 on 2: TEX trailed by 9+ on 88% of its plays and stopped running."
+   ],
+   "chance": [
+    "Sacovie White-Helton's 56-yard punt return TD opened the scoring (AP) and UGA missed a short FG: net about 5.6 points. With even luck UGA by 11.4, still past 8. The over holds by half a point without the return TD (44 against 43.5)."
+   ],
+   "improve": [
+    "Possibility: Manning's collarbone. A QB playing hurt won't show in the facts; check whether the injury was known before kickoff.",
+    "Possibility: UGA came off a 63-0 win over GT; the line moved only to 8."
+   ]
+  },
+  "2026_14_IU_UCLA": {
+   "by": "claude",
+   "headline": "Duplicate listing: this is the Big Ten title game listed a second time with home and away flipped (same ESPN game, 401869534). Its score is attached to the wrong teams: IU won 31-21 (AP), not UCLA. Read the IU-home listing of this game instead; this one's numbers and lean grades are wrong.",
+   "verdict": {
+    "spread": "void",
+    "total": "void"
+   },
+   "right": [],
+   "wrong": [
+    "This listing credits UCLA with IU's 31 points, so its margin miss (24.4) is not real. The correct listing has the model off by 4.5.",
+    "The archive grades this listing's UCLA moneyline as a win; IU won. No stake was on it, but the archive row needs fixing."
+   ],
+   "chance": [],
+   "improve": [
+    "Data fix: neutral-site games can be listed twice with the teams swapped; the review and the archive should match teams by team id, not by home/away slot."
+   ]
+  },
+  "2026_14_NDSU_UNM": {
+   "by": "claude",
+   "headline": "UNM won 30-27 on a FG with 2:55 left, short of the 9.5: the UNM lean lost. The over 37.5 won by 19.5 as NDSU, with backup QB Nathan Hayes in for Preston Brown, scored 27.",
+   "verdict": {
+    "spread": "L",
+    "total": "W"
+   },
+   "right": [
+    "Over 37.5 (model 42.6) won easily: the total passed at 5:31 of the third. The model was 5 points closer than the market on the total.",
+    "Mekhi Collins caught 158 for NDSU (41 projected); Luke Moga threw for 232 (162)."
+   ],
+   "wrong": [
+    "UNM -9.5 (model UNM by 14.5, 5 points off the market): the market was closer on the margin. AP: Hayes ran for a career-high 74 with two TDs, including a 56-yard run on fourth-and-5 that tied it at 27.",
+    "The board projected Preston Brown for 180 passing yards and DJ Scott (usually 15 carries and targets) for 44 rushing; neither played. Jackson Williams caught 2 on 6 targets against 66.",
+    "UNM's backs: Scottre Humphrey 4 on 2 carries (59 projected), Kiefer Sibley 47 on 18 (2.6 a carry)."
+   ],
+   "chance": [
+    "AP: NDSU's 48-yard FG try went wide left in the closing seconds. Fumble bounces about even; no return TDs."
+   ],
+   "improve": [
+    "Data fix: NDSU's QB and lead back were out and the board's numbers were built on them, the same as NDSU in week 13. The candidate check from week 13 stands: when the board learns of a college starter change.",
+    "Possibility: a rematch of UNM's 21-16 win in week 8, a game that also beat its total by little; UNM came off a 16-point cover against AFA."
+   ]
+  },
+  "2026_14_UCLA_IU": {
+   "by": "claude",
+   "headline": "IU beat UCLA 31-21 but didn't cover the 14: the IU -14 lean lost. The over 41 won with 52, but two fumble-return TDs (one each) put 14 on the total; without them it's 38, so the total goes to chance.",
+   "verdict": {
+    "spread": "L",
+    "total": "chance"
+   },
+   "right": [
+    "Wayne Knight ran for 116 (58 projected), with a 74-yard run (AP). Turbo Richard ran for 94 (61); IU ran 49 times for 188 (AP)."
+   ],
+   "wrong": [
+    "IU -14: IU had 2.4 points a drive and a 36% success rate. Josh Hoover threw only 13 times for 115 (25.5 projected attempts, 187 yards); coach Curt Cignetti said IU was 'a little short-handed on the offensive line' (AP).",
+    "Nick Marsh caught 12 on 3 targets against 58 projected (70.5 season average) and Charlie Becker 47 against 76: with Hoover throwing 13 times, there weren't targets to go round."
+   ],
+   "chance": [
+    "Sammy Omosigho stripped Hoover and returned it 57 yards; Isaiah Jones returned a fumble 27 yards for IU (AP). The two cancel on the margin but added 14 to the total."
+   ],
+   "improve": [
+    "Possibility: an IU offensive line short-handed in a title game; a run-heavy plan held IU's passing well under its projections. A candidate check: college QB passing projections when a team leads comfortably and runs (IU ran 49 times)."
+   ]
+  }
+ }
+}
