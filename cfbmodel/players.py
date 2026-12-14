@@ -64,12 +64,29 @@ def _week(games: pd.DataFrame) -> pd.Series:
     return pd.Series(np.where(games["postseason"] == 1, C.POSTSEASON_WEEK, games["week"]), index=games.index)
 
 
+def _post_order(games: pd.DataFrame) -> pd.Series:
+    """Fix H15 (Dec 14, 2026): every bowl and playoff game shares POSTSEASON_WEEK, so on the running
+    clock `t` they tied and a team's postseason games sorted by row position (a CFP team's next game
+    could miss its latest played one). Each postseason game adds its days since the season's first
+    postseason kickoff / 100 (under 0.6, so it stays inside week 20 and before the next season),
+    which orders them by kickoff everywhere `t` is used: asof, the previous-game lookups and the
+    defense-vs-position ratings. Regular-season games add 0."""
+    post = games["postseason"] == 1
+    out = pd.Series(0.0, index=games.index)
+    if post.any():
+        ko = pd.to_datetime(games["kickoff"], utc=True)
+        first = ko[post].groupby(games.loc[post, "season"]).transform("min")
+        out[post] = ((ko[post] - first).dt.total_seconds() / 86400.0 / 100.0).fillna(0.0).clip(0.0, 0.99).to_numpy()
+    return out
+
+
 def team_games(games: pd.DataFrame, frame: pd.DataFrame, pg: pd.DataFrame) -> pd.DataFrame:
     """One row per FBS team per game (all games, played and upcoming): game-model context where
     the game is in the model frame, and team volume for played games."""
     g = games[["game_id", "season", "home_team", "away_team", "home_id", "away_id", "neutral", "played", "wind", "indoor"]].copy()
     g["wind"] = pd.to_numeric(g["wind"], errors="coerce").where(g["indoor"] == 0, 0.0)
     g["week"] = _week(games)
+    g["t_post"] = _post_order(games)
     ctx = frame[["game_id", "proj_margin", "proj_total"]] if len(frame) else pd.DataFrame(columns=["game_id", "proj_margin", "proj_total"])
     g = g.merge(ctx, on="game_id", how="left")
     # seasons before the game model's first test season: the market's numbers stand in, so the
@@ -81,7 +98,7 @@ def team_games(games: pd.DataFrame, frame: pd.DataFrame, pg: pd.DataFrame) -> pd
     if "wind" in frame:      # the frame's wind is cleaned (indoor games 0, blanks filled)
         fw = frame.set_index("game_id")["wind"]
         g["wind"] = g["game_id"].map(fw).fillna(g["wind"]).fillna(7.0)
-    cols = ["game_id", "season", "week", "neutral", "played", "wind", "indoor", "proj_margin", "proj_total"]
+    cols = ["game_id", "season", "week", "t_post", "neutral", "played", "wind", "indoor", "proj_margin", "proj_total"]
     h = g[cols + ["home_team", "away_team", "home_id"]].rename(columns={"home_team": "team", "away_team": "opp", "home_id": "team_id"}).assign(sign=1.0, home=1 - g["neutral"])
     a = g[cols + ["away_team", "home_team", "away_id"]].rename(columns={"away_team": "team", "home_team": "opp", "away_id": "team_id"}).assign(sign=-1.0, home=0)
     tg = pd.concat([h, a], ignore_index=True)
@@ -92,7 +109,7 @@ def team_games(games: pd.DataFrame, frame: pd.DataFrame, pg: pd.DataFrame) -> pd
     vol = vol.rename(columns={"pass_att": "team_att", "completions": "team_comp", "carries": "team_car", "pass_td": "team_ptd", "rush_td": "team_rtd"})
     tg = tg.merge(vol, on=["game_id", "team_id"], how="left")
     tg.loc[~tg["played"].astype(bool), ["team_att", "team_comp", "team_car", "team_ptd", "team_rtd"]] = np.nan
-    tg["t"] = _t(tg["season"], tg["week"])
+    tg["t"] = _t(tg["season"], tg["week"]) + tg.pop("t_post").to_numpy()
     off = asof(tg, "team", ["team_att", "team_comp", "team_car", "team_ptd", "team_rtd"], None, TEAM_HL)
     nz = off["n_games"].replace(0, np.nan)
     off["team_att_avg"], off["team_car_avg"] = off["team_att_sum"] / nz, off["team_car_sum"] / nz

@@ -49,13 +49,15 @@ def ratings(proj: pd.DataFrame, proj_suffix: str = "_proj") -> pd.DataFrame:
         if col not in proj:
             continue
         d = proj[_eligible(proj, grp) & proj[col].notna()]
-        key = ["game_id", "season", "week", "opp"]
+        # "t" (where the table has it) breaks ties within a week: college postseason games all
+        # share week 20 and are ordered by kickoff through t (fix H15, Dec 14, 2026)
+        key = ["game_id", "season", "week", "opp"] + (["t"] if "t" in d else [])
         allg = d[key].drop_duplicates()
         pl = d[played.reindex(d.index).fillna(False)]
         agg = pl.groupby(key).agg(act=(stat, "sum"), exp=(col, "sum")).reset_index()
         agg = agg[agg["exp"] > 1]
         agg["lr"] = np.log((agg["act"].clip(lower=0) + 1) / (agg["exp"] + 1))
-        g = allg.merge(agg[key + ["lr"]], on=key, how="left").sort_values(["opp", "season", "week"])
+        g = allg.merge(agg[key + ["lr"]], on=key, how="left").sort_values(["opp", "season", "week"] + (["t"] if "t" in d else []), kind="stable")
         res = []
         for dfn, h in g.groupby("opp", sort=False):
             lr = h["lr"].to_numpy(float)
