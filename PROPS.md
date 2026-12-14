@@ -1130,6 +1130,31 @@ earlier starts), with the count's width fitted against the official line (`carri
   lines logged for week 10 the model's over chance moves from 3.8% to 12.8% (Wentz 2.5; the books'
   fair 59%) and 34.0% to 41.7% (Allen 7.5; 45.9%).
 
+### The kneels never reached the board, Nov 10 - Dec 14, 2026 (fix H13)
+
+`pipeline.py` built the kneels from the player table, whose `att_share` is the actual share and is
+blank for a game not yet played, so `kneels.project` found no upcoming starter: **0 of 130 upcoming
+starters carried kneels, and archive weeks 10-15 have none.** The rush-attempts prop was priced on
+the official width with 0 kneels, about 11 points of over chance too low (week 14's 16 logged main
+lines: 0.0 to 16.4 points, mean 11.0), and still labelled "with kneels". No prop was flagged or
+staked on it, and no Recommended pick is a quarterback's rush attempts. The check above passed
+because it ran on played games, where the table's share is known; the reach check passed because
+the row's flip also deleted the width. Claude's bug.
+
+- **Fix (Dec 14, 2026):** the fit still uses the table's starts; the kneels are added to the
+  projections' starters (`kneels.project(table, proj=pproj)`, `att_share` 1 for the projected
+  starter), `kneels.APPLY` switches the term, and the row's flip zeroes the term only (the width
+  stays), so the reach check fails if kneels stop reaching the quarterbacks.
+- **Plan T2 parity check** (`experiments/qb_kneels_parity_t2.py`): bet-time projections from the
+  prop log at the DraftKings/FanDuel main rush-attempt lines, 2026 weeks 10-14, every logged line
+  graded on the official count from the box scores (62 lines, 44 games, 27 quarterbacks, over 40.3%).
+  Brier with kneels 0.2586, without (as priced) 0.2515, books' no-vig 0.2487: with minus without
+  **+0.0071 ± 0.0137** (clustered by game), 0.5 SE, no detectable difference either way. Mean over
+  chance 0.461 with kneels, 0.348 without, 0.495 the books.
+- **January:** the row is judged only on NFL games after the fix (`whats_live.json` "unseen"). That
+  is weeks 16-18 at most, under 100 lines, so under the one bar it moves to waiting unless Ryan
+  says otherwise.
+
 ## The over-lean shade and the model-agreed-unders record (Nov 9, 2026, applied)
 
 Ryan's call on the three-of-four trade-off above (Project doc `claude/plan-over-lean-shade-2026-11-09.md`).
