@@ -222,7 +222,11 @@ boards in detail; this file is the rules.
   changed, nothing else). The other inputs that sort on `order` were not changed. (7) A
   moneyline's `close_line` is blank in `ledger._clv` and `archive.closing_value` (it held the
   game's closing total); the Live record's Close column hides it on the rows already written,
-  and fix B2 (Dec 4, 2026) cleared those old values.
+  and fix B2 (Dec 4, 2026) cleared those old values. **Close column in the pick's own sign (fix H4,
+  Dec 13, 2026; review F-07):** the stored `close_line` stays home-favoured-positive (the away
+  side's handicap); the Live record shows it negated for home-side spreads (`closeOwn` in
+  `site/template.html`), as `recommended._close_own` does. Before, 54 of 58 NFL and 129 of 139
+  college home-spread rows read opposite to the pick. Display only; `tests/test_close_sign.py`.
   (8) `archive.closing_value` values a Kalshi best price after its fee
   (`odds.kalshi_effective_odds`): it read `best_odds_net`, which nothing writes. (9) Role data
   goes through the Dec 1 guard: `roles.load_guarded` (live builds) retries and raises `BuildStop`
