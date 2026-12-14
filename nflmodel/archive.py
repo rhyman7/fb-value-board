@@ -289,6 +289,15 @@ def player_misses(d: dict, rec_gate: str = "targets") -> dict:
     return out
 
 
+def shown_stake(b: dict) -> float:
+    """The stake the board showed for a frozen bet (fix H5, Dec 13, 2026): the largest of its model
+    stake, its book stakes and its bucket stake. Since HAIRCUT_CAP = 0 the model stake is 0 and
+    every staked bet sits at a book or in a bucket, so counting only `stake` showed 0 bets.
+    Counted as shown at the time: older weeks keep their BetMGM stakes (before H-D1a)."""
+    return max([float(b.get("stake") or 0), float(b.get("bucket_stake") or 0)]
+               + [float(q.get("stake") or 0) for q in b.get("books") or []])
+
+
 def summarize(d: dict) -> dict:
     """A week's record: the board's side of each spread and total, the flagged bets, player misses."""
     rec = {"spread": [0, 0, 0], "total": [0, 0, 0], "bets": 0, "bet_wlp": [0, 0, 0], "units": 0.0, "staked": 0.0, "graded": 0,
@@ -308,13 +317,14 @@ def summarize(d: dict) -> dict:
             if r:
                 rec[key]["WLP".index(r["result"])] += 1
         for b in g.get("bets") or []:
-            if (b.get("stake") or 0) > 0:
+            st = shown_stake(b)
+            if st > 0:
                 r = byk.get((b["market"], b["side"]))
                 if r:
                     rec["bets"] += 1
                     rec["bet_wlp"]["WLP".index(r["result"])] += 1
-                    rec["staked"] += b["stake"]
-                    rec["units"] += b["stake"] * r["units"]
+                    rec["staked"] += st
+                    rec["units"] += st * r["units"]
                     if r.get("clv") is not None:
                         rec["clv_n"] += 1
                         rec["clv_sum"] += r["clv"]

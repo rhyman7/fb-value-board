@@ -227,6 +227,13 @@ boards in detail; this file is the rules.
   side's handicap); the Live record shows it negated for home-side spreads (`closeOwn` in
   `site/template.html`), as `recommended._close_own` does. Before, 54 of 58 NFL and 129 of 139
   college home-spread rows read opposite to the pick. Display only; `tests/test_close_sign.py`.
+- **Past weeks counts the stake the board showed (fix H5, Dec 13, 2026; review F-08).** A frozen
+  bet counts in a week's record when `archive.shown_stake` (the largest of its model stake, book
+  stakes and bucket stake; `shownStake` on the page) is above 0, and that stake sizes `staked`
+  and `units`. Since HAIRCUT_CAP = 0 the model stake is 0, so NFL weeks 8-14 and college 10-14
+  showed 0 bets. Stakes count as shown at the time (older weeks keep BetMGM stakes from before
+  H-D1a). `index.json` was rebuilt from the frozen files; no frozen file changed. Results are
+  still graded at the anchor line and price, not the staked book's. `tests/test_past_weeks_stakes.py`.
   (8) `archive.closing_value` values a Kalshi best price after its fee
   (`odds.kalshi_effective_odds`): it read `best_odds_net`, which nothing writes. (9) Role data
   goes through the Dec 1 guard: `roles.load_guarded` (live builds) retries and raises `BuildStop`

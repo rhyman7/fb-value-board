@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from nflmodel.archive import box_actuals, closing_value, fill_box, player_misses
+from nflmodel.archive import box_actuals, closing_value, fill_box, player_misses, shown_stake
 
 from . import config as C
 
@@ -181,13 +181,14 @@ def summarize(d: dict) -> dict:
                 if r:
                     rec[k]["WLP".index(r["result"])] += 1
         for b in g.get("bets") or []:
-            if (b.get("stake") or 0) > 0:
+            st = shown_stake(b)
+            if st > 0:
                 r = byk.get((b["market"], b["side"]))
                 if r:
                     rec["bets"] += 1
                     rec["bet_wlp"]["WLP".index(r["result"])] += 1
-                    rec["staked"] += b["stake"]
-                    rec["units"] += b["stake"] * r["units"]
+                    rec["staked"] += st
+                    rec["units"] += st * r["units"]
                     if r.get("clv") is not None:
                         rec["clv_n"] += 1
                         rec["clv_sum"] += r["clv"]
