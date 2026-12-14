@@ -1925,6 +1925,8 @@ const homeLine = (g, margin) => g.home + " " + line(-margin);
 /* A spread written the usual way: the favorite and the points it gives. */
 const fav = (g, margin) => { const r = Math.round(margin * 10) / 10; return r === 0 ? "Pick" : (r > 0 ? g.home : g.away) + " −" + Math.abs(r).toFixed(1).replace(/\.0$/, ""); };
 const nick = name => name.split(" ").slice(-1)[0];
+// A frozen bet's stake as the board showed it: model, book or bucket (fix H5; archive.shown_stake).
+const shownStake = b => Math.max(b.stake || 0, b.bucket_stake || 0, ...(b.books || []).map(q => q.stake || 0));
 const stakeText = b => b.stake > 0 ? "$" + comma(Math.round(b.stake * state.bankroll)) + " (" + pct(b.stake) + ")" : "—";
 const fairOf = p => p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
 
@@ -3540,7 +3542,7 @@ const historyView = (function () {
         const pick = (b) => b ? H("span", {}, document.createTextNode(`${b.pick} (${Math.round(b.prob * 100)}%)`), r ? badge((res[b.market + "|" + b.side] || {}).result) : null) : "–";
         const fav = g.market.spread >= 0 ? `${g.home} ${line(-g.market.spread)}` : `${g.away} ${line(g.market.spread)}`;
         const pm = g.proj.margin, projTxt = `${pm >= 0 ? g.home : g.away} by ${Math.abs(pm).toFixed(1)}, ${g.proj.total.toFixed(1)} total`;
-        const flagged = (g.bets || []).filter(b => (b.stake || 0) > 0);
+        const flagged = (g.bets || []).filter(b => shownStake(b) > 0);
         const fl = flagged.length ? H("span", {}, ...flagged.map((b, i) => H("span", {}, document.createTextNode((i ? "; " : "") + `${b.pick} ${odds(b.odds)}`), r ? badge((res[b.market + "|" + b.side] || {}).result) : null))) : "–";
         const rv = r && reviewed.has(w.season + "_" + w.week) ? H("a", { class: "hist-rv", href: `${REVIEW_DIR}/#${LG}-${w.week}-${encodeURIComponent((g.away + "-" + g.home).toLowerCase())}`, title: "This game in the Weekly Review: what happened and why", text: "Review" }) : null;
         return [H("span", {}, H("a", { class: "hist-mx", href: `#matchups/${archive.token(cur)}/${encodeURIComponent(g.id)}`, title: "This game's matchup: projected against actual" }, H("strong", { text: `${g.away} at ${g.home}` })), rv),
@@ -4844,7 +4846,7 @@ function egHistWeek(d, w, rows, file, reviewed) {
     const side = mk => { const s = (g.bets || []).filter(b => b.market === mk); return s.length ? s.reduce((x, b) => (b.prob || 0) > (x.prob || 0) ? b : x) : null; };
     const sS = side("Spread"), sT = side("Total"), rr = b => b && r ? (res[b.market + "|" + b.side] || {}).result : null;
     const fav = g.market.spread >= 0 ? g.home + " " + hc(-g.market.spread) : g.away + " " + hc(g.market.spread);
-    const pm = g.proj.margin, flagged = (g.bets || []).filter(b => (b.stake || 0) > 0);
+    const pm = g.proj.margin, flagged = (g.bets || []).filter(b => shownStake(b) > 0);
     const href = "#matchups/" + archive.token(file) + "/" + encodeURIComponent(g.id);
     const rv = r && reviewed ? '<a href="' + REVIEW_DIR + "/#" + LG + "-" + w.week + "-" + encodeURIComponent((g.away + "-" + g.home).toLowerCase()) + '">Review</a>' : "";
     const c = egTeam(pm >= 0 ? g.home : g.away);
