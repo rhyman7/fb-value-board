@@ -1035,6 +1035,16 @@ boards in detail; this file is the rules.
   `data/cfb/relabel_postseason_done.json`, which keeps the id map) and then for `data/market` at
   the first market alerts run (marker `data/market/relabel_postseason_done.json`). Don't run it
   again or extend it to other seasons; 2027's bowls are labelled 20 from the start.
+- **College postseason order (fix H15, Dec 14, 2026).** Because every postseason game is week 20,
+  the college player model's running clock `t` (`cfbmodel/players.py`) gives each postseason game
+  its days since the season's first postseason kickoff ÷ 100 on top (`_post_order`, under 0.6, so
+  it stays inside week 20). That orders a team's bowl and playoff games by kickoff everywhere `t`
+  is used: `asof`, the previous-game lookups and the history lookups. `nflmodel/dvp.ratings`
+  breaks ties within a week by `t` where the table has it (stable sort); the NFL is unchanged,
+  since its playoff weeks are already distinct. Before H15, 8 of 29 past team-seasons with 2+
+  postseason games were read out of order (row position), so a CFP team's later game could miss
+  its latest one; the Dec 3 small fix (6) had covered defenders-missing only. Plan:
+  `claude/plan-h15-cfb-postseason-order-2026-12-14.md`.
 - **The ledger (both boards): `data/ledger.csv`, `data/ledger_results.csv`, and the same
   under `data/cfb/`** (`nflmodel/ledger.py`). Every bet the sheet flags (a stake on the shown
   basis, or a price, opener or wind tier) is written down the first time it is flagged, at
