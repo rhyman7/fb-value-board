@@ -140,6 +140,11 @@ def extract(league: str, now: float | None = None) -> dict[str, float]:
         for st, v in (p.get("proj") or {}).items():
             put("player", key, st, v)
         put("player", key, "td_any", p.get("td_any"))
+        # the NFL Questionable shade (qshade.py; whats_live row nfl-questionable-shade): the chance he
+        # plays and the shaded line, on RB/WR/TE listed Questionable (fix H14, Dec 14, 2026)
+        put("player", key, "play_chance", p.get("play_chance"))
+        for st, v in (p.get("proj_ev") or {}).items():
+            put("player", key, f"ev_{st}", v)
 
     # props: the model's chance at each line in this week's Props section, at today's projections
     path = parlays.prop_params_path(league)
