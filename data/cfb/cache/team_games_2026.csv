@@ -115,8 +115,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401856777,home,Cincinnati,Boston College,59,6.7354,27,16,43,0.6444,6.091,59
 2026,401858209,home,Duke,Tulane,76,-8.1505,24,28,48,-6.7699,-1.3806,76
 2026,401858209,away,Tulane,Duke,55,-14.8549,16,32,23,-8.2147,-6.6402,55
-2026,401862694,home,Charlotte,FCS,73,21.8331,37,41,32,7.261,14.5721,73
-2026,401862694,away,FCS,Charlotte,63,20.0747,33,15,48,8.2952,11.7795,63
+2026,401862694,home,Charlotte,FCS,73,16.1126,37,41,32,5.4504,10.6622,73
+2026,401862694,away,FCS,Charlotte,63,13.6267,32,15,48,8.2292,5.3974,63
 2026,401862696,away,FCS,Navy,36,4.5128,13,20,16,6.5905,-2.0778,39
 2026,401862696,home,Navy,FCS,69,27.8119,46,6,63,-3.4949,31.3068,79
 2026,401862700,away,FCS,UTSA,61,-8.5533,24,40,21,-2.4028,-6.1505,81
@@ -255,8 +255,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858218,away,FCS,North Carolina,42,-6.1901,19,23,19,-0.3959,-5.7942,66
 2026,401858221,home,Virginia Tech,Old Dominion,51,10.959,23,31,20,10.0646,0.8943,86
 2026,401858221,away,Old Dominion,Virginia Tech,21,-9.4756,8,11,10,-1.8759,-7.5997,50
-2026,401858224,home,Purdue,Wake Forest,82,25.7674,49,45,37,18.1186,7.6488,82
-2026,401858224,away,Wake Forest,Purdue,68,26.0923,39,29,39,15.2552,10.8371,68
+2026,401858224,home,Purdue,Wake Forest,82,19.2558,46,45,37,15.0133,4.2424,82
+2026,401858224,away,Wake Forest,Purdue,68,19.1123,35,29,39,11.3815,7.7309,68
 2026,401862702,away,South Florida,Army,53,17.6031,29,30,23,11.065,6.5381,53
 2026,401862702,home,Army,South Florida,62,9.9687,28,12,50,6.3054,3.6633,62
 2026,401864571,home,East Carolina,App State,72,1.8413,34,39,33,-3.6651,5.5063,72
@@ -315,8 +315,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401860881,away,Memphis,Boise State,52,3.0339,19,28,24,8.1461,-5.1122,52
 2026,401866414,away,Buffalo,Florida International,68,-7.1111,16,45,23,-1.2955,-5.8156,68
 2026,401866414,home,Florida International,Buffalo,80,5.3143,34,38,42,16.3175,-11.0032,80
-2026,401866418,home,Ohio,Jacksonville State,66,13.0436,31,22,44,1.0231,12.0205,66
-2026,401866418,away,Jacksonville State,Ohio,70,15.7422,33,26,44,18.7462,-3.004,70
+2026,401866418,home,Ohio,Jacksonville State,66,9.1494,28,22,44,-0.1928,9.3422,66
+2026,401866418,away,Jacksonville State,Ohio,70,10.5773,32,26,44,18.7462,-8.169,70
 2026,401866421,away,FCS,Western Michigan,51,-14.4088,19,28,23,-8.4406,-5.9681,90
 2026,401866421,home,Western Michigan,FCS,33,7.0974,16,16,17,5.9962,1.1011,56
 2026,401856680,home,South Carolina,FCS,53,6.723,24,24,29,-9.561,16.284,67
@@ -441,8 +441,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858227,away,FCS,Boston College,66,-5.1192,25,36,30,2.2799,-7.3991,66
 2026,401858448,away,FCS,Illinois,52,-6.8148,18,33,19,0.259,-7.0738,69
 2026,401858448,home,Illinois,FCS,45,11.3679,24,29,16,8.0627,3.3052,57
-2026,401862774,away,Temple,Toledo,72,22.2544,32,25,47,11.6555,10.5989,72
-2026,401862774,home,Toledo,Temple,76,26.7086,42,51,25,22.5167,4.1919,76
+2026,401862774,away,Temple,Toledo,72,18.603,31,25,47,11.6555,6.9475,72
+2026,401862774,home,Toledo,Temple,76,23.8484,42,51,25,22.1678,1.6806,76
 2026,401856797,home,Cincinnati,Miami (OH),75,16.8754,38,46,29,9.1667,7.7087,75
 2026,401856797,away,Miami (OH),Cincinnati,56,5.6802,25,31,25,6.6908,-1.0105,56
 2026,401858233,home,California,FCS,43,20.6477,23,29,14,15.1089,5.5388,71
@@ -657,14 +657,14 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401860891,away,Rice,Fresno State,62,8.9159,32,19,43,-5.1767,14.0926,62
 2026,401858240,away,Georgia Tech,Stanford,71,8.4182,33,41,30,1.6568,6.7613,71
 2026,401858240,home,Stanford,Georgia Tech,70,17.4261,30,36,34,24.1622,-6.7361,70
-2026,401864509,home,Nevada,Air Force,66,7.7111,32,35,31,-4.7843,12.4955,66
-2026,401864509,away,Air Force,Nevada,83,20.2074,45,14,69,3.2907,16.9167,83
+2026,401864509,home,Nevada,Air Force,66,3.813,29,35,31,-4.8463,8.6593,66
+2026,401864509,away,Air Force,Nevada,83,14.7692,41,14,69,1.6417,13.1275,83
 2026,401858470,away,Minnesota,Washington,62,-2.8596,24,30,32,5.3124,-8.1719,62
 2026,401858470,home,Washington,Minnesota,55,-4.719,21,35,20,-2.6875,-2.0315,55
 2026,401871049,home,New Mexico State,Western Kentucky,59,-3.8087,24,27,32,-7.7927,3.984,59
 2026,401871049,away,Western Kentucky,New Mexico State,74,-11.4574,32,49,25,-6.685,-4.7724,74
-2026,401862786,home,Tulsa,North Texas,80,11.1479,34,44,36,0.9895,10.1584,80
-2026,401862786,away,North Texas,Tulsa,83,19.2567,34,40,43,21.1271,-1.8704,83
+2026,401862786,home,Tulsa,North Texas,80,7.4966,31,44,36,2.5711,4.9255,80
+2026,401862786,away,North Texas,Tulsa,83,16.3965,33,40,43,21.3775,-4.981,83
 2026,401858245,home,Virginia Tech,Pittsburgh,73,1.6334,32,43,30,7.8103,-6.1769,73
 2026,401858245,away,Pittsburgh,Virginia Tech,60,3.056,20,31,29,2.2427,0.8132,60
 2026,401871050,away,Liberty,Delaware,59,5.1744,29,24,35,-3.8573,9.0317,72
@@ -701,8 +701,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858246,away,Boston College,SMU,65,-3.5187,26,37,28,-6.152,2.6333,65
 2026,401860898,away,Utah State,Boise State,57,-4.9342,22,31,26,-7.9906,3.0565,57
 2026,401860898,home,Boise State,Utah State,62,9.2815,29,22,40,6.0072,3.2743,62
-2026,401856709,home,South Carolina,Kentucky,74,10.3925,38,38,36,8.4678,1.9248,74
-2026,401856709,away,Kentucky,South Carolina,78,14.7293,39,44,34,11.2007,3.5286,78
+2026,401856709,home,South Carolina,Kentucky,74,7.5323,37,38,36,5.6496,1.8827,74
+2026,401856709,away,Kentucky,South Carolina,78,11.4932,39,44,34,8.8105,2.6826,78
 2026,401862787,away,Memphis,Charlotte,56,15.0294,34,27,29,9.3709,5.6585,84
 2026,401862787,home,Charlotte,Memphis,31,-4.9881,10,15,16,-7.8575,2.8694,40
 2026,401856807,away,Middle Tennessee,Kansas,29,-16.2203,6,19,10,-10.4782,-5.7421,41
@@ -711,8 +711,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401856822,away,West Virginia,Iowa State,63,24.3715,26,25,38,4.8529,19.5186,63
 2026,401858251,away,Stanford,Wake Forest,36,-10.2051,10,19,17,-6.1438,-4.0613,67
 2026,401858251,home,Wake Forest,Stanford,48,22.4851,30,25,23,8.2271,14.2579,67
-2026,401858252,home,UConn,Syracuse,75,15.7351,33,44,31,4.7779,10.9572,75
-2026,401858252,away,Syracuse,UConn,84,15.5155,45,39,45,12.9319,2.5836,84
+2026,401858252,home,UConn,Syracuse,75,12.9954,32,44,31,2.0382,10.9572,75
+2026,401858252,away,Syracuse,UConn,84,12.3015,42,39,45,11.0834,1.2181,84
 2026,401858474,away,Michigan,Minnesota,49,-13.4366,18,24,25,-12.9793,-0.4574,49
 2026,401858474,home,Minnesota,Michigan,63,-10.0927,24,25,38,-3.8565,-6.2362,63
 2026,401862791,away,Navy,Air Force,48,-8.8619,15,19,29,0.8773,-9.7393,48
@@ -801,8 +801,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858254,home,Louisville,Florida State,53,19.9555,30,16,37,3.8038,16.1516,55
 2026,401860922,away,Washington State,Utah State,68,-9.636,23,39,29,-9.7865,0.1506,68
 2026,401860922,home,Utah State,Washington State,58,-11.4681,19,29,29,-6.0136,-5.4546,58
-2026,401864519,home,San José State,Wyoming,66,-1.257,32,42,24,-1.8573,0.6002,66
-2026,401864519,away,Wyoming,San José State,77,-3.6564,33,30,47,-14.3585,10.7021,77
+2026,401864519,home,San José State,Wyoming,66,-4.28,30,42,24,-3.8362,-0.4438,66
+2026,401864519,away,Wyoming,San José State,77,-4.1837,31,30,47,-14.3585,10.1749,77
 2026,401856717,home,Oklahoma,Texas,56,-11.93,24,29,27,-6.7232,-5.2068,56
 2026,401856717,away,Texas,Oklahoma,63,-5.6384,22,33,30,-2.2166,-3.4218,63
 2026,401856712,home,Alabama,Georgia,61,6.5913,28,36,25,-6.2543,12.8457,61
@@ -815,8 +815,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858481,away,Indiana,Nebraska,44,4.6236,14,24,20,9.3255,-4.7019,44
 2026,401856718,away,Ole Miss,Vanderbilt,42,16.299,25,23,19,12.3765,3.9225,65
 2026,401856718,home,Vanderbilt,Ole Miss,32,-3.1027,11,20,12,-0.9144,-2.1883,72
-2026,401856715,away,LSU,Kentucky,70,16.2871,35,38,32,12.8676,3.4195,70
-2026,401856715,home,Kentucky,LSU,68,10.8355,35,37,31,-0.0489,10.8844,68
+2026,401856715,away,LSU,Kentucky,70,13.4269,35,38,32,12.769,0.6578,70
+2026,401856715,home,Kentucky,LSU,68,7.1842,32,37,31,-0.3849,7.5691,68
 2026,401856827,home,Utah,Kansas,75,17.9965,42,34,41,7.4148,10.5817,75
 2026,401856827,away,Kansas,Utah,58,5.0574,23,37,21,11.1035,-6.0461,58
 2026,401858484,away,UCLA,Oregon,70,-17.1444,26,25,45,-1.9766,-15.1678,70
@@ -857,8 +857,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858255,away,Duke,Georgia Tech,76,15.5545,32,42,34,8.1999,7.3546,76
 2026,401858259,home,California,Virginia Tech,69,5.3591,33,42,27,7.8735,-2.5144,69
 2026,401858259,away,Virginia Tech,California,64,0.5288,31,35,29,1.395,-0.8661,64
-2026,401858480,away,Illinois,Michigan State,70,12.073,33,37,33,15.6039,-3.5309,70
-2026,401858480,home,Michigan State,Illinois,53,21.3392,27,28,25,13.6064,7.7328,53
+2026,401858480,away,Illinois,Michigan State,70,9.4036,33,37,33,12.9345,-3.5309,70
+2026,401858480,home,Michigan State,Illinois,53,17.6879,25,28,25,13.3643,4.3235,53
 2026,401862796,home,North Texas,Charlotte,38,23.1835,23,27,11,17.6033,5.5802,70
 2026,401862796,away,Charlotte,North Texas,30,-3.7381,11,17,13,-2.2089,-1.5292,55
 2026,401862799,home,Navy,Tulsa,72,14.6477,37,7,65,4.1987,10.4491,72
@@ -903,8 +903,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401871054,away,Kennesaw State,Missouri State,65,-0.1076,31,38,27,6.9705,-7.0781,65
 2026,401871068,home,Sam Houston,Western Kentucky,57,-24.5595,14,33,24,-17.8167,-6.7429,57
 2026,401871068,away,Western Kentucky,Sam Houston,73,-14.7865,23,33,40,-6.9257,-7.8608,73
-2026,401862800,away,East Carolina,UAB,77,-9.8629,31,29,48,-2.8629,-7.0,77
-2026,401862800,home,UAB,East Carolina,69,7.1354,33,40,29,8.368,-1.2326,69
+2026,401862800,away,East Carolina,UAB,77,-10.8491,31,29,48,-3.5408,-7.3083,77
+2026,401862800,home,UAB,East Carolina,69,3.9676,30,40,29,5.9935,-2.026,69
 2026,401869950,home,Old Dominion,Georgia Southern,56,-8.4095,22,28,28,1.4827,-9.8922,56
 2026,401869950,away,Georgia Southern,Old Dominion,75,2.4715,36,42,33,2.0978,0.3737,75
 2026,401860923,home,Texas State,Colorado State,54,38.4646,39,17,37,17.2459,21.2187,72
@@ -919,8 +919,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401856719,away,Auburn,Georgia,74,8.8364,34,33,41,7.0467,1.7898,74
 2026,401856809,home,BYU,Notre Dame,66,5.4228,30,37,29,4.469,0.9538,66
 2026,401856809,away,Notre Dame,BYU,79,4.3661,34,49,30,5.6074,-1.2413,79
-2026,401858263,away,Florida State,Miami,63,7.3113,23,32,31,20.1012,-12.7899,63
-2026,401858263,home,Miami,Florida State,79,24.4039,37,36,43,19.1703,5.2336,79
+2026,401858263,away,Florida State,Miami,63,0.6958,20,32,31,13.9067,-13.211,63
+2026,401858263,home,Miami,Florida State,79,18.8454,35,36,43,16.1709,2.6745,79
 2026,401858488,away,Ohio State,Indiana,66,-2.0886,29,35,31,-0.9241,-1.1646,66
 2026,401858488,home,Indiana,Ohio State,69,-3.9824,25,41,28,2.9442,-6.9266,69
 2026,401856723,home,Tennessee,Alabama,70,4.241,33,32,38,0.2411,3.9999,70
@@ -957,8 +957,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858267,home,Boston College,Pittsburgh,63,6.973,26,29,34,13.7432,-6.7702,63
 2026,401862802,away,Florida Atlantic,Army,29,10.8494,16,20,9,6.5738,4.2756,76
 2026,401862802,home,Army,Florida Atlantic,51,27.2678,30,1,50,-0.6364,27.9042,62
-2026,401866441,away,Ball State,Bowling Green,66,17.3625,41,24,42,11.5199,5.8426,66
-2026,401866441,home,Bowling Green,Ball State,59,0.3879,26,28,31,-0.6909,1.0788,59
+2026,401866441,away,Ball State,Bowling Green,66,13.7111,39,24,42,10.93,2.7811,66
+2026,401866441,home,Bowling Green,Ball State,59,-2.4724,26,28,31,-0.7682,-1.7042,59
 2026,401869957,home,James Madison,Georgia State,59,20.8054,28,24,35,15.2894,5.5159,67
 2026,401869957,away,Georgia State,James Madison,56,3.0112,25,27,29,-2.9815,5.9927,66
 2026,401858489,home,Maryland,Rutgers,63,11.254,29,39,24,5.7149,5.5391,63
@@ -967,8 +967,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401856725,home,Texas A&M,FCS,34,19.8608,23,13,21,7.7894,12.0714,65
 2026,401862803,home,Temple,Charlotte,61,14.0659,30,29,32,2.1693,11.8966,61
 2026,401862803,away,Charlotte,Temple,67,18.9135,33,32,35,15.288,3.6255,67
-2026,401866442,away,Massachusetts,Buffalo,73,0.835,32,28,45,-4.0601,4.8951,73
-2026,401866442,home,Buffalo,Massachusetts,79,-4.3588,33,37,42,-3.1141,-1.2447,79
+2026,401866442,away,Massachusetts,Buffalo,73,-2.8163,31,28,45,-6.6662,3.8498,73
+2026,401866442,home,Buffalo,Massachusetts,79,-7.2191,31,37,42,-5.8758,-1.3433,79
 2026,401866443,away,Western Michigan,Central Michigan,53,6.8069,25,9,44,-1.4568,8.2637,53
 2026,401866443,home,Central Michigan,Western Michigan,73,-2.6604,34,35,38,-6.933,4.2727,73
 2026,401858264,home,Virginia Tech,Georgia Tech,59,9.145,25,27,32,7.9312,1.2138,59
@@ -1027,12 +1027,12 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401871092,away,South Alabama,Marshall,75,-4.7653,27,34,41,-8.3995,3.6342,75
 2026,401871070,away,New Mexico State,Sam Houston,71,-4.2873,32,29,42,-2.963,-1.3244,71
 2026,401871070,home,Sam Houston,New Mexico State,52,-18.3956,13,35,17,-9.7093,-8.6863,52
-2026,401869845,away,James Madison,App State,75,2.144,31,46,29,2.2337,-0.0897,75
-2026,401869845,home,App State,James Madison,73,4.9271,33,47,26,10.4309,-5.5038,73
+2026,401869845,away,James Madison,App State,75,-0.2148,29,46,29,0.5814,-0.7962,75
+2026,401869845,home,App State,James Madison,73,4.506,32,47,26,10.4309,-5.9249,73
 2026,401871056,home,Kennesaw State,Liberty,51,-13.8498,21,30,21,-11.3612,-2.4886,68
 2026,401871056,away,Liberty,Kennesaw State,48,5.5993,21,19,29,2.771,2.8282,61
-2026,401862807,away,East Carolina,Memphis,76,3.7063,29,42,34,-0.4551,4.1615,76
-2026,401862807,home,Memphis,East Carolina,80,17.0498,35,44,36,13.4724,3.5774,80
+2026,401862807,away,East Carolina,Memphis,76,0.9191,28,42,34,-2.3243,3.2434,76
+2026,401862807,home,Memphis,East Carolina,80,14.1896,35,44,36,13.5084,0.6812,80
 2026,401858271,home,Virginia,Duke,77,-8.5147,29,29,48,-1.3271,-7.1876,77
 2026,401858271,away,Duke,Virginia,49,-4.4701,19,32,17,-0.1205,-4.3496,49
 2026,401861965,away,Massachusetts,UConn,55,-12.4186,15,39,16,-6.0821,-6.3365,66
@@ -1045,10 +1045,10 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858272,away,NC State,Stanford,64,16.9839,31,33,31,14.7526,2.2313,64
 2026,401858274,away,Pittsburgh,Miami,24,-6.5228,9,12,12,-2.2682,-4.2546,60
 2026,401858274,home,Miami,Pittsburgh,57,27.6384,30,36,21,25.0455,2.5929,75
-2026,401856835,home,UCF,BYU,83,22.3516,49,43,40,20.3404,2.0112,83
-2026,401856835,away,BYU,UCF,67,11.7857,31,33,34,10.6376,1.1481,67
-2026,401858496,away,Indiana,Michigan,53,-12.3498,19,19,34,-10.8531,-1.4967,53
-2026,401858496,home,Michigan,Indiana,74,-19.7823,27,36,38,-10.1715,-9.6108,74
+2026,401856835,home,UCF,BYU,83,14.7059,44,43,40,13.2476,1.4583,83
+2026,401856835,away,BYU,UCF,67,5.5301,27,33,34,5.4927,0.0374,67
+2026,401858496,away,Indiana,Michigan,53,-15.2101,19,19,34,-10.8008,-4.4092,53
+2026,401858496,home,Michigan,Indiana,74,-25.1615,24,36,38,-14.627,-10.5344,74
 2026,401856732,away,Ole Miss,Texas,82,-13.4814,29,53,29,-12.5802,-0.9013,82
 2026,401856732,home,Texas,Ole Miss,70,-2.1284,27,32,38,-13.7075,11.5791,70
 2026,401856840,home,Cincinnati,Texas Tech,68,5.8108,33,33,35,-0.8725,6.6833,68
@@ -1123,8 +1123,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858276,home,Clemson,Virginia Tech,62,-8.928,26,30,32,-5.6144,-3.3135,62
 2026,401869935,away,Georgia State,Arkansas State,61,14.7488,26,31,30,5.8309,8.9179,61
 2026,401869935,home,Arkansas State,Georgia State,64,17.7815,30,34,30,9.1641,8.6173,64
-2026,401858275,home,North Carolina,Syracuse,69,9.3615,35,46,23,4.6143,4.7472,69
-2026,401858275,away,Syracuse,North Carolina,83,15.8937,38,35,48,10.6025,5.2912,83
+2026,401858275,home,North Carolina,Syracuse,69,6.5013,32,46,23,2.8414,3.6599,69
+2026,401858275,away,Syracuse,North Carolina,83,13.2568,38,35,48,9.7225,3.5343,83
 2026,401860906,away,Utah State,Texas State,69,-0.1735,27,39,30,7.9396,-8.1131,69
 2026,401860906,home,Texas State,Utah State,69,-8.4299,29,42,27,-7.2207,-1.2092,69
 2026,401862811,away,UTSA,Tulane,58,15.3766,32,21,37,0.0797,15.2969,67
@@ -1141,10 +1141,10 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401871057,home,New Mexico State,Jacksonville State,49,-4.9923,21,16,33,-14.1121,9.1198,53
 2026,401862812,away,Florida Atlantic,North Texas,85,17.3014,39,59,26,27.2998,-9.9984,85
 2026,401862812,home,North Texas,Florida Atlantic,83,27.2989,46,46,37,21.5419,5.757,83
-2026,401869963,away,Troy,James Madison,75,-9.3142,27,33,42,-7.4426,-1.8716,75
-2026,401869963,home,James Madison,Troy,77,-17.3065,28,37,40,-10.6332,-6.6734,77
-2026,401862813,home,Charlotte,Tulane,79,15.2934,37,39,40,6.1295,9.1639,79
-2026,401862813,away,Tulane,Charlotte,70,25.3497,43,36,34,13.6027,11.747,70
+2026,401869963,away,Troy,James Madison,75,-11.2953,24,33,42,-7.4426,-3.8527,75
+2026,401869963,home,James Madison,Troy,77,-17.4803,26,37,40,-10.4435,-7.0368,77
+2026,401862813,home,Charlotte,Tulane,79,11.254,35,39,40,3.2947,7.9593,79
+2026,401862813,away,Tulane,Charlotte,70,20.8555,42,36,34,11.118,9.7376,70
 2026,401856844,away,Baylor,UCF,57,9.4018,27,25,32,11.1291,-1.7273,67
 2026,401856844,home,UCF,Baylor,40,-19.1755,12,31,9,-17.3645,-1.811,67
 2026,401866451,home,Sacramento State,Kent State,65,-11.0583,21,27,38,-5.2057,-5.8526,65
@@ -1155,8 +1155,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858509,away,Ohio State,USC,81,7.9434,38,40,41,-1.5106,9.454,81
 2026,401856734,home,Georgia,Florida,57,-7.7627,25,20,37,-11.4583,3.6956,65
 2026,401856734,away,Florida,Georgia,51,-21.5008,19,29,22,-12.177,-9.3239,60
-2026,401858501,away,Minnesota,Indiana,60,-18.507,17,41,19,-19.2807,0.7737,60
-2026,401858501,home,Indiana,Minnesota,69,3.7406,28,38,31,3.8831,-0.1425,69
+2026,401858501,away,Minnesota,Indiana,60,-22.1583,15,41,19,-22.5021,0.3438,60
+2026,401858501,home,Indiana,Minnesota,69,1.0712,28,38,31,1.2137,-0.1425,69
 2026,401859185,home,Navy,Notre Dame,50,4.5432,24,7,43,1.4642,3.079,57
 2026,401859185,away,Notre Dame,Navy,39,22.0324,24,22,17,9.4476,12.5848,59
 2026,401856848,home,Cincinnati,Utah,33,2.9468,15,20,13,2.9666,-0.0198,61
@@ -1199,8 +1199,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858507,away,Michigan,Rutgers,71,19.3772,36,28,43,17.8211,1.556,71
 2026,401871096,home,Old Dominion,Marshall,75,-15.4535,27,50,25,-15.1969,-0.2566,75
 2026,401871096,away,Marshall,Old Dominion,70,-15.8152,25,22,48,-13.5581,-2.2571,70
-2026,401856846,away,Kansas State,Colorado,69,7.3609,34,35,34,8.4115,-1.0506,69
-2026,401856846,home,Colorado,Kansas State,62,11.1878,25,22,40,10.3109,0.8769,62
+2026,401856846,away,Kansas State,Colorado,69,5.6461,31,35,34,8.0021,-2.356,69
+2026,401856846,home,Colorado,Kansas State,62,7.9046,24,22,40,8.3146,-0.41,62
 2026,401869944,away,Coastal Carolina,Georgia State,68,4.3055,32,35,33,10.7754,-6.4699,68
 2026,401869944,home,Georgia State,Coastal Carolina,62,-8.1483,23,36,26,-7.387,-0.7612,69
 2026,401861966,away,UConn,Air Force,54,12.8933,27,36,18,6.4291,6.4643,54
@@ -1245,10 +1245,10 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401860924,away,Oregon State,Fresno State,60,-0.3462,25,41,19,1.0542,-1.4004,87
 2026,401866453,home,Akron,Ohio,78,-0.819,40,38,40,-6.8068,5.9878,78
 2026,401866453,away,Ohio,Akron,46,3.9281,16,22,24,4.9946,-1.0664,46
-2026,401866454,home,Miami (OH),Buffalo,71,3.9618,34,28,43,0.5386,3.4231,71
-2026,401866454,away,Buffalo,Miami (OH),79,11.6885,36,47,32,13.2494,-1.5609,79
-2026,401866455,home,Massachusetts,Ball State,63,12.302,30,26,37,5.0976,7.2044,63
-2026,401866455,away,Ball State,Massachusetts,64,4.3879,26,30,34,-2.253,6.6409,64
+2026,401866454,home,Miami (OH),Buffalo,71,1.6485,31,28,43,-0.6513,2.2998,71
+2026,401866454,away,Buffalo,Miami (OH),79,9.7074,32,47,32,11.5768,-1.8694,79
+2026,401866455,home,Massachusetts,Ball State,63,8.9788,29,26,37,4.5615,4.4173,63
+2026,401866455,away,Ball State,Massachusetts,64,1.5277,24,30,34,-1.823,3.3507,64
 2026,401866457,away,Toledo,Sacramento State,65,-9.3949,21,20,45,-10.0591,0.6643,65
 2026,401866457,home,Sacramento State,Toledo,64,-16.7714,20,38,26,-8.756,-8.0153,64
 2026,401866456,away,Central Michigan,Eastern Michigan,57,18.0269,26,17,40,7.7201,10.3068,73
@@ -1447,7 +1447,7 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401856862,home,TCU,Kansas State,67,-0.367,27,38,29,3.7955,-4.1626,67
 2026,401870769,home,Sam Houston,Kennesaw State,63,-19.0682,19,28,35,-13.7816,-5.2865,63
 2026,401870769,away,Kennesaw State,Sam Houston,68,-4.2293,30,37,31,-1.3341,-2.8952,68
-2026,401870796,away,New Mexico State,Missouri State,72,-11.9449,27,30,42,-11.8227,-0.1222,72
+2026,401870796,away,New Mexico State,Missouri State,72,-12.309,25,30,42,-11.2738,-1.0353,72
 2026,401870796,home,Missouri State,New Mexico State,66,-16.3173,25,37,29,-11.1786,-5.1387,66
 2026,401871060,away,Florida International,Delaware,65,6.2427,30,38,27,7.4386,-1.1958,65
 2026,401871060,home,Delaware,Florida International,48,7.2816,28,32,16,10.1887,-2.9071,48
@@ -1533,20 +1533,20 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401856872,away,Utah,TCU,67,9.7376,30,33,34,6.2243,3.5133,67
 2026,401856746,home,Alabama,FCS,42,16.0656,26,20,22,9.2123,6.8533,70
 2026,401856746,away,FCS,Alabama,22,-9.3694,6,10,12,-2.0482,-7.3212,36
-2026,401858528,home,Michigan,UCLA,67,-14.644,24,28,39,-3.7752,-10.8687,67
-2026,401858528,away,UCLA,Michigan,74,-10.7848,32,36,38,-2.4413,-8.3435,74
+2026,401858528,home,Michigan,UCLA,67,-18.753,22,28,39,-6.4384,-12.3145,67
+2026,401858528,away,UCLA,Michigan,74,-15.1008,30,36,38,-3.574,-11.5269,74
 2026,401856755,away,Arkansas,Texas,37,-6.5791,16,18,19,-4.5722,-2.0069,73
 2026,401856755,home,Texas,Arkansas,29,15.7105,19,18,11,15.5225,0.1881,58
 2026,401858307,away,SMU,Notre Dame,70,-17.8364,23,47,23,-17.1436,-0.6928,70
 2026,401858307,home,Notre Dame,SMU,62,11.365,35,30,32,5.2426,6.1224,62
 2026,401858302,away,Virginia Tech,Miami,55,-5.6616,20,38,17,-4.3379,-1.3238,55
 2026,401858302,home,Miami,Virginia Tech,74,7.7932,36,39,35,2.5967,5.1965,74
-2026,401858535,home,Washington,Indiana,74,5.1884,37,46,28,-5.4513,10.6397,74
-2026,401858535,away,Indiana,Washington,64,1.8754,22,31,33,-4.6667,6.5421,64
+2026,401858535,home,Washington,Indiana,74,2.7266,34,46,28,-7.3665,10.0931,74
+2026,401858535,away,Indiana,Washington,64,-0.2058,20,31,33,-6.3089,6.1031,64
 2026,401856754,home,Tennessee,LSU,71,-19.5609,27,30,41,-19.4514,-0.1095,71
 2026,401856754,away,LSU,Tennessee,72,-29.9357,24,47,25,-15.8291,-14.1066,72
-2026,401856866,home,Kansas,BYU,67,8.5757,35,30,37,3.1954,5.3803,67
-2026,401856866,away,BYU,Kansas,73,12.6175,34,29,44,0.0712,12.5463,73
+2026,401856866,home,Kansas,BYU,67,2.0071,28,30,37,0.0875,1.9196,67
+2026,401856866,away,BYU,Kansas,73,3.0108,31,29,44,-3.5489,6.5597,73
 2026,401858310,home,Georgia Tech,Wake Forest,28,-6.7283,12,9,19,-8.4086,1.6802,59
 2026,401858310,away,Wake Forest,Georgia Tech,41,24.6129,27,16,25,12.1715,12.4414,67
 2026,401856871,home,Baylor,Texas Tech,71,-19.1508,23,53,18,-15.4152,-3.7356,71
@@ -1561,8 +1561,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401860925,home,Boise State,San Diego State,65,-2.0115,25,35,30,5.6341,-7.6456,65
 2026,401858534,home,USC,Maryland,72,14.9275,38,35,37,8.3643,6.5633,72
 2026,401858534,away,Maryland,USC,63,6.8912,30,40,23,-1.1891,8.0803,63
-2026,401856865,home,Kansas State,Arizona,62,-5.5669,24,17,45,-1.4086,-4.1583,62
-2026,401856865,away,Arizona,Kansas State,73,2.4717,28,46,27,5.1276,-2.6559,73
+2026,401856865,home,Kansas State,Arizona,62,-9.2183,24,17,45,-1.4086,-7.8097,62
+2026,401856865,away,Arizona,Kansas State,73,-0.268,27,46,27,2.3879,-2.6559,73
 2026,401856868,away,Houston,West Virginia,73,13.4448,33,30,43,2.038,11.4069,73
 2026,401856868,home,West Virginia,Houston,81,12.053,37,26,55,-3.1867,15.2397,81
 2026,401856752,away,Texas A&M,Oklahoma,51,-20.1603,14,23,28,-9.7538,-10.4065,51
@@ -1601,8 +1601,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401871081,away,Middle Tennessee,Sam Houston,63,4.4249,30,29,34,-3.3593,7.7842,63
 2026,401862833,away,South Florida,Florida Atlantic,36,-11.3118,12,24,12,-5.721,-5.5908,76
 2026,401862833,home,Florida Atlantic,South Florida,53,12.4988,28,35,18,17.1586,-4.6598,65
-2026,401869929,home,App State,UL Monroe,73,-3.766,27,35,38,-5.467,1.7009,73
-2026,401869929,away,UL Monroe,App State,62,-3.3288,25,28,34,1.6475,-4.9763,62
+2026,401869929,home,App State,UL Monroe,73,-6.4354,27,35,38,-8.1364,1.7009,73
+2026,401869929,away,UL Monroe,App State,62,-6.189,24,28,34,1.6475,-7.8365,62
 2026,401869946,away,Coastal Carolina,Louisiana,70,1.311,33,41,29,-1.0187,2.3297,70
 2026,401869946,home,Louisiana,Coastal Carolina,52,5.7042,22,21,31,15.0324,-9.3282,52
 2026,401871077,away,Delaware,New Mexico State,71,25.3823,38,45,26,25.8698,-0.4875,71
@@ -1637,8 +1637,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401860918,home,Fresno State,Colorado State,50,15.7605,24,21,29,9.0868,6.6737,53
 2026,401862836,home,UAB,UTSA,64,-7.2377,23,26,38,-3.3241,-3.9135,64
 2026,401862836,away,UTSA,UAB,68,-16.5171,23,22,46,-5.1427,-11.3744,68
-2026,401856870,away,Oklahoma State,Arizona State,72,13.2451,40,42,30,9.6666,3.5784,72
-2026,401856870,home,Arizona State,Oklahoma State,66,5.9203,29,31,35,5.27,0.6504,66
+2026,401856870,away,Oklahoma State,Arizona State,72,11.7179,39,42,30,8.1394,3.5784,72
+2026,401856870,home,Arizona State,Oklahoma State,66,2.6371,29,31,35,1.9867,0.6504,66
 2026,401860919,away,Utah State,Oregon State,73,-1.8853,31,41,32,-1.5432,-0.3421,73
 2026,401860919,home,Oregon State,Utah State,58,11.1061,29,29,29,15.0206,-3.9145,58
 2026,401864541,away,Hawai'i,Nevada,56,-18.8886,18,38,18,-15.4988,-3.3898,56
@@ -1688,11 +1688,11 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858312,away,Duke,Wake Forest,51,-12.9591,16,24,27,-8.6437,-4.3154,59
 2026,401858312,home,Wake Forest,Duke,55,7.3017,23,25,30,6.5512,0.7505,59
 2026,401858543,away,USC,UCLA,55,17.83,30,22,33,10.0522,7.7778,72
-2026,401858543,home,UCLA,USC,40,-8.9206,15,24,16,-1.4653,-7.4552,60
+2026,401858543,home,UCLA,USC,40,-8.2803,15,24,16,-0.8251,-7.4552,60
 2026,401856876,home,BYU,Cincinnati,49,22.6214,28,30,19,14.1959,8.4255,55
 2026,401856876,away,Cincinnati,BYU,47,2.1574,17,17,30,4.1952,-2.0377,63
-2026,401858541,away,Washington,Oregon,75,4.7889,32,46,29,8.4937,-3.7048,75
-2026,401858541,home,Oregon,Washington,68,5.8877,36,37,31,9.7847,-3.8971,68
+2026,401858541,away,Washington,Oregon,75,-0.0983,31,46,29,4.6984,-4.7968,75
+2026,401858541,home,Oregon,Washington,68,-0.213,31,37,31,4.697,-4.9101,68
 2026,401858538,away,Purdue,Indiana,50,-10.061,19,24,26,-6.3787,-3.6824,68
 2026,401858538,home,Indiana,Purdue,39,10.3988,22,19,20,7.8805,2.5183,51
 2026,401856873,home,Arizona,Arizona State,27,12.637,14,15,12,11.1004,1.5366,36
@@ -1767,8 +1767,8 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401858542,away,Michigan State,Rutgers,73,11.2947,38,35,38,9.8682,1.4265,73
 2026,401860926,home,Colorado State,Boise State,73,10.4203,34,42,31,3.477,6.9432,73
 2026,401860926,away,Boise State,Colorado State,65,27.899,41,28,37,14.3175,13.5816,65
-2026,401856877,away,Kansas,Oklahoma State,92,20.1936,45,29,63,-6.2788,26.4724,92
-2026,401856877,home,Oklahoma State,Kansas,72,31.6845,39,45,27,22.0186,9.6659,72
+2026,401856877,away,Kansas,Oklahoma State,92,13.5773,43,29,63,-6.2788,19.8561,92
+2026,401856877,home,Oklahoma State,Kansas,72,23.239,34,45,27,17.2366,6.0024,72
 2026,401860929,away,San Diego State,Washington State,49,-8.3035,14,25,24,-8.6102,0.3067,49
 2026,401860929,home,Washington State,San Diego State,69,5.3078,30,10,59,-3.5274,8.8353,69
 2026,401858315,away,Pittsburgh,California,56,-15.9018,17,27,29,-13.0792,-2.8226,60
@@ -1799,5 +1799,7 @@ season,game_id,side,team,opp,plays,epa,succ,n_pass,n_rush,pass_epa,rush_epa,snap
 2026,401869534,home,Indiana,UCLA,61,0.3138,22,15,46,1.6753,-1.3614,61
 2026,401869536,home,Buffalo,Toledo,53,-12.4573,17,32,21,-5.0491,-7.4082,53
 2026,401869536,away,Toledo,Buffalo,81,-0.1354,35,37,44,1.7893,-1.9247,81
-2026,401869532,away,North Texas,UTSA,56,6.2455,24,20,36,7.3541,-1.1085,56
-2026,401869532,home,UTSA,North Texas,70,1.7794,30,43,27,3.1357,-1.3563,70
+2026,401869532,away,North Texas,UTSA,56,3.4053,23,20,36,5.0232,-1.6179,56
+2026,401869532,home,UTSA,North Texas,70,-2.6468,28,43,27,-0.1108,-2.5359,70
+2026,401862844,home,Army,Navy,50,19.5891,28,6,44,8.4802,11.1089,50
+2026,401862844,away,Navy,Army,60,16.1528,29,21,39,15.6058,0.5469,60

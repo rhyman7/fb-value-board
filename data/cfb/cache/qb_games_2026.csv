@@ -218,9 +218,9 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858209,away,4870518,Zeon Chriss-Gremillion,Tulane,9,0.7911,9
 2026,401858209,away,5091890,Kadin Semonza,Tulane,23,-9.0059,23
 2026,401858209,home,5185699,Dan Mahan,Duke,1,-1.6325,1
-2026,401862694,home,5089540,Cole Gonzales,Charlotte,41,7.261,41
+2026,401862694,home,5089540,Cole Gonzales,Charlotte,41,5.4504,41
 2026,401862694,away,5223107,Quentin Hayes,FCS,4,-0.3153,4
-2026,401862694,away,4695602,Nick Billoups,FCS,11,8.6105,11
+2026,401862694,away,4695602,Nick Billoups,FCS,11,8.5445,11
 2026,401862696,away,5301657,Andrew Indorf,FCS,20,6.5905,20
 2026,401862696,home,5158343,Braxton Woodson,Navy,6,-3.4949,6
 2026,401862696,away,5405931,Jacob Davis,FCS,2,-1.5787,0
@@ -466,8 +466,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858221,home,5144078,Ethan Grunkemeyer,Virginia Tech,45,11.1626,31
 2026,401858221,away,5193346,Quinn Henicle,Old Dominion,27,3.1242,11
 2026,401858221,home,5141366,Bryce Baker,Virginia Tech,3,-2.1107,0
-2026,401858224,home,5104738,Ryan Browne,Purdue,45,18.1186,45
-2026,401858224,away,4920227,Gio Lopez,Wake Forest,29,15.2552,29
+2026,401858224,home,5104738,Ryan Browne,Purdue,45,15.0133,45
+2026,401858224,away,4920227,Gio Lopez,Wake Forest,29,11.3815,29
 2026,401862702,away,5079620,Michael Van Buren Jr.,South Florida,30,11.065,30
 2026,401862702,home,5150297,Cale Hellums,Army,11,3.5366,11
 2026,401862702,home,5082118,Zach Mundell,Army,1,2.7688,1
@@ -581,7 +581,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401866418,home,5171031,Matt Vezza,Ohio,14,4.2307,14
 2026,401866418,away,5295639,Carter Lewis,Jacksonville State,1,2.6421,1
 2026,401866418,away,5087930,Jamill Williams,Jacksonville State,1,1.3867,1
-2026,401866418,home,5244755,Levi Davis,Ohio,2,-0.2149,2
+2026,401866418,home,5244755,Levi Davis,Ohio,2,-1.4307,2
 2026,401866421,away,5226663,Frankie Weaver,FCS,47,5.3069,28
 2026,401866421,home,5074245,Broc Lowry,Western Michigan,21,4.0671,16
 2026,401866421,home,5126475,Trey Petty,Western Michigan,5,5.7847,0
@@ -802,7 +802,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858448,away,5227786,Jake Curry,FCS,3,-1.6813,0
 2026,401862774,away,5077787,Jaxon Smolik,Temple,1,-1.8326,1
 2026,401862774,away,5078166,Ajani Sheppard,Temple,24,13.488,24
-2026,401862774,home,5082330,John Alan Richter,Toledo,51,22.5167,51
+2026,401862774,home,5082330,John Alan Richter,Toledo,51,22.1678,51
 2026,401856797,home,4685345,JC French IV,Cincinnati,46,9.1667,46
 2026,401856797,away,5141549,David McComb,Miami (OH),29,2.8749,29
 2026,401856797,away,5193270,D'Shawntae Jones,Miami (OH),2,3.8159,2
@@ -1139,8 +1139,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401860891,away,4685291,Jacurri Brown,Rice,19,-5.1767,19
 2026,401858240,away,5191162,Alberto Mendoza,Georgia Tech,41,1.6568,41
 2026,401858240,home,4878681,Davis Warren,Stanford,36,24.1622,36
-2026,401864509,home,5205097,Carter Jones,Nevada,34,-4.0156,34
-2026,401864509,away,5238868,Liam Szarka,Air Force,14,3.2907,14
+2026,401864509,home,5205097,Carter Jones,Nevada,34,-4.0775,34
+2026,401864509,away,5238868,Liam Szarka,Air Force,14,1.6417,14
 2026,401864509,home,4819250,AJ Bianco,Nevada,1,-0.7688,1
 2026,401858470,away,5144959,Drake Lindsey,Minnesota,29,7.8904,29
 2026,401858470,home,5079653,Demond Williams Jr.,Washington,35,-2.6875,35
@@ -1148,8 +1148,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401871049,home,5152503,Adam Damante,New Mexico State,27,-7.7927,27
 2026,401871049,away,5196864,Rodney Tisdale Jr.,Western Kentucky,44,-7.4291,44
 2026,401871049,away,4920158,Brock Glenn,Western Kentucky,5,0.744,5
-2026,401862786,home,5224011,Baylor Hayes,Tulsa,44,0.9895,44
-2026,401862786,away,4801307,Tayven Jackson,North Texas,40,21.1271,40
+2026,401862786,home,5224011,Baylor Hayes,Tulsa,44,2.5711,44
+2026,401862786,away,4801307,Tayven Jackson,North Texas,40,21.3775,40
 2026,401858245,home,5144078,Ethan Grunkemeyer,Virginia Tech,43,7.8103,43
 2026,401858245,away,5208095,Mason Heintschel,Pittsburgh,19,3.2984,19
 2026,401858245,away,4714300,Holden Geriner,Pittsburgh,12,-1.0557,12
@@ -1208,8 +1208,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401860898,away,5081197,Grady Brosterhous,Utah State,23,-2.6028,23
 2026,401860898,home,4870513,Maddux Madsen,Boise State,22,6.0072,22
 2026,401860898,away,4923285,McCae Hillstead,Utah State,8,-5.3878,8
-2026,401856709,home,4875127,LaNorris Sellers,South Carolina,38,8.4678,38
-2026,401856709,away,4918099,Kenny Minchey,Kentucky,44,11.2007,44
+2026,401856709,home,4875127,LaNorris Sellers,South Carolina,38,5.6496,38
+2026,401856709,away,4918099,Kenny Minchey,Kentucky,44,8.8105,44
 2026,401862787,away,5165807,Marcus Stokes,Memphis,26,9.9623,26
 2026,401862787,home,5089540,Cole Gonzales,Charlotte,15,-9.8078,14
 2026,401862787,away,5079548,Air Noland,Memphis,5,5.5134,1
@@ -1224,8 +1224,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858251,home,4920227,Gio Lopez,Wake Forest,28,9.7285,25
 2026,401858251,home,5141634,Steele Pizzella,Wake Forest,3,3.6324,0
 2026,401858251,away,5211073,Michael Mitchell Jr.,Stanford,4,-3.8448,0
-2026,401858252,home,5079619,Kalieb Osborne,UConn,43,4.8282,43
-2026,401858252,away,5153782,Amari Odom,Syracuse,39,12.9319,39
+2026,401858252,home,5079619,Kalieb Osborne,UConn,43,2.0885,43
+2026,401858252,away,5153782,Amari Odom,Syracuse,39,11.0834,39
 2026,401858252,home,5077806,Tucker McDonald,UConn,1,-0.0503,1
 2026,401858474,away,5141741,Bryce Underwood,Michigan,24,-12.9793,24
 2026,401858474,home,5144959,Drake Lindsey,Minnesota,25,-3.8565,25
@@ -1357,7 +1357,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858254,away,5141661,Kevin Sperry,Florida State,1,-0.7781,1
 2026,401860922,away,5226019,Caden Pinnick,Washington State,39,-9.7865,39
 2026,401860922,home,5081197,Grady Brosterhous,Utah State,29,-6.0136,29
-2026,401864519,home,5295238,Luke Weaver,San José State,42,-1.8573,42
+2026,401864519,home,5295238,Luke Weaver,San José State,42,-3.8362,42
 2026,401864519,away,4838536,Tyler Hughes,Wyoming,30,-14.3585,30
 2026,401856717,home,4915980,John Mateer,Oklahoma,29,-6.7232,29
 2026,401856717,away,4870906,Arch Manning,Texas,33,-2.2166,33
@@ -1375,8 +1375,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401856718,away,4911529,Trinidad Chambliss,Ole Miss,31,9.5781,23
 2026,401856718,home,5158948,Jared Curtis,Vanderbilt,34,4.3416,20
 2026,401856718,home,5121691,Blaze Berlowitz,Vanderbilt,5,-1.0215,0
-2026,401856715,away,5078810,Sam Leavitt,LSU,37,8.9178,37
-2026,401856715,home,4918099,Kenny Minchey,Kentucky,37,-0.0489,37
+2026,401856715,away,5078810,Sam Leavitt,LSU,37,8.8191,37
+2026,401856715,home,4918099,Kenny Minchey,Kentucky,37,-0.3849,37
 2026,401856715,away,5114311,Jackson Harris,LSU,1,3.9499,1
 2026,401856827,home,5105849,Devon Dampier,Utah,33,6.3479,33
 2026,401856827,away,5079604,Isaiah Marshall,Kansas,37,11.1035,37
@@ -1437,8 +1437,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858259,away,5144078,Ethan Grunkemeyer,Virginia Tech,35,1.395,35
 2026,401858480,away,4795295,Katin Houser,Illinois,29,5.7674,29
 2026,401858480,home,5146670,Alessio Milivojevic,Michigan State,26,12.0859,26
-2026,401858480,away,5198286,Michael Clayton II,Illinois,8,9.8365,8
-2026,401858480,home,5081332,Jaziun Patterson,Michigan State,2,1.5204,2
+2026,401858480,away,5198286,Michael Clayton II,Illinois,8,7.1671,8
+2026,401858480,home,5081332,Jaziun Patterson,Michigan State,2,1.2784,2
 2026,401862796,home,4801307,Tayven Jackson,North Texas,31,20.1982,27
 2026,401862796,away,4801306,Conner Harrell,Charlotte,25,-5.8072,17
 2026,401862796,home,5215310,Chaston Ditta,North Texas,9,-4.9315,0
@@ -1512,8 +1512,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401871068,home,5148427,Landyn Locke,Sam Houston,33,-17.8167,33
 2026,401871068,away,4920158,Brock Glenn,Western Kentucky,32,-6.0984,32
 2026,401871068,away,5196864,Rodney Tisdale Jr.,Western Kentucky,1,-0.8273,1
-2026,401862800,away,5075800,Emory Williams,East Carolina,29,-2.8629,29
-2026,401862800,home,5057381,Ryder Burton,UAB,39,5.6604,39
+2026,401862800,away,5075800,Emory Williams,East Carolina,29,-3.5408,29
+2026,401862800,home,5057381,Ryder Burton,UAB,39,3.2859,39
 2026,401862800,home,4897730,Bam McReynolds,UAB,1,2.7076,1
 2026,401869950,home,5193346,Quinn Henicle,Old Dominion,12,2.1705,12
 2026,401869950,away,4685740,Max Johnson,Georgia Southern,8,-1.6544,8
@@ -1539,8 +1539,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401856809,home,5141367,Bear Bachmeier,BYU,35,1.8317,35
 2026,401856809,away,5079369,CJ Carr,Notre Dame,49,5.6074,49
 2026,401856809,home,4870876,Kyler Kasper,BYU,2,2.6374,2
-2026,401858263,away,4838679,Ashton Daniels,Florida State,30,20.055,30
-2026,401858263,home,5121169,Darian Mensah,Miami,36,19.1703,36
+2026,401858263,away,4838679,Ashton Daniels,Florida State,30,13.8605,30
+2026,401858263,home,5121169,Darian Mensah,Miami,36,16.1709,36
 2026,401858263,away,5141661,Kevin Sperry,Florida State,2,0.0463,2
 2026,401858488,away,5079712,Julian Sayin,Ohio State,32,2.3462,32
 2026,401858488,home,4685401,Josh Hoover,Indiana,41,2.9442,41
@@ -1591,8 +1591,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401862802,away,4869991,Caden Veltkamp,Florida Atlantic,49,15.6255,20
 2026,401862802,home,5150297,Cale Hellums,Army,2,-0.3066,1
 2026,401862802,away,5219898,Drew Devillier,Florida Atlantic,1,0.2667,0
-2026,401866441,away,5075392,Keldric Luster,Ball State,24,11.5199,24
-2026,401866441,home,5385753,Jay Kastantin,Bowling Green,28,-0.6909,28
+2026,401866441,away,5075392,Keldric Luster,Ball State,24,10.93,24
+2026,401866441,home,5385753,Jay Kastantin,Bowling Green,28,-0.7682,28
 2026,401869957,home,5153978,Camden Coleman,James Madison,19,6.7944,17
 2026,401869957,away,5193926,Cameran Brown,Georgia State,27,-2.9354,25
 2026,401869957,home,5172036,JC Evans,James Madison,8,4.5053,7
@@ -1609,8 +1609,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401862803,away,4801306,Conner Harrell,Charlotte,31,16.9362,31
 2026,401862803,away,5272738,Jaylen White,Charlotte,1,-1.6482,1
 2026,401862803,home,5078166,Ajani Sheppard,Temple,24,3.8311,24
-2026,401866442,away,5298739,Logan Inagawa,Massachusetts,28,-4.0601,28
-2026,401866442,home,5222591,Jason Wright,Buffalo,37,-3.1141,37
+2026,401866442,away,5298739,Logan Inagawa,Massachusetts,28,-6.6662,28
+2026,401866442,home,5222591,Jason Wright,Buffalo,37,-5.8758,37
 2026,401866443,away,5074245,Broc Lowry,Western Michigan,9,-1.4568,9
 2026,401866443,home,5084769,Angel Flores,Central Michigan,28,-6.0357,28
 2026,401866443,home,5149056,Jadyn Glasser,Central Michigan,7,-0.8973,7
@@ -1698,7 +1698,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401871070,away,5152503,Adam Damante,New Mexico State,29,-2.963,29
 2026,401871070,home,5148427,Landyn Locke,Sam Houston,32,-7.9258,32
 2026,401871070,home,5220425,DJ Bailey,Sam Houston,3,-1.7835,3
-2026,401869845,away,5153978,Camden Coleman,James Madison,39,-2.0531,39
+2026,401869845,away,5153978,Camden Coleman,James Madison,39,-3.7055,39
 2026,401869845,home,4870999,Malachi Singleton,App State,41,7.2922,41
 2026,401869845,home,5146664,Henry Hasselbeck,App State,6,3.1388,6
 2026,401869845,away,5172036,JC Evans,James Madison,7,4.2869,7
@@ -1707,8 +1707,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401871056,home,5382898,Landon Varnes,Kennesaw State,16,5.1793,3
 2026,401871056,away,4602923,Jaylen Henderson,Liberty,2,0.7363,0
 2026,401862807,away,5075800,Emory Williams,East Carolina,14,-2.7537,14
-2026,401862807,home,5165807,Marcus Stokes,Memphis,43,15.7058,43
-2026,401862807,away,4433829,Mitch Griffis,East Carolina,28,2.2985,28
+2026,401862807,home,5165807,Marcus Stokes,Memphis,43,15.7417,43
+2026,401862807,away,4433829,Mitch Griffis,East Carolina,28,0.4294,28
 2026,401862807,home,5220352,Hunter Tipton,Memphis,1,-2.2334,1
 2026,401858271,home,4685696,Beau Pribula,Virginia,29,-1.3271,29
 2026,401858271,away,4694149,Walker Eget,Duke,25,1.1503,25
@@ -1729,10 +1729,10 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858274,away,4714300,Holden Geriner,Pittsburgh,33,4.35,12
 2026,401858274,home,5121169,Darian Mensah,Miami,40,24.4095,36
 2026,401858274,away,5207640,Corey Dailey,Pittsburgh,3,5.2692,0
-2026,401856835,home,5085337,Keyone Jenkins,UCF,43,20.3404,43
-2026,401856835,away,5141367,Bear Bachmeier,BYU,33,10.6376,33
-2026,401858496,away,4685401,Josh Hoover,Indiana,19,-10.8531,19
-2026,401858496,home,5269403,Tommy Carr,Michigan,36,-10.1715,36
+2026,401856835,home,5085337,Keyone Jenkins,UCF,43,13.2476,43
+2026,401856835,away,5141367,Bear Bachmeier,BYU,33,5.4927,33
+2026,401858496,away,4685401,Josh Hoover,Indiana,19,-10.8008,19
+2026,401858496,home,5269403,Tommy Carr,Michigan,36,-14.627,36
 2026,401856732,away,4911529,Trinidad Chambliss,Ole Miss,53,-12.5802,53
 2026,401856732,home,4870906,Arch Manning,Texas,32,-13.7075,32
 2026,401856840,home,4685345,JC French IV,Cincinnati,33,-0.8725,33
@@ -1842,8 +1842,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401869935,away,5193926,Cameran Brown,Georgia State,12,-0.008,12
 2026,401869935,home,5123665,Trey Owens,Arkansas State,34,9.1641,34
 2026,401869935,away,5083490,Ayden Pereira,Georgia State,19,5.8389,19
-2026,401858275,home,4592532,Billy Edwards Jr.,North Carolina,46,4.6143,46
-2026,401858275,away,4685694,Steve Angeli,Syracuse,35,10.6025,35
+2026,401858275,home,4592532,Billy Edwards Jr.,North Carolina,46,2.8414,46
+2026,401858275,away,4685694,Steve Angeli,Syracuse,35,9.7225,35
 2026,401860906,away,5081197,Grady Brosterhous,Utah State,39,7.9396,39
 2026,401860906,home,5148803,Brad Jackson,Texas State,42,-7.2207,42
 2026,401862811,away,4775136,Owen McCown,UTSA,23,0.8948,21
@@ -1866,10 +1866,10 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401862812,home,4801307,Tayven Jackson,North Texas,46,21.5419,46
 2026,401862812,away,4914830,Easton Messer,Florida Atlantic,1,-0.6003,1
 2026,401869963,away,4912119,Tucker Kilcrease,Troy,33,-7.4426,33
-2026,401869963,home,5153978,Camden Coleman,James Madison,26,-4.4352,26
+2026,401869963,home,5153978,Camden Coleman,James Madison,26,-4.2455,26
 2026,401869963,home,5172036,JC Evans,James Madison,11,-6.198,11
-2026,401862813,home,4801306,Conner Harrell,Charlotte,39,6.1295,39
-2026,401862813,away,5291713,Trace Johnson,Tulane,36,13.6027,36
+2026,401862813,home,4801306,Conner Harrell,Charlotte,39,3.2947,39
+2026,401862813,away,5291713,Trace Johnson,Tulane,36,11.118,36
 2026,401856844,away,5079555,DJ Lagway,Baylor,28,11.0936,25
 2026,401856844,home,5085337,Keyone Jenkins,UCF,24,-10.9333,24
 2026,401856844,home,4911929,Alonza Barnett III,UCF,20,-4.1433,7
@@ -1883,9 +1883,9 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401856734,home,4685578,Gunner Stockton,Georgia,24,-14.8258,20
 2026,401856734,away,5132812,Aaron Philo,Florida,7,-5.0857,7
 2026,401856734,away,5295814,Tramell Jones Jr.,Florida,29,-5.696,22
-2026,401858501,away,5144959,Drake Lindsey,Minnesota,41,-19.2807,41
+2026,401858501,away,5144959,Drake Lindsey,Minnesota,41,-22.5021,41
 2026,401858501,home,4685401,Josh Hoover,Indiana,20,-2.0609,20
-2026,401858501,home,4695867,Grant Wilson,Indiana,18,5.944,18
+2026,401858501,home,4695867,Grant Wilson,Indiana,18,3.2746,18
 2026,401859185,home,5158343,Braxton Woodson,Navy,2,2.5291,2
 2026,401859185,away,5079369,CJ Carr,Notre Dame,29,9.9126,22
 2026,401859185,home,5220473,Jackson Gutierrez,Navy,7,-3.2335,5
@@ -1953,8 +1953,8 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401871096,away,4432691,Carlos Del Rio-Wilson,Marshall,10,-3.653,10
 2026,401871096,away,5158251,Khalil Wilkins,Marshall,1,2.2132,1
 2026,401856846,away,5164321,Dillon Duff,Kansas State,3,-3.9256,3
-2026,401856846,home,5079771,Isaac Wilson,Colorado,22,10.3109,22
-2026,401856846,away,5124584,Blake Barnett,Kansas State,32,12.3371,32
+2026,401856846,home,5079771,Isaac Wilson,Colorado,22,8.3146,22
+2026,401856846,away,5124584,Blake Barnett,Kansas State,32,11.9277,32
 2026,401869944,away,5296439,Deuce Bailey,Coastal Carolina,33,9.2598,33
 2026,401869944,home,5083490,Ayden Pereira,Georgia State,40,-0.1016,36
 2026,401869944,away,5152029,Tre Guerra,Coastal Carolina,2,1.5156,2
@@ -2023,10 +2023,10 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401866453,home,5198324,Cibastian Broughton,Akron,37,-6.1838,37
 2026,401866453,away,5228762,Nick Poulos,Ohio,22,4.9946,22
 2026,401866453,home,5146903,Brayden Roggow,Akron,1,-0.623,1
-2026,401866454,home,5388435,Caleb Heavner,Miami (OH),28,0.5386,28
-2026,401866454,away,5222591,Jason Wright,Buffalo,47,13.2494,47
-2026,401866455,home,4920153,William Watson III,Massachusetts,26,5.0976,26
-2026,401866455,away,5075392,Keldric Luster,Ball State,30,-2.253,30
+2026,401866454,home,5388435,Caleb Heavner,Miami (OH),28,-0.6513,28
+2026,401866454,away,5222591,Jason Wright,Buffalo,47,11.5768,47
+2026,401866455,home,4920153,William Watson III,Massachusetts,26,4.5615,26
+2026,401866455,away,5075392,Keldric Luster,Ball State,30,-1.823,30
 2026,401866457,away,5082330,John Alan Richter,Toledo,20,-10.0591,20
 2026,401866457,home,5158748,Jackson Sharman,Sacramento State,17,-2.3354,17
 2026,401866457,home,5401458,Brian Salazar Jr.,Sacramento State,21,-6.4207,21
@@ -2322,7 +2322,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401870769,away,5382898,Landon Varnes,Kennesaw State,36,-1.5676,36
 2026,401870769,home,5220425,DJ Bailey,Sam Houston,11,-12.0546,11
 2026,401870769,away,5265536,Skyler Williams,Kennesaw State,1,0.2335,1
-2026,401870796,away,5224084,Trey Hedden,New Mexico State,30,-11.8227,30
+2026,401870796,away,5224084,Trey Hedden,New Mexico State,30,-11.2738,30
 2026,401870796,home,4685252,Henry Belin IV,Missouri State,37,-11.1786,37
 2026,401871060,away,4870883,JJ Kohl,Florida International,38,7.4386,38
 2026,401871060,home,5153846,Nick Minicucci,Delaware,31,10.8421,31
@@ -2463,10 +2463,10 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401856746,home,5079508,Austin Mack,Alabama,25,13.6537,20
 2026,401856746,away,5220783,Parker Awad,FCS,14,-3.151,10
 2026,401856746,home,5271184,Jett Thomalla,Alabama,5,3.3936,0
-2026,401858528,home,5141741,Bryce Underwood,Michigan,28,-3.7752,28
+2026,401858528,home,5141741,Bryce Underwood,Michigan,28,-6.4384,28
 2026,401858528,away,5092275,Ty Dieffenbach,UCLA,34,-4.7428,34
 2026,401858528,away,5083175,Anthony Woods,UCLA,1,2.0803,1
-2026,401858528,away,5142594,Madden Iamaleava,UCLA,1,0.2213,1
+2026,401858528,away,5142594,Madden Iamaleava,UCLA,1,-0.9114,1
 2026,401856755,away,5079516,KJ Jackson,Arkansas,32,-13.0542,18
 2026,401856755,home,4870906,Arch Manning,Texas,26,16.0942,18
 2026,401856755,home,5141509,KJ Lacey,Texas,3,2.5845,0
@@ -2476,17 +2476,17 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858307,home,5079369,CJ Carr,Notre Dame,30,5.2426,30
 2026,401858302,away,5144078,Ethan Grunkemeyer,Virginia Tech,38,-4.3379,38
 2026,401858302,home,5121169,Darian Mensah,Miami,39,2.5967,39
-2026,401858535,home,5079653,Demond Williams Jr.,Washington,45,-7.1269,45
+2026,401858535,home,5079653,Demond Williams Jr.,Washington,45,-9.0422,45
 2026,401858535,away,4695867,Grant Wilson,Indiana,17,-6.201,17
-2026,401858535,away,4685401,Josh Hoover,Indiana,14,1.5343,14
+2026,401858535,away,4685401,Josh Hoover,Indiana,14,-0.1079,14
 2026,401858535,home,5166797,Dezmen Roebuck,Washington,1,1.6757,1
 2026,401856754,home,5158973,Faizon Brandon,Tennessee,7,-13.9942,7
 2026,401856754,away,5078810,Sam Leavitt,LSU,46,-12.6095,46
 2026,401856754,away,5079482,Dilin Jones,LSU,1,-3.2196,1
 2026,401856754,home,5141571,George MacIntyre,Tennessee,22,-6.901,22
 2026,401856754,home,5132629,Braylon Staley,Tennessee,1,1.4438,1
-2026,401856866,home,5079604,Isaiah Marshall,Kansas,29,1.323,29
-2026,401856866,away,5141367,Bear Bachmeier,BYU,29,0.0712,29
+2026,401856866,home,5079604,Isaiah Marshall,Kansas,29,-1.7849,29
+2026,401856866,away,5141367,Bear Bachmeier,BYU,29,-3.5489,29
 2026,401856866,home,5216559,Tate Nagy,Kansas,1,1.8725,1
 2026,401858310,home,5191162,Alberto Mendoza,Georgia Tech,9,-8.4086,9
 2026,401858310,away,4920227,Gio Lopez,Wake Forest,22,14.3596,16
@@ -2506,7 +2506,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858534,away,5141695,Malik Washington,Maryland,37,0.5998,37
 2026,401858534,away,4872721,Cardell Williams,Maryland,3,-1.7889,3
 2026,401856865,home,5164321,Dillon Duff,Kansas State,17,-1.4086,17
-2026,401856865,away,4801717,Noah Fifita,Arizona,46,5.1276,46
+2026,401856865,away,4801717,Noah Fifita,Arizona,46,2.3879,46
 2026,401856868,away,5159035,Keisean Henderson,Houston,30,2.038,30
 2026,401856868,home,5079465,Michael Hawkins Jr.,West Virginia,24,-0.6325,24
 2026,401856868,home,5164314,Scotty Fox Jr.,West Virginia,2,-2.5542,2
@@ -2571,7 +2571,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401871081,home,5212648,Mason Holtzclaw,Sam Houston,26,7.6959,26
 2026,401862833,away,5079542,Luke Kromenhoek,South Florida,53,8.4978,24
 2026,401862833,home,4869991,Caden Veltkamp,Florida Atlantic,38,16.2302,35
-2026,401869929,home,4870999,Malachi Singleton,App State,35,-5.467,35
+2026,401869929,home,4870999,Malachi Singleton,App State,35,-8.1364,35
 2026,401869929,away,5207934,Austin Carlisle,UL Monroe,22,7.3383,22
 2026,401869929,away,5122054,Aidan Armenta,UL Monroe,6,-5.6908,6
 2026,401869946,away,5296439,Deuce Bailey,Coastal Carolina,30,-8.2896,30
@@ -2628,10 +2628,10 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401862836,home,5057381,Ryder Burton,UAB,26,-3.3241,26
 2026,401862836,away,4775136,Owen McCown,UTSA,21,-8.7516,21
 2026,401862836,away,5296013,Mark Wiepert,UTSA,1,3.6089,1
-2026,401856870,away,5219834,Drew Mestemaker,Oklahoma State,41,9.159,41
+2026,401856870,away,5219834,Drew Mestemaker,Oklahoma State,41,7.6319,41
 2026,401856870,home,5209295,Jake Fette,Arizona State,30,6.6561,30
 2026,401856870,away,5258016,Caleb Hawkins,Oklahoma State,1,0.5076,1
-2026,401856870,home,5209382,Cardae Mack,Arizona State,1,-1.3861,1
+2026,401856870,home,5209382,Cardae Mack,Arizona State,1,-4.6694,1
 2026,401860919,away,4923285,McCae Hillstead,Utah State,39,-2.6088,39
 2026,401860919,home,4685497,Maalik Murphy,Oregon State,29,15.0206,29
 2026,401860919,away,5151339,Anthony Garcia,Utah State,2,1.0656,2
@@ -2704,13 +2704,13 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401858312,home,4920227,Gio Lopez,Wake Forest,25,6.5512,25
 2026,401858312,away,5185699,Dan Mahan,Duke,19,-4.9481,19
 2026,401858543,away,4685454,Jayden Maiava,USC,22,10.0522,22
-2026,401858543,home,5092275,Ty Dieffenbach,UCLA,37,-0.9771,24
+2026,401858543,home,5092275,Ty Dieffenbach,UCLA,37,-0.3369,24
 2026,401858543,away,5161854,Jonas Williams,USC,1,-0.5527,0
 2026,401856876,home,5141367,Bear Bachmeier,BYU,30,14.1959,30
 2026,401856876,away,4685345,JC French IV,Cincinnati,25,-4.9364,17
-2026,401858541,away,5079653,Demond Williams Jr.,Washington,45,6.6774,45
+2026,401858541,away,5079653,Demond Williams Jr.,Washington,45,2.8821,45
 2026,401858541,away,5166797,Dezmen Roebuck,Washington,1,1.8163,1
-2026,401858541,home,5079572,Dylan Raiola,Oregon,36,6.9493,36
+2026,401858541,home,5079572,Dylan Raiola,Oregon,36,1.8616,36
 2026,401858541,home,4922988,Jamari Johnson,Oregon,1,2.8355,1
 2026,401858538,away,5104738,Ryan Browne,Purdue,26,-6.8576,24
 2026,401858538,home,4685401,Josh Hoover,Indiana,24,12.4649,19
@@ -2831,7 +2831,7 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401860926,home,5193168,Terrence Smith Jr.,Colorado State,1,-0.0054,1
 2026,401860926,home,5077803,Jackson Harper,Colorado State,1,-0.2936,1
 2026,401856877,away,5079604,Isaiah Marshall,Kansas,28,-5.4898,28
-2026,401856877,home,5219834,Drew Mestemaker,Oklahoma State,45,22.0186,45
+2026,401856877,home,5219834,Drew Mestemaker,Oklahoma State,45,17.2366,45
 2026,401856877,away,5216559,Tate Nagy,Kansas,1,-0.789,1
 2026,401860929,home,5263246,Owen Eshelman,Washington State,2,-3.2341,2
 2026,401860929,away,5141664,Stone Saunders,San Diego State,25,-8.6102,25
@@ -2879,7 +2879,10 @@ season,game_id,side,qb_id,name,team,dropbacks,epa,clean_db
 2026,401869534,home,4685401,Josh Hoover,Indiana,15,1.6753,15
 2026,401869536,home,5222591,Jason Wright,Buffalo,32,-5.0491,32
 2026,401869536,away,5082330,John Alan Richter,Toledo,37,1.7893,37
-2026,401869532,away,5159360,James Tyre,North Texas,20,7.3541,20
-2026,401869532,home,4775136,Owen McCown,UTSA,40,-1.0683,40
+2026,401869532,away,5159360,James Tyre,North Texas,20,5.0232,20
+2026,401869532,home,4775136,Owen McCown,UTSA,40,-4.0103,40
 2026,401869532,home,4918111,A'Marion Peterson,UTSA,1,5.0,1
-2026,401869532,home,5084802,AJ Wilson,UTSA,2,-0.796,2
+2026,401869532,home,5084802,AJ Wilson,UTSA,2,-1.1005,2
+2026,401862844,home,5150297,Cale Hellums,Army,4,6.1945,4
+2026,401862844,away,5220473,Jackson Gutierrez,Navy,21,15.6058,21
+2026,401862844,home,5293684,Bryson Luter,Army,2,2.2857,2
