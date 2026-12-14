@@ -229,27 +229,31 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
     net price of the book with the best price against the sharp line (ev_line; the bucket's
     rate was measured at about -110 at the opener, so the book is chosen on price, never on
     the model's EV). Written as `bucket_stake` and `bucket_book` on the bet (0 and None when
-    there is none) so the page and the ledger size it the same way. Returns the bets given one."""
+    there is none) so the page and the ledger size it the same way. `bucket_lift` (fix H6, Dec 14,
+    2026) is the bucket's edge over a fair line, written whenever the bucket has a measured rate
+    (None otherwise), so the ledger can record the bucket's own claimed EV at the book it logs
+    (`bucket_ev`). Returns the bets given one."""
     from . import odds as O
     n = 0
     for g in games:
         for b in g.get("bets") or []:
-            b["bucket_stake"], b["bucket_book"] = 0.0, None
+            b["bucket_stake"], b["bucket_book"], b["bucket_lift"] = 0.0, None, None
             if b.get("tier") not in ("opener", "wind"):
                 continue
+            w = _rate(openers, wind, b)
+            # the bucket's edge is an edge over a fair -110 line: half of (w - 0.5) after the shrink to
+            # break-even, added to what the sharp line says this side's chance is at this book's line
+            # and price (from ev_line), so a plus-money price on a worse number is not sized as an edge
+            lift = None if w is None else (w + BREAKEVEN) / 2 - 0.5
+            b["bucket_lift"] = None if lift is None else round(lift, 4)
             best = next((x for x in b.get("books") or [] if x["book"] == b.get("best")), None)
             sized = (best["stake"] if best else b.get("stake", 0.0)) or 0.0
             if sized > 0:
                 continue
             priced = [x for x in b.get("books") or [] if x.get("ev_line") is not None and x.get("mine", True)]   # his books only (H-D1)
             q = max(priced, key=lambda x: x["ev_line"]) if priced else best
-            w = _rate(openers, wind, b)
             if w is None or w <= BREAKEVEN:
                 continue
-            # the bucket's edge is an edge over a fair -110 line: half of (w - 0.5) after the shrink to
-            # break-even, added to what the sharp line says this side's chance is at this book's line
-            # and price (from ev_line), so a plus-money price on a worse number is not sized as an edge
-            lift = (w + BREAKEVEN) / 2 - 0.5
             price = q["odds_net"] if q else b["odds"]
             push = (q.get("p_push") or 0.0) if q else 0.0
             if q is not None and q.get("ev_line") is not None:
@@ -262,6 +266,19 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
             b["bucket_book"] = q["book"] if q and b["bucket_stake"] > 0 else None
             n += int(b["bucket_stake"] > 0)
     return n
+
+
+def bucket_ev(q: dict, lift: float | None) -> float | None:
+    """The bucket's claimed EV at one book's quote (fix H6): the sharp line's chance for the side
+    at that book's line and price (from its `ev_line`) plus the bucket's `lift`, priced at the
+    book's net price, the same chance `bucket_stakes` sizes from. None without both."""
+    from . import odds as O
+    if q is None or lift is None or q.get("ev_line") is None:
+        return None
+    price = q.get("odds_net", q.get("odds"))
+    push = q.get("p_push") or 0.0
+    p = (q["ev_line"] + 1 - push) / float(O.american_to_decimal(price)) + lift
+    return round(float(O.expected_value(p, price, push)), 4)
 
 
 STAKED_TIERS = ("price", "opener", "wind")   # the only kinds of bet a stake is ever sized for
