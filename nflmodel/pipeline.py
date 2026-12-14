@@ -142,9 +142,11 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
             print(f"  defense vs position skipped ({exc})")
         try:                                      # expected kneel-downs for the starters (kneels.py): the rush-attempts prop only
             from . import kneels
-            kp = kneels.project(kneels.attach(ptable, pg))
-            pproj = pproj.merge(kp.loc[kp["season"] == season, ["game_id", "player_id", "kneels_proj"]].drop_duplicates(["game_id", "player_id"]),
-                                on=["game_id", "player_id"], how="left")
+            # fitted on the table's starts, applied to the projections' starters (att_share 1 for the
+            # projected starter; the table's own att_share is blank before kickoff: fix H13)
+            pproj = kneels.project(kneels.attach(ptable, pg), proj=pproj.drop(columns=["kneels_proj"], errors="ignore"))
+            n_kn = int((pproj["kneels_proj"] > 0).sum())
+            say(f"  expected kneel-downs for {n_kn} projected starters")
         except Exception as exc:
             print(f"  expected kneel-downs skipped ({exc})")
         player_board = players.board(pproj, pinfo, upcoming_ids, new=new, table=ptable)

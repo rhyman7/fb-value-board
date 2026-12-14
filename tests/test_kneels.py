@@ -104,3 +104,22 @@ def test_calib_X_per_start_only_changes_the_starter_and_only_when_asked():
     assert np.allclose(ps[1], plain[1])                   # the back: unchanged
     few = p.assign(start_sum=[0.2, 0.0])
     assert np.allclose(PLY.calib_X(few, "carries", per_start=True)[0], [3.0, 3.0])   # under 0.3 starts: the chain as form
+
+
+def test_upcoming_starters_get_kneels_from_the_projections():
+    """Fix H13 (Dec 14, 2026): the table's att_share is blank before kickoff, so the board must take
+    the starter from its projections (att_share 1) or no upcoming quarterback gets kneels."""
+    t = _starts()
+    up = pd.DataFrame({"season": 2021, "game_id": ["next", "next"], "player_id": ["qb", "qb2"], "group": "QB",
+                       "att_share": [np.nan, np.nan], "started": np.nan, "played": False, "margin": 3.0, "kneels": 0.0})
+    table = pd.concat([t, up], ignore_index=True)
+    assert (KN.project(table).query("game_id == 'next'")["kneels_proj"] == 0).all()          # the H13 bug
+    proj = up.assign(att_share=[1.0, 0.0])                                                   # what walk_forward gives
+    out = KN.project(table, proj=proj).set_index("player_id")["kneels_proj"]
+    assert out["qb"] > 0.3 and out["qb2"] == 0
+    old = KN.APPLY
+    try:
+        KN.APPLY = False                                                                     # the whats_live flip
+        assert (KN.project(table, proj=proj)["kneels_proj"] == 0).all()
+    finally:
+        KN.APPLY = old

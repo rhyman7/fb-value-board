@@ -398,7 +398,7 @@
     },
     {
       "id": "nfl-qb-rush-attempts-kneels", "status": "live",
-      "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/propboard.py", "find": "KNEELS_FROM = \"2026-11-10 00:00:00\"", "to": "KNEELS_FROM = \"9999-01-01 00:00:00\""}, {"file": "data/prop_params.json", "json_del": ["counts", "carries_off|QB"]}]},
+      "flip": {"boards": ["nfl"], "edits": [{"file": "nflmodel/kneels.py", "find": "APPLY = True", "to": "APPLY = False"}, {"file": "nflmodel/propboard.py", "find": "KNEELS_FROM = \"2026-11-10 00:00:00\"", "to": "KNEELS_FROM = \"9999-01-01 00:00:00\""}], "note": "Fix H13 (Dec 14, 2026): the flip zeroes the kneel term only and keeps the carries_off|QB width, so the reach check fails if kneels stop reaching the quarterbacks (the old flip also deleted the width, which changed the board on its own and hid that no quarterback got kneels from Nov 10 to Dec 14). The full off also removes the width: see off."},
       "league": "NFL",
       "area": "Props",
       "since": "2026-11-09",
@@ -406,11 +406,12 @@
       "basis": "Kept Nov 4-10 under the old \"any improvement\" rule; the rush-attempts half was better on every measure (the yards half not applied)",
       "what": "A quarterback's rush-attempts prop is priced on the official line: his carries plus expected kneel-downs, with its own width (carries_off|QB).",
       "settings": [
+        {"label": "kneels.APPLY", "file": "nflmodel/kneels.py", "regex": "^APPLY = (True|False)"},
         {"label": "propboard.KNEELS_FROM", "file": "nflmodel/propboard.py", "regex": "^KNEELS_FROM = (\"[^\"]*\")"},
         {"label": "counts[\"carries_off|QB\"].n", "file": "data/prop_params.json", "json": ["counts", "carries_off|QB", "n"]}
       ],
-      "off": "Remove carries_off|QB from data/prop_params.json and the kneels term in the rush-attempts pricing.",
-      "unseen": "The 2026 season (the only season none of the Nov 4-10 changes was chosen on).",
+      "off": "Set kneels.APPLY = False (no kneels term) and remove carries_off|QB from data/prop_params.json.",
+      "unseen": "NFL games after the fix H13 merge (Dec 2026). From Nov 10 to Dec 14, 2026 no quarterback got kneels on the board (the pipeline read the starter from a share that is blank before kickoff), so those weeks can't judge it.",
       "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored units, moves it to waiting (switched off, shadow column) for 2027. The rule written when it was applied, now only its measures: Removed if worse on the 2026 season alone on Brier at the 2026 QB rush-attempt lines.",
       "code": ["nflmodel/kneels.py", "nflmodel/propboard.py"],
       "docs": ["PROPS.md: Kneel-downs and rushing props (Nov 9, 2026)", "claude/near-misses-and-rechecks.md", "claude/keep-rule-rejudge-2026-11-04.md"],

@@ -21,6 +21,10 @@ from scipy.stats import norm
 
 SD = 13.5            # points: turns the game model's margin into a chance of winning
 MIN_STARTS = 200     # fewer earlier starts than this: no adjustment
+# The board adds kneels_proj to the projected starter's rush-attempts prop. False: every
+# kneels_proj is 0 (the whats_live row nfl-qb-rush-attempts-kneels flips this, so its reach check
+# fails if kneels stop reaching the quarterbacks; fix H13, Dec 14, 2026).
+APPLY = True
 
 
 def attach(table: pd.DataFrame, pg: pd.DataFrame) -> pd.DataFrame:
@@ -41,19 +45,34 @@ def fit(starts: pd.DataFrame) -> tuple[float, float]:
     return float(a), float(b)
 
 
-def project(table: pd.DataFrame) -> pd.DataFrame:
+def _wp(t: pd.DataFrame) -> pd.Series:
+    return pd.Series(norm.cdf(t["margin"].fillna(0.0).to_numpy(float) / SD), index=t.index)
+
+
+def project(table: pd.DataFrame, proj: pd.DataFrame | None = None) -> pd.DataFrame:
     """Adds kneels_proj: the projected starter's expected kneel-downs, each season from the seasons
-    before it; 0 for everyone else. Needs kneels (attach), margin, att_share, started, played."""
+    before it; 0 for everyone else. `table` needs kneels (attach), margin, att_share, started,
+    played; the fit uses its starts (att_share > 0.5 and started, in played games).
+
+    `proj`: the rows to add kneels_proj to, if not `table` itself. The board passes its projections
+    (players.walk_forward), whose att_share is 1 for the projected starter. The player table's
+    att_share is the actual share, blank for a game not yet played, so before fix H13 (Dec 14, 2026)
+    no upcoming quarterback qualified and the board priced every rush-attempts prop with 0 kneels."""
     t = table.copy()
-    t["kneels_proj"] = 0.0
-    wp = pd.Series(norm.cdf(t["margin"].fillna(0.0).to_numpy(float) / SD), index=t.index)
+    wp = _wp(t)
     qb1 = (t["group"] == "QB") & (t["att_share"] > 0.5)
     starts = qb1 & (t["started"] == 1) & t["played"].astype(bool)
-    for s in sorted(t["season"].unique()):
+    out = t if proj is None else proj.copy()
+    out["kneels_proj"] = 0.0
+    if not APPLY:
+        return out
+    owp = wp if proj is None else _wp(out)
+    oqb1 = qb1 if proj is None else (out["group"] == "QB") & (out["att_share"] > 0.5)
+    for s in sorted(out["season"].unique()):
         tr = starts & (t["season"] < s)
         if tr.sum() < MIN_STARTS:
             continue
         a, b = fit(pd.DataFrame({"wp": wp[tr], "kneels": t.loc[tr, "kneels"]}))
-        m = qb1 & (t["season"] == s)
-        t.loc[m, "kneels_proj"] = (a + b * wp[m]).clip(lower=0.0)
-    return t
+        m = oqb1 & (out["season"] == s)
+        out.loc[m, "kneels_proj"] = (a + b * owp[m]).clip(lower=0.0)
+    return out
