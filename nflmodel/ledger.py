@@ -48,7 +48,7 @@ from . import odds as O
 
 COLS = ["row_id", "flagged_at", "season", "week", "game_id", "data_id", "kickoff", "market", "side", "pick", "tier",
         "book", "line", "odds", "odds_net", "ev", "stake", "anchor", "anchor_spread", "anchor_total",
-        "model_margin", "model_total"]
+        "model_margin", "model_total", "claim_ev", "claim_basis"]
 STATUS_COLS = ["row_id", "at", "on_sheet"]
 RES_COLS = ["row_id", "graded_at", "home_score", "away_score", "result", "units", "close_line", "close_prob", "clv",
             "close_book", "close_novig"]
@@ -68,23 +68,45 @@ def _read(path: Path, cols: list[str]) -> pd.DataFrame:
 def _taken(b: dict, g: dict) -> dict:
     """The book, line and price the bet would be placed at: the retail book with the best
     price (the one beating the sharp line, for a price bet); the anchor's own line and price
-    only when no book quotes the side."""
+    only when no book quotes the side. Also the edge that made it a bet (`_claim`)."""
     if b.get("other_only") and b.get("books"):              # H-D1: logged at the other book's price, at no stake
         q = next((x for x in b["books"] if x["book"] == (b.get("other_beats") or {}).get("book")), None)
         if q:
             return {"book": q["book"], "line": q.get("line"), "odds": q["odds"], "odds_net": q.get("odds_net", q["odds"]),
-                    "ev": q["ev"], "stake": 0.0}
+                    "ev": q["ev"], "stake": 0.0, **_claim(b, q)}
     if b.get("books") and b.get("best") is not None:
         pick = (b.get("beats_sharp") if b.get("tier") == "price" and b.get("beats_sharp")
                 else b.get("bucket_book") or b["best"])     # a bucket stake is placed at the book chosen on price (sheet.bucket_stakes)
         q = next((x for x in b["books"] if x["book"] == pick), None)
         if q:
             return {"book": q["book"], "line": q.get("line"), "odds": q["odds"], "odds_net": q.get("odds_net", q["odds"]),
-                    "ev": q["ev"], "stake": q.get("stake", 0.0)}
+                    "ev": q["ev"], "stake": q.get("stake", 0.0), **_claim(b, q)}
     mk, side = b["market"], b["side"]
     sp, to = g["market"]["spread"], g["market"]["total"]
     line = (-sp if side == "home" else sp) if mk == "Spread" else to if mk == "Total" else None
-    return {"book": g.get("anchor") or "consensus", "line": line, "odds": b["odds"], "odds_net": b["odds"], "ev": b["ev"], "stake": b.get("stake", 0.0)}
+    return {"book": g.get("anchor") or "consensus", "line": line, "odds": b["odds"], "odds_net": b["odds"], "ev": b["ev"], "stake": b.get("stake", 0.0),
+            "claim_ev": b["ev"], "claim_basis": "model"}
+
+
+CLAIM_BASES = ("price", "bucket", "model")   # what `claim_ev` measures (fix H6, Dec 14, 2026)
+
+
+def _claim(b: dict, q: dict) -> dict:
+    """The edge that made the side a bet, at the quote it is logged at (fix H6, Dec 14, 2026; the
+    record's "Claimed EV" used to be the model's `ev` for every kind):
+      price   a price bet (and a side that beats the sharp line only at BetMGM): the book's price
+              against Pinnacle's no-vig number, `ev_line`
+      bucket  an opener or wind bet the model sizes nothing for: the bucket's own edge at this
+              book (`sheet.bucket_ev`: the sharp line's chance plus the bucket's lift)
+      model   anything else, and an opener or wind bet the model itself sized: the model's `ev`"""
+    from . import sheet as SH
+    if (b.get("other_only") or b.get("tier") == "price") and q.get("ev_line") is not None:
+        return {"claim_ev": q["ev_line"], "claim_basis": "price"}
+    if b.get("tier") in ("opener", "wind") and not float(q.get("stake") or 0) > 0:
+        e = SH.bucket_ev(q, b.get("bucket_lift"))
+        if e is not None:
+            return {"claim_ev": e, "claim_basis": "bucket"}
+    return {"claim_ev": q["ev"], "claim_basis": "model"}
 
 
 def sheet_bets(g: dict) -> list[dict]:
@@ -133,9 +155,29 @@ def record(slate_games: list[dict], season: int, kickoffs: dict, path: Path, now
             have.add(rid)
     if rows:
         path.parent.mkdir(parents=True, exist_ok=True)
+        widen_header(path, COLS)
         pd.DataFrame(rows, columns=COLS).to_csv(path, mode="a", header=not path.exists(), index=False)
     track(slate_games, kickoffs, path, now)
     return len(rows)
+
+
+def widen_header(path: Path, cols: list[str]) -> bool:
+    """Add new trailing columns to an append-only file written before they existed (fix H6, Dec 14,
+    2026: `claim_ev`, `claim_basis`): the header gains the names and every older row gains empty
+    fields, as text, so no existing value is reread or reformatted. Only when the file's columns
+    are a leading part of `cols`; anything else is left alone. Returns whether it changed."""
+    if not path.exists():
+        return False
+    lines = path.read_text().splitlines(keepends=True)
+    if not lines:
+        return False
+    have = lines[0].rstrip("\r\n").split(",")
+    if have == cols or have != cols[:len(have)]:
+        return False
+    extra = "," * (len(cols) - len(have))
+    out = [",".join(cols) + "\n"] + [ln.rstrip("\r\n") + extra + "\n" for ln in lines[1:] if ln.strip()]
+    path.write_text("".join(out))
+    return True
 
 
 def status_path(path: Path) -> Path:
@@ -430,7 +472,7 @@ def by_books(x: pd.DataFrame) -> dict:
     return {"mine": _rec(x[mine]), "other": _rec(x[~mine])}
 
 
-def _rec(x: pd.DataFrame) -> dict:
+def _rec(x: pd.DataFrame, basis: str | None = None) -> dict:
     g = x[x["result"].notna()]
     w, l, p = int((g.result == "W").sum()), int((g.result == "L").sum()), int((g.result == "P").sum())
     staked = float(g["stake"].fillna(0).sum())
@@ -444,8 +486,52 @@ def _rec(x: pd.DataFrame) -> dict:
             "return": round(profit / staked, 4) if staked > 0 else None,
             "clv_n": int(len(clv)), "clv": round(float(clv["clv"].mean()), 4) if len(clv) else None,
             "clv_se": round(float(clv["clv"].std(ddof=1) / np.sqrt(len(clv))), 4) if len(clv) > 1 else None,
-            "beat_close": int((clv["clv"] > 0).sum()), "claimed_ev": round(float(x["ev"].mean()), 4) if len(x) else None,
-            **_disc(g)}
+            "beat_close": int((clv["clv"] > 0).sum()), **_claimed(x, basis), **_disc(g)}
+
+
+TIER_BASIS = {"price": "price", PRICE_OTHER: "price", "opener": "bucket", "wind": "bucket"}   # what each kind's bets were claimed on
+
+
+def _claimed(x: pd.DataFrame, basis: str | None = None) -> dict:
+    """`claimed_ev`: the mean edge that made the rows bets (`claim`, set in `summary`; fix H6,
+    Dec 14, 2026), over `claimed_n` rows, with `claimed_basis` (price, bucket, model, or mixed)
+    and `model_ev`, the model's own mean EV that the column showed before. With `basis` (a kind's
+    own, TIER_BASIS) only the rows claimed on it count, so a kind never mixes its own edge with
+    the model's EV of rows logged before the column; none yet gives None. A frame with no
+    `claim` (the Best Bets record) keeps the model's EV, as before."""
+    if not len(x):
+        return {"claimed_ev": None, "claimed_n": 0, "claimed_basis": basis, "model_ev": None}
+    m = round(float(x["ev"].mean()), 4)
+    if "claim" not in x:
+        return {"claimed_ev": m, "claimed_n": int(len(x)), "claimed_basis": "model", "model_ev": m}
+    y = x[x["claim_basis"] == basis] if basis else x
+    bases = sorted(set(y["claim_basis"].dropna()))
+    return {"claimed_ev": round(float(y["claim"].mean()), 4) if len(y) else None, "claimed_n": int(len(y)),
+            "claimed_basis": basis or (bases[0] if len(bases) == 1 else "mixed"), "model_ev": m}
+
+
+def _claims(x: pd.DataFrame) -> pd.DataFrame:
+    """Each row's `claim` and `claim_basis` (fix H6). New rows carry them from `_taken`. A price
+    row logged before the column (Dec 14, 2026) has its price edge rebuilt from what is already
+    stored: the CLV of its price at Pinnacle's flag-time quote, through the same curve, is its
+    `clv` less `disc` (`fill_discovery`), the `ev_line` the board saw when it flagged the bet up
+    to the snapshot it read (`claim_derived`); the files are not changed. Anything else logged
+    before keeps the model's `ev` (an opener or wind row's bucket rate at the time is not stored)."""
+    x = x.copy()
+    have = x["claim_ev"].notna()
+    x["claim"] = x["claim_ev"].astype(float)
+    x["claim_basis"] = x["claim_basis"].astype(object)
+    x["claim_derived"] = False
+    # disc was measured against Pinnacle's own close, so only where the graded close is Pinnacle's
+    old_price = (~have & x["tier"].isin(("price", PRICE_OTHER)) & x["clv"].notna() & x["disc"].notna()
+                 & x["close_book"].astype(str).str.lower().eq("pinnacle"))
+    x.loc[old_price, "claim"] = (x.loc[old_price, "clv"].astype(float) - x.loc[old_price, "disc"].astype(float)).round(4)
+    x.loc[old_price, "claim_basis"] = "price"
+    x.loc[old_price, "claim_derived"] = True
+    rest = x["claim"].isna()
+    x.loc[rest, "claim"] = x.loc[rest, "ev"].astype(float)
+    x.loc[rest, "claim_basis"] = "model"
+    return x
 
 
 def _disc(g: pd.DataFrame) -> dict:
@@ -464,7 +550,7 @@ def summary(path: Path, results_path: Path) -> dict:
     rows only (`counted`); `not_counted` is the record of the rest, for the page's note."""
     led = _read(path, COLS)
     if led.empty:
-        empty = _rec(led.assign(result=np.nan, units=np.nan, clv=np.nan))
+        empty = _rec(led.assign(result=np.nan, units=np.nan, clv=np.nan, claim=np.nan))
         return {"since": None, "rows": [], "all": empty, "kept": empty, "withdrawn": empty, "not_counted": empty, "by_tier": {}, "by_market": {}, "by_week": []}
     res = _read(results_path, RES_COLS)
     x = led.merge(res.drop(columns=["graded_at"]), on="row_id", how="left")
@@ -476,6 +562,7 @@ def summary(path: Path, results_path: Path) -> dict:
     # them Dec 3, 2026, sheet.annotate) are their own kind in every record, so "Price beats
     # Pinnacle" and its stake rule (sheet.clv_guard reads by_tier) hold only bets that did
     x.loc[(x["tier"] == "price") & (x["anchor"].astype(str).str.lower() == NO_BOOK), "tier"] = PRICE_NO_SHARP
+    x = _claims(x)
     # on the sheet at kickoff: the last status change before kickoff (none: it never left)
     sp = status_path(path)
     st = pd.read_csv(sp, dtype={"row_id": str, "at": str}) if sp.exists() else pd.DataFrame(columns=STATUS_COLS)
@@ -487,11 +574,11 @@ def summary(path: Path, results_path: Path) -> dict:
     every, x = x, x[x["counted"]]
     out = {"since": str(led["flagged_at"].min())[:10], "all": _rec(x), "not_counted": _rec(every[~every["counted"]]),
            "kept": _rec(x[x["kept"]]), "withdrawn": _rec(x[~x["kept"]]),
-           "by_tier": {t: _rec(y) for t, y in x.groupby("tier")},
+           "by_tier": {t: _rec(y, TIER_BASIS.get(t)) for t, y in x.groupby("tier")},
            "by_market": {m: _rec(y) for m, y in x.groupby("market")},
            "by_books": by_books(x),
            "by_week": [{"season": int(s), "week": int(w), **_rec(y)} for (s, w), y in x.groupby(["season", "week"])]}
     rows = every.sort_values(["kickoff", "game_id", "market", "side"], ascending=[False, True, True, True])
     out["rows"] = [{k: (None if (isinstance(v, float) and np.isnan(v)) else v) for k, v in r.items()}
-                   for r in rows.drop(columns=["anchor_spread", "anchor_total", "model_margin", "model_total"]).to_dict("records")]
+                   for r in rows.drop(columns=["anchor_spread", "anchor_total", "model_margin", "model_total", "claim_ev"]).to_dict("records")]
     return out

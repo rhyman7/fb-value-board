@@ -1052,7 +1052,26 @@ boards in detail; this file is the rules.
   fix were filled, and their moneyline `close_line` (the game's closing total) cleared, once by
   `scripts/backfill_close_novig.py` (run Dec 5, 2026 by a one-time Action in the board-commits
   queue, since removed; 1,264 rows filled, 244 moneyline close_line values cleared);
-  `tests/test_close_novig.py` holds it. Derivative rows
+  `tests/test_close_novig.py` holds it. **Claimed EV is the edge that made the bet (fix H6, Dec 14,
+  2026).** The record's "Claimed EV" used to be every row's model `ev`, so the NFL price tier
+  claimed +0.15% while the price edge that qualified those bets averaged +1.8% (outside review
+  F-12, `claude/antigravity-review-second-opinion-2026-12-12.md`). Each new row now carries
+  `claim_ev` and `claim_basis` (`ledger._claim`): `price` for a price bet or a BetMGM-only side, the
+  logged quote's `ev_line`; `bucket` for an opener or wind bet the model sized nothing for, the
+  bucket's edge at the logged book (`sheet.bucket_ev`, from the `bucket_lift` that
+  `sheet.bucket_stakes` now writes on every opener and wind bet, the same chance its stake is sized
+  from); `model` otherwise, the model's `ev`. `ev` itself is unchanged. The two columns were added
+  to the existing ledgers by `ledger.widen_header` (header names plus two empty fields on each older
+  line, as text; no value reread), the only way a column may be added to an append-only file. In
+  `ledger.summary`, a price row logged before the columns gets its claim rebuilt at read time,
+  once graded, as `clv - disc` (the CLV of its price at Pinnacle's flag-time quote, through the
+  same curve: the `ev_line` the board saw, up to the snapshot it read; `claim_derived`); the files
+  are not changed. Opener and wind rows logged before Dec 14 have no bucket claim (the bucket rate
+  at the time is not stored) and keep the model's `ev`. Each kind's `claimed_ev` averages only
+  rows claimed on its own basis (`ledger.TIER_BASIS`, with `claimed_n`, and `model_ev` beside
+  it); the mixed rows (overall, by market, by books, kept) average every row's own claim. The
+  Best Bets record is unchanged (no `claim`, model `ev`). Nothing stakes, picks or grades on
+  `claim_ev`. `tests/test_claimed_ev.py` holds it. Derivative rows
   (market `Team total`, `1H Spread`, `1H Total`, `1H Moneyline`) are graded on the team's points
   or the half-time score and carry no closing line value yet. Append-only:
   the Update Actions write them, never edit or delete a row by hand, and a local build run
