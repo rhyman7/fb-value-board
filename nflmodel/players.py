@@ -56,20 +56,40 @@ INJ_URL = "https://github.com/nflverse/nflverse-data/releases/download/injuries/
 # Availability
 # --------------------------------------------------------------------------
 
+class InjuriesFailed(RuntimeError):
+    """This season's injury report download failed or came back empty after earlier builds had it (fix H16)."""
+
+
+def _had_reports(season: int) -> bool:
+    """The saved availability for the season already carries injury reports (the source has worked)."""
+    path = C.CACHE / f"player_avail_{season}.csv"
+    try:
+        return path.exists() and pd.read_csv(path, usecols=["report"])["report"].notna().any()
+    except Exception:
+        return False
+
+
 def _avail_season(season: int) -> pd.DataFrame:
     rp, ip = C.RAW / f"roster_weekly_{season}.parquet", C.RAW / f"injuries_{season}.parquet"
     if not rp.exists():
         _download(ROSTER_URL.format(season=season), rp)
+    live = season == current_season()
     if not ip.exists():
         try:
             _download(INJ_URL.format(season=season), ip)
-        except Exception:
-            pass
+        except Exception as exc:
+            # this season (fix H16, Dec 15, 2026): raise into fetchguard, which retries and stops the build when the
+            # saved availability has reports, rather than mark Out/Doubtful players active and save that
+            if live and _had_reports(season):
+                raise InjuriesFailed(f"injuries {season}: {exc}") from exc
     r = pd.read_parquet(rp, columns=["team", "week", "gsis_id", "status", "position", "game_type"])
     r = r[r["gsis_id"].notna() & r["position"].isin(SKILL)].copy()
     r["team"] = r["team"].replace(C.TEAM_ALIASES)
     if ip.exists():
         inj = pd.read_parquet(ip, columns=["team", "week", "gsis_id", "report_status"])
+        if live and not len(inj) and _had_reports(season):
+            ip.unlink(missing_ok=True)
+            raise InjuriesFailed(f"injuries {season}: empty file")
         inj["team"] = inj["team"].replace(C.TEAM_ALIASES)
         rep = inj.groupby(["team", "week", "gsis_id"])["report_status"].last()
         r = r.merge(rep.rename("report").reset_index(), on=["team", "week", "gsis_id"], how="left")

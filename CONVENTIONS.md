@@ -85,6 +85,20 @@ boards in detail; this file is the rules.
   In 60 NFL and 35 college builds before this (logs to Dec 1) none of these sources failed except
   in the Dec 1 incident, so a stop should be rare. A new guarded source goes through
   `fetchguard.guarded` with `worked_before` set from its own saved copy.
+  **A download must not swallow its own failure inside a guarded load (fix H16, Dec 15, 2026; review
+  F-20).** Three did, so the guard never saw them and the build saved a damaged file: the NFL injury
+  report (`players._avail_season`: Out and Doubtful players marked active, `player_avail_<s>.csv`
+  rewritten), and the college full schedule (`data._add_scheduled`: upcoming games dropped) and lines file
+  (`data.reduce_games`: spreads, totals, talent, returning production and venues dropped; `games_<s>.csv`
+  rewritten). Now, on a live refresh of the current season, each raises (`players.InjuriesFailed`,
+  `cfbmodel.data.SourceFailed`) when it fails **or comes back empty** and its saved copy shows it has
+  worked this season (the saved availability has injury reports; the saved games file exists, or has
+  lines), so fetchguard retries and then stops the build before anything is written. With no such saved
+  copy (a season's first builds) each falls back as before; past seasons and offline runs are unchanged.
+  The Odds API client also retries a response cut off part-way (`http.client.IncompleteRead`) or not
+  JSON, then raises `ApiError` like any other failure; and the Watchdog runs each check through
+  `safe_check`, so one GitHub API error doesn't skip the rest; it is raised as a Watchdog alert (the job
+  ends red after the sleep is recorded). `tests/test_failed_downloads_h16.py`.
 - **What commits straight to `main`** (automated, not hand edits): the **Update board** and
   **Update college board** Actions (`.github/workflows/update.yml`, `update-cfb.yml`), which
   rebuild `docs/` and the committed files under `data/` (for the NFL board including the
