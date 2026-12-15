@@ -910,6 +910,16 @@ boards in detail; this file is the rules.
   game-day inactives, so 19-24% of "active" skill-player rows then had no snap. Any NFL player test
   that asks about players who might sit must project without the inactive list (the usual backtest
   knows it from 2019; `experiments/nfl_questionable_test.py` shows how).
+- **Quick and backtest NFL builds give the same player board (fix T4, Dec 15, 2026).** The boosted
+  step (`players_ml.walk_forward`) runs from `pipeline.boosted_first()` = `C.HOLDOUT_FROM` on every
+  build, not only when the backtest input is ticked. DvP (`dvp.fit(ml, ..., range(HOLDOUT_FROM,
+  season))`) and the Questionable multiplier are fitted on that frame's earlier seasons, so before
+  this fix the Tuesday build fitted them on the boosted projections and every other build on the
+  linear ones (week 15: 438 of 4,087 player numbers and 74 of 1,589 logged prop lines moved by
+  more than 1 point between the two; `claude/t4-tuesday-vs-quick-builds-results-2026-12-15.md`).
+  It adds about 90 seconds to a quick build. Don't make anything a build fits depend on
+  `with_backtest`; the backtest input only adds measurements. Pinned by
+  `tests/test_pipeline_boosted_first.py`.
 - **Starting quarterbacks (college board): the CFB dashboard's weekly list.** Each build
   downloads `overrides/qb_starters.json` from rhyman7/cfb (the CFB dashboard's daily task
   checks every FBS team's expected starter on every run) and keeps a copy in
