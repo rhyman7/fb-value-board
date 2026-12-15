@@ -156,7 +156,8 @@ def shown_stake(b: dict) -> float:
 
 
 def cap_game(bets: list[dict], cap: float = C.MAX_GAME_STAKE) -> dict:
-    """Scale a game's stakes down together when the sides it flags add up to more than `cap`
+    """Not used by the boards since fix H8b (Dec 14, 2026): sheet.cap_games caps each game after the
+    bucket stakes and the stake filters. Kept for its test. Scale a game's stakes down together when the sides it flags add up to more than `cap`
     of bankroll (what the props do per game, propmarket.flag). Every stake in the game, at
     the anchor and at each book, is multiplied by the same factor. Returns
     {"game_stake": the sum before the cap, "stake_scale": the factor (1 when under the cap)}."""
@@ -211,7 +212,8 @@ def build(frame: pd.DataFrame, dist: dict, engine, builder=None, records: dict |
                 **bet_books(shopped, g.game_id, r.market, r.side),
             })
         dv = derivs.get(g.game_id, [])
-        capped = cap_game(bets + dv)              # the game's cap counts its derivative sides too
+        # the game cap runs later, on the final stakes (sheet.cap_games, fix H8b): written there
+        capped = {"game_stake": 0.0, "stake_scale": 1.0}
 
         def qb(side):
             qid = getattr(g, f"{side}_qb_id")

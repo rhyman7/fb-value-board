@@ -536,9 +536,38 @@ def taken_stake(b: dict) -> float:
     return s if s > 0 else float(b.get("bucket_stake") or 0.0)
 
 
+def _scale(bets: list[dict], scale: float) -> None:
+    for b in bets:
+        b["stake"] = round(float(b.get("stake") or 0.0) * scale, 4)
+        if b.get("bucket_stake"):
+            b["bucket_stake"] = round(b["bucket_stake"] * scale, 4)
+        for q in b.get("books") or []:
+            q["stake"] = round(float(q.get("stake") or 0.0) * scale, 4)
+
+
+def cap_games(games: list[dict], cap: float) -> int:
+    """The per-game cap (MAX_GAME_STAKE), on the stakes the sheet finally shows: every bet and
+    derivative side of a game, bucket stakes included (`taken_stake`). Over `cap`, every stake in
+    the game (anchor, each book, bucket) is multiplied by one factor. Writes `game_stake` (the sum
+    before the cap) and `stake_scale` on each game. Runs after bucket_stakes and the stake filters
+    (clv_guard, price_hold, no_book_no_stake, model_no_stake) and before cap_week (fix H8b, Dec 14,
+    2026; before, slate.cap_game ran inside the slate build, before the bucket stakes existed and
+    before stakes later set to 0 were removed). Returns the number of games scaled."""
+    n = 0
+    for g in games:
+        bets = list(g.get("bets") or []) + list(g.get("derivs") or [])
+        total = sum(taken_stake(b) for b in bets)
+        scale = 1.0 if total <= cap or total <= 0 else cap / total
+        if scale < 1.0:
+            _scale(bets, scale)
+            n += 1
+        g["game_stake"], g["stake_scale"] = round(total, 4), round(scale, 4)
+    return n
+
+
 def cap_week(games: list[dict], cap: float) -> dict:
     """Scale every stake of a week down together when the bets the sheet flags that week add up
-    to more than `cap` of bankroll (on top of the per-bet and per-game caps; slate.cap_game is
+    to more than `cap` of bankroll (on top of the per-bet and per-game caps; cap_games is
     the same rule per game). Every stake in the week, at the anchor, at each book and the bucket
     stake, is multiplied by one factor, written as `week_scale` on each game. Returns
     {week: {"stake": the sum before the cap, "scale": the factor}} for the weeks on the board."""
@@ -551,12 +580,7 @@ def cap_week(games: list[dict], cap: float) -> dict:
         total = sum(taken_stake(b) for b in bets)
         scale = 1.0 if total <= cap or total <= 0 else cap / total
         if scale < 1.0:
-            for b in bets:
-                b["stake"] = round(float(b.get("stake") or 0.0) * scale, 4)
-                if b.get("bucket_stake"):
-                    b["bucket_stake"] = round(b["bucket_stake"] * scale, 4)
-                for q in b.get("books") or []:
-                    q["stake"] = round(float(q.get("stake") or 0.0) * scale, 4)
+            _scale(bets, scale)
         for g in gs:
             g["week_scale"] = round(scale, 4)
         out[str(wk)] = {"stake": round(total, 4), "scale": round(scale, 4)}

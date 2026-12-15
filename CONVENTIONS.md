@@ -450,8 +450,8 @@ boards in detail; this file is the rules.
   sheet note (`priceRuleText`), and "Tracked until CLV > 0 by 1 SE" on the closing line value
   table. Evidence when decided: 148 Pinnacle-anchored bets, CLV +0.06% ± 0.58%, flat −9.5% ±
   7.3%; raising `PRICE_MIN` to 2% or 3% did not close better (`claude/fix-decisions.md`, H-D3).
-  Latent, as for `clv_guard`: this runs after `slate.cap_game`, so a game with a held price bet and
-  another staked bet over the game cap keeps the other bet scaled down (0 cases on Dec 13).
+  (Until fix H8b, Dec 14, 2026, this ran after the game cap, so a held price bet could still shrink
+  another staked bet in its game; 0 cases on Dec 13. The game cap now runs after it: `sheet.cap_games`.)
 - **Frozen test fits: `experiments/frozen/`.** A pre-set test that is scored on weeks still to
   be played freezes its fit here before those weeks are scored (first: the NFL floor-rung
   re-reading, `rung_recalibration_map.json`, Nov 18, 2026, fitted on data through 2026 week 10
@@ -940,10 +940,17 @@ boards in detail; this file is the rules.
   sizes. Changing that is Ryan's call. Tests and research scripts that need "the board before C"
   drop `win_adj` from the dist (`experiments/nfl_ml_logodds_test.py`) or set `NFL_WIN_ADJ = False`.
 - **Stakes (both boards).** Quarter Kelly, capped at 3% a bet, 5% a game, all sides
-  together (`config.MAX_GAME_STAKE`, `slate.cap_game`: every stake in the game is scaled
-  down by one factor), and 10% a week, everything the sheet flags that week together
+  together (`config.MAX_GAME_STAKE`, `sheet.cap_games`: every stake in the game, bucket stakes
+  included, is scaled down by one factor), and 10% a week, everything the sheet flags that week together
   (`config.MAX_WEEK_STAKE`, `sheet.cap_week` after the bucket stakes and before the ledger;
-  `meta.week_cap` per week, `week_scale` per game; the sheet note says when it bit). With `config.EDGE_HAIRCUT` on, the stake is sized from the model
+  `meta.week_cap` per week, `week_scale` per game; the sheet note says when it bit). **Stake order
+  (fix H8b, Dec 14, 2026; review F-22's latent item):** the slate build sizes stakes; then
+  `bucket_stakes`, `clv_guard`, `price_hold` (college), `no_book_no_stake`, `model_no_stake`; then
+  the game cap (`sheet.cap_games`, on `taken_stake`, so bucket stakes count); then `cap_week`; then
+  the ledger. Before, `slate.cap_game` ran inside the slate build, before the bucket stakes existed
+  and before stakes later set to 0 were removed. 0 games affected live or in the 2026 archive (143
+  NFL, 817 college). `tests/test_sheet.py`. Held, not changed: a model or book stake above 0 still
+  blocks a bucket stake (`claude/fix-decisions.md`, H8 follow-up). With `config.EDGE_HAIRCUT` on, the stake is sized from the model
   probability shrunk toward the market's by the share of claimed edge that has shown up in
   the last eight seasons' graded bets (`backtest.edge_haircut`, `meta.haircut`); the EV and
   probabilities shown are never shrunk. On the NFL board that share is 0 as of Oct 29, 2026,

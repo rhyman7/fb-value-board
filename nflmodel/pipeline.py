@@ -322,6 +322,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
     out["meta"]["max_week_stake"] = C.MAX_WEEK_STAKE
     sheet.no_book_no_stake(out["slate"]["games"])         # a side no sportsbook quotes cannot be bet: no stake
     sheet.model_no_stake(out["slate"]["games"])        # no stake outside the price, opener and wind tiers; the model tier is still recorded
+    sheet.cap_games(out["slate"]["games"], C.MAX_GAME_STAKE)   # the game cap on the final stakes, bucket stakes included (H8b)
     out["meta"]["week_cap"] = sheet.cap_week(out["slate"]["games"], C.MAX_WEEK_STAKE)   # after the bucket stakes, before the ledger
     # the ledger: every flagged bet at the price it was first flagged, graded against the close
     try:

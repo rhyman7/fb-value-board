@@ -319,6 +319,46 @@ def test_cap_week_scales_a_week_together():
     assert SH.cap_week([_game_annotated()], 1.0)["8"]["scale"] == 1.0
 
 
+def _cap_bet(tier, book_stake=0.0, bucket=0.0, book="draftkings"):
+    return {"market": "Spread", "side": "home", "tier": tier, "stake": 0.0, "best": book, "bucket_book": book if bucket else None,
+            "bucket_stake": bucket, "books": [{"book": book, "stake": book_stake, "mine": True}]}
+
+
+def test_cap_games_counts_bucket_stakes_fix_h8b():
+    """Fix H8b (Dec 14, 2026): the 5% game cap counts bucket stakes and runs on the final stakes."""
+    price, opener = _cap_bet("price", book_stake=0.03), _cap_bet("opener", bucket=0.03, book="fanduel")
+    g = {"week": 8, "bets": [price, opener], "derivs": []}
+    assert SH.cap_games([g], 0.05) == 1
+    assert g["game_stake"] == pytest.approx(0.06) and g["stake_scale"] == pytest.approx(0.05 / 0.06, abs=1e-4)
+    assert price["books"][0]["stake"] == pytest.approx(0.025, abs=1e-4) and opener["bucket_stake"] == pytest.approx(0.025, abs=1e-4)
+    assert sum(SH.taken_stake(b) for b in g["bets"]) == pytest.approx(0.05, abs=2e-4)
+    # under the cap: unchanged
+    small = {"week": 8, "bets": [_cap_bet("price", book_stake=0.02), _cap_bet("opener", bucket=0.02)], "derivs": []}
+    assert SH.cap_games([small], 0.05) == 0 and small["stake_scale"] == 1.0 and small["bets"][1]["bucket_stake"] == 0.02
+
+
+def test_cap_games_ignores_stakes_set_to_zero_and_week_cap_still_applies():
+    """A stake model_no_stake removes no longer shrinks the game's real bets; the week cap applies after."""
+    model = _cap_bet(None, book_stake=0.03)                 # untiered: model_no_stake sets it to 0
+    price = _cap_bet("price", book_stake=0.03)
+    g = {"week": 8, "bets": [model, price], "derivs": []}
+    SH.model_no_stake([g])
+    assert SH.cap_games([g], 0.05) == 0 and price["books"][0]["stake"] == 0.03
+    g2 = {"week": 8, "bets": [_cap_bet("price", book_stake=0.03)], "derivs": []}
+    SH.cap_games([g, g2], 0.05)
+    out = SH.cap_week([g, g2], 0.05)
+    assert out["8"]["scale"] == pytest.approx(0.05 / 0.06, abs=1e-4)
+
+
+def test_pipelines_cap_games_after_the_stake_steps():
+    for f in ("nflmodel/pipeline.py", "cfbmodel/pipeline.py"):
+        s = (ROOT / f).read_text()
+        i = {k: s.index(k) for k in ("sheet.bucket_stakes(", "sheet.model_no_stake(", "sheet.cap_games(", "sheet.cap_week(", "ledger.record(")}
+        assert i["sheet.bucket_stakes("] < i["sheet.model_no_stake("] < i["sheet.cap_games("] < i["sheet.cap_week("] < i["ledger.record("], f
+    for f in ("nflmodel/slate.py", "cfbmodel/board.py"):
+        assert "capped = cap_game(" not in (ROOT / f).read_text(), f
+
+
 def test_ledger_marks_bets_withdrawn_before_kickoff(tmp_path):
     import datetime as dt
     path = tmp_path / "ledger.csv"
