@@ -94,6 +94,9 @@ body.report { --page: #fff; --surface: #fff; --raised: #eee; --ink: #111; --ink-
 .doc th, .doc td { padding: 7px 10px 7px 0; text-align: left; white-space: normal; vertical-align: top; border-bottom-color: #ddd; }
 .doc th { color: #333; font-size: 12px; border-bottom-color: #111; }
 .doc td.nw { white-space: nowrap; }
+.rtag { display: inline-block; margin-top: 3px; padding: 0 7px; border: 1px solid; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.doc .rtag { background: #fff; color: #111; border-color: #111; font-size: 11px; }
+.fnote { font-size: 12.5px; color: var(--ink-2); }
 .doc footer { border-top: 1px solid #ccc; padding-top: 12px; display: grid; gap: 4px; font-size: 12px; color: #333; }
 /* One site (Nov 26, 2026): the page is dark like the rest of the site; headings use Archivo, condensed.
    Print and the weekly report stay black on white. */
@@ -272,6 +275,7 @@ body:not(.report) h1 { font-size: clamp(36px, 8vw, 64px); line-height: 0.95; }
   .eg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .eg-tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #1a2340; border: 1px solid #28324f; white-space: nowrap; color: var(--ink); text-decoration: none; }
   .eg-tag.good { background: rgba(129,243,147,.14); color: #81f393; border-color: rgba(129,243,147,.35); }
+  .eg-tag.rule, .rtag { background: rgba(245,193,91,.13); color: #f5c15b; border-color: rgba(245,193,91,.4); }
   .eg-tag.bad { background: rgba(255,107,107,.14); color: #ff6b6b; border-color: rgba(255,107,107,.35); }
   .eg-ocards { display: grid; gap: 10px; width: 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
   .eg-oday { grid-column: 1 / -1; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 6px 0 -2px; }
@@ -336,6 +340,14 @@ const ETD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", wee
 const utc = (s) => new Date(String(s).replace(" UTC", "").replace(" ", "T").replace(/Z?$/, "Z"));
 const when = (s) => ET.format(utc(s)).replace(",", "").replace(" AM", " am").replace(" PM", " pm");
 const picksOf = (lg) => (R[lg] && R[lg].picks) || [];
+// picks published outside their track's rule (decision H-D5, Dec 13, 2026; data/recommended/rule_flags.csv)
+const FLAG_TIP = "Published on a game Pinnacle hadn't priced; the track's rule needs Pinnacle's line (fix H3). Kept in the rolling total, left out of the track's judged record.";
+const flagTag = (p) => p.flag ? `<br><span class="rtag" title="${esc(FLAG_TIP)}">Outside the rule (${esc(p.flag.rule)})</span>` : "";
+const flagNote = (t) => {
+  if (!t.flagged || !t.all_picks) return "";
+  const a = t.all_picks;
+  return `Judged record: ${t.flagged} ${t.flagged === 1 ? "pick" : "picks"} published on games Pinnacle hadn’t priced ${t.flagged === 1 ? "is" : "are"} left out, because the track’s rule needs Pinnacle’s line (fix H3, Dec 13, 2026). Every published pick: ${a.w}-${a.l}${a.p ? "-" + a.p : ""}, ${money(a.dollars)}${a.roi == null ? "" : ", return " + pm(a.roi, a.roi_se)}${a.clv == null ? "" : ", CLV " + pm(a.clv, a.clv_se) + " (" + a.clv_n + " of " + a.clv_of + ")"}. They stay in the $10 rolling total and in the weekly reports, tagged “Outside the rule (H3)”.`;
+};
 const tracksOf = (lg) => (R[lg] && R[lg].tracks) || [];
 const allPicks = () => LEAGUES.flatMap(([lg]) => picksOf(lg).map((p) => ({ ...p, league: lg })));
 const trackName = (lg, key) => (tracksOf(lg).find((t) => t.key === key) || {}).name || key;
@@ -408,7 +420,7 @@ function recordPage() {
   const card = (t) => `<section class="track"><div class="track-head"><h3>${esc(t.name)}</h3>${chip(t.status)}</div>
 <p class="rule">${esc(minus(t.rule))}</p>
 <div class="rec"><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b>${t.graded ? `<span class="usd${t.dollars > 0 ? " up" : ""}">${money(t.dollars)}</span><small>at $10 a pick</small>` : `<small>no graded picks yet</small>`}</div>
-${t.status === "held" ? `<p class="prog">No new picks. ${t.graded} graded.</p>` : `<div class="bar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, t.graded))}%"></i></div><p class="prog">${t.graded >= 100 ? "100 graded picks reached; needs a full season" : t.graded + " of 100 graded picks"}</p>`}</section>`;
+${t.flagged ? `<p class="prog">${t.flagged} outside the rule, left out of this record (footnote below).</p>` : ""}${t.status === "held" ? `<p class="prog">No new picks. ${t.graded} graded.</p>` : `<div class="bar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, t.graded))}%"></i></div><p class="prog">${t.graded >= 100 ? "100 graded picks reached; needs a full season" : t.graded + " of 100 graded picks"}</p>`}</section>`;
   let h = `<div class="wrap">
 <header class="top wgb-title">
 <div>
@@ -435,8 +447,8 @@ ${tracks.map(card).join("\n")}
 <details class="row"><summary><span><strong>Return, closing line value and backtest for each track</strong><small>The live record counts only picks published here before kickoff. Backtests are kept apart and never added in.</small></span></summary>
 <div class="in"><div class="scroll"><table class="m-cards m-tracks">
 <thead><tr><th class="l">Track</th><th class="l">Status</th><th>Live record</th><th>Win rate</th><th>$10 a pick</th><th>Return</th><th>Closing line value</th><th>Picks to 100</th><th class="l">Before going live (not part of the record)</th></tr></thead><tbody>
-${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong><br><span style="color:var(--ink-2);font-size:13px">${esc(t.rule)}</span></td><td class="l">${chip(t.status)}</td><td>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</td><td>${t.win_pct == null ? "" : pct(t.win_pct)}</td><td>${t.graded ? money(t.dollars) : ""}</td><td>${t.graded ? pm(t.roi, t.roi_se) : ""}</td><td>${clvCell(t)}</td><td>${t.status === "held" ? "Stopped: no new picks" : t.to_go ? t.to_go : "0, needs a full season"}</td><td class="w">${esc(minus(t.before))}</td></tr>`).join("\n")}
-</tbody></table></div></div></details>
+${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong>${t.flagged ? "<sup>*</sup>" : ""}<br><span style="color:var(--ink-2);font-size:13px">${esc(t.rule)}</span></td><td class="l">${chip(t.status)}</td><td>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</td><td>${t.win_pct == null ? "" : pct(t.win_pct)}</td><td>${t.graded ? money(t.dollars) : ""}</td><td>${t.graded ? pm(t.roi, t.roi_se) : ""}</td><td>${clvCell(t)}</td><td>${t.status === "held" ? "Stopped: no new picks" : t.to_go ? t.to_go : "0, needs a full season"}</td><td class="w">${esc(minus(t.before))}</td></tr>`).join("\n")}
+</tbody></table>${tracks.filter((t) => t.flagged).map((t) => `<p class="fnote"><sup>*</sup> ${esc(t.name)}: ${flagNote(t)}</p>`).join("")}</div></div></details>
 </section>
 <section aria-labelledby="week-h">
 <div><h2 class="wgb-h2" id="week-h">Open picks</h2><p class="h-sub">Published and not yet graded. Book and price are the best of DraftKings, FanDuel and Kalshi when the pick was published; check the price before betting. Kalshi is shown at its price after the exchange’s fee; teasers and props are DraftKings and FanDuel only. Times are Eastern.</p></div>
@@ -473,7 +485,7 @@ ${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, 
 <details class="row"><summary><span><strong>Every pick ever published (${ps.length})</strong><small>The full list, and the pick files to download.</small></span></summary>
 <div class="in"><div class="scroll"><table class="m-cards m-graded">
 <thead><tr><th class="l">Published</th><th class="l">Week</th><th class="l">Track</th><th class="l">Game</th><th class="l">Pick</th><th class="l">Book</th><th>Price</th><th class="l">Result</th><th>$10</th><th>Rolling total</th></tr></thead><tbody>
-${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l">${NAME[p.league]} ${p.week}</td><td class="l">${esc(trackName(p.league, p.track))}</td><td class="l">${game(p)}</td><td class="l">${esc(minus(p.pick))}</td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td>${price(p.odds)}</td><td class="l">${result(p)}</td><td>${p.dup ? "counted once" : money(p.dollars)}</td><td>${runBy[p.id] == null ? "" : money(runBy[p.id])}</td></tr>`).join("\n")}
+${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l">${NAME[p.league]} ${p.week}</td><td class="l">${esc(trackName(p.league, p.track))}</td><td class="l">${game(p)}</td><td class="l">${esc(minus(p.pick))}${flagTag(p)}</td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td>${price(p.odds)}</td><td class="l">${result(p)}</td><td>${p.dup ? "counted once" : money(p.dollars)}</td><td>${runBy[p.id] == null ? "" : money(runBy[p.id])}</td></tr>`).join("\n")}
 </tbody></table></div>${every.length > 15 ? `<p class="m-more"><button type="button" class="btn" onclick="this.parentElement.previousElementSibling.querySelector('table').classList.add('all'); this.parentElement.remove()">Show all ${every.length} picks</button></p>` : ""}
 <div class="btns"><a class="btn" href="../../data/recommended/nfl_picks.csv">NFL pick file (CSV)</a><a class="btn" href="../../data/recommended/cfb_picks.csv">College pick file (CSV)</a></div></div></details>
 </section>
@@ -543,11 +555,12 @@ ${tile("Season record, " + NAME[lg], D.all && D.all.graded ? D.all.w + "-" + D.a
 <p class="s">${esc(minus(t.rule))}</p>`;
     h += rows.length ? `<div class="scroll"><table>
 <thead><tr><th>Published (ET)</th><th>${col(t)}</th><th>Pick</th><th>Book</th><th>Price</th><th>Result</th><th>$10</th><th>At the close</th></tr></thead><tbody>
-${rows.map((p) => `<tr><td class="nw">${when(p.at)}</td><td>${game(p)}</td><td class="nw"><strong>${esc(minus(p.pick))}</strong></td><td>${BOOK[p.book] || esc(p.book)}</td><td class="nw">${price(p.odds)}</td><td>${result(p)}</td><td class="nw">${p.dup ? "counted once" : money(p.dollars)}</td><td>${close(p)}</td></tr>`).join("\n")}
+${rows.map((p) => `<tr><td class="nw">${when(p.at)}</td><td>${game(p)}</td><td class="nw"><strong>${esc(minus(p.pick))}</strong>${flagTag(p)}</td><td>${BOOK[p.book] || esc(p.book)}</td><td class="nw">${price(p.odds)}</td><td>${result(p)}</td><td class="nw">${p.dup ? "counted once" : money(p.dollars)}</td><td>${close(p)}</td></tr>`).join("\n")}
 </tbody></table></div>` : `<p class="s">Nothing met this track’s rule this week.</p>`;
     h += `</section>`;
   }
-  h += `<footer>
+  const flaggedHere = mine.some((p) => p.flag);
+  h += `<footer>${flaggedHere ? `<p>Outside the rule (H3): published on a game Pinnacle hadn’t priced. It counts in the $10 totals but not in the track’s judged record (fix H3, Dec 13, 2026).</p>` : ""}
 <p>Dollars are at the published price, $10 risked on each pick. “At the close” is the sharp book’s line at kickoff and how the same side did there at −110, for anyone betting late. For a teaser it is each leg’s closing spread and the chance the teased leg covers at the close; CLV is the teaser’s value at −120 at those chances. For a prop under it is the DraftKings and FanDuel fair price at the close (there is no sharp book for props); a prop whose line moved shows the new line and no CLV. A bet that lands on two tracks is counted once in the totals. Teasers are graded at −120; check the price in the app.</p>
 <p>Full record and rules: the Recommended page. For research and entertainment. Past results do not predict future results, and nothing here is betting advice.</p>
 </footer>
@@ -598,7 +611,7 @@ function egRing(n, col) {
   return `<div class="eg-ring" aria-label="${n} of 100 graded picks"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="${r}" fill="none" stroke="#28324f" stroke-width="6"/><circle cx="33" cy="33" r="${r}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}"/></svg><span>${n}<small>of 100</small></span></div>`;
 }
 function egSpark(t) {
-  const ps = picksOf(t.league).filter((p) => p.track === t.key && ["W", "L", "P"].includes(p.result))
+  const ps = picksOf(t.league).filter((p) => p.track === t.key && !p.flag && ["W", "L", "P"].includes(p.result))   // the judged record (H-D5)
     .sort((a, b) => a.kickoff < b.kickoff ? -1 : a.kickoff > b.kickoff ? 1 : a.at < b.at ? -1 : 1);
   const run = [0]; let s = 0; ps.forEach((p) => { s += p.dollars || 0; run.push(s); });
   if (run.length < 3) return `<svg class="eg-spark" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="200" y1="17" y2="17" stroke="#28324f" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/></svg>`;
@@ -642,7 +655,7 @@ function egRecord(ps, tracks, weeks) {
     return `<article class="eg-card eg-trk${held ? " held" : ""}"><div class="eg-trk-h"><div><b>${esc(t.name)}</b><small>${NAME[t.league]}</small></div>${chip(t.status)}</div>
 <div class="eg-trk-mid">${egRing(t.graded, held ? "#9ba3b8" : "#81f393")}<div><div class="eg-rec">${t.w}-${t.l}${t.p ? "-" + t.p : ""}${t.graded ? `<em class="${t.dollars >= 0 ? "eg-pos" : "eg-neg"}">${money(t.dollars)}</em>` : ""}</div>${egSpark(t)}</div></div>
 <p class="eg-rule">${esc(minus(t.rule))}</p>
-<div class="eg-tags">${t.status === "held" ? `<span class="eg-tag">No new picks</span>` : `<span class="eg-tag">${t.graded >= 100 ? "100 reached; needs a full season" : t.to_go + " to go"}</span>`}${t.open ? `<span class="eg-tag">${t.open} open</span>` : ""}${t.clv_n ? `<span class="eg-tag ${t.clv >= 0 ? "good" : "bad"}" title="Closing line value">CLV ${spct(t.clv)}</span>` : ""}</div></article>`;
+<div class="eg-tags">${t.status === "held" ? `<span class="eg-tag">No new picks</span>` : `<span class="eg-tag">${t.graded >= 100 ? "100 reached; needs a full season" : t.to_go + " to go"}</span>`}${t.open ? `<span class="eg-tag">${t.open} open</span>` : ""}${t.clv_n ? `<span class="eg-tag ${t.clv >= 0 ? "good" : "bad"}" title="Closing line value">CLV ${spct(t.clv)}</span>` : ""}${t.flagged ? `<span class="eg-tag rule" title="${esc(FLAG_TIP)}">${t.flagged} outside the rule</span>` : ""}</div>${t.flagged ? `<p class="eg-rule fnote">${flagNote(t)}</p>` : ""}</article>`;
   }).join("");
   old.before(cards);
   old.classList.add("eg-print-only");

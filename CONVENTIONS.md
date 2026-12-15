@@ -168,7 +168,7 @@ boards in detail; this file is the rules.
   `data/recommended/<league>_picks.csv`, grades finished games into `<league>_results.csv`
   (`ledger.grade_frame` for game lines; teasers at -120; props from the Props section's results)
   and rewrites `docs/recommended/<league>.js`. Both CSVs are **append-only, written by the Actions
-  only**: never edit or delete a row, never backfill, and never commit rows from a local build
+  only** (`rule_flags.csv` is append-only too, but added to by hand on Ryan's decision: H-D5 entry below): never edit or delete a row, never backfill, and never commit rows from a local build
   (they would be sandbox prices). Two sanctioned one-time fills of blank closing columns only:
   fix B2 (`close_novig`) and fix B3 (teaser CLV, `scripts/backfill_teaser_clv.py`, run once by the
   one-time Action on Dec 5, 2026, since removed; 4 teasers and 8 legs filled).
@@ -210,8 +210,23 @@ boards in detail; this file is the rules.
   `sheet.sharp_anchored(g)` is False (no `anchor` counts as consensus); the opener and teaser tracks
   don't read the anchor and are unchanged. Same track key: this makes the code meet the track's
   own written rule ("beats the sharp book's fair price"), dated on the page. Picks published before
-  it are unchanged in the files (append-only); what happens to them is decision H-D5
-  (`claude/fix-decisions.md`). `tests/test_recommended.py` pins it.
+  it are unchanged in the files (append-only); they are flagged under decision H-D5 (next entry).
+  `tests/test_recommended.py` pins it.
+- **Picks outside their track's rule are flagged, not removed (decision H-D5, Dec 13, 2026; fix
+  H-D5a, Dec 15, 2026; Ryan approved).** `data/recommended/rule_flags.csv` (`row_id`, `rule`,
+  `reason`, `certainty`, `flagged_on`) marks picks published outside their track's written rule.
+  First rows: the 8 NFL price picks published Dec 7-13 UTC on games Pinnacle hadn't priced, before
+  fix H3 (5 certain, 3 probable; a missing anchor counts as consensus, as in H3). The file is
+  **append-only and added to by hand, only on a decision of Ryan's** (it holds no prices or
+  results, only a recorded decision about ids already published, so the "never commit rows from a
+  local build" rule's sandbox-price risk doesn't apply; no Action writes it). Never touches
+  `<league>_picks.csv` or `<league>_results.csv`. `recommended.summary`: each track's own record
+  (the track table, the cards, the status rule and the season review read it) is the **judged
+  record** without flagged picks; the track also carries `flagged` and `all_picks` (the record with
+  them) for the footnote. The rolling $10 total, the weeks, the season tiles and every pick row keep
+  every published pick; a pick row carries `flag`. The page and the weekly report (so its PDF) tag
+  a flagged pick "Outside the rule (H3)", and the track table and card give both figures in a
+  footnote. `tests/test_recommended.py` pins it.
 - **Opener totals are sized from the totals record (Dec 3, 2026; Ryan's choice A).** `sheet._rate`
   read the totals record only under `openers["total"]`, the college report's name; the NFL report
   calls it `openers["totals"]`, so an NFL total flagged off the opener fell through to the spread

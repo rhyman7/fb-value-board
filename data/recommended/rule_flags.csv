@@ -1,0 +1,9 @@
+row_id,rule,reason,certainty,flagged_on
+nfl_price_agree|2026_14_TEN_DET|Total|under,H3,Published on a game Pinnacle had not priced (consensus anchor in the ledger row from the same build),certain,2026-12-15
+nfl_price_agree|2026_14_NYG_SEA|Total|over,H3,Published on a game Pinnacle had not priced (consensus anchor in the ledger row from the same build),certain,2026-12-15
+nfl_price_agree|2026_14_BUF_GB|Moneyline|away,H3,No ledger row before the pick; the build's other picks were consensus and the market log has no full Pinnacle quote until 02:47 UTC,probable,2026-12-15
+nfl_price_agree|2026_14_CHI_MIA|Spread|home,H3,Last ledger row before the pick (Dec 1) was consensus-anchored,probable,2026-12-15
+nfl_price_agree|2026_15_DEN_LV|Moneyline|away,H3,Week-15 game Pinnacle had not priced,certain,2026-12-15
+nfl_price_agree|2026_14_ATL_CLE|Spread|away,H3,Last ledger row before the pick (Dec 4) was consensus-anchored,probable,2026-12-15
+nfl_price_agree|2026_15_SEA_PHI|Moneyline|away,H3,Week-15 game Pinnacle had not priced,certain,2026-12-15
+nfl_price_agree|2026_15_CIN_CAR|Total|under,H3,Week-15 game Pinnacle had not priced,certain,2026-12-15
