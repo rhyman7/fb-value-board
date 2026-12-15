@@ -15,6 +15,9 @@ clipped to [0.005, 0.995] for log loss only) on 2025 (tuning) and on games after
 A version goes to the holdout only if better than A on both tuning measures (tie-break: lower 2025 Brier).
 Kept only if better on all 4, each holdout gain >= 1 SE. Mixed or under 1 SE: a trade-off for Ryan.
 The holdout is read only after the CFP final is graded and with at least 100 lines.
+Amended Dec 15, 2026 (Ryan's call B, after the tuning results): the holdout version is C, not B. B passed tuning
+but its map steps to 1.0 for raw chances 0.773-0.820 and is not monotone above it. Because C was picked after the
+results were seen, it can come back at most as a trade-off for Ryan, never a clean keep (HOLDOUT_VERSION).
 Reported, not judged: Murphy parts, the books' no-vig Brier, said vs happened, the maps, B's 0/1 share.
 
 Writes experiments/out/cfb_pass_td_refit_t1.json (scores only).
@@ -41,6 +44,7 @@ OUT = HERE / "out" / "cfb_pass_td_refit_t1.json"
 KEY = "pass_td|QB"
 HOLD_FROM = pd.Timestamp("2026-12-01", tz="UTC")
 MIN_HOLD = 100
+HOLDOUT_VERSION = "C"     # Ryan's call B, Dec 15, 2026 (see the docstring); the rule's own pick was B
 EPS = 0.005
 
 
@@ -198,7 +202,8 @@ def main():
     passed = [k for k in versions if t[k]["brier_diff"] < 0 and t[k]["logloss_diff"] < 0]
     passed.sort(key=lambda k: t[k]["brier_diff"])
     res["tuning_pass"] = passed
-    res["to_holdout"] = passed[0] if passed else None
+    res["rule_pick"] = passed[0] if passed else None
+    res["to_holdout"] = HOLDOUT_VERSION if HOLDOUT_VERSION in passed else None
     if holdout and res["to_holdout"]:
         h = holdout_lines(model, acct)
         if len(h) < MIN_HOLD:
@@ -207,7 +212,8 @@ def main():
             k = res["to_holdout"]
             res["holdout"] = score(h, {k: versions[k]})
             hh = res["holdout"][k]
-            res["kept"] = bool(hh["brier_diff"] <= -hh["brier_se"] and hh["logloss_diff"] <= -hh["logloss_se"])
+            res["passes_holdout"] = bool(hh["brier_diff"] <= -hh["brier_se"] and hh["logloss_diff"] <= -hh["logloss_se"])
+            res["kept"] = False      # chosen after the tuning results were seen: at most a trade-off for Ryan
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k != "accounting"}, indent=1)[:6000])
