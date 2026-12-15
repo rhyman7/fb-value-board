@@ -14,7 +14,7 @@ import pandas as pd
 from scipy.special import ndtr, ndtri
 
 from nflmodel import alts as ALT, derivs as DV, market as MK, odds as O, sheet as SH
-from nflmodel.slate import _opt, bet_books, cap_game, with_market
+from nflmodel.slate import _opt, bet_books, with_market
 
 from . import bets as B
 from . import config as C
@@ -377,7 +377,8 @@ def entries(up, dist, engine, builder, records_for, abbr, names, opened, quotes=
                  "fair": fair_american(r.model_prob), "stake": round(r.stake, 4),
                  **bet_books(shopped, g.game_id, r.market, r.side)} for r in gb.itertuples(index=False)]
         dv = derivs.get(g.game_id, [])
-        capped = cap_game(bets + dv, C.MAX_GAME_STAKE)
+        # the game cap runs later, on the final stakes (sheet.cap_games, fix H8b): written there
+        capped = {"game_stake": 0.0, "stake_scale": 1.0}
         ha, aa = abbr.get(g.home_team, g.home_team), abbr.get(g.away_team, g.away_team)
         when = pd.Timestamp(g.kickoff).tz_convert("America/New_York")
         qb = lambda side: {"name": engine.q_name.get(getattr(g, f"{side}_qb_id"), "Unknown") if isinstance(getattr(g, f"{side}_qb_id"), str) else "Unknown",

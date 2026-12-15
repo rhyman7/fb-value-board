@@ -630,7 +630,8 @@ a few tenths of a point. Not a model change: the measured factor is still comput
 `config.MAX_GAME_STAKE = 0.05` (both boards): when the stakes the page shows for one game,
 all sides together (the best book's stake where its EV beats the anchor's, else the anchor's),
 add up to more than 5% of bankroll, every stake in the game is scaled down by the same factor
-(`slate.cap_game`; the college board calls the same function). This is what the props already
+(`sheet.cap_games`, run after the bucket stakes and the stake filters since fix H8b, Dec 14, 2026,
+so bucket stakes count; both boards). This is what the props already
 do per game (`propmarket.flag`, 3%). Each game carries `game_stake` (the sum before the cap)
 and `stake_scale`. The per-bet cap (3%) still applies first. Tested in `tests/test_model.py`;
 on the week 8-9 slates no game reached it (the largest, Baltimore at Buffalo, added up to
