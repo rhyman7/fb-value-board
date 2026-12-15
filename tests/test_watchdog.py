@@ -1,4 +1,5 @@
 """The Watchdog's rules (scripts/watchdog.py): when a skipped Action is started, and when it isn't."""
+import json
 import importlib.util
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -287,3 +288,92 @@ def test_the_chain_wakes_40_minutes_after_each_polymarket_run():
     assert W.next_sleep(now, False) <= 53 * 60 + 60
     sat = datetime(2026, 12, 12, 15, 10, tzinfo=UTC)               # 14:52 + 40 = 15:32
     assert W.next_sleep(sat, False) <= 22 * 60 + 60
+
+
+# ---- fix A4 (Dec 15, 2026): Kickoff refresh and College props revives ----
+
+def test_kickoff_due_from_5_hours_to_40_minutes_before_either_league():
+    k = datetime(2026, 12, 20, 18, 0, tzinfo=UTC)
+    assert W.kickoff_due(k - timedelta(hours=2), [k]) == k
+    assert W.kickoff_due(k - timedelta(minutes=40), [k]) == k
+    assert W.kickoff_due(k - timedelta(hours=5), [k]) == k
+    assert W.kickoff_due(k - timedelta(minutes=20), [k]) is None          # too late for the 35-minute refresh
+    assert W.kickoff_due(k - timedelta(hours=6), [k]) is None             # too early: a run would end first
+    early = datetime(2026, 12, 20, 13, 0, tzinfo=UTC)
+    assert W.kickoff_due(k - timedelta(hours=2), [early, k]) == k        # a past kickoff doesn't count
+    june = datetime(2026, 6, 6, 18, 0, tzinfo=UTC)
+    assert W.kickoff_due(june - timedelta(hours=2), [june]) is None       # out of season
+
+
+def test_board_kickoffs_reads_both_boards(tmp_path):
+    nfl, cfb = tmp_path / "nfl.json", tmp_path / "cfb.json"
+    nfl.write_text(json.dumps({"slate": {"games": [{"kickoff": "2026-12-20T18:00Z"}, {"kickoff": "2026-12-20T18:00Z"}]}}))
+    cfb.write_text(json.dumps({"slate": {"games": [{"kickoff": "2026-12-19T17:00Z"}]}}))
+    assert W.board_kickoffs((nfl, cfb)) == [datetime(2026, 12, 19, 17, 0, tzinfo=UTC), datetime(2026, 12, 20, 18, 0, tzinfo=UTC)]
+    assert W.board_kickoffs((tmp_path / "missing.json", cfb)) == [datetime(2026, 12, 19, 17, 0, tzinfo=UTC)]
+
+
+def test_kickoff_refresh_starts_only_with_no_run_alive_or_just_started():
+    now = datetime(2026, 12, 20, 16, 0, tzinfo=UTC)
+    since = now - timedelta(minutes=W.KICK_RECENT)
+    assert W.decide([], since)[0] is True
+    alive = [{"id": 1, "status": "in_progress", "created_at": "2026-12-20T13:00:00Z"}]
+    assert W.decide(alive, since)[0] is False
+    just = [{"id": 2, "status": "completed", "conclusion": "success", "created_at": "2026-12-20T15:55:00Z"}]
+    assert W.decide(just, since)[0] is False
+    old = [{"id": 3, "status": "completed", "conclusion": "success", "created_at": "2026-12-20T10:00:00Z"}]
+    assert W.decide(old, since)[0] is True                                 # an earlier run that ended doesn't cover
+
+
+def test_next_sleep_wakes_75_and_45_minutes_before_each_kickoff():
+    k = datetime(2026, 12, 19, 17, 0, tzinfo=UTC)                         # a college Saturday kickoff
+    now = k - timedelta(hours=3)
+    assert W.next_sleep(now, False, windows=[k]) <= int(timedelta(minutes=105).total_seconds()) + 60
+    after75 = k - timedelta(minutes=74)
+    assert W.next_sleep(after75, False, windows=[k]) <= int(timedelta(minutes=29).total_seconds()) + 60
+
+
+def test_cfb_props_slot_daily_and_saturday_modes():
+    tue = lambda h, m: datetime(2026, 12, 15, h, m, tzinfo=UTC)
+    assert W.cfb_props_slot(tue(12, 40)) is None                           # under 40 minutes
+    assert W.cfb_props_slot(tue(13, 0)) == (tue(12, 13), "day")
+    assert W.cfb_props_slot(tue(15, 10)) == (tue(12, 13), "day")
+    assert W.cfb_props_slot(tue(15, 20)) is None                           # over 3 hours
+    sat = lambda h, m: datetime(2026, 12, 19, h, m, tzinfo=UTC)
+    assert W.cfb_props_slot(sat(17, 0)) == (sat(16, 13), "kick")
+    assert W.cfb_props_slot(sat(21, 0)) == (sat(20, 13), "kick")
+    assert W.cfb_props_slot(datetime(2026, 12, 20, 0, 0, tzinfo=UTC)) == (sat(23, 13), "kick")   # into Sunday UTC
+    assert W.cfb_props_slot(datetime(2026, 12, 15, 16, 0, tzinfo=UTC)) is None   # Tuesday: no 16:13 slot
+    assert W.cfb_props_slot(datetime(2026, 3, 3, 13, 0, tzinfo=UTC)) is None    # out of season
+
+
+def test_main_starts_cfb_props_and_kickoff_when_github_skipped_them(monkeypatch, tmp_path):
+    now = datetime(2026, 12, 19, 17, 0, tzinfo=UTC)                        # Saturday, 47 min after the 16:13 slot
+    k = now + timedelta(hours=2)
+    board = tmp_path / "b.json"
+    board.write_text(json.dumps({"slate": {"games": [{"kickoff": k.strftime("%Y-%m-%dT%H:%MZ")}]}}))
+    monkeypatch.setattr(W, "NFL_BOARD", board)
+    monkeypatch.setattr(W, "CFB_BOARD", board)
+    monkeypatch.setattr(W, "board_kickoffs", lambda paths=None: W.nfl_kickoffs(board))
+    monkeypatch.setattr(W, "COVERAGE", tmp_path / "none.json")
+    monkeypatch.setattr(W, "injury_items", lambda *a, **k: [])
+    monkeypatch.setattr(W, "results_boards", lambda: [])
+
+    class FakeDT(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now
+    monkeypatch.setattr(W, "datetime", FakeDT)
+    started = []
+
+    def api(path, method="GET", body=None):
+        if method == "POST":
+            started.append((path.split("/")[2], body))
+            return None
+        return {"workflow_runs": []}
+    monkeypatch.setattr(W, "_api", api)
+    monkeypatch.setattr(W.sys, "argv", ["watchdog.py"])
+    W.main()
+    names = {w: b for w, b in started}
+    assert names["cfb-props.yml"] == {"ref": "main", "inputs": {"mode": "kick"}}
+    assert names["kickoff.yml"] == {"ref": "main"}

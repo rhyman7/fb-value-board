@@ -947,6 +947,8 @@ under the adjusted. Highest tagged rung per player, game and stat, better book's
 
 ## The college Props section (Nov 7, 2026)
 
+**Runs (fix A4, Dec 15, 2026):** College props (`cfb-props.yml`) runs daily at 12:13 UTC (mode `day`) and on Saturdays at 16:13, 20:13 and 23:13 UTC (mode `kick`). GitHub skips many of these, so the Watchdog starts a skipped one from 40 minutes to 3 hours after its slot (`scripts/watchdog.py`, `cfb_props_slot`).
+
 The college board shows the same Props section as the NFL board (CONVENTIONS.md "Props"),
 built by `nflmodel/cfbpropboard.py` from the DraftKings and FanDuel lines the College props
 Action already pulls: no extra credits. Each line is priced once, the first time it appears,
