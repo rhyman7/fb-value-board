@@ -207,6 +207,11 @@ boards in detail; this file is the rules.
   holdout that made money) an NFL total opener gets no bucket stake: it stays on the sheet as an
   opener bet and in the ledger, at no stake, as the page's "tracking, not a bet type" says.
   College is unchanged. Past ledger rows are not touched. `tests/test_sheet.py` holds it.
+  **The page reads the same record (fix H8, Dec 14, 2026; review F-22):** the card's bucket note
+  (`bucketText`) read only `OP.total`, so an NFL opener total showed the spreads record labelled
+  "Totals 3+ off the opener". `openerRecord` in `site/template.html` reads `total` or `totals`, and a
+  total with neither shows only its live line, never the spreads record. Display only;
+  `tests/test_opener_totals_record.py`.
 - **Small fixes from the outside review (Dec 3, 2026; `tests/test_small_fixes.py`).** (1) `run_props.py`
   passed the Props index's season *summary* to `recommended.update_props`, so the step raised and
   was skipped on every run; it passes the season number. (2) Downloads are written to
