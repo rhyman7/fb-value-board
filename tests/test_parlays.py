@@ -205,3 +205,51 @@ def test_parlays_page_simulation_is_unbiased_fix_h9(tmp_path):
         ex = math.prod(r["ps"])
         assert abs(r["p"] - ex) <= 3 * math.sqrt(ex * (1 - ex) / 20000), r
     assert out["two"] == pytest.approx(out["two_exact"], abs=1e-9) and out["two"] == pytest.approx(0.27, abs=1e-6)
+
+
+_PUSH_JS = r"""
+const fs = require("fs");
+const h = fs.readFileSync(process.argv[2], "utf8"), m = h.match(/<script>([\s\S]*?)<\/script>/g);
+const c = m[m.length - 1].replace(/^<script>|<\/script>$/g, "");
+const b = c.slice(c.indexOf("function Phi("), c.indexOf("function readForm("));
+const J = new Function("CORR", "GAMES", "const UNIT = 10, BANKROLL_UNITS = 100, MAX_UNITS = 2, KELLY = 0.25; const EST_HOLD = {game: 0.05, prop: 0.10};" +
+  "const dec = a => a == null ? null : (a > 0 ? 1 + a / 100 : 1 + 100 / -a);" + b + ";return {evaluate};")({nfl: {props: {}, game: {}}}, {});
+const leg = (g, w, h) => ({lg: "nfl", g, m: "spread", L: -3, w, h, c: {k: "cover", tm: "A" + g}});
+const pr = d => ({d, a: 0, book: "dk"});
+const out = {};
+const one = J.evaluate([leg("1", .4551, .0696)], [pr(1.98)], 0, true);
+const oneB = J.evaluate([leg("1", .4551, .0696)], [pr(1.98)], 0.3, true);
+const two = J.evaluate([leg("1", .4551, .0696), leg("2", .4652, .0696)], [pr(1.98), pr(1.909)], 0, true);
+const none = J.evaluate([leg("1", .52, 0), leg("2", .5, 0)], [pr(1.909), pr(1.909)], 0.25, true);
+out.one = one; out.oneB = oneB; out.two = two; out.none = none;
+// the builder's typed price: value 0 exactly at Needs
+out.typedAtNeed = oneB.PwinV * (1 + (oneB.need - 1) * 1.3 - oneB.fairV);
+console.log(JSON.stringify(out));
+"""
+
+
+def test_fair_and_needs_count_a_push_as_the_stake_returned_fix_h10(tmp_path):
+    """Fix H10 (review F-06, Dec 14, 2026): Fair and Needs are break-even prices with a push counted
+    as the stake returned, not a win; the card's value (already push-aware) is unchanged."""
+    import json
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    import pytest
+    root = Path(__file__).resolve().parents[1]
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    js = tmp_path / "push.js"
+    js.write_text(_PUSH_JS)
+    o = json.loads(subprocess.run(["node", str(js), str(root / "site" / "parlays.html")], capture_output=True, text=True, check=True).stdout)
+    w, h = 0.4551, 0.0696
+    assert o["one"]["fair"] == pytest.approx((1 - h) / w) and o["one"]["need"] == pytest.approx((1 - h) / w)
+    assert o["one"]["ev"] == pytest.approx(w * 1.98 + h - 1)                           # the card's value
+    assert (o["one"]["D"] >= o["one"]["need"]) == (o["one"]["ev"] >= 0)                 # Needs agrees with the value
+    assert o["oneB"]["need"] == pytest.approx(1 + ((1 - h) / w - 1) / 1.3)
+    assert o["oneB"]["ev"] == pytest.approx(w * (1 + 0.98 * 1.3) + h - 1)
+    assert o["typedAtNeed"] == pytest.approx(0, abs=1e-12)
+    assert o["two"]["fair"] == pytest.approx((1 - h) / w * (1 - h) / 0.4652)          # different games: the product
+    assert o["none"]["fair"] == pytest.approx(1 / (0.52 * 0.5)) and o["none"]["Pwin"] == pytest.approx(0.26)
+    assert o["none"]["need"] == pytest.approx((1 / 0.26 - 1) / 1.25 + 1)               # no pushes: as before
