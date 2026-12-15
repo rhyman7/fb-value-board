@@ -266,3 +266,54 @@ def test_moved_line_anchor_reads_the_curve_at_the_posted_line_fix_h11():
     assert curve_at(s, 2.0) == pytest.approx(0.7)                      # on a grid point: that point
     assert curve_at(s, 6.4) == pytest.approx(0.0) and curve_at(s, 5.5) == pytest.approx(0.05)
     assert curve_at(s, 2.6) == pytest.approx(0.7 - 0.6 * 0.2)          # 31.5 yds at step 5 reads between 30 and 35
+
+
+def _h12_rows(tmp_path, rows):
+    import json
+    p = tmp_path / "2026_w15.json"
+    p.write_text(json.dumps({"props": rows}))
+    return p
+
+
+def _h12_row(**kw):
+    r = {"g": "2026_15_CLE_X", "id": "p1", "n": "Shedeur Sanders", "t": "CLE", "pos": "QB", "s": "rush_yds", "alt": False,
+         "L": 29.5, "po": 0.48, "pu": 0.52, "pp": 0.0, "bk": {}, "wn": "", "at": "2026-12-17T12:00:00Z",
+         "ko": "2099-12-20T18:00:00Z"}
+    r.update(kw)
+    return r
+
+
+def test_starter_conflict_rows_never_reach_the_legs_fix_h12(tmp_path):
+    """Fix H12 (review F-17, Dec 15, 2026): a prop row whose why_not names a starter conflict
+    (propmarket.starter_conflict) is left out of the Parlays legs, as the Props section hides it."""
+    import datetime as dt
+    now = dt.datetime(2026, 12, 15, tzinfo=dt.timezone.utc)
+    rows = [_h12_row(id="a", n="Posted QB", wn="edge,starter", bk={"draftkings": [-110, -110]}),
+            _h12_row(id="b", n="Board QB", wn="edge", bk={"draftkings": [-110, -110]}),
+            _h12_row(id="c", n="Starter Two", wn="starters", bk={"draftkings": [-110, -110]})]   # a different word: kept
+    legs = X.nfl_prop_legs(_h12_rows(tmp_path, rows), tmp_path / "none.json", {}, {}, now)
+    names = {l["pl"] for l in legs}
+    assert "Posted QB" not in names and {"Board QB", "Starter Two"} <= names
+
+
+def test_rung_at_a_main_line_adds_its_book_price_fix_h12(tmp_path):
+    """Fix H12: an alternate rung at the same line as a main line is not a second leg, but its
+    books' prices join the main line's over leg; a book in both keeps the better price."""
+    import datetime as dt
+    now = dt.datetime(2026, 12, 15, tzinfo=dt.timezone.utc)
+    rows = [_h12_row(bk={"fanduel": [-114, -114]}),                                     # main line at FanDuel only
+            _h12_row(alt=True, pu=None, bk={"draftkings": [102, None], "fanduel": [-120, None]})]   # rung at 29.5
+    legs = X.nfl_prop_legs(_h12_rows(tmp_path, rows), tmp_path / "none.json", {}, {}, now)
+    over = [l for l in legs if l["d"] == "over" and l["L"] == 29.5]
+    under = [l for l in legs if l["d"] == "under" and l["L"] == 29.5]
+    assert len(over) == 1 and over[0]["bk"] == {"fd": -114, "dk": 102}           # DK added; FD keeps its better main price
+    assert over[0]["t"] == [] and under[0]["bk"] == {"fd": -114}                    # still the main line's leg; the under unchanged
+    # the main line's chance is untouched by the merge
+    solo = X.nfl_prop_legs(_h12_rows(tmp_path, rows[:1]), tmp_path / "none.json", {}, {}, now)
+    assert [l["w"] for l in legs] == [l["w"] for l in solo]
+
+
+def test_merge_prices_keeps_the_better_price():
+    bk = {"dk": -120, "fd": 100}
+    X.merge_prices(bk, {"dk": -110, "fd": -105})
+    assert bk == {"dk": -110, "fd": 100}

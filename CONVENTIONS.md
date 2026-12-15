@@ -793,7 +793,7 @@ boards in detail; this file is the rules.
   on every one of his prop rows (`propmarket.starter_conflict`, a line in the build log). The Props section
   hides his props and says "Starter unclear: the books have passing lines for X (TEAM), and the board has Y
   starting" in its own strip above the table (`#props-alert`, `.props-alert`; moved out of the footnote on
-  Dec 10, 2026, Ryan approved the mockup; hidden when there is no conflict); his rows are left out of the Props record and calibration (`propboard.summary`). The prop log
+  Dec 10, 2026, Ryan approved the mockup; hidden when there is no conflict); his rows are left out of the Props record, calibration and line moves (`propboard.summary`) and of the Parlays legs (fix H12, Dec 15, 2026). The prop log
   still stores the numbers, so a test that reads it should drop rows whose `why_not` has `starter`. (2) **The
   board against itself:** the QB check (`qbcheck.own_conflicts`) lists teams where the game card's
   quarterback is not the one the player projections give the passes to; with (1) it goes into
@@ -2000,6 +2000,17 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   only below the first, 0.0 past the last). At the change (SF@LAC only): 13 of 61 legs moved, mean
   |change| 0.55 pts, largest +3.96 (Kaelon Black rushing overs); MOVE_MAX's even spread picks some
   different rungs. `tests/test_parlays.py` (h11).
+- **NFL Parlays legs: starter conflicts left out; a rung at a main line adds its prices (fix H12,
+  Dec 15, 2026; review F-17).** (1) `parlays.nfl_prop_legs` skips any prop row whose `wn` (why_not)
+  names `starter` (`propmarket.starter_conflict`), as the Props section hides it; none were live at the
+  change. (2) An over-only rung at the same line as a two-sided main line is still not a leg of its own
+  (the main line's chance stands), but its books' prices join that over leg (`parlays.merge_prices`: a
+  book missing is added, a book in both keeps the better price). Before, the rung was dropped whole. On
+  the week 14 file read as of Dec 12, 16:00 UTC: 99 of 5,740 legs gained a price (50 books added) and 70
+  a better best price (e.g. Shedeur Sanders over 29.5 rush yds, FanDuel −113 only, now with DraftKings
+  +104); no chance moved. (3) `propboard.summary`'s line-move stats (`moved_*`) leave out
+  starter-conflict rows, like the rest of the record. `tests/test_parlays.py` (h12),
+  `tests/test_starter_conflict.py`.
 - **Same-game pairs record** (`nflmodel/sgplog.py`, Dec 4, 2026, fix B5; records only). The Parlays
   record logs only different-game parlays, so the same-game links had no live record. Each time the
   leg files are written, `parlaylog.update` also logs, for this week's games still to kick off, one
