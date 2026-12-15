@@ -27,6 +27,12 @@ parlaylog.leg_result: W when both legs win, L when either loses, P when a leg pu
 docs/parlays/record_<league>.json ("sgp") sets, per kind, how often both legs won against the
 joint chance priced and against the plain product of the two legs: the link is earning its place
 when "both won" sits nearer the joint chance than the product. Nothing on the page reads it yet.
+
+Since fix H10 (Dec 14, 2026) `chance` and `product` (and the `_v` pair) are logged on the graded
+footing, P(both win | not a push), so a pair with a whole-number spread or total is compared like
+with like (`graded`); legs carry their push chance `h`. The pair is still chosen on the page's own
+chance (`joint`). Three rows logged before (NFL CIN_CLE gg, SF_NYG gl week 13; college ILL_UNC gg)
+counted a push as a win and stored no `h`; they are left as logged (append-only).
 """
 from __future__ import annotations
 
@@ -183,6 +189,19 @@ def joint(a: dict, b: dict, rho: float, corr: dict, w: str = "w") -> tuple[float
     return p, wa * wb, nest is not None
 
 
+def graded(a: dict, b: dict, rho: float, corr: dict, w: str = "w") -> tuple[float, float]:
+    """(joint chance, product) on the footing the pair is graded on: both legs win, given the pair
+    is not set aside as a push (fix H10, Dec 14, 2026; review F-06). grade() calls a pair W only
+    when both legs win and leaves out any pair with a push and no loss, so the chance compared with
+    "both won" is P(both win) / (1 - P(a push and no loss)). `joint` (what the page shows) is the
+    chance neither leg loses, which counted a push as a win. Without a push chance they are equal."""
+    p_nl, prod_nl, _ = joint(a, b, rho, corr, w)
+    if not ((a.get("h") or 0) or (b.get("h") or 0)):
+        return p_nl, prod_nl
+    p_w, prod_w, _ = joint({**a, "h": 0.0}, {**b, "h": 0.0}, rho, corr, w)
+    return p_w / (1 - (p_nl - p_w)), prod_w / (1 - (prod_nl - prod_w))
+
+
 # --------------------------------------------------------------------------
 # Logging
 # --------------------------------------------------------------------------
@@ -194,7 +213,7 @@ def _wv(l: dict) -> dict:
 def _slim(l: dict) -> dict:
     out = {"g": l["g"], "m": l["m"], "lab": l["lab"], "L": l.get("L"), "d": l.get("d"), "s": l.get("s"),
            "tm": (l.get("c") or {}).get("tm") or l.get("tm"), "p": (l.get("c") or {}).get("p"), "k": (l.get("c") or {}).get("k"),
-           "r": _role(l), "w": l["w"], "wv": l.get("wv", l["w"])}
+           "r": _role(l), "w": l["w"], "wv": l.get("wv", l["w"]), "h": l.get("h") or 0.0}
     for b in ("dk", "fd"):
         if (l.get("bk") or {}).get(b) is not None:
             out[b] = int(l["bk"][b])
@@ -223,11 +242,13 @@ def pairs(data: dict, league: str, now: dt.datetime) -> list[dict]:
                 continue
             move = math.log(p / prod)
             if (g, kind) not in best or move > best[(g, kind)]["move"]:
-                pv, prodv, _ = joint(a, b, rho, corr, "wv")
+                # logged on the footing the pair is graded on (H10): chosen on the page's chance above
+                pg, prodg = graded(a, b, rho, corr)
+                pv, prodv = graded(a, b, rho, corr, "wv")
                 legs2 = sorted([a, b], key=PL._leg_key)
                 best[(g, kind)] = {"move": move, "kind": kind, "game": g, "ko": ca["ko"], "week": ca["week"],
                                    "qb": int(_role(a) == "QB" or _role(b) == "QB"), "rho": round(rho, 4), "nested": int(nest),
-                                   "chance": round(p, 4), "product": round(prod, 4), "chance_v": round(pv, 4),
+                                   "chance": round(pg, 4), "product": round(prodg, 4), "chance_v": round(pv, 4),
                                    "product_v": round(prodv, 4), "legs": [_slim(x) for x in legs2]}
     return list(best.values())
 

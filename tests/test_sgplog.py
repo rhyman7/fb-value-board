@@ -56,14 +56,16 @@ const b = c.slice(c.indexOf("function Phi("), c.indexOf("function legPrice("));
 const cases = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
 const out = cases.map(k => {
   const J = new Function("CORR", "GAMES", b + ";return {jointGroup};")({[k.lg]: k.corr}, k.games);
-  return J.jointGroup(k.legs, true).p;
+  const nl = J.jointGroup(k.legs, true).p, w = J.jointGroup(k.legs.map(l => ({...l, h: 0})), true).p;
+  return w / (1 - (nl - w));          // the graded footing: both win, given no push set aside (H10)
 });
 console.log(JSON.stringify(out));
 """
 
 
 def test_joint_chance_matches_the_page():
-    """The pairs' joint chance is the page's own (site/parlays.html jointGroup, run in node)."""
+    """The pairs' joint chance is the page's own (site/parlays.html jointGroup, run in node), on the
+    graded footing: P(both win) / (1 - P(a push and no loss)), from the page's no-loss and all-win chances."""
     if not shutil.which("node"):
         pytest.skip("node is not installed")
     cases, want = [], []
@@ -91,3 +93,16 @@ def test_joint_chance_matches_the_page():
                                         capture_output=True, text=True, check=True).stdout)
     assert len(got) == len(want)
     assert max(abs(g - w) for g, w in zip(got, want)) < 1e-4
+
+
+def test_a_push_is_not_counted_as_a_win_fix_h10():
+    """Fix H10: a pair with a whole-number leg is logged as P(both win | not a push), not P(no loss)."""
+    a = {"m": "spread", "w": 0.4551, "h": 0.0696, "c": {"k": "cover", "tm": "DEL"}}
+    b = {"m": "total", "w": 0.5, "h": 0.0, "c": {"k": "over"}}
+    p, prod = S.graded(a, b, 0.0, {})
+    assert prod == pytest.approx(0.4551 * 0.5 / (1 - 0.0696 * 0.5))
+    assert p == pytest.approx(prod, abs=1e-9)                      # rho 0: the copula is the product
+    nl, nlprod, _ = S.joint(a, b, 0.0, {})
+    assert nlprod == pytest.approx(0.5247 * 0.5) and p < nl        # the old footing counted the push as a win
+    a0 = {**a, "h": 0.0}
+    assert S.graded(a0, b, 0.2, {}) == S.joint(a0, b, 0.2, {})[:2]  # no push: unchanged

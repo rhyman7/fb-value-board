@@ -1979,6 +1979,19 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   and 4-leg same-game slips rose about 2-3 points; 2-leg prices (no simulation) are unchanged.
   Across 200 seeds the simulation is unbiased; with seed 12345 a single slip can sit up to about
   2 simulation SEs (±0.5 pts at 12%) from the exact answer. `tests/test_parlays.py` (h9).
+- **Parlays page pushes: a push returns the stake, never counts as a win (fix H10, Dec 14, 2026;
+  review F-06).** "Chance" (`P`) is the chance no leg loses (a pushed leg drops out). The card's
+  value was already right (each leg's expected multiplier `(w·d + h)/(w + h)`), but Fair (`1/P`),
+  Needs, the leg table's Fair (`1/(w + h)`), the Needs colour and the Builder's typed-price value and
+  stake counted a push as a win. Now: a leg's fair price is `(1 − h)/w`; the parlay's Fair is
+  `1/P × Π (1 − h)(w + h)/w` (exactly the product of the legs' fair prices across games; the same-game
+  convention otherwise); Needs is `1 + (Fair − 1)/(1 + boost)`; a typed price's value is
+  `P(all win) × (boosted payout − Fair)`, 0 exactly at Needs, and its stake uses the payout that gives
+  that value. With no push chance every number is as before. Example at the change: DEL −3 at −102
+  (w 45.5%, push 7.0%) showed Needs −110 though its value is −2.9%; now Needs +104. Same-game pairs
+  record (`sgplog.graded`): `chance`/`product` are logged as P(both win | not a push), the footing
+  `grade` uses (pushed pairs are left out); legs carry `h`. Three earlier rows with a whole-number
+  leg stay as logged. `tests/test_parlays.py` (h10), `tests/test_sgplog.py`.
 - **Same-game pairs record** (`nflmodel/sgplog.py`, Dec 4, 2026, fix B5; records only). The Parlays
   record logs only different-game parlays, so the same-game links had no live record. Each time the
   leg files are written, `parlaylog.update` also logs, for this week's games still to kick off, one

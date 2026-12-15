@@ -254,7 +254,7 @@ th { font-size: 12px; text-transform: uppercase; color: var(--ink-2); letter-spa
       <ul>
         <li><b>Chance</b> is the chance every leg wins (a pushed leg drops out of the parlay, as the books settle it). Legs in different games are independent, so their chances multiply. Legs in the same game move together; their joint chance comes from correlations fitted on past games (a quarterback's yards with his receivers', a side with the total, a player's yards with his team covering), and the card says so.</li>
         <li><b>Value</b> is the expected return per dollar at the book's price: +8% means $10 returns $10.80 on average over many bets. Negative value is the book's edge. A boost pays extra on the profit and is often the only thing that makes a parlay worth betting.</li>
-        <li><b>Needs</b> is the price the parlay has to pay to break even. If the app quotes more than that, it is a good bet; less, it is not.</li>
+        <li><b>Needs</b> is the price the parlay has to pay to break even. If the app quotes more than that, it is a good bet; less, it is not. <b>Fair</b> is the same price with no boost. On a whole-number spread or total a push only returns the stake on that leg, so both count it that way, not as a win.</li>
         <li><b>Stake</b> is quarter Kelly on a 100-unit bankroll ($1,000 at $10 a unit), in half units, capped at 2 units and at the boost's maximum wager. Nothing is staked on a negative-value parlay.</li>
       </ul>
       <h2>Where the chances come from</h2>
@@ -509,27 +509,33 @@ function estPrice(l) {
 const vleg = l => l.wv != null ? { ...l, w: l.wv } : l;
 function evaluate(legs, prices, boost, exact) {
   const r = evaluateAt(legs, prices, boost, exact);
-  if (!r || !legs.some(l => l.wv != null)) return r && { ...r, Pv: r.P };
+  if (!r || !legs.some(l => l.wv != null)) return r && { ...r, Pv: r.P, PwinV: r.Pwin, fairV: r.fair };
   const v = evaluateAt(legs.map(vleg), prices, boost, exact);
   if (!v) return null;
   // shown: the chance (P, fair price); scored: value, break-even and stake on the books' chance
-  return { ...r, Pv: v.P, ev: v.ev, need: v.need, Deff: v.Deff, D: v.D };
+  return { ...r, Pv: v.P, ev: v.ev, need: v.need, Deff: v.Deff, D: v.D, PwinV: v.Pwin, fairV: v.fair };
 }
 function evaluateAt(legs, prices, boost, exact) {
   const byGame = {};
   legs.forEach((l, i) => (byGame[l.lg + l.g] = byGame[l.lg + l.g] || []).push(i));
-  let P = 1, known = true, sameGame = false, D = 1, Deff = 1, est = false, Dprod = 1;
+  // P: the chance no leg loses (a pushed leg drops out); Pwin: the chance every leg wins outright;
+  // C: each whole-number leg's push correction, (1 - h)(w + h) / w (fix H10, review F-06)
+  let P = 1, Pwin = 1, C = 1, known = true, sameGame = false, D = 1, Deff = 1, est = false, Dprod = 1;
   for (const k in byGame) {
     const idx = byGame[k];
     const j = jointGroup(idx.map(i => legs[i]), exact);
     if (!j.ok) return null;
     if (!j.known) known = false;
     P *= j.p;
+    const pushes = idx.some(i => legs[i].h);
+    const jw = pushes ? jointGroup(idx.map(i => ({ ...legs[i], h: 0 })), exact) : j;
+    Pwin *= jw.ok ? jw.p : j.p;
     // what the legs pay: each leg's price, pushes counted through its expected multiplier
     let d = 1, deff = 1, ratio = 1;
     for (const i of idx) {
       const l = legs[i], pr = prices[i], w = l.w, h = l.h || 0;
       d *= pr.d; deff *= (w * pr.d + h) / (w + h); ratio *= (w * pr.d + h); if (pr.est) est = true;
+      if (h && w > 0) C *= (1 - h) * (w + h) / w;
     }
     Dprod *= d;
     if (idx.length > 1) {
@@ -543,8 +549,13 @@ function evaluateAt(legs, prices, boost, exact) {
   }
   const payout = 1 + (Deff - 1) * (1 + boost);
   const ev = P * payout - 1;
-  const need = (1 / P - 1) / (1 + boost) + 1;                   // decimal price that breaks even
-  return { P, D, Deff, Dprod, ev, need, known, sameGame, est, fair: 1 / P };
+  // the break-even prices count a push as the stake returned, not a win (fix H10, Dec 14, 2026;
+  // review F-06): each leg's fair price is (1 - h) / w, and the parlay's is 1 / P times every
+  // leg's push correction (exactly the product of the legs' fair prices for different games).
+  // Without pushes these are 1 / P and the old break-even.
+  const fair = C / P;
+  const need = (fair - 1) / (1 + boost) + 1;                    // decimal price that breaks even
+  return { P, Pwin, D, Deff, Dprod, ev, need, known, sameGame, est, fair };
 }
 function stakeUnits(r, boost, maxBet) {
   if (r.ev <= 0) return 0;
@@ -801,7 +812,7 @@ function drawSearch() {
     && words.every(w => (l.lab + " " + gameLabel(l)).toLowerCase().includes(w))).slice(0, 150);
   $("#search-results").innerHTML = `<table><thead><tr><th>Leg</th><th>Chance</th><th>DK</th><th>FD</th><th>Fair</th><th></th></tr></thead><tbody>${hits.map(l =>
     `<tr><td>${esc(l.lab)} ${legTags(l)}<div class="muted">${esc(gameLabel(l))}</div></td><td class="num">${pct(l.w)}</td>
-     <td class="num">${fmtA((l.bk || {}).dk)}</td><td class="num">${fmtA((l.bk || {}).fd)}</td><td class="num">${fmtA(amer(1 / (l.w + (l.h || 0))))}</td>
+     <td class="num">${fmtA((l.bk || {}).dk)}</td><td class="num">${fmtA((l.bk || {}).fd)}</td><td class="num">${fmtA(amer((1 - (l.h || 0)) / l.w))}</td>
      <td><button class="btn small" data-add="${l.lg}:${l.i}">Add</button></td></tr>`).join("")}</tbody></table>` +
     (hits.length === 150 ? `<p class="muted">First 150 shown; add words to narrow it.</p>` : "");
 }
@@ -815,9 +826,12 @@ function drawSlip() {
   if (!r) { $("#slip-out").innerHTML = `<p class="bad">The books do not allow this combination (two sides or two totals of one game, or one player's stat twice).</p>`; return; }
   const quoted = parseOdds($("#s-price").value);
   let D = quoted != null ? dec(quoted) : r.D;
-  // with a quoted price, the expected payout uses it (pushes ignored)
-  const ev = quoted != null ? r.Pv * (1 + (D - 1) * (1 + boost)) - 1 : r.ev;
-  const rr = { ...r, ev, Deff: quoted != null ? D : r.Deff };
+  // with a quoted price: every leg wins (PwinV) at the boosted price, and a pushed leg returns
+  // what the legs' fair prices say it does, so the value is 0 exactly at Needs (fix H10).
+  // Without pushes this is Pv x boosted payout - 1, as before.
+  const ev = quoted != null ? r.PwinV * (1 + (D - 1) * (1 + boost) - r.fairV) : r.ev;
+  // the stake: the same two-outcome sizing as the cards, at the payout that gives this value
+  const rr = { ...r, ev, Deff: quoted != null ? 1 + ((ev + 1) / r.Pv - 1) / (1 + boost) : r.Deff };
   const u = stakeUnits(rr, boost, 0);
   $("#slip-out").innerHTML = `<div class="stats" style="margin-top:12px">
      <span>Chance all win <b>${pct(r.P)}</b></span><span>Fair price <b>${fmtA(amer(r.fair))}</b></span>
