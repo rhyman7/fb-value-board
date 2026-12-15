@@ -7,6 +7,8 @@ name: QB starter check (nfelo)
 # against itself, or against the books' passing lines) goes to the phone through ntfy; it changes no override. Free: nfelo's public GitHub file; no Odds API.
 # GitHub schedules run in UTC (16:00 and 17:00 cover daylight and standard time) and often start
 # many hours late; the gate step runs the check on any scheduled run when the last check is 18 hours old or more.
+# The Watchdog (scripts/watchdog.py, Dec 15, 2026) starts it by hand from 40 minutes to 3 hours after 17:00 UTC,
+# Monday to Saturday, if no run has; keep its QB_SLOT in step with the 17:00 cron.
 
 on:
   schedule:

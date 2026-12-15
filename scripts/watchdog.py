@@ -20,6 +20,9 @@ GitHub often drops scheduled runs. Three of this repo's Actions matter too much 
   College props (cfb-props.yml)             the daily 12:13 UTC run and the Saturday 16:13, 20:13 and
                                             23:13 UTC runs (fix A4: none on Dec 7 or Dec 9, 1-2 of 4 on
                                             Saturdays).
+  QB starter check (qb-check.yml)           nfelo's starting quarterbacks against the board's, noon ET
+                                            Monday to Saturday (Dec 15, 2026: GitHub started it about
+                                            once a day but mostly 1-8 AM ET, and not at all Dec 6 or 14).
   Polymarket US log (polymarket-us-log.yml)  record-only Polymarket US prices and Kalshi/Polymarket
                                             order-book depth for the Dec 28, 2026 comparison (Dec 10,
                                             2026: GitHub started 1 of ~4 runs a day Dec 2-4 and 3 of
@@ -68,6 +71,11 @@ Rules (market and availability: the same ones the tasks followed):
                  College props run created since 20 minutes before the slot is queued, running or
                  succeeded, start one with that mode. Two failures and it is left alone. It costs
                  only what the skipped run would have (up to 8 credits a game per snapshot).
+  QB check       (Dec 15, 2026.) From 40 minutes to 3 hours after 17:00 UTC (noon EST; 1 pm in EDT),
+                 Monday to Saturday, September to February: if no QB starter check run created since
+                 16:40 UTC is queued, running or succeeded, start one (workflow_dispatch skips its
+                 18-hour gate, and the gate then stops the day's late scheduled run from repeating
+                 it). Free: nfelo's public file, no Odds API. Two failures and it is left alone.
   Prop coverage  Reads docs/props/coverage.json (scripts/props_coverage.py) and raises each problem
                  once, at the first check after it appears (since the previous Watchdog run): an
                  NFL game that kicked off with no closing snapshot (only while the closing clock
@@ -133,6 +141,9 @@ KICK_RECENT = 10                                # a Kickoff refresh run started 
 CFB_PROPS_MONTHS = {8, 9, 10, 11, 12, 1}        # cfb-props.yml's season
 CFB_PROPS_DAILY = (12, 13)                      # UTC, mode "day"
 CFB_PROPS_SAT = ((16, 13), (20, 13), (23, 13))  # UTC Saturdays, mode "kick"
+QB_SLOT = (17, 0)                               # UTC, qb-check.yml's later cron (noon EST)
+QB_MONTHS = {9, 10, 11, 12, 1, 2}
+QB_DAYS = {0, 1, 2, 3, 4, 5}                    # Monday to Saturday
 PROPS_AFTER = 10                                # with the clock on, wake this many minutes after each kickoff (coverage alert)
 COVERAGE = Path(__file__).resolve().parent.parent / "docs" / "props" / "coverage.json"
 NFL_BOARD = Path(__file__).resolve().parent.parent / "docs" / "data.json"
@@ -261,6 +272,14 @@ def props_daily_slot(now: datetime) -> datetime | None:
     if now.month not in PROPS_MONTHS:
         return None
     slot = datetime(now.year, now.month, now.day, *PROPS_DAILY, tzinfo=UTC)
+    return slot if timedelta(minutes=40) <= now - slot < timedelta(hours=3) else None
+
+
+def qb_slot(now: datetime) -> datetime | None:
+    """The QB starter check this check is for: today's 17:00 UTC if it was 40 minutes to 3 hours ago, Monday to Saturday."""
+    if now.month not in QB_MONTHS or now.weekday() not in QB_DAYS:
+        return None
+    slot = datetime(now.year, now.month, now.day, *QB_SLOT, tzinfo=UTC)
     return slot if timedelta(minutes=40) <= now - slot < timedelta(hours=3) else None
 
 
@@ -479,6 +498,11 @@ def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: 
             t += timedelta(minutes=40)
             if t > now and t.month in CFB_PROPS_MONTHS:
                 cands.append(t)
+    for back in (0, 1):                           # the next QB check: 17:00 UTC + 40 minutes, Monday to Saturday
+        day = (now + timedelta(days=back)).date()
+        t = datetime(day.year, day.month, day.day, *QB_SLOT, tzinfo=UTC) + timedelta(minutes=40)
+        if t > now and t.month in QB_MONTHS and t.weekday() in QB_DAYS:
+            cands.append(t)
     for back in (0, 1):                           # the next daily props check: 12:47 UTC + 40 minutes
         day = (now + timedelta(days=back)).date()
         t = datetime(day.year, day.month, day.day, *PROPS_DAILY, tzinfo=UTC) + timedelta(minutes=40)
@@ -600,6 +624,11 @@ def main() -> int:
     else:
         nxt = f"next kickoff {windows[0]:%a %H:%M} UTC" if windows else "no kickoff on either board"
         print(f"Kickoff refresh: not due ({nxt}; kept alive from 5 hours to 40 minutes before each kickoff).")
+    qs = qb_slot(now)
+    if qs:
+        acted |= safe_check(failed, f"QB starter check, {qs:%a %H:%M} UTC run", "qb-check.yml", qs - timedelta(minutes=20), dry)
+    else:
+        print("QB starter check: not due (checked from 40 minutes to 3 hours after 17:00 UTC, Monday to Saturday).")
     pm = pm_slot(now)
     if pm:
         acted |= safe_check(failed, f"Polymarket US log, {pm:%a %H:%M} UTC run", "polymarket-us-log.yml", pm - timedelta(minutes=20), dry)
