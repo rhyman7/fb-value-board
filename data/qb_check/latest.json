@@ -1,32 +1,31 @@
 {
- "checked_utc": "2026-12-13T06:19:37Z",
- "games": 18,
- "compared": 28,
- "not_in_nfelo": 4,
+ "checked_utc": "2026-12-15T12:33:14Z",
+ "games": 16,
+ "compared": 31,
+ "not_in_nfelo": 1,
  "disagree": [
   {
-   "game_id": "2026_14_CHI_MIA",
+   "game_id": "2026_15_MIA_GB",
    "team": "MIA",
    "board": "Kyle McCord",
    "nfelo": "Malik Willis",
-   "kickoff": "2026-12-13T18:00Z"
-  }
- ],
- "changed": false,
- "key": [
-  "2026_14_CHI_MIA|MIA|Kyle McCord|Malik Willis"
- ],
- "own": [
+   "kickoff": "2026-12-20T18:00Z"
+  },
   {
-   "game_id": "2026_15_ATL_WAS",
-   "team": "WAS",
-   "card": "Jayden Daniels",
-   "passes_to": "Marcus Mariota"
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "ARI",
+   "board": "Kedon Slovis",
+   "nfelo": "Carson Beck",
+   "kickoff": "2026-12-20T21:05Z"
   }
  ],
- "books": [],
- "conflict_key": [
-  "own|2026_15_ATL_WAS|WAS|Jayden Daniels|Marcus Mariota"
+ "changed": true,
+ "key": [
+  "2026_15_MIA_GB|MIA|Kyle McCord|Malik Willis",
+  "2026_15_NYJ_ARI|ARI|Kedon Slovis|Carson Beck"
  ],
+ "own": [],
+ "books": [],
+ "conflict_key": [],
  "conflict_new": []
 }

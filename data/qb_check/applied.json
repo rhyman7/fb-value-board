@@ -1,14 +1,22 @@
 {
- "checked_utc": "2026-12-13T06:19:37Z",
- "applied": [],
- "skipped": [
+ "checked_utc": "2026-12-15T12:33:14Z",
+ "applied": [
   {
-   "game_id": "2026_14_CHI_MIA",
+   "game_id": "2026_15_MIA_GB",
    "team": "MIA",
    "board": "Kyle McCord",
    "nfelo": "Malik Willis",
-   "kickoff": "2026-12-13T18:00Z",
-   "why": "nfelo's quarterback has an out row for this game; kept"
+   "kickoff": "2026-12-20T18:00Z",
+   "player_id": "00-0038128"
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "ARI",
+   "board": "Kedon Slovis",
+   "nfelo": "Carson Beck",
+   "kickoff": "2026-12-20T21:05Z",
+   "player_id": "00-0041561"
   }
- ]
+ ],
+ "skipped": []
 }
