@@ -10,3 +10,9 @@ data/cfb/backtest_bets.csv
 .pff-data/
 shadow-log/
 shadow-net/
+# Raw Kalshi API data lives in the private repo rhyman7/kalshi-data (D13, Dec 15, 2026); never commit it here.
+data/exchange_depth/kalshi/
+experiments/out/kalshi_maker_fill/**/*.gz
+experiments/out/kalshi_maker_fill/forward_*/
+experiments/out/kalshi_trades_probe/*.gz
+experiments/out/exchange_depth_probe/raw.json.gz

@@ -1,4 +1,5 @@
-"""Forward test of two Kalshi resting-order habits on games after Nov 30, 2026 (Ryan, Dec 2, 2026).
+"""Dec 15, 2026 (D13): run by rhyman7/kalshi-data's maker-fill.yml (score = yes); the raw batches live there.
+Forward test of two Kalshi resting-order habits on games after Nov 30, 2026 (Ryan, Dec 2, 2026).
 
 The rule was written before any December data was looked at, in the Project doc
 `claude/plan-kalshi-resting-order-forward-test-2026-12-02.md`, and is repeated here. A measurement of betting
