@@ -238,7 +238,11 @@ def main() -> int:
         boards = fl["boards"]
         fresh = fl.get("fresh", [])
         shadow = fl.get("reach") == "shadow"
-        own = bool(fresh) or shadow                     # this row needs its own baseline
+        # this row needs its own baseline: caches rebuilt, the shadow hash, or more than one board.
+        # Two boards' baselines can't be merged: each one-board baseline holds the other board's
+        # files as committed, not rebuilt, so the merge compared committed files with rebuilt ones
+        # (fix H14, review F-25; only role-change-spread has two boards today)
+        own = bool(fresh) or shadow or len(boards) > 1
 
         def clear():
             for p in fresh:

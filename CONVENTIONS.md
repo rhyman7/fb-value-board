@@ -1359,6 +1359,9 @@ boards in detail; this file is the rules.
   `scripts/shadow_columns.extract` logs (the model's chance and mean at every Props line) and the row
   REACHES if that changes. Such a row gets its own baseline. Use it only when the setting really can't
   reach `docs/` offline; first row: `nfl-posted-offset`.
+  A row whose flip names both boards also gets its own baseline (both boards built together):
+  merging two one-board baselines compared the other board's committed files with rebuilt ones (fix
+  H14, Dec 14, 2026; review F-25).
   `flip.quiet` is for a setting that can do nothing in some weeks (the NFL Questionable shade and the
   college Questionable/GTD chance act only on players listed that week): no change is then QUIET,
   listed but neither passed nor a failure.
@@ -1391,7 +1394,9 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   Rows with `flip.skip` get no column; `needs: ["pff"]` rows are skipped without the PFF data. Numbers
   logged, only for games not yet kicked off (a game's last row is its pre-kickoff number): game raw
   model margin and total, blend weight, board margin and total, win chances, the market line (live
-  only) and kickoff; every projected player stat and the anytime-TD chance; the model's chance over
+  only) and kickoff; every projected player stat and the anytime-TD chance; for RB/WR/TE listed
+  Questionable, the shade's `play_chance` and each shaded stat as `ev_<stat>` (fix H14, Dec 14, 2026:
+  until then the row `nfl-questionable-shade` had no usable column); the model's chance over
   (`p_over`) and mean (`mu`) at each line in this week's Props section, repriced from the rebuilt
   board (the model at today's projection, not the frozen chance logged when the line appeared); the
   Parlays legs' `pm` and `w`; the Parlays same-game links (`corr`, every run, no kickoff).
