@@ -2231,6 +2231,7 @@ const whyNode = (g, b) => {
 };
 /* the record of bets of this kind, from the backtest and the live ledger */
 const LEDGER = DATA.ledger || null;
+const openerRecord = (OP, market) => market === "Total" ? (OP.total || OP.totals || null) : OP;
 function bucketText(b) {
   const live = LEDGER && LEDGER.by_tier && LEDGER.by_tier[tierOf(b)];
   const liveTxt = live && live.graded ? ` Live since ${LEDGER.since}: ${live.w}-${live.l}${live.p ? "-" + live.p : ""}, ${spct(live.roi)} per unit, CLV ${spct(live.clv)} on ${live.clv_n}.` : "";
@@ -2238,7 +2239,10 @@ function bucketText(b) {
   if (t === "price") return (b.deriv ? "+EV against the sharp book's own derivative quote, carried to this line by the curve; derivative lines have no graded history on this board yet." : "+EV against the sharp line by construction; the only bucket that needs no model.") + liveTxt;
   if (t === "opener") {
     const OP = DATA.openers; if (!OP) return liveTxt.trim();
-    const src = b.market === "Total" && OP.total ? OP.total : OP, r = src.rows.find(x => x.threshold === (b.market === "Total" ? 3 : 2)) || src.rows[src.rows.length - 1];
+    /* the totals record is "total" on the college report and "totals" on the NFL one (fix H8, review F-22;
+       sheet._rate reads both since Dec 3). A total never shows the spreads record. */
+    const src = openerRecord(OP, b.market); if (!src || !(src.rows || []).length) return liveTxt.trim();
+    const r = src.rows.find(x => x.threshold === (b.market === "Total" ? 3 : 2)) || src.rows[src.rows.length - 1];
     const h = r.holdout;
     return `${b.market === "Total" ? "Totals" : "Spreads"} ${r.threshold}+ off the opener` + (h ? `, since ${BT ? BT.holdout_from : 2019}: ${pct(h.win_pct)}, ${spct(h.roi)} on ${comma(h.n)}; ` : ": ") + `all seasons ${pct(r.win_pct)}, ${spct(r.roi)} on ${comma(r.n)}.` + liveTxt;
   }
