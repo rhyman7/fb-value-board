@@ -39,3 +39,67 @@ def test_snapshot_logs_once_and_grades(tmp_path, monkeypatch):
     assert p2["result"] == "W" and abs(p2["units"] - ((1 + 100 / 105) * (1 + 100 / 130) - 1)) < 1e-3
     s = PL.summary("nfl", root=tmp_path)
     assert s["kinds"]["p2"]["w"] == 1 and s["pending"] == 0
+
+
+class _Settle:
+    """A stand-in for proplog.Settle: p3 took snaps and recorded nothing, p4 was inactive,
+    p5 is active with snap counts still to come, p6's game isn't in the box scores yet."""
+    def status(self, game_id, player_id, season, week, teams, commence=None, now=None):
+        return {"p3": "zero", "p4": "void", "p5": "wait", "p6": "pending"}[player_id]
+
+    def value(self, game_id, player_id, stat):
+        return 0.0
+
+
+def test_prop_leg_for_a_player_who_played_with_no_stat_is_a_zero():
+    """Fix H7 (Dec 14, 2026): a prop leg whose player is missing from the box score is void only if
+    he didn't play (the prop log's no-snap rule); otherwise he recorded 0."""
+    r = lambda **l: PL.leg_result(l, ARCH, _Settle())
+    assert r(g="G1", m="prop", p="p3", s="receptions", L=1.5, d="under") == "W"
+    assert r(g="G1", m="prop", p="p3", s="rec_yds", L=9.5, d="over") == "L"
+    assert r(g="G1", m="prop", p="p4", s="receptions", L=1.5, d="under") == "P"     # inactive: void
+    assert r(g="G1", m="prop", p="p5", s="receptions", L=1.5, d="under") is None    # wait for the snap counts
+    assert r(g="G1", m="prop", p="p6", s="receptions", L=1.5, d="under") is None    # box scores not in yet
+    assert r(g="G1", m="prop", p="p1", s="rec_yds", L=59.5, d="over") == "W"        # in the box score: as before
+    # college (no settle): missing from the box score is void, as before
+    assert PL.leg_result({"g": "G1", "m": "prop", "p": "p3", "s": "receptions", "L": 1.5, "d": "under"}, ARCH) == "P"
+    assert PL.settler("cfb", [2026]) is None
+
+
+def test_settle_uses_the_prop_logs_rule(monkeypatch):
+    from nflmodel import proplog as PLOG
+    pg = pd.DataFrame({"game_id": ["2026_14_DAL_PHI"], "player_id": ["00-9"], "receptions": [3.0], "rush_yds": [10.0], "kneel_yds": [-2.0]})
+    av = pd.DataFrame({"season": [2026] * 3, "week": [14] * 3, "team": ["PHI"] * 3, "player_id": ["00-9", "00-1", "00-2"], "active": [1] * 3})
+    monkeypatch.setattr(PLOG, "outcomes", lambda seasons: (pg, av))
+    monkeypatch.setattr(PLOG, "snap_info", lambda seasons: ({("2026_14_DAL_PHI", "00-1")}, {"2026_14_DAL_PHI"}, {"00-1", "00-2"}))
+    st = PLOG.Settle([2026])
+    s = lambda pid, game="2026_14_DAL_PHI": st.status(game, pid, 2026, 14, ["PHI", "DAL"])
+    assert s("00-9") == "box" and st.value("2026_14_DAL_PHI", "00-9", "rush_yds") == 8.0    # kneel-downs counted
+    assert s("00-1") == "zero" and st.value("2026_14_DAL_PHI", "00-1", "receptions") == 0.0
+    assert s("00-2") == "void"                      # active, no snap
+    assert s("00-3") == "void"                      # not active
+    assert s("00-9", game="2026_14_NYG_WAS") == "pending"
+
+
+def test_regrade_script_rewrites_only_rows_that_change(tmp_path, monkeypatch):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import regrade_parlay_voids as RG
+    leg = lambda p: {"g": "G1", "m": "prop", "lab": p, "L": 1.5, "d": "under", "s": "receptions", "p": p, "price": -110}
+    log = pd.DataFrame([{"logged_at": "x", "league": "nfl", "season": 2026, "week": 14, "kind": "leg", "key": k, "book": "dk",
+                         "price": -110, "chance": .5, "chance_v": .5, "value": 0, "ko": "x", "legs": json.dumps([leg(p)])}
+                        for k, p in (("a", "p3"), ("b", "p4"))])
+    log.to_csv(tmp_path / "nfl_log.csv", index=False)
+    res = pd.DataFrame([{"key": k, "league": "nfl", "kind": "leg", "graded_at": "2026-12-08 01:00", "result": "P", "units": 0.0,
+                         "legs_won": 0, "legs_lost": 0, "legs_void": 1} for k in ("a", "b")])
+    res.to_csv(tmp_path / "nfl_results.csv", index=False)
+    monkeypatch.setattr(PL, "_archive", lambda league, season, week: ARCH)
+    monkeypatch.setattr(PL, "settler", lambda league, seasons: _Settle())
+    assert RG.main(write=False, root=tmp_path) == 1
+    assert pd.read_csv(tmp_path / "nfl_results.csv")["result"].tolist() == ["P", "P"]     # dry run writes nothing
+    assert RG.main(write=True, root=tmp_path) == 1
+    out = pd.read_csv(tmp_path / "nfl_results.csv").set_index("key")
+    assert out.loc["a", "result"] == "W" and abs(out.loc["a", "units"] - 100 / 110) < 1e-3 and out.loc["a", "graded_at"] == "2026-12-08 01:00"
+    assert out.loc["b", "result"] == "P"
+    assert RG.main(write=True, root=tmp_path) == 0                                             # safe to run again

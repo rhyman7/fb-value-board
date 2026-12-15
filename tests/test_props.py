@@ -828,6 +828,28 @@ def test_props_section_shows_latest_daily_run_and_keeps_record_on_pricing(tmp_pa
     assert sh.loc[("p1", 60.5), "result"] == "win"
 
 
+def test_refresh_only_prop_is_settled_from_the_box_score(monkeypatch):
+    """Fix H7 (Dec 14, 2026): a prop that first appears in a refresh run (no graded pricing row for that
+    player and stat) is settled from the box scores by the grader's rule; games not in yet stay blank."""
+    from nflmodel import propboard
+    rows = [_lrow("flag", "2026-12-10 13:00:00", 60.5, s) for s in ("over", "under")]
+    rows += [_lrow("refresh", "2026-12-11 13:00:00", 4.5, s, pid="p2", stat="receptions") for s in ("over", "under")]
+    rows += [_lrow("refresh", "2026-12-11 13:00:00", 1.5, s, pid="p4", stat="receptions") for s in ("over", "under")]
+    rows += [_lrow("refresh", "2026-12-11 13:00:00", 2.5, s, pid="p5", stat="receptions") for s in ("over", "under")]
+    rows += [_lrow("refresh", "2026-12-11 13:00:00", 40.5, s, game="2026_14_NYG_WAS", pid="p3") for s in ("over", "under")]
+    log = pd.DataFrame(rows)
+    res = pd.DataFrame({"row_id": [rows[0]["row_id"], rows[1]["row_id"]], "result": ["win", "loss"], "actual": [64.0, 64.0]})
+    pg = pd.DataFrame({"game_id": ["2026_14_DAL_PHI"], "player_id": ["p2"], "receptions": [6.0]})
+    av = pd.DataFrame({"season": [2026] * 3, "week": [14] * 3, "team": ["PHI"] * 3, "player_id": ["p2", "p4", "p5"], "active": [1, 0, 1]})
+    monkeypatch.setattr(PLOG, "outcomes", lambda seasons: (pg, av))
+    monkeypatch.setattr(PLOG, "snap_info", lambda seasons: ({("2026_14_DAL_PHI", "p5")}, {"2026_14_DAL_PHI"}, {"p5"}))
+    sh = propboard.records(log, res, view="latest").set_index(["player_id", "line"])
+    assert sh.loc[("p2", 4.5), "result"] == "win" and sh.loc[("p2", 4.5), "actual"] == 6.0
+    assert sh.loc[("p4", 1.5), "result"] == "void"                          # not active
+    assert sh.loc[("p5", 2.5), "result"] == "loss" and sh.loc[("p5", 2.5), "actual"] == 0.0   # on the field, no catch
+    assert pd.isna(sh.loc[("p3", 40.5), "result"])                          # game not in the box scores yet
+
+
 def test_props_build_writes_latest_rows_and_pricing_copy(tmp_path, monkeypatch):
     for name in ("LOG", "LOG_NEW", "LOG_TAGS", "RESULTS"):
         monkeypatch.setattr(PLOG, name, tmp_path / Path(getattr(PLOG, name)).name)
