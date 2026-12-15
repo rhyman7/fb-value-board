@@ -378,7 +378,18 @@ boards in detail; this file is the rules.
   few open and settled game markets and commits only `experiments/out/kalshi_trades_probe/`, in the
   `board-commits` group. No key, no credits; research for the maker-fill check (Project doc
   `claude/plan-exchange-fillability-check-2026-12-01.md`). Nothing reads its output.
-- The **Kalshi maker fill** Action (`kalshi-maker-fill.yml`, by hand only, Dec 1, 2026;
+- **Raw Kalshi API data never goes in this repo (Dec 15, 2026, Ryan, open item D13; `claude/fix-decisions.md`,
+  "Kalshi record-only logs").** Kalshi's Developer Agreement v1.1 section 3.1 allows storing API data only to
+  facilitate Ryan's own trading and bars sharing it without written authorization, and this repo is public.
+  Raw Kalshi rows (order books, candles, market lists, trades) live in the private repo **rhyman7/kalshi-data**,
+  whose workflows (`depth.yml`, `maker-fill.yml`) check out this repo, run the code here and commit the output
+  there. Only scored summaries (counts, measures, verdicts) may be committed here, by hand. `.gitignore` blocks
+  the old raw paths. The boards' Kalshi game-line prices come through The Odds API and are not affected.
+  On Dec 15 the raw files already here were moved there and removed from main (history not rewritten):
+  `data/exchange_depth/kalshi/`, the maker fill's `candles.json.gz` / `markets.json.gz` / `rows.csv.gz`,
+  `experiments/out/kalshi_trades_probe/raw.json.gz` and `experiments/out/exchange_depth_probe/raw.json.gz`.
+- The **Kalshi maker fill** Action (`kalshi-maker-fill.yml`, by hand only, Dec 1, 2026; **moved to
+  rhyman7/kalshi-data's `maker-fill.yml` on Dec 15, 2026 (D13); the history below is kept for the record**;
   `experiments/kalshi_maker_fill.py`) measures whether a resting order on Kalshi at a fair-value price
   would have filled before kickoff and how the filled ones did. It reads the stored market snapshots
   and Kalshi's public market list and hourly candlesticks (no key, no credits) and commits only
@@ -436,7 +447,8 @@ boards in detail; this file is the rules.
   $20 (walking the book) on Kalshi (game series: moneyline, spread, total per league; the order book is
   fetched only when the best price doesn't hold $20) and Polymarket US (game lines, plus prop rungs
   whose Yes or No ask is 0.50-0.95: Ryan's "comparison set only", Dec 1). One row per market per run,
-  not deduplicated, in `data/exchange_depth/<exchange>/<league>/<UTC date>.csv.gz`. Prices before
+  not deduplicated, in `data/exchange_depth/<exchange>/<league>/<UTC date>.csv.gz` (**from Dec 15, 2026
+  Polymarket US only here; Kalshi depth runs and is stored in rhyman7/kalshi-data, D13**). Prices before
   fees. **Record only:** for the fill check and the Dec 28 Polymarket US comparison (Project doc
   `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing on the boards reads it. The step
   can fail without stopping the price log (`continue-on-error`). Polymarket books are fetched five at a time (`PM_WORKERS`, under its public rate limit): one at a time, the first run (Dec 1) took 15 minutes for 2,700 NBA books and timed out before college basketball. Watch the folder's size.

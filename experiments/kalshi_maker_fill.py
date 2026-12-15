@@ -1,5 +1,9 @@
 """Would a resting (maker) order on Kalshi have filled, and how did the filled ones do? (Ryan, Dec 1, 2026)
 
+Dec 15, 2026 (open item D13): run from the private repo rhyman7/kalshi-data (workflow maker-fill.yml), which
+keeps the raw rows, markets and candles. Never commit those files here: this repo is public and Kalshi's
+Developer Agreement 3.1 bars sharing its API data. Only a scored summary may be copied here.
+
 Step M1 of the maker-fill check. The rule was fixed before any fill data was read, in the Project doc
 `claude/plan-kalshi-maker-fill-measurement-2026-12-01.md` (Ryan chose option A). A measurement, not a
 model test: nothing here feeds the boards, the ledger, the alerts or the grades. No key, no Odds API credits.

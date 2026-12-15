@@ -5,8 +5,10 @@ name: Polymarket US log
 # public API (nflmodel/polymarketus.py; no key, no Odds API credits). Only rows whose prices changed
 # are kept, in data/polymarket_us/<league>/<UTC date>.csv.gz. Nothing on the boards, ledger, alerts
 # or grades reads these files. Four a day, plus hourly on college Saturdays and NFL Sundays.
-# From Dec 1, 2026 the same runs also log order-book depth on Kalshi and Polymarket US for games in
-# the next 24 hours, 12 for college basketball (nflmodel/exchdepth.py, data/exchange_depth/; record only).
+# From Dec 1, 2026 the same runs also log Polymarket US order-book depth for games in the next 24 hours,
+# 12 for college basketball (nflmodel/exchdepth.py, data/exchange_depth/polymarket_us/; record only).
+# Kalshi depth moved to the private repo rhyman7/kalshi-data on Dec 15, 2026 (open item D13: Kalshi's
+# Developer Agreement 3.1 bars sharing its API data): never log Kalshi depth here again.
 # GitHub skips many of the scheduled runs: from Dec 10, 2026 the Watchdog (scripts/watchdog.py) starts
 # one from 40 minutes after any run GitHub skipped. Keep its PM_DAILY and PM_HOURLY matching the cron below.
 
@@ -50,11 +52,11 @@ jobs:
       - name: Snapshot
         run: |
           python -m nflmodel.polymarketus --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
-      - name: Depth (Kalshi and Polymarket US)
+      - name: Depth (Polymarket US; Kalshi is logged in rhyman7/kalshi-data)
         continue-on-error: true
         timeout-minutes: 20
         run: |
-          python -u -m nflmodel.exchdepth --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
+          python -u -m nflmodel.exchdepth --exchanges polymarket_us --leagues "${{ inputs.leagues || 'nfl,cfb,nba,cbb' }}"
       - name: Commit
         if: always()
         run: |
