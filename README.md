@@ -229,7 +229,10 @@ and re-runs the full backtest on Tuesdays.
    Refitted each season on earlier seasons only. The margin model has no
    intercept, so a neutral-site game gives neither team a home edge.
 5. **Market blend.** `projection = line + w * (model - line)`, with `w` measured
-   on the previous eight seasons. Current-line games use the weight earned with Friday
+   on the previous eight seasons. The early-line (opener) weight is the exception: it is
+   measured on the latest eight seasons including this season's played games so far
+   (`backtest.early_weight(every, last season + 1)`, `backtest.py:320`; 2019-2026 today),
+   recomputed only on backtest builds and carried by the quick ones. Current-line games use the weight earned with Friday
    information (`config.FRIDAY_WEIGHT`, `nflmodel/bettime.py`; 0.156 for 2026), early
    lines the opener weight, and Week 18 spreads and moneylines the market alone
    (`config.FINAL_WEEK_MARKET`). The totals weight is capped at 5%.

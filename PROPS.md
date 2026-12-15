@@ -1066,6 +1066,10 @@ team-game; 2012-2026, 356 to 429 kneels a season).
 - **Settlement** adds them: the live prop log (`proplog.STAT_COLS`), and prop legs on the Parlays
   page's record (`parlaylog.leg_result`, from the `kneels` / `kneel_yds` fields the weekly archive's
   actuals now keep). An archive week frozen before the fields existed grades as it did.
+  A Parlays record prop leg (NFL) is void only if the player wasn't active or took no snap of any
+  kind; on the field with no stat line it is a real 0 (`proplog.Settle`, fix H7, Dec 14, 2026;
+  CONVENTIONS.md "Parlays record: a prop leg is void only if the player didn't play"). College legs
+  still void when the player is missing from the box score (no college snap counts).
 - **The live record, corrected once** (`scripts/regrade_kneels.py`): of 1,130 graded rushing rows
   (weeks 8-9), 99 had their `actual` moved to the official number, all quarterbacks; one result
   changed (week 8, Bo Nix over 4.5 alternate rushing yards, 5 on the board's line and 4 officially:
