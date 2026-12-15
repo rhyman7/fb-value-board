@@ -265,8 +265,10 @@ def grade(league: str, now: dt.datetime | None = None, root: Path = DIR) -> int:
         return 0
     log = pd.read_csv(path)
     done = set(pd.read_csv(rpath, usecols=["key"])["key"]) if rpath.exists() else set()
+    todo = log[~log["key"].isin(done)]
+    settle = PL.settler(league, todo["season"].dropna().astype(int).unique()) if len(todo) else None
     cache, out = {}, []
-    for r in log[~log["key"].isin(done)].itertuples(index=False):
+    for r in todo.itertuples(index=False):
         if pd.isna(r.week) or pd.isna(r.season):
             continue
         k = (int(r.season), int(r.week))
@@ -274,7 +276,7 @@ def grade(league: str, now: dt.datetime | None = None, root: Path = DIR) -> int:
             cache[k] = PL._archive(league, *k)
         if not cache[k]:
             continue
-        res = [PL.leg_result(l, cache[k]) for l in json.loads(r.legs)]
+        res = [PL.leg_result(l, cache[k], settle) for l in json.loads(r.legs)]
         if any(x is None for x in res):
             continue
         result = "L" if "L" in res else "P" if "P" in res else "W"

@@ -99,17 +99,22 @@ def _base_latest(log: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([cur, kept, op], ignore_index=True)
 
 
-def _results_by_line(out: pd.DataFrame, log: pd.DataFrame, res: pd.DataFrame) -> pd.DataFrame:
+def _results_by_line(out: pd.DataFrame, log: pd.DataFrame, res: pd.DataFrame, settle=None) -> pd.DataFrame:
     """Rows shown at a line the pricing snapshot didn't grade (a refresh line): the result from the
-    player's graded stat for that game, as grading would settle it (void if he didn't play)."""
-    if not len(res) or not len(out):
+    player's graded stat for that game, as grading would settle it (void if he didn't play). A prop
+    with no graded pricing row for that player and stat (it first appeared in a refresh run) is
+    settled from the box scores by the grader's own rule (proplog.Settle; fix H7, Dec 14, 2026):
+    games not in the box scores yet, and players whose snap counts aren't in, stay blank."""
+    if not len(out):
         return out
-    g = log[log["snapshot"] == "flag"][["row_id", "game_id", "player_id", "stat"]].merge(res[["row_id", "result", "actual"]], on="row_id")
-    if g.empty:
-        return out
+    need = out["result"].isna() | (out["result"] == "") if "result" in out else pd.Series(True, index=out.index)
+    if len(res):
+        g = log[log["snapshot"] == "flag"][["row_id", "game_id", "player_id", "stat"]].merge(res[["row_id", "result", "actual"]], on="row_id")
+    else:
+        g = pd.DataFrame(columns=["game_id", "player_id", "stat", "result", "actual"])
     void = set(zip(*[g.loc[g["result"] == "void", c] for c in ("game_id", "player_id")]))
     act = g[g["actual"].notna()].groupby(["game_id", "player_id", "stat"])["actual"].first()
-    need = out["result"].isna() | (out["result"] == "") if "result" in out else pd.Series(True, index=out.index)
+    left = []
     for i in out.index[need.to_numpy()]:
         k = (out.at[i, "game_id"], out.at[i, "player_id"])
         if (k + (out.at[i, "stat"],)) in act.index:
@@ -119,6 +124,25 @@ def _results_by_line(out: pd.DataFrame, log: pd.DataFrame, res: pd.DataFrame) ->
             out.at[i, "result"] = "push" if y == L else ("win" if y > L else "loss")
         elif k in void:
             out.at[i, "result"] = "void"
+        else:
+            left.append(i)
+    if not left:
+        return out
+    if settle is None:
+        settle = PLOG.Settle(out.loc[left, "season"].dropna().astype(int).unique())
+    for i in left:
+        r = out.loc[i]
+        st = settle.status(r["game_id"], r["player_id"], r["season"], r["week"], [r["team"]],
+                           commence=r.get("commence") if pd.notna(r.get("commence")) else r.get("time"))
+        if st in ("pending", "wait"):
+            continue
+        if st == "void":
+            out.at[i, "result"] = "void"
+            continue
+        y = settle.value(r["game_id"], r["player_id"], r["stat"])
+        L = float(r["line"])
+        out.at[i, "actual"] = y
+        out.at[i, "result"] = "push" if y == L else ("win" if y > L else "loss")
     return out
 
 

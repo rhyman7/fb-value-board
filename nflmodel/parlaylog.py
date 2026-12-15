@@ -146,8 +146,23 @@ def _archive(league: str, season: int, week: int) -> dict | None:
     return json.loads(path.read_text()) if path.exists() else None
 
 
-def leg_result(l: dict, arch: dict) -> str | None:
-    """W, L, P (push or void), or None while the game has no result."""
+def settler(league: str, seasons):
+    """The NFL prop rule for players with no box-score line (proplog.Settle); None for college,
+    which has no snap counts and keeps "not in the box score: void"."""
+    if league != "nfl":
+        return None
+    from . import proplog
+    return proplog.Settle(seasons)
+
+
+def leg_result(l: dict, arch: dict, settle=None) -> str | None:
+    """W, L, P (push or void), or None while the game has no result (or, for an NFL prop leg whose
+    player has no box-score line, while the snap counts that settle it aren't in yet).
+
+    A prop leg's player missing from the archive's box scores is void only if he didn't play: with
+    `settle` (proplog.Settle, NFL), an active player who took a snap and recorded nothing is a real
+    0, as the prop log grades him (fix H7, Dec 14, 2026; before, every such leg was void). Without
+    it (college), a player missing from the box score is void, as before."""
     res = (arch.get("results") or {}).get(l["g"])
     if not res or res.get("home_score") is None:
         return None
@@ -167,8 +182,16 @@ def leg_result(l: dict, arch: dict) -> str | None:
     if l["m"] == "prop":
         act = ((arch.get("actuals") or {}).get(l["g"]) or {}).get(str(l["p"]))
         if not act:
-            return "P"                                  # did not play (or not in the box score): void
-        if l["s"] == "anytime_td":
+            if settle is None:
+                return "P"                              # not in the box score: void (college)
+            st = settle.status(l["g"], l["p"], arch.get("season") or l["g"][:4], arch.get("week") or l["g"][5:7],
+                               [g["home"], g["away"]], commence=g.get("kickoff") or l.get("ko"))
+            if st in ("pending", "wait"):
+                return None                             # settle once the box scores / snap counts are in
+            if st == "void":
+                return "P"                              # not active, or no snap of any kind: void
+            y = settle.value(l["g"], l["p"], l["s"])    # 'box' (line missing from the archive) or 'zero'
+        elif l["s"] == "anytime_td":
             y = float(act.get("rush_td", 0) or 0) + float(act.get("rec_td", 0) or 0)
         else:
             y = act.get(l["s"])
@@ -193,6 +216,7 @@ def grade(league: str, now: dt.datetime | None = None, root: Path = DIR) -> int:
     done = set(pd.read_csv(rpath, usecols=["key"])["key"]) if rpath.exists() else set()
     todo = log[~log["key"].isin(done)]
     cache, out = {}, []
+    settle = settler(league, todo["season"].dropna().astype(int).unique()) if len(todo) else None
     for r in todo.itertuples(index=False):
         if pd.isna(r.week) or pd.isna(r.season):
             continue
@@ -203,7 +227,7 @@ def grade(league: str, now: dt.datetime | None = None, root: Path = DIR) -> int:
         if not arch:
             continue
         legs = json.loads(r.legs)
-        res = [leg_result(l, arch) for l in legs]
+        res = [leg_result(l, arch, settle) for l in legs]
         if any(x is None for x in res):
             continue
         won = [l for l, x in zip(legs, res) if x == "W"]
@@ -248,8 +272,28 @@ def summary(league: str, root: Path = DIR) -> dict:
             "by_week": weeks, "pending": int(m["result"].isna().sum())}
 
 
+def _regrade_voids_once(root: Path = DIR):
+    """Fix H7 (Dec 14, 2026): regrade, once, the NFL prop legs voided for players who played
+    (scripts/regrade_parlay_voids.py; done marker data/parlays/regrade_no_snap.json), on the first
+    record update after the merge. Run here rather than in the pull request so the rewrite of the
+    results files can't clash with the runs that append to them. A failure never stops the record."""
+    mark = root / "regrade_no_snap.json"
+    if mark.exists():
+        return
+    try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import regrade_parlay_voids
+        n = regrade_parlay_voids.main(write=True, root=root)
+        mark.write_text(json.dumps({"done": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "rows_regraded": n}) + "\n")
+    except Exception as exc:   # noqa: BLE001
+        print(f"  parlay void regrade skipped: {exc}")
+
+
 def update(data: dict, league: str) -> dict:
     """Log, grade and write the summary (docs/parlays/record_<league>.json)."""
+    if league == "nfl":
+        _regrade_voids_once()
     n_new = snapshot(data, league)
     n_graded = grade(league)
     s = summary(league)

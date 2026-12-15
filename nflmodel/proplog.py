@@ -213,10 +213,50 @@ def no_stats_status(r: dict, snaps: tuple[set, set, set], now: dt.datetime | Non
     return "zero"
 
 
+class Settle:
+    """Did he play, and what did he record: the one rule every NFL prop settlement uses (the prop
+    log, the Props pages' refresh lines and the Parlays record's prop legs; fix H7, Dec 14, 2026).
+
+    status() returns 'pending' (the game isn't in the box scores yet), 'box' (he has a box-score
+    line), 'zero' (active, no stat line, and on the field or not checkable: a real 0), 'void' (not
+    active, or active with no snap of any kind) or 'wait' (active, no stats, snap counts not in yet).
+    The box scores, availability and snap counts are read once, the snap counts only when needed."""
+
+    def __init__(self, seasons):
+        self.seasons = sorted({int(s) for s in seasons})
+        pg, av = outcomes(self.seasons)
+        self.box = pg.set_index(["game_id", "player_id"]) if len(pg) else pd.DataFrame()
+        self.games = set(pg["game_id"]) if len(pg) else set()
+        a = av[av["active"] == 1] if len(av) else av
+        self.act = set(zip(a["season"], a["week"], a["team"], a["player_id"])) if len(a) else set()
+        self._snaps = None
+
+    def status(self, game_id, player_id, season, week, teams, commence=None, now=None) -> str:
+        if game_id not in self.games:
+            return "pending"
+        pid = str(player_id)
+        if (game_id, pid) in self.box.index:
+            return "box"
+        if not any((int(season), int(week), t, pid) in self.act for t in teams):
+            return "void"                               # not active: the books void it
+        if self._snaps is None:
+            self._snaps = snap_info(self.seasons)
+        return no_stats_status({"game_id": game_id, "player_id": pid, "commence": commence}, self._snaps, now)
+
+    def value(self, game_id, player_id, stat) -> float:
+        """The settled number (kneel-downs counted on rushing, STAT_COLS); 0 with no box-score line."""
+        key = (game_id, str(player_id))
+        if key not in self.box.index:
+            return 0.0
+        cols = [c for c in STAT_COLS[stat] if c in self.box.columns]
+        return float(self.box.loc[[key], cols].sum(axis=1).sum())
+
+
 def grade() -> int:
     """Grade every logged pricing row whose game is in the box scores and that has no result
     yet. A player who did not play (not active, no stats) is 'void', as the books settle it; so is
-    an active player with no stats whom the snap counts show never took a snap (no_stats_status)."""
+    an active player with no stats whom the snap counts show never took a snap (no_stats_status).
+    The rule is Settle's, shared with the Props pages and the Parlays record."""
     log = read_log()
     if log.empty:
         return 0
@@ -224,36 +264,23 @@ def grade() -> int:
     todo = log[(log["snapshot"] == "flag") & ~log["row_id"].isin(done)]
     if todo.empty:
         return 0
-    pg, av = outcomes(sorted(todo["season"].dropna().astype(int).unique()))
-    if pg.empty:
+    st = Settle(todo["season"].dropna().astype(int).unique())
+    if not st.games:
         return 0
-    finished = set(pg["game_id"])
-    todo = todo[todo["game_id"].isin(finished)]
+    todo = todo[todo["game_id"].isin(st.games)]
     close = log[log["snapshot"] == "close"]
-    box = pg.set_index(["game_id", "player_id"])
-    act = set()
-    if len(av):
-        a = av[av["active"] == 1]
-        act = set(zip(a["season"], a["week"], a["team"], a["player_id"]))
     out = []
-    snaps = None
     for r in todo.to_dict("records"):
-        key = (r["game_id"], r["player_id"])
-        played = key in box.index or (int(r["season"]), int(r["week"]), r["team"], r["player_id"]) in act
-        if played and key not in box.index:          # active, no stats: did he take a snap?
-            if snaps is None:
-                snaps = snap_info(sorted(todo["season"].dropna().astype(int).unique()))
-            status = no_stats_status(r, snaps)
-            if status == "wait":
-                continue
-            played = status == "zero"
+        status = st.status(r["game_id"], r["player_id"], r["season"], r["week"], [r["team"]],
+                           commence=r.get("commence") or r.get("time"))
+        if status == "wait":
+            continue
         rec = {"row_id": r["row_id"], "graded": _now()}
-        if not played:
+        if status == "void":
             rec.update(result="void", profit_flat=0.0)
             out.append(rec)
             continue
-        cols = [c for c in STAT_COLS[r["stat"]] if c in box.columns]
-        y = float(box.loc[[key], cols].sum(axis=1).sum()) if key in box.index else 0.0
+        y = st.value(r["game_id"], r["player_id"], r["stat"])
         line = float(r["line"])
         win = y > line if r["side"] == "over" else y < line
         push = y == line

@@ -1814,7 +1814,8 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
     (`docs/props/<season>_w<WW>.json`, `"view": "latest"`) show each game's latest daily price run
     (its `flag` snapshot or a later `refresh`, whole, so the lines are the newest the books had; a
     flagged bet whose line is gone keeps its pricing row; a refresh line is settled from the
-    player's graded stat). Their `summary`, `index.json`, the wind-under tag and grading stay on the
+    player's graded stat, or, with no graded pricing row for that player and stat, from the box
+    scores by `proplog.Settle`, fix H7). Their `summary`, `index.json`, the wind-under tag and grading stay on the
     pricing snapshot. `docs/props/pricing/<season>_w<WW>.json` holds the same weeks at the pricing
     snapshot only (`propboard.records(view="pricing")`, identical to the week files before Dec 9):
     the machine readers use it, so they stay where bets are decided. These are the Recommended
@@ -1970,6 +1971,21 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   the page's two-leg pricing must be made in `sgplog.py` too**. The summary (both won against the
   joint chance and the plain product, with Brier for each, per kind and for QB pairs) goes into
   `docs/parlays/record_<league>.json` under `sgp`; the page does not show it yet.
+- **Parlays record: a prop leg is void only if the player didn't play (fix H7, Dec 14, 2026).**
+  Every NFL prop settlement uses one rule, `proplog.Settle` (the prop log's grader, the Props pages'
+  refresh lines, and `parlaylog.leg_result` for the Parlays record and the same-game pairs): in the
+  box score, his number; not active, or active with no snap of any kind (`proplog.no_stats_status`),
+  void; active and on the field with no stat line, a real 0; game or snap counts not in yet, not
+  graded yet (a parlay waits, at most `NO_SNAP_WAIT_DAYS`). Before Dec 14 the record voided any leg
+  whose player was missing from the archive's box score, so unders by players who played and caught
+  nothing were dropped instead of won. College legs keep "missing from the box score: void" (no
+  college snap counts; `parlaylog.settler` returns None). **Sanctioned correction:**
+  `data/parlays/nfl_results.csv` and `nfl_sgp_results.csv` are append-only; their one correction is
+  `scripts/regrade_parlay_voids.py`, run once by `parlaylog.update` on the first NFL record update
+  after the merge (done marker `data/parlays/regrade_no_snap.json`). It regrades only rows holding a
+  void leg and rewrites a row (result, units, leg counts; `graded_at` stays) only when it changes:
+  51 NFL rows (33 single legs void to won, 11 parlay wins paid at full odds, 7 losses whose leg
+  counts change) and 2 same-game pairs (void to lost).
 - **NFL alternate rung labels** (`parlays.rung_label`, Dec 3, 2026): over 49.5 reads "50+". All
   1,422 NFL rung labels read one low ("49+") until then; the chance, prices and the logged keys
   were always the line's own, and the college labels were right.

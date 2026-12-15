@@ -585,7 +585,11 @@ run: its `flag` (pricing) snapshot, or the newest `refresh` after it, taken whol
 prices are the newest the books had (in week 13 about 27% of main lines and 15% of ladder rungs had
 moved between pricing and the last refresh). A flagged bet whose line is gone by then keeps its
 pricing row, so a bet never drops off. A refresh line is settled from the player's graded stat for
-that game, as grading would settle it. Bet marks and stakes come from the pricing snapshot. The
+that game, as grading would settle it; a prop that first appears in a refresh run (no graded pricing
+row for that player and stat) is settled from the box scores by the grader's own rule
+(`proplog.Settle`: void if he wasn't active or took no snap, a real 0 if he was on the field with no
+stat; blank until the game's box scores, or his snap counts, are in). Before Dec 14, 2026 (fix H7)
+those rows stayed blank: 416 in week 13 and 1,060 in week 14. Bet marks and stakes come from the pricing snapshot. The
 section's summary numbers (record, Brier against the books, line moves, calibration), the
 wind-under tag, grading, the Recommended list and the shadow columns all stay on the pricing
 snapshot, where bets are decided. The NFL dashboard's main prop lines (`dashfeed._lines`; college has none)
