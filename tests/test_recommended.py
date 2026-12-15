@@ -267,3 +267,57 @@ def test_a_prop_under_close_is_the_books_no_vig_at_the_same_line_only():
     moved = R.prop_close({"cL": 41.5, "cfo": 0.5}, 42.5, -114)
     assert moved["close_line"] == 41.5 and moved["clv"] is None and moved["close_novig"] is None
     assert R.prop_close({"cL": None, "cfo": None}, 42.5, -114)["close_line"] is None
+
+
+def _flag_fixture(tmp_path):
+    """Two graded NFL price picks, one flagged outside the rule (decision H-D5)."""
+    cols = R.COLS
+    rows = []
+    for gid, side, odds in [("2026_14_AAA_BBB", "home", -110.0), ("2026_14_CCC_DDD", "away", -110.0)]:
+        rows.append({"row_id": f"nfl_price_agree|{gid}|Spread|{side}", "track": "nfl_price_agree", "league": "nfl",
+                     "at": "2026-12-07 00:49", "season": 2026, "week": 14, "game_id": gid, "data_id": gid,
+                     "kickoff": "2026-12-13T18:00Z", "label": gid, "market": "Spread", "side": side, "pick": "x",
+                     "book": "fanduel", "line": 3.0, "odds": odds, "model": 1.0, "opener": 3.0, "legs": None,
+                     "built": "2026-12-07 00:49 UTC"})
+    pd.DataFrame(rows, columns=cols).to_csv(R.picks_path("nfl", tmp_path), index=False)
+    res = [{"row_id": rows[0]["row_id"], "result": "W", "units": 0.9091, "clv": 0.05},
+           {"row_id": rows[1]["row_id"], "result": "L", "units": -1.0, "clv": -0.02}]
+    pd.DataFrame(res).reindex(columns=R.RES_COLS).to_csv(R.results_path("nfl", tmp_path), index=False)
+    return rows
+
+
+def test_flagged_pick_stays_in_totals_but_leaves_the_judged_track_record(tmp_path):
+    rows = _flag_fixture(tmp_path)
+    before = R.summary("nfl", tmp_path, NOW)
+    t0 = next(t for t in before["tracks"] if t["key"] == "nfl_price_agree")
+    assert (t0["w"], t0["l"], t0["flagged"]) == (1, 1, 0) and "all_picks" not in t0
+    assert all(p["flag"] is None for p in before["picks"])          # no file: nothing changes
+    pd.DataFrame([{"row_id": rows[1]["row_id"], "rule": "H3", "reason": "consensus", "certainty": "certain",
+                   "flagged_on": "2026-12-15"}]).to_csv(R.flags_path(tmp_path), index=False)
+    s = R.summary("nfl", tmp_path, NOW)
+    t = next(t for t in s["tracks"] if t["key"] == "nfl_price_agree")
+    # judged record: the flagged loss is out; the footnote's figures keep it
+    assert (t["w"], t["l"], t["graded"], t["clv_n"], t["flagged"]) == (1, 0, 1, 1, 1)
+    assert (t["all_picks"]["w"], t["all_picks"]["l"]) == (1, 1)
+    assert t["to_go"] == R.NEED - 1
+    # the rolling total, the weeks and the season record keep every published pick
+    assert s["all"] == before["all"] and s["weeks"] == before["weeks"]
+    flags = {p["id"]: p["flag"] for p in s["picks"]}
+    assert flags[rows[1]["row_id"]] == {"rule": "H3", "certainty": "certain"}
+    assert flags[rows[0]["row_id"]] is None                          # an unflagged pick is unaffected
+    # other tracks carry no flags
+    assert all(x["flagged"] == 0 for x in s["tracks"] if x["key"] != "nfl_price_agree")
+    json.dumps(R._clean(s), allow_nan=False)
+
+
+def test_the_eight_h_d5_flags_are_published_nfl_price_picks():
+    flags = R.rule_flags()
+    assert len(flags) == 8 and {f["rule"] for f in flags.values()} == {"H3"}
+    assert sorted(f["certainty"] for f in flags.values()).count("certain") == 5
+    picks = R._read(R.picks_path("nfl"), R.COLS).set_index("row_id")
+    assert all(rid in picks.index and picks.loc[rid, "track"] == "nfl_price_agree" for rid in flags)
+
+
+def test_page_tags_flagged_picks_and_footnotes_the_track():
+    html = (R.ROOT / "docs" / "recommended" / "index.html").read_text()
+    assert "Outside the rule (${esc(p.flag.rule)})" in html and "flagTag(p)" in html and "flagNote(t)" in html

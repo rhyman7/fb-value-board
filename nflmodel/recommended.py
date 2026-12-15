@@ -50,6 +50,10 @@ Record rules (the same for every track):
     TEASER_ODDS, each leg on data/recommended/nfl_teaser_legs.csv; a prop under from
     DraftKings and FanDuel's own no-vig at the close (no sharp book quotes NFL props), at the
     same line only.
+  - picks published outside their track's rule (data/recommended/rule_flags.csv; decision H-D5,
+    Dec 13, 2026: the 8 NFL price picks on games Pinnacle hadn't priced, before fix H3) stay in
+    the files, the rolling total and the weekly reports, tagged; each track's own judged record
+    leaves them out, and the summary carries the all-picks figures for the footnote.
   - changed mid-trial on Dec 3, 2026 (Ryan's call, dated on the page): an opener pick is never
     published at a price worse than OPEN_PRICE_MIN, and a teaser's two legs are games of the
     same week (TEASER_SAME_WEEK). Picks published before it are unchanged.
@@ -144,6 +148,24 @@ def picks_path(league: str, root: Path = DIR) -> Path:
 
 def results_path(league: str, root: Path = DIR) -> Path:
     return root / f"{league}_results.csv"
+
+
+def flags_path(root: Path = DIR) -> Path:
+    """Picks published outside their track's rule (decision H-D5, Dec 13, 2026): append-only,
+    added by hand only on Ryan's decision. Never edits the picks or results files."""
+    return root / "rule_flags.csv"
+
+
+FLAG_COLS = ["row_id", "rule", "reason", "certainty", "flagged_on"]
+
+
+def rule_flags(root: Path = DIR) -> dict:
+    """row_id -> {rule, certainty} for every flagged pick (no file: no flags)."""
+    p = flags_path(root)
+    if not p.exists():
+        return {}
+    f = pd.read_csv(p, dtype=str).drop_duplicates("row_id")
+    return {r.row_id: {"rule": r.rule, "certainty": r.certainty} for r in f.itertuples()}
 
 
 def teaser_legs_path(root: Path = DIR) -> Path:
@@ -627,16 +649,23 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
     first = x.sort_values(["at", "row_id"], kind="stable").drop_duplicates(["game_id", "market", "side"])["row_id"]
     x["dup"] = ~x["row_id"].isin(set(first)) & x["market"].isin(["Spread", "Total", "Moneyline"])
     one = x[~x["dup"]]
+    flags = rule_flags(root)
+    x["flag"] = x["row_id"].map(flags)
     tracks = []
     for key, lg, name, rule, before in TRACKS:
         if lg != league:
             continue
-        rec = _rec(x[x["track"] == key])
+        # each track's own (judged) record leaves out picks flagged outside its rule (H-D5);
+        # the rolling total, the weeks and the season tiles keep every published pick
+        xt = x[x["track"] == key]
+        out = xt["flag"].notna()
+        rec = _rec(xt[~out])
+        flag_extra = {"flagged": int(out.sum()), "all_picks": _rec(xt)} if out.any() else {"flagged": 0}
         extra = {}
         if key == "nfl_wong_teaser":
             lg_ = legs[legs["row_id"].isin(set(x.loc[(x["track"] == key) & x["result"].isin(["W", "L", "P"]), "row_id"]))]
             extra = {"legs_close": round(float(lg_["leg_close_prob"].astype(float).mean()), 4) if len(lg_) else None, "legs_close_n": int(len(lg_))}
-        tracks.append({"key": key, "name": name, "rule": rule, "before": before, "status": STATUS[key], **rec, **extra,
+        tracks.append({"key": key, "name": name, "rule": rule, "before": before, "status": STATUS[key], **rec, **extra, **flag_extra,
                        "to_go": max(0, NEED - rec["graded"])})
     weeks, run = [], 0.0
     for (s, w), y in one.groupby(["season", "week"], sort=True):
@@ -654,6 +683,7 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
                      "dollars": round(float(r["units"]) * UNIT, 2) if graded and _ok(r["units"]) else None,
                      "close": _close_own(r), "close_units": _close_units(r),
                      "clv": float(r["clv"]) if _ok(r["clv"]) else None, "dup": bool(r["dup"]),
+                     "flag": r["flag"] if isinstance(r["flag"], dict) else None,
                      "close_legs": leg_close.get(r["row_id"]),
                      "close_fair": float(r["close_novig"]) if r["track"] == "nfl_prop_under" and _ok(r.get("close_novig")) else None,
                      "game": json.loads(r["legs"]).get("game") if r["track"] == "nfl_prop_under" and isinstance(r["legs"], str) else None})
