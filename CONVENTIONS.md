@@ -1992,6 +1992,14 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   record (`sgplog.graded`): `chance`/`product` are logged as P(both win | not a push), the footing
   `grade` uses (pushed pairs are left out); legs carry `h`. Three earlier rows with a whole-number
   leg stay as logged. `tests/test_parlays.py` (h10), `tests/test_sgplog.py`.
+- **NFL moved-line correction reads the curve at the posted line (fix H11, Dec 15, 2026; review
+  F-11).** A moved prop line is the outlook curve plus the nearest posted line's correction (its
+  price chance minus today's curve there). Today's curve at the posted line was read at the nearest
+  grid point (`round((Lp + 0.5)/step)`), so a 31.5-yd rushing line (step 5) read the curve at 30 yds,
+  and a 1.5-yd line read it as 1.0. `parlays.curve_at` interpolates between the two grid points (1.0
+  only below the first, 0.0 past the last). At the change (SF@LAC only): 13 of 61 legs moved, mean
+  |change| 0.55 pts, largest +3.96 (Kaelon Black rushing overs); MOVE_MAX's even spread picks some
+  different rungs. `tests/test_parlays.py` (h11).
 - **Same-game pairs record** (`nflmodel/sgplog.py`, Dec 4, 2026, fix B5; records only). The Parlays
   record logs only different-game parlays, so the same-game links had no live record. Each time the
   leg files are written, `parlaylog.update` also logs, for this week's games still to kick off, one

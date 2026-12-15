@@ -347,6 +347,23 @@ def _fair_td(odds: float) -> float:
     return float(O.one_sided_fair(float(odds), RUNG_MARGIN, "power"))
 
 
+def curve_at(s: list[float], x: float) -> float:
+    """The outlook curve's over chance at grid position x = (L + 0.5) / step, where s[k - 1] is
+    P(stat >= k x step). Interpolated linearly between the two grid points around x, with the point
+    below the first taken as 1.0 (P(stat >= 0)) and the point past the last as 0.0, so 1.0 only below
+    the first point (fix H11, Dec 15, 2026; review F-11). Before, x was rounded to the nearest grid
+    point, so a 1.5-yard rushing line (x 0.4, step 5) read the curve as 1.0."""
+    n = len(s)
+    if x <= 0:
+        return 1.0
+    if x >= n + 1:
+        return 0.0
+    k = int(x)
+    lo = 1.0 if k == 0 else s[k - 1]
+    hi = 0.0 if k >= n else s[k]
+    return lo + (x - k) * (hi - lo)
+
+
 def nfl_prop_legs(props_path: Path | list[Path], outlook_path: Path, roles: dict, names: dict, now: dt.datetime) -> list[dict]:
     rows = [r for r in _latest_props(props_path) if r.get("ko") and dt.datetime.fromisoformat(r["ko"].replace("Z", "+00:00")) > now]
     outlook = json.loads(outlook_path.read_text()) if outlook_path.exists() else {"players": {}, "stats": {}}
@@ -426,8 +443,7 @@ def nfl_prop_legs(props_path: Path | list[Path], outlook_path: Path, roles: dict
                 # the correction at the nearest priced line, measured against today's curve there
                 # (the prices may be from an earlier snapshot, made with an earlier projection)
                 Lp, wp, wvp = min(known, key=lambda t: abs(t[0] - L))
-                kp = int(round((Lp + 0.5) / step))
-                now_p = s[kp - 1] if 1 <= kp <= len(s) else (1.0 if kp < 1 else 0.0)
+                now_p = curve_at(s, (Lp + 0.5) / step)
                 off, offv = wp - now_p, wvp - now_p
                 w = p_model + (off if side == "over" else -off)
                 wv = p_model + (offv if side == "over" else -offv)
