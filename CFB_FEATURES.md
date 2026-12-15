@@ -828,4 +828,4 @@ C (logit shift, c = −0.037 ± 0.060) Brier −0.00036 ± 0.00036, log loss −
 16 of the 79 college QB passing-TD curves on Dec 15 and is not monotone at its upper edge. That is the H2 problem again; the
 2025 lines never reached that band. 2023 lines matched at 55% (DK's 2023 names carry team codes), 2024 90%, 2025 93%.
 **Ryan's call (Dec 15, 2026): the holdout version is C, not B.** Chosen after the tuning results were seen, so C can come back
-at most as a trade-off, never a clean keep; B is not taken further. The holdout is read after the CFP final (100+ lines).
+at most as a trade-off, never a clean keep; B is not taken further. The holdout is read on Jan 10, 2027 on games kicking off Dec 1, 2026 - Jan 9, 2027 (100+ lines; moved from "after the CFP final" on Dec 15 at Ryan's request, before any holdout line was scored).
