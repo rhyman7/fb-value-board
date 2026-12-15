@@ -14,7 +14,8 @@ Measures (4 judged), candidate minus A, standard errors clustered by game: Brier
 clipped to [0.005, 0.995] for log loss only) on 2025 (tuning) and on games after Dec 1, 2026 (holdout).
 A version goes to the holdout only if better than A on both tuning measures (tie-break: lower 2025 Brier).
 Kept only if better on all 4, each holdout gain >= 1 SE. Mixed or under 1 SE: a trade-off for Ryan.
-The holdout is read only after the CFP final is graded and with at least 100 lines.
+The holdout is read on Jan 10, 2027 (before the Jan 11 rechecks), on games kicking off Dec 1, 2026 - Jan 9, 2027, with at
+least 100 lines (amended Dec 15, 2026 at Ryan's request, before any holdout line was scored; was: after the CFP final).
 Amended Dec 15, 2026 (Ryan's call B, after the tuning results): the holdout version is C, not B. B passed tuning
 but its map steps to 1.0 for raw chances 0.773-0.820 and is not monotone above it. Because C was picked after the
 results were seen, it can come back at most as a trade-off for Ryan, never a clean keep (HOLDOUT_VERSION).
@@ -43,6 +44,7 @@ from nflmodel import odds as O, parlays as X, propmarket as PM, props as P, scor
 OUT = HERE / "out" / "cfb_pass_td_refit_t1.json"
 KEY = "pass_td|QB"
 HOLD_FROM = pd.Timestamp("2026-12-01", tz="UTC")
+HOLD_TO = pd.Timestamp("2027-01-10", tz="UTC")   # games kicking off before Jan 10, 2027 (amended Dec 15, before any holdout line was scored)
 MIN_HOLD = 100
 HOLDOUT_VERSION = "C"     # Ryan's call B, Dec 15, 2026 (see the docstring); the rule's own pick was B
 EPS = 0.005
@@ -83,7 +85,8 @@ def holdout_lines(model: P.PropModel, acct: dict) -> pd.DataFrame:
     pproj, pinfo, games = R.projections()
     x = pd.read_csv(HERE.parent / "data" / "props" / "cfb_prop_log.csv")
     x = x[(x["stat"] == "pass_td") & ~x["alt"].astype(bool)]
-    x = x[pd.to_datetime(x["commence"], utc=True) >= HOLD_FROM].sort_values("logged")
+    ko = pd.to_datetime(x["commence"], utc=True)
+    x = x[(ko >= HOLD_FROM) & (ko < HOLD_TO)].sort_values("logged")
     rows = []
     for r in x.itertuples():
         for book, q in json.loads(r.books).items():
