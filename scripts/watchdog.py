@@ -13,6 +13,13 @@ GitHub often drops scheduled runs. Three of this repo's Actions matter too much 
                                             before kickoff (fix C1, Dec 4, 2026). Through Dec 3,
                                             43 of 72 games had none: GitHub started 2 to 4 of the
                                             ~80 scheduled runs on a Sunday.
+  Kickoff refresh (kickoff.yml)             the line snapshot and board rebuild 35 and 20 minutes before
+                                            each kickoff window, both leagues (fix A4, Dec 15, 2026:
+                                            GitHub started 1-3 of its 48 runs a day, and 6 of 12 NFL
+                                            windows Dec 1-15 had no run alive before them).
+  College props (cfb-props.yml)             the daily 12:13 UTC run and the Saturday 16:13, 20:13 and
+                                            23:13 UTC runs (fix A4: none on Dec 7 or Dec 9, 1-2 of 4 on
+                                            Saturdays).
   Polymarket US log (polymarket-us-log.yml)  record-only Polymarket US prices and Kalshi/Polymarket
                                             order-book depth for the Dec 28, 2026 comparison (Dec 10,
                                             2026: GitHub started 1 of ~4 runs a day Dec 2-4 and 3 of
@@ -50,6 +57,17 @@ Rules (market and availability: the same ones the tasks followed):
                  it is queued, running or succeeded, start one (no inputs: all four leagues). No Odds
                  API credits: it reads Polymarket US's and Kalshi's public APIs. Two failures per slot
                  (e.g. Polymarket's gateway answering 403, as on Dec 4) and it is left alone.
+  Kickoff        (fix A4, Dec 15, 2026.) If a kickoff on either published board (docs/data.json,
+                 docs/cfb/data.json) is 40 minutes to 5 hours away (August to February) and no
+                 Kickoff refresh run is queued or running, or started in the last 10 minutes, start
+                 one (no inputs). It then plans and sleeps to that window's 35- and 20-minute
+                 refreshes itself (3 credits a league per refresh, as designed). The chain wakes 75
+                 and 45 minutes before each kickoff of either league.
+  College props  (fix A4.) From 40 minutes to 3 hours after 12:13 UTC daily (mode "day") and after
+                 16:13, 20:13 and 23:13 UTC on Saturdays (mode "kick"), August to January: if no
+                 College props run created since 20 minutes before the slot is queued, running or
+                 succeeded, start one with that mode. Two failures and it is left alone. It costs
+                 only what the skipped run would have (up to 8 credits a game per snapshot).
   Prop coverage  Reads docs/props/coverage.json (scripts/props_coverage.py) and raises each problem
                  once, at the first check after it appears (since the previous Watchdog run): an
                  NFL game that kicked off with no closing snapshot (only while the closing clock
@@ -107,6 +125,14 @@ PROPS_MONTHS = {9, 10, 11, 12, 1, 2}            # props.yml's season
 PROPS_LEAD = 25                                 # wake this many minutes before each NFL kickoff
 PROPS_FROM, PROPS_UNTIL = 30, 8                 # start a close run from 30 to 8 minutes before kickoff
 PROPS_DAILY = (12, 47)                          # UTC, the daily "all" run in props.yml
+KICKOFF_MONTHS = {8, 9, 10, 11, 12, 1, 2}       # fix A4: Kickoff refresh's season (kickoff.yml cron)
+KICK_FROM, KICK_UNTIL = timedelta(minutes=40), timedelta(hours=5)   # start Kickoff refresh for a kickoff this far ahead
+KICK_WAKE = (75, 45)                            # wake this many minutes before each kickoff of either league (45: in case an
+                                                # older Kickoff refresh run was still finishing at 75 and has since ended)
+KICK_RECENT = 10                                # a Kickoff refresh run started this many minutes ago still covers
+CFB_PROPS_MONTHS = {8, 9, 10, 11, 12, 1}        # cfb-props.yml's season
+CFB_PROPS_DAILY = (12, 13)                      # UTC, mode "day"
+CFB_PROPS_SAT = ((16, 13), (20, 13), (23, 13))  # UTC Saturdays, mode "kick"
 PROPS_AFTER = 10                                # with the clock on, wake this many minutes after each kickoff (coverage alert)
 COVERAGE = Path(__file__).resolve().parent.parent / "docs" / "props" / "coverage.json"
 NFL_BOARD = Path(__file__).resolve().parent.parent / "docs" / "data.json"
@@ -137,7 +163,8 @@ def clock_on() -> bool:
 
 
 def nfl_kickoffs(path: Path = NFL_BOARD) -> list[datetime]:
-    """The distinct kickoff times (UTC) on the published NFL board; empty if it can't be read."""
+    """The distinct kickoff times (UTC) on the published NFL board; empty if it can't be read.
+    The college board (docs/cfb/data.json) has the same slate shape, so this reads it too."""
     try:
         games = (json.loads(Path(path).read_text()).get("slate") or {}).get("games") or []
     except (OSError, ValueError):
@@ -150,6 +177,40 @@ def nfl_kickoffs(path: Path = NFL_BOARD) -> list[datetime]:
         except ValueError:
             continue
     return sorted(out)
+
+
+def board_kickoffs(paths=(NFL_BOARD, CFB_BOARD)) -> list[datetime]:
+    """The distinct kickoff times (UTC) on both published boards (fix A4)."""
+    return sorted({k for p in paths for k in nfl_kickoffs(p)})
+
+
+def kickoff_due(now: datetime, kickoffs: list[datetime]) -> datetime | None:
+    """The earliest kickoff 40 minutes to 5 hours away, when Kickoff refresh should be alive (fix A4)."""
+    if now.month not in KICKOFF_MONTHS:
+        return None
+    for k in kickoffs:
+        if KICK_FROM <= k - now <= KICK_UNTIL:
+            return k
+    return None
+
+
+def cfb_props_slots(day) -> list[tuple[datetime, str]]:
+    """College props' scheduled runs on one UTC date: (time, mode), in order."""
+    out = [(datetime(day.year, day.month, day.day, *CFB_PROPS_DAILY, tzinfo=UTC), "day")]
+    if day.weekday() == 5:
+        out += [(datetime(day.year, day.month, day.day, h, m, tzinfo=UTC), "kick") for h, m in CFB_PROPS_SAT]
+    return out
+
+
+def cfb_props_slot(now: datetime) -> tuple[datetime, str] | None:
+    """The College props run this check is for: the latest slot 40 minutes to 3 hours ago, with its mode (fix A4)."""
+    if now.month not in CFB_PROPS_MONTHS:
+        return None
+    past = [x for back in (1, 0) for x in cfb_props_slots((now - timedelta(days=back)).date())
+            if now - x[0] >= timedelta(minutes=40)]
+    if past and now - past[-1][0] < timedelta(hours=3):
+        return past[-1]
+    return None
 
 
 def props_close_due(now: datetime, kickoffs: list[datetime]) -> datetime | None:
@@ -394,7 +455,8 @@ def decide(runs: list[dict], since: datetime) -> tuple[bool, str]:
     return True, why
 
 
-def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: bool = False) -> int:
+def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: bool = False,
+               windows: list[datetime] = ()) -> int:
     """Seconds until the next check is worth making. `kickoffs`: NFL kickoff times to wake
     PROPS_LEAD minutes before (only when the closing-props clock is on); `soon`: a closing-props run
     was just started, so look again in 5 minutes in case the board-commits queue cancels it."""
@@ -406,6 +468,16 @@ def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: 
     for k in kickoffs:
         for t in (k - timedelta(minutes=PROPS_LEAD), k + timedelta(minutes=PROPS_AFTER)):
             if t > now and t.month in PROPS_MONTHS:
+                cands.append(t)
+    for k in windows:                             # fix A4: 75 minutes before each kickoff, both leagues
+        for w in KICK_WAKE:
+            t = k - timedelta(minutes=w)
+            if t > now and t.month in KICKOFF_MONTHS:
+                cands.append(t)
+    for back in (0, 1):                           # fix A4: the next College props check, a slot + 40 minutes
+        for t, _ in cfb_props_slots((now + timedelta(days=back)).date()):
+            t += timedelta(minutes=40)
+            if t > now and t.month in CFB_PROPS_MONTHS:
                 cands.append(t)
     for back in (0, 1):                           # the next daily props check: 12:47 UTC + 40 minutes
         day = (now + timedelta(days=back)).date()
@@ -510,6 +582,24 @@ def main() -> int:
                        inputs={"command": "all"}, title_has="(all)")
     else:
         print("Player props daily run: not due (checked from 40 minutes to 3 hours after 12:47 UTC).")
+    cps = cfb_props_slot(now)                    # fix A4
+    if cps:
+        acted |= safe_check(failed, f"College props, {cps[0]:%a %H:%M} UTC {cps[1]} run", "cfb-props.yml",
+                            cps[0] - timedelta(minutes=20), dry, inputs={"mode": cps[1]})
+    else:
+        print("College props: not due (checked from 40 minutes to 3 hours after 12:13 UTC, and 16:13, 20:13 and 23:13 UTC on Saturdays).")
+    windows = []
+    try:                                          # fix A4: Kickoff refresh alive before each kickoff window
+        windows = [k for k in board_kickoffs() if k > now]
+    except Exception as e:  # noqa: BLE001
+        print(f"Board kickoffs: could not be read ({type(e).__name__}: {str(e)[:120]}).")
+    kd = kickoff_due(now, windows)
+    if kd:
+        acted |= safe_check(failed, f"Kickoff refresh, {kd:%a %H:%M} UTC kickoff", "kickoff.yml",
+                            now - timedelta(minutes=KICK_RECENT), dry)
+    else:
+        nxt = f"next kickoff {windows[0]:%a %H:%M} UTC" if windows else "no kickoff on either board"
+        print(f"Kickoff refresh: not due ({nxt}; kept alive from 5 hours to 40 minutes before each kickoff).")
     pm = pm_slot(now)
     if pm:
         acted |= safe_check(failed, f"Polymarket US log, {pm:%a %H:%M} UTC run", "polymarket-us-log.yml", pm - timedelta(minutes=20), dry)
@@ -566,7 +656,7 @@ def main() -> int:
             print(f"NFL closing props: not due ({nxt}; started 30 to 8 minutes before each kickoff).")
     else:
         print("NFL closing props: clock off (repository variable PROPS_CLOSE_CLOCK is not \"on\").")
-    print(f"sleep={next_sleep(now, acted, kicks, soon)}")
+    print(f"sleep={next_sleep(now, acted, kicks, soon, windows)}")
     if failed:                                    # raised like a coverage alert: the job ends red after the sleep is recorded
         msg = f"Watchdog could not check: {', '.join(failed)} (GitHub API error; see the log)"
         print(f"ALERT {msg}")

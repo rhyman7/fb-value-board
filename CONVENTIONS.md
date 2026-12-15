@@ -613,7 +613,17 @@ boards in detail; this file is the rules.
   `props.yml` then takes closes within 30 minutes of kickoff, not 4 hours; fix C1, Dec 4, 2026,
   PROPS.md), and the Player props daily run (`props.yml` with command `all`) from 40 minutes to 3
   hours after 12:47 UTC when GitHub skipped it (fix C3, Dec 4, 2026; `props.yml`'s `run-name` ends
-  "(all)" or "(close)" so the two can be told apart: keep it), and edits nothing. **Prop coverage
+  "(all)" or "(close)" so the two can be told apart: keep it), **Kickoff refresh** (fix A4, Dec 15,
+  2026: GitHub started 1-3 of its 48 runs a day and 6 of 12 NFL kickoff windows Dec 1-15 had no run
+  alive before them; when a kickoff on `docs/data.json` or `docs/cfb/data.json` is 5 hours to 40
+  minutes away and no `kickoff.yml` run is queued, running or started in the last 10 minutes, it
+  starts one, which plans the window's 35- and 20-minute refreshes itself; the chain wakes 75 and 45
+  minutes before each kickoff of either league) and **College props** (fix A4; from 40 minutes to 3
+  hours after 12:13 UTC daily with mode `day`, and after 16:13, 20:13 and 23:13 UTC on Saturdays with
+  mode `kick`, the same rule as the daily Player props run; `CFB_PROPS_DAILY` / `CFB_PROPS_SAT` in the
+  script must match `cfb-props.yml`'s cron). No football workflow starts on `workflow_run`, so the
+  basketball gap where an Actions-token run raises no `workflow_run` event (bb-value-board fix H20)
+  doesn't apply here. It edits nothing. **Prop coverage
   (fix C3):** `scripts/props_coverage.py` writes `docs/props/coverage.json` at the end of Player
   props, College props, Update board and Update college board: each board game's opening, pricing
   and closing prop snapshot times, the newest prop price, the board's build time and both weeks.
