@@ -377,3 +377,21 @@ def test_main_starts_cfb_props_and_kickoff_when_github_skipped_them(monkeypatch,
     names = {w: b for w, b in started}
     assert names["cfb-props.yml"] == {"ref": "main", "inputs": {"mode": "kick"}}
     assert names["kickoff.yml"] == {"ref": "main"}
+
+
+# ---- Dec 15, 2026: QB starter check revive ----
+
+def test_qb_slot_noon_est_monday_to_saturday():
+    d = lambda day, h, m: datetime(2026, 12, day, h, m, tzinfo=UTC)
+    assert W.qb_slot(d(15, 17, 30)) is None                     # Tuesday, under 40 minutes
+    assert W.qb_slot(d(15, 17, 40)) == d(15, 17, 0)
+    assert W.qb_slot(d(15, 19, 55)) == d(15, 17, 0)
+    assert W.qb_slot(d(15, 20, 0)) is None                      # 3 hours on
+    assert W.qb_slot(d(19, 18, 0)) == d(19, 17, 0)              # Saturday
+    assert W.qb_slot(d(20, 18, 0)) is None                      # Sunday: no check
+    assert W.qb_slot(datetime(2026, 6, 2, 18, 0, tzinfo=UTC)) is None   # out of season
+
+
+def test_next_sleep_wakes_for_the_qb_check():
+    now = datetime(2026, 12, 16, 17, 10, tzinfo=UTC)            # Wednesday, 10 minutes after the slot
+    assert W.next_sleep(now, False) <= 30 * 60 + 60
