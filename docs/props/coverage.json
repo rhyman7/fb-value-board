@@ -1,5 +1,5 @@
 {
- "written": "2026-12-15T08:45:46Z",
+ "written": "2026-12-15T10:02:31Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -176,15 +176,15 @@
   "board_week": 20,
   "board_built": "2026-12-14T15:50:00Z",
   "props_week": 15,
-  "newest_price": "2026-12-12T05:51:05Z",
+  "newest_price": "2026-12-15T10:02:30Z",
   "games": [
    {
     "id": "2026_20_KENN_TLSA",
     "week": 20,
     "label": "KENN at TLSA",
     "kickoff": "2026-12-15T22:30:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-15T10:02:30Z",
     "close": null
    },
    {
@@ -192,8 +192,8 @@
     "week": 20,
     "label": "BUFF at UNT",
     "kickoff": "2026-12-16T02:00:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-15T10:02:30Z",
     "close": null
    },
    {
@@ -201,8 +201,8 @@
     "week": 20,
     "label": "USA at FRES",
     "kickoff": "2026-12-17T00:30:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-15T10:02:30Z",
     "close": null
    },
    {
