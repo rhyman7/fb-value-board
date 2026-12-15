@@ -263,7 +263,9 @@ def summary(x: pd.DataFrame) -> dict:
     if "pn_over" in dec:                          # weeks priced with both: the page shows only the New chances (Oct 31, 2026)
         nw = dec["pn_over"] / (dec["pn_over"] + dec["pn_under"])
         ours = nw.where(nw.notna(), ours)
-    mv = main.apply(_move, axis=1).dropna() if len(main) else pd.Series(dtype=float)
+    # line moves leave out the same starter-conflict rows as the record (fix H12, Dec 15, 2026; review F-17)
+    mvm = main[~conflict.loc[main.index]]
+    mv = mvm.apply(_move, axis=1).dropna() if len(mvm) else pd.Series(dtype=float)
     fl = []
     for side in ("over", "under"):
         f = x[x[f"flag_{side}"] & x["result"].isin(["win", "loss", "push"])]

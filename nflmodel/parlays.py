@@ -52,6 +52,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -89,6 +90,7 @@ PULL_MAX = 0.075      # the model moves a prop chance at most 7.5 points off the
 CONFLICT = 0.25       # model and books more than 25 points apart: different news (injury, role); left out
 MOVE_LO, MOVE_HI = 0.55, 0.95     # moved prop lines kept between these chances
 MOVE_MAX = 6          # at most this many moved lines per player, stat and side
+STARTER_RE = re.compile(r"(?:^|,)starter(?:,|$)")   # the prop row's why_not names a starter conflict (Dec 10, 2026)
 # College props priced off the books (experiments/out/cfb_props_real_lines.json, Nov 1, 2026: on
 # 2025's lines the model alone was worse than the books and the NFL nudge didn't clear 2 SE; from
 # Nov 13, 2026 two-sided main lines carry the provisional [whats_live: cfb-props-nudge] nudge below): two-sided lines at the
@@ -364,12 +366,22 @@ def curve_at(s: list[float], x: float) -> float:
     return lo + (x - k) * (hi - lo)
 
 
+def merge_prices(into: dict, more: dict) -> None:
+    """Add a second quote's book prices to a leg's: a book missing from the leg is added, and a book
+    in both keeps the better price for the bettor (the higher American odds)."""
+    for b, v in more.items():
+        if v is not None and (into.get(b) is None or int(v) > int(into[b])):
+            into[b] = int(v)
+
+
 def nfl_prop_legs(props_path: Path | list[Path], outlook_path: Path, roles: dict, names: dict, now: dt.datetime) -> list[dict]:
     rows = [r for r in _latest_props(props_path) if r.get("ko") and dt.datetime.fromisoformat(r["ko"].replace("Z", "+00:00")) > now]
     outlook = json.loads(outlook_path.read_text()) if outlook_path.exists() else {"players": {}, "stats": {}}
-    legs, offset, seen, main_line = [], {}, set(), {}
+    legs, offset, seen, main_line, by_key = [], {}, set(), {}, {}
     for r in rows:
         stat, bk = r["s"], r.get("bk") or {}
+        if STARTER_RE.search(r.get("wn") or ""):
+            continue                     # starter unclear (propmarket.starter_conflict): the Props section hides him too
         po, pu, pp = r.get("po"), r.get("pu"), r.get("pp") or 0.0
         if po is None:
             continue
@@ -406,18 +418,24 @@ def nfl_prop_legs(props_path: Path | list[Path], outlook_path: Path, roles: dict
                              "w": _r(w), "wv": _r(wv), "h": _r(pp), "pm": _r(pm), "pk": _r(pk), "bk": prices, "src": "blend", "t": [],
                              "c": {"k": "prop", "p": r["id"], "tm": r["t"], "r": role, "s": stat, "dir": side}})
                 seen.add((r["g"], r["id"], stat, side, float(r["L"])))
+                by_key[(r["g"], r["id"], stat, side, float(r["L"]))] = legs[-1]
         elif r["alt"]:
             fair = [_fair_rung(q[0]) for b, q in bk.items() if b in BOOKS and q and q[0] is not None]
             if not fair:
+                continue
+            prices = {BOOKS[b]: int(q[0]) for b, q in bk.items() if b in BOOKS and q and q[0] is not None}
+            key = (r["g"], r["id"], stat, "over", float(r["L"]))
+            if key in seen:
+                # a rung at the same line as a main line: the main line's leg stays (its two-sided price is the
+                # better read of the chance), but a book that posts only the rung there still offers that price
+                # (fix H12, Dec 15, 2026; review F-17). Each book keeps the better of the two prices.
+                if key in by_key:
+                    merge_prices(by_key[key]["bk"], prices)
                 continue
             f = float(np.mean(fair))
             if abs(po - f) > CONFLICT:
                 continue
             w = f + _pull(po - f, W_RUNG)
-            prices = {BOOKS[b]: int(q[0]) for b, q in bk.items() if b in BOOKS and q and q[0] is not None}
-            key = (r["g"], r["id"], stat, "over", float(r["L"]))
-            if key in seen:
-                continue
             seen.add(key)
             offset.setdefault((r["g"], r["id"], stat), []).append((float(r["L"]), w, f))
             legs.append({**base, "lab": rung_label(r["n"], r["L"], stat),

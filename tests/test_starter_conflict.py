@@ -58,3 +58,16 @@ def test_qb_check_raises_the_board_disagreeing_with_itself():
     body = qbcheck.issue_body({"disagree": [], "compared": 2, "checked_utc": "x", "own": own, "books": [{"game_id": "g1", "team": "WAS", "posted": "Jayden Daniels"}]})
     assert "game card has **Jayden Daniels**" in body and "books post passing lines for **Jayden Daniels**" in body
     assert "Starter conflicts" not in qbcheck.issue_body({"disagree": [], "compared": 2, "checked_utc": "x"})
+
+
+def test_conflicted_rows_stay_out_of_the_line_moves_fix_h12():
+    """Fix H12 (review F-17): the summary's line-move stats leave out starter-conflict rows, as
+    the rest of the record does."""
+    x = pd.DataFrame({
+        "market": ["player_pass_yds", "player_pass_yds"], "stat": ["pass_yds"] * 2, "pos": ["QB"] * 2,
+        "player_id": ["a", "b"], "game_id": ["g"] * 2, "result": ["win", "loss"], "fair_over": [0.5, 0.5],
+        "p_over": [0.0, 0.6], "p_under": [1.0, 0.4], "price_under": [-110, -110], "flag_over": [False] * 2, "flag_under": [False] * 2,
+        "why_not": ["edge,ev,role,starter,paused", "role,paused"],
+        "line": [250.5, 220.5], "close_line": [180.5, 225.5], "close_fair_over": [0.5, 0.5]})
+    s = propboard.summary(x)
+    assert s["moved_n"] == 1 and s["moved_points"] == 5.0 and s["moved_toward"] == 1.0
