@@ -253,3 +253,16 @@ def test_fair_and_needs_count_a_push_as_the_stake_returned_fix_h10(tmp_path):
     assert o["two"]["fair"] == pytest.approx((1 - h) / w * (1 - h) / 0.4652)          # different games: the product
     assert o["none"]["fair"] == pytest.approx(1 / (0.52 * 0.5)) and o["none"]["Pwin"] == pytest.approx(0.26)
     assert o["none"]["need"] == pytest.approx((1 / 0.26 - 1) / 1.25 + 1)               # no pushes: as before
+
+
+def test_moved_line_anchor_reads_the_curve_at_the_posted_line_fix_h11():
+    """Fix H11 (review F-11, Dec 15, 2026): the moved-line correction reads today's curve at the
+    posted line itself, interpolated between grid points, not at the nearest grid point."""
+    import pytest
+    from nflmodel.parlays import curve_at
+    s = [0.9, 0.7, 0.5, 0.3, 0.1]                 # P(stat >= k x step), k = 1..5
+    assert curve_at(s, 0.4) == pytest.approx(1 - 0.4 * 0.1)          # a 1.5-yd line, step 5: not 1.0
+    assert curve_at(s, 0.0) == 1.0 and curve_at(s, -1) == 1.0         # 1.0 only below the first point
+    assert curve_at(s, 2.0) == pytest.approx(0.7)                      # on a grid point: that point
+    assert curve_at(s, 6.4) == pytest.approx(0.0) and curve_at(s, 5.5) == pytest.approx(0.05)
+    assert curve_at(s, 2.6) == pytest.approx(0.7 - 0.6 * 0.2)          # 31.5 yds at step 5 reads between 30 and 35
