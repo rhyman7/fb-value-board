@@ -236,7 +236,10 @@ def features(table: pd.DataFrame, R: dict) -> pd.DataFrame:
     out["snap_last2"] = played_snap.groupby(f["player_id"]).transform(lambda s: s.rolling(2, min_periods=1).mean().ffill().shift())
     out["snap_trend"] = out["snap_last2"] - out["snap_avg"]
     # a new team: his team differs from the last team he played for
-    lastteam = f["team"].where(use.reindex(f.index)).groupby(f["player_id"]).transform(lambda s: s.ffill().shift())
+    # the played/active mask from f itself: asof sorts and resets the index, so `use` (t's order) lined up with
+    # the wrong rows whenever the input wasn't already sorted by player and t (fix H17, Dec 15, 2026; review F-18)
+    played_f = f["played"].astype(bool) & (f["active"] == 1)
+    lastteam = f["team"].where(played_f).groupby(f["player_id"]).transform(lambda s: s.ffill().shift())
     out["new_team"] = ((lastteam.notna()) & (lastteam != f["team"])).astype(float)
     out = out.reset_index(drop=True)
     # depth chart, this week
