@@ -466,6 +466,18 @@ def check(name: str, workflow: str, since: datetime, dry: bool, inputs: dict | N
     return True
 
 
+def safe_check(failed: list, name: str, *args, **kw) -> bool:
+    """check() that never stops the Watchdog (fix H16, Dec 15, 2026): a GitHub API error on one check is
+    printed and noted, the remaining checks still run, and main() raises it as an alert at the end (the
+    job ends red after the sleep is recorded, so the chain carries on)."""
+    try:
+        return check(name, *args, **kw)
+    except Exception as e:  # noqa: BLE001
+        print(f"{name}: could not be checked ({type(e).__name__}: {str(e)[:120]}).")
+        failed.append(name)
+        return False
+
+
 def previous_check(now: datetime) -> datetime:
     """When the previous Watchdog run started, so each coverage problem is raised once; an hour ago if unknown."""
     try:
@@ -482,25 +494,25 @@ def main() -> int:
     dry = "--dry-run" in sys.argv[1:]
     now = datetime.now(UTC)
     print(f"Watchdog check at {now:%Y-%m-%d %H:%M} UTC ({now.astimezone(ET):%a %-I:%M %p} ET)")
-    acted = False
+    acted, failed = False, []
     slot = market_slot(now)
     if slot:
-        acted |= check(f"Market lines, {slot:%H:%M} UTC snapshot", "market.yml", slot - timedelta(minutes=20), dry)
+        acted |= safe_check(failed, f"Market lines, {slot:%H:%M} UTC snapshot", "market.yml", slot - timedelta(minutes=20), dry)
     else:
         print("Market lines: not due (checked from 40 minutes to 3 hours after 02:05, 14:05 and 20:05 UTC).")
     if availability_window(now):
-        acted |= check("College availability", "cfb-availability.yml", now - timedelta(minutes=40), dry)
+        acted |= safe_check(failed, "College availability", "cfb-availability.yml", now - timedelta(minutes=40), dry)
     else:
         print("College availability: outside the Game Day report hours.")
     pslot = props_daily_slot(now)
     if pslot:
-        acted |= check(f"Player props, {pslot:%H:%M} UTC daily run", "props.yml", pslot - timedelta(minutes=20), dry,
+        acted |= safe_check(failed, f"Player props, {pslot:%H:%M} UTC daily run", "props.yml", pslot - timedelta(minutes=20), dry,
                        inputs={"command": "all"}, title_has="(all)")
     else:
         print("Player props daily run: not due (checked from 40 minutes to 3 hours after 12:47 UTC).")
     pm = pm_slot(now)
     if pm:
-        acted |= check(f"Polymarket US log, {pm:%a %H:%M} UTC run", "polymarket-us-log.yml", pm - timedelta(minutes=20), dry)
+        acted |= safe_check(failed, f"Polymarket US log, {pm:%a %H:%M} UTC run", "polymarket-us-log.yml", pm - timedelta(minutes=20), dry)
     else:
         print("Polymarket US log: not due (checked from 40 minutes after each of its runs).")
     alerts = []
@@ -540,10 +552,14 @@ def main() -> int:
             f.write("".join(a + "\n" for a in alerts))
     kicks, soon = [], False
     if clock_on():
-        kicks = [k for k in nfl_kickoffs() if k > now - timedelta(minutes=PROPS_AFTER)]
+        try:
+            kicks = [k for k in nfl_kickoffs() if k > now - timedelta(minutes=PROPS_AFTER)]
+        except Exception as e:  # noqa: BLE001
+            print(f"NFL kickoffs: could not be read ({type(e).__name__}: {str(e)[:120]}).")
+            failed.append("NFL kickoffs")
         k = props_close_due(now, kicks)
         if k:
-            soon = check(f"NFL closing props, {k:%a %H:%M} UTC kickoff", "props.yml", k - timedelta(minutes=PROPS_FROM),
+            soon = safe_check(failed, f"NFL closing props, {k:%a %H:%M} UTC kickoff", "props.yml", k - timedelta(minutes=PROPS_FROM),
                          dry, inputs={"command": "close"}, ignore_cancelled=True)
         else:
             nxt = f"next kickoff {kicks[0]:%a %H:%M} UTC" if kicks else "no kickoff on the board"
@@ -551,6 +567,12 @@ def main() -> int:
     else:
         print("NFL closing props: clock off (repository variable PROPS_CLOSE_CLOCK is not \"on\").")
     print(f"sleep={next_sleep(now, acted, kicks, soon)}")
+    if failed:                                    # raised like a coverage alert: the job ends red after the sleep is recorded
+        msg = f"Watchdog could not check: {', '.join(failed)} (GitHub API error; see the log)"
+        print(f"ALERT {msg}")
+        if os.environ.get("ALERT_FILE"):
+            with open(os.environ["ALERT_FILE"], "a") as f:
+                f.write(msg + "\n")
     return 0
 
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import http.client
 import json
 import os
 import time
@@ -93,6 +94,9 @@ class Client:
                 why = f"HTTP {e.code}"
             except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
                 why = str(getattr(e, "reason", None) or e)
+            except (http.client.HTTPException, json.JSONDecodeError) as e:
+                # a response cut off part-way (IncompleteRead) or not JSON: retried like a dropped connection (fix H16)
+                why = f"{type(e).__name__}: {str(e)[:80]}"
             if i == len(RETRY_WAITS):
                 raise ApiError(f"{what}: {why}, after {i} retries") from None
             print(f"  {what}: {why}; retrying in {RETRY_WAITS[i]}s")

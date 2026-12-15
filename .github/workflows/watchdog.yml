@@ -59,7 +59,7 @@ jobs:
           set -o pipefail
           python scripts/watchdog.py | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY"
           grep '^sleep=' out.txt | tail -1 >> "$GITHUB_OUTPUT"
-      # Fix C3 / C7: a new prop-coverage or injury-file problem fails this job (after the sleep is
+      # Fix C3 / C7 (and H16: a check that hit a GitHub API error): a new problem fails this job (after the sleep is
       # recorded, so the chain below still runs), the alert shows in the summary and GitHub emails.
       - name: Alert on a prop-coverage or injury-file problem
         if: always()

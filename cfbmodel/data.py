@@ -93,15 +93,26 @@ def _num(x):
     return pd.to_numeric(x, errors="coerce")
 
 
-def _add_scheduled(s: pd.DataFrame, season: int) -> pd.DataFrame:
-    """Add games not yet played from the full schedule file. Failure leaves the schedule as is."""
+class SourceFailed(RuntimeError):
+    """A college source that has worked this season failed or came back empty on a live refresh (fix H16):
+    raised into fetchguard, which retries and then stops the build instead of saving a games file without it."""
+
+
+def _add_scheduled(s: pd.DataFrame, season: int, strict: bool = False, fetch=None) -> pd.DataFrame:
+    """Add games not yet played from the full schedule file. Failure leaves the schedule as is, except
+    with `strict` (a live refresh of a season whose games file is saved, fix H16, Dec 15, 2026): then a
+    failed or empty download raises SourceFailed, so the build stops rather than drop this week's games."""
+    def go():
+        req = urllib.request.Request(C.FULL_SCHEDULE.format(s=season), headers={"User-Agent": "cfb-model"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return pd.read_csv(io.BytesIO(r.read()))
     try:
-        def go():
-            req = urllib.request.Request(C.FULL_SCHEDULE.format(s=season), headers={"User-Agent": "cfb-model"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return pd.read_csv(io.BytesIO(r.read()))
-        f = _retry(go)
+        f = _retry(fetch or go)
+        if not len(f):
+            raise ValueError("empty file")
     except Exception as exc:
+        if strict:
+            raise SourceFailed(f"full schedule {season}: {exc}") from exc
         print(f"  no full schedule for {season} ({exc})")
         return s
     f = f[~f["id"].isin(s["game_id"]) & ~f["status_type_completed"].fillna(False).astype(bool)]
@@ -116,10 +127,12 @@ def _add_scheduled(s: pd.DataFrame, season: int) -> pd.DataFrame:
     return pd.concat([s, add], ignore_index=True)
 
 
-def reduce_games(season: int) -> pd.DataFrame:
+def reduce_games(season: int, saved: pd.DataFrame | None = None) -> pd.DataFrame:
+    """The season's games. `saved` is the games file already in the cache on a live refresh: a source it
+    shows has worked this season (the schedule, its lines) must not fail or come back empty (fix H16)."""
     s = _get("schedule", season)
     t = _get("teams", season)
-    s = _add_scheduled(s, season)
+    s = _add_scheduled(s, season, strict=saved is not None and len(saved) > 0)
     fbs = t[t["classification"] == "fbs"]
     name = dict(zip(fbs["team_id"].astype(int), fbs["school"]))
     s = s[s["home_id"].isin(name) | s["away_id"].isin(name)].copy()
@@ -142,9 +155,14 @@ def reduce_games(season: int) -> pd.DataFrame:
     g.loc[~done, ["home_score", "away_score"]] = np.nan
     g = g.drop(columns="status")
 
+    lines_worked = saved is not None and "spread_line" in saved and saved["spread_line"].notna().any()
     try:
         ln = _get("lines", season)
-    except Exception:
+        if lines_worked and not len(ln):
+            raise ValueError("empty file")
+    except Exception as exc:
+        if lines_worked:                # spreads, totals, talent, returning production, venues: stop, don't save without them
+            raise SourceFailed(f"lines {season}: {exc}") from exc
         ln = pd.DataFrame(columns=["game_id"])
     keep = {"spread": "cfb_spread", "spread_open": "cfb_spread_open", "over_under": "total_line",
             "over_under_open": "open_total", "wind_speed": "wind", "temperature": "temp",
@@ -255,7 +273,8 @@ def load_season(season: int, refresh: bool = False, verbose: bool = True):
         from . import extra
         if verbose:
             print(f"  downloading {season} ...", flush=True)
-        g = reduce_games(season)
+        saved = pd.read_csv(paths[0]) if refresh and paths[0].exists() else None
+        g = reduce_games(season, saved=saved)
         raw = _get_pbp(season)
         tg, qb = reduce_pbp(season, g, raw)
         g.to_csv(paths[0], index=False)
