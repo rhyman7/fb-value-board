@@ -201,6 +201,17 @@ smaller and less certain than for receiving. The books are still the better fore
 line (the gap is above zero almost everywhere), so this narrows the gap; it does not close it,
 and no prop bets are flagged.
 
+### The new_team input lined up with the wrong rows (fixed Dec 15, 2026; fix H17)
+
+`roles.features` built the "new team" flag (his team differs from the last team he played for) with a
+played/active mask taken from its input and reindexed onto the sorted frame `players.asof` returns, so on
+the unsorted New-projections input 11.8% of 2019-25 rows had the wrong flag. Fixed Dec 15. The parity check
+(T3: board vs fixed, PFF inputs, walk-forward from 2014) found no real change in accuracy: 8 of 32 measures
+better by more than 1 SE (game-day receiving yards 2019-25 RMSE −0.032 ± 0.014), 4 worse (bet-time RB
+carries Brier at DK/FD lines 2023-25 +0.0030 ± 0.0011, the largest). Week 15 at the change, bet-time: mean
+|change| 0.28 carries, 1.5 rushing yds, 0.11 receptions, 1.0 receiving yds; largest about 8 yds. January
+rechecks bet-time RB carries props. Results: Project doc claude/h17-t3-new-team-parity-results-2026-12-15.md.
+
 ## Long plays (tested October 2026, not adopted)
 
 Ryan's question: would projections be more accurate if a player's efficiency ignored his

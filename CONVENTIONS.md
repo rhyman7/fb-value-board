@@ -2064,6 +2064,16 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   back to the NFL keys when a college file hasn't been rebuilt. Prop-with-game pairs in college still
   use the NFL values. Refit only at the January recheck (rerun the script; it fits every finished
   college season). PROPS.md, "College side-and-total correlation".
+- **Role inputs read on the sorted frame (fix H17, Dec 15, 2026; review F-18).** `players.asof` sorts by
+  player and `t` and resets the index, so any mask built on its input must be rebuilt from its output.
+  `roles.features` built `new_team` with the input's played/active mask reindexed onto the sorted frame;
+  the New projections' input (`players.walk_forward` output) is not sorted, so 11.8% of 2019-25 rows and
+  11.5% of 2026 rows carried the wrong flag (rate 9.9% vs 11.2% correct). Fixed by building the mask from
+  the sorted frame. Parity check T3 (`experiments/new_team_parity_t3.py`, Project doc
+  `claude/h17-t3-new-team-parity-results-2026-12-15.md`): 8 of 32 measures better by more than 1 SE, 4
+  worse (largest: bet-time RB carries Brier at DK/FD lines 2023-25, +0.0030 ± 0.0011); Ryan's call (A):
+  ship it, as a fix to how an input is read, and recheck bet-time RB carries props in January.
+  `tests/test_new_team_mask_h17.py`.
 - **One set of player projections** (Ryan's call, Oct 31, 2026). The New projections
   (`nflmodel/players_ml.py`) replace the current ones wherever `players_ml.ADOPT` covers the stat
   and position (RB carries and rushing yards; WR and RB receptions and receiving yards); every
