@@ -820,10 +820,12 @@ not projected high under L (rushing +1.3 ± 2.4, receiving −1.9 ± 1.5). Nothi
 
 ## College passing-TD correction, refit versions (plan T1, Dec 15, 2026): tuning done, holdout waits for the bowls
 
-**Tuning stage only. B and C both pass tuning; B (lower 2025 Brier) goes to the holdout, read after the CFP final with 100+ lines. Nothing on the boards changed.** Plan: Project doc `claude/plan-t1-cfb-pass-td-correction-refit-2026-12-15.md`; results `claude/t1-cfb-pass-td-refit-results-2026-12-15.md`; script `experiments/cfb_pass_td_refit_t1.py`.
+**Tuning stage only. B and C both pass tuning; the rule's pick was B, but Ryan moved the holdout to C (below). Nothing on the boards changed.** Plan: Project doc `claude/plan-t1-cfb-pass-td-correction-refit-2026-12-15.md`; results `claude/t1-cfb-pass-td-refit-results-2026-12-15.md`; script `experiments/cfb_pass_td_refit_t1.py`.
 After fix H2 the board uses the college `pass_td` map alone (A). On 2025 DK/FD closing lines (629 lines, 379 games), candidate minus A:
 B (isotonic on 2023-24, unbounded, identity outside its range) Brier −0.0035 ± 0.0015, log loss −0.0078 ± 0.0032;
 C (logit shift, c = −0.037 ± 0.060) Brier −0.00036 ± 0.00036, log loss −0.0009 ± 0.0008. Books' Brier 0.24214 vs A 0.24195.
 **B's fitted map has a top step at 1.0 for raw chances 0.773-0.820 and returns to the raw chance above 0.820**: it would show 100% for
 16 of the 79 college QB passing-TD curves on Dec 15 and is not monotone at its upper edge. That is the H2 problem again; the
 2025 lines never reached that band. 2023 lines matched at 55% (DK's 2023 names carry team codes), 2024 90%, 2025 93%.
+**Ryan's call (Dec 15, 2026): the holdout version is C, not B.** Chosen after the tuning results were seen, so C can come back
+at most as a trade-off, never a clean keep; B is not taken further. The holdout is read after the CFP final (100+ lines).
