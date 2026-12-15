@@ -1970,6 +1970,15 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   books do not allow this combination" (196 of 1,144 both-quarterback groups were). No two-leg
   chance changes. `tests/test_parlays.py` runs the page's own code in node (skipped where node
   is missing) and checks `docs/parlays.html` is the same file.
+- **Parlays page simulation generator (fix H9, Dec 14, 2026; review F-05).** `normals` in
+  `site/parlays.html` drew from an LCG whose multiply passed 2^53, so it lost bits and cycled every
+  10,466 draws: 5,605 distinct rows of 20,000, and three independent 50% legs priced at 11.9%
+  instead of 12.5% (3+ leg same-game slips about 1-6% low, relative). It now uses mulberry32 with
+  the same fixed seed (12345), so prices stay stable between loads; any generator used for pricing
+  must keep its arithmetic in exact 32-bit integers (`Math.imul`, `>>> 0`). At the change, live 3-
+  and 4-leg same-game slips rose about 2-3 points; 2-leg prices (no simulation) are unchanged.
+  Across 200 seeds the simulation is unbiased; with seed 12345 a single slip can sit up to about
+  2 simulation SEs (±0.5 pts at 12%) from the exact answer. `tests/test_parlays.py` (h9).
 - **Same-game pairs record** (`nflmodel/sgplog.py`, Dec 4, 2026, fix B5; records only). The Parlays
   record logs only different-game parlays, so the same-game links had no live record. Each time the
   leg files are written, `parlaylog.update` also logs, for this week's games still to kick off, one

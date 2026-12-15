@@ -164,3 +164,44 @@ def test_parlays_page_joint_chance_never_exceeds_a_pair_inside_it(tmp_path):
     assert out["slip3"] <= min(out["pairs"]) + 1e-9 and out["search3"] <= min(out["pairs"]) + 1e-9
     assert out["slip3"] > 0.5 * min(out["pairs"])                       # and not crushed either
     assert out["four"]["ok"] and 0 < out["four"]["p"] < 0.4 * 0.4 * 1.5
+
+
+_RNG_JS = r"""
+const fs = require("fs");
+const h = fs.readFileSync(process.argv[2], "utf8"), m = h.match(/<script>([\s\S]*?)<\/script>/g);
+const c = m[m.length - 1].replace(/^<script>|<\/script>$/g, "");
+const b = c.slice(c.indexOf("function Phi("), c.indexOf("function legPrice("));
+const J = new Function("CORR", "GAMES", b + ";return {jointGroup, normals, bothWin};")({nfl: {props: {}, game: {}}}, {});
+const ind = ps => ps.map((w, i) => ({lg: "nfl", g: "X", m: "prop", s: "s" + i, d: "over", L: 0.5, w, h: 0, tm: "A", c: {p: "p" + i}}));
+const out = {distinct: new Set(J.normals(20000, 8).map(r => r.join(","))).size, indep: []};
+for (const ps of [[.5,.5,.5], [.5,.5,.5,.5], [.5,.5,.5,.5,.5], [.5,.5,.5,.5,.5,.5], [.3,.6,.8], [.7,.7,.7,.7], [.2,.5,.9,.6,.4], [.8,.8,.8]])
+  out.indep.push({ps, p: J.jointGroup(ind(ps), true).p});
+out.two = J.jointGroup(ind([.45, .6]), true).p; out.two_exact = J.bothWin(.45, .6, 0);
+console.log(JSON.stringify(out));
+"""
+
+
+def test_parlays_page_simulation_is_unbiased_fix_h9(tmp_path):
+    """Fix H9 (review F-05, Dec 14, 2026): the slip's same-game simulation uses a seeded mulberry32.
+    The old generator multiplied past 2^53 and cycled (5,605 distinct rows of 20,000), pricing three
+    independent 50% legs at 0.1187 instead of 0.125. Independent legs now land within 3 simulation SEs
+    of the exact product for 3-6 legs, every row is distinct, and a 2-leg price (no simulation) is exact."""
+    import json
+    import math
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    import pytest
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "site" / "parlays.html").read_text() == (root / "docs" / "parlays.html").read_text()
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    js = tmp_path / "rng.js"
+    js.write_text(_RNG_JS)
+    out = json.loads(subprocess.run(["node", str(js), str(root / "site" / "parlays.html")], capture_output=True, text=True, check=True).stdout)
+    assert out["distinct"] == 20000
+    for r in out["indep"]:
+        ex = math.prod(r["ps"])
+        assert abs(r["p"] - ex) <= 3 * math.sqrt(ex * (1 - ex) / 20000), r
+    assert out["two"] == pytest.approx(out["two_exact"], abs=1e-9) and out["two"] == pytest.approx(0.27, abs=1e-6)
