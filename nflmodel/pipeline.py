@@ -39,6 +39,14 @@ def fetch_player_data(load, tries: int | None = None, wait: float | None = None,
     return fetchguard.guarded(load, "player data", worked_before, tries, wait, sleep, say)
 
 
+def boosted_first() -> int:
+    """First season the boosted player projections (players_ml.walk_forward) cover on a board
+    build: the holdout start on every build, backtest or not (fix T4, Dec 15, 2026). DvP and the
+    Questionable multiplier are fitted on 2019-25 rows of that frame, so a quick build must see
+    the same boosted rows as the Tuesday backtest build."""
+    return C.HOLDOUT_FROM
+
+
 def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) -> dict:
     say = print if verbose else (lambda *a, **k: None)
     say("Loading data ...")
@@ -101,16 +109,18 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
         upcoming_ids = set(frame.loc[~frame.played & frame.spread_line.notna() & (frame.season == season), "game_id"])
         # the New projections (players_ml.py), which replace the current ones for the stats and
         # positions in players_ml.ADOPT: trained on every earlier season's walk-forward
-        # projections, so the full walk-forward runs every time. On backtest runs the boosted step
-        # also runs walk-forward over the holdout seasons, so the Players page's record grades
-        # the projections the board shows.
+        # projections, so the full walk-forward runs every time. The boosted step also runs
+        # walk-forward over the holdout seasons on every build (fix T4, Dec 15, 2026: before, only
+        # backtest runs did), because DvP and the Questionable multiplier below are fitted on those
+        # seasons' rows: every build now fits them on the projections the board shows, and a quick
+        # build gives the same player board as a backtest build from the same inputs.
         pall, new, ml = None, None, None
         try:
             say("New projections (role inputs, boosted model) ...")
             from . import players_ml, roles
             R = R if R is not None else roles.load_all(games, refresh_current=refresh, verbose=False)
             pall = players.walk_forward(ptable, first_test=C.FIRST_TEST_SEASON)
-            ml = players_ml.questionable(players_ml.walk_forward(players_ml.add_features(pall, R), first=C.HOLDOUT_FROM if with_backtest else season),
+            ml = players_ml.questionable(players_ml.walk_forward(players_ml.add_features(pall, R), first=boosted_first()),
                                          first=C.FIRST_TEST_SEASON, snaps=R.get("snaps"))
             new = ml[ml["season"] == season]
             print("  PFF route inputs:", "on" if players_ml.feats_for(ml) != players_ml.FEATS else "off (no private PFF data; as before Nov 5, 2026)")
