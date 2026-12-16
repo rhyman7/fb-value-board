@@ -319,6 +319,7 @@ def cmd_backfill(client, season: int, max_credits: int, mk: list[str]):
 
 def cmd_grade():
     _regrade_no_snap_once()
+    _regrade_wrong_week_once()
     n = PLOG.grade()
     s = PLOG.summarize()
     print(f"  graded {n} rows")
@@ -343,6 +344,22 @@ def _regrade_no_snap_once():
         mark.write_text(json.dumps({"done": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "rows_voided": n}) + "\n")
     except Exception as exc:   # noqa: BLE001
         print(f"  no-snap regrade skipped: {exc}")
+
+
+def _regrade_wrong_week_once():
+    """Open item A12 (Dec 15, 2026): regrade the props voided because the log carried the board's week
+    instead of the game's, once, on the first grading run after the merge (scripts/regrade_wrong_week.py;
+    done marker data/props/regrade_wrong_week.json). Same reasons as _regrade_no_snap_once."""
+    mark = PLOG.DIR / "regrade_wrong_week.json"
+    if mark.exists():
+        return
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+        import regrade_wrong_week
+        n = regrade_wrong_week.main(write=True)
+        mark.write_text(json.dumps({"done": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "rows_regraded": n}) + "\n")
+    except Exception as exc:   # noqa: BLE001
+        print(f"  wrong-week regrade skipped: {exc}")
 
 
 def main():

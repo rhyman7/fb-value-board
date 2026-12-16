@@ -185,6 +185,36 @@ def test_log_is_append_only_and_grades(tmp_path, monkeypatch):
     assert s["all"]["bets"] == 1 and s["all"]["record"] == "1-0-0"
 
 
+def test_log_week_comes_from_the_game_not_the_board(tmp_path, monkeypatch):
+    """Open item A12 (Dec 15, 2026): a game priced while the board is still on the week before is
+    logged under its own week, graded against its own week's availability, and summarized there."""
+    monkeypatch.setattr(PM, "FLAGS_ON", True)
+    for name in ("LOG", "LOG_NEW", "RESULTS", "SNAPS", "WEEKLY", "SUMMARY"):
+        monkeypatch.setattr(PLOG, name, tmp_path / Path(getattr(PLOG, name)).name)
+    board = _toy_board()
+    o = PM.match(_toy_odds(), board, [{"id": "2026_09_DAL_PHI", "home": "PHI", "away": "DAL"}])
+    b = PM.price(PM.consensus(o), board, _toy_model())
+    b["event_id"] = "e1"
+    PLOG.append_priced(b, "flag", 2026, 8)                         # the board is still on week 8
+    assert set(PLOG.read_log()["week"]) == {9}
+    assert PLOG.game_week("2026_09_DAL_PHI") == 9 and PLOG.game_week("odd", 3) == 3
+    pg = pd.DataFrame({"game_id": ["2026_09_DAL_PHI"], "player_id": ["00-1"], "rec_yds": [77.0], "receptions": [6.0],
+                       "rec_td": [0], "rush_td": [0]})
+    # active in week 9 only: a row carrying week 8 used to look him up there and void him
+    av = pd.DataFrame({"season": [2026], "week": [9], "team": ["PHI"], "player_id": ["00-1"], "active": [1]})
+    monkeypatch.setattr(PLOG, "outcomes", lambda seasons: (pg, av))
+    st = PLOG.Settle([2026])
+    assert st.status("2026_09_DAL_PHI", "00-1", 2026, 8, ["PHI"]) == "box"
+    # no box line: active in week 9 goes on to the snap check, never straight to void
+    monkeypatch.setattr(PLOG, "outcomes", lambda seasons: (pg.assign(player_id="00-9"), av))
+    monkeypatch.setattr(PLOG, "snap_info", lambda seasons: (set(), set(), set()))
+    monkeypatch.setattr(PLOG, "no_stats_status", lambda r, snaps, now=None: "zero")
+    assert PLOG.Settle([2026]).status("2026_09_DAL_PHI", "00-1", 2026, 8, ["PHI"]) == "zero"
+    monkeypatch.setattr(PLOG, "outcomes", lambda seasons: (pg, av))
+    assert PLOG.grade() == 2
+    assert [w["week"] for w in PLOG.summarize()["weeks"]] == [9]
+
+
 # ---- the fitted parameters ------------------------------------------------------
 
 PARAMS = Path(__file__).resolve().parent.parent / "data" / "prop_params.json"

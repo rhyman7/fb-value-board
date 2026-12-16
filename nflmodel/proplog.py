@@ -97,15 +97,26 @@ def _fmt(v):
     return "" if v is None else v
 
 
+def game_week(game_id, default=None):
+    """The NFL week in a board game id ("2026_14_MIN_NE" -> 14), else `default` (open item A12, Dec 15,
+    2026). The log's `week` column is this from Dec 15, 2026; rows before then carry the board's week at
+    the time, one less for 6,803 rows priced before the board turned over, so readers take it from here."""
+    try:
+        return int(str(game_id).split("_")[1])
+    except (IndexError, ValueError):
+        return default
+
+
 def append_priced(priced: pd.DataFrame, snapshot: str, season: int, week: int) -> int:
     """Append priced sides to the log. Rows that carry our_p_new also go to the new-projection
-    log, under the same row_id."""
+    log, under the same row_id. Each row's `week` is its game's (game_week), not the board's: the
+    daily run prices next week's games before the board turns over (open item A12)."""
     if priced is None or priced.empty:
         return 0
     t = _now()
     rows = []
     for r in priced.to_dict("records"):
-        r.update(time=t, snapshot=snapshot, season=season, week=week)
+        r.update(time=t, snapshot=snapshot, season=season, week=game_week(r.get("game_id"), week))
         r["row_id"] = row_id(t, snapshot, r["game_id"], r["player_id"], r["market"], r["line"], r["side"])
         rows.append(r)
     _append(LOG, LOG_COLS, rows)
@@ -232,6 +243,7 @@ class Settle:
         self._snaps = None
 
     def status(self, game_id, player_id, season, week, teams, commence=None, now=None) -> str:
+        week = game_week(game_id, week)                 # the game's week, whatever the row says (A12)
         if game_id not in self.games:
             return "pending"
         pid = str(player_id)
@@ -271,44 +283,51 @@ def grade() -> int:
     close = log[log["snapshot"] == "close"]
     out = []
     for r in todo.to_dict("records"):
-        status = st.status(r["game_id"], r["player_id"], r["season"], r["week"], [r["team"]],
-                           commence=r.get("commence") or r.get("time"))
-        if status == "wait":
-            continue
-        rec = {"row_id": r["row_id"], "graded": _now()}
-        if status == "void":
-            rec.update(result="void", profit_flat=0.0)
+        rec = grade_row(r, st, close)
+        if rec is not None:
             out.append(rec)
-            continue
-        y = st.value(r["game_id"], r["player_id"], r["stat"])
-        line = float(r["line"])
-        win = y > line if r["side"] == "over" else y < line
-        push = y == line
-        dec = float(O.american_to_decimal(r["price"]))
-        rec.update(actual=y, result="push" if push else ("win" if win else "loss"),
-                   profit_flat=0.0 if push else (dec - 1 if win else -1.0))
-        # closing line value, for the side we priced
-        c = close[(close["game_id"] == r["game_id"]) & (close["player_id"] == r["player_id"]) &
-                  (close["market"] == r["market"]) & (close["side"] == r["side"])]
-        if len(c):
-            c = c.sort_values("time")
-            same = c[np.isclose(c["line"].astype(float), line)]
-            if len(same):
-                cl = same.iloc[-1]
-                cf = float(cl["fair"])
-                note = "same line"
-            else:
-                cl = c.iloc[-1]
-                # the closing line moved: carry its fair chance to our line with our own
-                # distribution's difference between the two lines
-                cf = min(max(float(cl["fair"]) + (float(r["our_p"]) - float(cl["our_p"])), 0.0), 1.0)   # still a probability
-                note = f"line moved to {cl['line']}; fair price carried to {line} with the model"
-            rec.update(close_line=cl["line"], close_price=cl["price"], close_fair=round(cf, 5),
-                       clv_fair=round(cf - float(r["fair"]), 5),
-                       clv_ev=round(cf * (dec - 1) - (1 - cf - float(r["our_push"] or 0)), 5), clv_note=note)
-        out.append(rec)
     _append(RESULTS, RES_COLS, out)
     return len(out)
+
+
+def grade_row(r: dict, st: "Settle", close: pd.DataFrame) -> dict | None:
+    """One pricing row's result and closing line value; None while it waits for snap counts.
+    Shared by grade() and the one-time regrades (scripts/regrade_wrong_week.py)."""
+    status = st.status(r["game_id"], r["player_id"], r["season"], r["week"], [r["team"]],
+                       commence=r.get("commence") or r.get("time"))
+    if status == "wait":
+        return None
+    rec = {"row_id": r["row_id"], "graded": _now()}
+    if status == "void":
+        rec.update(result="void", profit_flat=0.0)
+        return rec
+    y = st.value(r["game_id"], r["player_id"], r["stat"])
+    line = float(r["line"])
+    win = y > line if r["side"] == "over" else y < line
+    push = y == line
+    dec = float(O.american_to_decimal(r["price"]))
+    rec.update(actual=y, result="push" if push else ("win" if win else "loss"),
+               profit_flat=0.0 if push else (dec - 1 if win else -1.0))
+    # closing line value, for the side we priced
+    c = close[(close["game_id"] == r["game_id"]) & (close["player_id"] == r["player_id"]) &
+              (close["market"] == r["market"]) & (close["side"] == r["side"])]
+    if len(c):
+        c = c.sort_values("time")
+        same = c[np.isclose(c["line"].astype(float), line)]
+        if len(same):
+            cl = same.iloc[-1]
+            cf = float(cl["fair"])
+            note = "same line"
+        else:
+            cl = c.iloc[-1]
+            # the closing line moved: carry its fair chance to our line with our own
+            # distribution's difference between the two lines
+            cf = min(max(float(cl["fair"]) + (float(r["our_p"]) - float(cl["our_p"])), 0.0), 1.0)   # still a probability
+            note = f"line moved to {cl['line']}; fair price carried to {line} with the model"
+        rec.update(close_line=cl["line"], close_price=cl["price"], close_fair=round(cf, 5),
+                   clv_fair=round(cf - float(r["fair"]), 5),
+                   clv_ev=round(cf * (dec - 1) - (1 - cf - float(r["our_push"] or 0)), 5), clv_note=note)
+    return rec
 
 
 # --------------------------------------------------------------------------
@@ -324,6 +343,7 @@ def summarize() -> dict:
     # one pricing per side per prop: the first time it was priced
     x = x.sort_values("time").drop_duplicates(["game_id", "player_id", "market", "line", "side"])
     x["hit"] = (x["result"] == "win").astype(float)
+    x["week"] = x["game_id"].map(game_week).fillna(x["week"])     # the game's week (A12)
     bets = x[x["flagged"] == 1].copy()
     bets["profit_stake"] = bets["profit_flat"] * bets["stake"]
     weeks = []
