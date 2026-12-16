@@ -8,6 +8,8 @@ name: Outside ratings
 # Run by hand only, from main. About 15 requests for college, 30 for the NFL, a minute or two.
 # Adds files under data/cfb/outside/ or data/nfl/outside/ and nothing else: no model, board or
 # scheduled-task change, and no Odds API credits.
+# Dec 3, 2026: the site answered GitHub's runners with HTTP 403, so the NFL files were added by
+# hand (commit 97f7c8c1); see CONVENTIONS.md, Outside ratings.
 
 on:
   workflow_dispatch:

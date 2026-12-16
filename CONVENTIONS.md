@@ -514,6 +514,10 @@ boards in detail; this file is the rules.
   public systems against our closes (`claude/public-model-records-vs-close-evidence-2026-12-03.md`);
   the boards and the model do not read them. The source says its predictions are for research and informational use,
   so nothing built on these files goes into a product that is sold until the data-rights check.
+  The site refused GitHub's runners on Dec 3, 2026 (HTTP 403 on the NFL archive and prediction
+  pages; run 47205186712 saved nothing and failed on purpose), so the NFL files were added by hand
+  the same day (commit 97f7c8c1). If a later run fails the same way, add the files by hand again
+  with their `manifest.json` entries; the Action is not on a schedule, so nothing else depends on it.
   **Blocked since Dec 3, 2026:** the site answers the Action with HTTP 403 (run 47205186712 saved
   nothing), so do not rely on the Action; never try to get round the block. The NFL folder was
   filled by hand instead (Ryan downloaded the files from `nflarchive.html` on Dec 3, 2026):
