@@ -10,7 +10,11 @@ without it on games nobody had seen when it was decided. This logs, at each run,
 number:
   <row id>   the board rebuilt with that row's `flip` applied: OFF for a live row, ON for a row with
              "status": "waiting" (the college stacked margin today)
-  all_off    every live row's flip at once (waiting rows stay off)
+  all_off    every live row the January recheck judges, flipped at once (waiting rows stay off). Since
+             fix G2 (Dec 15, 2026) it leaves out the `fitted` values and data fixes (`kept: "fix"`), as
+             `recheck.bar` does; runs before then also flipped those, so read it only from the G2 merge on.
+  combo      the rows named in `recheck.combo.rows`, flipped at once (fix G2): the set the January run
+             expects to switch off, scored as one combination beside the single verdicts. Only when named.
   noop@<k>   control, last in shard k: the baseline built again with nothing switched. Any number it
              changes is drift (an input that moved between builds in the run), not a row's effect;
              shadow_read.py flags those numbers in that shard's columns (Dec 7, 2026). The NFL
@@ -216,9 +220,21 @@ def _off(e: dict, board: str) -> dict:
     return {"flips": [so], "copy": so.get("copy", {}) if board in so.get("copy_boards", [board]) else {}}
 
 
+def judged(e: dict) -> bool:
+    """A live row the January recheck judges (fix G2, Dec 15, 2026): not a `fitted` value and not a data
+    fix (`kept: "fix"`, the OL name match, decision 0.2). Same exclusions as whats_live.json `recheck.bar`."""
+    return e.get("_sec") == "applied" and e.get("status") != "waiting" and e.get("kept") != "fix"
+
+
+def combo_rows(data: dict) -> list[str]:
+    """The row ids named in whats_live.json `recheck.combo.rows` (fix G2): logged together as one column."""
+    return list(((data.get("recheck") or {}).get("combo") or {}).get("rows") or [])
+
+
 def columns(data: dict, board: str, pff: bool) -> tuple[list[dict], list[str]]:
     """The columns this board gets: [{col, flips, copy, dir}], plus notes on rows left out."""
     cols, notes, alloff = [], [], {"flips": [], "copy": {}}
+    named, combo, combo_has = set(combo_rows(data)), {"flips": [], "copy": {}}, False
     for e in R.rows(data):
         fl = e.get("flip") or {}
         if "skip" in fl:
@@ -232,16 +248,22 @@ def columns(data: dict, board: str, pff: bool) -> tuple[list[dict], list[str]]:
         waiting = e.get("status") == "waiting"
         how = {"flips": [fl], "copy": {}} if waiting else _off(e, board)
         cols.append({"col": e["id"], **how, "dir": "on" if waiting else "off"})
-        if not waiting:
+        if not waiting and judged(e):                   # all_off: only the rows January judges (fix G2)
             ao = (e.get("shadow") or {}).get("all_off")    # where its flip can't stack with another row's
             alloff["flips"] += [ao] if ao else how["flips"]
             alloff["copy"].update(how["copy"])
+            if e["id"] in named:                           # combo: the named set, stacked the same way
+                combo["flips"] += [ao] if ao else how["flips"]
+                combo["copy"].update(how["copy"])
+                combo_has = True
         for v in (e.get("shadow") or {}).get("variants", []):
             if board not in v.get("boards", fl.get("boards", [])):
                 continue
             cols.append({"col": f"{e['id']}@{v['name']}", "flips": [fl] if v.get("flip") else [],
                          "copy": v.get("copy", {}), "dir": v["name"]})
     cols.append({"col": "all_off", **alloff, "dir": "off"})
+    if combo_has:
+        cols.append({"col": "combo", **combo, "dir": "off"})
     return cols, notes
 
 
