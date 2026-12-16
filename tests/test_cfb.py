@@ -609,3 +609,21 @@ def test_archive_lists_an_unprojected_receiver_who_was_targeted_and_caught_nothi
     out = box_actuals(b, BOX, {"4"}, lambda r: str(int(r.player_id)), lambda r: {"name": f"P{int(r.player_id)}", "pos": "WR", "team": "AAA"})
     assert set(out) == {"1", "4"}                     # targeted with no catch is listed; no target is not; projected always is
     assert out["1"]["rec_yds"] == 0.0 and out["1"]["name"] == "P1" and "targets" not in out["1"]
+
+
+def test_cfp_reports_read_like_a_conference():
+    """Fix G4 (Dec 16, 2026): the College Football Playoff's reports come from the same vendor calls with
+    organization "CFP" and are logged and shown with conf "CFP"."""
+    import datetime as dt
+    from cfbmodel import availability_log as A
+    assert A.CONFERENCES["CFP"] == "CFP"
+    cfp = {"10004035": {"ReportType": "Initial", "publishDate": "2026-12-15", "postedTime": "20:00:00",
+                        "footer": {"date": "2026-12-18", "time": "20:00:00", "location": "Provo, UT"},
+                        "games": [{"teamName": "Indiana", "teamDisplayName": "Indiana",
+                                   "rows": [{"name": "RB #4 Some Back", "status": "Doubtful", "exemptStatus": "NonExempt"}]},
+                                  {"teamName": "BYU", "teamDisplayName": "BYU", "rows": []}]}}
+    rows = A.conference_rows("CFP", cfp, "2026-12-16T01:05Z")
+    assert [(r["conf"], r["team"], r["player"], r["status"]) for r in rows] == [("CFP", "Indiana", "Some Back", "Doubtful")]
+    cur = A.current_reports({"CFP": cfp}, "x", today=dt.date(2026, 12, 16), abbr={"Indiana": "IND", "BYU": "BYU"})
+    assert cur["teams"]["Indiana"]["conf"] == "CFP" and cur["teams"]["Indiana"]["opponent"] == "BYU"
+    assert "CFP" in cur["source"]

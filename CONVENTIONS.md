@@ -803,7 +803,16 @@ boards in detail; this file is the rules.
   games (a Game Day report three hours out); players not listed are available. All six come
   through one vendor app (app.hdintelligence.com, public JSON; the MAC's "Miami" is renamed to the
   board's "Miami (OH)"). The Mountain West publishes its own on themw.com and isn't read; the
-  Pac-12, Sun Belt and CUSA publish none (Nov 2026). The file holds each team's newest report
+  Pac-12, Sun Belt and CUSA publish none (Nov 2026). **Postseason (fix G4, Dec 16, 2026):** the
+  College Football Playoff's own reports (every Playoff team since 2025-26: initial report three
+  days out at 8 PM ET, daily updates, a final report 90 minutes before kickoff) come from the same
+  vendor calls with organization `CFP` and are read as conference `CFP`. Bowls outside the Playoff
+  are reported only where a conference reports them (the MAC did for Buffalo on Dec 15, 2026, about
+  60 minutes before kickoff; the American did not), so other bowl teams stay on Covers. **Timing:**
+  besides the cron, the Watchdog starts this Action 85 and 55 minutes before every college board
+  kickoff, any day, August to January (`watchdog.avail_kick_slot`), so Game Day and Playoff final
+  reports reach the board before kickoff (Buffalo's, Dec 15, was first seen five and a half hours
+  after it). The file holds each team's newest report
   while its game is still ahead: `{source, fetched, today, teams: {school: {conf, abbr, report
   (Initial | Update | Game Day), published, posted, game_date, game_time, opponent, players:
   [{name, pos, number, status, season_out}]}}}`, statuses in the conferences' own words,

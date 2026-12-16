@@ -16,7 +16,9 @@ name: College availability
 # About 2,000-4,000 ESPN calls a run, two to three minutes. In season: every two hours Wednesday to
 # Friday, hourly on Saturday (reports land from three days out, the final one 90 minutes to three hours
 # before kickoff), hourly Tuesday to Friday afternoons for weeknight Game Day reports (the MAC posts only
-# that one), once on the other days.
+# that one), once on the other days. Fix G4 (Dec 16, 2026): the Watchdog also starts this Action 85 and
+# 55 minutes before every college board kickoff, any day (bowls and the Playoff run on every weekday),
+# and the College Football Playoff's own reports are read too (organization "CFP"). See CONVENTIONS.md.
 
 on:
   schedule:
