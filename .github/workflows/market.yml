@@ -32,8 +32,8 @@ on:
     - cron: "35 21-23 * 8-12,1-2 0"           # Sunday evening US (late Sunday UTC)
     # game days (Oct 31, 2026): hourly snapshots of the league playing, each followed by a quick
     # rebuild of that board, so the prices on the sheet are never more than about an hour old
-    - cron: "50 13-23 * 8-12,1 6"             # college Saturdays, 9:50 a.m. to 7:50 p.m. Eastern
-    - cron: "50 13-20 * 9-12,1-2 0"           # NFL Sundays, 9:50 a.m. to 4:50 p.m. Eastern
+    - cron: "50 13-23 * 8-12,1 6"             # college Saturdays, 13:50-23:50 UTC (9:50 a.m.-7:50 p.m. EDT; 8:50 a.m.-6:50 p.m. EST)
+    - cron: "50 13-20 * 9-12,1-2 0"           # NFL Sundays, 13:50-20:50 UTC (9:50 a.m.-4:50 p.m. EDT; 8:50 a.m.-3:50 p.m. EST); the 4:05/4:25 kickoffs get their last lines from Kickoff refresh
     - cron: "50 21,22 * 9-12,1 4"             # NFL Thursday night, before kickoff
   workflow_dispatch:
     inputs:

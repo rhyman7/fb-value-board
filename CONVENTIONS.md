@@ -1254,6 +1254,23 @@ boards in detail; this file is the rules.
   superscript comes from the board data, not from fetching `designations.json` (that file
   only adds the injury and date to the tooltip), so it always matches the projections.
 
+## Schedule times: UTC first, both Eastern times (Dec 15, 2026, open item D12)
+
+- GitHub crons run in UTC, so a fixed UTC hour lands an hour earlier in Eastern time from the
+  first Sunday of November (EST) and back an hour in March (EDT). The football season spans both.
+  A cron comment, a task file or a doc that gives a time for a scheduled workflow says the UTC time
+  first, then the Eastern time in both halves (e.g. "12:43 UTC: 8:43 a.m. EDT, 7:43 a.m. EST").
+  A bare "ET" time is right only when the schedule covers both halves (the QB check's 16:00 and
+  17:00 UTC are both noon ET).
+- Ryan's call (D12): wording only. No cron hours were added to hold ET windows in both halves. The
+  NFL Sunday market-line runs end at 20:50 UTC (3:50 p.m. EST); the 4:05/4:25 kickoffs get their
+  last lines from Kickoff refresh (35 and 20 minutes before), which the Watchdog keeps alive
+  (fix A4). An extra 21:50 UTC run would land after those kickoffs in EST.
+- Workflows whose ET window shifts: `market.yml` (Saturday and Sunday game-day runs),
+  `update-cfb.yml`, `cfb-availability.yml` (Tuesday to Friday afternoon runs; the Watchdog's
+  ET-based availability window backs them up). A Claude scheduled task whose schedule names its
+  time zone (`CRON_TZ=America/New_York`) doesn't shift; one written in plain UTC does.
+
 ## Scheduled tasks' instructions (`scripts/tasks/`)
 
 - **A Claude scheduled task's wording lives in this repo, not in the task.** The task's own prompt

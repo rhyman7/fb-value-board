@@ -2,8 +2,8 @@ name: Update college board
 
 on:
   schedule:
-    - cron: "43 12 * 8-12,1 *"      # daily at 12:43 UTC (8:43 a.m. Eastern), August to January
-    - cron: "43 16,20 * 8-12,1 6"   # Saturdays also at 12:43 and 4:43 p.m. Eastern, closer to kickoffs
+    - cron: "43 12 * 8-12,1 *"      # daily at 12:43 UTC (8:43 a.m. EDT, 7:43 a.m. EST), August to January
+    - cron: "43 16,20 * 8-12,1 6"   # Saturdays also at 16:43 and 20:43 UTC (12:43 and 4:43 p.m. EDT; 11:43 a.m. and 3:43 p.m. EST), closer to kickoffs
   workflow_dispatch:
     inputs:
       backtest:
