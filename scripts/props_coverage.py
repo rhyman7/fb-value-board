@@ -22,7 +22,9 @@ page (rhyman7.github.io/status/) repeats them in JavaScript. Change both togethe
         "missing" rule. A game the run asked for with nothing posted is "none posted" (fine:
         books post no props for many small games). closing: a snapshot in the last 5 hours before
         kickoff (the Saturday kickoff-wave runs). A game with props that kicked off without one
-        is "no close" (amber: weeknight games have no closing run).
+        is "no close" (amber: only the Saturday kickoff waves take a college close, so weeknight
+        games and most bowls have none; NFL weeknight games do get one from the closing clock,
+        fix C1).
   Both  newest price more than 26 hours older than the board's build while a game is due is
         amber; the Props section's week not matching the board's is red.
 """
