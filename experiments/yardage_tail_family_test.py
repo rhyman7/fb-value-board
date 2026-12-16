@@ -1,6 +1,8 @@
 """The rushing and receiving low tail, and our yardage curve against three simple ones (NFL).
 
     PFF_DATA_DIR=<pff-data clone> python experiments/yardage_tail_family_test.py --stage tuning
+    PFF_DATA_DIR=<pff-data clone> python experiments/yardage_tail_family_test.py --stage holdout
+    PFF_DATA_DIR=<pff-data clone> python experiments/yardage_tail_family_test.py --stage holdout --dry-run 2025
 
 Plan written before any run: Project doc claude/plan-yardage-low-tail-and-family-test-2026-12-02.md
 (Ryan, Dec 2, 2026: both tests, judged separately; tuning on real lines from 2023 only).
@@ -37,6 +39,27 @@ the lowest tuning floor-rung Brier (one per test per piece). Kept only if better
 gain >= 1 SE. Pushes left out. One row per game x player x line (DK and FD at the same line pooled; the
 books' number is their average). SEs paired, clustered by game. Murphy decomposition reported beside each
 Brier (descriptive only).
+
+Holdout stage (--stage holdout; added Dec 16, 2026, open item A10, to the January row in Project doc
+claude/january-recheck-additions-nov20.md; the rule below is that row's, unchanged):
+  * Unseen stretch: NFL games kicked off after Dec 7, 2026 (week 14 through the Super Bowl; moved from
+    "after Dec 2" by Ryan on Dec 9, before any of it was looked at for this question).
+  * Fits on 2019-2025 only, no refit on 2026; the six versions (1A-1C, 2A-2C) exactly as in tuning, every
+    one scored (the tuning verdict stands, so there is no tuning gate to pass).
+  * Lines: data/props/prop_log.csv (the history files for 2026 stop at week 8): the pricing snapshot is
+    each line's first `flag` row at each book, the close its last `close` row; DK and FD prices from the
+    `books` column ([over, under] per book). Same measures 5-8 as tuning's 1-4, same pooling, SE
+    clustered by game, with sample accounting.
+  * Verdict per piece: the tuning verdict stands, so 2026 alone cannot put anything on the board. Only if
+    a version is better on all four 2026 measures, each by 1+ SE, does it go to Ryan as a proposal for a
+    fresh pre-set test on 2027; otherwise the idea is closed. A piece with under 800 floor rungs is
+    reported, not judged. Floor rungs' said against cleared for every version and the books is reported.
+  * Read once: the run writes experiments/out/yardage_tail_family_holdout.json and refuses to run again
+    while that file exists (pass --again only on Ryan's say-so).
+  * --dry-run SEASON runs the same code on a tuning season (fits on 2019..SEASON-1, lines from the
+    history files, games kicked off after Dec 7 of that year) to check the path without opening 2026; it
+    writes yardage_tail_family_holdout_dryrun_<SEASON>.json. --check-log converts the live log for games
+    before the window and prints counts only (no outcome is read).
 
 Writes experiments/out/yardage_tail_family_<stage>.json.
 """
@@ -75,7 +98,7 @@ EPS = 1e-10
 # Projections (the board's chain, as floor_rung_diagnosis.projections)
 # --------------------------------------------------------------------------
 
-def tables() -> dict:
+def tables(through: int = 2025) -> dict:
     import air_yards_wopr_test as AW
     import wopr_standing_test as W
     cur = W.current()
@@ -85,7 +108,7 @@ def tables() -> dict:
         rc = rolechange.add(T[k], "targets").drop_duplicates(["game_id", "player_id"])
         p = cur[k].merge(rc[["game_id", "player_id", *rolechange.COLS]], on=["game_id", "player_id"], how="left")
         p = p.fillna({c: 0.0 for c in rolechange.COLS})
-        out[k] = p[p.season <= 2025].reset_index(drop=True)     # tuning stage: no 2026 row is kept
+        out[k] = p[p.season <= through].reset_index(drop=True)  # tuning: no 2026 row is kept
     return out
 
 
@@ -440,11 +463,157 @@ def run_tuning():
     print(f"done {time.time() - t0:.0f}s")
 
 
+# --------------------------------------------------------------------------
+# Holdout stage (open item A10, Dec 16, 2026)
+# --------------------------------------------------------------------------
+
+HOLDOUT_SEASON = 2026
+HOLDOUT_AFTER = "2026-12-08T05:00:00Z"   # kicked off after Dec 7, 2026 (midnight Eastern, EST)
+FLOOR_MIN = 800
+LOG_BOOKS = ("draftkings", "fanduel")
+
+
+def live_snaps(kind: str, after: str | None = None, before: str | None = None, acc: dict | None = None) -> pd.DataFrame:
+    """The live prop log as history-file rows (game_id, player, market, side, line, price, book).
+
+    kind 'flag' = each line's first pricing-snapshot row at each book; 'close' = its last close row.
+    Only games whose kickoff (`commence`, UTC) is after `after` and/or before `before`.
+    """
+    log = pd.read_csv(C.DATA / "props" / "prop_log.csv", low_memory=False)
+    mk = set(MAIN.values()) | set(ALT.values())
+    a = log[(log["snapshot"] == kind) & log["market"].isin(mk)].copy()
+    t = pd.to_datetime(a["commence"], utc=True, errors="coerce")
+    if after is not None:
+        a = a[t > pd.Timestamp(after)]
+    if before is not None:
+        a = a[t <= pd.Timestamp(before)]
+    rows = []
+    for r in a[["time", "game_id", "player", "market", "line", "books"]].itertuples(index=False):
+        bk = json.loads(r.books) if isinstance(r.books, str) else {}
+        for b in LOG_BOOKS:
+            v = bk.get(b)
+            if not v:
+                continue
+            for side, price in zip(("over", "under"), v):
+                if price is not None and np.isfinite(float(price)):
+                    rows.append((r.time, r.game_id, r.player, r.market, float(r.line), side, float(price), b))
+    x = pd.DataFrame(rows, columns=["time", "game_id", "player", "market", "line", "side", "price", "book"])
+    key = ["game_id", "player", "market", "line", "side", "book"]
+    x = x.sort_values("time").drop_duplicates(key, keep="first" if kind == "flag" else "last")
+    if acc is not None:
+        acc[f"log_{kind}_rows"] = int(len(a))
+        acc[f"log_{kind}_book_prices"] = int(len(x))
+        acc[f"log_{kind}_games"] = int(x["game_id"].nunique())
+    return x.drop(columns="time").reset_index(drop=True)
+
+
+def _hist_window(season: int, kind: str, after: str) -> pd.DataFrame:
+    s = B.load(season, kind)
+    t = pd.to_datetime(s["commence"], utc=True, errors="coerce")
+    return s[t > pd.Timestamp(after)].reset_index(drop=True)
+
+
+def holdout_verdict(res: dict, n_rungs: int) -> dict:
+    out = {}
+    for v in VERSIONS:
+        m = {k: x for k, x in res[v].items() if k[0].isdigit()}
+        by_se = all(x["diff"] <= -x["se"] for x in m.values())
+        out[v] = "proposal for a fresh 2027 pre-set test" if by_se else "closed"
+    judged = n_rungs >= FLOOR_MIN
+    return {"judged": judged, "floor_rungs": int(n_rungs),
+            "versions": out if judged else {v: "reported, not judged (under 800 floor rungs)" for v in VERSIONS}}
+
+
+def run_holdout(dry_run: int | None = None, again: bool = False):
+    t0 = time.time()
+    season = dry_run or HOLDOUT_SEASON
+    after = HOLDOUT_AFTER if dry_run is None else f"{dry_run}-12-08T05:00:00Z"
+    name = "yardage_tail_family_holdout.json" if dry_run is None else f"yardage_tail_family_holdout_dryrun_{dry_run}.json"
+    if dry_run is not None and dry_run >= HOLDOUT_SEASON:
+        raise SystemExit("--dry-run takes a tuning season (2023-2025), never the holdout")
+    if dry_run is None and (OUT / name).exists() and not again:
+        raise SystemExit(f"{OUT / name} exists: the holdout is read once (pass --again only on Ryan's say-so)")
+    T = tables(through=season)
+    gd, bt = T["gameday"], T["bettime"]
+    train = gd[(gd.season >= FIT_FROM) & (gd.season < season)]
+    assert int(train["season"].max()) == season - 1, "fits must stop at the season before the one scored"
+    print(f"tables ready ({len(gd)}, {len(bt)}); fitting on {FIT_FROM}-{season - 1} {time.time() - t0:.0f}s", flush=True)
+    model = current_model(train)
+    curves, fits = {}, {}
+    for pc, (stat, groups) in PIECES.items():
+        for g in groups:
+            for v in VERSIONS:
+                curves[(v, g, stat)] = fit_version(v, model, train, stat, g)
+                fits[f"{stat}|{g}|{v}"] = curves[(v, g, stat)].describe()
+            cfit = model.counts[(P.SPECS[stat].vol, g)]
+            fits[f"{stat}|{g}|current_exit"] = {"q": round(cfit.q, 4), "f": round(cfit.f, 4)}
+    print(f"fitted {time.time() - t0:.0f}s", flush=True)
+    acc = {"source": {}}
+    if dry_run is None:
+        close = live_snaps("close", after=after, acc=acc["source"])
+        flag = live_snaps("flag", after=after, acc=acc["source"])
+    else:
+        close, flag = _hist_window(season, "close", after), _hist_window(season, "flag", after)
+        acc["source"] = {"history_close_book_prices": int(len(close)), "history_flag_book_prices": int(len(flag))}
+    gids = sorted(set(flag["game_id"]) | set(close["game_id"]))
+    acc["window"] = {"after": after, "games_with_lines": len(gids), "first": gids[0] if gids else None, "last": gids[-1] if gids else None}
+    rep = {"stage": "holdout" if dry_run is None else f"holdout dry run on {season} (tuning data)",
+           "season": season, "fit_from": FIT_FROM, "fit_through": season - 1, "accounting": acc, "fits": fits, "pieces": {}}
+    for pc, (stat, groups) in PIECES.items():
+        cv = {(v, g): curves[(v, g, stat)] for v in VERSIONS for g in groups}
+        a = acc.setdefault(pc, {"main_close": {}, "main_pricing": {}, "rungs": {}})
+        S = {"main_close": score_set(main_lines(gd, close, season, stat, a["main_close"]), stat, groups, model, cv, a["main_close"], "close"),
+             "main_pricing": score_set(main_lines(bt, flag, season, stat, a["main_pricing"]), stat, groups, model, cv, a["main_pricing"], "pricing"),
+             "rungs": score_set(floor_rungs(bt, flag, season, stat, a["rungs"]), stat, groups, model, cv, a["rungs"], "rungs")}
+        for k in S:
+            a[k]["scored"] = int(len(S[k]))
+            a[k]["scored_games"] = int(S[k]["game_id"].nunique()) if len(S[k]) else 0
+        if any(S[k].empty for k in S):
+            rep["pieces"][pc] = {"error": "a line set is empty; nothing judged", "accounting": a}
+            continue
+        res = measures(S)
+        res["verdict"] = holdout_verdict(res, len(S["rungs"]))
+        res["rung_calibration"] = calib(S["rungs"], ("books", "current", *VERSIONS))
+        res["playoffs_scored"] = {k: int((S[k]["game_id"].str[5:7].astype(int) > 18).sum()) for k in S}
+        rep["pieces"][pc] = res
+    OUT.mkdir(exist_ok=True)
+    (OUT / name).write_text(json.dumps(rep, indent=1, default=float))
+    for pc in PIECES:
+        r = rep["pieces"][pc]
+        if "error" in r:
+            print(f"\n== piece {pc}: {r['error']}")
+            continue
+        print(f"\n== piece {pc} ({PIECES[pc][0]}): candidate minus current (SE); verdict {r['verdict']}")
+        for v in VERSIONS:
+            m = r[v]
+            print(f"  {v}: " + "  ".join(f"{m[k]['diff']:+.5f} ({m[k]['se']:.5f}) n={m[k]['n']}" for k in m if k[0].isdigit()))
+    print(f"wrote {OUT / name}; done {time.time() - t0:.0f}s")
+
+
+def check_log():
+    """Convert the live log for games before the window; counts only, no outcome read."""
+    acc = {}
+    for kind in ("flag", "close"):
+        x = live_snaps(kind, before=HOLDOUT_AFTER, acc=acc)
+        acc[f"{kind}_by_market_book"] = {f"{m}|{b}": int(n) for (m, b), n in x.groupby(["market", "book"]).size().items()}
+        acc[f"{kind}_sides"] = x["side"].value_counts().to_dict()
+        assert set(x.columns) == {"game_id", "player", "market", "line", "side", "price", "book"}
+    print(json.dumps(acc, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["tuning"], default="tuning")
-    ap.parse_args()
-    run_tuning()
+    ap.add_argument("--stage", choices=["tuning", "holdout"], default="tuning")
+    ap.add_argument("--dry-run", type=int, default=None, help="holdout code on a tuning season (2023-2025)")
+    ap.add_argument("--again", action="store_true", help="re-read the holdout (only on Ryan's say-so)")
+    ap.add_argument("--check-log", action="store_true", help="convert the live log before the window; counts only")
+    a = ap.parse_args()
+    if a.check_log:
+        check_log()
+    elif a.stage == "holdout":
+        run_holdout(a.dry_run, a.again)
+    else:
+        run_tuning()
 
 
 if __name__ == "__main__":
