@@ -6,7 +6,9 @@ GitHub often drops scheduled runs. Three of this repo's Actions matter too much 
                                             A skipped one leaves the boards pricing bets off lines
                                             10+ hours old.
   College availability (cfb-availability.yml)  the conferences' Game Day injury reports, posted a
-                                            few hours before kickoff on Saturdays and weeknights.
+                                            few hours before kickoff on Saturdays and weeknights,
+                                            and from fix G4 (Dec 16, 2026) 85 and 55 minutes before
+                                            every college kickoff, any day (bowls, the Playoff).
   Player props, daily (props.yml, command all)  the 12:47 UTC run that takes each NFL game's opening
                                             and pricing snapshots and grades (fix C3, Dec 4, 2026).
   NFL closing props (props.yml, command close)  each game's closing prop snapshot, 5 to 30 minutes
@@ -125,6 +127,8 @@ UTC = timezone.utc
 MARKET_SLOTS = ((2, 5), (14, 5), (20, 5))       # UTC, the "three a day" cron in market.yml
 MARKET_MONTHS = {8, 9, 10, 11, 12, 1, 2}
 AVAIL_MONTHS = {8, 9, 10, 11, 12, 1}
+AVAIL_KICK = (85, 55)                           # fix G4: minutes before each college kickoff, any day, to check the reports
+AVAIL_KICK_LATE = timedelta(minutes=25)         # a kickoff check still counts this long after its time
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
 MIN_SLEEP, MAX_SLEEP = 300, 5 * 3600            # a job may run 6 hours; stay well under it
 PM_DAILY = ((2, 12), (14, 12), (20, 12), (23, 12))   # UTC, polymarket-us-log.yml's "four a day" cron
@@ -203,6 +207,18 @@ def kickoff_due(now: datetime, kickoffs: list[datetime]) -> datetime | None:
         if KICK_FROM <= k - now <= KICK_UNTIL:
             return k
     return None
+
+
+def avail_kick_slot(now: datetime, kickoffs: list[datetime]) -> tuple[datetime, datetime] | None:
+    """Fix G4 (Dec 16, 2026): the College availability check due now before a college kickoff, any day:
+    (slot, kickoff) for the latest slot 85 or 55 minutes before a board kickoff that began at most 25
+    minutes ago (and before that kickoff). The CFP's final report is due 90 minutes before kickoff; the
+    MAC posted Buffalo's bowl Game Day report about 60 minutes before (Dec 15, 2026)."""
+    if now.month not in AVAIL_MONTHS:
+        return None
+    due = [(k - timedelta(minutes=m), k) for k in kickoffs for m in AVAIL_KICK
+           if k - timedelta(minutes=m) <= now < min(k - timedelta(minutes=m) + AVAIL_KICK_LATE, k)]
+    return max(due) if due else None
 
 
 def cfb_props_slots(day) -> list[tuple[datetime, str]]:
@@ -475,7 +491,7 @@ def decide(runs: list[dict], since: datetime) -> tuple[bool, str]:
 
 
 def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: bool = False,
-               windows: list[datetime] = ()) -> int:
+               windows: list[datetime] = (), cfb_kicks: list[datetime] = ()) -> int:
     """Seconds until the next check is worth making. `kickoffs`: NFL kickoff times to wake
     PROPS_LEAD minutes before (only when the closing-props clock is on); `soon`: a closing-props run
     was just started, so look again in 5 minutes in case the board-commits queue cancels it."""
@@ -492,6 +508,11 @@ def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: 
         for w in KICK_WAKE:
             t = k - timedelta(minutes=w)
             if t > now and t.month in KICKOFF_MONTHS:
+                cands.append(t)
+    for k in cfb_kicks:                           # fix G4: 85 and 55 minutes before each college kickoff
+        for m in AVAIL_KICK:
+            t = k - timedelta(minutes=m)
+            if t > now and t.month in AVAIL_MONTHS:
                 cands.append(t)
     for back in (0, 1):                           # fix A4: the next College props check, a slot + 40 minutes
         for t, _ in cfb_props_slots((now + timedelta(days=back)).date()):
@@ -596,10 +617,19 @@ def main() -> int:
         acted |= safe_check(failed, f"Market lines, {slot:%H:%M} UTC snapshot", "market.yml", slot - timedelta(minutes=20), dry)
     else:
         print("Market lines: not due (checked from 40 minutes to 3 hours after 02:05, 14:05 and 20:05 UTC).")
-    if availability_window(now):
+    cfb_kicks = []
+    try:                                          # fix G4: the college board's kickoffs
+        cfb_kicks = [k for k in nfl_kickoffs(CFB_BOARD) if k > now - timedelta(hours=1)]
+    except Exception as e:  # noqa: BLE001
+        print(f"College kickoffs: could not be read ({type(e).__name__}: {str(e)[:120]}).")
+    ak = avail_kick_slot(now, cfb_kicks)
+    if ak:
+        acted |= safe_check(failed, f"College availability, {ak[0]:%a %H:%M} UTC check before the {ak[1]:%H:%M} UTC kickoff",
+                            "cfb-availability.yml", ak[0] - timedelta(minutes=5), dry)
+    elif availability_window(now):
         acted |= safe_check(failed, "College availability", "cfb-availability.yml", now - timedelta(minutes=40), dry)
     else:
-        print("College availability: outside the Game Day report hours.")
+        print("College availability: outside the Game Day report hours, and no college kickoff in 85 or 55 minutes.")
     pslot = props_daily_slot(now)
     if pslot:
         acted |= safe_check(failed, f"Player props, {pslot:%H:%M} UTC daily run", "props.yml", pslot - timedelta(minutes=20), dry,
@@ -685,7 +715,7 @@ def main() -> int:
             print(f"NFL closing props: not due ({nxt}; started 30 to 8 minutes before each kickoff).")
     else:
         print("NFL closing props: clock off (repository variable PROPS_CLOSE_CLOCK is not \"on\").")
-    print(f"sleep={next_sleep(now, acted, kicks, soon, windows)}")
+    print(f"sleep={next_sleep(now, acted, kicks, soon, windows, cfb_kicks)}")
     if failed:                                    # raised like a coverage alert: the job ends red after the sleep is recorded
         msg = f"Watchdog could not check: {', '.join(failed)} (GitHub API error; see the log)"
         print(f"ALERT {msg}")

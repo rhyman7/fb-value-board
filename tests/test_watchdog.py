@@ -395,3 +395,29 @@ def test_qb_slot_noon_est_monday_to_saturday():
 def test_next_sleep_wakes_for_the_qb_check():
     now = datetime(2026, 12, 16, 17, 10, tzinfo=UTC)            # Wednesday, 10 minutes after the slot
     assert W.next_sleep(now, False) <= 30 * 60 + 60
+
+
+# fix G4 (Dec 16, 2026): College availability checks 85 and 55 minutes before each college kickoff, any day
+
+def test_avail_kick_slot_85_and_55_minutes_before_any_day():
+    tue = datetime(2026, 12, 16, 2, 0, tzinfo=UTC)                         # BUFF@UNT, a Tuesday-night bowl (Mon 9 PM ET)
+    assert W.avail_kick_slot(tue - timedelta(minutes=90), [tue]) is None
+    assert W.avail_kick_slot(tue - timedelta(minutes=84), [tue]) == (tue - timedelta(minutes=85), tue)
+    assert W.avail_kick_slot(tue - timedelta(minutes=58), [tue]) is None   # the 85 check has lapsed (25 minutes)
+    assert W.avail_kick_slot(tue - timedelta(minutes=50), [tue]) == (tue - timedelta(minutes=55), tue)
+    assert W.avail_kick_slot(tue, [tue]) is None                           # kicked off
+    sun = datetime(2027, 1, 3, 20, 0, tzinfo=UTC)                          # a Sunday CFP game
+    assert W.avail_kick_slot(sun - timedelta(minutes=55), [sun]) == (sun - timedelta(minutes=55), sun)
+    sat = datetime(2026, 12, 19, 17, 0, tzinfo=UTC)                        # two kickoffs: the latest due slot wins,
+    later = sat + timedelta(minutes=30)                                    # and one run covers both
+    assert W.avail_kick_slot(sat - timedelta(minutes=50), [sat, later]) == (later - timedelta(minutes=85), later)
+    assert W.avail_kick_slot(sat - timedelta(minutes=70), [sat, later]) == (sat - timedelta(minutes=85), sat)
+    feb = datetime(2027, 2, 6, 20, 0, tzinfo=UTC)
+    assert W.avail_kick_slot(feb - timedelta(minutes=55), [feb]) is None    # out of season
+
+
+def test_next_sleep_wakes_85_and_55_minutes_before_each_college_kickoff():
+    k = datetime(2026, 12, 18, 1, 0, tzinfo=UTC)                           # Indiana at BYU, Fri Dec 18, 8 PM ET
+    now = k - timedelta(minutes=100)
+    assert W.next_sleep(now, False, cfb_kicks=[k]) <= int(timedelta(minutes=15).total_seconds()) + 60
+    assert W.next_sleep(k - timedelta(minutes=84), False, cfb_kicks=[k]) <= int(timedelta(minutes=29).total_seconds()) + 60

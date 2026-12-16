@@ -203,7 +203,13 @@ def diff(old: list[dict], new: list[dict], seen: str) -> list[dict]:
 #   POST /api/get-archive-public  same body -> {data: [{Team, Player, Number, Opponent, Week,
 #            WeekNum, Initial, Update 1, Update 2, Game Day}]}  (the season to date)
 HDI = "https://app.hdintelligence.com/api/"
-CONFERENCES = {"SEC": "SEC", "ACC": "ACC", "B12": "Big 12", "B10": "Big Ten", "MAC": "MAC", "American": "American"}
+CONFERENCES = {"SEC": "SEC", "ACC": "ACC", "B12": "Big 12", "B10": "Big Ten", "MAC": "MAC", "American": "American",
+               "CFP": "CFP"}
+# "CFP" (fix G4, Dec 16, 2026): the College Football Playoff's own reports, required of every Playoff team since
+# 2025-26 (initial report three days out at 8 PM ET, daily updates, final 90 minutes before kickoff). Its page
+# (collegefootballplayoff.com, "Availability Reports") embeds the same vendor; the same two calls answer for
+# organization "CFP" (probed Dec 16, 2026). Bowls outside the Playoff report only where a conference does (the
+# MAC did for Buffalo on Dec 15, 2026; the American did not).
 # the vendor's team names where they differ from the board's school names (the MAC's "Miami" is the RedHawks)
 RENAME = {("MAC", "Miami"): "Miami (OH)"}
 CONF_FIELDS = ["seen", "conf", "report_id", "report_type", "publish_date", "posted_time", "game_date", "game_time", "location",
@@ -300,7 +306,7 @@ def current_reports(payloads: dict, seen: str, today: dt.date | None = None, abb
     missing = sorted(t for t, v in best.items() if not v[1]["abbr"])
     if missing:
         print(f"  current: no board abbreviation for {missing}", file=sys.stderr)
-    return {"source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
+    return {"source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
             "fetched": seen, "today": today.isoformat(), "teams": {t: v[1] for t, v in sorted(best.items())}}
 
 
