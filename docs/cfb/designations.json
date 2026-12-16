@@ -1,7 +1,7 @@
 {
  "source": "Covers.com",
  "url": "https://www.covers.com/sport/football/ncaaf/injuries",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "players": [
   {
    "team": "ALA",
@@ -40,53 +40,8 @@
    "season": false
   },
   {
-   "team": "ALA",
-   "name": "Ryan Coleman-Williams",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Knee",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "APP",
-   "name": "Dillon Galloway",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "APP",
-   "name": "J. Burnette",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-20",
-   "season": false
-  },
-  {
-   "team": "APP",
-   "name": "Malachi Singleton",
-   "pos": "QB",
-   "d": "O",
-   "injury": "Ankle",
-   "updated": "2026-10-11",
-   "season": false
-  },
-  {
-   "team": "APP",
-   "name": "T. Webb",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-20",
-   "season": false
-  },
-  {
    "team": "BOIS",
-   "name": "C. Bates",
+   "name": "Cam Bates",
    "pos": "WR",
    "d": "Q",
    "injury": "",
@@ -100,78 +55,6 @@
    "d": "Q",
    "injury": "",
    "updated": "2026-10-11",
-   "season": false
-  },
-  {
-   "team": "BUFF",
-   "name": "A. Jones III",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "BUFF",
-   "name": "B. Mays",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-10",
-   "season": false
-  },
-  {
-   "team": "BUFF",
-   "name": "E. Holmes",
-   "pos": "QB",
-   "d": "O",
-   "injury": "Knee",
-   "updated": "2026-10-06",
-   "season": true
-  },
-  {
-   "team": "BUFF",
-   "name": "J. Gathings",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-10",
-   "season": false
-  },
-  {
-   "team": "BUFF",
-   "name": "J. Watkins",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "BUFF",
-   "name": "T. Richards",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-10",
-   "season": false
-  },
-  {
-   "team": "BUFF",
-   "name": "T. Simmons Jr.",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "BUFF",
-   "name": "Terrance Shelton Jr.",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -221,15 +104,6 @@
   },
   {
    "team": "CIN",
-   "name": "D. Witherspoon",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "CIN",
    "name": "Gi'Bran Payne",
    "pos": "RB",
    "d": "Q",
@@ -238,30 +112,39 @@
    "season": false
   },
   {
-   "team": "CONN",
-   "name": "J. Brown",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Concussion",
-   "updated": "2026-10-05",
-   "season": false
-  },
-  {
-   "team": "CONN",
-   "name": "J. Merklinger",
-   "pos": "QB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-11",
-   "season": false
-  },
-  {
-   "team": "FAU",
-   "name": "P. Cannon",
+   "team": "CIN",
+   "name": "Witherspoon",
    "pos": "TE",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "DEL",
+   "name": "B. Rehmann",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-21",
+   "season": false
+  },
+  {
+   "team": "DEL",
+   "name": "G. Spiller",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-13",
+   "season": false
+  },
+  {
+   "team": "DEL",
+   "name": "T. Salazer",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-13",
    "season": false
   },
   {
@@ -310,30 +193,93 @@
    "season": false
   },
   {
-   "team": "IU",
-   "name": "Khobie Martin",
-   "pos": "RB",
+   "team": "M-OH",
+   "name": "B. Boeing",
+   "pos": "TE",
    "d": "Q",
-   "injury": "Forearm",
+   "injury": "",
    "updated": "2026-10-17",
    "season": false
   },
   {
-   "team": "KENN",
-   "name": "G. Bullock Jr.",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-15",
-   "season": false
-  },
-  {
-   "team": "KENN",
-   "name": "Z. Booker",
+   "team": "M-OH",
+   "name": "C. Castner",
    "pos": "WR",
    "d": "Q",
    "injury": "",
-   "updated": "2026-10-15",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "Christian Ross",
+   "pos": "TE",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "D. Hyatt",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-10",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "D. McComb",
+   "pos": "QB",
+   "d": "O",
+   "injury": "Upper Body",
+   "updated": "2026-10-10",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "E. Karner",
+   "pos": "TE",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-05",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "K. Reynolds",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-05",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "N. Butbul",
+   "pos": "TE",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "T. Gotkowski",
+   "pos": "QB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-08-24",
+   "season": false
+  },
+  {
+   "team": "M-OH",
+   "name": "T. Zvonar",
+   "pos": "TE",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -370,15 +316,6 @@
    "d": "Q",
    "injury": "",
    "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "MTSU",
-   "name": "T. Galloway",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-21",
    "season": false
   },
   {
@@ -454,24 +391,6 @@
    "season": false
   },
   {
-   "team": "TLSA",
-   "name": "D. Gee Jr.",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "TLSA",
-   "name": "G. Tempest",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
    "team": "TTU",
    "name": "Cameron Dickey",
    "pos": "RB",
@@ -532,42 +451,6 @@
    "d": "Q",
    "injury": "",
    "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "UNT",
-   "name": "C. Milliner",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-10",
-   "season": false
-  },
-  {
-   "team": "UNT",
-   "name": "D. Clemens",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-11",
-   "season": false
-  },
-  {
-   "team": "UNT",
-   "name": "James Tyre",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-11",
-   "season": false
-  },
-  {
-   "team": "UNT",
-   "name": "V. Aderungboye",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-11",
    "season": false
   },
   {
