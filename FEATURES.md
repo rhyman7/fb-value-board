@@ -3291,7 +3291,8 @@ RMSE 92.90 to 91.45 / 92.74 to 91.32 on tuning (game-day / bet-time), 88.30 to 8
 review found. 2026 so far, affected rows: RMSE 89.9 to 83.0. **Applied provisionally on Ryan's call
 (Nov 19, 2026)** with the slope frozen at 2.871 from the 2026 season (`players.underdog_qb`,
 `data/cfb/qb_underdog.json`); by size of margin the term holds (2021-25 bias after it: −13.8 at 7-12 points,
-−3.9, +2.0, +17.1 and −0.3 at 27+). Rechecked in January on 2026 alone.
+−3.9, +2.0, +17.1 and −0.3 at 27+). Rechecked in January on college games after Nov 19, 2026 only (its clean
+window; Project doc `claude/january-recheck-clean-windows.md`): the rows behind the Nov 19 call were read.
 
 **College TE / WR pull-down above 15 / 20 yards: not kept (6 of 8 and 5 of 8).** Fitted as the average
 miss, the constant is about half a yard: the projections are not high on players who record a stat.
