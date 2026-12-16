@@ -134,6 +134,15 @@ def rows(data: dict) -> list[dict]:
 def static_problems(data: dict) -> list[str]:
     """No build: every row has a flip or a skip reason, names its boards, and its edits would apply."""
     out = []
+    applied = {e["id"]: e for e in data.get("applied", [])}
+    for rid in ((data.get("recheck") or {}).get("combo") or {}).get("rows") or []:   # fix G2
+        e = applied.get(rid)
+        if e is None:
+            out.append(f"recheck.combo names {rid}, which isn't a live row in \"applied\"")
+        elif e.get("kept") == "fix" or e.get("status") == "waiting":
+            out.append(f"recheck.combo names {rid}, which the January recheck doesn't judge")
+        elif "skip" in (e.get("flip") or {"skip": 1}):
+            out.append(f"recheck.combo names {rid}, which has no flip to switch it")
     for e in rows(data):
         fl = e.get("flip")
         if not fl:

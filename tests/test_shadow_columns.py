@@ -131,3 +131,47 @@ def test_run_adds_a_control_column_per_shard():
     import inspect
     src = inspect.getsource(S.run)
     assert 'f"noop@{i}"' in src and '"dir": "control"' in src
+
+
+# fix G2 (Dec 15, 2026): all_off holds only the rows January judges; combo holds a named set
+
+def _list_g2(combo=None):
+    d = _list()
+    d["applied"].append({"id": "ol", "kept": "fix", "flip": {"boards": ["nfl"], "edits": [{"file": "o", "find": "1", "to": "0"}]}})
+    d["fitted"] = [{"id": "f", "flip": {"boards": ["nfl"], "edits": [{"file": "f", "find": "1", "to": "0"}]}}]
+    if combo is not None:
+        d["recheck"] = {"combo": {"rows": combo}}
+    return d
+
+
+def test_all_off_leaves_out_fitted_values_and_data_fixes():
+    cols, _ = S.columns(_list_g2(), "nfl", pff=False)
+    by = {c["col"]: c for c in cols}
+    assert "f" in by and "ol" in by                      # each still gets its own column
+    files = [e["file"] for fl in by["all_off"]["flips"] for e in fl.get("edits", [])]
+    assert files == ["x"]                                # a's edit; b's shadow.off has none; not o or f
+    assert len(by["all_off"]["flips"]) == 2 and "combo" not in by
+
+
+def test_combo_stacks_only_the_named_rows():
+    cols, _ = S.columns(_list_g2(["a", "b"]), "nfl", pff=False)
+    by = {c["col"]: c for c in cols}
+    assert [c["col"] for c in cols][-2:] == ["all_off", "combo"]
+    assert len(by["combo"]["flips"]) == 2 and by["combo"]["copy"] == {"p.json": "params/p_off.json"}
+    cols, _ = S.columns(_list_g2(["a"]), "cfb", pff=True)  # a is NFL-only: no combo column on the college board
+    assert "combo" not in {c["col"] for c in cols}
+
+
+def test_reach_check_rejects_a_combo_row_january_doesnt_judge():
+    import whats_live_reach as R
+    bad = R.static_problems({"applied": [{"id": "ol", "kept": "fix", "flip": {"skip": "x"}}],
+                             "recheck": {"combo": {"rows": ["ol", "nope"]}}})
+    assert any("ol, which the January recheck doesn't judge" in b for b in bad)
+    assert any("nope, which isn't a live row" in b for b in bad)
+
+
+def test_live_combo_rows_are_judged_rows():
+    data = json.loads((Path(__file__).resolve().parent.parent / "data" / "whats_live.json").read_text())
+    rows = {e["id"]: e for e in data["applied"]}
+    for rid in S.combo_rows(data):
+        assert rid in rows and S.judged(dict(rows[rid], _sec="applied")), rid

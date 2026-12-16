@@ -1485,6 +1485,19 @@ with that row switched, logged next to the live numbers, so its recheck can scor
 on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/fix-decisions.md`).
 - **What:** for each row, the board with its `flip` applied (**off** for a live row, **on** for a row
   with `"status": "waiting"`), plus `all_off` (every live row's flip at once; waiting rows stay off).
+- **`all_off` and `combo` (fix G2, Dec 15, 2026).** `all_off` holds only the rows the January recheck
+  judges (`shadow_columns.judged`): not the `fitted` values and not data fixes (`kept: "fix"`, the OL
+  name match), the same exclusions as `recheck.bar`. Before the G2 merge it also flipped those
+  (NFL 19 flips, now 17; college 12, now 10), so read `all_off` only from the first Shadow columns run
+  after the merge (`shadow_read.py --after`). `recheck.combo.rows` names a set of judged live rows that
+  are logged together as one more column, `combo`, stacked the way `all_off` stacks them. Today it
+  holds the four rows sure to go off in January by count, whatever their verdict:
+  `cfb-side-total-correlation`, `nfl-qb-same-game-links`, `nfl-pass-td-history`,
+  `nfl-car-share-no-floor` (Ryan, option a). The January run scores `all_off` and `combo` against
+  live with the single verdicts' measures, on the same window, and reports them beside the verdicts
+  as combinations (reported, not judged): the pieces' effects don't add up. It names any row it
+  switches off that `combo` doesn't hold. The reach check fails when `combo` names a row that isn't a
+  judged live row with a flip. A board with no named row gets no `combo` column.
   Rows with `flip.skip` get no column; `needs: ["pff"]` rows are skipped without the PFF data. Numbers
   logged, only for games not yet kicked off (a game's last row is its pre-kickoff number): game raw
   model margin and total, blend weight, board margin and total, win chances, the market line (live
