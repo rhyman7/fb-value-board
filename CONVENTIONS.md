@@ -1500,9 +1500,10 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   (NFL 19 flips, now 17; college 12, now 10), so read `all_off` only from the first Shadow columns run
   after the merge (`shadow_read.py --after`). `recheck.combo.rows` names a set of judged live rows that
   are logged together as one more column, `combo`, stacked the way `all_off` stacks them. Today it
-  holds the four rows sure to go off in January by count, whatever their verdict:
+  holds the five rows sure to go off in January by count, whatever their verdict:
   `cfb-side-total-correlation`, `nfl-qb-same-game-links`, `nfl-pass-td-history`,
-  `nfl-car-share-no-floor` (Ryan, option a). The January run scores `all_off` and `combo` against
+  `nfl-car-share-no-floor` (Ryan, option a), plus `nfl-qb-rush-attempts-kneels` (Ryan, Dec 16, 2026,
+  open item D15: its post-H13 window is about 35-55 lines). The January run scores `all_off` and `combo` against
   live with the single verdicts' measures, on the same window, and reports them beside the verdicts
   as combinations (reported, not judged): the pieces' effects don't add up. It names any row it
   switches off that `combo` doesn't hold. The reach check fails when `combo` names a row that isn't a
