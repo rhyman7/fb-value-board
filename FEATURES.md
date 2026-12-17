@@ -3923,3 +3923,19 @@ main line carried through the curve frozen Nov 19; one bet per player and stat.
   closing rung price. Not a strategy.
 - Same rungs not flagged: −7.8% (2025), −4.5% (2026). The 2025 DraftKings 20-2 did not repeat (2026: 23-14,
   −5.0%). Nothing on the boards changed.
+
+## Pass attempts trained with spikes included (Dec 17, 2026; pre-set test P3, from fix G7): not kept, decided on tuning
+
+Rule written first (`claude/plan-nfl-pass-att-spikes-p3-2026-12-17.md`); `experiments/p3_pass_att_spikes.py`;
+results `claude/p3-pass-att-spikes-results-2026-12-17.md`. Version S adds each passer's spikes (1,078 in 2012-26,
+nflverse play-by-play) back to `pass_att` in the player-game table; the game model is shared. Both graded on
+official attempts (box score + spikes, as G7 settles them).
+
+- **Tuning 2019-23: better on 2 of 9 measures; the holdout was not read.** Pass-attempt MAE worse by
+  0.021 ± 0.007 at game-day and at bet-time (3 SE); bias further from zero (−1.83 to −1.95 game-day).
+  Better: Brier at the 2023 DK/FD pass-attempt main lines (−0.00079 ± 0.00040) and completions lines.
+  Props check worse: passing-yards Brier and MAE, completions MAE (all under 1 SE).
+- Why: the board already projects 1.8 attempts too many at game-day (1.5 at bet-time) on official
+  attempts for starters who played; spikes add about 0.12 more. Lines from prop-ladder `data/history`
+  (about 60 min before kickoff; 978 / 1,016 / 984 priced in 2023, every quote matched a game). Two full
+  runs identical. Nothing on the boards changed. Training keeps leaving spikes out (PROPS.md, G7).

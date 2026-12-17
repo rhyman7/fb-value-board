@@ -1,0 +1,208 @@
+{
+ "plan": "claude/plan-nfl-pass-att-spikes-p3-2026-12-17.md",
+ "accounting": {
+  "spikes_total": 1078,
+  "spikes_matched_to_a_player_game_row": 1075,
+  "spike_rows_with_no_player_game_row (no row added)": 3,
+  "rows_gameday": {
+   "board_qb_rows_10plus_played": 7006,
+   "paired_with_S": 7006,
+   "rows_with_a_spike": 722
+  },
+  "rows_bettime": {
+   "board_qb_rows_10plus_played": 6608,
+   "paired_with_S": 6608,
+   "rows_with_a_spike": 674
+  },
+  "lines": {
+   "2023": {
+    "two_sided_dkfd_quotes_in": 3185,
+    "no_game_match": 0,
+    "player_pass_attempts": {
+     "priced_both_versions": 978,
+     "pushes_dropped": 0
+    },
+    "player_pass_yds": {
+     "priced_both_versions": 1016,
+     "pushes_dropped": 0
+    },
+    "player_pass_completions": {
+     "priced_both_versions": 984,
+     "pushes_dropped": 0
+    }
+   },
+   "2024": {
+    "two_sided_dkfd_quotes_in": 3048,
+    "no_game_match": 0,
+    "player_pass_attempts": {
+     "priced_both_versions": 863,
+     "pushes_dropped": 0
+    },
+    "player_pass_yds": {
+     "priced_both_versions": 993,
+     "pushes_dropped": 0
+    },
+    "player_pass_completions": {
+     "priced_both_versions": 863,
+     "pushes_dropped": 0
+    }
+   },
+   "2025": {
+    "two_sided_dkfd_quotes_in": 3342,
+    "no_game_match": 0,
+    "player_pass_attempts": {
+     "priced_both_versions": 1040,
+     "pushes_dropped": 0
+    },
+    "player_pass_yds": {
+     "priced_both_versions": 1039,
+     "pushes_dropped": 0
+    },
+    "player_pass_completions": {
+     "priced_both_versions": 1039,
+     "pushes_dropped": 0
+    }
+   }
+  }
+ },
+ "measures": {
+  "pass_att|gameday|tuning": {
+   "n": 2780,
+   "games": 1390,
+   "mae_board": 8.1044,
+   "mae_new": 8.1256,
+   "mae_diff": 0.0212,
+   "mae_se": 0.0066,
+   "mae_z": 3.21,
+   "bias_board": -1.8276,
+   "bias_new": -1.9482,
+   "abs_bias_diff": 0.1207,
+   "bias_change_se": 0.0086
+  },
+  "pass_att|bettime|tuning": {
+   "n": 2593,
+   "games": 1382,
+   "mae_board": 7.815,
+   "mae_new": 7.8358,
+   "mae_diff": 0.0208,
+   "mae_se": 0.007,
+   "mae_z": 2.97,
+   "bias_board": -1.4637,
+   "bias_new": -1.5859,
+   "abs_bias_diff": 0.1222,
+   "bias_change_se": 0.0092
+  },
+  "pass_yds_mae|gameday|tuning": {
+   "n": 2780,
+   "games": 1390,
+   "mae_board": 67.7485,
+   "mae_new": 67.7983,
+   "mae_diff": 0.0498,
+   "mae_se": 0.0557,
+   "mae_z": 0.89,
+   "bias_board": -15.0639,
+   "bias_new": -14.9203,
+   "abs_bias_diff": -0.1436,
+   "bias_change_se": 0.0559
+  },
+  "completions_mae|gameday|tuning": {
+   "n": 2780,
+   "games": 1390,
+   "mae_board": 5.6015,
+   "mae_new": 5.6058,
+   "mae_diff": 0.0043,
+   "mae_se": 0.0049,
+   "mae_z": 0.87,
+   "bias_board": -1.2389,
+   "bias_new": -1.2321,
+   "abs_bias_diff": -0.0069,
+   "bias_change_se": 0.0049
+  }
+ },
+ "lines": {
+  "player_pass_attempts|tuning": {
+   "n": 978,
+   "games": 275,
+   "board": 0.25396,
+   "new": 0.25317,
+   "diff": -0.000789,
+   "se": 0.000395,
+   "z": -1.99,
+   "books": 0.2485,
+   "over_rate": 0.5184,
+   "model_over_board": 0.4756,
+   "model_over_new": 0.4812,
+   "murphy_board": {
+    "reliability": 0.00575,
+    "resolution": 0.00151,
+    "uncertainty": 0.24966
+   },
+   "murphy_new": {
+    "reliability": 0.00479,
+    "resolution": 0.00164,
+    "uncertainty": 0.24966
+   },
+   "thin": false
+  },
+  "player_pass_yds|tuning": {
+   "n": 1016,
+   "games": 278,
+   "board": 0.25152,
+   "new": 0.25156,
+   "diff": 3.7e-05,
+   "se": 8.4e-05,
+   "z": 0.44,
+   "books": 0.25053,
+   "over_rate": 0.5256,
+   "model_over_board": 0.47,
+   "model_over_new": 0.4698,
+   "murphy_board": {
+    "reliability": 0.00643,
+    "resolution": 0.00575,
+    "uncertainty": 0.24935
+   },
+   "murphy_new": {
+    "reliability": 0.00649,
+    "resolution": 0.00545,
+    "uncertainty": 0.24935
+   },
+   "thin": false
+  },
+  "player_pass_completions|tuning": {
+   "n": 984,
+   "games": 276,
+   "board": 0.25559,
+   "new": 0.25538,
+   "diff": -0.000215,
+   "se": 0.000122,
+   "z": -1.76,
+   "books": 0.24934,
+   "over_rate": 0.5224,
+   "model_over_board": 0.4701,
+   "model_over_new": 0.4701,
+   "murphy_board": {
+    "reliability": 0.00675,
+    "resolution": 0.00147,
+    "uncertainty": 0.2495
+   },
+   "murphy_new": {
+    "reliability": 0.00648,
+    "resolution": 0.00118,
+    "uncertainty": 0.2495
+   },
+   "thin": false
+  }
+ },
+ "tuning_judged": {
+  "1 pass_att MAE game-day": false,
+  "2 pass_att MAE bet-time": false,
+  "3 pass_att |bias| game-day": false,
+  "4 pass_att |bias| bet-time": false,
+  "5 pass_att Brier at main lines": true,
+  "6 pass_yds Brier at main lines": false,
+  "7 completions Brier at main lines": true,
+  "8 pass_yds MAE": false,
+  "9 completions MAE": false
+ },
+ "verdict": "NOT KEPT: better on 2 of 9 tuning measures; holdout not read."
+}
