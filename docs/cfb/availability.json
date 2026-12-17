@@ -1,90 +1,306 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2026-12-16T22:43Z",
+ "fetched": "2026-12-17T01:33Z",
  "today": "2026-12-16",
  "teams": {
-  "BYU": {
+  "Boise State": {
    "conf": "CFP",
-   "abbr": "BYU",
+   "abbr": "BOIS",
    "report": "Initial",
-   "published": "2026-12-15",
+   "published": "2026-12-16",
    "posted": "19:10:00",
-   "game_date": "2026-12-18",
-   "game_time": "19:00:00",
-   "opponent": "Indiana",
+   "game_date": "2026-12-19",
+   "game_time": "14:30:00",
+   "opponent": "Texas",
    "players": [
     {
-     "name": "Roger Saleapaga II",
+     "name": "Demetrius Freeney",
+     "pos": "CB",
+     "number": "14",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Josiah Alanis",
+     "pos": "S",
+     "number": "33",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Carson Rasmussen",
+     "pos": "OL",
+     "number": "64",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Mikaio Edward",
+     "pos": "DL",
+     "number": "97",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Iowa": {
+   "conf": "CFP",
+   "abbr": "IOWA",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "game_time": "11:00:00",
+   "opponent": "Tennessee",
+   "players": [
+    {
+     "name": "KJ Parker",
+     "pos": "WR",
+     "number": "1",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Tyler Brown",
+     "pos": "DB",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Jacob Wallace",
+     "pos": "DB",
+     "number": "11",
+     "status": "Probable",
+     "season_out": false
+    },
+    {
+     "name": "Brody Schaffer",
+     "pos": "WR",
+     "number": "11",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Kamari Moulton",
+     "pos": "RB",
+     "number": "28",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  },
+  "Miami": {
+   "conf": "CFP",
+   "abbr": "MIA",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "game_time": "18:30:00",
+   "opponent": "Texas Tech",
+   "players": [
+    {
+     "name": "Joshua Moore",
+     "pos": "WR",
+     "number": "3",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "CharMar Brown",
+     "pos": "RB",
+     "number": "6",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Romanas \"OJ\" Frederique Jr.",
+     "pos": "DB",
+     "number": "29",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Luka Gilbert",
      "pos": "TE",
+     "number": "88",
+     "status": "Probable",
+     "season_out": false
+    }
+   ]
+  },
+  "Tennessee": {
+   "conf": "CFP",
+   "abbr": "TENN",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "game_time": "11:00:00",
+   "opponent": "Iowa",
+   "players": [
+    {
+     "name": "Ethan Davis",
+     "pos": "TE",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Justin Baker",
+     "pos": "RB",
      "number": "2",
      "status": "Questionable",
      "season_out": false
     },
     {
-     "name": "Sione Moa",
-     "pos": "RB",
-     "number": "30",
-     "status": "Out",
-     "season_out": false
-    },
-    {
-     "name": "Bodie Schoonover",
-     "pos": "DE",
-     "number": "48",
-     "status": "Out",
-     "season_out": false
-    },
-    {
-     "name": "Vincent Tautua",
-     "pos": "DE",
-     "number": "52",
-     "status": "Out",
-     "season_out": false
-    },
-    {
-     "name": "Will Zundel",
-     "pos": "TE",
-     "number": "83",
-     "status": "Questionable",
-     "season_out": false
-    }
-   ]
-  },
-  "Indiana": {
-   "conf": "CFP",
-   "abbr": "IU",
-   "report": "Initial",
-   "published": "2026-12-15",
-   "posted": "19:10:00",
-   "game_date": "2026-12-18",
-   "game_time": "19:00:00",
-   "opponent": "BYU",
-   "players": [
-    {
-     "name": "A.J. Harris",
-     "pos": "DB",
+     "name": "Mike Matthews",
+     "pos": "WR",
      "number": "4",
      "status": "Out",
      "season_out": false
     },
     {
-     "name": "Drew Clausen",
-     "pos": "LS",
-     "number": "49",
+     "name": "Faizon Brandon",
+     "pos": "QB",
+     "number": "11",
      "status": "Out",
-     "season_out": true
+     "season_out": false
     },
     {
-     "name": "Joe Brunner",
+     "name": "Daune Morris",
+     "pos": "RB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Tyree Weathersby",
+     "pos": "DL",
+     "number": "18",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nic Moore",
      "pos": "OL",
-     "number": "56",
+     "number": "58",
      "status": "Out",
-     "season_out": true
+     "season_out": false
     },
     {
-     "name": "Bray Lynch",
+     "name": "Wendell Moe Jr.",
+     "pos": "OL",
+     "number": "75",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Texas": {
+   "conf": "CFP",
+   "abbr": "TEX",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "game_time": "14:30:00",
+   "opponent": "Boise State",
+   "players": [
+    {
+     "name": "Hollywood Smothers",
+     "pos": "RB",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kobe Black",
+     "pos": "DB",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Laurence Seymore III",
+     "pos": "OL",
+     "number": "50",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Trevor Goosby",
      "pos": "OL",
      "number": "74",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nick Townsend",
+     "pos": "TE",
+     "number": "81",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Hero Kanu",
+     "pos": "DL",
+     "number": "93",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Texas Tech": {
+   "conf": "CFP",
+   "abbr": "TTU",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "game_time": "18:30:00",
+   "opponent": "Miami",
+   "players": [
+    {
+     "name": "Thomas Castellanos",
+     "pos": "QB",
+     "number": "4",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Jalen Jones",
+     "pos": "WR",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Donte Lee Jr.",
+     "pos": "WR",
+     "number": "9",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Malcolm Simmons",
+     "pos": "WR",
+     "number": "11",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Kaegan Ash",
+     "pos": "LB",
+     "number": "34",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Hunter Zambrano",
+     "pos": "OL",
+     "number": "57",
      "status": "Out",
      "season_out": true
     }
