@@ -413,7 +413,9 @@ def test_best_bets_record_counts_the_card_at_kickoff(tmp_path):
         x["bets"][3]["beats_sharp"] = None
         x["bets"][0]["books"].append({"book": "draftkings", "line": -3.5, "odds": -105, "odds_net": -105, "ev": 0.09, "ev_line": 0.0, "stake": 0.0})
     g2 = board(change)
-    assert BB.record([g2], 2026, ko, path, "nfl", now=t0 + dt.timedelta(hours=2)) == 2
+    # the fixture's price bet carries no stake, so it was never on the card (M45, Dec 17, 2026): only the book change logs
+    assert "2026_08_BAL_BUF|Moneyline|away" not in card
+    assert BB.record([g2], 2026, ko, path, "nfl", now=t0 + dt.timedelta(hours=2)) == 1
     after = dt.datetime(2026, 11, 2, tzinfo=dt.timezone.utc)
     f = BB.final(path, after)
     assert "2026_08_BAL_BUF|Moneyline|away" not in set(f["row_id"])
