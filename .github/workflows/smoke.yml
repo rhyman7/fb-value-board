@@ -18,6 +18,8 @@ on:
       - "docs/whats-live/**"
       - "data/whats_live.json"
       - "scripts/whats_live.py"
+      - "data/whats_live_exempt.json"
+      - "scripts/whats_live_coverage.py"
       - "nflmodel/**"
       - "cfbmodel/**"
       - "review/index.html"
@@ -50,3 +52,5 @@ jobs:
         run: python scripts/smoke.py -v
       - name: What's live matches the code
         run: python scripts/whats_live.py --check
+      - name: Every model setting has a What's live row or an exemption
+        run: python scripts/whats_live_coverage.py --check

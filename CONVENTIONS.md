@@ -1463,6 +1463,24 @@ boards in detail; this file is the rules.
   that says trade-off. The Smoke test Action runs it on every pull
   request. It is not a pytest test on purpose: the board builds run pytest, and a stale list must
   never stop a board from building.
+- **Model-constant coverage (Dec 17, 2026, audit item U15):** `python scripts/whats_live_coverage.py --check`
+  (Smoke test Action, every pull request) fails unless every module-level setting (an UPPER_CASE
+  name assigned at the top of a file) in `nflmodel/` and `cfbmodel/` is accounted for:
+  - by a What's live row that names the setting **and** its file (in `settings` or `code`); or
+  - in `data/whats_live_exempt.json`, as a whole file (`files`) or one setting (`settings`,
+    `"path:NAME"`), with a reason. The reasons are `plumbing`, `staking` (a staking, bet-selection
+    or record rule Ryan decided), `fix`, `display`, `research` (logs and records only),
+    `row:<id>` (machinery of a row that already names its switch) or `baseline:<hash>`.
+  - `baseline` means the setting was in the model before provisional changes were tracked (Nov 4,
+    2026, PR #198) and its value hasn't changed. The hash is of the value as written, so changing a
+    baseline setting fails the check until it gets a row or another reason.
+
+  A new model setting fails until it is sorted. A model change gets a row, never an exemption.
+  Settings kept in data files (`data/prop_params.json` and the like) are outside this check; rows
+  name those keys as before. Without the check, a live piece could go unlisted, as three college
+  basketball pieces did until bb-value-board H26 (PR #105). The first sort found no football gap.
+  Not a pytest test, for the same reason as `whats_live.py --check`; its logic is tested on made-up
+  inputs in `tests/test_whats_live_coverage.py`.
 - **Mark provisional code with its row (Dec 3, 2026, fix A4):** a comment or docstring that says
   "provisional" carries `[whats_live: <row id>]` on the same line or the next two. Before this,
   naming a file once covered every provisional change in it, so a second change in a file another
