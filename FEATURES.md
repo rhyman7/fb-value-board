@@ -2494,6 +2494,8 @@ Volume is better on all four measures, so it passes the keep rule. 116 picks cha
 before, 85 after. Over all team-games the pick is right 94.9% / 93.6% (tuning / holdout) against
 94.6% / 92.4%. Props: fallback-game QB passing-yards main lines 2023-25 (74 lines, 35 games), Brier
 0.2450 against 0.2453 (books 0.2497). Applied Nov 6, 2026 (Ryan's go-ahead): `players._pick_starter`.
+Switch added Dec 17, 2026 (item U12): `config.QB_PICK_VOLUME` (True = this rule; False = the largest share,
+exactly as before #227), so the What's live row `nfl-backup-qb-pick` has a flip and a shadow column. No board change.
 
 ## Fixes from the Nov 11, 2026 review, tested (Nov 11, 2026): none kept
 
