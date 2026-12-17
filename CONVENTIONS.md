@@ -697,7 +697,20 @@ boards in detail; this file is the rules.
   `market.DERIV_BUDGET` credits a run (NFL 70 on Thursday, Saturday and Sunday; college 160 on
   Friday, three markets): about 1,500 credits a month, so the whole market run stays under
   about 3,000. `run_market.py derivatives` runs it by hand (the workflow's `derivatives`
-  input does both leagues). Don't raise the budgets or add derivative days without checking
+  input does both leagues).
+  **Closing college team totals, record only (Dec 17, 2026; audit item U17, Ryan's Dec 15 yes):**
+  at a college window's last Kickoff refresh (20 minutes before), Market lines runs with
+  `tt_close` and `run_market.py ttclose` fetches the team-totals market once for every college
+  game kicking off within 45 minutes that the main snapshot has quotes for. Books: Pinnacle,
+  DraftKings, FanDuel and Kalshi. It costs 1 credit a game, about 820 a season (2026 board: 207
+  in September, 280 in October, 270 in November).
+  - Rows go to the append-only `data/market/tt_close/cfb_<season>.csv` (a January game is the
+    previous season's), one fetch per game, with `minutes_before` and `shakedown`.
+  - No board reads the file. It is the sample for a pre-set test of the underdog team-total skew;
+    that rule is written before 2027 week 1.
+  - Games before `market.TT_CLOSE_FROM` (Aug 1, 2027) are the 2026-27 bowl shakedown, marked
+    `shakedown = 1`, and are never part of that test.
+  Don't raise the budgets or add derivative days without checking
   `data/props/api_usage.csv` against the month's credits (5M plan since Nov 29, 2026, shared with Prop Ladder).
   **On the boards:** where Pinnacle quotes a game, its line and two-way prices are the anchor
   the projection is blended from (`slate.with_market`, both boards; the game's `anchor` says

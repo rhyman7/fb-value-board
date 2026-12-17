@@ -341,6 +341,73 @@ def snapshot_derivatives(client, league: str, now: dt.datetime | None = None, ro
     return n
 
 
+# Closing team totals, college, record only (audit item U17; Ryan, Dec 15 and Dec 17, 2026). One
+# team-totals fetch per college board game about 20 minutes before its kickoff window, at Ryan's
+# books plus Pinnacle: 1 credit a game (about 820 a season). Written to its own append-only file,
+# which no board reads: it is the sample for a pre-set test of the underdog team-total skew (plan
+# written before 2027 week 1). Rows for games before TT_CLOSE_FROM are the bowl shakedown and are
+# marked `shakedown`, never part of that test.
+TT_CLOSE_DIR = DIR / "tt_close"
+TT_CLOSE_BOOKS = ["pinnacle", "draftkings", "fanduel", "kalshi"]
+TT_CLOSE_MINUTES = 45                       # games kicking off within this many minutes of the run
+TT_CLOSE_FROM = "2027-08-01"                # first kickoff of the test sample (2027 season)
+TT_CLOSE_COLS = COLS + ["minutes_before", "shakedown"]
+
+
+def tt_close_path(league: str, when: str, root: Path = TT_CLOSE_DIR) -> Path:
+    """One file per season (August to February): a January game is the previous season's."""
+    t = pd.Timestamp(when)
+    return root / f"{league}_{t.year - (1 if t.month < 8 else 0)}.csv"
+
+
+def snapshot_tt_close(client, league: str = "cfb", now: dt.datetime | None = None, root: Path = TT_CLOSE_DIR,
+                      minutes: float = TT_CLOSE_MINUTES, market_root: Path = DIR) -> int:
+    """Fetch the team-totals market once for every board game (one the main snapshot has
+    quotes for) kicking off within `minutes`, not already in this season's file, and append
+    the rows. Returns rows appended; -1 if the events list could not be read."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    stamp = now.strftime("%Y-%m-%d %H:%M")
+    try:
+        events = client.events(SPORTS[league])
+    except Exception as exc:
+        print(f"  team-total closes {league}: skipped ({exc})")
+        return -1
+    board = set(load(league, market_root, all_books=True)["event_id"].astype(str))
+    soon = [e for e in (events or []) if _commence(e) is not None
+            and now < _commence(e) <= now + dt.timedelta(minutes=minutes) and str(e.get("id")) in board]
+    done = set()
+    for f in {tt_close_path(league, str(_commence(e))).name for e in soon}:
+        if (root / f).exists():
+            done |= set(pd.read_csv(root / f, usecols=["event_id"])["event_id"].astype(str))
+    soon = [e for e in soon if str(e.get("id")) not in done]
+    rows, used = [], 0
+    for ev in sorted(soon, key=_commence):
+        try:
+            body = client.event_odds(ev["id"], ["team_totals"], TT_CLOSE_BOOKS, sport=SPORTS[league])
+        except Exception as exc:
+            print(f"  team-total closes {league}: stopped at {ev.get('away_team')} at {ev.get('home_team')} ({exc})")
+            break
+        used += int(getattr(client, "last_cost", 0) or 0)
+        df = flatten([body] if body else [], league, stamp)
+        df = df[df["market"] == "team_totals"]
+        if df.empty:                       # nothing posted yet; the game is tried again at a later run in its window
+            print(f"  team-total closes {league}: no quotes for {ev.get('away_team')} at {ev.get('home_team')}")
+            continue
+        ko = _commence(ev)
+        df["minutes_before"] = round((ko - pd.Timestamp(now).tz_convert("UTC")).total_seconds() / 60, 1)
+        df["shakedown"] = int(ko < pd.Timestamp(TT_CLOSE_FROM, tz="UTC"))
+        rows.append(df[TT_CLOSE_COLS])
+    n = 0
+    if rows:
+        out = pd.concat(rows, ignore_index=True)
+        root.mkdir(parents=True, exist_ok=True)
+        for path, part in out.groupby(out["commence"].map(lambda c: tt_close_path(league, c, root))):
+            part.to_csv(path, mode="a", header=not path.exists(), index=False)
+            n += len(part)
+    print(f"  team-total closes {league}: {len(rows)} of {len(soon)} games due, {n} rows, {used} credits")
+    return n
+
+
 def snapshot_alternates(client, league: str, now: dt.datetime | None = None, root: Path = ALT_DIR,
                         budget: int | None = None, days: int = ALT_DAYS) -> int:
     """Fetch DraftKings' and FanDuel's alternate spread and total ladders for the soonest

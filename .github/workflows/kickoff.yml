@@ -14,7 +14,8 @@ name: Kickoff refresh
 # then Update board and/or Update college board (no credits). Each started run is watched; if
 # GitHub cancels it in the shared board-commits queue, it is started again (until 10 minutes
 # past the refresh time). About 150 credits in a full NFL + college week (college Saturdays
-# are most of it).
+# are most of it). A college window's last refresh (20 minutes before) also asks Market lines for
+# its games' closing team totals, record only (tt_close input; 1 credit a game, U17).
 #
 # After a window's last refresh (20 minutes before), its Best bets card, as the record will
 # grade it, goes to the phone through ntfy (secret NTFY_TOPIC, the same topic as the
@@ -125,7 +126,9 @@ jobs:
             if [ "$wait" -gt 0 ]; then echo "sleeping ${wait}s until $(date -u -d @$at +%H:%MZ): $label"; sleep "$wait"; fi
             deadline=$(( at + 600 ))
             echo "refresh: $label"
-            run_wf market.yml "$deadline" -f "inputs[league]=$league"
+            # a college window's last refresh also logs its games' team totals (record only, U17)
+            tt=false; case "$alert" in *cfb@*) tt=true ;; esac
+            run_wf market.yml "$deadline" -f "inputs[league]=$league" -f "inputs[tt_close]=$tt"
             case "$league" in
               nfl) run_wf update.yml "$deadline" ;;
               cfb) run_wf update-cfb.yml "$deadline" ;;
