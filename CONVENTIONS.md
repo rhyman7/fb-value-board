@@ -362,6 +362,14 @@ boards in detail; this file is the rules.
   One file per snapshot, never edited; a header-only file is a snapshot the API had nothing
   for. Resume a stopped run with a new run and the same inputs, never **Re-run**. The boards
   never read these files; `experiments/pinnacle_grade.py` does.
+- The **College prop backfill** Action (`cfb-props-backfill.yml`, by hand only, from `main`;
+  `nflmodel/cfbpropbackfill.py`) fetches past DraftKings and FanDuel college player props from The
+  Odds API's archive (one snapshot per game, ten minutes before kickoff, newest weeks first) for
+  grading the college board's prop projections. It commits only `data/props/history_cfb/` and
+  `data/props/api_usage.csv`, in the `board-commits` group. Inputs: `season` (2023 or later) and
+  `max_credits` (default 32,000). Cost: about 2,200 Odds API credits a week with all eight markets;
+  Ryan approved up to 32,000 for the 2025 season on Nov 1, 2026, and **any other run that spends
+  credits needs his OK first**. To resume, start a new run with the same inputs, never **Re-run**.
 - The **Polymarket history probe** Action (retired Dec 4, 2026 by fix D5: workflow file deleted; script and saved output kept; `polymarket-history-probe.yml`, by hand only, Nov 30,
   2026; `experiments/polymarket_history_probe.py`) commits only
   `experiments/out/polymarket_history_probe/` and `data/props/api_usage.csv`: when Polymarket US
@@ -535,6 +543,13 @@ boards in detail; this file is the rules.
   every played outdoor NFL home game since 2014, one Open-Meteo archive call per stadium per
   game day, resumable. It shares the `board-commits` group. The test that reads it is
   `experiments/wind_direction_test.py` (FEATURES.md "Wind direction and gusts").
+- The **Weather history** Action (`weather-history.yml`, by hand only, from `main`) runs
+  `experiments/fetch_weather_history.py` and commits only `data/cache/weather_history.csv`: rain,
+  snow and temperature during every played outdoor NFL home game since 2014, from Open-Meteo's free
+  history archive (one call per stadium per season, resumable; optional `limit` input). No Odds API
+  credits. It shares the `board-commits` group. Only experiment scripts read it (`precip_test.py`,
+  `rain_forecast_backtest.py`, `precip_forecast_grade.py`, `weather_under_teaser.py`); the boards and
+  the model do not.
 - The **Forecast history** Action (`forecast-history.yml`, by hand only) runs
   `experiments/fetch_forecast_history.py` and commits only `data/cache/forecast_history.csv`: the
   rain and snow *forecast* for every played outdoor NFL home game since 2022 from Open-Meteo's
