@@ -35,6 +35,16 @@ from nflmodel import ledger as LG  # noqa: E402
 
 START = pd.Timestamp("2026-12-13T05:00Z")
 READ_FROM = dt.date(2027, 10, 25)
+
+LAST_WEEK_2027 = 8   # the window ends with each league's 2027 week 8 (the plan; end added Dec 17, 2026, U5,
+                     # before any window read: the script had a start date and no end)
+
+
+def in_window(x: pd.DataFrame) -> pd.Series:
+    """Rows from START on, through 2027 week 8: every 2026 row (NFL playoffs and college bowls
+    included) and 2027 rows of weeks 1-8."""
+    season, week = x["season"].astype(int), x["week"].astype(int)
+    return (x["ko"] >= START) & ((season <= 2026) | ((season == 2027) & (week <= LAST_WEEK_2027)))
 LO, HI, GUARD = 24.0, 72.0, 10.0
 PATHS = {"cfb": ("data/cfb/ledger.csv", "data/cfb/ledger_results.csv"),
          "nfl": ("data/ledger.csv", "data/ledger_results.csv")}
@@ -108,7 +118,7 @@ def main():
     else:
         if dt.date.today() < READ_FROM:
             sys.exit("P2's judged window is read once, after 2027 week 8 (plan-cfb-flag-lead-p2-2026-12-16.md).")
-        x = x[x["ko"] >= START]
+        x = x[in_window(x)]
     g = measures(x[x["result"].isin(["W", "L", "P"])])
     print(f"rows in: {len(x)}; graded: {len(g)}; in (24, 72]: {int(g['win'].sum())}; games {g['game_id'].nunique()}"
           + ("" if a.league == "cfb" and not a.lead else "  [reported, not judged]" if a.league == "nfl" else ""))

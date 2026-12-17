@@ -38,6 +38,16 @@ from nflmodel import ledger as LG  # noqa: E402
 
 START = pd.Timestamp("2026-12-11T05:00Z")
 READ_FROM = dt.date(2027, 1, 11)
+
+LAST_WEEK_2027 = 8   # the window ends with each league's 2027 week 8 (the plan; end added Dec 17, 2026, U5,
+                     # before any window read: the script had a start date and no end)
+
+
+def in_window(x: pd.DataFrame) -> pd.Series:
+    """Rows from START on, through 2027 week 8: every 2026 row (NFL playoffs and college bowls
+    included) and 2027 rows of weeks 1-8."""
+    season, week = x["season"].astype(int), x["week"].astype(int)
+    return (x["ko"] >= START) & ((season <= 2026) | ((season == 2027) & (week <= LAST_WEEK_2027)))
 MIN_KALSHI = 60
 LEAGUES = {"nfl": ("data/ledger.csv", "data/ledger_results.csv"),
            "cfb": ("data/cfb/ledger.csv", "data/cfb/ledger_results.csv")}
@@ -98,7 +108,7 @@ def main():
     else:
         if dt.date.today() < READ_FROM:
             sys.exit("P1's judged window is not read before Jan 11, 2027 (plan-kalshi-routing-p1-2026-12-16.md).")
-        x = x[x["ko"] >= START]
+        x = x[in_window(x)]
     g = x[x["result"].isin(["W", "L", "P"])].copy()
     g["sl_clv"] = same_line_clv(g)
     g["ret10"] = 10 * g["units"].astype(float)
@@ -116,7 +126,7 @@ def main():
             print(f"  {name}: Kalshi minus DK/FD {d * sc:+.2f}{unit} ± {s * sc:.2f} (n={n}, Kalshi {k})")
     print("\nSample accounting:")
     allx = rows()
-    allx = allx[allx["ko"] < START] if a.lead else allx[allx["ko"] >= START]
+    allx = allx[allx["ko"] < START] if a.lead else allx[in_window(allx)]
     print(f"  rows in (counted, Pinnacle-anchored, model/opener, DK/FD/Kalshi): {len(allx)}")
     print(f"  graded: {len(g)}; ungraded: {len(allx) - len(g)}")
     print(f"  same-line CLV available: {int(g['sl_clv'].notna().sum())} (dropped: close not Pinnacle, or close line moved off the bet line)")
