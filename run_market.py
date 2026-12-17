@@ -81,6 +81,19 @@ def cmd_derivatives(args) -> int:
     return 0 if bad < len(leagues) else 1
 
 
+def cmd_ttclose(args) -> int:
+    """College team totals once per game about 20 minutes before kickoff, record only
+    (market.snapshot_tt_close; started by Kickoff refresh through Market lines' tt_close input)."""
+    client = Fixture(Path(args.fixture)) if args.fixture else oddsapi.Client()
+    if not client.ready:
+        print("ODDS_API_KEY is not set: no team-total closes fetched")
+        return 0
+    n = M.snapshot_tt_close(client, args.league or "cfb")
+    if getattr(client, "used_this_run", 0):
+        print(f"  credits used {client.used_this_run}, remaining {client.remaining}")
+    return 0 if n >= 0 else 1
+
+
 def cmd_alternates(args) -> int:
     """Alternate spread and total ladders at DraftKings and FanDuel (market.snapshot_alternates)."""
     client = Fixture(Path(args.fixture)) if args.fixture else oddsapi.Client()
@@ -256,7 +269,7 @@ def cmd_backfill(args) -> int:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["snapshot", "derivatives", "alternates", "status", "alerts", "backfill"])
+    p.add_argument("command", choices=["snapshot", "derivatives", "alternates", "ttclose", "status", "alerts", "backfill"])
     p.add_argument("--league", choices=list(M.SPORTS))
     p.add_argument("--fixture")
     p.add_argument("--budget", type=int, help="derivatives: credits this run may spend")
@@ -271,7 +284,7 @@ def main(argv=None) -> int:
     p.add_argument("--all-books", action="store_true",
                    help="backfill: every US book instead of Pinnacle/DK/FD, saved under data/market/history_all/")
     a = p.parse_args(argv)
-    return {"snapshot": cmd_snapshot, "derivatives": cmd_derivatives, "alternates": cmd_alternates, "status": cmd_status, "alerts": cmd_alerts,
+    return {"snapshot": cmd_snapshot, "derivatives": cmd_derivatives, "alternates": cmd_alternates, "ttclose": cmd_ttclose, "status": cmd_status, "alerts": cmd_alerts,
             "backfill": cmd_backfill}[a.command](a)
 
 

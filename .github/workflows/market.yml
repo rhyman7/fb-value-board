@@ -45,6 +45,10 @@ on:
         description: "Also fetch DraftKings' and FanDuel's alternate spreads and totals for both leagues"
         type: boolean
         default: false
+      tt_close:
+        description: "Also log college team totals for games kicking off within 45 minutes (record only; Kickoff refresh sets this at a college window's last refresh)"
+        type: boolean
+        default: false
       league:
         description: "Snapshot one league only (the Kickoff refresh Action uses this)"
         type: choice
@@ -116,6 +120,9 @@ jobs:
             "50 21,22 * 9-12,1 4") [ "$hr" = "21" ] && python run_market.py alternates --league nfl ;;
           esac
           if [ "${{ inputs.alternates }}" = "true" ]; then python run_market.py alternates; fi
+          # closing college team totals, record only (data/market/tt_close/; U17, Dec 17, 2026):
+          # 1 credit a game, about 820 a season; no board reads the file
+          if [ "${{ inputs.tt_close }}" = "true" ]; then python run_market.py ttclose --league cfb; fi
           python run_market.py status
           python run_market.py alerts --out /tmp/alerts.md --push /tmp/push.txt
       - name: Push line-movement alerts to the phone
