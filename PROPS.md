@@ -642,9 +642,16 @@ game has no close, `windtag.py`) pick them up. About 13 credits per game per day
   as at DraftKings and FanDuel; while a game's snap counts aren't in, such a player's rows wait up
   to `NO_SNAP_WAIT_DAYS` = 7 days, then grade as zeros; a player with no pfr id can't be matched
   and grades as a zero), and for flagged bets the closing price and closing line value (EV of our price at
-  the closing vig-free chance; if the line moved, the closing chance is carried to our
-  line with the model's own difference between the two lines). Rushing yards and rush attempts
+  the closing vig-free chance; if a main line moved, the closing chance is carried to our
+  line with the model's own difference between the two lines; an alternate rung with no closing
+  quote at its own line gets no closing line value, "no close at this rung", since fix G7 on Dec 16, 2026:
+  before, it was carried from an arbitrary closing rung, a median 84 yds away). Rushing yards and rush attempts
   settle on the official line, kneel-downs included ("Kneel-downs and rushing props" below).
+  Since fix G7 (Dec 16, 2026), pass attempts settle on the official count, spikes included, and
+  anytime TD counts return and fumble-recovery touchdowns. Both come from `data/cache/settle_extra_<season>.csv`
+  (`players_data.settle_extra`), which settles props only; no projection or model input reads it,
+  and training still leaves spikes out (pre-set test P3). A player whose only touchdown was a return
+  counts as having played. `scripts/regrade_g7.py` corrected the record once.
 - `weekly_summary.csv`, `summary.json`: record, units, return, average closing line value,
   share of bets that beat the close, and calibration of every live probability so far.
 - `snapshots.csv`, `api_usage.csv`: which games have had which snapshot, and credits.
