@@ -212,7 +212,8 @@ def test_ledger_files_are_consistent():
         if not led.exists():
             continue
         x = LG._read(led, LG.COLS)
-        assert x["row_id"].is_unique and set(x["tier"].dropna()) <= set(SH.TIERS) | {""}
+        # price_other: a price edge only at a book Ryan doesn't bet, logged at no stake (H-D1a, Dec 13, 2026)
+        assert x["row_id"].is_unique and set(x["tier"].dropna()) <= set(SH.TIERS) | {"", LG.PRICE_OTHER}
         if res.exists():
             r = LG._read(res, LG.RES_COLS)
             assert r["row_id"].is_unique and set(r["row_id"]) <= set(x["row_id"])
