@@ -1,8 +1,8 @@
 {
- "checked_utc": "2026-12-16T17:42:35Z",
+ "checked_utc": "2026-12-17T17:42:27Z",
  "games": 16,
- "compared": 31,
- "not_in_nfelo": 1,
+ "compared": 32,
+ "not_in_nfelo": 0,
  "disagree": [
   {
    "game_id": "2026_15_MIA_GB",
@@ -10,11 +10,19 @@
    "board": "Kyle McCord",
    "nfelo": "Malik Willis",
    "kickoff": "2026-12-20T18:00Z"
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "ARI",
+   "board": "Carson Beck",
+   "nfelo": "Kedon Slovis",
+   "kickoff": "2026-12-20T21:05Z"
   }
  ],
- "changed": false,
+ "changed": true,
  "key": [
-  "2026_15_MIA_GB|MIA|Kyle McCord|Malik Willis"
+  "2026_15_MIA_GB|MIA|Kyle McCord|Malik Willis",
+  "2026_15_NYJ_ARI|ARI|Carson Beck|Kedon Slovis"
  ],
  "own": [
   {
