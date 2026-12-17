@@ -126,9 +126,9 @@ def _left_cfb(src, pl, week, p, game_id) -> dict | None:
         pid = int(pl["id"])
     except (TypeError, ValueError):
         return None
-    me = pg[pg["player_id"] == pid].merge(src.games[["game_id", "week"]], on="game_id")
+    me = pg[pg["player_id"] == pid].merge(src.games[["game_id", "week", "ko"]], on="game_id")
     me = me.assign(touch=me["pass_att"].fillna(0) + me["carries"].fillna(0) + me["targets"].fillna(0))
-    cur, pre = me[me["game_id"] == game_id], me[me["week"] < week]
+    cur, pre = me[me["game_id"] == game_id], src.cfb_before(me, game_id, week)
     if not len(cur) or len(pre) < 2:
         return None
     now, med = float(cur.iloc[0]["touch"]), float(pre["touch"].median())
