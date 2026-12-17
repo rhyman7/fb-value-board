@@ -9,6 +9,14 @@ player_games_<season>.csv   one row per player per game with any passing,
                             counts a kneel as a rushing attempt (SETTLE below)
 player_info_<season>.csv    position and name for every player id seen on a
                             roster that season (latest listing wins)
+settle_extra_<season>.csv   for settling props only, never read by the projections or any
+                            model input (fix G7, Dec 16, 2026): per player per game, spikes
+                            (a spike is an official pass attempt; pass_att above leaves them
+                            out) and other_td (touchdowns credited to the player other than his
+                            receiving and rushing ones: kick, punt and fumble returns, a
+                            fumble recovered in the end zone, a lateral). Its own file, so a
+                            player whose only play was a return gets a settle row without
+                            gaining a box-score row the projections would count as a game
 
 Every game situation counts, garbage time included: these are box-score
 projections, not efficiency ratings.
@@ -24,11 +32,33 @@ from .data import _download, current_season
 COLS = ["game_id", "season", "week", "season_type", "posteam", "defteam", "play_type", "pass_attempt", "rush_attempt",
         "sack", "qb_dropback", "qb_kneel", "qb_spike", "two_point_attempt", "complete_pass", "interception",
         "passing_yards", "receiving_yards", "rushing_yards", "pass_touchdown", "rush_touchdown", "td_player_id",
-        "passer_player_id", "receiver_player_id", "rusher_player_id", "air_yards", "yardline_100", "fumble_lost"]
+        "passer_player_id", "receiver_player_id", "rusher_player_id", "air_yards", "yardline_100", "fumble_lost",
+        "touchdown"]
 # What a sportsbook settles a rushing prop on: the official box score, kneel-downs included
 # (2025: 0.79 kneels a team-game, about -1 yard each). Grading adds these columns to the stat;
 # the projections and every model input stay on carries / rush_yds without kneels (Nov 9, 2026).
 SETTLE = {"carries": "kneels", "rush_yds": "kneel_yds"}
+# Settled from settle_extra_<season>.csv, not from the box score (fix G7, Dec 16, 2026): books
+# settle pass attempts on the official count (spikes in) and anytime TD on any touchdown the
+# player scores (returns and fumble recoveries in).
+SETTLE_EXTRA = {"pass_att": "spikes", "anytime_td": "other_td"}
+
+
+def settle_extra(p: pd.DataFrame) -> pd.DataFrame:
+    """Spikes per passer and touchdowns other than his own receiving and rushing ones per scorer,
+    per game, from play-by-play rows (two-point tries already removed). Columns: game_id,
+    player_id, spikes, other_td; only players with at least one of either."""
+    sp = p[(p["qb_spike"].fillna(0) == 1) & (p["pass_attempt"] == 1) & p["passer_player_id"].notna()]
+    sp = sp.groupby(["game_id", "passer_player_id"]).size().rename("spikes").reset_index() \
+           .rename(columns={"passer_player_id": "player_id"})
+    td = p[(p["touchdown"].fillna(0) == 1) & p["td_player_id"].notna()]
+    own_rec = (td["pass_touchdown"] == 1) & (td["td_player_id"] == td["receiver_player_id"])
+    own_rush = (td["rush_touchdown"] == 1) & (td["td_player_id"] == td["rusher_player_id"]) & (td["qb_kneel"].fillna(0) == 0)
+    ot = td[~(own_rec | own_rush)].groupby(["game_id", "td_player_id"]).size().rename("other_td").reset_index() \
+           .rename(columns={"td_player_id": "player_id"})
+    out = sp.merge(ot, on=["game_id", "player_id"], how="outer")
+    out[["spikes", "other_td"]] = out[["spikes", "other_td"]].fillna(0).astype(int)
+    return out
 
 
 def kneels(p: pd.DataFrame, key: list) -> pd.DataFrame:
@@ -48,6 +78,7 @@ def _reduce(season: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     p = pd.read_parquet(raw, columns=COLS)
     raw.unlink()
     p = p[(p["two_point_attempt"].fillna(0) == 0) & p["posteam"].notna()].copy()
+    settle_extra(p).to_csv(C.CACHE / f"settle_extra_{season}.csv", index=False)
     for c in ("posteam", "defteam"):
         p[c] = p[c].replace(C.TEAM_ALIASES)
     p["rz"] = (p["yardline_100"] <= 20).astype(int)

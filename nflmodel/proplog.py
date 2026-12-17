@@ -33,7 +33,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import config as C, odds as O, propdist as D
+from . import config as C, odds as O, players_data as PD, propdist as D
 
 DIR = C.DATA / "props"
 LOG = DIR / "prop_log.csv"
@@ -165,6 +165,7 @@ def record_snapshot(event_id, kind, markets, nrows):
 STAT_COLS = {"rec_yds": ["rec_yds"], "receptions": ["receptions"], "rush_yds": ["rush_yds", "kneel_yds"], "carries": ["carries", "kneels"],
              "pass_yds": ["pass_yds"], "pass_att": ["pass_att"], "completions": ["completions"], "pass_td": ["pass_td"],
              "ints": ["ints"], "anytime_td": ["rec_td", "rush_td"]}
+SETTLE_EXTRA = PD.SETTLE_EXTRA   # pass_att + spikes, anytime_td + other_td, from settle_extra_<season>.csv (G7)
 
 
 def outcomes(seasons) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -237,6 +238,10 @@ class Settle:
         self.seasons = sorted({int(s) for s in seasons})
         pg, av = outcomes(self.seasons)
         self.box = pg.set_index(["game_id", "player_id"]) if len(pg) else pd.DataFrame()
+        ex = [pd.read_csv(f, dtype={"player_id": str}) for s in self.seasons
+              if (f := C.CACHE / f"settle_extra_{s}.csv").exists()]
+        ex = pd.concat(ex, ignore_index=True) if ex else pd.DataFrame(columns=["game_id", "player_id", "spikes", "other_td"])
+        self.extra = ex.groupby(["game_id", "player_id"])[["spikes", "other_td"]].sum()   # fix G7, Dec 16, 2026
         self.games = set(pg["game_id"]) if len(pg) else set()
         a = av[av["active"] == 1] if len(av) else av
         self.act = set(zip(a["season"], a["week"], a["team"], a["player_id"])) if len(a) else set()
@@ -247,8 +252,8 @@ class Settle:
         if game_id not in self.games:
             return "pending"
         pid = str(player_id)
-        if (game_id, pid) in self.box.index:
-            return "box"
+        if (game_id, pid) in self.box.index or ((game_id, pid) in self.extra.index and self.extra.loc[(game_id, pid), "other_td"] > 0):
+            return "box"                                # a return or fumble-recovery TD is a played game too (G7)
         if not any((int(season), int(week), t, pid) in self.act for t in teams):
             return "void"                               # not active: the books void it
         if self._snaps is None:
@@ -256,12 +261,18 @@ class Settle:
         return no_stats_status({"game_id": game_id, "player_id": pid, "commence": commence}, self._snaps, now)
 
     def value(self, game_id, player_id, stat) -> float:
-        """The settled number (kneel-downs counted on rushing, STAT_COLS); 0 with no box-score line."""
+        """The settled number: the box score (kneel-downs counted on rushing, STAT_COLS) plus, from
+        settle_extra, spikes on pass attempts and return / fumble-recovery TDs on anytime TD
+        (SETTLE_EXTRA, fix G7, Dec 16, 2026); 0 with neither."""
         key = (game_id, str(player_id))
-        if key not in self.box.index:
-            return 0.0
-        cols = [c for c in STAT_COLS[stat] if c in self.box.columns]
-        return float(self.box.loc[[key], cols].sum(axis=1).sum())
+        y = 0.0
+        if key in self.box.index:
+            cols = [c for c in STAT_COLS[stat] if c in self.box.columns]
+            y = float(self.box.loc[[key], cols].sum(axis=1).sum())
+        extra = SETTLE_EXTRA.get(stat)
+        if extra and key in self.extra.index:
+            y += float(self.extra.loc[key, extra])
+        return y
 
 
 def grade() -> int:
@@ -318,9 +329,16 @@ def grade_row(r: dict, st: "Settle", close: pd.DataFrame) -> dict | None:
             cl = same.iloc[-1]
             cf = float(cl["fair"])
             note = "same line"
+        elif str(r["market"]).endswith("_alternate"):
+            # an alternate rung with no closing quote at its own line: each rung is its own bet, so
+            # there is no close to carry from (the last close row was an arbitrary rung, a median
+            # 84 yds away, and carrying across it measured the model against itself). CLV is left
+            # blank, as recommended.prop_close does. Fix G7, Dec 16, 2026.
+            rec.update(clv_note="no close at this rung")
+            return rec
         else:
             cl = c.iloc[-1]
-            # the closing line moved: carry its fair chance to our line with our own
+            # the main line moved: carry its fair chance to our line with our own
             # distribution's difference between the two lines
             cf = min(max(float(cl["fair"]) + (float(r["our_p"]) - float(cl["our_p"])), 0.0), 1.0)   # still a probability
             note = f"line moved to {cl['line']}; fair price carried to {line} with the model"
