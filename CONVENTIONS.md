@@ -1230,8 +1230,9 @@ boards in detail; this file is the rules.
   at the time is not stored) and keep the model's `ev`. Each kind's `claimed_ev` averages only
   rows claimed on its own basis (`ledger.TIER_BASIS`, with `claimed_n`, and `model_ev` beside
   it); the mixed rows (overall, by market, by books, kept) average every row's own claim. The
-  Best Bets record is unchanged (no `claim`, model `ev`). Nothing stakes, picks or grades on
-  `claim_ev`. `tests/test_claimed_ev.py` holds it. Derivative rows
+  Best Bets record's tiles and tables still average the model's `ev` (no `claim`); its per-bet
+  column shows each entry's own saved claim (Master tracker M6, below). Nothing stakes, picks or
+  grades on `claim_ev`. `tests/test_claimed_ev.py` holds it. Derivative rows
   (market `Team total`, `1H Spread`, `1H Total`, `1H Moneyline`) are graded on the team's points
   or the half-time score and carry no closing line value yet. Append-only:
   the Update Actions write them, never edit or delete a row by hand, and a local build run
@@ -1315,6 +1316,16 @@ boards in detail; this file is the rules.
   `data.json` carries it as `best_record` (all, by week, by tier, by market, rows, `pending`);
   the Model record page shows it as **Best Bets record** under the Live record, and the Best
   bets card's header carries the record so far.
+  - **Claimed EV (Dec 17, 2026, Master tracker M6, Ryan's OK).** Each entry also saves
+    `claim_ev` and `claim_basis` from `ledger._taken` (the Live record's rule, fix H6: price edge,
+    bucket edge or model EV, at the card's quote). Older entries were widened with empty fields
+    (`ledger.widen_header`); no old value changed, and none is rebuilt: the edge at the card's
+    price was never stored (a price bet's would only repeat its CLV). A card bet whose last
+    entry has no `claim_basis` gets one new entry at the next build (`bestbets._same`), so the
+    cards on at the change carry it; the record still reads the last entry before kickoff, so
+    nothing it counts moved. The **Every Best Bet** table's column is **Claimed EV** with its
+    basis (`bbClaim`); entries without one show the model's EV, dim, in brackets. The tiles and
+    weekly table are unchanged. `tests/test_bestbets_claim.py` holds it.
 - **The spread and totals card shows every model input.** A game page's "How the spread is
   built" rows add up to the raw model spread and total (`matchup.breakdown()`,
   `cfbmodel/board.py`). A feature added to `MARGIN_FEATS` or `TOTAL_FEATS` needs a row

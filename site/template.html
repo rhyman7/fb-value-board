@@ -1514,7 +1514,7 @@ td .act { font-weight: 700; }
         </div>
         <div class="tiles" id="bbrec-tiles"></div>
         <div class="scroll"><table id="bbrec-weeks" aria-labelledby="bbrec-h"></table></div>
-        <details class="data"><summary>Every Best Bet</summary><div class="scroll"><table id="bbrec-rows"></table></div></details>
+        <details class="data"><summary>Every Best Bet</summary><div class="scroll"><table id="bbrec-rows"></table></div><p class="note" id="bbrec-claim-note"></p></details>
       </section>
 
       <section id="record" aria-labelledby="record-h">
@@ -3108,6 +3108,12 @@ function clvStakeRule(t, st) {
 /* ---------------- Best Bets record ----------------
    Only the bets on each week's Best bets card, as the card stood when each game kicked off, at
    the book, line, price and stake it named (nflmodel/bestbets.py); graded like the ledger. */
+// Best Bets Claimed EV (Master tracker M6, Dec 17, 2026): the edge saved with the card entry (bestbets claim_ev,
+// the Live record's rule, fix H6); entries saved before then show the model's EV, dim, in brackets.
+function bbClaim(r) {
+  if (r.claim_ev == null) return { v: "(model " + spct(r.ev) + ")", cls: "dim" };
+  return spct(r.claim_ev) + (CLAIM_WORD[r.claim_basis] ? " " + CLAIM_WORD[r.claim_basis] : "");
+}
 (function bestRecord() {
   const R = DATA.best_record;
   if (!R) { $("#bbrec").hidden = true; return; }
@@ -3124,10 +3130,11 @@ function clvStakeRule(t, st) {
     [...R.by_week.slice().reverse().map(w => ["Week " + w.week + (w.season !== R.by_week[R.by_week.length - 1].season ? ", " + w.season : ""), w.n, ...rec(w)]),
      ...["price", "opener", "wind", "model"].filter(t => R.by_tier[t]).map(t => [TIER[t].h, R.by_tier[t].n, ...rec(R.by_tier[t])]),
      ...(R.by_books ? [["DraftKings, FanDuel + Kalshi (where you bet)", R.by_books.mine.n, ...rec(R.by_books.mine)], ["Other books", R.by_books.other.n, ...rec(R.by_books.other)]] : [])]);
-  table($("#bbrec-rows"), [{ t: "Kickoff", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "EV" }, { t: "Stake" }, { t: "Result" }, { t: "CLV" }],
-    R.rows.map(r => [String(r.kickoff).slice(5, 16).replace("T", " "), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick, cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds), spct(r.ev), r.stake > 0 ? pct(r.stake) : "—",
+  table($("#bbrec-rows"), [{ t: "Kickoff", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Claimed EV" }, { t: "Stake" }, { t: "Result" }, { t: "CLV" }],
+    R.rows.map(r => [String(r.kickoff).slice(5, 16).replace("T", " "), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick, cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds), bbClaim(r), r.stake > 0 ? pct(r.stake) : "—",
       r.result ? { v: r.result === "W" ? "Won " + snum(r.units, 2) : r.result === "L" ? "Lost" : "Push", cls: r.result === "W" ? "w" : "dim" } : "", r.clv == null ? "" : spct(r.clv)]));
   foldTable($("#bbrec-rows"), 20, "bets");
+  $("#bbrec-claim-note").textContent = "Claimed EV is the edge that made each bet, at the card's price: for price bets, the book's price against Pinnacle's no-vig number; for opener and wind bets, the bucket's own edge; for the model's sides, the model's EV. Bets on cards before Dec 18, 2026 have none recorded, so they show the model's EV in brackets.";
 })();
 
 /* ---------------- track record ---------------- */

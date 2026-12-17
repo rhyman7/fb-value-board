@@ -19,7 +19,9 @@ bestbets.csv (append-only, written by the Update Actions): one row each time a c
 new, changes book, line, price or stake, or leaves the card, for games that have not kicked
 off: row_id (game|market|side), at (UTC), season, week, game_id, data_id, kickoff, market,
 side, pick, tier, book, line, odds, odds_net, ev, stake, anchor_spread, anchor_total, on_card
-(1 on the card, 0 taken off). The record reads, per row_id, the last entry before kickoff; a
+(1 on the card, 0 taken off), claim_ev, claim_basis (the edge that made it a bet at the card's
+quote, `ledger._claim`: price, bucket or model; from Dec 17, 2026, Master tracker M6; empty on
+older rows). The record reads, per row_id, the last entry before kickoff; a
 row whose last entry is on_card 0 was not on the final card and is not counted.
 bestbets_results.csv (append-only): the ledger's result columns per graded row_id.
 """
@@ -34,7 +36,8 @@ import pandas as pd
 from . import ledger as L, sheet as SH
 
 COLS = ["row_id", "at", "season", "week", "game_id", "data_id", "kickoff", "market", "side", "pick", "tier",
-        "book", "line", "odds", "odds_net", "ev", "stake", "anchor_spread", "anchor_total", "on_card"]
+        "book", "line", "odds", "odds_net", "ev", "stake", "anchor_spread", "anchor_total", "on_card",
+        "claim_ev", "claim_basis"]
 SAME = ["book", "line", "odds", "stake"]          # a change in any of these is a new entry
 
 
@@ -69,6 +72,8 @@ def _na(x) -> bool:
 
 
 def _same(a: dict, b: dict) -> bool:
+    if _na(a.get("claim_basis")) and not _na(b.get("claim_basis")):
+        return False    # logged before claims were saved (Dec 17, 2026): one new entry carries the claim
     for k in SAME:
         x, y = a.get(k), b.get(k)
         if _na(x) or _na(y):
@@ -107,7 +112,8 @@ def record(slate_games: list[dict], season: int, kickoffs: dict, path: Path, lea
                    "data_id": str(g.get("game_id", gid)), "kickoff": pd.Timestamp(ko).strftime("%Y-%m-%dT%H:%MZ"),
                    "market": b["market"], "side": b["side"], "pick": b["pick"], "tier": b.get("tier"),
                    "book": t["book"], "line": t["line"], "odds": t["odds"], "odds_net": t["odds_net"], "ev": t["ev"],
-                   "stake": round(SH.taken_stake(b), 4), "anchor_spread": g["market"]["spread"], "anchor_total": g["market"]["total"], "on_card": 1}
+                   "stake": round(SH.taken_stake(b), 4), "anchor_spread": g["market"]["spread"], "anchor_total": g["market"]["total"], "on_card": 1,
+                   "claim_ev": t.get("claim_ev"), "claim_basis": t.get("claim_basis")}
             prev = last.get(rid)
             if prev is None or int(prev.get("on_card") or 0) == 0 or not _same(prev, row):
                 rows.append(row)
@@ -116,6 +122,7 @@ def record(slate_games: list[dict], season: int, kickoffs: dict, path: Path, lea
                 rows.append({**{k: prev.get(k) for k in COLS}, "at": stamp, "on_card": 0})
     if rows:
         path.parent.mkdir(parents=True, exist_ok=True)
+        L.widen_header(path, COLS)
         pd.DataFrame(rows, columns=COLS).to_csv(path, mode="a", header=not path.exists(), index=False)
     return len(rows)
 
@@ -153,8 +160,9 @@ def summary(path: Path, results_path: Path, now: dt.datetime | None = None) -> d
         return {"since": None, "all": empty, "by_week": [], "by_tier": {}, "by_market": {}, "rows": [], "pending": pending}
     res = L._read(results_path, L.RES_COLS)
     x = f.merge(res.drop(columns=["graded_at"]), on="row_id", how="left")
-    for c in ("stake", "ev", "units", "clv", "odds", "odds_net", "line"):
+    for c in ("stake", "ev", "units", "clv", "odds", "odds_net", "line", "claim_ev"):
         x[c] = pd.to_numeric(x[c], errors="coerce")
+    x["claim_basis"] = x["claim_basis"].where(x["claim_basis"].notna(), None)
     out = {"since": str(df["at"].min())[:10], "all": L._rec(x), "pending": pending,
            "by_week": [{"season": int(s), "week": int(w), **L._rec(y)} for (s, w), y in x.groupby(["season", "week"])],
            "by_tier": {t: L._rec(y) for t, y in x.groupby("tier")},
