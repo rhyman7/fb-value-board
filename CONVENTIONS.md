@@ -2350,6 +2350,11 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   `reviewctx.Sources` puts the cache's games on board weeks, with `cfb_before` choosing a
   player's or team's earlier games by week and, inside week 20, by kickoff (never the game itself).
   Regular weeks come out byte for byte as before (week 15 checked).
+- **Rest days (M7, Dec 17, 2026):** a team's `rest` is the days from its previous game's archive
+  kickoff to this game's archive kickoff (`team_context`; the facts game carries only date and
+  time, so it was blank for every college game before). On the NFL the nflverse schedule's rest
+  days (`rest_official`) replace it, as before. College weeks written before the fix keep blank
+  rest days until rebuilt.
 - **Facts:** `python -m nflmodel.review <nfl|cfb> <season> <weeks...> [--pbp FILE]` writes
   `review/data/<league>/<season>_w<week>.json` from the archived week (`docs/archive`,
   `docs/cfb/archive`; graded games only) and the season's play-by-play (nflverse; cfbfastR,

@@ -65,3 +65,16 @@ def test_team_previous_game_in_the_postseason():
     assert [x["gid"] for x in past] == ["2026_15_A_B", "2026_20_A_C"]
     assert [x["gid"] for x in C._team_games(src, "A", 20, "2026-12-19T20:00:00Z")] == ["2026_15_A_B"]
     assert [x["gid"] for x in C._team_games(src, "A", 20)] == ["2026_15_A_B"]
+
+
+def test_college_rest_days_from_the_archive_kickoff():
+    """Master tracker M7 (Dec 17, 2026): the facts game carries only date and time, so rest days
+    were always blank on the college Weekly Review. They come from the archive game's kickoff."""
+    src = _Src()
+    src.league = "cfb"
+    g = {"id": "2026_20_A_D", "home": "D", "away": "A", "game_id": 22, "date": "Fri Jan 1", "time": "15:00"}
+    src.games = src.games.assign(conference_game=False, temp=None, wind=None, home_tz=None, away_tz=None,
+                                 home_talent=None, away_talent=None)
+    ctx = C.team_context(src, g, 20)
+    assert ctx["teams"]["A"]["rest"] == 13           # Dec 19 to Jan 1, its earlier playoff round
+    assert ctx["teams"]["A"]["after_bye"] is False

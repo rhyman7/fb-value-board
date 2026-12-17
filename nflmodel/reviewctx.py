@@ -187,7 +187,7 @@ def team_context(src: Sources, g: dict, week: int) -> dict:
             tc["prev"] = {k: prev[k] for k in ("week", "opp", "home", "score", "margin", "cover", "total_vs_line", "model_miss")}
             tc["prev"]["label"] = ("good week" if prev["cover"] >= GOOD_BAD[lg] else
                                    "bad week" if prev["cover"] <= -GOOD_BAD[lg] else None)
-            tc["rest"] = _days(prev["kickoff"], g.get("kickoff"))
+            tc["rest"] = _days(prev["kickoff"], ko)    # the archive game's kickoff (Master tracker M7, Dec 17, 2026: the facts game has none, so this was always blank)
             tc["after_bye"] = prev["week"] < week - 1
         # last three: covers and how far the model missed them
         tc["last3"] = [{"week": x["week"], "opp": x["opp"], "cover": x["cover"], "model_miss": x["model_miss"]} for x in past[-3:]]
