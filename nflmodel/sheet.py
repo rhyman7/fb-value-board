@@ -367,10 +367,12 @@ def clv_guard(games: list[dict], ledger_summary: dict | None, n_min: int = CLV_G
 PRICE_RELEASE_Z = 1.0      # H-D3: a held price tier is staked again once its CLV is above zero by this many SEs
 
 
-def price_release_stat(ledger_path, results_path) -> dict | None:
+def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
     """The price tier's closing line value at Ryan's books, for the H-D3 stake rule: graded
     Pinnacle-anchored `price` rows (not price_cons, not price_other, not BetMGM) at
-    ledger.MY_BOOKS, with the standard error clustered by game. None when the ledger can't be read."""
+    ledger.MY_BOOKS, with the standard error clustered by game. `markets`: only these ledger
+    markets (DERIV_MARKETS for the derivative rule); None = every market, as H-D3 reads it.
+    None when the ledger can't be read."""
     import pandas as pd
     from . import ledger as LG
     from pathlib import Path
@@ -381,6 +383,8 @@ def price_release_stat(ledger_path, results_path) -> dict | None:
     x = led.merge(res[["row_id", "clv"]], on="row_id", how="inner")
     x = x[(x["tier"].fillna("") == "price") & (x["anchor"].astype(str).str.lower() == "pinnacle")
           & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
+    if markets is not None:
+        x = x[x["market"].isin(list(markets))]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
     n = len(x)
     if n == 0:
@@ -420,6 +424,55 @@ def price_hold(games: list[dict], stat: dict | None, n_min: int = CLV_GUARD_N, z
                 if q.get("stake"):
                     q["stake"] = 0.0
     return out
+
+
+# Derivatives (team totals and first-half lines, derivs.py) are tracked at no stake on both boards
+# until their own price-tier closing line value at Ryan's books is above zero by PRICE_RELEASE_Z SEs
+# over CLV_GUARD_N graded bets (Ryan, Dec 17, 2026; plan claude/plan-derivatives-logging-restore-2026-12-17.md).
+# "clv_release" holds them; "staked" (or None) leaves them as annotate made them.
+DERIV_STAKE_RULE = "clv_release"
+DERIV_MARKETS = ("Team total", "1H Spread", "1H Total", "1H Moneyline")
+
+
+def deriv_hold(games: list[dict], stat: dict | None, n_min: int = CLV_GUARD_N, z: float = PRICE_RELEASE_Z) -> dict:
+    """Derivative price bets carry no stake until released (DERIV_STAKE_RULE): as price_hold,
+    but for g["derivs"] only and judged on the derivative rows' own CLV (price_release_stat with
+    markets=DERIV_MARKETS). Held sides keep their tier, are marked `tracked`, `price_hold` (so the
+    card says Track only and the kickoff alert leaves them out) and `deriv_hold`, and are still
+    written to the ledger as `price` at no stake. Returns meta.deriv_rule."""
+    st = stat or {}
+    n, clv, se = int(st.get("n") or 0), st.get("clv"), st.get("se")
+    released = n >= n_min and clv is not None and se is not None and clv - z * se > 0
+    out = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se, "z": z, "n_min": n_min, "since": "2026-12-17"}
+    if released:
+        return out
+    for g in games:
+        for b in g.get("derivs") or []:
+            if b.get("tier") != "price":
+                continue
+            b["price_hold"] = b["tracked"] = b["deriv_hold"] = True
+            b["stake"] = 0.0
+            if b.get("bucket_stake"):
+                b["bucket_stake"] = 0.0
+            for q in b.get("books") or []:
+                if q.get("stake"):
+                    q["stake"] = 0.0
+    return out
+
+
+def apply_deriv_rule(games: list[dict], data_dir) -> dict | None:
+    """Both pipelines: hold derivative price bets under DERIV_STAKE_RULE, reading this board's
+    ledger. An unreadable record holds them (never released blind)."""
+    if DERIV_STAKE_RULE != "clv_release":
+        return None
+    from pathlib import Path
+    d = Path(data_dir)
+    try:
+        stat = price_release_stat(d / "ledger.csv", d / "ledger_results.csv", markets=DERIV_MARKETS)
+    except Exception as exc:
+        print(f"::warning title=Derivative stake rule::record unreadable, derivatives held at no stake ({exc})")
+        stat = None
+    return deriv_hold(games, stat)
 
 
 # ---------------- line movement ----------------

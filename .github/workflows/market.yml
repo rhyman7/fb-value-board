@@ -17,7 +17,8 @@ name: Market lines
 # status changed (Live, Partly gone, Missed) it pushes to the phone through ntfy (secret
 # NTFY_TOPIC) and comments on the week's opener-alerts issue.
 #
-# Derivatives (team totals, first-half lines; nflmodel/derivs.py) ride the 14:05 UTC run:
+# Derivatives (team totals, first-half lines; nflmodel/derivs.py) ride the first run at or after
+# 14:00 UTC, once a day (data/market/deriv_state.json; Dec 17, 2026):
 # the API serves them one event at a time, so `run_market.py derivatives` spends at most
 # market.DERIV_BUDGET credits a run (NFL 70, about 16 games x 4 markets; college 160, about
 # 50 games x 3 markets), NFL on Thursday, Saturday and Sunday mornings US (about 900 credits
@@ -92,13 +93,16 @@ jobs:
                  *) python run_market.py snapshot ;;
                esac ;;
           esac
-          # derivatives on the 14:05 UTC run: NFL Thursday, Saturday and Sunday; college Friday (or when asked)
+          # derivatives once a day on the first run at or after 14:00 UTC, scheduled or started by the
+          # Watchdog or Kickoff refresh (Dec 17, 2026: tying it to the 14:05 cron meant it never ran,
+          # since GitHub rarely fires that run and the Watchdog's stand-in is a workflow_dispatch):
+          # NFL Thursday, Saturday and Sunday; college Friday (or when asked)
           if [ "${{ inputs.derivatives }}" = "true" ]; then
             python run_market.py derivatives
-          elif [ "${{ github.event.schedule }}" = "5 2,14,20 * 8-12,1-2 *" ] && [ "$(date -u +%H)" = "14" ]; then
+          elif [ "$(date -u +%H)" -ge 14 ]; then
             case "$(date -u +%u)" in
-              4|6|7) python run_market.py derivatives --league nfl ;;
-              5) python run_market.py derivatives --league cfb ;;
+              4|6|7) python run_market.py derivatives --league nfl --once-a-day ;;
+              5) python run_market.py derivatives --league cfb --once-a-day ;;
             esac
           fi
           # alternate spread and total ladders at DraftKings and FanDuel, for the Parlays page
