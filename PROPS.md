@@ -650,7 +650,7 @@ game has no close, `windtag.py`) pick them up. About 13 credits per game per day
   Since fix G7 (Dec 16, 2026), pass attempts settle on the official count, spikes included, and
   anytime TD counts return and fumble-recovery touchdowns. Both come from `data/cache/settle_extra_<season>.csv`
   (`players_data.settle_extra`), which settles props only; no projection or model input reads it,
-  and training still leaves spikes out (pre-set test P3). A player whose only touchdown was a return
+  and training still leaves spikes out (pre-set test P3, not kept Dec 17, 2026). A player whose only touchdown was a return
   counts as having played. `scripts/regrade_g7.py` corrected the record once.
 - `weekly_summary.csv`, `summary.json`: record, units, return, average closing line value,
   share of bets that beat the close, and calibration of every live probability so far.
