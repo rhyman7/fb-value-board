@@ -2269,6 +2269,13 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   `#nfl`, `#nfl-10`, `#nfl-10-ne-det` (away-home, lower case, URI-encoded), `#nfl-patterns`.
   Team blocks use `meta.colors` from the board's data.json, lettered in the secondary color,
   never black (the dashboards' `tcLetter`).
+- **College postseason (U3, Dec 17, 2026):** week 20 (bowls and the CFP, fix H1) is reviewed as a
+  rolling week: each Monday's run adds the games graded since, keeping reads already written, and a
+  one-time run on Tue Jan 26, 2027 adds the title game. cfbfastR numbers postseason games week 1,
+  so `review.week_pbp` takes a college week's play-by-play by the archived games' ESPN ids, and
+  `reviewctx.Sources` puts the cache's games on board weeks, with `cfb_before` choosing a
+  player's or team's earlier games by week and, inside week 20, by kickoff (never the game itself).
+  Regular weeks come out byte for byte as before (week 15 checked).
 - **Facts:** `python -m nflmodel.review <nfl|cfb> <season> <weeks...> [--pbp FILE]` writes
   `review/data/<league>/<season>_w<week>.json` from the archived week (`docs/archive`,
   `docs/cfb/archive`; graded games only) and the season's play-by-play (nflverse; cfbfastR,

@@ -395,12 +395,26 @@ def _nan_free(x):
     return x
 
 
+def week_pbp(league: str, p: pd.DataFrame, weeks: list[int], archives: dict) -> pd.DataFrame:
+    """The play-by-play for the archived weeks. NFL: by nflverse's week. College: by the archived
+    games' ESPN ids, labelled with the archive's week, because cfbfastR numbers every bowl and
+    playoff game week 1 while the boards put them in week 20 (fix H1, U3, Dec 17, 2026)."""
+    if league == "nfl":
+        return p[p["week"].isin(weeks)]
+    parts = []
+    for w in weeks:
+        A = archives.get(w) or {}
+        ids = {int(g.get("game_id") or 0) for g in (A.get("games") or {}).values()} - {0}
+        parts.append(p[pd.to_numeric(p["game_id"], errors="coerce").isin(ids)].assign(week=w))
+    return pd.concat(parts, ignore_index=True) if parts else p.iloc[0:0]
+
+
 def run(league: str, season: int, weeks: list[int], pbp_path: Path | None = None, local: dict | None = None) -> list[Path]:
     from nflmodel import reviewctx
     p = load_pbp(league, season, pbp_path)
-    p = p[p["week"].isin(weeks)]
-    box = box_nfl(p) if league == "nfl" else box_cfb(p)
     src = reviewctx.Sources(league, season, local)
+    p = week_pbp(league, p, weeks, src.archives)
+    box = box_nfl(p) if league == "nfl" else box_cfb(p)
     out = []
     (OUT / league).mkdir(parents=True, exist_ok=True)
     for w in weeks:

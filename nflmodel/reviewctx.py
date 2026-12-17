@@ -91,6 +91,13 @@ class Sources:
                              .set_index("pfr_id")["gsis_id"].to_dict())
         else:
             self.games = pd.read_csv(CFB_CACHE / f"games_{season}.csv")
+            # Board weeks (fix H1): bowls and playoff games are week 20 here, as in the archive.
+            # The cache keeps ESPN's raw week (1 for every postseason game), so a bowl would
+            # otherwise count as an "earlier" game for every regular-season week, itself included.
+            from cfbmodel import config as CC
+            post = self.games["postseason"].fillna(0) if "postseason" in self.games else 0
+            self.games["week"] = CC.board_week(self.games["week"], post)
+            self.games["ko"] = pd.to_datetime(self.games["kickoff"], utc=True, errors="coerce")
             self.teams = pd.read_csv(CFB_CACHE / f"teams_{season}.csv")
             self.pg = {s: pd.read_csv(CFB_CACHE / f"player_games_{s}.csv") for s in range(season - 3, season + 1)
                        if (CFB_CACHE / f"player_games_{s}.csv").exists()}
@@ -105,6 +112,16 @@ class Sources:
             self.abbr2id = dict(zip(t["abbr"], t["team_id"].astype(int)))
             self.id2abbr = {v: k for k, v in self.abbr2id.items()}
 
+    def cfb_before(self, rows: pd.DataFrame, game_id: int, week: int) -> pd.DataFrame:
+        """College: the rows (merged with games on game_id, so they carry `week` and `ko`) for games
+        played before this one: earlier weeks, and in the postseason (one week, 20) earlier
+        kickoffs in the same week. Never the game itself. Sorted oldest first."""
+        me = self.games.loc[self.games["game_id"] == game_id, "ko"]
+        ko = me.iloc[0] if len(me) else pd.NaT
+        same = (rows["week"] == week) & (rows["ko"] < ko) if pd.notna(ko) else False
+        keep = ((rows["week"] < week) | same) & (rows["game_id"] != game_id)
+        return rows[keep].sort_values(["week", "ko"])
+
     def _archives(self) -> dict:
         d = ROOT / "docs" / ("archive" if self.league == "nfl" else "cfb/archive")
         out = {}
@@ -117,14 +134,19 @@ class Sources:
 # Previous games, rest, rematch, record against the spread (both leagues, from the archives)
 # --------------------------------------------------------------------------
 
-def _team_games(src: Sources, team: str, before_week: int) -> list[dict]:
+def _team_games(src: Sources, team: str, before_week: int, before_kickoff: str | None = None) -> list[dict]:
+    """A team's graded games before `before_week`. With `before_kickoff`, also its games in that
+    same week that kicked off earlier (the college postseason is one week, 20: a playoff team's
+    earlier bowl or round is its previous game)."""
     out = []
     for w in sorted(src.archives):
-        if w >= before_week:
+        if w > before_week or (w == before_week and not before_kickoff):
             continue
         A = src.archives[w]
-        for gid, g in A["games"].items():
+        for gid, g in sorted(A["games"].items(), key=lambda kv: str(kv[1].get("kickoff") or "")):
             if team not in (g["home"], g["away"]):
+                continue
+            if w == before_week and not (g.get("kickoff") and g["kickoff"] < before_kickoff):
                 continue
             res = (A.get("results") or {}).get(gid)
             if not res or res.get("home_score") is None:
@@ -153,9 +175,11 @@ def _days(a: str | None, b: str | None):
 def team_context(src: Sources, g: dict, week: int) -> dict:
     lg = src.league
     out = {"teams": {}}
+    # the facts game carries date/time only; the archive game has the kickoff stamp
+    ko = ((src.archives.get(week) or {}).get("games", {}).get(g["id"]) or {}).get("kickoff")
     for side in ("away", "home"):
         t = g[side]
-        past = _team_games(src, t, week)
+        past = _team_games(src, t, week, ko)
         ats = Counter("W" if x["cover"] > 0 else "L" if x["cover"] < 0 else "P" for x in past)
         prev = past[-1] if past else None
         tc = {"ats": [ats["W"], ats["L"], ats["P"]], "games": len(past)}
@@ -169,7 +193,7 @@ def team_context(src: Sources, g: dict, week: int) -> dict:
         tc["last3"] = [{"week": x["week"], "opp": x["opp"], "cover": x["cover"], "model_miss": x["model_miss"]} for x in past[-3:]]
         out["teams"][t] = tc
     # rematch this season
-    for x in _team_games(src, g["home"], week):
+    for x in _team_games(src, g["home"], week, ko):
         if x["opp"] == g["away"]:
             out["rematch"] = {"week": x["week"], "winner": g["home"] if x["margin"] > 0 else g["away"],
                               "score": x["score"] if x["margin"] > 0 else "-".join(reversed(x["score"].split("-"))),
@@ -334,8 +358,8 @@ def _nfl_player_rows(src: Sources, pid: str, week: int):
 
 def _cfb_player_rows(src: Sources, pid: str, game_id: int, week: int):
     pg = src.pg[src.season]
-    s = pg[pg["player_id"] == int(pid)].merge(src.games[["game_id", "week"]], on="game_id")
-    return s[s["week"] < week].sort_values("week"), s[s["game_id"] == game_id]
+    s = pg[pg["player_id"] == int(pid)].merge(src.games[["game_id", "week", "ko"]], on="game_id")
+    return src.cfb_before(s, game_id, week), s[s["game_id"] == game_id]
 
 
 def players(src: Sources, A: dict, gid: str, g: dict, week: int, p: pd.DataFrame, former: dict) -> tuple[list, list]:
@@ -507,14 +531,14 @@ def personnel_nfl(src: Sources, g: dict, week: int) -> dict:
 
 def personnel_cfb(src: Sources, g: dict, week: int, p: pd.DataFrame) -> dict:
     out = {}
-    pg = src.pg[src.season].merge(src.games[["game_id", "week"]], on="game_id")
+    pg = src.pg[src.season].merge(src.games[["game_id", "week", "ko"]], on="game_id")
     gid = int(g.get("game_id") or 0)
     for t in (g["away"], g["home"]):
         tid = src.abbr2id.get(t)
         info = {"playmakers": [], "more_than_usual": [], "regulars_out": []}
         me = pg[pg["team_id"] == tid]
-        cur, pre = me[me["game_id"] == gid], me[me["week"] < week]
-        last3 = sorted(pre["week"].unique())[-3:]
+        cur, pre = me[me["game_id"] == gid], src.cfb_before(me, gid, week)
+        last3 = list(dict.fromkeys(pre["game_id"]))[-3:]
         # playmakers: from the play-by-play credits for this team's defense
         dp = p[p["def_pos_team_id"] == tid] if "def_pos_team_id" in p else p.iloc[0:0]
         cr = defaultdict(Counter)
@@ -529,7 +553,7 @@ def personnel_cfb(src: Sources, g: dict, week: int, p: pd.DataFrame) -> dict:
                 info["playmakers"].append({"name": n, "pos": None, "line": ", ".join(f"{v} {k}{'s' if v > 1 and k != 'INT' else ''}" for k, v in c.items())})
         # defenders: tackles far above usual, and regular tacklers with no stat this game
         if len(last3):
-            reg = pre[pre["week"].isin(last3)]
+            reg = pre[pre["game_id"].isin(last3)]
             avg = reg.groupby("player_id")["tackles"].sum() / len(last3)
             for pid, v in avg[avg >= 4].items():
                 row = cur[cur["player_id"] == pid]
@@ -544,7 +568,7 @@ def personnel_cfb(src: Sources, g: dict, week: int, p: pd.DataFrame) -> dict:
                                                     "usual": round(float(h.tail(4).mean()), 1) if len(h) else 0.0, "first_game": not len(h)})
             # offense regulars: 5+ touches a game who had none
             pre["touch"] = pre["carries"].fillna(0) + pre["targets"].fillna(0)
-            reg = pre[pre["week"].isin(last3)]
+            reg = pre[pre["game_id"].isin(last3)]
             avg = reg.groupby("player_id")["touch"].sum() / len(last3)
             for pid, v in avg[avg >= 5].items():
                 if not len(cur[cur["player_id"] == pid]):
