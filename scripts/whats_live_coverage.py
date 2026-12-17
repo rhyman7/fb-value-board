@@ -65,7 +65,8 @@ def settings(path: Path) -> dict[str, str]:
 
 
 def value_hash(node) -> str:
-    return hashlib.sha1((ast.dump(node) if node is not None else "").encode()).hexdigest()[:8]
+    # ast.unparse, not ast.dump: dump differs between Python versions (3.13 drops empty fields).
+    return hashlib.sha1((ast.unparse(node) if node is not None else "").encode()).hexdigest()[:8]
 
 
 def inventory() -> dict[str, dict[str, str]]:
