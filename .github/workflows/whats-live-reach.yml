@@ -9,8 +9,13 @@ name: What's live reach
 # Separate from the board builds on purpose: a red run here never stops a board, and it commits
 # nothing. The builds are offline: no Odds API call, no credits. PFF rows need PFF_DATA_TOKEN; without
 # it they are reported SKIPPED, never passed.
+#
+# On pull requests only the quick static check runs. The six full shards run on a pull request only
+# when it carries the "reach" label (add it to any pull request that adds or changes a What's live row
+# or its flip), on Mondays in season, and by hand (Ryan, Dec 17, 2026, Master tracker M5).
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - "data/whats_live.json"
       - "scripts/whats_live_reach.py"
@@ -32,6 +37,8 @@ concurrency:
 
 jobs:
   static:
+    # A label other than "reach" being added starts nothing.
+    if: github.event.action != 'labeled' || github.event.label.name == 'reach'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -44,6 +51,7 @@ jobs:
 
   reach:
     needs: static
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'reach')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
