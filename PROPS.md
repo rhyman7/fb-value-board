@@ -958,6 +958,13 @@ page does for college legs (two-sided lines no-vig; over-only rungs through `CFB
 anytime TD at a 17.5% margin). Markets: passing yards and TDs, rushing yards, receiving yards,
 anytime TD (the books post no college receptions).
 
+**Upcoming games at their newest prices (Dec 16, 2026, open item S8).** Before kickoff, a college
+game's rows show the books' prices from its newest snapshot (College props re-fetches about three
+times a game), with our chance worked out at the build from the current projections; lines the
+books dropped leave and new lines appear. Once the game kicks off, the page goes back to each line's
+first-seen price, beside the close. The record, Brier and calibration are always on the first-seen
+prices in `data/props/cfb_prop_log.csv`. No extra Odds API credits.
+
 Not market-tested: the model's college chances have not been graded against real college
 lines at these prices, so nothing is flagged. The section's record (Brier, ours against the
 books', and the calibration table) builds up from week 10 of 2026 and is the test.

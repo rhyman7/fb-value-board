@@ -1968,7 +1968,13 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
     books' vig-free chance (the Parlays page's college legs start from it; on two-sided main lines
     the page then adds the provisional model nudge, below) and the model's chance then
     (college projections on `data/cfb/prop_params.json`, reception share standing in for target
-    share, `cfbpropboard.with_target_share`). The row is never rewritten. Close comes from the
+    share, `cfbpropboard.with_target_share`). The row is never rewritten. **Upcoming games show
+    their newest prices (Dec 16, 2026, Ryan's call, open item S8):** for a game not yet kicked off,
+    the week file's rows come from the game's newest snapshot, every line it holds now, with our
+    chance from the current projections (`cfbpropboard.latest`; the file then carries
+    `"view": "latest_upcoming"` and `priced_at`, and the page says so under the table). A played game
+    keeps its first-seen rows. The `summary`, `index.json` and anything that grades or records read
+    the log (first-seen prices) only. Still no extra credits. Close comes from the
     game's file after kickoff; results from the archive's `actuals`. Not market-tested, so
     `flags_on` is false and nothing is flagged. Display only: it never feeds the model, the bets,
     the Bet sheet or the Parlays page.

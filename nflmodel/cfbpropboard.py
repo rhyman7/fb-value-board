@@ -10,7 +10,9 @@ The log, data/props/cfb_prop_log.csv: the first time a line (game, player, marke
 in a snapshot, one row is written with the books' prices, the vig-free market chance and the
 model's chance at that moment (the college projections in docs/cfb/data.json on the college-fitted
 prop distributions, data/cfb/prop_params.json via parlays.prop_params_path). Rows are never
-rewritten: that is the pricing the page shows. The closing line comes from the game's file once
+rewritten: that is the pricing the record and the calibration use, and the page shows it for
+games already played. Upcoming games show their newest snapshot instead (view "latest_upcoming",
+priced_at; Dec 16, 2026, open item S8), with our chance from the current projections. The closing line comes from the game's file once
 the game has kicked off; the result from the board's archived box scores
 (docs/cfb/archive/<season>_w<WW>.json "actuals", a player missing from a fully graded game = void).
 
@@ -290,8 +292,37 @@ def summary(x: pd.DataFrame) -> dict:
     }
 
 
-def build(now: dt.datetime | None = None, out_dir=OUT) -> dict:
+def latest(payload: dict, model, now: dt.datetime) -> tuple[pd.DataFrame, str | None]:
+    """Upcoming games at their newest snapshot (Dec 16, 2026; open item S8): every line the game's
+    file holds now, at the books' current prices, with our chance from today's projections. Only
+    for display: the log, the record and the calibration stay on each line's first-seen price.
+    Returns the rows (in the log's columns) and the newest snapshot time, "YYYY-MM-DD HH:MM" UTC."""
+    season = int((payload.get("meta") or {}).get("season") or now.year)
+    s = snapshots(season)
+    if s.empty:
+        return pd.DataFrame(), None
+    s = s[pd.to_datetime(s["commence"], utc=True) > pd.Timestamp(now)]
+    if s.empty:
+        return pd.DataFrame(), None
+    gid = PL._cfb_games(payload, s)
+    lines = _lines(s[s["event_id"].isin(gid)], gid)
+    if lines.empty:
+        return pd.DataFrame(), None
+    x = _chances(lines, payload, model)
+    if x.empty:
+        return pd.DataFrame(), None
+    t = pd.to_datetime(x["snapshot"], utc=True)
+    x["logged"] = t.dt.strftime("%Y-%m-%d %H:%M")
+    x["season"], x["week"], x["player"] = season, x["game_id"].map(_week), x["name"]
+    return x[LOG_COLS].reset_index(drop=True), t.max().strftime("%Y-%m-%d %H:%M")
+
+
+def build(now: dt.datetime | None = None, out_dir=OUT, payload: dict | None = None, model=None) -> dict:
+    """Write the page's week files. With payload and model, upcoming games show their newest
+    prices (view "latest_upcoming"); without, every row is its first-seen price, as before."""
     now = now or dt.datetime.now(dt.timezone.utc)
+    up, priced_at = latest(payload, model, now) if payload is not None and model is not None else (pd.DataFrame(), None)
+    up_games = set(up["game_id"]) if len(up) else set()
     log = read_log()
     out_dir.mkdir(parents=True, exist_ok=True)
     weeks, season_rows = [], []
@@ -316,10 +347,21 @@ def build(now: dt.datetime | None = None, out_dir=OUT) -> dict:
             ys.append(y); rs.append(res)
         log["y"], log["res"] = ys, rs
         log.loc[log["res"] == "void", "y"] = np.nan
+        if len(up):
+            up = up.copy()
+            up["alt"] = up["alt"].astype(bool)
+            up["line"] = up["line"].astype(float)
+            up["cL"], up["cfo"], up["y"], up["res"] = None, None, np.nan, None
         for (season, week), x in log.groupby(["season", "week"]):
             f = f"{int(season)}_w{int(week):02d}.json"
+            shown, u = x, up.iloc[0:0]
+            if len(up):                     # upcoming games: their newest prices replace first-seen rows
+                u = up[(up["season"] == season) & (up["week"] == week)]
+                shown = pd.concat([x[~x["game_id"].isin(up_games)], u], ignore_index=True)
             body = {"season": int(season), "week": int(week), "summary": summary(x),
-                    "props": [_rec(r) for r in x.sort_values(["game_id", "player", "stat", "market", "line"]).to_dict("records")]}
+                    "props": [_rec(r) for r in shown.sort_values(["game_id", "player", "stat", "market", "line"]).to_dict("records")]}
+            if len(u):
+                body["view"], body["priced_at"] = "latest_upcoming", priced_at
             _dump(out_dir / f, body)
             weeks.append({"file": f, "season": int(season), "week": int(week),
                           **{k: v for k, v in body["summary"].items() if not k.startswith("calibration")}})
@@ -338,7 +380,7 @@ def run() -> None:
     payload = with_target_share(json.loads(PAYLOAD.read_text()))
     model = P.PropModel.load(PL.prop_params_path("cfb"))
     n = log_new(payload, model)
-    ix = build()
+    ix = build(payload=payload, model=model)
     k = write_outlook(payload, model)
     print(f"college props page: {n} new lines logged; {len(ix['weeks'])} week(s) on file; outlook for {k} player-stats")
 
