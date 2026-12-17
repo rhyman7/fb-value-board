@@ -488,7 +488,7 @@ def _pick_starter(d: pd.DataFrame):
     # with no games (half the position average) outrank a season-long backup with a few passes
     # (Nov 2026: Carson Beck over Gardner Minshew). FEATURES.md "Backup-QB starter pick":
     # right on 73.4% of these games since 2019 (55.9% before); applied Nov 6, 2026.
-    if "pass_att_sum" in d:
+    if C.QB_PICK_VOLUME and "pass_att_sum" in d:   # live: nfl-backup-qb-pick; False = the rule before #227
         return d.sort_values(["pass_att_sum", "att_share_raw"], ascending=False, na_position="last").index[0]
     return d.index[0]
 

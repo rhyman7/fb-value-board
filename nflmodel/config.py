@@ -67,6 +67,13 @@ TGT_SHARE_NO_FLOOR = False
 # step are refitted on history built this way, so every RB moves a little (and WR receiving yards, within
 # noise on the check). Project doc claude/apply-plan-nfl-carries-no-floor-2026-12-10.md.
 CAR_SHARE_NO_FLOOR = True
+# Backup-QB starter pick (Nov 6, 2026; fb-value-board PR #227; FEATURES.md "Backup-QB starter pick"): when last
+# game's starter isn't active, the passes go to the active quarterback with the most recent pass attempts (decayed
+# pass_att_sum), then the largest share. Live, provisional [whats_live: nfl-backup-qb-pick]; kept Nov 4-10 under
+# the old rule. False gives back the rule before #227 exactly (the largest share alone). Switch added Dec 17,
+# 2026 (item U12) so its shadow column logs and the January recheck can turn it off without a revert.
+QB_PICK_VOLUME = True
+
 WIN_ADJ_WEIGHTS = {   # season: [a, b (market), c (board)]
     2014: [-0.0273, 0.2508, 0.8197], 2015: [-0.0556, -0.3031, 1.3857], 2016: [-0.0636, -0.1696, 1.1831],
     2017: [-0.0558, -0.1433, 1.1673], 2018: [-0.0532, 0.0679, 0.9727], 2019: [-0.0389, -0.0204, 1.0477],
