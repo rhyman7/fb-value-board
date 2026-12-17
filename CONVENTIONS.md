@@ -1308,8 +1308,12 @@ boards in detail; this file is the rules.
   stakes, tiers, timing tags and the ledger are unchanged.
 - **The Best Bets record (both boards): `data/bestbets.csv`, `data/bestbets_results.csv`, and
   the same under `data/cfb/`** (`nflmodel/bestbets.py`, Oct 31, 2026). Only the bets on the
-  Best bets card (`bestbets.on_card`, the page's `ON_CARD`: every tiered bet but the NFL
-  model tier), as the card stood at each game's kickoff: each build appends an entry when a
+  Best bets card (`bestbets.on_card`, the page's `ON_CARD`: every tiered bet that carries a
+  stake, `sheet.taken_stake` / the page's `takenStake`, but the NFL model tier; the stake rule
+  from Dec 17, 2026, Master tracker M45, Ryan's choice A: tracked kinds such as derivative and
+  held price bets, the college model's $0 edges and openers no book prices well enough stay on
+  the board with their label but are not on the card, in its PDF, kickoff alerts or this record.
+  A bet comes back on its own once it carries a stake; rows graded before keep their $0 entries), as the card stood at each game's kickoff: each build appends an entry when a
   card bet is new, changes book, line, price or stake, or leaves the card (`on_card` 0), for
   games not yet kicked off; the record reads the last entry before kickoff. Graded by
   `ledger.grade_frame` like the ledger. Append-only, written by the Update Actions only.

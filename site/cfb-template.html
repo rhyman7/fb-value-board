@@ -1952,7 +1952,7 @@ function renderHero() {
   const stats = $("#lede-stats"), short = $("#lede-short");
   stats.replaceChildren(); short.textContent = "";
   if (all.length && bets.length) {
-    const top = bets[0], onSheet = all.flatMap(sheetBets).filter(b => ON_CARD(b.tier)).length;
+    const top = bets[0], onSheet = all.flatMap(sheetBets).filter(b => ON_CARD(b)).length;
     const stat = (label, value, note, cls) => H("div", {}, H("span", { text: label }), H("b", { class: cls || "", text: String(value) }), H("small", { text: note }));
     const nGames = new Set(plus.map(x => x.g.id)).size;
     stats.append(stat("On the bet sheet", onSheet, onSheet === 1 ? "bet this week" : "bets this week"),
@@ -1970,7 +1970,7 @@ function renderHero() {
         ? plus.length + (plus.length === 1 ? " bet clears" : " bets clear") + " break-even" + (state.basis === "adj" ? " once the model is weighed against the market" : " on the raw model") + ". The best is " + pickOf(top.b) + " at " + odds(oddsOf(top.b)) + (bookOf(top.b) ? " (" + bookOf(top.b) + ")" : "") + ", worth " + spct(evOf(top.b)) + " per dollar staked."
           + (evRecOf(top.b) != null ? " Those are the model's own claims; record-adjusted, " + (n => n ? n + (n === 1 ? " clears" : " clear") : "none clears")(bets.filter(x => evRecOf(x.b) > 0).length) + " (the best is " + spct(Math.max(...bets.map(x => evRecOf(x.b)))) + ")." : "")
         : "No bet clears break-even once the model is weighed against the market. The closest is " + pickOf(top.b) + " at " + odds(oddsOf(top.b)) + (bookOf(top.b) ? " (" + bookOf(top.b) + ")" : "") + ", " + spct(evOf(top.b)) + " per dollar staked."));
-    const tiers = all.flatMap(sheetBets).reduce((a, b) => { if (ON_CARD(b.tier)) a[b.tier] = (a[b.tier] || 0) + 1; return a; }, {});   // the sheet's own bets: on the NFL board the model's edges are in Model leans
+    const tiers = all.flatMap(sheetBets).reduce((a, b) => { if (ON_CARD(b)) a[b.tier] = (a[b.tier] || 0) + 1; return a; }, {});   // the sheet's own bets: on the NFL board the model's edges are in Model leans
     const tn = Object.values(tiers).reduce((a, b) => a + b, 0);
     if (tn) lede.append(document.createTextNode(" On the bet sheet: " + [tiers.price ? tiers.price + " where a price beats the sharp line" : "", tiers.opener ? tiers.opener + " off the opener" : "", tiers.wind ? tiers.wind + " wind " + (tiers.wind === 1 ? "under" : "unders") : "", tiers.model ? tiers.model + " on the model alone" : ""].filter(Boolean).join(", ") + "."));
     const sharp = all.filter(g => g.anchor && g.anchor !== "consensus").length, beats = all.flatMap(g => g.bets).filter(b => b.beats_sharp).length;
@@ -2190,7 +2190,18 @@ const LEDGER_KINDS = ["price", "price_cons", "price_other", "opener", "wind", "m
 const tierOf = b => b.tier || null;
 /* on the NFL board the model's own edges carry no stake (haircut 0: none of their claimed edge has shown up in the
    graded bets), so they are not on the card: they are in Model leans (#leans), with every game's lean */
-const ON_CARD = t => !!t && !(t === "model" && LG === "nfl");
+/* On the Best bets card (bestbets.on_card): a tiered bet that carries a stake, the one the card takes (sheet.taken_stake:
+   the book beating the sharp line for a price bet, else the bucket's or best book; else the bucket stake). Master tracker
+   M45, Dec 17, 2026: tracked kinds, the model's $0 edges and openers no book prices well enough stay on the board, off the
+   card. The NFL model tier is never on it. */
+const takenStake = b => {
+  if (!tierOf(b)) return 0;
+  const want = tierOf(b) === "price" && b.beats_sharp ? b.beats_sharp : (b.bucket_book || b.best);
+  const q = (b.books || []).find(x => x.book === want);
+  const s = (q ? q.stake : b.stake) || 0;
+  return s > 0 ? s : (b.bucket_stake || 0);
+};
+const ON_CARD = b => !!tierOf(b) && !(tierOf(b) === "model" && LG === "nfl") && takenStake(b) > 0;
 const hoursTo = g => g.kickoff ? (Date.parse(g.kickoff) - Date.now()) / 36e5 : null;
 const hoursText = h => h == null ? "" : h < 0 ? "kicked off" : h < 1 ? "in " + Math.round(h * 60) + " min" : h < 48 ? "in " + Math.round(h) + " h" : "in " + Math.round(h / 24) + " days";
 const isFav = (g, b) => b.market === "Total" ? b.side === "over" : (b.side === "home" ? g.market.spread > 0 : g.market.spread < 0);
@@ -2293,12 +2304,13 @@ function renderSheet() {
   const host = $("#sheet"), gs = games();
   const inp = M.inputs || {};
   $("#sheet-asof").textContent = "Data as of: board built " + (inp.generated || M.generated) + (inp.market ? "; book prices " + inp.market + " UTC" : "; no book prices on file") + (inp.injuries ? "; injury report " + inp.injuries : "") + (inp.designations ? "; injury designations checked " + inp.designations : "") + ". Lines move: check the book before betting.";
-  const rows = gs.flatMap(g => sheetBets(g).filter(b => ON_CARD(tierOf(b))).map(b => ({ g, b })));
-  const nModelOff = gs.flatMap(g => sheetBets(g).filter(b => tierOf(b) === "model" && !ON_CARD("model"))).length;
+  const rows = gs.flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => ({ g, b })));
+  const nModelOff = gs.flatMap(g => sheetBets(g).filter(b => tierOf(b) === "model" && LG === "nfl")).length;
+  const nOff = gs.flatMap(g => sheetBets(g).filter(b => tierOf(b) && !ON_CARD(b) && !(tierOf(b) === "model" && LG === "nfl"))).length;
   const byTier = {}; rows.forEach(x => (byTier[tierOf(x.b)] = byTier[tierOf(x.b)] || []).push(x));
   const n = t => (byTier[t] || []).length;
   const hc = M.haircut_on && M.haircut_factor != null && M.haircut_factor < 1;
-  $("#sheet-note").textContent = `${rows.length} ${rows.length === 1 ? "bet" : "bets"} this week, by what the edge is made of: ${n("price")} where a price beats Pinnacle, ${n("opener")} where the model is off the opener${LG === "nfl" ? `, ${n("wind")} wind ${n("wind") === 1 ? "under" : "unders"}` : ""}, ${LG === "nfl" ? `the model's own ${nModelOff} ${nModelOff === 1 ? "edge is" : "edges are"} in Model leans (not bets: no stake)` : n("model") + " on the model alone"}. Moneylines are only listed when a price beats the sharp line: since ${BT ? BT.holdout_from : 2019} they have lost at every claimed edge. Stakes are `
+  $("#sheet-note").textContent = `${rows.length} ${rows.length === 1 ? "bet" : "bets"} this week, by what the edge is made of: ${n("price")} where a price beats Pinnacle, ${n("opener")} where the model is off the opener${LG === "nfl" ? `, ${n("wind")} wind ${n("wind") === 1 ? "under" : "unders"}` : ""}, ${LG === "nfl" ? `the model's own ${nModelOff} ${nModelOff === 1 ? "edge is" : "edges are"} in Model leans (not bets: no stake)` : n("model") + " on the model alone"}. Only bets with a stake are on the card${nOff ? `: ${nOff} other ${nOff === 1 ? "side" : "sides"} this week ${nOff === 1 ? "has" : "have"} no stake (the model's own edges, tracked bets, and openers no book prices well enough) and stay on the board with ${nOff === 1 ? "its" : "their"} label` : ""}. Moneylines are only listed when a price beats the sharp line: since ${BT ? BT.holdout_from : 2019} they have lost at every claimed edge. Stakes are `
     + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly" + (hc ? (M.haircut_factor > 0 ? `, sized as if ${pct(M.haircut_factor, 0)} of the claimed edge were real` : ", and the model's own edges carry no stake: " + (M.haircut_note || "none of their claimed edge has shown up in the graded bets of the last eight seasons")) + " (price bets are sized against the sharp line, so they still carry one)" : "") + "."
     + (hc ? " Where an EV comes from the model, the figure shown is record-adjusted: it counts " + REC_SHARE() + "; the model's own claim is the small figure under it." : "")
     + weekCapText() + (priceAgeH() != null && priceAgeH() > STALE_H ? ` Book prices are ${Math.round(priceAgeH())} hours old: price bets are greyed until the next snapshot.` : "");
@@ -2413,10 +2425,10 @@ function renderBestBets() {
   kids.push(el("p", `Board built ${inp.generated || M.generated}${inp.market ? "; book prices as of " + inp.market + " UTC" : "; no book prices on file"}${inp.injuries ? "; injury report " + inp.injuries : ""}${inp.designations ? "; injury designations checked " + inp.designations : ""}. Results through ${M.games_through}. Bankroll $${comma(state.bankroll)}. Lines move: check the book before betting.`, "stamp"));
 
   /* 1. the card */
-  const rows = gs.flatMap(g => sheetBets(g).filter(b => ON_CARD(tierOf(b))).map(b => ({ g, b }))).sort((x, y) => (TIER_ORDER[tierOf(x.b)] - TIER_ORDER[tierOf(y.b)]) || (evOf(y.b) - evOf(x.b)));
+  const rows = gs.flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => ({ g, b }))).sort((x, y) => (TIER_ORDER[tierOf(x.b)] - TIER_ORDER[tierOf(y.b)]) || (evOf(y.b) - evOf(x.b)));
   kids.push(el("h2", "The card: " + rows.length + (rows.length === 1 ? " bet" : " bets")));
   const hc = M.haircut_on && M.haircut_factor != null && M.haircut_factor < 1;
-  kids.push(el("p", "In the order to take them: prices that beat Pinnacle's own number first (no model needed), then the model's edges against the opening line, " + (LG === "nfl" ? "wind unders, " : "") + (LG === "nfl" ? "and nothing on the model alone (no stake: those are in Model leans, a separate document). " : "then the model alone. ") + "Moneylines appear only when a price beats the sharp line. Stakes are " + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly, capped at " + pct(M.max_stake, 0) + " a bet" + (hc ? (M.haircut_factor > 0 ? `, sized as if ${pct(M.haircut_factor, 0)} of the model's claimed edge were real` : "; the model's own edges carry no stake, since " + (M.haircut_note || "none of their claimed edge has shown up in the graded bets of the last eight seasons")) + " — bets marked (bucket) are sized from their bucket's own record instead" : "") + "." + weekCapText() + mutedText()
+  kids.push(el("p", "In the order to take them: prices that beat Pinnacle's own number first (no model needed), then the model's edges against the opening line, " + (LG === "nfl" ? "wind unders, " : "") + (LG === "nfl" ? "and nothing on the model alone (no stake: those are in Model leans, a separate document). " : "then the model alone when it carries a stake. ") + "Only bets with a stake are listed; tracked bets and anything else at no stake stay on the board. " + "Moneylines appear only when a price beats the sharp line. Stakes are " + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly, capped at " + pct(M.max_stake, 0) + " a bet" + (hc ? (M.haircut_factor > 0 ? `, sized as if ${pct(M.haircut_factor, 0)} of the model's claimed edge were real` : "; the model's own edges carry no stake, since " + (M.haircut_note || "none of their claimed edge has shown up in the graded bets of the last eight seasons")) + " — bets marked (bucket) are sized from their bucket's own record instead" : "") + "." + weekCapText() + mutedText()
     + (priceAgeH() != null && priceAgeH() > STALE_H ? ` Book prices are ${Math.round(priceAgeH())} hours old: check every price bet against the book.` : "")));
   if (!rows.length) kids.push(el("p", "Nothing to bet this week: no price beats the sharp line and the model is not far enough off any opener.", "empty"));
   else {
@@ -4564,7 +4576,7 @@ function egSheet() {
   let host = $("#eg-bets");
   if (!host) { host = H("div", { id: "eg-bets", class: "eg-bets" }); $("#sheet").before(host); }
   host.replaceChildren();
-  const rows = games().flatMap(g => sheetBets(g).filter(b => ON_CARD(tierOf(b))).map(b => ({ g, b })));
+  const rows = games().flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => ({ g, b })));
   if (!rows.length) { host.append(H("p", { class: "note", text: "Nothing to bet this week: no price beats the sharp line and the model is not far enough off any opener." })); return; }
   const tiers = ["price", "opener", "wind", "model"].filter(t => rows.some(x => tierOf(x.b) === t));
   tiers.forEach(t => {

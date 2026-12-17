@@ -10,7 +10,7 @@ OLD_HEADER = ["row_id", "at", "season", "week", "game_id", "data_id", "kickoff",
               "book", "line", "odds", "odds_net", "ev", "stake", "anchor_spread", "anchor_total", "on_card"]
 
 
-def _game(tier="price", stake=0.0):
+def _game(tier="price", stake=0.01):
     q = {"book": "draftkings", "line": 3.5, "odds": -110, "odds_net": -110, "ev": 0.01, "ev_line": 0.031, "stake": stake}
     b = {"market": "Spread", "side": "home", "pick": "HOU +3.5", "tier": tier, "odds": -110, "ev": 0.01,
          "stake": stake, "book": "draftkings", "books": [q]}
@@ -47,7 +47,7 @@ def test_entry_without_claim_gets_one_refresh(tmp_path, monkeypatch):
     pd.DataFrame([{**{c: None for c in OLD_HEADER}, "row_id": f"{g['id']}|Spread|home", "at": "2026-12-17 19:00", "season": 2026,
                    "week": 16, "game_id": g["id"], "data_id": g["id"], "kickoff": "2026-12-21T18:00Z", "market": "Spread",
                    "side": "home", "pick": "HOU +3.5", "tier": "price", "book": "draftkings", "line": 3.5, "odds": -110,
-                   "odds_net": -110, "ev": 0.01, "stake": 0.0, "on_card": 1}], columns=OLD_HEADER).to_csv(path, index=False)
+                   "odds_net": -110, "ev": 0.01, "stake": 0.01, "on_card": 1}], columns=OLD_HEADER).to_csv(path, index=False)
     assert B.record([g], 2026, ko, path, "nfl", now) == 1     # same quote, but no claim yet: one new entry
     assert B.record([g], 2026, ko, path, "nfl", now) == 0     # then nothing until book, line, price or stake change
 
@@ -64,3 +64,11 @@ def test_summary_rows_carry_claim_or_none(tmp_path):
     assert by["g0|Spread|home"]["claim_ev"] == 0.04 and by["g0|Spread|home"]["claim_basis"] == "price"
     assert by["g1|Spread|home"]["claim_ev"] is None and by["g1|Spread|home"]["claim_basis"] is None
     assert s["all"]["claimed_ev"] == 0.02                    # the tiles keep the model's EV, as before
+
+
+def test_card_needs_a_stake():
+    """Master tracker M45 (Dec 17, 2026): only a tiered bet that carries a stake is on the card."""
+    staked, tracked = _game(stake=0.01)["bets"][0], _game(stake=0.0)["bets"][0]
+    assert B.on_card(staked, "cfb") and not B.on_card(tracked, "cfb")
+    model = {**staked, "tier": "model"}
+    assert B.on_card(model, "cfb") and not B.on_card(model, "nfl")

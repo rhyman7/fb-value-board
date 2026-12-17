@@ -10,9 +10,9 @@ is that card: for every game, the bets on the card at the last build before kick
 book, line, price and stake it named, graded on the result and on closing line value against
 Pinnacle's close the same way as the ledger (ledger.grade_frame).
 
-What is on the card (the page's ON_CARD, site/template.html): every bet with a tier, except
-the model tier on the NFL board, which carries no stake while its haircut is 0 and is in Model
-leans instead. Stake: sheet.taken_stake (the book's stake, else the bucket stake), after the
+What is on the card (the page's ON_CARD, site/template.html): every bet with a tier that carries
+a stake (from Dec 17, 2026, Master tracker M45), except the model tier on the NFL board, which
+carries no stake while its haircut is 0 and is in Model leans instead. Stake: sheet.taken_stake (the book's stake, else the bucket stake), after the
 game and weekly caps. Book, line and price: ledger._taken.
 
 bestbets.csv (append-only, written by the Update Actions): one row each time a card entry is
@@ -42,9 +42,12 @@ SAME = ["book", "line", "odds", "stake"]          # a change in any of these is 
 
 
 def on_card(b: dict, league: str) -> bool:
-    """A bet the Best bets card lists (the page's ON_CARD)."""
+    """A bet the Best bets card lists (the page's ON_CARD): a tiered bet that carries a stake
+    (`sheet.taken_stake`; Master tracker M45, Dec 17, 2026: tracked kinds, the model's $0 edges and
+    openers no book prices well enough stay on the board, off the card). On the NFL board the
+    model tier is never on it."""
     t = b.get("tier")
-    return bool(t) and not (t == "model" and league == "nfl")
+    return bool(t) and not (t == "model" and league == "nfl") and SH.taken_stake(b) > 0
 
 
 def _read(path: Path) -> pd.DataFrame:
