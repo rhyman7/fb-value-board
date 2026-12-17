@@ -1706,9 +1706,13 @@ were compared page by page before and after and are identical).
   `docs/parlays.html`; keep the two identical) and **What's live** (`scripts/whats_live.py`,
   which writes `docs/whats-live/index.html`; change the script, not the page) link `/site.css`
   before their own `<style>` and open with the title block (`wgb-title`, `wgb-eyebrow`, `wgb-h1`,
-  `wgb-lede`, `wgb-how`). Recommended's rules are scoped `body:not(.report)` so the weekly report
-  view is untouched. Parlays' "How this works" link goes to its own How tab (`#how`; the page
+  `wgb-lede`). Recommended's rules are scoped `body:not(.report)` so the weekly report
+  view is untouched. Parlays' "How to read this page ↓" link goes to its own How tab (`#how`; the page
   listens for the address changing). What's live headings are sentence case.
+  **Titles (two-part redesign step 4, Dec 16, 2026):** each eyebrow names the half the site bar files
+  the page under: the boards "Value Boards · NFL/CFB", Model record and Past weeks "Results · NFL/CFB",
+  Parlays "Picks", Recommended (the Picks record) "Results". No "New here?" link to another page (the
+  bar's Learn tab holds the Manual); a jump to the page's own help reads "How to read this page ↓".
 - **The manual** (`docs/manual/index.html`) keeps its reading column (760px) inside the site
   width, left aligned; its cover is the title block, and the "Learn" label is hidden in print.
   Since Nov 30, 2026 it is in the +EDGE look (`data-look="edge"`; Learn mockup approved by Ryan),
