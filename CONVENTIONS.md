@@ -1559,8 +1559,12 @@ boards in detail; this file is the rules.
     `--check`). The full run is about 2 minutes a row: `--rows id1,id2` for the rows you touched.
     It needs a clean git tree (it restores `docs/` and `data/` with git between builds) and the
     downloaded files in `data/raw/` (one `python run.py --no-backtest` fetches them).
-  - The **What's live reach** Action (`whats-live-reach.yml`) runs the full check in six shards on
-    pull requests that touch the models, the list or the data files, and on Mondays in season. It
+  - The **What's live reach** Action (`whats-live-reach.yml`) runs `--static` on pull requests that
+    touch the models, the list or the data files. The full check (six shards, about 40-50 minutes)
+    runs on a pull request only when it carries the **`reach` label**, and on Mondays in season and by
+    hand (Ryan, Dec 17, 2026, Master tracker M5: 73 full runs Dec 4-17 caught no real problem, and the
+    daily Shadow columns run rebuilds every flip anyway). Add the label to any pull request that adds
+    or changes a What's live row or its flip, or changes how a listed setting is read. It
     commits nothing and is separate from the board builds: a red run never stops a board, but a
     FAILED row means the setting does nothing on the board, so fix the code or the row before
     merging.
