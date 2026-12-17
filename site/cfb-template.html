@@ -2095,6 +2095,12 @@ function priceRuleStat() {
   const r = M.price_rule;
   return r && r.n ? " (closing line value " + spct(r.clv) + (r.se != null ? " ± " + pct(r.se, 1) : "") + ", " + r.n + " bets)" : "";
 }
+/* Dec 17, 2026: derivatives (team totals, first-half lines) are tracked at no stake until their own
+   closing line value at your books is above zero by 1 SE (sheet.deriv_hold, meta.deriv_rule) */
+function derivRuleStat() {
+  const r = M.deriv_rule;
+  return r && r.n ? " (now " + spct(r.clv) + (r.se != null ? " ± " + pct(r.se, 1) : "") + " over " + r.n + " bets)" : " (no graded bets yet)";
+}
 function priceRuleText() {
   const r = M.price_rule;
   if (!r || r.state !== "tracked") return "";
@@ -2198,6 +2204,7 @@ function timing(g, b) {
   const h = hoursTo(g), mv = b.move;
   if (h != null && h < 0) return { t: "Kicked off", d: "", cls: "" };
   if (b.other_only) return { t: "No bet", d: "The price beats Pinnacle only at BetMGM, which isn't your book (recorded at no stake).", cls: "wait" };   // H-D1
+  if (b.deriv_hold) return { t: "Track only", d: "Team totals and first-half lines carry no stake until their own closing line value at your books is above zero by one standard error" + derivRuleStat() + ". Recorded at no stake.", cls: "wait" };   // Dec 17, 2026
   if (b.price_hold) return { t: "Track only", d: "Prices that beat Pinnacle haven't beaten the close yet" + priceRuleStat() + ", so they carry no stake. Recorded at no stake.", cls: "wait" };   // H-D3
   if (isStale(b)) return { t: "Check the price", d: "These prices are " + Math.round(priceAgeH()) + " hours old: a price edge is usually gone within hours. Take it only if the book still shows this price or better.", cls: "wait" };
   if (h != null && h < 6) return { t: "Now or never", d: "Kickoff " + hoursText(h) + ".", cls: "" };
@@ -2810,7 +2817,7 @@ function renderGame(g) {
       ] }));
     });
     table(dt, [{ t: "Pick", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Model" }, { t: "Market, no vig" }, { t: "EV per $1" }, { t: "", l: 1 }], rows);
-    derivs = sec("Derivatives", "Team totals and first-half lines at each book, priced off the full-game curves: a team total is the margin and total curves combined (home points are half of total plus margin), a first-half line uses a half-game curve with the halves' own key numbers" + (M.half ? " (first-half margin about " + pct(M.half.ratio_margin, 0) + " of the spread, first-half total about " + pct(M.half.total_fit[1], 0) + " of the total, fitted on " + comma(M.half.n) + " games)" : "") + ". Model is the market-adjusted projection's chance at that book's line; Market, no vig is " + sharpName + "'s own derivative quote carried to the line where it has one, else the full-game market's curve. A \u201cbeats\u201d chip means the price beats " + sharpName + "'s derivative number before the model says anything; those sides go on the Bet sheet. The curve's opinion on derivatives is not graded yet, so nothing else here is a bet. Limits on these markets are low.",
+    derivs = sec("Derivatives", "Team totals and first-half lines at each book, priced off the full-game curves: a team total is the margin and total curves combined (home points are half of total plus margin), a first-half line uses a half-game curve with the halves' own key numbers" + (M.half ? " (first-half margin about " + pct(M.half.ratio_margin, 0) + " of the spread, first-half total about " + pct(M.half.total_fit[1], 0) + " of the total, fitted on " + comma(M.half.n) + " games)" : "") + ". Model is the market-adjusted projection's chance at that book's line; Market, no vig is " + sharpName + "'s own derivative quote carried to the line where it has one, else the full-game market's curve. A \u201cbeats\u201d chip means the price beats " + sharpName + "'s derivative number before the model says anything; those sides go on the Bet sheet as Track only, at no stake, until derivatives\u2019 own closing line value at your books is above zero by one standard error" + derivRuleStat() + " (since Dec 17, 2026). The curve's opinion on derivatives is not graded yet, so nothing else here is a bet. Limits on these markets are low.",
       H("div", { class: "scroll" }, dt));
   }
 

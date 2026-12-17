@@ -283,6 +283,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
             print(f"::warning title=Price stake rule (college)::record unreadable, price bets held at no stake ({exc})")
             stat = None
         out["meta"]["price_rule"] = sheet.price_hold(slate["games"], stat)
+    out["meta"]["deriv_rule"] = sheet.apply_deriv_rule(slate["games"], C.DATA)   # derivatives tracked at no stake until their CLV > 0 by 1 SE (Dec 17, 2026)
     out["meta"]["max_week_stake"] = C.MAX_WEEK_STAKE
     sheet.no_book_no_stake(slate["games"])         # a side no sportsbook quotes cannot be bet: no stake
     sheet.model_no_stake(slate["games"])        # no stake outside the price, opener and wind tiers; the model tier is still recorded

@@ -708,7 +708,11 @@ boards in detail; this file is the rules.
   Kalshi bet at the taker price it was flagged at.
   **Derivatives (both boards, Oct 30, 2026):** the same Action fetches the derivative markets
   (`team_totals`, `spreads_h1`, `totals_h1`, `h2h_h1`; `nflmodel/derivs.py`) into the same
-  files on its 14:05 UTC run, one event at a time as the API serves them, under
+  files on the first run at or after 14:00 UTC on those days, scheduled or started by the
+  Watchdog or Kickoff refresh, once a day per league (`--once-a-day`, `data/market/deriv_state.json`;
+  Dec 17, 2026: tied to the 14:05 cron alone it never ran between Oct 30 and Dec 17, because
+  GitHub rarely fires that run and the Watchdog's stand-in is a workflow_dispatch), one event at a
+  time as the API serves them, under
   `market.DERIV_BUDGET` credits a run (NFL 70 on Thursday, Saturday and Sunday; college 160 on
   Friday, three markets): about 1,500 credits a month, so the whole market run stays under
   about 3,000. `run_market.py derivatives` runs it by hand (the workflow's `derivatives`
@@ -725,6 +729,15 @@ boards in detail; this file is the rules.
     that rule is written before 2027 week 1.
   - Games before `market.TT_CLOSE_FROM` (Aug 1, 2027) are the 2026-27 bowl shakedown, marked
     `shakedown = 1`, and are never part of that test.
+  **Derivatives are tracked at no stake (Dec 17, 2026, Ryan; plan
+  `claude/plan-derivatives-logging-restore-2026-12-17.md`):** `sheet.DERIV_STAKE_RULE =
+  "clv_release"`. A derivative side that beats Pinnacle's own derivative quote keeps its `price`
+  tier but carries no stake (book, bucket or model). It is marked `price_hold`, `tracked` and
+  `deriv_hold`, so the card says Track only and the kickoff alert leaves it out, and it is still
+  written to the ledger as `price` at stake 0 (`sheet.deriv_hold`, both boards, `meta.deriv_rule`).
+  Stakes come back automatically when the derivative price rows at his books
+  (`price_release_stat(..., markets=DERIV_MARKETS)`, Pinnacle-anchored, game-clustered) show CLV
+  above zero by 1 SE on 50+ graded bets, and go away again if it falls back.
   Don't raise the budgets or add derivative days without checking
   `data/props/api_usage.csv` against the month's credits (5M plan since Nov 29, 2026, shared with Prop Ladder).
   **On the boards:** where Pinnacle quotes a game, its line and two-way prices are the anchor

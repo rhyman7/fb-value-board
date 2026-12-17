@@ -73,9 +73,20 @@ def cmd_derivatives(args) -> int:
         return 0
     leagues = [args.league] if args.league else list(M.SPORTS)
     bad = 0
+    state_path = M.DIR / "deriv_state.json"     # --once-a-day: the UTC date each league was last fetched
+    state = json.loads(state_path.read_text()) if args.once_a_day and state_path.exists() else {}
+    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     for lg in leagues:
-        if M.snapshot_derivatives(client, lg, budget=args.budget) < 0:
+        if args.once_a_day and state.get(lg) == today:
+            print(f"  derivatives {lg}: already fetched today ({today}), skipped")
+            continue
+        n = M.snapshot_derivatives(client, lg, budget=args.budget)
+        if n < 0:
             bad += 1
+        elif args.once_a_day:
+            state[lg] = today
+    if args.once_a_day:
+        state_path.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
     if getattr(client, "used_this_run", 0):
         print(f"  credits used {client.used_this_run}, remaining {client.remaining}")
     return 0 if bad < len(leagues) else 1
@@ -273,6 +284,8 @@ def main(argv=None) -> int:
     p.add_argument("--league", choices=list(M.SPORTS))
     p.add_argument("--fixture")
     p.add_argument("--budget", type=int, help="derivatives: credits this run may spend")
+    p.add_argument("--once-a-day", action="store_true",
+                   help="derivatives: skip a league already fetched today (UTC; data/market/deriv_state.json)")
     p.add_argument("--out", help="alerts: write new alerts as a Markdown table here")
     p.add_argument("--push", help="alerts: write the phone push here (first line the title)")
     p.add_argument("--season", type=int, help="backfill: season")
