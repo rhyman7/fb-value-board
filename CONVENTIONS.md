@@ -256,7 +256,10 @@ boards in detail; this file is the rules.
   changed, nothing else). The other inputs that sort on `order` were not changed. (7) A
   moneyline's `close_line` is blank in `ledger._clv` and `archive.closing_value` (it held the
   game's closing total); the Live record's Close column hides it on the rows already written,
-  and fix B2 (Dec 4, 2026) cleared those old values. **Close column in the pick's own sign (fix H4,
+  and fix B2 (Dec 4, 2026) cleared those old values. The frozen weekly archives' moneylines graded
+  before the fix (NFL weeks 8-12, college weeks 9-13; 758 rows) were cleared once on Dec 16, 2026
+  (`scripts/blank_ml_close_line.py --write`, fix A6, Ryan's OK; `close_line` only, their
+  `close_prob` and `clv` were already right). **Close column in the pick's own sign (fix H4,
   Dec 13, 2026; review F-07):** the stored `close_line` stays home-favoured-positive (the away
   side's handicap); the Live record shows it negated for home-side spreads (`closeOwn` in
   `site/template.html`), as `recommended._close_own` does. Before, 54 of 58 NFL and 129 of 139
