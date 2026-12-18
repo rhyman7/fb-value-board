@@ -1,6 +1,94 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2026-12-18T20:29Z",
+ "fetched": "2026-12-18T23:37Z",
  "today": "2026-12-18",
- "teams": {}
+ "teams": {
+  "BYU": {
+   "conf": "CFP",
+   "abbr": "BYU",
+   "report": "Game Day",
+   "published": "2026-12-18",
+   "posted": "17:30:00",
+   "game_date": "2026-12-18",
+   "game_time": "19:00:00",
+   "opponent": "Indiana",
+   "players": [
+    {
+     "name": "Roger Saleapaga II",
+     "pos": "TE",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Sione Moa",
+     "pos": "RB",
+     "number": "30",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bodie Schoonover",
+     "pos": "DE",
+     "number": "48",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Vincent Tautua",
+     "pos": "DE",
+     "number": "52",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Indiana": {
+   "conf": "CFP",
+   "abbr": "IU",
+   "report": "Game Day",
+   "published": "2026-12-18",
+   "posted": "17:30:00",
+   "game_date": "2026-12-18",
+   "game_time": "19:00:00",
+   "opponent": "BYU",
+   "players": [
+    {
+     "name": "A.J. Harris",
+     "pos": "DB",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Parker Elmore",
+     "pos": "TE",
+     "number": "18",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Drew Clausen",
+     "pos": "LS",
+     "number": "49",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Joe Brunner",
+     "pos": "OL",
+     "number": "56",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Bray Lynch",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  }
+ }
 }
