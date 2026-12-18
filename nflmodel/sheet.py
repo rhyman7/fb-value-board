@@ -265,7 +265,38 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
             b["bucket_stake"] = round(min(k * kelly * scale, max_stake), 4)
             b["bucket_book"] = q["book"] if q and b["bucket_stake"] > 0 else None
             n += int(b["bucket_stake"] > 0)
+            if b["bucket_stake"] > 0:
+                bucket_post_at(b, lift)
     return n
+
+
+def bucket_post_at(b: dict, lift: float) -> int:
+    """Review item B3 (Dec 18, 2026, Ryan's option A): on a bucket-staked bet, the Kalshi ceiling
+    (`post_at`, `post_match`) is worked out from the chance the stake is sized from, the sharp
+    line's chance at the Kalshi quote plus the bucket's `lift`, instead of the Pinnacle-only chance
+    `bets.with_post_at` used before the bucket stakes existed (which could sit below the staked
+    price). `post_match` matches the best DraftKings/FanDuel EV on the same bucket chance. Each
+    rewritten quote gets `post_basis = "bucket"`. Display only: no stake, tier or record reads it.
+    Returns the quotes rewritten."""
+    from . import odds as O
+    def chance(q):
+        price = q.get("odds_net", q.get("odds"))
+        if q.get("ev_line") is None or price is None:
+            return None
+        push = q.get("p_push") or 0.0
+        return (q["ev_line"] + 1 - push) / float(O.american_to_decimal(price)) + lift
+    qs = b.get("books") or []
+    retail = [float(O.expected_value(c, x.get("odds_net", x.get("odds")), x.get("p_push") or 0.0))
+              for x in qs if x["book"] != "kalshi" and x.get("mine", True) and (c := chance(x)) is not None]
+    done = 0
+    for q in qs:
+        c = chance(q) if q["book"] == "kalshi" else None
+        if c is None:
+            continue
+        q.update(O.kalshi_post_at(c, q.get("p_push") or 0.0, max(retail) if retail else None))
+        q["post_basis"] = "bucket"
+        done += 1
+    return done
 
 
 def bucket_ev(q: dict, lift: float | None) -> float | None:

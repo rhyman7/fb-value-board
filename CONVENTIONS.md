@@ -715,7 +715,7 @@ boards in detail; this file is the rules.
   the maker prices in cents (`odds.kalshi_post_at`), computed against the chance the stakes
   are sized from (`p_post` on each quote, `bets.stake_prob`: the model shrunk toward the sharp
   no-vig number by the haircut, so Pinnacle's own number on both boards while the haircut is
-  capped at 0: college since Nov 1, NFL since Dec 9, 2026; the tooltip and the Manual say so, Dec 16); derivative quotes, which carry no `p_post`, use the model's chance. The page shows them as "Kalshi: pay no
+  capped at 0: college since Nov 1, NFL since Dec 9, 2026; the tooltip and the Manual say so, Dec 16); derivative quotes, which carry no `p_post`, use the model's chance. **On a bucket-staked bet** (review item B3, Dec 18, 2026, Ryan's option A) `sheet.bucket_post_at` rewrites the Kalshi quote's `post_at` and `post_match` after the bucket stakes are set, from the chance that stake is sized from (the sharp line's chance at the quote plus `bucket_lift`), and marks it `post_basis: "bucket"`; before, the ceiling used Pinnacle's chance alone and could sit below the price the card staked. Display only. The page shows them as "Kalshi: pay no
   more than Xc" (Dec 1, 2026; before that "Post on Kalshi at Xc"), worded as a ceiling, with a tooltip
   giving the maker-fill measurement: of 6,085 resting orders at this kind of price (Oct 30 to Nov 30,
   2026), about half filled for certain and those stood at about -1% to -3% by kickoff (Project doc
@@ -1897,10 +1897,20 @@ bet sheet or its order, a stake, the generator, `data.json` or any Action.
   Games, then Teasers, Price a boost and Best prices as folds that open from their heading (the
   `#jump` pills follow the same order and open a fold). On a computer (1100px and up) line movement
   is a sticky rail beside the rest. The DOM order is unchanged, so print is too.
-  - **Bet sheet:** one card per bet (`#eg-bets`), in the sheet's groups and order, with True prob,
-    Fair odds, EV per $1 as the sheet shows it (vs sharp for a price bet; record-adjusted first with
-    the model's own claim under it otherwise), the book it is taken at (the sheet's Where column),
-    the timing verdict and the stake. `#sheet` (the table) is hidden on screen and still prints.
+  - **Bet sheet:** one card per bet (`#eg-bets`), in the sheet's groups and order, with the chance,
+    Fair odds, EV per $1, the book it is taken at (the sheet's Where column), the timing verdict and
+    the stake. `#sheet` (the table) is hidden on screen and still prints. **A card agrees with its
+    stake (review item B3, Dec 18, 2026, mockup approved by Ryan):** `stakeEdge()` gives the chance
+    and EV the stake was sized from. A bucket-staked opener or wind bet shows "Bucket chance" (the
+    sharp line's chance at the book plus `bucket_lift`) and the bucket's EV at that price
+    (`sheet.bucket_ev`, the Best Bets `claim_basis` "bucket"), labelled "bucket record" with
+    Pinnacle's EV beneath; a price bet at the book that beats Pinnacle shows "Pinnacle chance" and
+    EV vs Pinnacle; model-sized bets keep "True prob" and record-adjusted first with the model's
+    claim under it. The bet sheet table and the Best bets PDF's EV column use the same number for
+    bucket bets. A staked bet the line has moved 1+ point against says "Line moved against", not
+    "Wait, or size down" (whether that should cut the stake is review item I1). The hero's third
+    tile and the phone summary are "Top bet on the card": the staked card bet with the best edge
+    it was staked on, never a model-only claim (until Dec 18 it was "Best, model's claim").
   - **A bet's details** open from its card: the four numbers, the verdict and stake, every book's
     price, how the line has moved (the bet's `slate.moves` row), the alternate lines from the game's
     `alts` (`*_proj`, market-adjusted; price and EV only at the posted line) and the model's
