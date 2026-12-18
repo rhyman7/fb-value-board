@@ -82,6 +82,12 @@ def _week_of(t: str) -> str:
     return f"{y}-W{w:02d}"
 
 
+def _read(path) -> str:
+    """A file's text with its line endings kept (Path.read_text(newline=...) needs Python 3.13; the Actions run 3.12)."""
+    with open(path, newline="") as fh:
+        return fh.read()
+
+
 def _log_dir():
     """The weekly-file folder: LOG without its .csv (so a test that points LOG elsewhere moves both)."""
     return LOG.with_suffix("")
@@ -101,7 +107,7 @@ def log_text(directory=None) -> str:
     Rows are written in time order, so this is exactly the old single file (checked Dec 18, 2026)."""
     out, head = [], None
     for f in log_files(directory):
-        lines = f.read_text(newline="").splitlines(keepends=True)
+        lines = _read(f).splitlines(keepends=True)
         if not lines:
             continue
         if head is None:
@@ -119,7 +125,7 @@ def split_log_once() -> int:
     (0 if already done). The append-only rows are not touched."""
     if not LOG.exists():
         return 0
-    raw = LOG.read_text(newline="")
+    raw = _read(LOG)
     lines = raw.splitlines(keepends=True)
     if len(lines) < 2:          # empty or header only: nothing to move; _log_file_for takes its header
         return 0
@@ -150,7 +156,7 @@ def _log_file_for(t: str):
         _log_dir().mkdir(parents=True, exist_ok=True)
         with f.open("w", newline="") as fh:
             csv.writer(fh).writerow(head or LOG_COLS)
-        if LOG.exists() and len(LOG.read_text(newline="").splitlines()) < 2:
+        if LOG.exists() and len(_read(LOG).splitlines()) < 2:
             LOG.unlink()        # a header-only old file: its header now lives in the weekly file
     return f
 

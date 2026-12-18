@@ -908,7 +908,7 @@ def test_prop_log_is_weekly_files_and_the_split_keeps_every_row(tmp_path, monkey
         w = _csv.writer(f); w.writerow(cols)
         for r in rows:
             w.writerow(r + [""] * (len(cols) - 3))
-    old_text, old = PLOG.LOG.read_text(newline=""), pd.read_csv(PLOG.LOG, dtype={"player_id": str})
+    old_text, old = PLOG._read(PLOG.LOG), pd.read_csv(PLOG.LOG, dtype={"player_id": str})
     assert PLOG.split_log_once() == 3
     assert not PLOG.LOG.exists()
     assert [f.name for f in PLOG.log_files()] == ["2026-W50.csv", "2026-W51.csv", "2026-W52.csv"]
