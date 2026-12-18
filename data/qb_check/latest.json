@@ -1,8 +1,8 @@
 {
- "checked_utc": "2026-12-17T17:42:27Z",
- "games": 16,
- "compared": 32,
- "not_in_nfelo": 0,
+ "checked_utc": "2026-12-18T17:42:49Z",
+ "games": 17,
+ "compared": 30,
+ "not_in_nfelo": 2,
  "disagree": [
   {
    "game_id": "2026_15_MIA_GB",
@@ -10,248 +10,25 @@
    "board": "Kyle McCord",
    "nfelo": "Malik Willis",
    "kickoff": "2026-12-20T18:00Z"
-  },
-  {
-   "game_id": "2026_15_NYJ_ARI",
-   "team": "ARI",
-   "board": "Carson Beck",
-   "nfelo": "Kedon Slovis",
-   "kickoff": "2026-12-20T21:05Z"
   }
  ],
  "changed": true,
  "key": [
-  "2026_15_MIA_GB|MIA|Kyle McCord|Malik Willis",
-  "2026_15_NYJ_ARI|ARI|Carson Beck|Kedon Slovis"
+  "2026_15_MIA_GB|MIA|Kyle McCord|Malik Willis"
  ],
  "own": [
   {
-   "game_id": "2026_16_HOU_PHI",
-   "team": "PHI",
-   "card": "J.Milton",
-   "passes_to": "Joe Milton III"
-  },
-  {
-   "game_id": "2026_16_HOU_PHI",
-   "team": "HOU",
-   "card": "C.Stroud",
-   "passes_to": "C.J. Stroud"
-  },
-  {
-   "game_id": "2026_16_GB_CHI",
-   "team": "CHI",
-   "card": "C.Williams",
-   "passes_to": "Caleb Williams"
-  },
-  {
-   "game_id": "2026_16_GB_CHI",
-   "team": "GB",
-   "card": "J.Love",
-   "passes_to": "Jordan Love"
-  },
-  {
-   "game_id": "2026_16_BUF_DEN",
-   "team": "DEN",
-   "card": "B.Nix",
-   "passes_to": "Bo Nix"
-  },
-  {
-   "game_id": "2026_16_BUF_DEN",
-   "team": "BUF",
-   "card": "J.Allen",
-   "passes_to": "Josh Allen"
-  },
-  {
-   "game_id": "2026_16_LA_SEA",
-   "team": "SEA",
-   "card": "S.Darnold",
-   "passes_to": "Sam Darnold"
-  },
-  {
-   "game_id": "2026_16_LA_SEA",
-   "team": "LA",
-   "card": "M.Stafford",
-   "passes_to": "Matthew Stafford"
-  },
-  {
-   "game_id": "2026_16_CIN_IND",
-   "team": "IND",
-   "card": "A.Richardson",
-   "passes_to": "Anthony Richardson"
-  },
-  {
-   "game_id": "2026_16_CIN_IND",
-   "team": "CIN",
-   "card": "J.Burrow",
-   "passes_to": "Joe Burrow"
-  },
-  {
-   "game_id": "2026_16_WAS_MIN",
-   "team": "MIN",
-   "card": "K.Cousins",
-   "passes_to": "Kirk Cousins"
-  },
-  {
-   "game_id": "2026_16_WAS_MIN",
-   "team": "WAS",
-   "card": "J.Daniels",
-   "passes_to": "Jayden Daniels"
-  },
-  {
    "game_id": "2026_16_ARI_NO",
    "team": "NO",
-   "card": "S.Rattler",
+   "card": "Spencer Rattler",
    "passes_to": "Tyler Shough"
-  },
-  {
-   "game_id": "2026_16_ARI_NO",
-   "team": "ARI",
-   "card": "K.Slovis",
-   "passes_to": "Kedon Slovis"
-  },
-  {
-   "game_id": "2026_16_CAR_PIT",
-   "team": "PIT",
-   "card": "M.Rudolph",
-   "passes_to": "Mason Rudolph"
-  },
-  {
-   "game_id": "2026_16_CAR_PIT",
-   "team": "CAR",
-   "card": "B.Young",
-   "passes_to": "Bryce Young"
-  },
-  {
-   "game_id": "2026_16_CLE_BAL",
-   "team": "BAL",
-   "card": "J.Brissett",
-   "passes_to": "Jacoby Brissett"
-  },
-  {
-   "game_id": "2026_16_CLE_BAL",
-   "team": "CLE",
-   "card": "S.Sanders",
-   "passes_to": "Shedeur Sanders"
-  },
-  {
-   "game_id": "2026_16_LAC_MIA",
-   "team": "MIA",
-   "card": "K.McCord",
-   "passes_to": "Kyle McCord"
-  },
-  {
-   "game_id": "2026_16_LAC_MIA",
-   "team": "LAC",
-   "card": "J.Herbert",
-   "passes_to": "Justin Herbert"
-  },
-  {
-   "game_id": "2026_16_NE_NYJ",
-   "team": "NYJ",
-   "card": "G.Smith",
-   "passes_to": "Geno Smith"
-  },
-  {
-   "game_id": "2026_16_NE_NYJ",
-   "team": "NE",
-   "card": "T.DeVito",
-   "passes_to": "Tommy DeVito"
-  },
-  {
-   "game_id": "2026_16_TB_ATL",
-   "team": "ATL",
-   "card": "A.Dalton",
-   "passes_to": "Andy Dalton"
-  },
-  {
-   "game_id": "2026_16_TB_ATL",
-   "team": "TB",
-   "card": "B.Mayfield",
-   "passes_to": "Baker Mayfield"
-  },
-  {
-   "game_id": "2026_16_TEN_LV",
-   "team": "LV",
-   "card": "F.Mendoza",
-   "passes_to": "Fernando Mendoza"
-  },
-  {
-   "game_id": "2026_16_TEN_LV",
-   "team": "TEN",
-   "card": "C.Ward",
-   "passes_to": "Cam Ward"
-  },
-  {
-   "game_id": "2026_16_SF_KC",
-   "team": "KC",
-   "card": "P.Mahomes",
-   "passes_to": "Patrick Mahomes"
-  },
-  {
-   "game_id": "2026_16_SF_KC",
-   "team": "SF",
-   "card": "B.Purdy",
-   "passes_to": "Brock Purdy"
-  },
-  {
-   "game_id": "2026_16_JAX_DAL",
-   "team": "DAL",
-   "card": "D.Prescott",
-   "passes_to": "Dak Prescott"
-  },
-  {
-   "game_id": "2026_16_JAX_DAL",
-   "team": "JAX",
-   "card": "T.Lawrence",
-   "passes_to": "Trevor Lawrence"
-  },
-  {
-   "game_id": "2026_16_NYG_DET",
-   "team": "DET",
-   "card": "J.Goff",
-   "passes_to": "Jared Goff"
-  },
-  {
-   "game_id": "2026_16_NYG_DET",
-   "team": "NYG",
-   "card": "J.McCarthy",
-   "passes_to": "J.J. McCarthy"
   }
  ],
  "books": [],
  "conflict_key": [
-  "own|2026_16_ARI_NO|ARI|K.Slovis|Kedon Slovis",
-  "own|2026_16_ARI_NO|NO|S.Rattler|Tyler Shough",
-  "own|2026_16_BUF_DEN|BUF|J.Allen|Josh Allen",
-  "own|2026_16_BUF_DEN|DEN|B.Nix|Bo Nix",
-  "own|2026_16_CAR_PIT|CAR|B.Young|Bryce Young",
-  "own|2026_16_CAR_PIT|PIT|M.Rudolph|Mason Rudolph",
-  "own|2026_16_CIN_IND|CIN|J.Burrow|Joe Burrow",
-  "own|2026_16_CIN_IND|IND|A.Richardson|Anthony Richardson",
-  "own|2026_16_CLE_BAL|BAL|J.Brissett|Jacoby Brissett",
-  "own|2026_16_CLE_BAL|CLE|S.Sanders|Shedeur Sanders",
-  "own|2026_16_GB_CHI|CHI|C.Williams|Caleb Williams",
-  "own|2026_16_GB_CHI|GB|J.Love|Jordan Love",
-  "own|2026_16_HOU_PHI|HOU|C.Stroud|C.J. Stroud",
-  "own|2026_16_HOU_PHI|PHI|J.Milton|Joe Milton III",
-  "own|2026_16_JAX_DAL|DAL|D.Prescott|Dak Prescott",
-  "own|2026_16_JAX_DAL|JAX|T.Lawrence|Trevor Lawrence",
-  "own|2026_16_LAC_MIA|LAC|J.Herbert|Justin Herbert",
-  "own|2026_16_LAC_MIA|MIA|K.McCord|Kyle McCord",
-  "own|2026_16_LA_SEA|LA|M.Stafford|Matthew Stafford",
-  "own|2026_16_LA_SEA|SEA|S.Darnold|Sam Darnold",
-  "own|2026_16_NE_NYJ|NE|T.DeVito|Tommy DeVito",
-  "own|2026_16_NE_NYJ|NYJ|G.Smith|Geno Smith",
-  "own|2026_16_NYG_DET|DET|J.Goff|Jared Goff",
-  "own|2026_16_NYG_DET|NYG|J.McCarthy|J.J. McCarthy",
-  "own|2026_16_SF_KC|KC|P.Mahomes|Patrick Mahomes",
-  "own|2026_16_SF_KC|SF|B.Purdy|Brock Purdy",
-  "own|2026_16_TB_ATL|ATL|A.Dalton|Andy Dalton",
-  "own|2026_16_TB_ATL|TB|B.Mayfield|Baker Mayfield",
-  "own|2026_16_TEN_LV|LV|F.Mendoza|Fernando Mendoza",
-  "own|2026_16_TEN_LV|TEN|C.Ward|Cam Ward",
-  "own|2026_16_WAS_MIN|MIN|K.Cousins|Kirk Cousins",
-  "own|2026_16_WAS_MIN|WAS|J.Daniels|Jayden Daniels"
+  "own|2026_16_ARI_NO|NO|Spencer Rattler|Tyler Shough"
  ],
- "conflict_new": []
+ "conflict_new": [
+  "own|2026_16_ARI_NO|NO|Spencer Rattler|Tyler Shough"
+ ]
 }
