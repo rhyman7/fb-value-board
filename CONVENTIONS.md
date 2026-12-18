@@ -26,11 +26,13 @@ boards in detail; this file is the rules.
 
 ## How changes get made
 
-- **Pull requests, merged after checks.** Don't push hand edits straight to `main`: `main` is
-  the live site. Open a pull request (one topic per PR), run the checks in "Checks before
-  merging", and merge it yourself once they pass (squash, delete the branch). Then tell Ryan
-  in a line or two what went live, with the PR link. If a check fails, don't merge: fix it, or
-  leave the PR open and tell Ryan why.
+- **Pull requests, merged by Ryan (Dec 18, 2026).** Don't push hand edits straight to `main`:
+  `main` is the live site. Open a pull request (one topic per PR), run the checks in "Checks
+  before   merging", and leave it for Ryan to merge: his merge is the approval. Tell him in a
+  line or two what it changes, with the PR link, and say so if a check fails. The one exception
+  is a scheduled task, which merges its own data-file pull requests under its task file once the
+  checks pass. Until Dec 18, 2026 this bullet said "merge it yourself"; in practice Ryan merged,
+  and bb-value-board's rule already said so.
 - **Branches.** The repo deletes a pull request's branch when it merges (Settings, Nov 3,
   2026). For leftovers, run the **Delete merged branches** Action (`delete-merged-branches.yml`)
   by hand: dry run first (the default), then untick it. It only deletes branches with nothing
@@ -1380,6 +1382,10 @@ boards in detail; this file is the rules.
   If a Covers address changes, change it there and in the prompts of the Value Boards daily check
   and the CFB dashboard daily update.
 - A task's file never lets it change the model or its betting logic (the keep rule, below).
+- **A task that stops early says so (Dec 18, 2026).** It writes the exact error where Ryan will look (its
+  message to him, or a dated line at the top of the doc it writes). A task whose result Ryan needs has push
+  notifications on, and new tasks run on Opus 5.5 (Ryan, Nov 25, 2026). Changing a task's wording, schedule
+  or on/off state needs his OK. Three tasks failed with nobody told between Dec 13 and Dec 17, 2026.
 
 ## Model tests: the keep rule
 
@@ -1389,7 +1395,9 @@ boards in detail; this file is the rules.
   2. it is better on **every** accuracy measure the test reports, on both the tuning seasons and the
      holdout, and worse on none: projection RMSE (or the game model's average miss), and Brier at the
      real DraftKings/FanDuel lines where lines exist, props included;
-  3. the holdout improvement is at least **1 standard error** (paired by game or by player-game).
+  3. every holdout measure's improvement is at least **1 standard error** (paired by game or by player-game).
+     Written out Dec 18, 2026 to match the model-test skill and the plans. A recheck uses the bar under
+     "One bar in January" below: better on every measure, the main one by 1 paired SE.
 - **Anything kept is provisional.** It is rechecked on the next full season it has not seen and
   removed if it is worse there. Why: the 2019-on holdout has been used by well over a hundred tests,
   so a fresh season is the only real out-of-sample check left, and gains smaller than their standard
@@ -1481,6 +1489,12 @@ boards in detail; this file is the rules.
   before a kept change goes on the live boards. Recording a trade-off as waiting needs his OK too,
   but it changes nothing on the boards.
 - Changes kept under the earlier rules stay until the January recheck; they are not re-judged now.
+- **Staking and pick rules, and the records (Dec 18, 2026, Ryan).** A rule that decides which bets are
+  flagged, staked or shown as picks is not changed from results. It changes only by Ryan's dated decision in
+  `claude/fix-decisions.md`, with the condition that would reverse it set at the same time, and it is judged
+  on closing line value at his books against Pinnacle's close first, return second (H-D1, H-D3, the
+  derivative release rule and B8 are the pattern). Ledgers, pick logs, results and archives are append-only:
+  a correction is a one-time, dated change Ryan approves first, with a before-and-after.
 
 ## What's live (`docs/whats-live/`, Nov 25, 2026)
 
@@ -2570,9 +2584,9 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
 
 ## Out of scope here
 
-- This repo is the betting model as well as its site. Model, prediction and betting-logic
-  work belongs to the CFB/NFL Model project; page, layout and landing-page work belongs to
-  the Dashboards project.
+- This repo is the betting model as well as its site. Model work and page work are
+  both done in the one CFB/NFL Model project (the separate Dashboards project was merged into it on
+  Nov 3, 2026).
 - Exception (Ryan's call, Oct 29, 2026): the defensive-player study (FEATURES.md, "Defensive
   players, re-tested and rated", scripts `experiments/def_*.py` and `cfb_def_test.py`) is
   done here, and anything from it that earns a place goes on both boards' games, cards and
