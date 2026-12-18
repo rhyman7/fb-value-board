@@ -1769,7 +1769,14 @@ order.** Built in three pull requests; this section covers the first.
 - **The summary is the same at every size:** three numbers (`#lede-stats`, each with a line under
   it: how many bets, across how many games, which pick and book) and one line (`#lede-short`);
   the paragraph (`#lede`) opens from "Read the full summary". `renderHero()` fills all of them
-  from the same values.
+  from the same values. **Second number, "Beat Pinnacle" (Dec 18, 2026, Ryan's option A; was
+  "Clear break-even"):** the sides whose price at DraftKings, FanDuel or Kalshi beats the sharp
+  book's no-vig line (`beats_sharp` with `sharp_ev > 0`, from `slate.bet_books`), with how many
+  clear the 1% a price bet needs under it. The paragraph opens with the same count and the best
+  such price, then says in one sentence how many sides the model's own numbers clear break-even
+  on, and that no stake is sized from them. It no longer counts the model's claims as the tile's
+  number (with the haircut at 0 nothing is staked from them), and the anchor sentence no longer
+  repeats the beats-sharp count.
 - **The section buttons (`#jump`) are a row of tabs on a computer** and the sticky strip on a
   phone, as before. They are built from each section's heading, so a new section still gets one.
 - **Week, Price bets from and Bankroll moved from the Games view into `#hero`.** Their ids are
@@ -2513,8 +2520,8 @@ Ryan approved the mockup (Design canvas "Value Board phone mockup") and chose th
 and the long columns behind a tap. Display only: nothing here changes a number, a pick or what
 is listed. Wider screens and print must stay pixel-identical; compare old against new there.
 
-- **Summary.** `#lede-stats` (three numbers: bets on the sheet, bets clearing break-even, the
-  best EV) and `#lede-short` (one line) show in place of the `#lede` paragraph, which opens from
+- **Summary.** `#lede-stats` (three numbers: bets on the sheet, prices beating Pinnacle at his
+  books, the top bet on the card; see the Games entry) and `#lede-short` (one line) show in place of the `#lede` paragraph, which opens from
   "Read the full summary". `renderHero()` fills all three from the same values.
 - **Jump strip.** `#jump`, the first child of `#view-games`, holds one button per section of
   the Games page, built from each section's `<h2>`; a new section gets a button automatically.
