@@ -1887,6 +1887,7 @@ const bookTag = q => isMine(q) || q.sharp ? bookName(q.book) + (q.sharp ? " (sha
   : H("span", {}, document.createTextNode(bookName(q.book)), H("span", { class: "nyb", text: "Not your book", title: "Shown for comparison. You don't bet here, so it never makes a bet, sets a stake or counts as Best book." }));
 const bookName = k => BOOK[k] || k;
 const shopped = b => state.basis === "adj" && b.best != null;
+const SHARP_NAME = () => bookName((DATA.meta && DATA.meta.sharp_book) || "pinnacle");
 const evOf = b => state.basis === "adj" ? (b.best != null ? Math.max(b.ev, b.best_ev) : b.ev) : b.raw_ev;
 const oddsOf = b => shopped(b) && b.best_ev >= b.ev ? b.best_odds : b.odds;
 const bookOf = b => shopped(b) && b.best_ev >= b.ev ? bookName(b.best) : null;
@@ -1943,6 +1944,8 @@ function renderHero() {
   $("#title").textContent = (LG === "nfl" ? "NFL" : "College") + " value board, Week " + state.week;
   const bets = all.flatMap(g => g.bets.map(b => ({ g, b }))).sort((a, b) => evOf(b.b) - evOf(a.b));
   const plus = bets.filter(x => evOf(x.b) > 0), lede = $("#lede");
+  const beatPin = bets.filter(x => x.b.beats_sharp && x.b.sharp_ev > 0).sort((a, b) => b.b.sharp_ev - a.b.sharp_ev),
+        beatBar = beatPin.filter(x => x.b.sharp_ev >= 0.01).length;
   lede.replaceChildren();
   // the phone's short form of the same paragraph (hidden on wider screens and in print)
   const stats = $("#lede-stats"), short = $("#lede-short");
@@ -1957,9 +1960,10 @@ function renderHero() {
                stake: "$" + comma(Math.round(sheetStake(b, q) * state.bankroll)) };
     })).sort((a, b) => b.ev - a.ev)[0];
     const stat = (label, value, note, cls) => H("div", {}, H("span", { text: label }), H("b", { class: cls || "", text: String(value) }), H("small", { text: note }));
-    const nGames = new Set(plus.map(x => x.g.id)).size;
+    // Dec 18, 2026 (Ryan, option A): the second tile counts prices at his books that beat Pinnacle's no-vig line
+    // (slate.bet_books: beats_sharp / sharp_ev), not the model's own claims, which no stake uses
     stats.append(stat("On the bet sheet", onSheet, onSheet === 1 ? "bet this week" : "bets this week"),
-      stat("Clear break-even", plus.length, plus.length ? "across " + nGames + (nGames === 1 ? " game" : " games") : "on the model's own claim"),
+      stat("Beat " + SHARP_NAME(), beatPin.length, "at your books · " + beatBar + " by 1%+"),
       cardTop ? stat("Top bet on the card", spct(cardTop.ev), cardTop.pick + (cardTop.book ? ", " + cardTop.book : "") + " · " + cardTop.stake, cardTop.ev > 0 ? "good" : "")
               : stat("Top bet on the card", "—", "nothing staked this week"));
     short.textContent = cardTop ? "Top bet on the card: " + cardTop.pick + " at " + cardTop.odds + (cardTop.book ? " (" + cardTop.book + ")" : "") + ", " + cardTop.stake + ", " + spct(cardTop.ev) + " " + cardTop.word + "."
@@ -1970,15 +1974,16 @@ function renderHero() {
     const top = bets[0];
     lede.append(
       H("strong", { text: all.length + (all.length === 1 ? " game" : " games") + " to play. " }),
-      document.createTextNode(plus.length
-        ? plus.length + (plus.length === 1 ? " bet clears" : " bets clear") + " break-even" + (state.basis === "adj" ? " once the model is weighed against the market" : " on the raw model") + ". The best is " + pickOf(top.b) + " at " + odds(oddsOf(top.b)) + (bookOf(top.b) ? " (" + bookOf(top.b) + ")" : "") + ", worth " + spct(evOf(top.b)) + " per dollar staked."
-          + (evRecOf(top.b) != null ? " Those are the model's own claims; record-adjusted, " + (n => n ? n + (n === 1 ? " clears" : " clear") : "none clears")(bets.filter(x => evRecOf(x.b) > 0).length) + " (the best is " + spct(Math.max(...bets.map(x => evRecOf(x.b)))) + ")." : "")
-        : "No bet clears break-even once the model is weighed against the market. The closest is " + pickOf(top.b) + " at " + odds(oddsOf(top.b)) + (bookOf(top.b) ? " (" + bookOf(top.b) + ")" : "") + ", " + spct(evOf(top.b)) + " per dollar staked."));
+      document.createTextNode((beatPin.length
+        ? beatPin.length + (beatPin.length === 1 ? " price" : " prices") + " at your books " + (beatPin.length === 1 ? "beats " : "beat ") + SHARP_NAME() + "'s no-vig line (the best is " + pickOf(beatPin[0].b) + " at " + bookName(beatPin[0].b.beats_sharp) + ", " + spct(beatPin[0].b.sharp_ev) + "); "
+          + (beatBar ? beatBar + " by the 1% a price bet needs." : "none by the 1% a price bet needs.")
+        : "No price at your books beats " + SHARP_NAME() + "'s no-vig line.")
+        + " The model's own numbers clear break-even on " + plus.length + (plus.length === 1 ? " side" : " sides") + "; no stake is sized from them."));
     const tiers = all.flatMap(sheetBets).reduce((a, b) => { if (ON_CARD(b)) a[b.tier] = (a[b.tier] || 0) + 1; return a; }, {});   // the sheet's own bets: on the NFL board the model's edges are in Model leans
     const tn = Object.values(tiers).reduce((a, b) => a + b, 0);
     if (tn) lede.append(document.createTextNode(" On the bet sheet: " + [tiers.price ? tiers.price + " where a price beats the sharp line" : "", tiers.opener ? tiers.opener + " off the opener" : "", tiers.wind ? tiers.wind + " wind " + (tiers.wind === 1 ? "under" : "unders") : "", tiers.model ? tiers.model + " on the model alone" : ""].filter(Boolean).join(", ") + "."));
-    const sharp = all.filter(g => g.anchor && g.anchor !== "consensus").length, beats = all.flatMap(g => g.bets).filter(b => b.beats_sharp).length;
-    if (sharp) lede.append(document.createTextNode(" " + sharp + (sharp === 1 ? " game is" : " games are") + " anchored to " + bookName(all.find(g => g.anchor !== "consensus").anchor) + "'s line and shopped across " + Object.values(BOOK).filter(n => n !== "Pinnacle").join(", ") + (beats ? "; " + beats + (beats === 1 ? " price beats" : " prices beat") + " the sharp number before the model says anything." : ".")));
+    const sharp = all.filter(g => g.anchor && g.anchor !== "consensus").length;
+    if (sharp) lede.append(document.createTextNode(" " + sharp + (sharp === 1 ? " game is" : " games are") + " anchored to " + bookName(all.find(g => g.anchor !== "consensus").anchor) + "'s line and shopped across " + Object.values(BOOK).filter(n => n !== "Pinnacle").join(", ") + "."));   // the count of prices beating the sharp line leads the paragraph (Dec 18, 2026)
   }
 }
 $("#lede-more").addEventListener("click", e => {
