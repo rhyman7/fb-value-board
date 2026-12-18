@@ -2221,8 +2221,10 @@ function timing(g, b) {
   if (mv != null && mv >= 1) return { t: "Bet now", d: "The line is coming the model's way; what is left shrinks with every move.", cls: "" };
   if (mv != null && mv <= -1) return { t: "Wait, or size down", d: "The line has gone against the model since the open: the market disagrees.", cls: "wait" };
   if (b.market === "Moneyline") return { t: "Bet now", d: "", cls: "" };
-  if (isFav(g, b) && h != null && h > 36) return { t: "Bet now", d: "Favorites and overs usually get more expensive by the weekend.", cls: "" };
-  if (!isFav(g, b) && h != null && h > 24) return { t: "Can wait", d: "Underdogs and unders usually get cheaper close to kickoff; check the price again the morning of the game.", cls: "wait" };
+  /* Review item B2 (Dec 18, 2026, Ryan's OK): no timing call from the side alone. The board used to say favorites and
+     overs "get more expensive by the weekend" and underdogs and unders "can wait"; the Nov 30 test kept no rule (on
+     spreads it found the reverse: underdogs lose points by waiting, favorites gain them; totals were never tested). */
+  if (h != null && (isFav(g, b) ? h > 36 : h > 24)) return { t: "No timing call", d: "No tested rule says whether waiting helps on this bet.", cls: "" };
   return { t: "Bet now", d: "Little time left for the line to improve.", cls: "" };
 }
 const moveText = (g, b) => {
