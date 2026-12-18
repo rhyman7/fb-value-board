@@ -777,3 +777,30 @@ def test_price_rule_is_college_only():
     from cfbmodel import config as CC
     from nflmodel import config as NC
     assert CC.PRICE_STAKE_RULE == "clv_release" and getattr(NC, "PRICE_STAKE_RULE", None) is None
+
+
+def test_bucket_bet_kalshi_ceiling_uses_the_bucket_chance_b3():
+    """Review item B3 (Dec 18, 2026, option A): on a bucket-staked bet the Kalshi ceiling comes from the chance the
+    stake is sized from (the sharp line's chance at the quote plus the bucket's lift), not the Pinnacle-only chance
+    bets.with_post_at used before the bucket stakes existed."""
+    from nflmodel import odds as O
+    openers = {"rows": [{"threshold": 2, "win_pct": 0.545, "roi": 0.04, "holdout": {"n": 615, "win_pct": 0.546, "roi": 0.041}}]}
+    g = _game(); SH.annotate(g, "nfl")
+    b = g["bets"][0]
+    pin = lambda ev_line, net: (ev_line + 1) / float(O.american_to_decimal(net))
+    old = O.kalshi_post_at(pin(-0.027, 105.4), 0.0)["post_at"]
+    b["books"] = [{"book": "kalshi", "line": -3.5, "odds": 113, "odds_net": 105.4, "ev": 0.02, "ev_line": -0.027, "stake": 0.0, "post_at": old},
+                  {"book": "fanduel", "line": -3.0, "odds": -112, "odds_net": -112, "ev": 0.08, "ev_line": -0.02, "stake": 0.0}]
+    SH.bucket_stakes([g], openers, None, 0.25, 0.03)
+    assert b["bucket_stake"] > 0
+    k = b["books"][0]
+    want = O.kalshi_post_at(pin(-0.027, 105.4) + b["bucket_lift"], 0.0)["post_at"]
+    assert k["post_basis"] == "bucket" and abs(k["post_at"] - want) <= 1 and k["post_at"] > old
+    assert k["post_match"] is not None and k["post_match"] <= k["post_at"]
+    assert "post_basis" not in b["books"][1]
+    # a bet with no bucket stake keeps the ceiling bets.with_post_at gave it
+    g2 = _game(market={"spread": 4.0, "total": 54.0}); SH.annotate(g2, "nfl")
+    b2 = g2["bets"][0]
+    b2["books"] = [{"book": "kalshi", "line": -3.5, "odds": 113, "odds_net": 105.4, "ev": 0.02, "ev_line": -0.027, "stake": 0.0, "post_at": old}]
+    SH.bucket_stakes([g2], {"rows": [{"threshold": 2, "win_pct": 0.545, "roi": 0.04, "holdout": {"n": 615, "win_pct": 0.546, "roi": 0.041, "close_win_pct": 0.518}}]}, None, 0.25, 0.03)
+    assert b2["bucket_stake"] == 0 and b2["books"][0]["post_at"] == old and "post_basis" not in b2["books"][0]

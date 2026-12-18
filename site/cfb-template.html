@@ -1903,7 +1903,7 @@ const qLine = (b, q) => b.market === "Moneyline" || b.market === "1H Moneyline" 
    fill mostly when the line has moved against them): the highest contract price (cents) at which a resting order is still +EV against the board's
    chance net of the 1.75% maker fee (q.post_at), and the price that matches the best retail book's EV (q.post_match);
    bets.with_post_at. The quote itself is the taker price. */
-const POST_TIP = "The most you can pay on Kalshi and still break even after the 1.75% maker fee, against the chance the stakes are sized from: Pinnacle's no-vig number (the haircut toward the model is capped at 0 on both boards, NFL since Dec 9, 2026). A ceiling, not a bet to place and leave. In a check of 6,085 resting orders at this kind of price (Oct 30 to Nov 30, 2026), about half filled for certain, and those had dropped to about \u22121% to \u22123% by kickoff: the orders that fill tend to be the ones the line has moved against. If you post, check the order again when the board updates and pull or re-price it if the line has moved: on the same month that did better than leaving it until kickoff, though still only about break-even (being rechecked on December games).";
+const POST_TIP = "The most you can pay on Kalshi and still break even after the 1.75% maker fee, against the chance the stakes are sized from: Pinnacle's no-vig number (the haircut toward the model is capped at 0 on both boards, NFL since Dec 9, 2026), or, for a bet staked from its bucket's record, that number plus the bucket's edge (since Dec 18, 2026). A ceiling, not a bet to place and leave. In a check of 6,085 resting orders at this kind of price (Oct 30 to Nov 30, 2026), about half filled for certain, and those had dropped to about \u22121% to \u22123% by kickoff: the orders that fill tend to be the ones the line has moved against. If you post, check the order again when the board updates and pull or re-price it if the line has moved: on the same month that did better than leaving it until kickoff, though still only about break-even (being rechecked on December games).";
 const postText = q => q && q.book === "kalshi" && q.post_at != null ? "Kalshi: pay no more than " + q.post_at + "\u00a2" + (q.post_match != null && q.post_match !== q.post_at ? " (" + q.post_match + "\u00a2 to match the best retail price)" : "") : "";
 /* Pinnacle since flagged: how far Pinnacle's own price for the bet has moved since the board first
    flagged it (ledger.pin_moves), at the ledger's line and price; the same measure as the Live
@@ -1953,13 +1953,21 @@ function renderHero() {
   stats.replaceChildren(); short.textContent = "";
   if (all.length && bets.length) {
     const top = bets[0], onSheet = all.flatMap(sheetBets).filter(b => ON_CARD(b)).length;
+    // Review item B3 (Dec 18, 2026): the headline is the card's best staked bet by the edge it was staked on, never a
+    // model-only claim (the NFL model's own sides carry no stake)
+    const cardTop = all.flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => {
+      const q = egQuote(b), se = stakeEdge(b, q), ev = se ? se.ev : (q && q.ev != null ? q.ev : evOf(b));
+      return { pick: pickOf(b), book: q ? bookName(q.book) : "", odds: q ? odds(q.odds) : odds(b.odds), ev, word: se ? EDGE_WORD[se.basis] : "model",
+               stake: "$" + comma(Math.round(sheetStake(b, q) * state.bankroll)) };
+    })).sort((a, b) => b.ev - a.ev)[0];
     const stat = (label, value, note, cls) => H("div", {}, H("span", { text: label }), H("b", { class: cls || "", text: String(value) }), H("small", { text: note }));
     const nGames = new Set(plus.map(x => x.g.id)).size;
     stats.append(stat("On the bet sheet", onSheet, onSheet === 1 ? "bet this week" : "bets this week"),
       stat("Clear break-even", plus.length, plus.length ? "across " + nGames + (nGames === 1 ? " game" : " games") : "on the model's own claim"),
-      stat(state.basis === "adj" ? "Best, model's claim" : "Best, raw model", spct(evOf(top.b)), pickOf(top.b) + (bookOf(top.b) ? ", " + bookOf(top.b) : ""), evOf(top.b) > 0 ? "good" : ""));
-    short.textContent = (plus.length ? "Best is " : "Closest is ") + pickOf(top.b) + " at " + odds(oddsOf(top.b)) + (bookOf(top.b) ? " (" + bookOf(top.b) + ")" : "") + "."
-      + (evRecOf(top.b) != null ? " Record-adjusted, " + (n => n ? n + (n === 1 ? " clears" : " clear") : "none clears")(bets.filter(x => evRecOf(x.b) > 0).length) + "; the best is " + spct(Math.max(...bets.map(x => evRecOf(x.b)))) + "." : "");
+      cardTop ? stat("Top bet on the card", spct(cardTop.ev), cardTop.pick + (cardTop.book ? ", " + cardTop.book : "") + " · " + cardTop.stake, cardTop.ev > 0 ? "good" : "")
+              : stat("Top bet on the card", "—", "nothing staked this week"));
+    short.textContent = cardTop ? "Top bet on the card: " + cardTop.pick + " at " + cardTop.odds + (cardTop.book ? " (" + cardTop.book + ")" : "") + ", " + cardTop.stake + ", " + spct(cardTop.ev) + " " + cardTop.word + "."
+      : "Nothing is staked this week.";
   }
   if (!all.length) lede.textContent = "No games have lines yet.";
   else {
@@ -2223,7 +2231,9 @@ function timing(g, b) {
   if (b.missed) return { t: "Missed", d: b.market === "Total" && b.side === "under" && (g.wind || {}).under_angle && !(b.opener_gap >= 3) ? "The total has already dropped for the wind: the market has priced it." : "The market has moved to the model: the edge at the opener is mostly gone. The 6-point teaser leg on this side (Line movement) is the way in, if it clears.", cls: "wait" };
   if (tierOf(b) === "wind") return { t: "Bet now", d: "Totals drop as a wind forecast firms up; the under gets worse, not better, closer to kickoff.", cls: "" };
   if (mv != null && mv >= 1) return { t: "Bet now", d: "The line is coming the model's way; what is left shrinks with every move.", cls: "" };
-  if (mv != null && mv <= -1) return { t: "Wait, or size down", d: "The line has gone against the model since the open: the market disagrees.", cls: "wait" };
+  if (mv != null && mv <= -1) return takenStake(b) > 0
+    ? { t: "Line moved against", d: "A point or more against the model since the open. The stake is unchanged; whether a move like this should cut it is open (review item I1).", cls: "wait" }
+    : { t: "Wait, or size down", d: "The line has gone against the model since the open: the market disagrees.", cls: "wait" };
   if (b.market === "Moneyline") return { t: "Bet now", d: "", cls: "" };
   /* Review item B2 (Dec 18, 2026, Ryan's OK): no timing call from the side alone. The board used to say favorites and
      overs "get more expensive by the weekend" and underdogs and unders "can wait"; the Nov 30 test kept no rule (on
@@ -2296,6 +2306,23 @@ function bucketText(b) {
    week was scaled down by one factor; the stakes shown are after it */
 const weekCapText = () => { const c = (M.week_cap || {})[String(state.week)]; return c && c.scale < 1 ? ` This week's bets added up to ${pct(c.stake)} of bankroll, over the ${pct(M.max_week_stake, 0)} weekly cap, so every stake is scaled to ${pct(c.scale, 0)} of its size.` : (M.max_week_stake ? ` Weekly cap ${pct(M.max_week_stake, 0)} of bankroll` + (c ? `; this week ${pct(c.stake)}.` : ".") : ""); };
 const sheetStake = (b, q) => { const s = q ? (q.stake || 0) : bestStake(b); return s > 0 ? s : (b.bucket_stake || 0); };
+/* Review item B3 (Dec 18, 2026): a card shows the chance and the edge its stake was sized from, not three different
+   numbers. price: Pinnacle's no-vig chance at the book's line and price (ev_line); bucket: that chance plus the bucket's
+   lift (sheet.bucket_stakes / bucket_ev, the bestbets claim_basis "bucket"); otherwise the model's own (null here). */
+const pinChance = q => q && q.ev_line != null ? (q.ev_line + 1 - (q.p_push || 0)) / toDec(q.odds_net != null ? q.odds_net : q.odds) : null;
+const evAtChance = (p, q) => p * (toDec(q.odds_net != null ? q.odds_net : q.odds) - 1) - (1 - p - (q.p_push || 0));
+function stakeEdge(b, q) {
+  const pin = pinChance(q);
+  if (pin == null) return null;
+  if (tierOf(b) === "price" && b.beats_sharp && q.book === b.beats_sharp) return { basis: "price", p: pin, ev: q.ev_line, pin: q.ev_line };
+  if ((tierOf(b) === "opener" || tierOf(b) === "wind") && !((q.stake || 0) > 0) && b.bucket_lift != null && (b.bucket_stake || 0) > 0) {
+    const p = pin + b.bucket_lift;
+    return { basis: "bucket", p, ev: evAtChance(p, q), pin: q.ev_line };
+  }
+  return null;
+}
+const EDGE_WORD = { price: "vs Pinnacle", bucket: "bucket record" };
+const CHANCE_WORD = { price: "Pinnacle chance", bucket: "Bucket chance" };
 /* A row's Details button (bet sheet, line movement): it opens the row's long columns (tr.open). */
 const moreBtn = () => H("button", { class: "btn sheet-more", type: "button", "aria-expanded": "false", text: "Details", onclick: e => {
   const open = e.currentTarget.closest("tr").classList.toggle("open");
@@ -2339,7 +2366,7 @@ function renderSheet() {
         return { cls: isStale(b) ? "stale" : "", cells: [
           { v: H("span", {}, H("a", { href: "#" + g.id, text: pickOf(b) }), H("br"), H("span", { class: "ko rec", text: g.away + " @ " + g.home + ", " + kickoff(g).replace(" ET", "").replace(/^(\w{3}) \w{3} \d+, /, "$1 ") + (hoursTo(g) != null ? " (" + hoursText(hoursTo(g)) + ")" : "") }), pinNode(b)), cls: "strong" },
           { v: postText(q) ? H("span", {}, document.createTextNode(where), H("br"), postNode(q)) : where },
-          tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"),   // opener and wind rows lead with the Record column
+          (se => se && se.basis === "bucket" ? H("span", { title: "The bucket's record at this price, the edge the stake is sized from (review item B3)" }, evCell(se.ev), H("br"), H("span", { class: "ko rec", text: "bucket record · Pinnacle " + spct(se.pin) })) : tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"))(stakeEdge(b, q)),   // opener and wind rows: the edge the stake is sized from (B3)
           { v: whyNode(g, b), cls: "why" },
           { v: H("span", { class: "verdict " + tm.cls + (tm.t === "Bet now" ? " go" : ""), text: tm.t + "." }), cls: "v" },
           { v: [tm.d, moveText(g, b)].filter(Boolean).join(" "), cls: "when" },
@@ -2445,7 +2472,7 @@ function renderBestBets() {
         const st = sheetStake(b, q);
         const why = H("span", {}, H("b", { text: TIER[tierOf(b)].h + ". " }), whyNode(g, b));
         return { cls: isStale(b) ? "stale" : "", cells: [{ v: String(++n), cls: "n nw" }, { v: H("span", {}, H("b", { text: pickOf(b) }), H("br"), document.createTextNode(g.away + " @ " + g.home), H("br"), document.createTextNode(kickoff(g).replace(" ET", ""))), cls: "nw" },
-          { v: postText(q) ? H("span", {}, document.createTextNode(where), H("br"), postNode(q)) : where, cls: "nw" }, { v: tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"), cls: "nw" },
+          { v: postText(q) ? H("span", {}, document.createTextNode(where), H("br"), postNode(q)) : where, cls: "nw" }, { v: (se => se && se.basis === "bucket" ? H("span", { title: "The bucket's record at this price, the edge the stake is sized from (review item B3)" }, evCell(se.ev), H("br"), H("span", { class: "ko rec", text: "bucket record · Pinnacle " + spct(se.pin) })) : tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"))(stakeEdge(b, q)), cls: "nw" },
           { v: st > 0 ? stakeText({ stake: st }) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "") : b.price_hold ? "— tracked" : "—", cls: "nw" },
           { v: why, cls: "wrap" }, { v: H("span", {}, H("span", { class: "verdict " + tm.cls, text: tm.t + "." }), document.createTextNode(" " + [tm.d, moveText(g, b)].filter(Boolean).join(" "))), cls: "wrap" }] };
       }));
@@ -4588,14 +4615,15 @@ function egSheet() {
   });
 }
 function egBetCard(g, b) {
-  const q = egQuote(b), p = egProb(b, q), ev = egEv(b), tm = timing(g, b), st = egStake(b, q), side = egSideTeam(g, b);
+  const q = egQuote(b), se = stakeEdge(b, q), p = se ? se.p : egProb(b, q), tm = timing(g, b), st = egStake(b, q), side = egSideTeam(g, b);
+  const ev = se ? { v: se.ev, lab: EDGE_WORD[se.basis], sub: se.basis === "bucket" ? "Pinnacle " + spct(se.pin) : "" } : egEv(b);
   const be = q ? 1 / toDec(q.odds_net != null ? q.odds_net : q.odds) : b.breakeven;
   const chip = side ? egChip(side) : H("span", { class: "eg-chip", style: "--tc:#28324f;--tc-on:#f4f5f7", text: "O/U" });
   const tagCls = tm.t === "Bet now" || tm.t === "Now or never" ? "good" : tm.cls === "wait" || tm.t === "Missed" ? "warn" : "";
   const card = H("button", { type: "button", class: "eg-bet" + (isStale(b) ? " stale" : ""), style: "--tc:" + (side ? egTeam(side).fill : "#3a4569"), "aria-label": pickOf(b) + ", details", onclick: () => egDetails(g, b) },
     H("div", { class: "eg-bet-top" }, chip, H("div", {}, H("b", { text: pickOf(b) }), H("span", { class: "sub", text: g.away + " @ " + g.home + " · " + egWhen(g) }), pinNode(b)), H("span", { class: "eg-tag " + tagCls, text: tm.t })),
     H("div", { class: "eg-kvs" },
-      H("div", { class: "eg-kv" }, H("span", { text: "True prob" }), H("b", { text: pct(p) })),
+      H("div", { class: "eg-kv" }, H("span", { text: se ? CHANCE_WORD[se.basis] : "True prob" }), H("b", { text: pct(p) })),
       H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) })),
       H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), ev.lab || ev.sub ? H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") }) : null)),
     p != null ? H("div", { class: "eg-prob", title: "True prob, with the break-even mark" }, H("i", { style: "width:" + (p * 100).toFixed(1) + "%" }), be ? H("u", { style: "left:" + (be * 100).toFixed(1) + "%" }) : null) : null,
