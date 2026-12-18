@@ -166,10 +166,10 @@ def test_log_is_append_only_and_grades(tmp_path, monkeypatch):
     b = PM.price(PM.consensus(o), board, _toy_model())
     b["event_id"] = "e1"
     PLOG.append_priced(b, "flag", 2026, 9)
-    first = PLOG.LOG.read_text()
+    first = PLOG.log_text()
     close = b.assign(line=62.5, price=-120, fair=0.55)
     PLOG.append_priced(close, "close", 2026, 9)
-    assert PLOG.LOG.read_text().startswith(first)                  # earlier rows untouched
+    assert PLOG.log_text().startswith(first)                       # earlier rows untouched
     pg = pd.DataFrame({"game_id": ["2026_09_DAL_PHI"], "player_id": ["00-1"], "rec_yds": [77.0], "receptions": [6.0],
                        "rec_td": [0], "rush_td": [0]})
     av = pd.DataFrame({"season": [2026], "week": [9], "team": ["PHI"], "player_id": ["00-1"], "active": [1]})
@@ -894,3 +894,33 @@ def test_props_build_writes_latest_rows_and_pricing_copy(tmp_path, monkeypatch):
     assert body["view"] == "latest" and body["priced_at"] == "2026-12-11 13:29:00"
     assert [p["L"] for p in body["props"]] == [62.5] and [p["L"] for p in pricing["props"]] == [60.5]
     assert pricing["props"][0]["snap"] == "flag"
+
+
+def test_prop_log_is_weekly_files_and_the_split_keeps_every_row(tmp_path, monkeypatch):
+    """Review item B1 (Dec 18, 2026): GitHub refuses files over 100 MB, so the log is one file per UTC ISO
+    week of each row's `time`. The one-time split must join back to the old file byte for byte, and
+    read_log() must return the same table."""
+    monkeypatch.setattr(PLOG, "LOG", tmp_path / "prop_log.csv")
+    cols = PLOG.LOG_COLS
+    rows = [["a", "2026-12-13 23:00:00", "flag"], ["b", "2026-12-14 01:00:00", "flag"], ["c", "2026-12-21 02:00:00", "close"]]
+    import csv as _csv
+    with PLOG.LOG.open("w", newline="") as f:
+        w = _csv.writer(f); w.writerow(cols)
+        for r in rows:
+            w.writerow(r + [""] * (len(cols) - 3))
+    old_text, old = PLOG.LOG.read_text(newline=""), pd.read_csv(PLOG.LOG, dtype={"player_id": str})
+    assert PLOG.split_log_once() == 3
+    assert not PLOG.LOG.exists()
+    assert [f.name for f in PLOG.log_files()] == ["2026-W50.csv", "2026-W51.csv", "2026-W52.csv"]
+    assert PLOG.log_text() == old_text and PLOG.read_log().equals(old)
+    assert PLOG.split_log_once() == 0                                         # done once
+    PLOG._append(PLOG._log_file_for("2026-12-28 10:00:00"), cols, [dict(row_id="d", time="2026-12-28 10:00:00")])
+    assert PLOG.log_files()[-1].name == "2026-W53.csv" and list(PLOG.read_log().row_id) == ["a", "b", "c", "d"]
+
+
+def test_no_data_file_near_githubs_size_limit():
+    """GitHub refuses a pushed file over 100 MB (review item B1, Dec 18, 2026)."""
+    from nflmodel import config as C
+    big = [(p, p.stat().st_size) for p in (C.DATA.parent / "data" / "props").rglob("*") if p.is_file()
+           and p.stat().st_size > 80e6]
+    assert not big, big

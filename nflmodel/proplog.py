@@ -1,6 +1,9 @@
 """The prop log: what we priced, what the books offered, what happened.
 
-  data/props/prop_log.csv      append-only. One row per run x player x market x line x
+  data/props/prop_log/         append-only, one file per week (2026-W51.csv: the UTC ISO week of
+                               each row's `time`; a single prop_log.csv until Dec 18, 2026,
+                               review item B1, because GitHub refuses files over 100 MB).
+                               Read it with read_log() only. One row per run x player x market x line x
                                side: the time, every book's price, the vig-free market
                                chance (scaling and power), ours, the edge, EV, stake,
                                whether it was flagged and why not. Rows are never edited.
@@ -28,6 +31,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 
 import numpy as np
@@ -36,7 +40,9 @@ import pandas as pd
 from . import config as C, odds as O, players_data as PD, propdist as D
 
 DIR = C.DATA / "props"
-LOG = DIR / "prop_log.csv"
+LOG = DIR / "prop_log.csv"               # the single file until Dec 18, 2026 (B1): split once into LOG_DIR
+LOG_DIR = DIR / "prop_log"               # one file per UTC ISO week of each row's `time` (2026-W51.csv); code uses _log_dir()
+LOG_SIZE_WARN_MB = 80                    # GitHub refuses files over 100 MB
 LOG_NEW = DIR / "prop_log_new.csv"       # our chance from the new projections, by row_id (append-only)
 LOG_TAGS = DIR / "prop_log_tags.csv"     # market-only tags by row_id (append-only; Oct 2026)
 RESULTS = DIR / "prop_results.csv"
@@ -68,6 +74,85 @@ def _header(path) -> list[str] | None:
         return None
     with path.open(newline="") as f:
         return next(csv.reader(f))
+
+
+def _week_of(t: str) -> str:
+    """'2026-12-18 13:30:25' -> '2026-W51' (the UTC ISO week of a log row's `time`)."""
+    y, w, _ = dt.datetime.strptime(str(t)[:19], "%Y-%m-%d %H:%M:%S").isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def _log_dir():
+    """The weekly-file folder: LOG without its .csv (so a test that points LOG elsewhere moves both)."""
+    return LOG.with_suffix("")
+
+
+def log_files(directory=None) -> list:
+    """The weekly log files in order (oldest first); the old single file if not split yet."""
+    d = _log_dir() if directory is None else directory
+    if d.is_dir():
+        return sorted(d.glob("*.csv"))
+    old = d.parent / (d.name + ".csv")
+    return [old] if old.exists() else []
+
+
+def log_text(directory=None) -> str:
+    """The whole log as one CSV text: the header once, then every weekly file's rows in order.
+    Rows are written in time order, so this is exactly the old single file (checked Dec 18, 2026)."""
+    out, head = [], None
+    for f in log_files(directory):
+        lines = f.read_text(newline="").splitlines(keepends=True)
+        if not lines:
+            continue
+        if head is None:
+            head = lines[0]
+            out.append(head)
+        elif lines[0] != head:
+            raise ValueError(f"{f.name}: header differs from the first weekly file")
+        out.extend(lines[1:])
+    return "".join(out)
+
+
+def split_log_once() -> int:
+    """One-time (B1, Dec 18, 2026): split the single prop_log.csv into weekly files, check the
+    weekly files join back to the old file byte for byte, then delete it. Returns rows moved
+    (0 if already done). The append-only rows are not touched."""
+    if not LOG.exists():
+        return 0
+    raw = LOG.read_text(newline="")
+    lines = raw.splitlines(keepends=True)
+    if len(lines) < 2:          # empty or header only: nothing to move; _log_file_for takes its header
+        return 0
+    head, weeks = lines[0], {}
+    for ln in lines[1:]:
+        weeks.setdefault(_week_of(next(csv.reader([ln]))[1]), []).append(ln)
+    _log_dir().mkdir(parents=True, exist_ok=True)
+    if any(_log_dir().glob("*.csv")):
+        raise SystemExit(f"{_log_dir()} already has files and {LOG.name} still exists: fix by hand")
+    for wk, rows in weeks.items():
+        (_log_dir() / f"{wk}.csv").write_text(head + "".join(rows), newline="")
+    if log_text() != raw:
+        for f in _log_dir().glob("*.csv"):
+            f.unlink()
+        raise SystemExit(f"{LOG.name}: weekly files don't join back to the old file; nothing changed")
+    LOG.unlink()
+    n = len(lines) - 1
+    print(f"prop log: split {n} rows into {len(weeks)} weekly files under {_log_dir().name}/, checked; {LOG.name} removed")
+    return n
+
+
+def _log_file_for(t: str):
+    """The weekly file a row written at `t` goes in, created with the log's fixed header."""
+    f = _log_dir() / f"{_week_of(t)}.csv"
+    if not f.exists():
+        prev = log_files()
+        head = _header(prev[-1]) if prev else None
+        _log_dir().mkdir(parents=True, exist_ok=True)
+        with f.open("w", newline="") as fh:
+            csv.writer(fh).writerow(head or LOG_COLS)
+        if LOG.exists() and len(LOG.read_text(newline="").splitlines()) < 2:
+            LOG.unlink()        # a header-only old file: its header now lives in the weekly file
+    return f
 
 
 def _append(path, cols, rows: list[dict]):
@@ -119,7 +204,12 @@ def append_priced(priced: pd.DataFrame, snapshot: str, season: int, week: int) -
         r.update(time=t, snapshot=snapshot, season=season, week=game_week(r.get("game_id"), week))
         r["row_id"] = row_id(t, snapshot, r["game_id"], r["player_id"], r["market"], r["line"], r["side"])
         rows.append(r)
-    _append(LOG, LOG_COLS, rows)
+    split_log_once()
+    out = _log_file_for(t)
+    _append(out, LOG_COLS, rows)
+    if out.stat().st_size > LOG_SIZE_WARN_MB * 1e6:
+        print(f"WARNING: {out.relative_to(C.DATA.parent)} is {out.stat().st_size / 1e6:.1f} MB "
+              "(GitHub refuses files over 100 MB): split the prop log more finely")
     new = [r for r in rows if r.get("our_p_new") is not None and not (isinstance(r.get("our_p_new"), float) and np.isnan(r["our_p_new"]))]
     _append(LOG_NEW, NEW_COLS, new)
     tagged = [r for r in rows if _text(r.get("book_gap")) or _text(r.get("tag_book"))]   # rows with a tag
@@ -131,8 +221,13 @@ def _text(v) -> str:
     return "" if v is None or (isinstance(v, float) and np.isnan(v)) else str(v)
 
 
-def read_log() -> pd.DataFrame:
-    return pd.read_csv(LOG, dtype={"player_id": str}) if LOG.exists() else pd.DataFrame(columns=LOG_COLS)
+def read_log(**kw) -> pd.DataFrame:
+    """The whole prop log (every weekly file, B1). Keyword arguments go to pd.read_csv."""
+    text = log_text()
+    if not text:
+        return pd.DataFrame(columns=LOG_COLS)
+    kw.setdefault("dtype", {"player_id": str})
+    return pd.read_csv(io.StringIO(text), **kw)
 
 
 def read_new() -> pd.DataFrame:

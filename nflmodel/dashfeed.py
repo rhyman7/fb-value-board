@@ -82,28 +82,34 @@ def _lines(week: int | None, season: int | None) -> dict:
     return out
 
 
+def _csv_rows(f: Path):
+    with f.open(newline="") as fh:
+        yield from csv.DictReader(fh)
+
+
 def _ladders(league: str, week: int | None, season: int | None, log_dir: Path | None = None) -> dict:
     """{(team, norm name): {stat: {"dk": [[line, over price], ...], "fd": [...]}}} from the week's prop log:
     each book's main line first, then up to LADDER_RUNGS alternate lines below it, nearest first. Uses each
     player's latest logged pull for the stat. Empty when the log has nothing for the week."""
     name, tcol = LADDER_LOG[league]
-    f = (log_dir or ROOT / "data" / "props") / name
-    if week is None or not f.exists():
+    base = log_dir or ROOT / "data" / "props"
+    weekly = base / name[:-4]   # the NFL log is weekly files in prop_log/ since Dec 18, 2026 (B1)
+    files = sorted(weekly.glob("*.csv")) if weekly.is_dir() else ([base / name] if (base / name).exists() else [])
+    if week is None or not files:
         return {}
     latest, rows = {}, {}
-    with f.open(newline="") as fh:
-        for r in csv.DictReader(fh):
-            try:
-                if int(float(r["season"])) != season or int(float(r["week"])) != int(week) or r["stat"] not in LADDER_STATS:
-                    continue
-            except (KeyError, ValueError):
+    for r in (r for f in files for r in _csv_rows(f)):
+        try:
+            if int(float(r["season"])) != season or int(float(r["week"])) != int(week) or r["stat"] not in LADDER_STATS:
                 continue
-            k = (r["team"], norm(r["player"]), r["stat"])
-            t = r[tcol]
-            if t > latest.get(k, ""):
-                latest[k], rows[k] = t, []
-            if t == latest[k]:
-                rows[k].append(r)
+        except (KeyError, ValueError):
+            continue
+        k = (r["team"], norm(r["player"]), r["stat"])
+        t = r[tcol]
+        if t > latest.get(k, ""):
+            latest[k], rows[k] = t, []
+        if t == latest[k]:
+            rows[k].append(r)
     out = {}
     for (team, nm, stat), rs in rows.items():
         main, alts = {}, {}

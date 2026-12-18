@@ -631,7 +631,9 @@ game has no close, `windtag.py`) pick them up. About 13 credits per game per day
 
 `data/props/`, committed by the **Player props** Action (`.github/workflows/props.yml`):
 
-- `prop_log.csv` append-only: every side priced at every snapshot (`snapshot` is `open`, `flag` for
+- `prop_log/` (one file per UTC ISO week of the row's time, e.g. `2026-W51.csv`; a single
+  `prop_log.csv` until Dec 18, 2026, review item B1, because GitHub refuses files over 100 MB; read it
+  with `proplog.read_log()`) append-only: every side priced at every snapshot (`snapshot` is `open`, `flag` for
   pricing, `refresh` from Dec 4, 2026, or `close`;
   time, player, game, market,
   line, each book's prices, vig-free chance both ways, ours, edge, EV, stake, flagged, why

@@ -91,8 +91,9 @@ def nfl(root: Path = ROOT) -> dict:
                 if t and (newest is None or t > newest):
                     newest = t
     ev_game: dict[str, str] = {}         # event_id -> game_id, from the prop log (two columns only)
-    log = root / "data" / "props" / "prop_log.csv"
-    if log.exists():
+    weekly = sorted((root / "data" / "props" / "prop_log").glob("*.csv"))   # weekly files since Dec 18, 2026 (B1)
+    old = root / "data" / "props" / "prop_log.csv"
+    for log in weekly or ([old] if old.exists() else []):
         with log.open(newline="") as f:
             rd = csv.reader(f)
             head = next(rd, [])

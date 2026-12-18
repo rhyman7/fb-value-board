@@ -23,7 +23,7 @@ from nflmodel import config as C, odds as O, players_data as PD, proplog as PL  
 
 
 def main():
-    log = pd.read_csv(PL.LOG, low_memory=False, dtype={"player_id": str}).set_index("row_id")
+    log = PL.read_log(low_memory=False).set_index("row_id")
     with PL.RESULTS.open(newline="") as f:
         rd = csv.DictReader(f)
         cols, rows = rd.fieldnames, list(rd)
