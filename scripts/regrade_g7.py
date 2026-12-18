@@ -51,7 +51,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
-    log = pd.read_csv(PL.LOG, low_memory=False, dtype={"player_id": str})
+    log = PL.read_log(low_memory=False)
     lg = log.drop_duplicates("row_id").set_index("row_id")
     with PL.RESULTS.open(newline="") as f:
         rd = csv.DictReader(f)

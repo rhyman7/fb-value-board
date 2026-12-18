@@ -2,7 +2,7 @@
 
 For every game in the prop log that has kicked off: whether it has a closing snapshot and how many
 minutes before kickoff it was taken. The target is one per game, 5 to 30 minutes before kickoff.
-Reads data/props/prop_log.csv only; no Odds API credits.
+Reads the prop log (data/props/prop_log/) only; no Odds API credits.
 
     python scripts/props_close_coverage.py                 # every week, then the summary
     python scripts/props_close_coverage.py --since 2026-12-04   # games kicking off from that date (UTC)
@@ -10,11 +10,13 @@ Reads data/props/prop_log.csv only; no Odds API credits.
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import pandas as pd
 
-LOG = Path(__file__).resolve().parent.parent / "data" / "props" / "prop_log.csv"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from nflmodel import proplog as PL   # the log is weekly files since Dec 18, 2026 (B1)
 
 
 def coverage(log: pd.DataFrame, now: pd.Timestamp, since: pd.Timestamp | None = None) -> pd.DataFrame:
@@ -37,7 +39,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", help="only games kicking off on or after this UTC date/time")
     a = ap.parse_args()
-    log = pd.read_csv(LOG, usecols=["time", "snapshot", "week", "game_id", "commence"], low_memory=False)
+    log = PL.read_log(usecols=["time", "snapshot", "week", "game_id", "commence"], low_memory=False, dtype=None)
     g = coverage(log, pd.Timestamp.now(tz="UTC"), pd.Timestamp(a.since, tz="UTC") if a.since else None)
     if g.empty:
         print("No finished games in range.")

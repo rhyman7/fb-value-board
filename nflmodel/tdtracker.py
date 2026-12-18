@@ -18,7 +18,7 @@ Sources:
            earlier weeks (data/cache/player_games_<season>.csv)
   result   the same box scores: a rushing or receiving TD in that game (None until it is on file)
   price    the pricing snapshot before kickoff ("flag"): the live prop log
-           (data/props/prop_log.csv) where it has the player, else the price backfill
+           (data/props/prop_log/) where it has the player, else the price backfill
            (data/props/history/<season>/<game>_flag.csv)
 """
 from __future__ import annotations
@@ -77,9 +77,9 @@ def _prices(season: int) -> dict:
         gid = f.name[: -len("_flag.csv")]
         for r in s.sort_values("snapshot").itertuples():
             out.setdefault((gid, norm(r.player)), {})[r.book] = float(r.price)
-    log = C.DATA / "props" / "prop_log.csv"
-    if log.exists():
-        p = pd.read_csv(log, usecols=["snapshot", "season", "game_id", "player", "market", "side", "books"])
+    from . import proplog   # the prop log is weekly files since Dec 18, 2026 (B1)
+    if proplog.log_files():
+        p = proplog.read_log(usecols=["snapshot", "season", "game_id", "player", "market", "side", "books"], dtype=None)
         p = p[(p.season == season) & (p.market == "player_anytime_td") & (p.snapshot == "flag") & (p.side == "over")]
         for r in p.itertuples():
             try:
