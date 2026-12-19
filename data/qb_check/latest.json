@@ -1,9 +1,16 @@
 {
- "checked_utc": "2026-12-18T17:42:49Z",
+ "checked_utc": "2026-12-19T17:42:36Z",
  "games": 17,
  "compared": 30,
  "not_in_nfelo": 2,
  "disagree": [
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": "JAX",
+   "board": "Quinn Ewers",
+   "nfelo": "Trevor Lawrence",
+   "kickoff": "2026-12-20T18:00Z"
+  },
   {
    "game_id": "2026_15_MIA_GB",
    "team": "MIA",
@@ -14,21 +21,22 @@
  ],
  "changed": true,
  "key": [
+  "2026_15_JAX_HOU|JAX|Quinn Ewers|Trevor Lawrence",
   "2026_15_MIA_GB|MIA|Kyle McCord|Malik Willis"
  ],
  "own": [
   {
-   "game_id": "2026_16_ARI_NO",
-   "team": "NO",
-   "card": "Spencer Rattler",
-   "passes_to": "Tyler Shough"
+   "game_id": "2026_16_JAX_DAL",
+   "team": "JAX",
+   "card": "Trevor Lawrence",
+   "passes_to": "Quinn Ewers"
   }
  ],
  "books": [],
  "conflict_key": [
-  "own|2026_16_ARI_NO|NO|Spencer Rattler|Tyler Shough"
+  "own|2026_16_JAX_DAL|JAX|Trevor Lawrence|Quinn Ewers"
  ],
  "conflict_new": [
-  "own|2026_16_ARI_NO|NO|Spencer Rattler|Tyler Shough"
+  "own|2026_16_JAX_DAL|JAX|Trevor Lawrence|Quinn Ewers"
  ]
 }
