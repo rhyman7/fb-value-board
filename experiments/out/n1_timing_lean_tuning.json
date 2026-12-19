@@ -1,0 +1,254 @@
+{
+ "stage": "tuning",
+ "cut": "2026-12-20 05:00:00+00:00",
+ "gaps": {
+  "spread": 2.0,
+  "total": 3.0
+ },
+ "pieces": {
+  "nfl_spread": {
+   "games_with_flag_and_close": 29,
+   "called": 11,
+   "points": {
+    "n": 11,
+    "mean": 0.25,
+    "se": 0.5135
+   },
+   "direction": {
+    "n": 11,
+    "mean": -0.0909,
+    "se": 0.2846
+   },
+   "toward_pct": 36.4,
+   "away_pct": 45.5,
+   "reported": {
+    "price_move_same_line": {
+     "n": 2,
+     "mean": -0.0209,
+     "se": 0.0018
+    },
+    "lead_over_48h": {
+     "n": 11,
+     "mean": 0.25,
+     "se": 0.5135
+    },
+    "lead_48h_or_less": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    },
+    "draftkings_alone": {
+     "n": 11,
+     "mean": 0.1364,
+     "se": 0.5183
+    },
+    "fanduel_alone": {
+     "n": 11,
+     "mean": 0.2273,
+     "se": 0.5409
+    },
+    "model_side_favourite": {
+     "n": 3,
+     "mean": 0.75,
+     "se": 0.878
+    },
+    "model_side_underdog": {
+     "n": 8,
+     "mean": 0.0625,
+     "se": 0.6456
+    }
+   },
+   "verdict": "fails the gate (not read on the holdout)"
+  },
+  "nfl_total": {
+   "games_with_flag_and_close": 29,
+   "called": 4,
+   "points": {
+    "n": 4,
+    "mean": -0.5,
+    "se": 0.6455
+   },
+   "direction": {
+    "n": 4,
+    "mean": -0.25,
+    "se": 0.4787
+   },
+   "toward_pct": 25.0,
+   "away_pct": 50.0,
+   "reported": {
+    "price_move_same_line": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    },
+    "lead_over_48h": {
+     "n": 4,
+     "mean": -0.5,
+     "se": 0.6455
+    },
+    "lead_48h_or_less": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    },
+    "draftkings_alone": {
+     "n": 4,
+     "mean": -0.5,
+     "se": 0.6455
+    },
+    "fanduel_alone": {
+     "n": 4,
+     "mean": -0.5,
+     "se": 0.6455
+    },
+    "model_side_favourite": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    },
+    "model_side_underdog": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    }
+   },
+   "verdict": "fails the gate (not read on the holdout)"
+  },
+  "cfb_spread": {
+   "games_with_flag_and_close": 18,
+   "called": 11,
+   "points": {
+    "n": 11,
+    "mean": -0.25,
+    "se": 0.417
+   },
+   "direction": {
+    "n": 11,
+    "mean": 0.0909,
+    "se": 0.2846
+   },
+   "toward_pct": 45.5,
+   "away_pct": 36.4,
+   "reported": {
+    "price_move_same_line": {
+     "n": 1,
+     "mean": 0.0161,
+     "se": null
+    },
+    "lead_over_48h": {
+     "n": 6,
+     "mean": -0.7083,
+     "se": 0.6721
+    },
+    "lead_48h_or_less": {
+     "n": 5,
+     "mean": 0.3,
+     "se": 0.3742
+    },
+    "draftkings_alone": {
+     "n": 11,
+     "mean": -0.5455,
+     "se": 0.5699
+    },
+    "fanduel_alone": {
+     "n": 11,
+     "mean": -0.1818,
+     "se": 0.4004
+    },
+    "model_side_favourite": {
+     "n": 4,
+     "mean": -0.875,
+     "se": 0.7739
+    },
+    "model_side_underdog": {
+     "n": 7,
+     "mean": 0.1071,
+     "se": 0.4751
+    }
+   },
+   "verdict": "fails the gate (not read on the holdout)"
+  },
+  "cfb_total": {
+   "games_with_flag_and_close": 18,
+   "called": 8,
+   "points": {
+    "n": 8,
+    "mean": 0.625,
+    "se": 0.7055
+   },
+   "direction": {
+    "n": 8,
+    "mean": 0.125,
+    "se": 0.3504
+   },
+   "toward_pct": 50.0,
+   "away_pct": 37.5,
+   "reported": {
+    "price_move_same_line": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    },
+    "lead_over_48h": {
+     "n": 4,
+     "mean": 0.5,
+     "se": 1.1902
+    },
+    "lead_48h_or_less": {
+     "n": 4,
+     "mean": 0.75,
+     "se": 0.9465
+    },
+    "draftkings_alone": {
+     "n": 8,
+     "mean": 0.625,
+     "se": 0.7055
+    },
+    "fanduel_alone": {
+     "n": 8,
+     "mean": 0.5,
+     "se": 0.6268
+    },
+    "model_side_favourite": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    },
+    "model_side_underdog": {
+     "n": 0,
+     "mean": null,
+     "se": null
+    }
+   },
+   "verdict": "passes the gate"
+  }
+ },
+ "accounting": {
+  "nfl": {
+   "games_in_shadow_log": 60,
+   "games_without_team_names": 0,
+   "market_rows_unmatched": 5066,
+   "market_rows_unmatched_note": "rows for games not in the shadow log (before its first week) or not on the board",
+   "drops": {
+    "games not kicked off yet (no close)": 31
+   },
+   "tuning_rows_by_market": {
+    "spread": 29,
+    "total": 29
+   }
+  },
+  "cfb": {
+   "games_in_shadow_log": 52,
+   "games_without_team_names": 0,
+   "market_rows_unmatched": 18162,
+   "market_rows_unmatched_note": "rows for games not in the shadow log (before its first week) or not on the board",
+   "drops": {
+    "games not kicked off yet (no close)": 34
+   },
+   "tuning_rows_by_market": {
+    "spread": 18,
+    "total": 18
+   }
+  }
+ }
+}

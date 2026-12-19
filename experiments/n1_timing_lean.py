@@ -74,6 +74,13 @@ def shadow_games(shadow: Path, league: str) -> pd.DataFrame:
     w = w.rename(columns={"key": "game_id"})
     w["built"] = pd.to_datetime(w["built"], utc=True)
     w["kickoff"] = pd.to_datetime(w["kickoff"], unit="s", utc=True)
+    if league == "cfb":
+        # Bowls were week 1 ids (2026_01_X) in builds before the H1 relabel (Dec 13, 2026) and
+        # week 20 ids after it: the same game, so the old id takes the new one.
+        ids = set(w["game_id"])
+        old = w["game_id"].str.match(r"^\d{4}_01_")
+        new = w["game_id"].str.replace(r"^(\d{4})_01_", r"\1_20_", regex=True)
+        w.loc[old & new.isin(ids), "game_id"] = new[old & new.isin(ids)]
     return w.sort_values(["game_id", "built"]).reset_index(drop=True)
 
 
@@ -152,15 +159,20 @@ def rows_for(league: str, shadow: Path) -> tuple[pd.DataFrame, dict]:
     acct["games_without_team_names"] = int(games[["home_team", "away_team"]].isna().any(axis=1).sum())
     lines = retail_lines(league, games.dropna(subset=["home_team", "away_team"]), names)
     acct["market_rows_unmatched"] = lines.attrs.get("unmatched_rows", 0)
+    acct["market_rows_unmatched_note"] = "rows for games not in the shadow log (before its first week) or not on the board"
     out = []
     drops: dict[str, int] = {}
+    now = pd.Timestamp.now(tz="UTC")
     for gid, b in sg.groupby("game_id"):
         ko = b["kickoff"].iloc[-1]
         b = b[(b["built"] < ko) & (ko - b["built"] <= WEEK)]
+        if ko > now:
+            drops["games not kicked off yet (no close)"] = drops.get("games not kicked off yet (no close)", 0) + 1
+            continue
+        if b.empty:
+            drops["no build in game week (game in the log's first days)"] = drops.get("no build in game week (game in the log's first days)", 0) + 1
+            continue
         for market, mcol in (("spread", "model_margin"), ("total", "model_total")):
-            if b.empty:
-                drops["no build in game week"] = drops.get("no build in game week", 0) + 1
-                continue
             flag = None
             for _, row in b.iterrows():
                 if pd.isna(row.get(mcol)):
