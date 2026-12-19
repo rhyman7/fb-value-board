@@ -20,7 +20,9 @@ name: Watchdog
 # each NFL kickoff (the closing prop snapshot, 13 credits a game; fix C1, Dec 4, 2026), and props.yml
 # with command "all" when GitHub skipped its 12:47 UTC daily run (fix C3, Dec 4, 2026: costs only what
 # the skipped run would have), and polymarket-us-log.yml (no inputs) when GitHub skipped one of its
-# runs (Dec 10, 2026: record only, no Odds API credits). It also reads docs/props/coverage.json and fails its last step on a new
+# runs (Dec 10, 2026: record only, no Odds API credits), and the two board builds (update.yml,
+# update-cfb.yml) when GitHub skipped a scheduled build (review item I8, Dec 19, 2026; on the weekly
+# full-backtest slot the run it starts has backtest on; no Odds API credits). It also reads docs/props/coverage.json and fails its last step on a new
 # prop-coverage problem (a missed closing snapshot, an unpriced game, the Props week off the board's),
 # and pushes it to the phone through ntfy (review item B6, Dec 18, 2026: GitHub's failure email went
 # to the bot that started the run); the chain carries on either way. Fix C7 (Dec 4, 2026): it does the same when a

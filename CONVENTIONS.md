@@ -695,7 +695,14 @@ boards in detail; this file is the rules.
   once a day but mostly 1-8 AM ET, and not at all on Dec 6 or 14; from 40 minutes to 3 hours after 17:00 UTC,
   Monday to Saturday, September to February, when no `qb-check.yml` run since 16:40 UTC is active or
   succeeded; a dispatched run skips the workflow's 18-hour gate, and the gate then stops the day's late
-  scheduled run; free, no Odds API; `QB_SLOT` must match the workflow's later cron). No football workflow starts on `workflow_run`, so the
+  scheduled run; free, no Odds API; `QB_SLOT` must match the workflow's later cron), and the two **board builds** (review item I8, Dec 19,
+2026, Ryan's OK: Update board 11:17 UTC daily, Sep-Feb; Update college board 12:43 UTC daily plus 16:43 and
+20:43 UTC Saturdays, Aug-Jan; `BOARD_BUILDS` must match the two crons). From 40 minutes to 3 hours after each
+slot, if no run since 20 minutes before is queued, running or succeeded, it starts one; two real failures
+and it is left alone, and a run replaced in the `board-commits` queue is started again. On the full-backtest
+slot (the NFL board's Tuesday run, the college board's Monday 12:43 run) only a scheduled run or one whose
+`run-name` ends "(backtest)" counts, and the run it starts has `backtest: true`; both workflows' `run-name`
+adds "(backtest)" when that input is on: keep it. No football workflow starts on `workflow_run`, so the
   basketball gap where an Actions-token run raises no `workflow_run` event (bb-value-board fix H20)
   doesn't apply here. It edits nothing. **Prop coverage
   (fix C3):** `scripts/props_coverage.py` writes `docs/props/coverage.json` at the end of Player

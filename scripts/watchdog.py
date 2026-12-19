@@ -25,6 +25,14 @@ GitHub often drops scheduled runs. Three of this repo's Actions matter too much 
   QB starter check (qb-check.yml)           nfelo's starting quarterbacks against the board's, noon ET
                                             Monday to Saturday (Dec 15, 2026: GitHub started it about
                                             once a day but mostly 1-8 AM ET, and not at all Dec 6 or 14).
+  Board builds (update.yml, update-cfb.yml)  the NFL board's daily 11:17 UTC build and the college
+                                            board's 12:43 UTC (plus Saturday 16:43 and 20:43) builds
+                                            (review item I8, Dec 19, 2026). From 40 minutes to 3 hours
+                                            after each: if no run since 20 minutes before is queued,
+                                            running or succeeded, start one; two failures and it is left
+                                            alone. On the full-backtest slot (NFL Tuesday, college
+                                            Monday 12:43) only a scheduled run or one named
+                                            "(backtest)" counts, and a started run asks for the backtest.
   Polymarket US log (polymarket-us-log.yml)  record-only Polymarket US prices and Kalshi/Polymarket
                                             order-book depth for the Dec 28, 2026 comparison (Dec 10,
                                             2026: GitHub started 1 of ~4 runs a day Dec 2-4 and 3 of
@@ -148,6 +156,13 @@ CFB_PROPS_SAT = ((16, 13), (20, 13), (23, 13))  # UTC Saturdays, mode "kick"
 QB_SLOT = (17, 0)                               # UTC, qb-check.yml's later cron (noon EST)
 QB_MONTHS = {9, 10, 11, 12, 1, 2}
 QB_DAYS = {0, 1, 2, 3, 4, 5}                    # Monday to Saturday
+# Review item I8 (Dec 19, 2026): the two board builds. name, workflow, months, daily slot, extra slots by
+# weekday (Sat=5), and the (weekday, slot) whose scheduled run does the full backtest (update.yml: Tuesday's
+# run; update-cfb.yml: Monday's 12:xx UTC run).
+BOARD_BUILDS = (
+    ("Update board", "update.yml", {9, 10, 11, 12, 1, 2}, (11, 17), {}, (1, (11, 17))),
+    ("Update college board", "update-cfb.yml", {8, 9, 10, 11, 12, 1}, (12, 43), {5: ((16, 43), (20, 43))}, (0, (12, 43))),
+)
 PROPS_AFTER = 10                                # with the clock on, wake this many minutes after each kickoff (coverage alert)
 COVERAGE = Path(__file__).resolve().parent.parent / "docs" / "props" / "coverage.json"
 NFL_BOARD = Path(__file__).resolve().parent.parent / "docs" / "data.json"
@@ -281,6 +296,34 @@ def pm_slot(now: datetime) -> datetime | None:
     if past and now - past[-1] < timedelta(hours=3):
         return past[-1]
     return None
+
+
+def build_slots(day, cfg) -> list[datetime]:
+    """A board build's scheduled times on one UTC date, in order (I8)."""
+    _, _, months, daily, extra, _ = cfg
+    if day.month not in months:
+        return []
+    out = [datetime(day.year, day.month, day.day, *daily, tzinfo=UTC)]
+    out += [datetime(day.year, day.month, day.day, h, m, tzinfo=UTC) for h, m in extra.get(day.weekday(), ())]
+    return sorted(out)
+
+
+def build_slot(now: datetime, cfg) -> tuple[datetime, bool] | None:
+    """The board-build slot this check is for (the latest at least 40 minutes ago, if under 3 hours ago)
+    and whether its scheduled run does the full backtest (I8)."""
+    past = [t for back in (1, 0) for t in build_slots((now - timedelta(days=back)).date(), cfg)
+            if now - t >= timedelta(minutes=40)]
+    if not past or now - past[-1] >= timedelta(hours=3):
+        return None
+    t = past[-1]
+    wd, hm = cfg[5]
+    return t, (t.weekday() == wd and (t.hour, t.minute) == hm)
+
+
+def full_backtest_run(r: dict) -> bool:
+    """A board build that did the full backtest: a scheduled run (on a backtest slot) or one started with
+    backtest on, which the workflows' run-name marks "(backtest)" (I8)."""
+    return r.get("event") == "schedule" or "(backtest)" in (r.get("display_title") or "")
 
 
 def props_daily_slot(now: datetime) -> datetime | None:
@@ -524,6 +567,11 @@ def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: 
         t = datetime(day.year, day.month, day.day, *QB_SLOT, tzinfo=UTC) + timedelta(minutes=40)
         if t > now and t.month in QB_MONTHS and t.weekday() in QB_DAYS:
             cands.append(t)
+    for cfg in BOARD_BUILDS:                      # I8: the next board-build check, a slot + 40 minutes
+        for back in (0, 1):
+            for t in build_slots((now + timedelta(days=back)).date(), cfg):
+                if t + timedelta(minutes=40) > now:
+                    cands.append(t + timedelta(minutes=40))
     for back in (0, 1):                           # the next daily props check: 12:47 UTC + 40 minutes
         day = (now + timedelta(days=back)).date()
         t = datetime(day.year, day.month, day.day, *PROPS_DAILY, tzinfo=UTC) + timedelta(minutes=40)
@@ -562,10 +610,12 @@ def _api(path: str, method: str = "GET", body: dict | None = None):
 
 
 def check(name: str, workflow: str, since: datetime, dry: bool, inputs: dict | None = None,
-          ignore_cancelled: bool = False, title_has: str | None = None) -> bool:
-    runs = _api(f"actions/workflows/{workflow}/runs?per_page={40 if title_has else 15}")["workflow_runs"]
+          ignore_cancelled: bool = False, title_has: str | None = None, only=None) -> bool:
+    runs = _api(f"actions/workflows/{workflow}/runs?per_page={40 if (title_has or only) else 15}")["workflow_runs"]
     if title_has:              # props.yml's run-name says which command it ran: count only those
         runs = [r for r in runs if title_has in (r.get("display_title") or "")]
+    if only:                   # I8: on a backtest slot, only runs that did the full backtest count
+        runs = [r for r in runs if only(r)]
     if ignore_cancelled:       # cancelled in the shared queue before it ran: no credits spent, try again
         runs = [r for r in runs if r.get("conclusion") != "cancelled"]
     start, why = decide(runs, since)
@@ -659,6 +709,15 @@ def main() -> int:
         acted |= safe_check(failed, f"QB starter check, {qs:%a %H:%M} UTC run", "qb-check.yml", qs - timedelta(minutes=20), dry)
     else:
         print("QB starter check: not due (checked from 40 minutes to 3 hours after 17:00 UTC, Monday to Saturday).")
+    for cfg in BOARD_BUILDS:                      # review item I8 (Dec 19, 2026): the two board builds
+        bs = build_slot(now, cfg)
+        if bs:
+            slot, full = bs
+            acted |= safe_check(failed, f"{cfg[0]}, {slot:%a %H:%M} UTC build{' (full backtest)' if full else ''}", cfg[1],
+                                slot - timedelta(minutes=20), dry, inputs={"backtest": "true"} if full else None,
+                                only=full_backtest_run if full else None, ignore_cancelled=True)   # replaced in the board-commits queue: try again
+        else:
+            print(f"{cfg[0]}: not due (checked from 40 minutes to 3 hours after each scheduled build).")
     pm = pm_slot(now)
     if pm:
         acted |= safe_check(failed, f"Polymarket US log, {pm:%a %H:%M} UTC run", "polymarket-us-log.yml", pm - timedelta(minutes=20), dry)

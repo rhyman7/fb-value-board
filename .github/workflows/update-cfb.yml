@@ -1,4 +1,7 @@
 name: Update college board
+# Review item I8 (Dec 19, 2026): a run started with backtest on is named "(backtest)", so the Watchdog
+# can tell a full-backtest build from a quick one (scripts/watchdog.py, full_backtest_run).
+run-name: ${{ github.workflow }}${{ inputs.backtest && ' (backtest)' || '' }}
 
 on:
   schedule:

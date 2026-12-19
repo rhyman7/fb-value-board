@@ -421,3 +421,51 @@ def test_next_sleep_wakes_85_and_55_minutes_before_each_college_kickoff():
     now = k - timedelta(minutes=100)
     assert W.next_sleep(now, False, cfb_kicks=[k]) <= int(timedelta(minutes=15).total_seconds()) + 60
     assert W.next_sleep(k - timedelta(minutes=84), False, cfb_kicks=[k]) <= int(timedelta(minutes=29).total_seconds()) + 60
+
+
+# Review item I8 (Dec 19, 2026): the two board builds
+NFL_B, CFB_B = W.BOARD_BUILDS
+
+
+def test_build_slot_nfl_daily_and_tuesday_backtest():
+    d = lambda day, h, m: datetime(2026, 12, day, h, m, tzinfo=UTC)
+    assert W.build_slot(d(19, 11, 50), NFL_B) is None                       # under 40 minutes
+    assert W.build_slot(d(19, 12, 0), NFL_B) == (d(19, 11, 17), False)      # Saturday
+    assert W.build_slot(d(22, 13, 0), NFL_B) == (d(22, 11, 17), True)       # Tuesday: the full backtest
+    assert W.build_slot(d(19, 14, 20), NFL_B) is None                       # 3 hours on
+    assert W.build_slot(datetime(2026, 6, 2, 12, 0, tzinfo=UTC), NFL_B) is None
+
+
+def test_build_slot_college_saturday_and_monday_backtest():
+    d = lambda day, h, m: datetime(2026, 12, day, h, m, tzinfo=UTC)
+    assert W.build_slot(d(19, 17, 30), CFB_B) == (d(19, 16, 43), False)     # Saturday extra slot
+    assert W.build_slot(d(19, 21, 30), CFB_B) == (d(19, 20, 43), False)
+    assert W.build_slot(d(21, 13, 30), CFB_B) == (d(21, 12, 43), True)      # Monday 12:43: backtest
+    assert W.build_slot(datetime(2027, 2, 3, 13, 30, tzinfo=UTC), CFB_B) is None   # February: off
+
+
+def test_full_backtest_run_counts_schedule_or_named_runs():
+    assert W.full_backtest_run({"event": "schedule", "display_title": "Update board"})
+    assert W.full_backtest_run({"event": "workflow_dispatch", "display_title": "Update board (backtest)"})
+    assert not W.full_backtest_run({"event": "workflow_dispatch", "display_title": "Update board"})
+
+
+def test_next_sleep_wakes_40_minutes_after_a_build_slot():
+    now = datetime(2026, 12, 19, 11, 20, tzinfo=UTC)
+    assert W.next_sleep(now, False) <= 37 * 60 + 60
+
+
+def test_backtest_day_starts_a_backtest_when_only_quick_builds_ran(monkeypatch):
+    now = datetime(2026, 12, 22, 12, 30, tzinfo=UTC)                         # Tuesday
+    quick = {**run(1, datetime(2026, 12, 22, 11, 40, tzinfo=UTC)), "event": "workflow_dispatch", "display_title": "Update board"}
+    calls = []
+    def api(path, method="GET", body=None):
+        calls.append((path, method, body))
+        return {"workflow_runs": [quick]} if method == "GET" else None
+    monkeypatch.setattr(W, "_api", api)
+    assert W.check("Update board", "update.yml", now - timedelta(minutes=90), False, inputs={"backtest": "true"},
+                   only=W.full_backtest_run, ignore_cancelled=True)
+    assert calls[-1][1] == "POST" and calls[-1][2]["inputs"] == {"backtest": "true"}
+    # on an ordinary day the same quick build covers the slot
+    calls.clear()
+    assert not W.check("Update board", "update.yml", now - timedelta(minutes=90), False)
