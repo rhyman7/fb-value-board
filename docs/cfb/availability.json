@@ -1,6 +1,6 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2026-12-19T19:07Z",
+ "fetched": "2026-12-19T23:07Z",
  "today": "2026-12-19",
  "teams": {
   "Boise State": {
@@ -66,6 +66,39 @@
      "number": "28",
      "status": "Out",
      "season_out": true
+    }
+   ]
+  },
+  "Miami": {
+   "conf": "CFP",
+   "abbr": "MIA",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "17:00:00",
+   "game_date": "2026-12-19",
+   "game_time": "18:30:00",
+   "opponent": "Texas Tech",
+   "players": [
+    {
+     "name": "Joshua Moore",
+     "pos": "WR",
+     "number": "3",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "CharMar Brown",
+     "pos": "RB",
+     "number": "6",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Romanas \"OJ\" Frederique Jr.",
+     "pos": "DB",
+     "number": "29",
+     "status": "Out",
+     "season_out": false
     }
    ]
   },
@@ -181,6 +214,46 @@
      "number": "93",
      "status": "Out",
      "season_out": false
+    }
+   ]
+  },
+  "Texas Tech": {
+   "conf": "CFP",
+   "abbr": "TTU",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "17:00:00",
+   "game_date": "2026-12-19",
+   "game_time": "18:30:00",
+   "opponent": "Miami",
+   "players": [
+    {
+     "name": "Jalen Jones",
+     "pos": "WR",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Donte Lee Jr.",
+     "pos": "WR",
+     "number": "9",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Kaegan Ash",
+     "pos": "LB",
+     "number": "34",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Hunter Zambrano",
+     "pos": "OL",
+     "number": "57",
+     "status": "Out",
+     "season_out": true
     }
    ]
   }
