@@ -2396,6 +2396,15 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   `#nfl`, `#nfl-10`, `#nfl-10-ne-det` (away-home, lower case, URI-encoded), `#nfl-patterns`.
   Team blocks use `meta.colors` from the board's data.json, lettered in the secondary color,
   never black (the dashboards' `tcLetter`).
+- **Staked bets (review item B5, Dec 18, 2026):** a game's `bets` list holds every bet the board
+  showed a stake for, by `archive.shown_stake` (the largest of the model, book and bucket stakes),
+  the same test the Best Bets record uses. Until Dec 18 `review.week_facts` counted `stake > 0`
+  only, so every week after the haircut cap listed none (NFL weeks 8-14, college 10-15) and the
+  drafted week note said "No bets were staked". `scripts/backfill_review_staked.py` (Ryan's OK,
+  Dec 18; done marker `review/data/backfill_staked_b5.json`) rewrote, once, only the bet lists,
+  the summary's `bets`/`units` and that note (marked "corrected Dec 18, 2026") in NFL weeks 8-14
+  and college 9-15. College weeks 1-7 (the October replay) were left as written.
+  `tests/test_review.py` checks the review files against the archives from those weeks on.
 - **College postseason (U3, Dec 17, 2026):** week 20 (bowls and the CFP, fix H1) is reviewed as a
   rolling week: each Monday's run adds the games graded since, keeping reads already written, and a
   one-time run on Tue Jan 26, 2027 adds the title game. cfbfastR numbers postseason games week 1,

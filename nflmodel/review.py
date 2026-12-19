@@ -27,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from . import archive as AR
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "review" / "data"
@@ -252,7 +253,9 @@ def week_facts(league: str, season: int, week: int, box: pd.DataFrame) -> dict |
         ch = chance(h, a, pts) if have else None
         staked = []
         for b in g.get("bets", []):
-            if (b.get("stake") or 0) > 0:
+            # review item B5 (Dec 18, 2026): the stake the board showed (model, book or bucket), as the
+            # Best Bets record counts it; `stake` alone has been 0 since the haircut cap
+            if AR.shown_stake(b) > 0:
                 r = next((x for x in res.get("bets", []) if x["market"] == b["market"] and x["side"] == b["side"]), {})
                 staked.append({"pick": b["pick"], "odds": b.get("odds"), "ev": b.get("ev_rec", b.get("ev")),
                                "result": r.get("result"), "units": r.get("units"), "clv": r.get("clv")})
