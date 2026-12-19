@@ -683,8 +683,10 @@ boards in detail; this file is the rules.
   Its `judge()` holds the rules; the status page (rhyman7.github.io/status/) repeats them in
   JavaScript, so change both together. The Watchdog reads the file and raises each new problem once
   (a missed NFL close while the closing clock is on, a game unpriced 3 hours after its daily run, the
-  Props week off the board's 3 hours after a build): its last step fails so GitHub emails, and the
-  chain carries on. With the closing clock on, the chain also wakes 10 minutes after each kickoff for
+  Props week off the board's 3 hours after a build): its last step fails, and the alert goes to the
+  phone through ntfy (secret `NTFY_TOPIC`, review item B6, Dec 18, 2026; GitHub's failure email went
+  to github-actions[bot], which starts every chained run, so it never reached Ryan). The chain
+  carries on. With the closing clock on, the chain also wakes 10 minutes after each kickoff for
   this check. **Injury files (fix C7, Dec 4, 2026):** the Watchdog also reads the dashboards'
   published injury files (rhyman7.github.io/nfl/data/injuries.json, /cfb/data/injuries.json,
   /cfb/data/availability.json) and their Actions' last successful runs (public, no credits), and
