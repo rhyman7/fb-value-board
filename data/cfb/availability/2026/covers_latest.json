@@ -26,42 +26,6 @@
 "updated": "2026-10-18",
 "season": false
 },
-"ALA|A. Walker": {
-"team": "ALA",
-"name": "A. Walker",
-"pos": "WR",
-"d": "O",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"ALA|Cederian Morgan": {
-"team": "ALA",
-"name": "Cederian Morgan",
-"pos": "WR",
-"d": "Q",
-"injury": "Hamstring",
-"updated": "2026-10-19",
-"season": false
-},
-"ALA|EJ Crowell": {
-"team": "ALA",
-"name": "EJ Crowell",
-"pos": "RB",
-"d": "Q",
-"injury": "Leg",
-"updated": "2026-10-19",
-"season": false
-},
-"ALA|J. Ford": {
-"team": "ALA",
-"name": "J. Ford",
-"pos": "TE",
-"d": "Q",
-"injury": "Arm",
-"updated": "2026-10-17",
-"season": false
-},
 "APP|Dillon Galloway": {
 "team": "APP",
 "name": "Dillon Galloway",
@@ -152,9 +116,9 @@
 "updated": "2026-08-25",
 "season": true
 },
-"BOIS|C. Bates": {
+"BOIS|Cam Bates": {
 "team": "BOIS",
-"name": "C. Bates",
+"name": "Cam Bates",
 "pos": "WR",
 "d": "Q",
 "injury": "",
@@ -165,87 +129,6 @@
 "team": "BOIS",
 "name": "Rasean Jones",
 "pos": "WR",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-11",
-"season": false
-},
-"BYU|A. Gentry": {
-"team": "BYU",
-"name": "A. Gentry",
-"pos": "OG",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-18",
-"season": false
-},
-"BYU|B. Laga": {
-"team": "BYU",
-"name": "B. Laga",
-"pos": "K",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-18",
-"season": false
-},
-"BYU|J. Nye": {
-"team": "BYU",
-"name": "J. Nye",
-"pos": "TE",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-18",
-"season": false
-},
-"BYU|LJ Martin": {
-"team": "BYU",
-"name": "LJ Martin",
-"pos": "RB",
-"d": "O",
-"injury": "Ankle",
-"updated": "2026-10-07",
-"season": false
-},
-"BYU|Sione Moa": {
-"team": "BYU",
-"name": "Sione Moa",
-"pos": "RB",
-"d": "O",
-"injury": "",
-"updated": "2026-09-20",
-"season": false
-},
-"CIN|D. Witherspoon": {
-"team": "CIN",
-"name": "D. Witherspoon",
-"pos": "TE",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"CIN|Gi'Bran Payne": {
-"team": "CIN",
-"name": "Gi'Bran Payne",
-"pos": "RB",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"CONN|J. Brown": {
-"team": "CONN",
-"name": "J. Brown",
-"pos": "WR",
-"d": "O",
-"injury": "Concussion",
-"updated": "2026-10-05",
-"season": false
-},
-"CONN|J. Merklinger": {
-"team": "CONN",
-"name": "J. Merklinger",
-"pos": "QB",
 "d": "Q",
 "injury": "",
 "updated": "2026-10-11",
@@ -278,15 +161,6 @@
 "updated": "2026-10-13",
 "season": false
 },
-"FAU|P. Cannon": {
-"team": "FAU",
-"name": "P. Cannon",
-"pos": "TE",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
 "GASO|A. Hollins": {
 "team": "GASO",
 "name": "A. Hollins",
@@ -294,7 +168,7 @@
 "d": "O",
 "injury": "Shoulder",
 "updated": "2026-10-01",
-"season": false
+"season": true
 },
 "GASO|David Mbadinga": {
 "team": "GASO",
@@ -339,15 +213,6 @@
 "d": "Q",
 "injury": "Ankle",
 "updated": "2026-10-20",
-"season": false
-},
-"IU|Khobie Martin": {
-"team": "IU",
-"name": "Khobie Martin",
-"pos": "RB",
-"d": "Q",
-"injury": "Forearm",
-"updated": "2026-10-17",
 "season": false
 },
 "JVST|A. Paul": {
@@ -438,7 +303,7 @@
 "d": "O",
 "injury": "Leg",
 "updated": "2026-10-08",
-"season": false
+"season": true
 },
 "M-OH|B. Boeing": {
 "team": "M-OH",
@@ -519,7 +384,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-08-24",
-"season": false
+"season": true
 },
 "M-OH|T. Zvonar": {
 "team": "M-OH",
@@ -546,7 +411,7 @@
 "d": "O",
 "injury": "Upper Body",
 "updated": "2026-09-21",
-"season": false
+"season": true
 },
 "MIA|L. Gilbert": {
 "team": "MIA",
@@ -555,7 +420,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-08-11",
-"season": false
+"season": true
 },
 "MIA|O. Ruskavich": {
 "team": "MIA",
@@ -764,9 +629,9 @@
 "updated": "2026-10-17",
 "season": false
 },
-"TEX|H. Smothers": {
+"TEX|Hollywood Smothers": {
 "team": "TEX",
-"name": "H. Smothers",
+"name": "Hollywood Smothers",
 "pos": "RB",
 "d": "Q",
 "injury": "",
@@ -933,7 +798,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-10-07",
-"season": false
+"season": true
 },
 "UNLV|D. Irvin Jr.": {
 "team": "UNLV",
@@ -985,7 +850,7 @@
 "name": "J. Olsen",
 "pos": "TE",
 "d": "O",
-"injury": "Knee (ACL)",
+"injury": "Knee",
 "updated": "2026-08-11",
 "season": false
 },

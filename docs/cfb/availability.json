@@ -1,6 +1,101 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2026-12-19T14:33Z",
+ "fetched": "2026-12-19T15:40Z",
  "today": "2026-12-19",
- "teams": {}
+ "teams": {
+  "Iowa": {
+   "conf": "CFP",
+   "abbr": "IOWA",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "09:30:00",
+   "game_date": "2026-12-19",
+   "game_time": "11:00:00",
+   "opponent": "Tennessee",
+   "players": [
+    {
+     "name": "KJ Parker",
+     "pos": "WR",
+     "number": "1",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Tyler Brown",
+     "pos": "DB",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kamari Moulton",
+     "pos": "RB",
+     "number": "28",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  },
+  "Tennessee": {
+   "conf": "CFP",
+   "abbr": "TENN",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "09:30:00",
+   "game_date": "2026-12-19",
+   "game_time": "11:00:00",
+   "opponent": "Iowa",
+   "players": [
+    {
+     "name": "Ethan Davis",
+     "pos": "TE",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Mike Matthews",
+     "pos": "WR",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Faizon Brandon",
+     "pos": "QB",
+     "number": "11",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Daune Morris",
+     "pos": "RB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Tyree Weathersby",
+     "pos": "DL",
+     "number": "18",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nic Moore",
+     "pos": "OL",
+     "number": "58",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Wendell Moe Jr.",
+     "pos": "OL",
+     "number": "75",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  }
+ }
 }
