@@ -144,3 +144,31 @@ def test_college_no_stat_players_sorted_by_snaps():
     assert P.on_field(snaps, "Not Listed") == "sat"
     assert P.on_field(None, "Joe Smith") is None           # no private data: unknown, as before
     assert P.PUBLISH_PLAYER is False                       # licensed data: totals only
+
+
+def test_review_lists_every_bet_the_board_staked_b5():
+    """Review item B5 (Dec 18, 2026): a game's staked bets are the ones the board showed a stake for
+    (archive.shown_stake: model, book or bucket), checked from NFL week 8 and college week 9 on."""
+    import json
+    from pathlib import Path
+    from nflmodel import archive as AR
+    root = Path(__file__).resolve().parents[1]
+    checked = 0
+    for lg, arch, first in (("nfl", "docs/archive", 8), ("cfb", "docs/cfb/archive", 9)):
+        for f in sorted((root / "review/data" / lg).glob("2026_w??.json")):
+            wk = int(f.stem[-2:])
+            a = root / arch / f.name
+            if wk < first or not a.exists():
+                continue
+            R, A = json.loads(f.read_text()), json.loads(a.read_text())
+            for g in R["games"]:
+                ag = A["games"].get(g["id"])
+                if ag is None:
+                    continue
+                want = [b["pick"] for b in ag.get("bets", []) if AR.shown_stake(b) > 0]
+                assert [b["pick"] for b in g["bets"]] == want, (f.name, g["id"])
+                checked += 1
+            assert R["summary"]["bets"] == [sum(b["result"] == r for g in R["games"] for b in g["bets"]) for r in ("W", "L", "P")]
+    if checked == 0:
+        import pytest
+        pytest.skip("archives not in this checkout")
