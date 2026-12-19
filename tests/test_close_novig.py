@@ -15,13 +15,13 @@ CLOSE = {"spread_line": -3.5, "home_spread_odds": -105, "away_spread_odds": -115
 
 def test_raw_close_by_market():
     h, a = O.no_vig_power(-180, 155)
-    assert L.raw_close(CLOSE, "Moneyline", "home") == {"close_book": "pinnacle", "close_novig": round(float(h), 4)}
+    assert L.raw_close(CLOSE, "Moneyline", "home") == {"close_book": "pinnacle", "close_novig": round(float(h), 4), "close_at": None}
     assert L.raw_close(CLOSE, "Moneyline", "away")["close_novig"] == round(float(a), 4)
     sh, sa = O.no_vig(-105, -115)
     assert L.raw_close(CLOSE, "Spread", "away")["close_novig"] == round(float(sa), 4)
     assert L.raw_close(CLOSE, "Total", "under")["close_novig"] == 0.5
     assert L.raw_close({**CLOSE, "away_moneyline": float("nan")}, "Moneyline", "home")["close_novig"] is None
-    assert L.raw_close(CLOSE, "1H Spread", "home") == {"close_book": None, "close_novig": None}
+    assert L.raw_close(CLOSE, "1H Spread", "home") == {"close_book": None, "close_novig": None, "close_at": None}
     assert L.raw_close(None, "Spread", "home")["close_novig"] is None
 
 

@@ -312,6 +312,13 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
         scores = {str(int(g.game_id)): (g.home_score, g.away_score) for g in done.itertuples()}
         halves = {str(int(h.game_id)): (h.home_h1, h.away_h1) for h in half.itertuples()} if len(half) else {}
         halves.update({k: v for k, v in espn_halves.items() if k not in halves})
+        try:                                      # review item I5 (Dec 19, 2026): one-time close_at fill
+            filled = ledger.fill_close_at_once(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", close_by_id(close),
+                                               C.DATA / "close_at_fill.json")
+            if filled:
+                print(f"  I5 close_at fill (college): {filled}")
+        except Exception as exc:
+            print(f"::warning title=close_at fill (college)::not done, will retry next build: {exc}")
         n_graded = ledger.grade(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", scores, close_by_id(close),
                                 lambda df: bets.curves(df, dist, "line"), halves=halves)
         try:                                      # Pinnacle moved our way (ledger.fill_discovery): display only

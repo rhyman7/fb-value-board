@@ -357,6 +357,12 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
         close = market.closing_quotes(done, "nfl", {g: kick[g] for g in done.game_id})
         scores = {g.game_id: (g.home_score, g.away_score) for g in done.itertuples()}
         halves = {h.game_id: (h.home_h1, h.away_h1) for h in half.itertuples()} if len(half) else {}
+        try:                                      # review item I5 (Dec 19, 2026): one-time close_at fill
+            filled = ledger.fill_close_at_once(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", close, C.DATA / "close_at_fill.json")
+            if filled:
+                print(f"  I5 close_at fill (NFL): {filled}")
+        except Exception as exc:
+            print(f"::warning title=close_at fill (NFL)::not done, will retry next build: {exc}")
         n_graded = ledger.grade(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv", scores, close, lambda df: bets.curves(df, dist, "line"), halves=halves)
         try:                                      # Pinnacle moved our way (ledger.fill_discovery): display only
             need = ledger.discovery_needed(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv")
