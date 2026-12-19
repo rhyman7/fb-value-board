@@ -804,3 +804,77 @@ def test_bucket_bet_kalshi_ceiling_uses_the_bucket_chance_b3():
     b2["books"] = [{"book": "kalshi", "line": -3.5, "odds": 113, "odds_net": 105.4, "ev": 0.02, "ev_line": -0.027, "stake": 0.0, "post_at": old}]
     SH.bucket_stakes([g2], {"rows": [{"threshold": 2, "win_pct": 0.545, "roi": 0.04, "holdout": {"n": 615, "win_pct": 0.546, "roi": 0.041, "close_win_pct": 0.518}}]}, None, 0.25, 0.03)
     assert b2["bucket_stake"] == 0 and b2["books"][0]["post_at"] == old and "post_basis" not in b2["books"][0]
+
+
+# I1 (Dec 19, 2026; Ryan's call, NFL only): opener bets tracked at no stake until their market's CLV
+# at his books is above zero by 1 SE on 50+ graded bets (sheet.opener_hold).
+def _opener_games():
+    def bet(market, side, tier, bucket=0.0, stake=0.0):
+        return {"market": market, "side": side, "tier": tier, "stake": stake, "bucket_stake": bucket,
+                "books": [{"book": "draftkings", "mine": True, "stake": stake}]}
+    return [{"id": "2026_16_AAA_BBB", "bets": [bet("Spread", "home", "opener", bucket=0.017),
+                                               bet("Total", "under", "opener", stake=0.004),
+                                               bet("Spread", "away", "price", stake=0.01)]}]
+
+
+def test_opener_hold_unstakes_openers_while_clv_is_not_above_zero_by_one_se():
+    from nflmodel import sheet as S
+    g = _opener_games()
+    rule = S.opener_hold(g, {"Spread": {"n": 45, "clv": -0.0193, "se": 0.0216}, "Total": {"n": 6, "clv": -0.11, "se": 0.09}})
+    assert rule["Spread"]["state"] == "tracked" and rule["Total"]["state"] == "tracked" and rule["since"] == "2026-12-19"
+    sp, tot, price = g[0]["bets"]
+    for b in (sp, tot):
+        assert b["opener_hold"] and b["tracked"] and b["tier"] == "opener"
+        assert b["stake"] == 0 and b["bucket_stake"] == 0 and all(q["stake"] == 0 for q in b["books"])
+    assert price["stake"] == 0.01 and not price.get("opener_hold")          # other tiers untouched
+
+
+def test_opener_hold_releases_each_market_on_its_own():
+    from nflmodel import sheet as S
+    g = _opener_games()
+    rule = S.opener_hold(g, {"Spread": {"n": 60, "clv": 0.012, "se": 0.009}, "Total": {"n": 60, "clv": 0.005, "se": 0.009}})
+    assert rule["Spread"]["state"] == "staked" and rule["Total"]["state"] == "tracked"
+    sp, tot, _ = g[0]["bets"]
+    assert sp["bucket_stake"] == 0.017 and not sp.get("opener_hold")
+    assert tot["stake"] == 0 and tot["opener_hold"]
+    # too few bets, no SE, or no record at all: held (never released blind)
+    for stats in ({"Spread": {"n": 49, "clv": 0.05, "se": 0.01}}, {"Spread": {"n": 60, "clv": 0.05, "se": None}}, None):
+        g2 = _opener_games()
+        assert S.opener_hold(g2, stats)["Spread"]["state"] == "tracked" and g2[0]["bets"][0]["bucket_stake"] == 0
+
+
+def test_opener_release_stat_reads_his_books_one_market_clustered_by_game(tmp_path):
+    from nflmodel import sheet as S
+    led = tmp_path / "ledger.csv"
+    res = tmp_path / "ledger_results.csv"
+    led.write_text("row_id,game_id,tier,market,book\n"
+                   "a,g1,opener,Spread,fanduel\nb,g1,opener,Spread,kalshi\nc,g2,opener,Spread,draftkings\n"
+                   "d,g3,opener,Spread,betmgm\ne,g4,opener,Spread,consensus\nf,g5,opener,Total,fanduel\ng,g6,price,Spread,fanduel\n")
+    res.write_text("row_id,clv\na,0.02\nb,0.04\nc,-0.03\nd,0.5\ne,0.5\nf,0.5\ng,0.5\n")
+    st = S.opener_release_stat(led, res, "Spread")
+    assert st["n"] == 3 and abs(st["clv"] - 0.01) < 1e-9
+    assert abs(st["se"] - round((2 * 0.0032) ** 0.5 / 3, 4)) < 1e-9
+    assert S.opener_release_stat(led, res, "Total") == {"n": 1, "clv": 0.5, "se": None}
+    assert S.opener_release_stat(tmp_path / "none.csv", res, "Spread") == {"n": 0, "clv": None, "se": None}
+
+
+def test_held_opener_is_still_logged_as_opener_at_no_stake(tmp_path):
+    import pandas as pd
+    from nflmodel import ledger as L, sheet as S
+    b = {"market": "Spread", "side": "home", "pick": "BBB -3", "odds": -110, "ev": 0.02, "stake": 0.0, "tier": "opener",
+         "best": "fanduel", "bucket_stake": 0.017, "bucket_book": "fanduel",
+         "books": [{"book": "fanduel", "mine": True, "line": -3.0, "odds": -110.0, "odds_net": -110.0, "ev": 0.02, "ev_line": 0.0, "stake": 0.0, "p_push": 0.0}]}
+    g = {"id": "2026_16_AAA_BBB", "week": 16, "away": "AAA", "home": "BBB", "anchor": "pinnacle", "roof": "outdoors",
+         "market": {"spread": 3.0, "total": 44.0}, "model": {"margin": 5.5, "total": 44.0}, "bets": [b], "derivs": []}
+    S.opener_hold([g], None)
+    path = tmp_path / "ledger.csv"
+    assert L.record([g], 2026, {"2026_16_AAA_BBB": pd.Timestamp("2099-01-01", tz="UTC")}, path) == 1
+    r = pd.read_csv(path).iloc[0]
+    assert (r["tier"], float(r["stake"])) == ("opener", 0.0)
+
+
+def test_opener_rule_is_nfl_only():
+    from nflmodel import config as NC
+    from cfbmodel import config as CC
+    assert NC.OPENER_STAKE_RULE == "clv_release"
+    assert getattr(CC, "OPENER_STAKE_RULE", None) is None

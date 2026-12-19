@@ -457,6 +457,82 @@ def price_hold(games: list[dict], stat: dict | None, n_min: int = CLV_GUARD_N, z
     return out
 
 
+def opener_release_stat(ledger_path, results_path, market: str) -> dict:
+    """I1 (Dec 19, 2026): the NFL opener tier's closing line value at Ryan's books for one market
+    ("Spread" or "Total"): graded `opener` ledger rows at ledger.MY_BOOKS (consensus rows have no
+    book and are not counted), standard error clustered by game, as price_release_stat."""
+    import pandas as pd
+    from . import ledger as LG
+    from pathlib import Path
+    lp, rp = Path(ledger_path), Path(results_path)
+    if not lp.exists() or not rp.exists():
+        return {"n": 0, "clv": None, "se": None}
+    led, res = pd.read_csv(lp, dtype=str), pd.read_csv(rp, dtype=str)
+    x = led.merge(res[["row_id", "clv"]], on="row_id", how="inner")
+    x = x[(x["tier"].fillna("") == "opener") & (x["market"] == market)
+          & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
+    x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
+    n = len(x)
+    if n == 0:
+        return {"n": 0, "clv": None, "se": None}
+    m = float(x["clv"].mean())
+    if n < 2:
+        return {"n": n, "clv": round(m, 4), "se": None}
+    e = (x["clv"] - m).groupby(x["game_id"]).sum()
+    g = len(e)
+    se = float((g / (g - 1) * (e ** 2).sum()) ** 0.5 / n) if g > 1 else None
+    return {"n": n, "clv": round(m, 4), "se": round(se, 4) if se is not None else None}
+
+
+OPENER_MARKETS = ("Spread", "Total")
+
+
+def opener_hold(games: list[dict], stats: dict | None, n_min: int = CLV_GUARD_N, z: float = PRICE_RELEASE_Z) -> dict:
+    """I1 (Dec 19, 2026; Ryan's call, NFL board only): opener bets carry no stake until their market's
+    closing line value at his books is above zero by `z` SEs over at least `n_min` graded bets
+    (opener_release_stat), judged per market. Until then every `opener` bet in a held market keeps its
+    tier, is set to no stake (model, book and bucket stakes) and is marked `tracked` and `opener_hold`;
+    the ledger still writes it as `opener` at no stake (ledger.FLAG_TIERS), so the record that can
+    release it keeps growing. A missing stat holds (never released blind). Returns meta.opener_rule:
+    {market: {state, n, clv, se}, z, n_min, since}. sheet.clv_guard still applies on top."""
+    out = {"z": z, "n_min": n_min, "since": "2026-12-19"}
+    held = set()
+    for mk in OPENER_MARKETS:
+        st = (stats or {}).get(mk) or {}
+        n, clv, se = int(st.get("n") or 0), st.get("clv"), st.get("se")
+        released = n >= n_min and clv is not None and se is not None and clv - z * se > 0
+        out[mk] = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se}
+        if not released:
+            held.add(mk)
+    for g in games:
+        for b in g.get("bets") or []:
+            if b.get("tier") != "opener" or b.get("market") not in held:
+                continue
+            b["opener_hold"] = b["tracked"] = True
+            b["stake"] = 0.0
+            if b.get("bucket_stake"):
+                b["bucket_stake"] = 0.0
+            for q in b.get("books") or []:
+                if q.get("stake"):
+                    q["stake"] = 0.0
+    return out
+
+
+def apply_opener_rule(games: list[dict], data_dir) -> dict:
+    """NFL pipeline: hold opener bets under config.OPENER_STAKE_RULE, reading the NFL ledger. An
+    unreadable record holds them."""
+    from pathlib import Path
+    d = Path(data_dir)
+    stats = {}
+    for mk in OPENER_MARKETS:
+        try:
+            stats[mk] = opener_release_stat(d / "ledger.csv", d / "ledger_results.csv", mk)
+        except Exception as exc:
+            print(f"::warning title=Opener stake rule (NFL)::record unreadable, {mk.lower()} openers held at no stake ({exc})")
+            stats[mk] = None
+    return opener_hold(games, stats)
+
+
 # Derivatives (team totals and first-half lines, derivs.py) are tracked at no stake on both boards
 # until their own price-tier closing line value at Ryan's books is above zero by PRICE_RELEASE_Z SEs
 # over CLV_GUARD_N graded bets (Ryan, Dec 17, 2026; plan claude/plan-derivatives-logging-restore-2026-12-17.md).

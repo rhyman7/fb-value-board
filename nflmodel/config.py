@@ -33,6 +33,11 @@ FIRST_TEST_SEASON = 2014    # first season scored in the walk-forward backtest
 # and opener tiers; totals are unchanged (the model was no worse there).
 FINAL_WEEK_MARKET = True
 HOLDOUT_FROM = 2019         # settings were chosen on seasons before this one
+# I1 (Ryan, Dec 19, 2026; claude/fix-decisions.md): NFL opener bets (spreads and totals) carry no stake
+# until that market's closing line value at his books is above zero by 1 SE on 50+ graded bets
+# (sheet.opener_hold). At the decision: spreads -1.9% +- 2.2% over 45, totals -11.4% +- 8.8% over 6.
+# None turns the rule off (openers staked from the bucket as before). NFL board only.
+OPENER_STAKE_RULE = "clv_release"
 
 # NFL win chance, version C of the Dec 3, 2026 log-odds test. Applied Dec 3, 2026 on Ryan's call (a
 # trade-off), switched OFF Dec 4, 2026 (decision 0.2, fix D4): waiting [whats_live: nfl-win-chance-c],

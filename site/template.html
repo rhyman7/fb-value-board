@@ -2110,6 +2110,21 @@ function derivRuleStat() {
   const r = M.deriv_rule;
   return r && r.n ? " (now " + spct(r.clv) + (r.se != null ? " ± " + pct(r.se, 1) : "") + " over " + r.n + " bets)" : " (no graded bets yet)";
 }
+/* I1 (Dec 19, 2026; NFL): opener bets are tracked at no stake until their market's closing line value at
+   your books is above zero by 1 SE (sheet.opener_hold, meta.opener_rule) */
+function openerRuleStat(mk) {
+  const r = (M.opener_rule || {})[mk];
+  return r && r.n ? " (CLV " + spct(r.clv) + (r.se != null ? " ± " + pct(r.se, 1) : "") + ", " + r.n + (mk === "Total" ? " totals" : " spreads") + ")" : " (no graded bets yet)";
+}
+function openerRuleText() {
+  const R = M.opener_rule;
+  if (!R) return "";
+  const held = ["Spread", "Total"].filter(mk => R[mk] && R[mk].state === "tracked");
+  if (!held.length) return "";
+  const part = mk => (mk === "Total" ? "totals " : "spreads ") + (R[mk].n ? spct(R[mk].clv) + (R[mk].se != null ? " ± " + pct(R[mk].se, 1) : "") + " over " + R[mk].n : "no graded bets");
+  return " Opener " + (held.length === 2 ? "bets" : held[0] === "Total" ? "totals" : "spreads") + " are tracked at no stake until their closing line value at your books is above zero by one standard error ("
+    + held.map(part).join("; ") + "; since Dec 19, 2026). They stay on the sheet and in the record.";
+}
 function priceRuleText() {
   const r = M.price_rule;
   if (!r || r.state !== "tracked") return "";
@@ -2121,7 +2136,7 @@ function mutedText() {
   const parts = Object.keys(mt).map(t => (names[t] || t) + " (" + mt[t] + ")");
   return (LG === "nfl" ? " Wind unders are staked at half until they have a season graded on forecasts." : "")
     + (parts.length ? " No stake on " + parts.join("; ") + ": they lose to the closing line, so they stay on the sheet, marked, until that recovers." : "")
-    + priceRuleText();
+    + priceRuleText() + openerRuleText();
 }
 function renderBets() {
   const rows = games().flatMap(g => g.bets.map(b => ({ g, b }))).sort((a, b) => evOf(b.b) - evOf(a.b));
@@ -2225,6 +2240,7 @@ function timing(g, b) {
   if (h != null && h < 0) return { t: "Kicked off", d: "", cls: "" };
   if (b.other_only) return { t: "No bet", d: "The price beats Pinnacle only at BetMGM, which isn't your book (recorded at no stake).", cls: "wait" };   // H-D1
   if (b.deriv_hold) return { t: "Track only", d: "Team totals and first-half lines carry no stake until their own closing line value at your books is above zero by one standard error" + derivRuleStat() + ". Recorded at no stake.", cls: "wait" };   // Dec 17, 2026
+  if (b.opener_hold) return { t: "Track only", d: "Opener bets haven't beaten the close at your books" + openerRuleStat(b.market) + ", so they carry no stake. Recorded at no stake.", cls: "wait" };   // I1
   if (b.price_hold) return { t: "Track only", d: "Prices that beat Pinnacle haven't beaten the close yet" + priceRuleStat() + ", so they carry no stake. Recorded at no stake.", cls: "wait" };   // H-D3
   if (isStale(b)) return { t: "Check the price", d: "These prices are " + Math.round(priceAgeH()) + " hours old: a price edge is usually gone within hours. Take it only if the book still shows this price or better.", cls: "wait" };
   if (h != null && h < 6) return { t: "Now or never", d: "Kickoff " + hoursText(h) + ".", cls: "" };
@@ -2233,7 +2249,7 @@ function timing(g, b) {
   if (tierOf(b) === "wind") return { t: "Bet now", d: "Totals drop as a wind forecast firms up; the under gets worse, not better, closer to kickoff.", cls: "" };
   if (mv != null && mv >= 1) return { t: "Bet now", d: "The line is coming the model's way; what is left shrinks with every move.", cls: "" };
   if (mv != null && mv <= -1) return takenStake(b) > 0
-    ? { t: "Line moved against", d: "A point or more against the model since the open. The stake is unchanged; whether a move like this should cut it is open (review item I1).", cls: "wait" }
+    ? { t: "Line moved against", d: "A point or more against the model since the open. The stake is unchanged: no tested rule says a cut helps (Dec 19, 2026).", cls: "wait" }
     : { t: "Wait, or size down", d: "The line has gone against the model since the open: the market disagrees.", cls: "wait" };
   if (b.market === "Moneyline") return { t: "Bet now", d: "", cls: "" };
   /* Review item B2 (Dec 18, 2026, Ryan's OK): no timing call from the side alone. The board used to say favorites and
@@ -2372,7 +2388,7 @@ function renderSheet() {
           { v: H("span", { class: "verdict " + tm.cls + (tm.t === "Bet now" ? " go" : ""), text: tm.t + "." }), cls: "v" },
           { v: [tm.d, moveText(g, b)].filter(Boolean).join(" "), cls: "when" },
           { v: bucketText(b), cls: "why" },
-          { v: sheetStake(b, q) > 0 ? stakeText({ stake: sheetStake(b, q) }) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "") : b.price_hold ? "— tracked" : "—", cls: "end" },   // the last column on screen: the cell after it is the phone's button
+          { v: sheetStake(b, q) > 0 ? stakeText({ stake: sheetStake(b, q) }) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "") : b.price_hold || b.opener_hold ? "— tracked" : "—", cls: "end" },   // the last column on screen: the cell after it is the phone's button
           { v: moreBtn(), cls: "more-cell" },
         ] };
       }));
@@ -2474,7 +2490,7 @@ function renderBestBets() {
         const why = H("span", {}, H("b", { text: TIER[tierOf(b)].h + ". " }), whyNode(g, b));
         return { cls: isStale(b) ? "stale" : "", cells: [{ v: String(++n), cls: "n nw" }, { v: H("span", {}, H("b", { text: pickOf(b) }), H("br"), document.createTextNode(g.away + " @ " + g.home), H("br"), document.createTextNode(kickoff(g).replace(" ET", ""))), cls: "nw" },
           { v: postText(q) ? H("span", {}, document.createTextNode(where), H("br"), postNode(q)) : where, cls: "nw" }, { v: (se => se && se.basis === "bucket" ? H("span", { title: "The bucket's record at this price, the edge the stake is sized from (review item B3)" }, evCell(se.ev), H("br"), H("span", { class: "ko rec", text: "bucket record · Pinnacle " + spct(se.pin) })) : tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"))(stakeEdge(b, q)), cls: "nw" },
-          { v: st > 0 ? stakeText({ stake: st }) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "") : b.price_hold ? "— tracked" : "—", cls: "nw" },
+          { v: st > 0 ? stakeText({ stake: st }) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "") : b.price_hold || b.opener_hold ? "— tracked" : "—", cls: "nw" },
           { v: why, cls: "wrap" }, { v: H("span", {}, H("span", { class: "verdict " + tm.cls, text: tm.t + "." }), document.createTextNode(" " + [tm.d, moveText(g, b)].filter(Boolean).join(" "))), cls: "wrap" }] };
       }));
     kids.push(t);
@@ -3097,6 +3113,7 @@ function clvStakeRule(t, st) {
   const N = CLV_N, Z = CLV_Z, muted = M.muted_tiers || {};
   return muted[t] ? { v: "No stake: losing to the close", cls: "dim" }
     : t === "price" && M.price_rule && M.price_rule.state === "tracked" ? { v: "Tracked until CLV > 0 by 1 SE", cls: "dim" }   // H-D3
+    : t === "opener" && M.opener_rule && ["Spread", "Total"].every(mk => (M.opener_rule[mk] || {}).state === "tracked") ? { v: "Tracked until CLV > 0 by 1 SE", cls: "dim" }   // I1
     : t === "price_cons" ? "Ended Dec 3: no longer flagged"
     : t === "price_other" ? "Recorded, never staked (not your book)"
     : t === "model" ? "Recorded, never staked"     // since Nov 26, 2026 (sheet.model_no_stake): the row is kept to see whether the kind beats the close

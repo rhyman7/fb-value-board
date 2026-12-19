@@ -506,6 +506,27 @@ boards in detail; this file is the rules.
   7.3%; raising `PRICE_MIN` to 2% or 3% did not close better (`claude/fix-decisions.md`, H-D3).
   (Until fix H8b, Dec 14, 2026, this ran after the game cap, so a held price bet could still shrink
   another staked bet in its game; 0 cases on Dec 13. The game cap now runs after it: `sheet.cap_games`.)
+- **NFL opener bets: tracked at no stake until they beat the close (I1, Dec 19, 2026; Ryan's call;
+  staking rule).** `nflmodel/config.OPENER_STAKE_RULE = "clv_release"` (college has no such
+  setting; its openers are unchanged). At each NFL build, after `sheet.clv_guard`,
+  `sheet.apply_opener_rule` reads `sheet.opener_release_stat` for each market (Spread, Total): graded
+  `opener` ledger rows at `ledger.MY_BOOKS` (consensus rows are not counted), CLV with the standard
+  error clustered by game. `sheet.opener_hold` sets every `opener` bet in a held market to no stake
+  (model, book and bucket stakes 0), marked `tracked` and `opener_hold`, until that market's CLV is
+  above zero by 1 SE (`PRICE_RELEASE_Z`) on `CLV_GUARD_N` (50) or more bets; then its stakes come
+  back by themselves, and go away again if it falls back. Spreads and totals are judged apart. A
+  record that can't be read holds. A released total still has no bucket rate (no holdout block),
+  so it carries no stake until Ryan approves a sizing plan. `meta.opener_rule` carries each
+  market's state, n, CLV and SE. The ledger writes held bets as `opener` at stake 0 (`FLAG_TIERS`);
+  they leave the Best bets card and the bet sheet (both list staked bets only, M45) and the kickoff
+  alert; they stay on Line movement. The page adds one sentence to the sheet note
+  (`openerRuleText`), "Tracked until CLV > 0 by 1 SE" on the closing line value table's opener row
+  (when both markets are held), and "Track only"/"— tracked" wherever a held opener is drawn.
+  Evidence when decided: NFL opener ledger CLV −2.9% ± 1.9% on 61 (his books: spreads −1.9% ± 2.2%
+  on 45, totals −11.4% ± 8.8% on 6); spreads 2+ at Pinnacle's opening price on unseen 2020-22
+  −0.6% ± 0.7% (`claude/i1-nfl-opener-stakes-results-2026-12-19.md`, `claude/fix-decisions.md` I1).
+  The same decision kept `clv_guard` at 2 SE and set no stake cut on a line that moved against a
+  staked opener (the card's "Line moved against" note says so).
 - **Frozen test fits: `experiments/frozen/`.** A pre-set test that is scored on weeks still to
   be played freezes its fit here before those weeks are scored (first: the NFL floor-rung
   re-reading, `rung_recalibration_map.json`, Nov 18, 2026, fitted on data through 2026 week 10
@@ -1108,12 +1129,12 @@ boards in detail; this file is the rules.
   (`config.MAX_WEEK_STAKE`, `sheet.cap_week` after the bucket stakes and before the ledger;
   `meta.week_cap` per week, `week_scale` per game; the sheet note says when it bit). **Stake order
   (fix H8b, Dec 14, 2026; review F-22's latent item):** the slate build sizes stakes; then
-  `bucket_stakes`, `clv_guard`, `price_hold` (college), `no_book_no_stake`, `model_no_stake`; then
+  `bucket_stakes`, `clv_guard`, `opener_hold` (NFL, I1), `price_hold` (college), `no_book_no_stake`, `model_no_stake`; then
   the game cap (`sheet.cap_games`, on `taken_stake`, so bucket stakes count); then `cap_week`; then
   the ledger. Before, `slate.cap_game` ran inside the slate build, before the bucket stakes existed
   and before stakes later set to 0 were removed. 0 games affected live or in the 2026 archive (143
   NFL, 817 college). `tests/test_sheet.py`. Held, not changed: a model or book stake above 0 still
-  blocks a bucket stake (`claude/fix-decisions.md`, H8 follow-up). With `config.EDGE_HAIRCUT` on, the stake is sized from the model
+  blocks a bucket stake (`claude/fix-decisions.md`, H8 follow-up; revisited at M25 on Jan 11, which since I1 concerns college only: NFL openers are held at no stake). With `config.EDGE_HAIRCUT` on, the stake is sized from the model
   probability shrunk toward the market's by the share of claimed edge that has shown up in
   the last eight seasons' graded bets (`backtest.edge_haircut`, `meta.haircut`); the EV and
   probabilities shown are never shrunk. On the NFL board that share is 0 as of Oct 29, 2026,

@@ -329,6 +329,8 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
     except Exception as exc:
         print(f"  CLV guard skipped ({exc})")
         out["meta"]["muted_tiers"] = {}
+    if getattr(C, "OPENER_STAKE_RULE", None) == "clv_release":   # I1 (Dec 19, 2026): opener bets tracked at no stake until their CLV > 0 by 1 SE
+        out["meta"]["opener_rule"] = sheet.apply_opener_rule(out["slate"]["games"], C.DATA)
     out["meta"]["deriv_rule"] = sheet.apply_deriv_rule(out["slate"]["games"], C.DATA)   # derivatives tracked at no stake until their CLV > 0 by 1 SE (Dec 17, 2026)
     out["meta"]["max_week_stake"] = C.MAX_WEEK_STAKE
     sheet.no_book_no_stake(out["slate"]["games"])         # a side no sportsbook quotes cannot be bet: no stake

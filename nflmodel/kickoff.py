@@ -203,7 +203,9 @@ def message(windows_: list[tuple[str, dt.datetime]], paths: dict | None = None,
         when = first.astimezone(ET).strftime("%a %-I:%M %p ET")
         heads.append(f"{NAMES[lg]} {when}")
         # a price bet held at no stake (H-D3, college: sheet.price_hold) is not a bet to place: left out
-        d = d[[not (bets.get((str(r["game_id"]), r["market"], r["side"])) or {}).get("price_hold") for _, r in d.iterrows()]]
+        # an NFL opener bet held at no stake (I1, Dec 19, 2026: sheet.opener_hold) likewise
+        d = d[[not ((bets.get((str(r["game_id"]), r["market"], r["side"])) or {}).get("price_hold")
+                    or (bets.get((str(r["game_id"]), r["market"], r["side"])) or {}).get("opener_hold")) for _, r in d.iterrows()]]
         if d.empty:
             heads.pop()
             continue
