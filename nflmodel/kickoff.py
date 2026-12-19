@@ -116,13 +116,55 @@ def _pick(market: str, pick: str, line) -> str:
     return pick
 
 
+def _bucket(b: dict) -> bool:
+    """An opener or wind bet whose stake is sized from its bucket's record (sheet.bucket_stakes)."""
+    return b.get("tier") in ("opener", "wind") and b.get("bucket_lift") is not None and float(b.get("bucket_stake") or 0) > 0
+
+
+def _ev(b: dict, q: dict) -> float | None:
+    """The EV the stake's own rule reads at this quote: the bucket's (sheet.bucket_ev) for a
+    bucket-staked bet, else the quote's model EV."""
+    return SH.bucket_ev(q, b.get("bucket_lift")) if _bucket(b) else q.get("ev")
+
+
 def qualifies(b: dict, q: dict) -> bool:
-    """Whether this book's price still makes the bet what the card calls it: a price bet needs the
-    book to beat the sharp no-vig number by sheet.PRICE_MIN (the tier's own rule); every other
-    tier needs the book's price to be +EV on the model."""
+    """Whether this book's price still makes the bet what the card calls it, by the rule its stake
+    uses: a price bet needs the book to beat the sharp no-vig number by sheet.PRICE_MIN (the
+    tier's own rule); an opener or wind bet staked from its bucket's record needs the bucket's
+    chance to be +EV at the price (the card's rule since review item B3; I3, Dec 19, 2026, Ryan:
+    before, every non-price bet was tested on the model's EV, so bucket bets read NOT A BET);
+    every other tier needs the book's price to be +EV on the model."""
     if b.get("tier") == "price":
         return (q.get("ev_line") or -1.0) >= SH.PRICE_MIN
-    return (q.get("ev") or -1.0) > 0
+    ev = _ev(b, q)
+    return (ev if ev is not None else -1.0) > 0
+
+
+def bet_to_line(b: dict | None, market_at: str | None = None) -> str | None:
+    """The card bet's "bet to" line for the alert (sheet.bet_to, review item I3): the last line and,
+    at DraftKings and FanDuel, the worst price that still qualifies, and when the prices were
+    checked (the board's market snapshot, ET). None when the board gave the bet none."""
+    bt = (b or {}).get("bet_to")
+    if not bt:
+        return None
+    mk, side = b.get("market"), str(b.get("pick") or "").split(" ")[0]
+    fmt = (lambda l: _num(l)) if mk == "Total" else (lambda l: ("+" if l > 0 else "") + _num(l) if l else "PK")
+    parts = []
+    if bt.get("line") is not None and mk in ("Spread", "Total"):
+        parts.append(f"{side} {fmt(bt['line'])}")
+    for k in sorted(bt.get("books") or {}):
+        x = bt["books"][k]
+        at = f" at {fmt(x['line'])}" if x.get("line") is not None and mk in ("Spread", "Total") else ""
+        parts.append(f"{BOOKS.get(k, k)} to {int(x['odds']):+d}{at}")
+    if not parts:
+        return None
+    if market_at:
+        try:
+            t = pd.Timestamp(str(market_at).replace(" ", "T"), tz="UTC").tz_convert(ET)
+            parts.append(f"prices {t.strftime('%-I:%M %p')} ET")
+        except Exception:
+            pass
+    return "  bet to: " + " · ".join(parts)
 
 
 def _price(q: dict) -> str:
@@ -148,7 +190,7 @@ def _bet_line(r, b: dict | None) -> tuple[str, bool]:
         return f"{game}{pick} · no {MINE} price (card: {BOOKS.get(str(r['book']), r['book'])})", False
     good = [q for q in quotes if qualifies(b, q)]
     if good:
-        q = max(good, key=lambda q: q.get("ev") or 0.0)
+        q = max(good, key=lambda q: _ev(b, q) or 0.0)
         stake = q.get("stake") or 0.0
         if stake <= 0 and b.get("bucket_book") == q["book"]:
             stake = b.get("bucket_stake") or 0.0
@@ -156,15 +198,24 @@ def _bet_line(r, b: dict | None) -> tuple[str, bool]:
             stake = float(r["stake"])
         parts = [f"{game}{_pick(r['market'], pick, q.get('line'))} {_price(q)}", BOOKS[q["book"]],
                  f"stake {stake * 100:.1f}%" if stake > 0 else "no stake"]
-        if q.get("ev") is not None:
-            parts.append(f"EV {q['ev'] * 100:+.1f}%")
+        ev = _ev(b, q)
+        if ev is not None:
+            parts.append(f"{'bucket ' if _bucket(b) else ''}EV {ev * 100:+.1f}%")
         return " · ".join(parts), True
-    best = max(quotes, key=lambda q: q.get("ev") if q.get("ev") is not None else -9)
-    ev = f", EV {best['ev'] * 100:+.1f}%" if best.get("ev") is not None else ""
+    best = max(quotes, key=lambda q: _ev(b, q) if _ev(b, q) is not None else -9)
+    bev = _ev(b, best)
+    ev = f", {'bucket ' if _bucket(b) else ''}EV {bev * 100:+.1f}%" if bev is not None else ""
     why = "doesn't beat Pinnacle by enough" if b.get("tier") == "price" else "not +EV"
     return (f"{game}{pick} · NOT A BET at {MINE} ({why}; best there: {BOOKS[best['book']]} "
             f"{_pick(r['market'], pick, best.get('line'))} {_price(best)}{ev}; "
             f"card has it at {BOOKS.get(str(r['book']), r['book'])})"), False
+
+
+def _board_market_at(path: Path | None) -> str | None:
+    """When the board's book prices were checked (meta.inputs.market, UTC), for the alert's bet-to line."""
+    if path is None or not Path(path).exists():
+        return None
+    return ((json.loads(Path(path).read_text()).get("meta") or {}).get("inputs") or {}).get("market")
 
 
 def _board_bets(path: Path | None) -> dict:
@@ -209,7 +260,13 @@ def message(windows_: list[tuple[str, dt.datetime]], paths: dict | None = None,
         if d.empty:
             heads.pop()
             continue
-        rows = [_bet_line(r, bets.get((str(r["game_id"]), r["market"], r["side"]))) for _, r in d.iterrows()]
+        mat = _board_market_at((boards or PATHS).get(lg))
+        rows = []
+        for _, r in d.iterrows():
+            b = bets.get((str(r["game_id"]), r["market"], r["side"]))
+            text, ok = _bet_line(r, b)
+            bt = bet_to_line(b, mat) if ok else None      # I3: how far line and price can move (bets only)
+            rows.append((text + ("\n" + bt if bt else ""), ok))
         rows.sort(key=lambda x: not x[1])                 # the bets first, then the ones that aren't
         n += sum(ok for _, ok in rows)
         off += sum(not ok for _, ok in rows)

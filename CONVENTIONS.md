@@ -665,7 +665,7 @@ boards in detail; this file is the rules.
   after each window's 20-minute refresh it sends that window's Best bets card from
   `bestbets.csv` to ntfy and the week's `best-bets` issue (one per Tuesday-to-Monday week, the old
   one closed by the new week's first alert), nothing when the card is empty, at
-  DraftKings, FanDuel and Kalshi only (`kickoff.MY_BOOKS`, which is `ledger.MY_BOOKS`; Kalshi added Nov 26, 2026 and shown at its price after the fee; a bet none of them qualifies is listed as NOT A BET); it only
+  DraftKings, FanDuel and Kalshi only (`kickoff.MY_BOOKS`, which is `ledger.MY_BOOKS`; Kalshi added Nov 26, 2026 and shown at its price after the fee; a bet none of them qualifies is listed as NOT A BET; "qualifies" is the rule the stake uses, `kickoff.qualifies`: a price bet beats the sharp no-vig number by `PRICE_MIN`, an opener or wind bet staked from its bucket is +EV on the bucket's chance (`sheet.bucket_ev`), anything else is +EV on the model, review item I3, Dec 19, 2026, Ryan; before, every non-price bet was tested on the model's EV, so bucket bets read NOT A BET; each bet also carries its "bet to" line, below); it only
   dispatches existing workflows, reads and sends, and never changes the model) and commits only the
   rows that changed to `data/market/<league>_<YYYY-MM>.csv`. Append-only: never edit or delete
   a row. It shares the `board-commits` group. The board builds read these files and fall back
@@ -744,6 +744,22 @@ boards in detail; this file is the rules.
   2026), about half filled for certain and those stood at about -1% to -3% by kickoff (Project doc
   `claude/kalshi-maker-fill-results-2026-12-01.md`). Wording only: the numbers are unchanged. The ledger still records a
   Kalshi bet at the taker price it was flagged at.
+  **"Still a bet to" and price age (both boards, review item I3, Dec 19, 2026; Ryan approved the
+  plan and mockup, Project doc `claude/plan-i3-bet-to-price-age-2026-12-19.md`).** After the caps,
+  `sheet.bet_to` gives every staked bet (`taken_stake > 0`) a `bet_to`: `line`, the side's last
+  half-point line at which it still meets its tier's line rule, moving against the bettor from the
+  current anchor line with the model's number held at build time (wind: not yet priced, `WIND_MOVED`;
+  opener: not yet taken, `MOVED` and the opener gap; None for price bets, derivatives, or no limit within
+  `BET_TO_STEPS` half points); `books`, at DraftKings and FanDuel (`BET_TO_BOOKS`), the worst American
+  price at that book's own line that still qualifies by the stake's own rule (price bets: beats the
+  sharp no-vig number by `PRICE_MIN`; bucket-staked opener and wind bets: the sharp line's chance plus
+  `bucket_lift` keeps the Kelly stake above 0; other staked bets: the model's `prob` is +EV), rounded so
+  that price still qualifies; `basis`. Kalshi keeps `post_at` and gets no `bet_to` price. Display only:
+  no stake, tier, ledger or record reads it. The page (`betToNode` in `site/template.html`) shows it under
+  the book on the Best bets card, the Bet sheet's Where cell and a game's verdict, with "Prices checked
+  H:MM ET · N h M min ago" from `meta.inputs.market` (amber past `STALE_H`; the "ago" is hidden in print
+  and the PDF); the Top bet tile and the phone summary add the line ("bet to Under 39.5"). The kickoff
+  alert adds a "bet to" line under each bet (`kickoff.bet_to_line`, with the prices' time).
   **Derivatives (both boards, Oct 30, 2026):** the same Action fetches the derivative markets
   (`team_totals`, `spreads_h1`, `totals_h1`, `h2h_h1`; `nflmodel/derivs.py`) into the same
   files on the first run at or after 14:00 UTC on those days, scheduled or started by the
