@@ -337,6 +337,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
     sheet.model_no_stake(out["slate"]["games"])        # no stake outside the price, opener and wind tiers; the model tier is still recorded
     sheet.cap_games(out["slate"]["games"], C.MAX_GAME_STAKE)   # the game cap on the final stakes, bucket stakes included (H8b)
     out["meta"]["week_cap"] = sheet.cap_week(out["slate"]["games"], C.MAX_WEEK_STAKE)   # after the bucket stakes, before the ledger
+    sheet.bet_to(out["slate"]["games"], "nfl")   # I3 (Dec 19, 2026): how far line and price can move; display only, after the caps
     # the ledger: every flagged bet at the price it was first flagged, graded against the close
     try:
         cur = games[games.season == season]

@@ -745,3 +745,113 @@ def cap_week(games: list[dict], cap: float) -> dict:
             g["week_scale"] = round(scale, 4)
         out[str(wk)] = {"stake": round(total, 4), "scale": round(scale, 4)}
     return out
+
+
+# ---------------- "still a bet to" (review item I3, Dec 19, 2026) ----------------
+
+BET_TO_BOOKS = ("draftkings", "fanduel")   # Kalshi keeps its own ceiling (post_at); other books never qualify (H-D1)
+BET_TO_STEPS = 40                          # half points searched before a line limit is called "none"
+
+
+def _worst_american(dec_min: float) -> int | None:
+    """The worst American price whose decimal odds are at least `dec_min` (rounded so that
+    price still qualifies)."""
+    import math
+    if not dec_min or dec_min <= 1.0 or not math.isfinite(dec_min):
+        return None
+    if dec_min >= 2.0:
+        return int(math.ceil(round((dec_min - 1.0) * 100.0, 9)))
+    return -int(math.floor(round(100.0 / (dec_min - 1.0), 9)))
+
+
+def _side_line(market: str, side: str, line: float) -> float:
+    """The board's anchor number (home margin for spreads, the total) as the side's own line."""
+    return -_sgn(side) * line if market == "Spread" else line
+
+
+def _line_limit(g: dict, b: dict, league: str):
+    """The last half-point anchor line at which the bet still meets its tier's line rule, moving
+    against the bettor from the current line, with the model's number held at build time
+    (Ryan, Dec 19, 2026, I3 decision 2); None when the tier has no line rule (price bets,
+    derivatives) or no limit within BET_TO_STEPS half points. Wind: not yet priced (the total
+    has not moved WIND_MOVED from the opener). Opener: not yet taken (moved more than MOVED
+    toward the model with the gap under the threshold), the gap off the opener being fixed."""
+    mk, side, tier = b.get("market"), b.get("side"), b.get("tier")
+    if mk not in ("Spread", "Total") or tier not in ("wind", "opener") or b.get("deriv"):
+        return None
+    is_total = mk == "Total"
+    now = (g.get("market") or {}).get("total" if is_total else "spread")
+    opened, _ = _open_line(g, mk)
+    model = (g.get("model") or {}).get("total" if is_total else "margin")
+    if now is None or opened is None or model is None:
+        return None
+    s = _sgn(side)
+    need = TOTAL_GAP if is_total else OPENER_GAP.get(league, 2.0)
+
+    def ok(L: float) -> bool:
+        move = s * (L - opened)
+        if tier == "wind":
+            return move < WIND_MOVED
+        return not (move > MOVED and s * (model - L) < need)
+
+    L = round(float(now) * 2) / 2
+    if not ok(L):
+        return None
+    last = L
+    for _ in range(BET_TO_STEPS):
+        L = last + s * 0.5
+        if not ok(L):
+            return _side_line(mk, side, last)
+        last = L
+    return None
+
+
+def bet_to(games: list[dict], league: str) -> int:
+    """For every staked bet (taken_stake > 0), `bet_to`: how far the line and the price can move
+    before the bet stops meeting its own existing rule (review item I3, Dec 19, 2026). Display
+    only: no stake, tier, ledger or record reads it. Run last, after the caps.
+      line  the side's last qualifying line (_line_limit), or None (no line rule, or none near)
+      books {draftkings|fanduel: {line, odds}}: the worst price at that book's own line that
+            still qualifies. Price bets: beats Pinnacle's no-vig number by PRICE_MIN (`ev_line`).
+            Opener and wind bets staked on the bucket: the stake stays above 0 (the sharp line's
+            chance at the book's line plus `bucket_lift`, as bucket_stakes sizes it). Other
+            staked bets: the model's chance (`prob`) is +EV, the rule model stakes use.
+      basis "price" | "bucket" | "model"
+    Kalshi is left out: its quote already carries `post_at`, the maker ceiling. Returns the
+    number of bets given one."""
+    from . import odds as O
+    n = 0
+    for g in games:
+        for b in list(g.get("bets") or []) + list(g.get("derivs") or []):
+            b.pop("bet_to", None)
+            if taken_stake(b) <= 0:
+                continue
+            tier = b.get("tier")
+            bucket = tier in ("opener", "wind") and b.get("bucket_lift") is not None and float(b.get("bucket_stake") or 0) > 0
+            basis = "price" if tier == "price" else ("bucket" if bucket else "model")
+            books = {}
+            for q in b.get("books") or []:
+                if q.get("book") not in BET_TO_BOOKS or q.get("odds") is None:
+                    continue
+                push = float(q.get("p_push") or 0.0)
+                dec = float(O.american_to_decimal(q.get("odds_net", q["odds"])))
+                if basis == "model":
+                    p = q.get("prob")
+                    need = 1.0
+                elif q.get("ev_line") is not None:
+                    p = (float(q["ev_line"]) + 1.0 - push) / dec + (float(b["bucket_lift"]) if basis == "bucket" else 0.0)
+                    need = 1.0 + (PRICE_MIN if basis == "price" else 0.0)
+                else:
+                    p = None
+                if p is None or p <= 0:
+                    continue
+                # qualifies when p * dec + push - 1 clears the bar (>= PRICE_MIN for price bets, > 0 otherwise)
+                dmin = (need - push) / float(p)
+                if basis != "price":
+                    dmin += 1e-9
+                am = _worst_american(dmin)
+                if am is not None:
+                    books[q["book"]] = {"line": q.get("line"), "odds": am}
+            b["bet_to"] = {"line": _line_limit(g, b, league), "books": books, "basis": basis}
+            n += 1
+    return n

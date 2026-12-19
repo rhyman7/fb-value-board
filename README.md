@@ -379,7 +379,7 @@ the haircut: Pinnacle's own number on the NFL board), and the price that matches
 (`post_match`). The game page's Every book and Derivatives tables, the Bet sheet's Where
 cell and the Best bets card show it as "Kalshi: pay no more than Xc", worded as a ceiling since
 Dec 1, 2026: resting orders left at that price filled mostly when the line had moved against
-them (`experiments/kalshi_maker_fill.py`). The boost calculator's Kalshi options apply the taker or the maker fee. `run_market.py status` says what is stored; `run_market.py alerts` measures the line
+them (`experiments/kalshi_maker_fill.py`). Every staked card bet also says how far its line and its DraftKings and FanDuel prices can move before it stops meeting its own rule ("Still a bet to"), and when the prices were checked (review item I3, Dec 19, 2026; CONVENTIONS.md). The boost calculator's Kalshi options apply the taker or the maker fee. `run_market.py status` says what is stored; `run_market.py alerts` measures the line
 movement against the model at Pinnacle's newest line and writes the alerts (Line movement, above).
 `run_market.py derivatives` adds the derivative markets (team totals, first-half spread, total
 and moneyline) for the soonest games, one event at a time as The Odds API serves them, under
