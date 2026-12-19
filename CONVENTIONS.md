@@ -1279,7 +1279,21 @@ boards in detail; this file is the rules.
   fix were filled, and their moneyline `close_line` (the game's closing total) cleared, once by
   `scripts/backfill_close_novig.py` (run Dec 5, 2026 by a one-time Action in the board-commits
   queue, since removed; 1,264 rows filled, 244 moneyline close_line values cleared);
-  `tests/test_close_novig.py` holds it. **Claimed EV is the edge that made the bet (fix H6, Dec 14,
+  `tests/test_close_novig.py` holds it. **When the close was taken (review item I5, Dec 19, 2026,
+  Ryan's OK):** the live ledger's results (`data/ledger_results.csv`, `data/cfb/ledger_results.csv`,
+  `ledger.LEDGER_RES_COLS`) also carry `close_at`, the closing snapshot's time (the quote's
+  `updated`), since the close is the last stored snapshot before kickoff however old. Recommended
+  and the Best Bets record keep `RES_COLS` (no `close_at`). The rows graded before were filled once
+  by `ledger.fill_close_at_once` at each board's first build after the merge (done markers
+  `data/close_at_fill.json`, `data/cfb/close_at_fill.json`): only the blank cell, and only where
+  today's lookup gives the same close the row was graded on (same `close_book`, `close_novig`
+  within 0.0001); every other value is checked unchanged. Each release rule's statistic
+  (`sheet.price_release_stat`, `opener_release_stat`, so `meta.price_rule`, `opener_rule`,
+  `deriv_rule`) also reports `fresh`: the same CLV ± SE on rows closed within
+  `ledger.CLOSE_FRESH_MIN` (60) minutes of kickoff, and `timed`, how many rows have a close time.
+  **Reported only: no rule stakes, holds or releases on it**; changing which closes a rule counts
+  is Ryan's dated decision. `tests/test_close_at.py`.
+  **Claimed EV is the edge that made the bet (fix H6, Dec 14,
   2026).** The record's "Claimed EV" used to be every row's model `ev`, so the NFL price tier
   claimed +0.15% while the price edge that qualified those bets averaged +1.8% (outside review
   F-12, `claude/antigravity-review-second-opinion-2026-12-12.md`). Each new row now carries

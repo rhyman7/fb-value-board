@@ -395,6 +395,34 @@ def clv_guard(games: list[dict], ledger_summary: dict | None, n_min: int = CLV_G
     return muted
 
 
+def _clv_stat(x) -> dict:
+    """n, mean clv and its standard error clustered by game, on ledger rows with a numeric clv."""
+    n = len(x)
+    if n == 0:
+        return {"n": 0, "clv": None, "se": None}
+    m = float(x["clv"].mean())
+    if n < 2:
+        return {"n": n, "clv": round(m, 4), "se": None}
+    e = (x["clv"] - m).groupby(x["game_id"]).sum()
+    g = len(e)
+    se = float((g / (g - 1) * (e ** 2).sum()) ** 0.5 / n) if g > 1 else None
+    return {"n": n, "clv": round(m, 4), "se": round(se, 4) if se is not None else None}
+
+
+def _with_fresh(x, stat: dict) -> dict:
+    """Review item I5 (Dec 19, 2026), reported only: the same statistic on rows whose close was taken
+    within ledger.CLOSE_FRESH_MIN minutes of kickoff, plus how many rows have a close time at all.
+    Never used to stake, hold or release anything."""
+    from . import ledger as LG
+    if "close_at" not in x.columns:
+        return {**stat, "fresh": None}
+    age = [LG.close_age_min(k, c) for k, c in zip(x["kickoff"], x["close_at"])]
+    timed = [a is not None for a in age]
+    keep = [a is not None and 0 <= a <= LG.CLOSE_FRESH_MIN for a in age]
+    f = _clv_stat(x[keep])
+    return {**stat, "fresh": {**f, "max_min": LG.CLOSE_FRESH_MIN, "timed": int(sum(timed))}}
+
+
 PRICE_RELEASE_Z = 1.0      # H-D3: a held price tier is staked again once its CLV is above zero by this many SEs
 
 
@@ -411,22 +439,13 @@ def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
     if not lp.exists() or not rp.exists():
         return {"n": 0, "clv": None, "se": None}
     led, res = pd.read_csv(lp, dtype=str), pd.read_csv(rp, dtype=str)
-    x = led.merge(res[["row_id", "clv"]], on="row_id", how="inner")
+    x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
     x = x[(x["tier"].fillna("") == "price") & (x["anchor"].astype(str).str.lower() == "pinnacle")
           & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
     if markets is not None:
         x = x[x["market"].isin(list(markets))]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
-    n = len(x)
-    if n == 0:
-        return {"n": 0, "clv": None, "se": None}
-    m = float(x["clv"].mean())
-    if n < 2:
-        return {"n": n, "clv": round(m, 4), "se": None}
-    e = (x["clv"] - m).groupby(x["game_id"]).sum()
-    g = len(e)
-    se = float((g / (g - 1) * (e ** 2).sum()) ** 0.5 / n) if g > 1 else None
-    return {"n": n, "clv": round(m, 4), "se": round(se, 4) if se is not None else None}
+    return _with_fresh(x, _clv_stat(x))
 
 
 def price_hold(games: list[dict], stat: dict | None, n_min: int = CLV_GUARD_N, z: float = PRICE_RELEASE_Z) -> dict:
@@ -440,7 +459,8 @@ def price_hold(games: list[dict], stat: dict | None, n_min: int = CLV_GUARD_N, z
     st = stat or {}
     n, clv, se = int(st.get("n") or 0), st.get("clv"), st.get("se")
     released = n >= n_min and clv is not None and se is not None and clv - z * se > 0
-    out = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se, "z": z, "n_min": n_min, "since": "2026-12-13"}
+    out = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se, "z": z, "n_min": n_min, "since": "2026-12-13",
+           "fresh": st.get("fresh")}
     if released:
         return out
     for g in games:
@@ -468,20 +488,11 @@ def opener_release_stat(ledger_path, results_path, market: str) -> dict:
     if not lp.exists() or not rp.exists():
         return {"n": 0, "clv": None, "se": None}
     led, res = pd.read_csv(lp, dtype=str), pd.read_csv(rp, dtype=str)
-    x = led.merge(res[["row_id", "clv"]], on="row_id", how="inner")
+    x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
     x = x[(x["tier"].fillna("") == "opener") & (x["market"] == market)
           & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
-    n = len(x)
-    if n == 0:
-        return {"n": 0, "clv": None, "se": None}
-    m = float(x["clv"].mean())
-    if n < 2:
-        return {"n": n, "clv": round(m, 4), "se": None}
-    e = (x["clv"] - m).groupby(x["game_id"]).sum()
-    g = len(e)
-    se = float((g / (g - 1) * (e ** 2).sum()) ** 0.5 / n) if g > 1 else None
-    return {"n": n, "clv": round(m, 4), "se": round(se, 4) if se is not None else None}
+    return _with_fresh(x, _clv_stat(x))
 
 
 OPENER_MARKETS = ("Spread", "Total")
@@ -501,7 +512,7 @@ def opener_hold(games: list[dict], stats: dict | None, n_min: int = CLV_GUARD_N,
         st = (stats or {}).get(mk) or {}
         n, clv, se = int(st.get("n") or 0), st.get("clv"), st.get("se")
         released = n >= n_min and clv is not None and se is not None and clv - z * se > 0
-        out[mk] = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se}
+        out[mk] = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se, "fresh": st.get("fresh")}
         if not released:
             held.add(mk)
     for g in games:
@@ -550,7 +561,8 @@ def deriv_hold(games: list[dict], stat: dict | None, n_min: int = CLV_GUARD_N, z
     st = stat or {}
     n, clv, se = int(st.get("n") or 0), st.get("clv"), st.get("se")
     released = n >= n_min and clv is not None and se is not None and clv - z * se > 0
-    out = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se, "z": z, "n_min": n_min, "since": "2026-12-17"}
+    out = {"state": "staked" if released else "tracked", "n": n, "clv": clv, "se": se, "z": z, "n_min": n_min, "since": "2026-12-17",
+           "fresh": st.get("fresh")}
     if released:
         return out
     for g in games:

@@ -21,8 +21,10 @@ ledger_status.csv (append-only, beside ledger.csv; from Oct 31, 2026): one row e
     at kickoff (the board's last word), so the news process can be judged.
 ledger_results.csv (append-only, one row per graded row_id):
     row_id, graded_at, home_score, away_score, result (W/L/P), units (on one unit risked),
-    close_line, close_prob, clv, close_book, close_novig
-    close_prob is the sharp close carried to the bet's own line and price through the
+    close_line, close_prob, clv, close_book, close_novig, close_at
+    close_at (added Dec 19, 2026, review item I5) is the closing snapshot's time (UTC); rows
+    graded before were filled once by fill_close_at_once where the stored snapshots give the same
+    close. close_prob is the sharp close carried to the bet's own line and price through the
     key-number curve (what clv is measured on); close_novig is the closing book's raw no-vig
     chance for the bet's side at its own closing line (power method on moneylines,
     proportional on spreads and totals, as bets.curves anchors them), and close_book names
@@ -52,6 +54,10 @@ COLS = ["row_id", "flagged_at", "season", "week", "game_id", "data_id", "kickoff
 STATUS_COLS = ["row_id", "at", "on_sheet"]
 RES_COLS = ["row_id", "graded_at", "home_score", "away_score", "result", "units", "close_line", "close_prob", "clv",
             "close_book", "close_novig"]
+# The live ledger's results add close_at, the closing snapshot's time (review item I5, Dec 19, 2026).
+# Recommended and the Best Bets record keep RES_COLS.
+LEDGER_RES_COLS = RES_COLS + ["close_at"]
+CLOSE_FRESH_MIN = 60       # a close taken within this many minutes of kickoff counts as fresh (I5)
 FLAG_TIERS = ("price", "opener", "wind")       # flagged even with no stake sized
 
 
@@ -253,16 +259,16 @@ def grade(path: Path, results_path: Path, scores: dict, close: dict | None = Non
     sharp book's closing quote (market.closing_quotes); curve(df) -> bets.curves(..., "line")
     for the CLV; halves: data game id (str) -> (home half-time score, away half-time score),
     for the first-half rows (one with no half-time score on file waits)."""
-    return grade_frame(_read(path, COLS), results_path, scores, close, curve, now, halves)
+    return grade_frame(_read(path, COLS), results_path, scores, close, curve, now, halves, cols=LEDGER_RES_COLS)
 
 
 def grade_frame(led: pd.DataFrame, results_path: Path, scores: dict, close: dict | None = None, curve=None,
-                now: dt.datetime | None = None, halves: dict | None = None) -> int:
+                now: dt.datetime | None = None, halves: dict | None = None, cols: list[str] = RES_COLS) -> int:
     """grade() on rows already in hand (ledger columns: row_id, data_id, market, side, line,
     odds_net, anchor_spread, anchor_total); the Best Bets record (nflmodel/bestbets.py) uses it."""
     if led.empty:
         return 0
-    done = set(_read(results_path, RES_COLS)["row_id"]) if results_path.exists() else set()
+    done = set(_read(results_path, cols)["row_id"]) if results_path.exists() else set()
     now = now or dt.datetime.now(dt.timezone.utc)
     stamp = now.strftime("%Y-%m-%d %H:%M")
     close = close or {}
@@ -287,25 +293,25 @@ def grade_frame(led: pd.DataFrame, results_path: Path, scores: dict, close: dict
         cv = _clv(r, close.get(r.data_id), curve)
         rows.append({"row_id": r.row_id, "graded_at": stamp, "home_score": hs, "away_score": as_, "result": res, "units": u, **cv})
     if rows:
-        _append_results(results_path, rows)
+        _append_results(results_path, rows, cols)
     return len(rows)
 
 
-def _append_results(results_path: Path, rows: list[dict]) -> None:
+def _append_results(results_path: Path, rows: list[dict], cols: list[str] = RES_COLS) -> None:
     """Append graded rows under RES_COLS. A file written before a column was added (close_book
     and close_novig, Dec 4, 2026) is first rewritten with the new columns empty, so the appended
     rows never run past its header; no existing value changes."""
     if results_path.exists():
         have = list(pd.read_csv(results_path, nrows=0).columns)
-        if have != RES_COLS:
-            _read(results_path, RES_COLS).to_csv(results_path, index=False)
-    pd.DataFrame(rows, columns=RES_COLS).to_csv(results_path, mode="a", header=not results_path.exists(), index=False)
+        if have != cols:
+            _read(results_path, cols).to_csv(results_path, index=False)
+    pd.DataFrame(rows, columns=cols).to_csv(results_path, mode="a", header=not results_path.exists(), index=False)
 
 
 def _clv(r, close: dict | None, curve) -> dict:
     """The EV of the price taken at the sharp book's closing no-vig chance, carried to the
     bet's own line through the key-number curve (archive.closing_value, on the ledger's row)."""
-    empty = {"close_line": None, "close_prob": None, "clv": None, "close_book": None, "close_novig": None}
+    empty = {"close_line": None, "close_prob": None, "clv": None, "close_book": None, "close_novig": None, "close_at": None}
     if not close or curve is None:
         return empty
     mk, side = r.market, r.side
@@ -330,7 +336,7 @@ def raw_close(close: dict | None, mk: str, side: str) -> dict:
     key-number curve (fix B2, Dec 4, 2026): power method on moneylines, proportional on spreads
     and totals, the way bets.curves anchors each market. Stored beside the curve-adjusted
     close_prob so the two can be compared; it is not used for clv or for picking bets."""
-    out = {"close_book": None, "close_novig": None}
+    out = {"close_book": None, "close_novig": None, "close_at": None}
     if not close:
         return out
     pair = {"Spread": ("home_spread_odds", "away_spread_odds", "home"), "Total": ("over_odds", "under_odds", "over"),
@@ -348,7 +354,7 @@ def raw_close(close: dict | None, mk: str, side: str) -> dict:
     p = float(fa if side == pair[2] else fb)
     if not np.isfinite(p):
         return out
-    return {"close_book": close.get("close_book"), "close_novig": round(p, 4)}
+    return {"close_book": close.get("close_book"), "close_novig": round(p, 4), "close_at": close.get("updated")}
 
 
 DISC_COLS = ["row_id", "at", "ref", "flag_prob", "disc"]
@@ -582,3 +588,61 @@ def summary(path: Path, results_path: Path) -> dict:
     out["rows"] = [{k: (None if (isinstance(v, float) and np.isnan(v)) else v) for k, v in r.items()}
                    for r in rows.drop(columns=["anchor_spread", "anchor_total", "model_margin", "model_total", "claim_ev"]).to_dict("records")]
     return out
+
+
+def close_age_min(kickoff, close_at) -> float | None:
+    """Minutes from the close's snapshot to kickoff (I5); None when either is missing."""
+    try:
+        k, c = pd.Timestamp(kickoff), pd.Timestamp(close_at)
+    except (TypeError, ValueError):
+        return None
+    if pd.isna(k) or pd.isna(c):
+        return None
+    k = k.tz_localize("UTC") if k.tzinfo is None else k.tz_convert("UTC")
+    c = c.tz_localize("UTC") if c.tzinfo is None else c.tz_convert("UTC")
+    return (k - c).total_seconds() / 60
+
+
+def fill_close_at_once(path: Path, results_path: Path, close: dict, mark: Path, now: dt.datetime | None = None) -> dict | None:
+    """One-time fill of close_at on rows graded before Dec 19, 2026 (review item I5; Ryan's OK).
+    Only the blank close_at cell is written, and only where today's closing lookup gives the same
+    close the row was graded on (same close_book and close_novig within 0.0001); any other row
+    stays blank. Every other value of every row is unchanged (checked before writing). Writes
+    `mark` (counts) so it runs once; returns the counts, or None when already done."""
+    if mark.exists() or not results_path.exists():
+        return None
+    res = pd.read_csv(results_path, dtype=str, keep_default_na=False)
+    before = res.copy()
+    if "close_at" not in res.columns:
+        res["close_at"] = ""
+    led = _read(path, COLS)[["row_id", "data_id", "market", "side"]]
+    m = res.merge(led, on="row_id", how="left")
+    n = {"rows": len(res), "had": 0, "filled": 0, "no_close": 0, "differs": 0}
+    for i, r in m.iterrows():
+        if res.at[i, "close_at"]:
+            n["had"] += 1
+            continue
+        q = (close or {}).get(r["data_id"]) if isinstance(r["data_id"], str) else None
+        if not q or not r["close_book"]:
+            n["no_close"] += 1
+            continue
+        rc = raw_close(q, r["market"], r["side"])
+        try:
+            same = rc["close_book"] == r["close_book"] and abs(float(rc["close_novig"]) - float(r["close_novig"])) < 1e-4
+        except (TypeError, ValueError):
+            same = False
+        if not same or not rc.get("close_at"):
+            n["differs"] += 1
+            continue
+        res.at[i, "close_at"] = rc["close_at"]
+        n["filled"] += 1
+    cols = [c for c in before.columns]
+    assert res[cols].equals(before[cols]), "close_at fill would change another column"
+    assert len(res) == len(before)
+    res = res[[c for c in LEDGER_RES_COLS if c in res.columns] + [c for c in res.columns if c not in LEDGER_RES_COLS]]
+    res.to_csv(results_path, index=False)
+    n["done_at"] = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M")
+    mark.parent.mkdir(parents=True, exist_ok=True)
+    import json
+    mark.write_text(json.dumps(n, indent=1) + "\n")
+    return n

@@ -854,7 +854,7 @@ def test_opener_release_stat_reads_his_books_one_market_clustered_by_game(tmp_pa
     st = S.opener_release_stat(led, res, "Spread")
     assert st["n"] == 3 and abs(st["clv"] - 0.01) < 1e-9
     assert abs(st["se"] - round((2 * 0.0032) ** 0.5 / 3, 4)) < 1e-9
-    assert S.opener_release_stat(led, res, "Total") == {"n": 1, "clv": 0.5, "se": None}
+    assert S.opener_release_stat(led, res, "Total") == {"n": 1, "clv": 0.5, "se": None, "fresh": None}
     assert S.opener_release_stat(tmp_path / "none.csv", res, "Spread") == {"n": 0, "clv": None, "se": None}
 
 
