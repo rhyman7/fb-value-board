@@ -2488,8 +2488,8 @@ function renderBestBets() {
   const el = (tag, text, cls) => H(tag, { text, class: cls || "" });
   const kids = [];
   kids.push(el("h1", lg + " best bets, Week " + state.week));
-  const BR = DATA.best_record && DATA.best_record.all;
-  if (BR && BR.graded) kids.push(el("p", `Best Bets record so far: ${BR.w}-${BR.l}${BR.p ? "-" + BR.p : ""} (${pct(BR.win_pct)}), ${spct(BR.roi)} per unit${BR.clv_n ? ", CLV " + spct(BR.clv) : ""}. Full record on the board's Model record page.`, "stamp"));
+  const BR = DATA.best_record && (DATA.best_record.staked || DATA.best_record.all);   // B9: bets with a stake
+  if (BR && BR.graded) kids.push(el("p", `Best Bets record so far${DATA.best_record.staked ? " (bets with a stake)" : ""}: ${BR.w}-${BR.l}${BR.p ? "-" + BR.p : ""} (${pct(BR.win_pct)}), ${spct(BR.roi)} per unit${BR.clv_n ? ", CLV " + spct(BR.clv) : ""}. Full record on the board's Model record page.`, "stamp"));
   kids.push(el("p", `Board built ${inp.generated || M.generated}${inp.market ? "; book prices as of " + inp.market + " UTC" : "; no book prices on file"}${inp.injuries ? "; injury report " + inp.injuries : ""}${inp.designations ? "; injury designations checked " + inp.designations : ""}. Results through ${M.games_through}. Bankroll $${comma(state.bankroll)}. Lines move: check the book before betting.`, "stamp"));
 
   /* 1. the card */
@@ -3202,11 +3202,14 @@ function bbClaim(r) {
 (function bestRecord() {
   const R = DATA.best_record;
   if (!R) { $("#bbrec").hidden = true; return; }
-  const a = R.all, tile = (label, value, sub) => H("div", { class: "tile" }, H("div", { class: "label", text: label }), H("div", { class: "value", text: value }), H("div", { class: "sub", text: sub }));
+  // Review item B9 (Dec 19, 2026): the headline counts bets with a stake (R.staked). Until M45 (Dec 17,
+  // 2026) the card also listed no-stake bets (R.no_stake): kept in the table and the list, not the tiles.
+  const a = R.staked || R.all, ns = R.no_stake, tile = (label, value, sub) => H("div", { class: "tile" }, H("div", { class: "label", text: label }), H("div", { class: "value", text: value }), H("div", { class: "sub", text: sub }));
   $("#bbrec-note").textContent = "Only the bets on the Best bets card (the PDF), as the card stood when each game kicked off: the book, line, price and stake it named, the caps applied. Bets that came off the card before kickoff don't count; the Live record above has every bet ever flagged at its first price. "
-    + (R.since ? `Kept since ${R.since}: ${a.n} bets` + (R.pending ? `, ${R.pending} on this week's card still to kick off` : "") + "." : `Started Oct 31, 2026: the first bets count once their games kick off` + (R.pending ? ` (${R.pending} on the card now)` : "") + ".");
+    + (R.since ? `Kept since ${R.since}: ${R.all.n} bets` + (R.pending ? `, ${R.pending} on this week's card still to kick off` : "") + "." : `Started Oct 31, 2026: the first bets count once their games kick off` + (R.pending ? ` (${R.pending} on the card now)` : "") + ".")
+    + (R.staked ? " The headline counts bets with a stake. Since Dec 17, 2026 the card lists only those" + (ns && ns.n ? `; earlier cards also listed no-stake bets (${ns.n}, in the table and list below, not in the headline).` : ".") : "");
   $("#bbrec-tiles").replaceChildren(
-    tile("Record", a.graded ? `${a.w}-${a.l}${a.p ? "-" + a.p : ""}` : "—", a.graded ? pct(a.win_pct) + " on " + a.graded + " graded" : "No Best Bet has been graded yet"),
+    tile(R.staked ? "Record, bets with a stake" : "Record", a.graded ? `${a.w}-${a.l}${a.p ? "-" + a.p : ""}` : "—", a.graded ? pct(a.win_pct) + " on " + a.graded + " graded" : "No Best Bet has been graded yet"),
     tile("Return, one unit a bet", a.graded ? spct(a.roi) : "—", a.graded ? snum(a.units, 1) + " units" : (a.claimed_ev != null ? "Claimed EV " + spct(a.claimed_ev) : "")),
     tile("Profit at the card's stakes", a.staked > 0 && a.graded ? spct(a.return) : "—", a.staked > 0 ? "$" + comma(Math.round(a.profit * state.bankroll)) + " on $" + comma(Math.round(a.staked * state.bankroll)) + " staked, at the bankroll above" : "No stake yet"),
     tile("Closing line value", a.clv != null ? spct(a.clv) : "—", a.clv_n ? `Beat the close on ${a.beat_close} of ${a.clv_n}` : "Needs Pinnacle's closing quote"));
@@ -3214,9 +3217,11 @@ function bbClaim(r) {
   table($("#bbrec-weeks"), [{ t: "Week, then kind", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return per unit" }, { t: "Profit on stakes" }, { t: "CLV (beat close)" }],
     [...R.by_week.slice().reverse().map(w => ["Week " + w.week + (w.season !== R.by_week[R.by_week.length - 1].season ? ", " + w.season : ""), w.n, ...rec(w)]),
      ...["price", "opener", "wind", "model"].filter(t => R.by_tier[t]).map(t => [TIER[t].h, R.by_tier[t].n, ...rec(R.by_tier[t])]),
-     ...(R.by_books ? [["DraftKings, FanDuel + Kalshi (where you bet)", R.by_books.mine.n, ...rec(R.by_books.mine)], ["Other books", R.by_books.other.n, ...rec(R.by_books.other)]] : [])]);
+     ...(R.by_books ? [["DraftKings, FanDuel + Kalshi (where you bet)", R.by_books.mine.n, ...rec(R.by_books.mine)], ["Other books", R.by_books.other.n, ...rec(R.by_books.other)]] : []),
+     ...(R.staked ? [["Bets with a stake", R.staked.n, ...rec(R.staked)]] : []),
+     ...(ns && ns.n ? [["No-stake bets (on cards before Dec 17)", ns.n, ...rec(ns)]] : [])]);
   table($("#bbrec-rows"), [{ t: "Kickoff", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Claimed EV" }, { t: "Stake" }, { t: "Result" }, { t: "CLV" }],
-    R.rows.map(r => [String(r.kickoff).slice(5, 16).replace("T", " "), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick, cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds), bbClaim(r), r.stake > 0 ? pct(r.stake) : "—",
+    R.rows.map(r => [String(r.kickoff).slice(5, 16).replace("T", " "), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick, cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds), bbClaim(r), r.stake > 0 ? pct(r.stake) : { v: "no stake", cls: "dim" },
       r.result ? { v: r.result === "W" ? "Won " + snum(r.units, 2) : r.result === "L" ? "Lost" : "Push", cls: r.result === "W" ? "w" : "dim" } : "", r.clv == null ? "" : spct(r.clv)]));
   foldTable($("#bbrec-rows"), 20, "bets");
   $("#bbrec-claim-note").textContent = "Claimed EV is the edge that made each bet, at the card's price: for price bets, the book's price against Pinnacle's no-vig number; for opener and wind bets, the bucket's own edge; for the model's sides, the model's EV. Bets on cards before Dec 18, 2026 have none recorded, so they show the model's EV in brackets.";
