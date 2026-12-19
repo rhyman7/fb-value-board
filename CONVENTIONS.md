@@ -757,6 +757,14 @@ boards in detail; this file is the rules.
   above zero by 1 SE on 50+ graded bets, and go away again if it falls back.
   Don't raise the budgets or add derivative days without checking
   `data/props/api_usage.csv` against the month's credits (5M plan since Nov 29, 2026, shared with Prop Ladder).
+  **Counting credits (review item B7, Dec 18, 2026):** only this repo's calls write rows to
+  `api_usage.csv`, so summing `cost` counts football alone (about a fifth of the account in
+  December). The `remaining` column is the whole account's balance, which Prop Ladder,
+  bb-value-board and the nfl dashboard share, so quote the account figure from
+  `python scripts/credit_use.py` (by month, `--days N` by day, `--since YYYY-MM-DD`): the fall of
+  the lowest balance seen, with football's row sum and "other repos" beside it. Prop Ladder and
+  bb-value-board log their own runs since Dec 18 (`data/api_usage/` and `docs/lines/api_usage/`,
+  one row per script run).
   **On the boards:** where Pinnacle quotes a game, its line and two-way prices are the anchor
   the projection is blended from (`slate.with_market`, both boards; the game's `anchor` says
   which) and the consensus line is only the fallback; a game Pinnacle quotes before the
