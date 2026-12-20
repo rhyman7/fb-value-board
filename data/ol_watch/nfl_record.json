@@ -1,28 +1,28 @@
 {
  "rule": "paper record only; read after the 2027 season; see nflmodel/olwatch.py",
  "all": {
-  "n": 16,
+  "n": 17,
   "vs_flag_total": {
-   "n": 16,
-   "mean": -1.12,
-   "se": 1.93
+   "n": 17,
+   "mean": -1.13,
+   "se": 1.81
   },
   "vs_last_total": {
-   "n": 16,
-   "mean": -0.91,
-   "se": 1.92
+   "n": 17,
+   "mean": -0.88,
+   "se": 1.8
   },
   "cover_flag": {
-   "w": 9,
+   "w": 10,
    "l": 7,
    "p": 0,
-   "rate": 0.5625
+   "rate": 0.5882
   },
   "cover_last": {
-   "w": 8,
+   "w": 9,
    "l": 7,
    "p": 1,
-   "rate": 0.5333
+   "rate": 0.5625
   }
  },
  "late news among the linemen out": {
@@ -51,56 +51,56 @@
   }
  },
  "injury report and roster only": {
-  "n": 14,
+  "n": 15,
   "vs_flag_total": {
-   "n": 14,
-   "mean": -1.04,
-   "se": 2.08
+   "n": 15,
+   "mean": -1.05,
+   "se": 1.93
   },
   "vs_last_total": {
-   "n": 14,
-   "mean": -0.88,
-   "se": 2.09
+   "n": 15,
+   "mean": -0.85,
+   "se": 1.95
   },
   "cover_flag": {
-   "w": 8,
+   "w": 9,
    "l": 6,
    "p": 0,
-   "rate": 0.5714
+   "rate": 0.6
   },
   "cover_last": {
-   "w": 7,
+   "w": 8,
    "l": 6,
    "p": 1,
-   "rate": 0.5385
+   "rate": 0.5714
   }
  },
  "by_season": {
   "2026": {
-   "n": 16,
+   "n": 17,
    "vs_flag_total": {
-    "n": 16,
-    "mean": -1.12,
-    "se": 1.93
+    "n": 17,
+    "mean": -1.13,
+    "se": 1.81
    },
    "vs_last_total": {
-    "n": 16,
-    "mean": -0.91,
-    "se": 1.92
+    "n": 17,
+    "mean": -0.88,
+    "se": 1.8
    },
    "cover_flag": {
-    "w": 9,
+    "w": 10,
     "l": 7,
     "p": 0,
-    "rate": 0.5625
+    "rate": 0.5882
    },
    "cover_last": {
-    "w": 8,
+    "w": 9,
     "l": 7,
     "p": 1,
-    "rate": 0.5333
+    "rate": 0.5625
    }
   }
  },
- "built": "2026-12-20 20:50 UTC"
+ "built": "2026-12-20 22:05 UTC"
 }
