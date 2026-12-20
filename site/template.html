@@ -1249,7 +1249,7 @@ td .act { font-weight: 700; }
       <section aria-labelledby="boost-h">
         <div class="section-head">
           <h2 id="boost-h">Price a boost or a promo</h2>
-          <p class="note">A book's odds boost, no-sweat bet or profit boost on one of this week's sides, priced against the sharp no-vig number and against the model. Enter the odds the book is offering after the boost; for a profit boost, enter the base odds and the boost percentage.</p>
+          <p class="note">A book's odds boost, no-sweat bet or profit boost on one of this week's sides, priced against the sharp no-vig number (the model's own chance is shown for reference; it sizes nothing). Enter the odds the book is offering after the boost; for a profit boost, enter the base odds and the boost percentage.</p>
         </div>
         <div class="filters" role="group" aria-label="Boost">
           <label class="field-label" for="boost-side">Side<select class="money" id="boost-side"></select></label>
@@ -2181,8 +2181,8 @@ $("#bankroll").addEventListener("input", e => {
   renderBets();
 });
 /* ---------------- boost calculator ----------------
-   EV of a price against the anchor's no-vig chance (what the sharp market says) and against
-   the model. A profit boost of x% multiplies the winnings; Kalshi's fee is charged on the
+   EV of a price against the anchor's no-vig chance (what the sharp market says); the model's
+   chance is shown, never used to size (review item I12, Dec 19, 2026). A profit boost of x% multiplies the winnings; Kalshi's fee is charged on the
    contract price (7% x p x (1 - p) as a taker, 1.75% as a maker: a resting order that fills;
    odds.py has the schedule). */
 const toDec = o => o > 0 ? 1 + o / 100 : 1 + 100 / -o;
@@ -2203,17 +2203,17 @@ function renderBoost() {
   if (!opts.length || !(Math.abs(o) >= 100)) { out.textContent = "Pick a side and enter the odds (American, -110 or +150)."; return; }
   const { g, b } = opts[+sel.value || 0];
   const dec = boostOdds(o, boost, book), net = toAm(1 / dec);
+  // Review item I12 (Ryan, Dec 19, 2026): the box is judged on the sharp no-vig chance only. The boards
+  // stake the model at 0 (HAIRCUT_CAP), so the model's chance is shown as information and sizes nothing.
   const evAt = p => p * (dec - 1) - (1 - p);               // pushes are already set aside in the chances
-  const evMkt = evAt(b.market_prob), evModel = evAt(b.prob);
-  const kelly = p => Math.max(0, (p * (dec - 1) - (1 - p)) / (dec - 1));
-  const stake = Math.min(kelly(b.prob) * M.kelly_fraction, M.max_stake);
+  const evMkt = evAt(b.market_prob);
   out.replaceChildren(...[
     H("strong", { text: b.pick + " at " + odds(Math.round(net)) + (boost || book ? " net" : "") + ". " }),
-    document.createTextNode("Against the sharp no-vig chance (" + pct(b.market_prob) + ") the bet is worth " + spct(evMkt) + " per dollar "),
-    evMkt > 0 ? H("span", { class: "chip", text: "+EV before the model" }) : null,
-    document.createTextNode("; against the model (" + pct(b.prob) + ") " + spct(evModel) + ". Fair price for the market's chance is " + odds(fairOf(b.market_prob)) + ". "
-      + (stake > 0 ? "Quarter-Kelly stake on the model's chance: $" + comma(Math.round(stake * state.bankroll)) + " (" + pct(stake) + ")." : "No stake: the model does not make it +EV.")
-      + " Boosts are usually capped by the book; size to the cap, not the Kelly number, when the market says it is +EV.")].filter(Boolean));
+    document.createTextNode("Against the sharp no-vig chance (" + pct(b.market_prob) + ") the bet is worth " + spct(evMkt) + " per dollar" + (evMkt > 0 ? " " : "")),
+    evMkt > 0 ? H("span", { class: "chip", text: "+EV against the sharp number" }) : null,
+    document.createTextNode(". Fair price for the market's chance is " + odds(fairOf(b.market_prob)) + ". "
+      + (evMkt > 0 ? "+EV against the sharp number: bet up to the book's boost cap." : "Not +EV against the sharp number: no bet.")),
+    H("span", { class: "muted", text: " Model's own chance: " + pct(b.prob) + " (not used for stakes; the board stakes the model at 0)." })].filter(Boolean));
 }
 ["#boost-side", "#boost-odds", "#boost-pct", "#boost-book"].forEach(id => $(id).addEventListener("input", renderBoost));
 /* ---------------- bet sheet ----------------
