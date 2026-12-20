@@ -43,6 +43,37 @@ boards in detail; this file is the rules.
 - **Both boards.** Design and feature changes go to both the NFL and the college board
   unless Ryan says otherwise. Don't call a change finished until both are done.
 - **Ask first** if anything is unclear or a change could break the live site.
+- **What commits straight to `main`** (automated, not hand edits): the **Update board** and
+  **Update college board** Actions (`.github/workflows/update.yml`, `update-cfb.yml`), which
+  rebuild `docs/` and the committed files under `data/` (for the NFL board including the
+  shadow test log, `data/shadow/`). They share the `board-commits`
+  concurrency group so they never push at once. Everything else goes through a PR.
+  **Every workflow in `board-commits` checks out `ref: main`** (Nov 30, 2026; cfb-props, qb-check
+  and nfelo-log already did). A run that waits in the queue would otherwise build from the commit
+  it was queued on; when the run ahead of it pushed new ledger or log rows meanwhile, its
+  `git pull --rebase` conflicted and the push failed (4 of 40 college updates, Nov 28-30). New
+  workflows in the group do the same, and every job that pushes has a `timeout-minutes` (a hung
+  job would hold the whole queue for GitHub's 6-hour default).
+  **Exception: the College availability Action** (`cfb-availability.yml`) has its own group,
+  `cfb-availability` (Nov 11, 2026). In `board-commits` a newer board run waiting its turn
+  replaced it, so a Game Day report could miss kickoff. It commits only its own files and
+  rebases and retries its push. Besides its GitHub schedule, the **Watchdog** Action (below, under
+  the Market lines Action) starts it in the Game Day report hours (Tue-Fri 3:20-8 pm ET, Saturday
+  9:20 am-10 pm ET) unless it ran in the last 40 minutes, because GitHub dropped most scheduled
+  runs on Nov 10-11. Until Nov 25, 2026 two Claude scheduled tasks did this.
+- **Push retries (Nov 24, 2026).** Every Action that commits to `main` pushes in a loop: pull
+  `--rebase` and push, up to 4 tries 15 s apart, then fail the run (a QB starter check push
+  failed on a passing GitHub "Internal Server Error"). College availability keeps its own
+  5-try loop. A new Action that pushes copies the same loop.
+
+- **Component rules are in their own sections below (review item I10, Dec 19, 2026).** This section
+  holds only how changes are made. The rules for each part of the boards (data files, logs, stakes, the
+  ledger, players and injuries, and so on) were moved, word for word, into the topic sections that
+  follow, from "Site and pages" to "The ledger and the Best Bets record". As before, read every
+  section about what you are changing.
+
+## Site and pages (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **One site with the dashboards (Ryan's call, Nov 20, 2026).** The value boards, Parlays and the
   Weekly Review are sections of +EDGE (rhyman7.github.io), which lists them on
   its hub page. This replaced the earlier "kept separate" rule.
@@ -63,6 +94,9 @@ boards in detail; this file is the rules.
   `game_id` is the ESPN id the CFB dashboard uses). If you change the Matchups view's print
   layout, its row links (`#matchups/<id>`) or the game ids, check the dashboards' packets
   still map every game; their Action logs print the counts.
+
+## Build failures and downloads (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **A failed download stops a football board build (Dec 1, 2026; `nflmodel/fetchguard.py`).** Ryan's
   rule: a stale but correct board beats a fresh one built without an input. On Dec 1 a passing HTTP
   500 on the NFL player box scores let a build publish an empty Players table and game numbers
@@ -101,28 +135,9 @@ boards in detail; this file is the rules.
   JSON, then raises `ApiError` like any other failure; and the Watchdog runs each check through
   `safe_check`, so one GitHub API error doesn't skip the rest; it is raised as a Watchdog alert (the job
   ends red after the sleep is recorded). `tests/test_failed_downloads_h16.py`.
-- **What commits straight to `main`** (automated, not hand edits): the **Update board** and
-  **Update college board** Actions (`.github/workflows/update.yml`, `update-cfb.yml`), which
-  rebuild `docs/` and the committed files under `data/` (for the NFL board including the
-  shadow test log, `data/shadow/`). They share the `board-commits`
-  concurrency group so they never push at once. Everything else goes through a PR.
-  **Every workflow in `board-commits` checks out `ref: main`** (Nov 30, 2026; cfb-props, qb-check
-  and nfelo-log already did). A run that waits in the queue would otherwise build from the commit
-  it was queued on; when the run ahead of it pushed new ledger or log rows meanwhile, its
-  `git pull --rebase` conflicted and the push failed (4 of 40 college updates, Nov 28-30). New
-  workflows in the group do the same, and every job that pushes has a `timeout-minutes` (a hung
-  job would hold the whole queue for GitHub's 6-hour default).
-  **Exception: the College availability Action** (`cfb-availability.yml`) has its own group,
-  `cfb-availability` (Nov 11, 2026). In `board-commits` a newer board run waiting its turn
-  replaced it, so a Game Day report could miss kickoff. It commits only its own files and
-  rebases and retries its push. Besides its GitHub schedule, the **Watchdog** Action (below, under
-  the Market lines Action) starts it in the Game Day report hours (Tue-Fri 3:20-8 pm ET, Saturday
-  9:20 am-10 pm ET) unless it ran in the last 40 minutes, because GitHub dropped most scheduled
-  runs on Nov 10-11. Until Nov 25, 2026 two Claude scheduled tasks did this.
-- **Push retries (Nov 24, 2026).** Every Action that commits to `main` pushes in a loop: pull
-  `--rebase` and push, up to 4 tries 15 s apart, then fail the run (a QB starter check push
-  failed on a passing GitHub "Internal Server Error"). College availability keeps its own
-  5-try loop. A new Action that pushes copies the same loop.
+
+## Build switches and side logs (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **Play-by-play values hold switch (`config.HOLD_PBP_VALUES`, normally False).** While True,
   `data.load_pbp_aggregates` and `extra.load_extra` do not re-download the current season, so its
   `team_games`, `qb_games`, `stat_games`, `team_extra` and `qb_extra` tables stay on their cached
@@ -146,6 +161,9 @@ boards in detail; this file is the rules.
   with `experiments/shadow_score.py`. A shadow failure never stops the board build. A second
   spread version, pass catchers out (`shadow.MARGIN_PC`, from Oct 29, 2026), is logged the same
   way to `passcatchers_games.csv` under the same rule: don't change `MARGIN_PC` either.
+
+## The Recommended list and pick records (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **The Recommended list (both leagues): `data/recommended/`, `docs/recommended/`** (`nflmodel/recommended.py`,
   Nov 20, 2026, Ryan's call; the rules as approved are in the Project doc
   `claude/plan-recommended-list-2026-11-20.md`). The public record of picks the site stands behind:
@@ -285,6 +303,9 @@ boards in detail; this file is the rules.
   the margin model, so the spread rows, the early-line weight and the opener stakes are unchanged.
   The totals rows move (3+ points off: 62-50 before, 55-38 after, on a same-data rerun); that
   table gives no stake (see "Opener totals are sized from the totals record").
+
+## Logs kept by the builds (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to
@@ -472,6 +493,9 @@ boards in detail; this file is the rules.
   `store()`'s dedupe and research do). No board, game page, ledger, alert or grade sees them.
   Putting one on the boards is Ryan's call and needs its fee in `bets.py` (as Kalshi's), plus
   `RETAIL`, `ledger.MY_BOOKS` and the kickoff alert.
+
+## Books, exchanges and staking holds (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **BetMGM is a price to see, never a book that bets (H-D1, Dec 13, 2026; Ryan's call).** BetMGM
   stays in `market.BOOKS` and `market.RETAIL`, so it is snapshotted, shopped and shown in every
   "Every book" table, tagged "Not your book" and greyed (`bookTag`/`isMine` in both templates).
@@ -527,6 +551,9 @@ boards in detail; this file is the rules.
   −0.6% ± 0.7% (`claude/i1-nfl-opener-stakes-results-2026-12-19.md`, `claude/fix-decisions.md` I1).
   The same decision kept `clv_guard` at 2 SE and set no stake cut on a line that moved against a
   staked opener (the card's "Line moved against" note says so).
+
+## Frozen test fits, wind and stadiums (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **Frozen test fits: `experiments/frozen/`.** A pre-set test that is scored on weeks still to
   be played freezes its fit here before those weeks are scored (first: the NFL floor-rung
   re-reading, `rung_recalibration_map.json`, Nov 18, 2026, fitted on data through 2026 week 10
@@ -604,6 +631,9 @@ boards in detail; this file is the rules.
   10 degrees (checked against a satellite view); `approx` otherwise.
 - If a change touches what those Actions build or where it lands, check their steps and
   wording still match the site structure.
+
+## Market data: props, market lines and college lines (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **Player props (NFL) and The Odds API** ([PROPS.md](PROPS.md)). The key is the
   `ODDS_API_KEY` repository secret; never print it or write it to a file. The account has
   5,000,000 credits a month from Nov 29, 2026 (the 5M plan; 20,000 a month before, with 100,000 for one month from Oct 30, 2026 for the backfills), shared with rhyman7/prop-ladder (about 200,000-450,000 a month), rhyman7/bb-value-board and the NFL dashboard. Live logging (DraftKings and FanDuel, ten markets plus
@@ -860,6 +890,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   Rows already graded on ESPN's score are **not** regraded automatically: that is a records change
   and needs Ryan's OK. Any failure leaves games ungraded, as before. Pinned by
   `tests/test_cfb_espn_finals.py`.
+
+## Players, injuries and availability (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **College player projections, defense against each position.** `cfbmodel.players.walk_forward`
   ends with `nflmodel.dvp` applied to `players.DVP_PAIRS`, fitted on the seasons it projected
   before each one (it projects `DVP_FIT_SEASONS` seasons before `first_test` for that and drops
@@ -1124,6 +1157,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   or a different starter is named for a game in the next 3 days, it changes only that team's
   entry in rhyman7/cfb's `overrides/qb_starters.json` through a PR there, then re-runs
   **Update college board**. Its task prompt has the rules.
+
+## Stakes and the bet sheet (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **No stake outside the price, opener and wind tiers (Nov 26, 2026; Ryan's call).** A model-tier or
   untiered side used to pick up a small stake whenever one book's line or price beat the number
   stakes are sized from (the market's own, where the haircut is 0): an edge under the price tier's
@@ -1217,6 +1253,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   neither green nor amber). Until then they said "Bet now" and "Can wait", an untested claim that
   the Nov 30 test (`claude/dog-timing-test-results-2026-11-30.md`) found backwards on spreads.
   A timing verdict comes back only from a pre-set test (review item N1).
+
+## Game-model inputs, pulled lines and the college postseason (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **College game-model inputs (`cfbmodel/extra.py`, from Nov 4, 2026).** `data/cfb/cache/`
   holds, per season, `play_extra_<s>.csv` and `drive_raw_<s>.csv` (written by `data.load_season`
   from the same play-by-play download as `team_games`) and `def_missing_<s>.csv` (from the
@@ -1272,6 +1311,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   postseason games were read out of order (row position), so a CFP team's later game could miss
   its latest one; the Dec 3 small fix (6) had covered defenders-missing only. Plan:
   `claude/plan-h15-cfb-postseason-order-2026-12-14.md`.
+
+## The ledger and the Best Bets record (moved from "How changes get made", I10, Dec 19, 2026)
+
 - **The ledger (both boards): `data/ledger.csv`, `data/ledger_results.csv`, and the same
   under `data/cfb/`** (`nflmodel/ledger.py`). Every bet the sheet flags (a stake on the shown
   basis, or a price, opener or wind tier) is written down the first time it is flagged, at
