@@ -16,7 +16,10 @@ Columns:
                         linemen it counts for each team's next game, with their ids)
   player_id  gsis id, e.g. 00-0034869
   name       display name
-  status     for kind=out, the label shown (Out, Doubtful, Injured reserve); default Out
+  status     for kind=out, the label shown (Out, Doubtful, Injured reserve); default Out.
+             For kind=starter, the injury-report label shown (e.g. Questionable); default none.
+             A starter row also sets his roster status to active for that game, so a player
+             just activated from injured reserve is not shown as on it (Dec 19, 2026)
   source     where the news came from, with its date
 """
 from __future__ import annotations
@@ -99,6 +102,8 @@ def apply_starters_players(rows: pd.DataFrame, ov: pd.DataFrame) -> pd.DataFrame
     for r in s.itertuples():
         m = upcoming & (rows["game_id"] == r.game_id) & (rows["player_id"] == r.player_id)
         rows.loc[m, "active"] = 1
-        rows.loc[m, "report"] = None
+        rows.loc[m, "report"] = r.status or None
+        if "status" in rows.columns:
+            rows.loc[m, "status"] = "ACT"            # the roster feed lags an activation from IR
         rows.loc[m, "qb_force"] = 1
     return rows

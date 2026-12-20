@@ -1005,7 +1005,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   `starter` sets that game's starting quarterback for the game model and makes him the
   quarterback who takes the team's passes in the player projections (whoever started the
   team's last game, and whatever the injury report says), `out` takes a player out of the
-  player projections. **An `out` row for a core offensive lineman also reaches the game model**
+  player projections. A `starter` row also sets his roster status to active for that game and
+  shows its `status` column (e.g. Questionable) as his label, so a quarterback just activated
+  from injured reserve isn't shown on it, and the out-players safety test passes (Dec 19, 2026). **An `out` row for a core offensive lineman also reaches the game model**
   (Nov 11, 2026; `injuries.override_keys`, `load_injuries(overrides=)`): he counts as unavailable
   in `d_chg_ol` for that game, as a game-day inactive does in the seasons the model is fitted on.
   Until then the live board only knew Out / Doubtful and the reserve lists, so news after Friday's
