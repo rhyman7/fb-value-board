@@ -31,7 +31,7 @@ import argparse, datetime as dt, sys
 import numpy as np, pandas as pd
 
 sys.path.insert(0, ".")
-from nflmodel import ledger as LG  # noqa: E402
+from nflmodel import bowls, ledger as LG  # noqa: E402
 
 START = pd.Timestamp("2026-12-13T05:00Z")
 READ_FROM = dt.date(2027, 10, 25)
@@ -41,10 +41,12 @@ LAST_WEEK_2027 = 8   # the window ends with each league's 2027 week 8 (the plan;
 
 
 def in_window(x: pd.DataFrame) -> pd.Series:
-    """Rows from START on, through 2027 week 8: every 2026 row (NFL playoffs and college bowls
-    included) and 2027 rows of weeks 1-8."""
+    """Rows from START on, through 2027 week 8: every 2026 row (NFL playoffs included) and 2027 rows
+    of weeks 1-8. College bowls are never scored (Ryan, Dec 20, 2026; dated addendum in the plan,
+    before any window was read); College Football Playoff games stay in."""
     season, week = x["season"].astype(int), x["week"].astype(int)
-    return (x["ko"] >= START) & ((season <= 2026) | ((season == 2027) & (week <= LAST_WEEK_2027)))
+    return (x["ko"] >= START) & ((season <= 2026) | ((season == 2027) & (week <= LAST_WEEK_2027))) \
+        & ~bowls.is_bowl(x["data_id"].astype(str))
 LO, HI, GUARD = 24.0, 72.0, 10.0
 PATHS = {"cfb": ("data/cfb/ledger.csv", "data/cfb/ledger_results.csv"),
          "nfl": ("data/ledger.csv", "data/ledger_results.csv")}

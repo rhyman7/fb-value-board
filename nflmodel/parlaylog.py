@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import config as C
+from . import bowls, config as C
 
 DIR = C.DATA / "parlays"
 COLS = ["logged_at", "league", "season", "week", "kind", "key", "book", "price", "chance", "chance_v", "value", "ko", "legs"]
@@ -253,6 +253,9 @@ def summary(league: str, root: Path = DIR) -> dict:
     log = pd.read_csv(path)
     res = pd.read_csv(rpath) if rpath.exists() else pd.DataFrame(columns=RCOLS)
     m = log.merge(res[["key", "result", "units"]], on="key", how="left")
+    # an all-bowl parlay is left out of the record and the counts (Ryan, Dec 20, 2026; nflmodel/bowls.py)
+    if league == "cfb" and len(m):
+        m = m[~m["legs"].map(bowls.all_bowl_legs)]
 
     def block(x):
         g = x[x["result"].notna()]

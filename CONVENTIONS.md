@@ -1312,6 +1312,36 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   its latest one; the Dec 3 small fix (6) had covered defenders-missing only. Plan:
   `claude/plan-h15-cfb-postseason-order-2026-12-14.md`.
 
+## College bowls: left out of every record, test and backtest (Dec 20, 2026)
+
+Ryan's decision (Project doc `claude/fix-decisions.md`, "Bowls out of every record, test and backtest";
+plan `claude/plan-bowls-out-of-record-2026-12-20.md`). Too many players opt out or play limited snaps for
+a bowl to measure the model fairly. College only; the NFL and basketball are not affected.
+- **Which games:** `nflmodel/bowls.py`. `data/cfb/postseason.csv` lists every college postseason game
+  since 2014 (`game_id` = ESPN id, the boards' `data_id`; `season`; `kind` bowl or cfp; the schedule's
+  `note`), from the cfbfastR schedule. A postseason game is a Playoff game when its note contains
+  "College Football Playoff", "CFP" or "Semifinal" (the 4-team era's semifinals carry bowl names, so
+  "starts with College Football Playoff" is not enough before 2024): 3 a season 2014-2023, 11 from 2024.
+  Every other postseason game is a bowl. Conference championships and Army-Navy are regular season.
+  The college build adds the current season's games in December and January (`bowls.refresh`; a failed
+  download changes nothing); Update college board commits the file.
+- **Records:** bowl picks are still logged and graded (the logs are append-only, nothing is rewritten),
+  and left out of every record, total, win rate, return, unit figure and CLV average, and off the record
+  pages entirely (no "not counted" line): the Live record (`ledger.summary`, rows too) and so the CLV
+  guard; the release stats (`sheet.price_release_stat`, `opener_release_stat`); the Best Bets record and
+  its first-appearance line (pending count too); Recommended (every track, the rolling total, the list);
+  the Parlays record, where only an **all-bowl** parlay is left out (a parlay with any non-bowl leg
+  counts as is, Ryan's choice) and every same-game pair in a bowl; the college Props page's week and
+  season record and calibration (the bowl props themselves still show); the touchdown tracker (week 20
+  ranks Playoff players only, one entry per round, each with `round`); the archive's weekly record
+  (`archive.no_bowls`: `docs/cfb/archive/index.json`); and the Weekly Review (bowl games are left off
+  the week-20 pages, players included).
+- **Tests and backtests:** see "Model tests: the keep rule". `cfbmodel/backtest.py` drops bowls from the
+  summary, the opener report and the wind report; its postseason bucket and cumulative label read
+  "Playoff". The board itself still prices and shows bowl games.
+- **The Prop Ladder** (rhyman7/prop-ladder) and the dashboards' Best Overall record (rhyman7/cfb) follow
+  the same rule in their own repos.
+
 ## The ledger and the Best Bets record (moved from "How changes get made", I10, Dec 19, 2026)
 
 - **The ledger (both boards): `data/ledger.csv`, `data/ledger_results.csv`, and the same
@@ -1546,6 +1576,15 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   3. every holdout measure's improvement is at least **1 standard error** (paired by game or by player-game).
      Written out Dec 18, 2026 to match the model-test skill and the plans. A recheck uses the bar under
      "One bar in January" below: better on every measure, the main one by 1 paired SE.
+- **College bowls are never scored (from Dec 20, 2026, Ryan).** Every model test, backtest, holdout and
+  recheck leaves college bowl games out of what it scores, in every season; College Football Playoff
+  games stay in, every round. The model is still fit on bowl games (scoring only). Use
+  `nflmodel.bowls.drop_bowls(frame, "game_id")` (ESPN ids; `is_bowl`, `is_bowl_key` for board keys
+  such as `2026_20_KENN_TLSA`). A plan written before Dec 20 that scores college games gets a dated
+  addendum saying so before its window is read; results already written are not rerun (the list of
+  those whose college seasons included bowls is in the Project doc
+  `claude/plan-bowls-out-of-record-2026-12-20.md`). The forecast and prop logs keep every row; a read
+  leaves the bowl rows out. NFL and basketball tests are unaffected.
 - **Anything kept is provisional.** It is rechecked on the next full season it has not seen and
   removed if it is worse there. Why: the 2019-on holdout has been used by well over a hundred tests,
   so a fresh season is the only real out-of-sample check left, and gains smaller than their standard
@@ -2544,7 +2583,9 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   so `review.week_pbp` takes a college week's play-by-play by the archived games' ESPN ids, and
   `reviewctx.Sources` puts the cache's games on board weeks, with `cfb_before` choosing a
   player's or team's earlier games by week and, inside week 20, by kickoff (never the game itself).
-  Regular weeks come out byte for byte as before (week 15 checked).
+  Regular weeks come out byte for byte as before (week 15 checked). **From Dec 20, 2026 (Ryan) bowl
+  games are left off the week-20 review** (`review.week_facts` skips them; College bowls section), so
+  it reviews the Playoff games only. No week-20 review file had been written at the change.
 - **Rest days (M7, Dec 17, 2026):** a team's `rest` is the days from its previous game's archive
   kickoff to this game's archive kickoff (`team_context`; the facts game carries only date and
   time, so it was blank for every college game before). On the NFL the nflverse schedule's rest

@@ -45,7 +45,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import config as C
+from . import bowls, config as C
 from . import parlaylog as PL
 
 DIR = C.DATA / "parlays"
@@ -316,6 +316,9 @@ def summary(league: str, root: Path = DIR) -> dict:
     log = pd.read_csv(path)
     res = pd.read_csv(rpath) if rpath.exists() else pd.DataFrame(columns=RCOLS)
     m = log.merge(res[["key", "result"]], on="key", how="left")
+    # a same-game pair in a college bowl is left out (Ryan, Dec 20, 2026; nflmodel/bowls.py)
+    if league == "cfb" and len(m):
+        m = m[~m["game"].map(bowls.is_bowl_key)]
 
     def block(x):
         g = x[x["result"].isin(["W", "L"])]

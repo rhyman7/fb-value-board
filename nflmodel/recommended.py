@@ -75,7 +75,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import config as C, ledger as L, sheet as SH
+from . import bowls, config as C, ledger as L, sheet as SH
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "data" / "recommended"
@@ -638,6 +638,8 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
     picks = _read(picks_path(league, root), COLS)
     res = _read(results_path(league, root), RES_COLS).drop_duplicates("row_id")
     x = picks.merge(res.drop(columns=["graded_at"]), on="row_id", how="left")
+    # college bowls: graded, but left out of every record, the rolling total and the list (Ryan, Dec 20, 2026)
+    x = bowls.drop_bowls(x)
     lp = teaser_legs_path(root)
     legs = pd.read_csv(lp, dtype={"row_id": str, "game_id": str}).drop_duplicates(["row_id", "game_id"]) if league == "nfl" and lp.exists() else pd.DataFrame(columns=LEG_COLS)
     leg_close = {rid: [{"team": l.team, "line": float(l.line), "close": float(l.close_line), "p": float(l.leg_close_prob)} for l in y.itertuples()]
