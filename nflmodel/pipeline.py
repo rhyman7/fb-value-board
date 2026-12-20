@@ -387,7 +387,11 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
     try:
         bestbets.record(out["slate"]["games"], season, kick, C.DATA / "bestbets.csv", "nfl")
         n_bb = bestbets.grade(C.DATA / "bestbets.csv", C.DATA / "bestbets_results.csv", scores, close, lambda df: bets.curves(df, dist, "line"), halves=halves)
-        out["best_record"] = bestbets.summary(C.DATA / "bestbets.csv", C.DATA / "bestbets_results.csv")
+        try:                                      # I11 (Dec 19, 2026): the same bets at their first card entry; reported only
+            bestbets.grade_first(C.DATA / "bestbets.csv", C.DATA / "bestbets_first_results.csv", scores, close, lambda df: bets.curves(df, dist, "line"), halves=halves)
+        except Exception as exc:
+            print(f"  best bets at first appearance skipped ({exc})")
+        out["best_record"] = bestbets.summary(C.DATA / "bestbets.csv", C.DATA / "bestbets_results.csv", first_path=C.DATA / "bestbets_first_results.csv")
         say(f"  best bets record: {n_bb} graded")
     except Exception as exc:
         print(f"  best bets record skipped ({exc})")

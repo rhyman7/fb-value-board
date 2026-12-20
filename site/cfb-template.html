@@ -1518,6 +1518,7 @@ td .act { font-weight: 700; }
           <p class="note" id="bbrec-note"></p>
         </div>
         <div class="tiles" id="bbrec-tiles"></div>
+        <p class="note" id="bbrec-first" hidden></p>
         <div class="scroll"><table id="bbrec-weeks" aria-labelledby="bbrec-h"></table></div>
         <details class="data"><summary>Every Best Bet</summary><div class="scroll"><table id="bbrec-rows"></table></div><p class="note" id="bbrec-claim-note"></p></details>
       </section>
@@ -2494,6 +2495,8 @@ function renderBestBets() {
   kids.push(el("h1", lg + " best bets, Week " + state.week));
   const BR = DATA.best_record && (DATA.best_record.staked || DATA.best_record.all);   // B9: bets with a stake
   if (BR && BR.graded) kids.push(el("p", `Best Bets record so far${DATA.best_record.staked ? " (bets with a stake)" : ""}: ${BR.w}-${BR.l}${BR.p ? "-" + BR.p : ""} (${pct(BR.win_pct)}), ${spct(BR.roi)} per unit${BR.clv_n ? ", CLV " + spct(BR.clv) : ""}. Full record on the board's Model record page.`, "stamp"));
+  const BF = bbFirstLine(DATA.best_record);   // I11 (Dec 19, 2026)
+  if (BR && BR.graded && BF) kids.push(el("p", BF, "stamp"));
   kids.push(el("p", `Board built ${inp.generated || M.generated}${inp.market ? "; book prices as of " + inp.market + " UTC" : "; no book prices on file"}${inp.injuries ? "; injury report " + inp.injuries : ""}${inp.designations ? "; injury designations checked " + inp.designations : ""}. Results through ${M.games_through}. Bankroll $${comma(state.bankroll)}. Lines move: check the book before betting.`, "stamp"));
 
   /* 1. the card */
@@ -3195,6 +3198,15 @@ function bbClaim(r) {
   if (r.claim_ev == null) return { v: "(model " + spct(r.ev) + ")", cls: "dim" };
   return spct(r.claim_ev) + (CLAIM_WORD[r.claim_basis] ? " " + CLAIM_WORD[r.claim_basis] : "");
 }
+// Review item I11 (Dec 19, 2026): one line, the record's bets graded at their first card entry
+// (DATA.best_record.first), shown under the headline tiles and on the Best bets PDF's record line.
+function bbFirstLine(R) {
+  const F = R && R.first, f = F && (R.staked ? F.staked : F.all);
+  if (!f || !f.graded) return "";
+  const d = F.median_hours != null ? ` (median ${(F.median_hours / 24).toFixed(1)} days before kickoff)` : "";
+  const clv = f.clv_n ? `CLV ${spct(f.clv)}${f.clv_se_game != null ? " ± " + (100 * f.clv_se_game).toFixed(1) : ""} on ${f.clv_n}` : "no closing quote yet";
+  return `At first appearance${d}: ${clv}, return ${spct(f.roi)} per unit (${f.w}-${f.l}${f.p ? "-" + f.p : ""}), ${R.staked ? "bets with a stake" : "every bet"}, at the book, line and price when each was first listed. Shown for comparison; it doesn't change the record above.`;
+}
 (function bestRecord() {
   const R = DATA.best_record;
   if (!R) { $("#bbrec").hidden = true; return; }
@@ -3209,6 +3221,10 @@ function bbClaim(r) {
     tile("Return, one unit a bet", a.graded ? spct(a.roi) : "—", a.graded ? snum(a.units, 1) + " units" : (a.claimed_ev != null ? "Claimed EV " + spct(a.claimed_ev) : "")),
     tile("Profit at the card's stakes", a.staked > 0 && a.graded ? spct(a.return) : "—", a.staked > 0 ? "$" + comma(Math.round(a.profit * state.bankroll)) + " on $" + comma(Math.round(a.staked * state.bankroll)) + " staked, at the bankroll above" : "No stake yet"),
     tile("Closing line value", a.clv != null ? spct(a.clv) : "—", a.clv_n ? `Beat the close on ${a.beat_close} of ${a.clv_n}` : "Needs Pinnacle's closing quote"));
+  // Review item I11 (Dec 19, 2026): the same bets graded where each first appeared on the card. Reported, not judged.
+  const fl = bbFirstLine(R);
+  $("#bbrec-first").hidden = !fl;
+  if (fl) $("#bbrec-first").textContent = fl;
   const rec = r => [r.graded ? `${r.w}-${r.l}${r.p ? "-" + r.p : ""}` : "—", r.graded ? pct(r.win_pct) : "—", r.graded ? spct(r.roi) : "—", r.staked > 0 && r.graded ? spct(r.return) : "—", r.clv_n ? spct(r.clv) + " (" + r.beat_close + " of " + r.clv_n + ")" : "—"];
   table($("#bbrec-weeks"), [{ t: "Week, then kind", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return per unit" }, { t: "Profit on stakes" }, { t: "CLV (beat close)" }],
     [...R.by_week.slice().reverse().map(w => ["Week " + w.week + (w.season !== R.by_week[R.by_week.length - 1].season ? ", " + w.season : ""), w.n, ...rec(w)]),

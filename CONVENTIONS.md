@@ -1427,6 +1427,16 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
     weekly table adds a "Bets with a stake" and a "No-stake bets (on cards before Dec 17)" row;
     the Every Best Bet list keeps every row, a no-stake one reading "no stake". `all`, the by-week,
     by-kind and by-market blocks and the record files are unchanged. `tests/test_bestbets_staked.py`.
+  - **Also graded at first appearance (Dec 19, 2026, review item I11, Ryan's OK; reported, not judged).**
+    `bestbets.first` takes each record bet at its first entry with `on_card = 1` (book, line, price,
+    `first_at`; tier and stake stay the final entry's). `bestbets.grade_first` grades those with the
+    same scores, closes and key-number curve into its own append-only file, `data/bestbets_first_results.csv`
+    and `data/cfb/bestbets_first_results.csv` (both on the workflows' `git add` lists). The first build
+    grades every past bet from the closes it already reads; no credits. `best_record.first` holds
+    `staked`, `all` (each with `clv_se_game`, clustered by game) and `median_hours`; the page shows one
+    line under the tiles and the Best bets PDF one line under its record line (`bbFirstLine`). The
+    record, its files and every rule are unchanged; using this view for a rule is Ryan's dated
+    decision. `tests/test_bestbets_first.py`.
 - **The spread and totals card shows every model input.** A game page's "How the spread is
   built" rows add up to the raw model spread and total (`matchup.breakdown()`,
   `cfbmodel/board.py`). A feature added to `MARGIN_FEATS` or `TOTAL_FEATS` needs a row
