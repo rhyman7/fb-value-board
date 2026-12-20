@@ -142,13 +142,70 @@ def final(path: Path, now: dt.datetime | None = None) -> pd.DataFrame:
     return f.reset_index(drop=True)
 
 
+def first(path: Path, now: dt.datetime | None = None) -> pd.DataFrame:
+    """The bets `final` grades, each at its FIRST card entry (review item I11, Dec 19, 2026): the
+    book, line and price when it was first listed (on_card = 1), which is when it could first be
+    placed. Tier and stake stay the final entry's, so the groups match the headline. `first_at`
+    is that entry's time."""
+    f = final(path, now)
+    if f.empty:
+        return f.assign(first_at=pd.Series(dtype=str))
+    df = _read(path)
+    oc = df[df["on_card"].astype(float) == 1].sort_values("at", kind="stable").groupby("row_id", sort=False).head(1)
+    oc = oc.set_index("row_id")
+    f = f.copy()
+    for c in ("book", "line", "odds", "odds_net"):
+        f[c] = [oc.at[r, c] if r in oc.index else v for r, v in zip(f["row_id"], f[c])]
+    f["first_at"] = [oc.at[r, "at"] if r in oc.index else a for r, a in zip(f["row_id"], f["at"])]
+    return f
+
+
+def grade_first(path: Path, results_path: Path, scores: dict, close: dict | None = None, curve=None,
+                now: dt.datetime | None = None, halves: dict | None = None) -> int:
+    """Grade each record bet at its first card entry (I11) into its own append-only results file,
+    with the same scores, closes and key-number curve as `grade`. Reported, not judged."""
+    return L.grade_frame(first(path, now), results_path, scores, close, curve, now, halves)
+
+
+def first_summary(path: Path, results_path: Path, now: dt.datetime | None = None) -> dict | None:
+    """The record at first appearance (I11): bets with a stake and all bets, each with CLV and its
+    standard error clustered by game, and the median hours from first listing to kickoff."""
+    if not results_path.exists():
+        return None
+    f = first(path, now)
+    if f.empty:
+        return None
+    res = L._read(results_path, L.RES_COLS)
+    x = f.merge(res.drop(columns=["graded_at"]), on="row_id", how="inner")
+    if x.empty:
+        return None
+    for c in ("stake", "ev", "units", "clv"):
+        x[c] = pd.to_numeric(x[c], errors="coerce")
+    hrs = (pd.to_datetime(x["kickoff"], utc=True) - pd.to_datetime(x["first_at"].astype(str).str.replace(" ", "T"), utc=True)).dt.total_seconds() / 3600
+
+    def rec(y):
+        r = L._rec(y)
+        c = y[y["clv"].notna()]
+        r["clv_se_game"] = _clustered_se(c["clv"], c["game_id"]) if len(c) > 1 else None
+        return r
+    return {"staked": rec(x[x["stake"].fillna(0) > 0]), "all": rec(x),
+            "median_hours": round(float(hrs.median()), 1) if hrs.notna().any() else None}
+
+
+def _clustered_se(v: pd.Series, g: pd.Series) -> float:
+    """Standard error of the mean of v, clustered by g."""
+    v = v.astype(float).to_numpy()
+    d = pd.Series(v - v.mean()).groupby(g.to_numpy()).sum()
+    return round(float(np.sqrt((d ** 2).sum()) / len(v)), 4)
+
+
 def grade(path: Path, results_path: Path, scores: dict, close: dict | None = None, curve=None,
           now: dt.datetime | None = None, halves: dict | None = None) -> int:
     """Grade the final card's rows whose games have a score (ledger.grade_frame)."""
     return L.grade_frame(final(path, now), results_path, scores, close, curve, now, halves)
 
 
-def summary(path: Path, results_path: Path, now: dt.datetime | None = None) -> dict:
+def summary(path: Path, results_path: Path, now: dt.datetime | None = None, first_path: Path | None = None) -> dict:
     """For data.json: the record overall, by week, by tier and by market, and every row (newest
     first); plus `pending`, this week's card bets not yet kicked off (counted when they do)."""
     f = final(path, now)
@@ -174,7 +231,9 @@ def summary(path: Path, results_path: Path, now: dt.datetime | None = None) -> d
            "by_books": L.by_books(x),
            # review item B9 (Dec 19, 2026): the headline counts bets with a stake; until M45 (Dec 17,
            # 2026) the college card also listed the model's no-stake bets, kept here as no_stake.
-           "staked": L._rec(x[x["stake"].fillna(0) > 0]), "no_stake": L._rec(x[~(x["stake"].fillna(0) > 0)])}
+           "staked": L._rec(x[x["stake"].fillna(0) > 0]), "no_stake": L._rec(x[~(x["stake"].fillna(0) > 0)]),
+           # review item I11 (Dec 19, 2026): the same bets graded at their first card entry; reported, not judged
+           "first": first_summary(path, first_path, now) if first_path is not None else None}
     rows = x.sort_values(["kickoff", "game_id", "market", "side"], ascending=[False, True, True, True])
     out["rows"] = [{k: (None if (isinstance(v, float) and np.isnan(v)) else v) for k, v in r.items()}
                    for r in rows.drop(columns=["anchor_spread", "anchor_total", "on_card"]).to_dict("records")]
