@@ -2371,7 +2371,9 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   refresh lines, and `parlaylog.leg_result` for the Parlays record and the same-game pairs): in the
   box score, his number; not active, or active with no snap of any kind (`proplog.no_stats_status`),
   void; active and on the field with no stat line, a real 0; game or snap counts not in yet, not
-  graded yet (a parlay waits, at most `NO_SNAP_WAIT_DAYS`). Before Dec 14 the record voided any leg
+  graded yet (a parlay waits, at most `NO_SNAP_WAIT_DAYS`). If the snap counts still don't cover
+  the game after `NO_SNAP_WAIT_DAYS`, void (review item B17, Dec 19, 2026; before, a zero), as Prop
+  Ladder and the books settle it. Before Dec 14 the record voided any leg
   whose player was missing from the archive's box score, so unders by players who played and caught
   nothing were dropped instead of won. College legs keep "missing from the box score: void" (no
   college snap counts; `parlaylog.settler` returns None). **Sanctioned correction:**

@@ -287,7 +287,7 @@ def outcomes(seasons) -> tuple[pd.DataFrame, pd.DataFrame]:
 # An active player with no box-score line is graded as a zero only if the snap counts show him on the
 # field (any snap: offense, defense or special teams); with no snap the books void the prop (FanDuel:
 # void "only when a player does not play a snap"; DraftKings: one snap). Fix B1, Dec 4, 2026.
-NO_SNAP_WAIT_DAYS = 7     # how long to wait for a game's snap counts before grading as before
+NO_SNAP_WAIT_DAYS = 7     # how long to wait for a game's snap counts; after that, void (B17, Dec 19, 2026)
 
 
 def snap_info(seasons) -> tuple[set, set, set]:
@@ -311,8 +311,10 @@ def snap_info(seasons) -> tuple[set, set, set]:
 
 def no_stats_status(r: dict, snaps: tuple[set, set, set], now: dt.datetime | None = None) -> str:
     """For an active player with no box-score line: 'zero' (he played and recorded nothing, or his
-    snaps can't be checked), 'void' (the snap counts cover the game and he isn't in them) or 'wait'
-    (the game's snap counts aren't in yet)."""
+    snaps can't be checked), 'void' (the snap counts cover the game and he isn't in them, or they
+    still don't cover it NO_SNAP_WAIT_DAYS after kickoff) or 'wait' (the game's snap counts aren't
+    in yet). Until Dec 19, 2026 the last case graded as a zero; Prop Ladder and the books void it
+    (review item B17). No 2026 game had reached it: every logged game was in the snap counts."""
     pairs, games, ids = snaps
     key = (r["game_id"], str(r["player_id"]))
     if key in pairs or str(r["player_id"]) not in ids:
@@ -323,7 +325,7 @@ def no_stats_status(r: dict, snaps: tuple[set, set, set], now: dt.datetime | Non
     kick = pd.to_datetime(r.get("commence") or r.get("time"), utc=True, errors="coerce")
     if pd.notna(kick) and now - kick.to_pydatetime() < dt.timedelta(days=NO_SNAP_WAIT_DAYS):
         return "wait"
-    return "zero"
+    return "void"
 
 
 class Settle:
