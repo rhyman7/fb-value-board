@@ -51,6 +51,7 @@ sub("No data yet. Run python run.py to build the board.", "No data yet. Run pyth
 # ---- this week's matchups: college names, conferences and no targets ---------------------------
 sub('  const LEAGUE = "nfl";', '  const LEAGUE = "cfb";')
 sub('const LG = "nfl";', 'const LG = "cfb";')
+sub('const DZ_FILE = false;', 'const DZ_FILE = true;')   # only the college board has designations.json (B16, Dec 19, 2026)
 sub('const DASH_DIR = "/nfl";', 'const DASH_DIR = "/cfb";')
 sub('const REVIEW_DIR = "../review";', 'const REVIEW_DIR = "../../review";')   # the bet sheet: wind unders are an NFL bucket only
 

@@ -108,7 +108,7 @@ NEED = 100                        # graded picks before a track can be reviewed
 TRACKS = [
     ("cfb_spread_open", "cfb", "College spreads at the opener",
      "From week 5: the model is 2+ points off the opening spread, and still 2+ off the spread at the best of DraftKings, FanDuel and Kalshi. The pick is the model's side. From Dec 3, 2026: never at a price worse than -120.",
-     "Week 5 on, at the opening spread and -110: 53.9% in 2021-25 (721-616), 55.3% in 2026 before this record began (119-96). Not measured at these two books' prices."),
+     "Week 5 on, at the opening spread and -110: 53.9% in 2021-25 (721-616), 55.3% in 2026 before this record began (119-96). Not measured at these three books' prices."),
     ("cfb_total_open", "cfb", "College totals at the opener",
      "The model is 3+ points off the opening total, and still 3+ off the total at the best of DraftKings, FanDuel and Kalshi. From Dec 3, 2026: never at a price worse than -120.",
      "56.3% in 2021-25 (640-497); 43.1% in 2026 before this record began (69-91). Starts far behind."),

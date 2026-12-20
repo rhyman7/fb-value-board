@@ -1768,8 +1768,11 @@ const adoptNew = p => {
   return p;
 };
 if (DATA.players && Array.isArray(DATA.players.players)) DATA.players.players.forEach(adoptNew);
+// Only the college board has designations.json (Covers.com); the NFL page skips the request (review item B16,
+// Dec 19, 2026: it was a 404 on every NFL load). make_cfb_template.py sets this true for the college board.
+const DZ_FILE = false;
 const dzReady = Promise.race([
-  fetch("designations.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
+  (DZ_FILE ? fetch("designations.json", { cache: "no-cache" }) : Promise.resolve({ ok: false })).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !Array.isArray(j.players) || !j.checked) return;
     const age = (Date.now() - Date.parse(j.checked + "T00:00:00Z")) / 864e5;
     if (!(age <= 3.5)) return;
@@ -3508,7 +3511,7 @@ function bbFirstLine(R) {
     }
     const tb = typicalBox(p); if (tb) grid.append(tb);
     const fb = floorBox(p); if (fb) grid.append(fb);
-    grid.append(box("Prop Ladder", H("a", { href: "/prop-ladder/#" + new URLSearchParams({ sport: LG === "nfl" ? "NFL" : "CFB", player: p.name }).toString(), text: "True probability for each of his rungs" }), tx(", against DraftKings, FanDuel and Kalshi, when books have his props posted.")));
+    grid.append(box("Prop Ladder", H("a", { href: "/prop-ladder/#" + new URLSearchParams({ sport: LG === "nfl" ? "NFL" : "CFB", player: p.name }).toString(), text: "Model chance for each of his rungs" }), tx(", against DraftKings, FanDuel and Kalshi, when books have his props posted.")));
     if (t.out && t.out.length) grid.append(box("Teammates out", tx(t.out.map(o => `${o.name} (${o.pos}, ${o.status}${o.tgt_share >= 0.05 ? ", " + pctx(o.tgt_share) + " of targets" : ""}${o.car_share >= 0.1 ? ", " + pctx(o.car_share) + " of carries" : ""})`).join("; ") + ".")));
     return grid;
   }
@@ -4673,10 +4676,10 @@ function egBetCard(g, b) {
   const card = H("button", { type: "button", class: "eg-bet" + (isStale(b) ? " stale" : ""), style: "--tc:" + (side ? egTeam(side).fill : "#3a4569"), "aria-label": pickOf(b) + ", details", onclick: () => egDetails(g, b) },
     H("div", { class: "eg-bet-top" }, chip, H("div", {}, H("b", { text: pickOf(b) }), H("span", { class: "sub", text: g.away + " @ " + g.home + " · " + egWhen(g) }), pinNode(b)), H("span", { class: "eg-tag " + tagCls, text: tm.t })),
     H("div", { class: "eg-kvs" },
-      H("div", { class: "eg-kv" }, H("span", { text: se ? CHANCE_WORD[se.basis] : "True prob" }), H("b", { text: pct(p) })),
+      H("div", { class: "eg-kv" }, H("span", { text: se ? CHANCE_WORD[se.basis] : "Model chance" }), H("b", { text: pct(p) })),
       H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) })),
       H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), ev.lab || ev.sub ? H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") }) : null)),
-    p != null ? H("div", { class: "eg-prob", title: "True prob, with the break-even mark" }, H("i", { style: "width:" + (p * 100).toFixed(1) + "%" }), be ? H("u", { style: "left:" + (be * 100).toFixed(1) + "%" }) : null) : null,
+    p != null ? H("div", { class: "eg-prob", title: "Model chance, with the break-even mark" }, H("i", { style: "width:" + (p * 100).toFixed(1) + "%" }), be ? H("u", { style: "left:" + (be * 100).toFixed(1) + "%" }) : null) : null,
     H("div", { class: "eg-bet-foot" }, H("span", {}, q ? H("b", { text: bookName(q.book) + " " + qLine(b, q) + odds(q.odds) }) : null, q ? document.createTextNode(q.odds_net !== q.odds ? " (" + odds(Math.round(q.odds_net)) + " after fee)" : "") : document.createTextNode(egWhere(g, b, q)), postText(q) ? document.createTextNode(" · " + postText(q)) : null),
       H("span", { class: "eg-stake" }, st ? st.t + " " : "—", st ? H("small", { text: st.p + (st.bucket ? " · bucket" : "") }) : null)));
   return card;
@@ -4781,7 +4784,7 @@ function egDetails(g, b) {
     H("button", { type: "button", class: "eg-x", "aria-label": "Close", text: "✕", onclick: egClose })));
   const left = H("div", { class: "eg-dcol" }), right = H("div", { class: "eg-dcol" });
   left.append(H("div", { class: "eg-big4" },
-    H("div", { class: "eg-kv" }, H("span", { text: "True prob" }), H("b", { text: pct(p) }), H("em", { text: state.basis === "adj" ? "market-adjusted" : "raw model" })),
+    H("div", { class: "eg-kv" }, H("span", { text: "Model chance" }), H("b", { text: pct(p) }), H("em", { text: state.basis === "adj" ? "market-adjusted" : "raw model" })),
     H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) }), H("em", { text: "no vig" })),
     H("div", { class: "eg-kv" }, H("span", { text: "Price" }), H("b", { text: q ? odds(q.odds) : odds(b.odds) }), H("em", { text: q ? bookName(q.book) + " " + qLine(b, q).trim() + (q.odds_net !== q.odds ? ", " + odds(Math.round(q.odds_net)) + " after fee" : "") : "no book quote" })),
     H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") || " " }))));
@@ -4811,7 +4814,7 @@ function egDetails(g, b) {
       const show = i => {
         [...lad.children].forEach((x, j) => x.setAttribute("aria-pressed", String(j === i)));
         const [h, pr] = steps[i], posted = Math.abs(h - L) < 1e-6;
-        out.replaceChildren(H("div", { class: "eg-kv" }, H("span", { text: "True prob" }), H("b", { text: pct(pr) }), H("em", { text: (isTot ? (b.side === "over" ? "Over " : "Under ") + h : (side || "") + " " + line(h)) })),
+        out.replaceChildren(H("div", { class: "eg-kv" }, H("span", { text: "Model chance" }), H("b", { text: pct(pr) }), H("em", { text: (isTot ? (b.side === "over" ? "Over " : "Under ") + h : (side || "") + " " + line(h)) })),
           H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(pr) }), H("em", { text: "no vig" })));
         note.textContent = posted ? "The posted line" + (q ? ": " + bookName(q.book) + " " + odds(q.odds) + "." : ".") : "An alternate line: a book has to beat " + egFair(pr) + " here for it to be worth it.";
       };

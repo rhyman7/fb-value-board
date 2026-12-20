@@ -22,7 +22,7 @@ name: Kickoff refresh
 # line-movement alerts) and as a comment on the week's best-bets issue (GitHub emails it); one
 # issue per betting week (Tuesday to Monday, Eastern), the previous week's closed by the first
 # alert of the new week.
-# Only DraftKings and FanDuel are shown; a card bet neither qualifies is listed as not a bet
+# Only DraftKings, FanDuel and Kalshi are shown; a card bet none of them qualifies is listed as not a bet
 # there. Nothing is sent when the card is empty. Reading and sending only: it changes no file.
 
 on:
