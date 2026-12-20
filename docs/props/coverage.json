@@ -1,5 +1,5 @@
 {
- "written": "2026-12-20T02:57:36Z",
+ "written": "2026-12-20T10:49:44Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -282,19 +282,10 @@
  },
  "cfb": {
   "board_week": 20,
-  "board_built": "2026-12-20T02:51:00Z",
+  "board_built": "2026-12-20T10:47:00Z",
   "props_week": 20,
   "newest_price": "2026-12-19T22:59:52Z",
   "games": [
-   {
-    "id": "2026_20_TTU_MIA",
-    "week": 20,
-    "label": "TTU at MIA",
-    "kickoff": "2026-12-20T00:30:00Z",
-    "posted": true,
-    "pricing": "2026-12-18T12:55:25Z",
-    "close": "2026-12-19T22:59:52Z"
-   },
    {
     "id": "2026_20_APP_MTSU",
     "week": 20,
@@ -503,6 +494,15 @@
     "close": null
    },
    {
+    "id": "2026_20_MIA_UTAH",
+    "week": 20,
+    "label": "MIA at UTAH",
+    "kickoff": "2026-12-31T00:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
     "id": "2026_20_FLA_NEB",
     "week": 20,
     "label": "FLA at NEB",
@@ -552,6 +552,15 @@
     "week": 20,
     "label": "BYU at UGA",
     "kickoff": "2027-01-01T21:00:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_20_TEX_WAKE",
+    "week": 20,
+    "label": "TEX at WAKE",
+    "kickoff": "2027-01-02T01:00:00Z",
     "posted": false,
     "pricing": null,
     "close": null
