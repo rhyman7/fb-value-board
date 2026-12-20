@@ -25,6 +25,7 @@ Snapshots (--snap), per game, using only builds before its kickoff:
   hours:N     the last build at least N hours before kickoff
   all         every build (for a look at how a number moved)
 --kind corr returns the Parlays same-game links at every build (they belong to no one game).
+College bowl games are left out (Dec 20, 2026: bowls never count toward a test); Playoff games stay.
 Results are not joined here: the keys are the boards' own (game id; game|player id; game|player|
 stat|line|main/alt; game|market|label), so a recheck joins them to its graded results itself.
 """
@@ -102,6 +103,10 @@ def load(log: Path, league: str, col: str, kind: str | None = None, qty: str | N
     if kind == "corr":                                     # the same-game links: every build, no kickoff
         return out[["kind", "key", "qty", "game", "kickoff", "built", "live", "shadow", "drift"]].reset_index(drop=True)
     out = out[out["kickoff"].notna() & (out["built"] < out["kickoff"])]
+    if league == "cfb":    # college bowls are never scored (Ryan, Dec 20, 2026; nflmodel/bowls.py)
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from nflmodel import bowls
+        out = out[~out["game"].map(bowls.is_bowl_key)]
     if after:
         out = out[out["kickoff"] > pd.Timestamp(after, tz="UTC")]
     out = _snapshot(out, snap)

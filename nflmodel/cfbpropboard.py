@@ -34,7 +34,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import config as C, odds as O, parlays as PL, propdist as D, propmarket as PM, propoutlook as POUT, props as P
+from . import bowls, config as C, odds as O, parlays as PL, propdist as D, propmarket as PM, propoutlook as POUT, props as P
 from .cfbprops import LIVE
 from .propboard import _dump, _num
 
@@ -358,14 +358,17 @@ def build(now: dt.datetime | None = None, out_dir=OUT, payload: dict | None = No
             if len(up):                     # upcoming games: their newest prices replace first-seen rows
                 u = up[(up["season"] == season) & (up["week"] == week)]
                 shown = pd.concat([x[~x["game_id"].isin(up_games)], u], ignore_index=True)
-            body = {"season": int(season), "week": int(week), "summary": summary(x),
+            # college bowls: the props still show, but the week's and season's record and calibration
+            # leave them out (Ryan, Dec 20, 2026; nflmodel/bowls.py)
+            rec_x = x[~x["game_id"].map(bowls.is_bowl_key)] if int(week) == 20 else x
+            body = {"season": int(season), "week": int(week), "summary": summary(rec_x),
                     "props": [_rec(r) for r in shown.sort_values(["game_id", "player", "stat", "market", "line"]).to_dict("records")]}
             if len(u):
                 body["view"], body["priced_at"] = "latest_upcoming", priced_at
             _dump(out_dir / f, body)
             weeks.append({"file": f, "season": int(season), "week": int(week),
                           **{k: v for k, v in body["summary"].items() if not k.startswith("calibration")}})
-        season_rows = log
+        season_rows = log[~log["game_id"].map(bowls.is_bowl_key)]
     ix = {"updated": _now(), "league": "cfb", "flags_on": False, "market_tested": False, "weeks": weeks,
           "season": summary(season_rows) if len(season_rows) else {"props": 0}}
     _dump(out_dir / "index.json", ix)

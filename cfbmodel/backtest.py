@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from nflmodel import odds as O
+from nflmodel import bowls, odds as O
 from nflmodel.model import _blend_weight
 
 from . import bets as B
@@ -66,6 +66,9 @@ def summarize(frame: pd.DataFrame, graded: pd.DataFrame, dists: dict) -> dict:
     """The record in the NFL board's shape (so the same page reads it), plus the college splits:
     tuning seasons, 2020 and holdout, and the holdout by part of the season."""
     from .board import win_probs
+    # college bowls are left out of every backtest (Ryan, Dec 20, 2026; nflmodel/bowls.py): the model is
+    # still fit on them, but not scored on them; Playoff games stay
+    frame, graded = bowls.drop_bowls(frame, "game_id"), bowls.drop_bowls(graded, "game_id")
     f = frame[frame.played & frame.spread_line.notna() & frame.total_line.notna()].copy()
     f["period"] = period(f.season)
     wk = np.where(f.postseason == 1, 99, f.week)
@@ -77,7 +80,7 @@ def summarize(frame: pd.DataFrame, graded: pd.DataFrame, dists: dict) -> dict:
                           "w_total": round(float(x.w_total.iloc[0]), 3)} for s, x in f.groupby("season")],
            "by_week": [{"weeks": lab, **accuracy(f[m & (f.season >= C.HOLDOUT_FROM)])}
                        for lab, m in (("0-2", wk <= 2), ("3-5", (wk >= 3) & (wk <= 5)), ("6-9", (wk >= 6) & (wk <= 9)),
-                                      ("10+", (wk >= 10) & (wk < 99)), ("Bowls", wk == 99))]}
+                                      ("10+", (wk >= 10) & (wk < 99)), ("Playoff", wk == 99))]}
     g = graded.copy()
     g["period"] = period(g.season)
     rec = {}
@@ -129,7 +132,7 @@ def summarize(frame: pd.DataFrame, graded: pd.DataFrame, dists: dict) -> dict:
             cum += float(per.get((s, wv), 0.0))
             pts.append(round(cum, 2))
         series[name] = pts
-    out["cumulative"] = {"weeks": [f"{s} W{wv}" if wv < C.POSTSEASON_WEEK else f"{s} Bowls" for s, wv in weeks],
+    out["cumulative"] = {"weeks": [f"{s} W{wv}" if wv < C.POSTSEASON_WEEK else f"{s} Playoff" for s, wv in weeks],
                          "seasons": [int(s) for s, _ in weeks], "series": series}
     return out
 
@@ -178,6 +181,7 @@ def opening_report(games: pd.DataFrame, frame: pd.DataFrame, dists: dict | None 
     """The model against the opening spread (top level, the NFL page's shape) and the opening
     total (under "total"). `frame` should come from a run that assumes last week's starting
     quarterbacks and a typical wind: openers are posted before that news."""
+    frame = bowls.drop_bowls(frame, "game_id")   # college bowls never scored (Dec 20, 2026)
     f = frame[frame.played & frame.open_spread.notna() & frame.spread_line.notna()].copy()
     if not len(f):
         return None
@@ -262,6 +266,7 @@ def opening_report(games: pd.DataFrame, frame: pd.DataFrame, dists: dict | None 
 # --------------------------------------------------------------------------
 
 def wind_report(frame: pd.DataFrame, lo: float = 10.0, hi: float = 20.0) -> dict:
+    frame = bowls.drop_bowls(frame, "game_id")   # college bowls never scored (Dec 20, 2026)
     f = frame[frame.played & frame.total_line.notna() & (frame.indoor == 0) & (frame.wind_known == 1)].copy()
     f["under"] = np.sign(B.half(f.total_line) - f.total)
     dec = O.american_to_decimal(B.DEFAULT_PRICE)

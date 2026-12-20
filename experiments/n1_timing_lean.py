@@ -48,7 +48,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from nflmodel import market as M  # noqa: E402
+from nflmodel import bowls, market as M  # noqa: E402
 
 OUT = HERE / "out"
 CUT = pd.Timestamp("2026-12-20 05:00", tz="UTC")
@@ -81,6 +81,9 @@ def shadow_games(shadow: Path, league: str) -> pd.DataFrame:
         old = w["game_id"].str.match(r"^\d{4}_01_")
         new = w["game_id"].str.replace(r"^(\d{4})_01_", r"\1_20_", regex=True)
         w.loc[old & new.isin(ids), "game_id"] = new[old & new.isin(ids)]
+        # college bowls are never scored (Ryan, Dec 20, 2026; dated addendum in the plan, before the
+        # holdout was read); Playoff games stay in
+        w = w[~w["game_id"].map(bowls.is_bowl_key)]
     return w.sort_values(["game_id", "built"]).reset_index(drop=True)
 
 

@@ -46,6 +46,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import bowls
 from . import odds as O
 
 COLS = ["row_id", "flagged_at", "season", "week", "game_id", "data_id", "kickoff", "market", "side", "pick", "tier",
@@ -560,6 +561,8 @@ def summary(path: Path, results_path: Path) -> dict:
         return {"since": None, "rows": [], "all": empty, "kept": empty, "withdrawn": empty, "not_counted": empty, "by_tier": {}, "by_market": {}, "by_week": []}
     res = _read(results_path, RES_COLS)
     x = led.merge(res.drop(columns=["graded_at"]), on="row_id", how="left")
+    # college bowls: graded, but left out of every record and not listed (Ryan, Dec 20, 2026; nflmodel/bowls.py)
+    x = bowls.drop_bowls(x)
     dp = discovery_path(path)
     disc = _read(dp, DISC_COLS) if dp.exists() else pd.DataFrame(columns=DISC_COLS)
     x = x.merge(disc[["row_id", "disc"]].drop_duplicates("row_id"), on="row_id", how="left")

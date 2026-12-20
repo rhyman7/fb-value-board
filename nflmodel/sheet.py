@@ -433,6 +433,7 @@ def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
     markets (DERIV_MARKETS for the derivative rule); None = every market, as H-D3 reads it.
     None when the ledger can't be read."""
     import pandas as pd
+    from . import bowls
     from . import ledger as LG
     from pathlib import Path
     lp, rp = Path(ledger_path), Path(results_path)
@@ -440,6 +441,7 @@ def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
         return {"n": 0, "clv": None, "se": None}
     led, res = pd.read_csv(lp, dtype=str), pd.read_csv(rp, dtype=str)
     x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
+    x = bowls.drop_bowls(x)   # college bowls never count (Ryan, Dec 20, 2026)
     x = x[(x["tier"].fillna("") == "price") & (x["anchor"].astype(str).str.lower() == "pinnacle")
           & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
     if markets is not None:
@@ -482,6 +484,7 @@ def opener_release_stat(ledger_path, results_path, market: str) -> dict:
     ("Spread" or "Total"): graded `opener` ledger rows at ledger.MY_BOOKS (consensus rows have no
     book and are not counted), standard error clustered by game, as price_release_stat."""
     import pandas as pd
+    from . import bowls
     from . import ledger as LG
     from pathlib import Path
     lp, rp = Path(ledger_path), Path(results_path)
@@ -489,6 +492,7 @@ def opener_release_stat(ledger_path, results_path, market: str) -> dict:
         return {"n": 0, "clv": None, "se": None}
     led, res = pd.read_csv(lp, dtype=str), pd.read_csv(rp, dtype=str)
     x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
+    x = bowls.drop_bowls(x)   # college bowls never count (Ryan, Dec 20, 2026)
     x = x[(x["tier"].fillna("") == "opener") & (x["market"] == market)
           & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])

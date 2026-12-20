@@ -74,6 +74,9 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     say("Loading college data ...")
     games, tg, qb = data.load_all(refresh=refresh, verbose=verbose)
     season = int(games[games.played].season.max())
+    if refresh and dt.date.today().month in (12, 1):   # the college postseason list (bowls never count; nflmodel/bowls.py)
+        from nflmodel import bowls
+        say(f"  college postseason list: {bowls.refresh(season)} games added or changed")
     up_weeks, post_weeks = upcoming_weeks(games, season)
     n_espn = n_cfbd = 0
     if live and (up_weeks or post_weeks):

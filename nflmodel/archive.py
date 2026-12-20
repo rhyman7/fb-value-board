@@ -298,8 +298,22 @@ def shown_stake(b: dict) -> float:
                + [float(q.get("stake") or 0) for q in b.get("books") or []])
 
 
+def no_bowls(d: dict) -> dict:
+    """A week's archive without its college bowl games (games, results, players, actuals): college
+    bowls never count toward a record (Ryan, Dec 20, 2026; nflmodel/bowls.py). Other weeks unchanged."""
+    from . import bowls
+    out = [k for k, g in (d.get("games") or {}).items() if bowls.is_bowl(g.get("game_id") or "")]
+    if not out:
+        return d
+    keep = lambda m: {k: v for k, v in (m or {}).items() if k not in out}
+    return {**d, "games": keep(d.get("games")), "results": keep(d.get("results")),
+            "players": keep(d.get("players")), "actuals": keep(d.get("actuals"))}
+
+
 def summarize(d: dict) -> dict:
-    """A week's record: the board's side of each spread and total, the flagged bets, player misses."""
+    """A week's record: the board's side of each spread and total, the flagged bets, player misses.
+    College bowl games are left out (no_bowls)."""
+    d = no_bowls(d)
     rec = {"spread": [0, 0, 0], "total": [0, 0, 0], "bets": 0, "bet_wlp": [0, 0, 0], "units": 0.0, "staked": 0.0, "graded": 0,
            "clv_n": 0, "clv_sum": 0.0, "beat_close": 0, "pmiss": player_misses(d)}
     for gid, g in d["games"].items():
@@ -339,6 +353,7 @@ def write_index(root: Path = ARCH) -> list:
     rows = []
     for path in sorted(root.glob("*_w*.json")):
         d = json.loads(path.read_text())
+        d = no_bowls(d)
         rows.append({"file": path.name, "season": d["season"], "week": d["week"], "games": len(d["games"]),
                      "players": sum(len(v) for v in d["players"].values()), **summarize(d)})
     if rows:

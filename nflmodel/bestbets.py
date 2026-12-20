@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import ledger as L, sheet as SH
+from . import bowls, ledger as L, sheet as SH
 
 COLS = ["row_id", "at", "season", "week", "game_id", "data_id", "kickoff", "market", "side", "pick", "tier",
         "book", "line", "odds", "odds_net", "ev", "stake", "anchor_spread", "anchor_total", "on_card",
@@ -172,7 +172,7 @@ def first_summary(path: Path, results_path: Path, now: dt.datetime | None = None
     standard error clustered by game, and the median hours from first listing to kickoff."""
     if not results_path.exists():
         return None
-    f = first(path, now)
+    f = bowls.drop_bowls(first(path, now))   # college bowls never count (Ryan, Dec 20, 2026)
     if f.empty:
         return None
     res = L._read(results_path, L.RES_COLS)
@@ -208,12 +208,13 @@ def grade(path: Path, results_path: Path, scores: dict, close: dict | None = Non
 def summary(path: Path, results_path: Path, now: dt.datetime | None = None, first_path: Path | None = None) -> dict:
     """For data.json: the record overall, by week, by tier and by market, and every row (newest
     first); plus `pending`, this week's card bets not yet kicked off (counted when they do)."""
-    f = final(path, now)
+    # college bowls: graded, but left out of the record and not listed (Ryan, Dec 20, 2026; nflmodel/bowls.py)
+    f = bowls.drop_bowls(final(path, now))
     df = _read(path)
     pending = 0
     if not df.empty:
         now_ts = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
-        cur = _last(df)
+        cur = bowls.drop_bowls(_last(df))
         pending = int(((cur["on_card"].astype(float) == 1) & (pd.to_datetime(cur["kickoff"], utc=True) > now_ts)).sum())
     if f.empty:
         empty = L._rec(pd.DataFrame(columns=COLS + ["result", "units", "clv"]))

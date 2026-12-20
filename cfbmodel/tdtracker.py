@@ -31,7 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from nflmodel import config as NC, odds as O
+from nflmodel import bowls, config as NC, odds as O
 from nflmodel.dashfeed import norm
 
 from . import config as C
@@ -127,13 +127,22 @@ def build(season: int | None = None) -> dict:
         season = current_season()
     arch = _archive(season)
     sh = _shown(arch)
+    # college bowls are left out of the tracker (Ryan, Dec 20, 2026; nflmodel/bowls.py): week 20 ranks
+    # Playoff players only
+    if len(sh):
+        sh = sh[~bowls.is_bowl(sh["espn"].fillna(""))]
     pg = _box(season)
     prices = _prices(season, arch)
     res = _result(arch)
     played = {g for d in arch for g in (d.get("actuals") or {})}
     weeks = []
-    for w in sorted(set(sh.week)) if len(sh) else []:
-        c = sh[(sh.week == w) & sh.chance.notna()]
+    # week 20 (the Playoff, bowls left out above) is split by round, so a team that plays again is
+    # ranked once per round (Dec 20, 2026); each such entry carries "round"
+    sh = sh.assign(round=[bowls.round_of(e) if w == C.POSTSEASON_WEEK else None for e, w in zip(sh["espn"].fillna(""), sh["week"])]) if len(sh) else sh
+    order = {r: i for i, (_, r) in enumerate(reversed(bowls.ROUNDS))}
+    slots = sorted({(int(w), r if isinstance(r, str) else None) for w, r in zip(sh["week"], sh["round"])}, key=lambda t: (t[0], order.get(t[1], 9))) if len(sh) else []
+    for w, rnd in slots:
+        c = sh[(sh.week == w) & ((sh["round"] == rnd) if rnd else sh["round"].isna()) & sh.chance.notna()]
         if c.empty:
             continue
         x = _eligible(c, pg, w).sort_values("chance", ascending=False).head(TOP)
@@ -155,7 +164,7 @@ def build(season: int | None = None) -> dict:
                             if (best and hit is not None) else None})
         graded = [p for p in players if p["scored"] is not None]
         priced = [p for p in graded if p["ret10"] is not None]
-        weeks.append({"week": int(w), "source": "rebuilt" if x.backfilled.all() else "shown", "players": players,
+        weeks.append({"week": int(w), **({"round": rnd} if rnd else {}), "source": "rebuilt" if x.backfilled.all() else "shown", "players": players,
                       "complete": len(graded) == len(players) and len(players) > 0,
                       "scored": sum(p["scored"] for p in graded), "graded": len(graded),
                       "expected": round(sum(p["chance"] for p in graded), 2),

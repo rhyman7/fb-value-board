@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from . import archive as AR
+from . import bowls
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "review" / "data"
@@ -230,6 +231,8 @@ def week_facts(league: str, season: int, week: int, box: pd.DataFrame) -> dict |
         res = (A.get("results") or {}).get(gid)
         if not res or res.get("home_score") is None:
             continue
+        if league == "cfb" and bowls.is_bowl(g.get("game_id") or ""):
+            continue   # college bowls are left off the review (Ryan, Dec 20, 2026; nflmodel/bowls.py)
         key = int(g["game_id"]) if league == "cfb" else gid
         if league == "cfb":
             bx = box[box["game_id"] == key]
@@ -315,7 +318,7 @@ def week_facts(league: str, season: int, week: int, box: pd.DataFrame) -> dict |
         v = [abs(x["err"][k]) for x in games if x["err"][k] is not None]
         return round(sum(v) / len(v), 2) if v else None
     summary = {
-        "games": n, "graded_of": len(A["games"]),
+        "games": n, "graded_of": len(AR.no_bowls(A)["games"]) if league == "cfb" else len(A["games"]),
         "lean_spread": [sum(x["leans"].get("spread", {}).get("result") == r for x in games) for r in ("W", "L", "push")],
         "lean_total": [sum(x["leans"].get("total", {}).get("result") == r for x in games) for r in ("W", "L", "push")],
         "model_closer_margin": sum(abs(x["err"]["model_margin"]) < abs(x["err"]["market_margin"]) for x in games),
