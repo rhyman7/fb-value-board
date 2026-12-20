@@ -367,10 +367,14 @@ def test_overrides_starter_and_out(tmp_path):
     r = OV.apply_out(rows, ov)
     assert list(r.active) == [1, 0, 1] and r.report.iloc[1] == "Out"
     qrows = pd.DataFrame({"game_id": ["G1", "G2", "G2"], "player_id": ["qb-new", "qb-new", "qb-old"],
-                          "played": [True, False, False], "active": [1, 0, 1], "report": [np.nan, "Out", np.nan]})
+                          "played": [True, False, False], "active": [1, 0, 1], "report": [np.nan, "Out", np.nan],
+                          "status": ["ACT", "RES", "ACT"]})
     q = OV.apply_starters_players(qrows, ov)
     assert list(q.qb_force) == [0, 1, 0] and list(q.active) == [1, 1, 1]      # the named starter is in, whatever the report said
     assert q.report.iloc[1] is None
+    assert list(q.status) == ["ACT", "ACT", "ACT"]                            # not shown as on injured reserve
+    from nflmodel.players import status_label
+    assert status_label(q.status.iloc[1], q.report.iloc[1], upcoming=True) is None
 
 
 def test_overrides_file_is_valid():
