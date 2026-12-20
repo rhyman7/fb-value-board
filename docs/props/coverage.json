@@ -1,5 +1,5 @@
 {
- "written": "2026-12-20T01:37:54Z",
+ "written": "2026-12-20T01:55:26Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -282,7 +282,7 @@
  },
  "cfb": {
   "board_week": 20,
-  "board_built": "2026-12-20T01:26:00Z",
+  "board_built": "2026-12-20T01:52:00Z",
   "props_week": 20,
   "newest_price": "2026-12-19T22:59:52Z",
   "games": [
@@ -543,6 +543,15 @@
     "week": 20,
     "label": "BAY at MIZ",
     "kickoff": "2027-01-01T00:30:00Z",
+    "posted": false,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_20_IOWA_ND",
+    "week": 20,
+    "label": "IOWA at ND",
+    "kickoff": "2027-01-01T17:00:00Z",
     "posted": false,
     "pricing": null,
     "close": null
