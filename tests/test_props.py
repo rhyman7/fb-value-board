@@ -761,6 +761,12 @@ def test_active_player_with_no_snap_is_void_special_teams_stands(tmp_path, monke
     assert PLOG.no_stats_status(r, ({("2026_09_DAL_PHI", "00-1")}, covered, {"00-1"})) == "zero"   # special teams only: stands
     assert PLOG.no_stats_status(r, (set(), covered, set())) == "zero"                              # no pfr id: can't check
     assert PLOG.no_stats_status(r, (set(), covered, {"00-1"})) == "void"
+    # B17 (Dec 19, 2026): the counts never cover the game, and the wait is over: void, as Prop Ladder and the books
+    monkeypatch.setattr(PLOG, "NO_SNAP_WAIT_DAYS", 7)
+    late = pd.Timestamp("2026-11-20T00:00:00Z").to_pydatetime()
+    assert PLOG.no_stats_status(r, (set(), set(), {"00-1"}), now=late) == "void"
+    early = pd.Timestamp("2026-11-02T00:00:00Z").to_pydatetime()
+    assert PLOG.no_stats_status(r, (set(), set(), {"00-1"}), now=early) == "wait"
 
 
 def test_empty_answer_is_retried_once_then_alerts(tmp_path, monkeypatch):
