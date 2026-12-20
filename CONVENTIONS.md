@@ -1055,7 +1055,8 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   check task writes it from Covers.com's NCAAF injury page
   (https://www.covers.com/sport/football/ncaaf/injuries) and merges it through a PR like any
   other change, then starts **Update college board** so the board uses it; the Actions never
-  write it. Shape: `{source, url, checked: "YYYY-MM-DD", players: [{team, name, pos, d,
+  write it. Only the college page requests it (`DZ_FILE`, set true by `make_cfb_template.py`; review item B16,
+  Dec 19, 2026: the NFL page used to request it and get a 404). Shape: `{source, url, checked: "YYYY-MM-DD", players: [{team, name, pos, d,
   injury, updated, season}]}`: `team` is the board abbreviation, `name` the board's name for
   quarterbacks, backs and receivers (Covers' own, e.g. "J. Smith", for linemen and defense),
   `d` one of O, D, Q, P, `season` true when he is out for the season. What it does
@@ -1999,7 +2000,7 @@ bet sheet or its order, a stake, the generator, `data.json` or any Action.
     sharp line's chance at the book plus `bucket_lift`) and the bucket's EV at that price
     (`sheet.bucket_ev`, the Best Bets `claim_basis` "bucket"), labelled "bucket record" with
     Pinnacle's EV beneath; a price bet at the book that beats Pinnacle shows "Pinnacle chance" and
-    EV vs Pinnacle; model-sized bets keep "True prob" and record-adjusted first with the model's
+    EV vs Pinnacle; model-sized bets keep "Model chance" (called "True prob" until Dec 19, 2026, review item B16) and record-adjusted first with the model's
     claim under it. The bet sheet table and the Best bets PDF's EV column use the same number for
     bucket bets. A staked bet the line has moved 1+ point against says "Line moved against", not
     "Wait, or size down" (whether that should cut the stake is review item I1). The hero's third
