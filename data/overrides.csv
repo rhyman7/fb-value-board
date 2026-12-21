@@ -1,10 +1,4 @@
 game_id,team,kind,player_id,name,status,source
-2026_10_LAC_BAL,BAL,out,00-0034796,Lamar Jackson,Injured reserve,"Ravens.com Nov 1 + Yahoo Sports Nov 2: placed on IR (thumb surgery), min. 4 games"
-2026_10_LAC_BAL,BAL,out,00-0035993,Tyler Huntley,Injured reserve,"Yardbarker Nov 5 + The Fantasy Footballers Nov 5 (nflverse roster status RES, week 9): placed on IR (turf toe), season-ending"
-2026_10_SEA_LV,SEA,out,00-0034869,Sam Darnold,Out,"Seahawks HC Macdonald Nov 9 via NBC Sports + Yahoo Sports Nov 9: Darnold (quad, ribs) will not play Week 10 vs Raiders; Drew Lock expected to start"
-2026_10_SF_DAL,DAL,out,00-0038041,Jake Ferguson,Out,"dallascowboys.com Nov 9 (Schottenheimer: out 'multiple weeks', knee) + NBC Sports Nov 9"
-2026_10_SF_DAL,DAL,out,00-0037120,Tyler Goodson,Out,"dallascowboys.com Nov 9 (Schottenheimer: out 'multiple weeks', knee) + Yahoo Sports Nov 9"
-2026_10_LA_ARI,ARI,out,00-0038559,Michael Wilson,Out,"azcardinals.com Nov 9 (LaFleur: out for season, fractured neck) + DK Network Nov 10"
 2026_10_SEA_LV,SEA,starter,00-0035704,Drew Lock,,"Seahawks HC Macdonald Nov 9 via NBC Sports + Yahoo Sports Nov 9: Darnold out Week 10, Lock (oblique, 'good exam') expected to start; out rows don't change the game model's QB"
 2026_10_LAC_BAL,BAL,starter,00-0033119,Jacoby Brissett,,"nfelo qb_elos.csv, checked 2026-11-10: nfelo starts Jacoby Brissett, board had Tyler Huntley (auto, qbcheck)"
 2026_10_LA_ARI,ARI,starter,00-0041561,Carson Beck,,"azcardinals.com Nov 10 (Minshew placed on IR, torn UCL, season over; Beck makes first NFL start Sunday vs Rams) + NFL.com/NFL Network Nov 9-10"
