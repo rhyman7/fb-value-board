@@ -1225,11 +1225,20 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
 - **The bet sheet (both boards): `nflmodel/sheet.py`.** Every bet on a game entry carries
   `tier`, `gap`, `opener_gap`, `opener_src`, `move` and `why` (the docstring has the rules).
   The tiers are what the page's Bet sheet groups by: `price` (a retail price beats
-  Pinnacle's no-vig number by `PRICE_MIN`, 1%, with no model), `opener` (the model 2+ points
+  Pinnacle's no-vig number by `PRICE_MIN`, 1%, with no model; only for prices from −400 to
+  +400, see the price band below), `opener` (the model 2+ points
   off the opener, 3+ in college and on totals), `wind` (NFL only: an under in 10-19 mph), and
   `model` (anything else +EV on a spread or total). **Moneylines are never a bet outside the
   price tier**: on the graded bets since the holdout seasons they have lost at every claimed
-  edge. **College spreads are never the opener tier** (they lost against the opener on the
+  edge. **The price band** (`nflmodel/bets.FLAG_ODDS = (-400, 400)`, both boards, written down
+  Dec 21, 2026; the value itself is older): a quote's `ev_line` (its edge against the sharp
+  book's own no-vig number) is set only for prices from −400 to +400. A longer price never
+  gets `beats_sharp`, so it can't be a `price` bet, can't be the price bucket's book and isn't
+  counted in the "Beat Pinnacle" tile, even when its model edge (`ev_rec`) is positive. It is a
+  rule about which bets are flagged, so it changes only by Ryan's dated decision in
+  `claude/fix-decisions.md`. It is looked at again after the Jan 12, 2027 NFL moneyline
+  +300 cap test (`claude/plan-nfl-moneyline-longshot-cap-test-2026-12-03.md`).
+  **College spreads are never the opener tier** (they lost against the opener on the
   holdout seasons below 5 points; college totals are). **The opener tier is judged at the
   current line** (Oct 31, 2026): a side stays in it while the line has moved no more than
   `sheet.MOVED` (half a point) toward it, or the gap at the current line still clears the
