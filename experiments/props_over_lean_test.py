@@ -52,6 +52,24 @@ rules were written for) and "qb_rushing_out" (quarterback carries and quarterbac
 dropped), which is the one to read. Nothing else was changed.
 """
 from __future__ import annotations
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 
 import json
 import sys
@@ -191,7 +209,7 @@ def clv(fl: pd.DataFrame, cl: pd.DataFrame) -> dict:
 def live_2026() -> dict:
     """The live log so far: two-sided main lines, graded. our_p is the logged side's chance; the New
     projections' chance (prop_log_new.csv) where the board shows it."""
-    L = pd.read_csv(C.DATA / "props" / "prop_log.csv", low_memory=False)
+    L = pd.read_csv(_prop_log(C.DATA / "props" / "prop_log.csv"), low_memory=False)
     R = pd.read_csv(C.DATA / "props" / "prop_results.csv")
     N = pd.read_csv(C.DATA / "props" / "prop_log_new.csv")
     d = L.merge(R, on="row_id").merge(N[["row_id", "our_p_new"]], on="row_id", how="left")

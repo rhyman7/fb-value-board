@@ -16,6 +16,24 @@ more than 1 SE goes to Ryan first.
 Writes experiments/out/new_team_parity_t3.json (scores only, never PFF rows).
 """
 from __future__ import annotations
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 
 import json
 import pickle
@@ -75,7 +93,7 @@ def err(base, cand, st, groups, per) -> dict:
 def snaps_2026(kind: str) -> pd.DataFrame:
     """2026 main lines from the live prop log in the history files' shape (the 2026 history holds anytime TD
     only): one row per book and side, the last logged price of that snapshot kind per game, player, line."""
-    x = pd.read_csv(C.DATA / "props" / "prop_log.csv")
+    x = pd.read_csv(_prop_log(C.DATA / "props" / "prop_log.csv"))
     x = x[(x["season"] == 2026) & (x["snapshot"] == kind) & ~x["market"].str.endswith("_alternate")
           & (x["market"] != "player_anytime_td")].sort_values("time")
     rows = []

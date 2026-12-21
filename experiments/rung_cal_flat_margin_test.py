@@ -24,6 +24,24 @@ Reported, not judged: 2026 weeks 8-13 for piece 1, calibration by band, Murphy s
 Writes experiments/out/rung_cal_flat_margin_test.json (tuning) or ..._holdout.json. Changes nothing.
 """
 from __future__ import annotations
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 
 import json
 import sys
@@ -89,7 +107,7 @@ def stored(season: int, max_week: int | None = None) -> tuple[pd.DataFrame, dict
 
 def live(weeks) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """2026 live prop log: each rung's first `flag` row, graded. Returns (book-price rows, per-rung rows, accounting)."""
-    a = pd.read_csv(ROOT / "data" / "props" / "prop_log.csv", low_memory=False)
+    a = pd.read_csv(_prop_log(ROOT / "data" / "props" / "prop_log.csv"), low_memory=False)
     r = pd.read_csv(ROOT / "data" / "props" / "prop_results.csv")
     a = a[(a["one_sided"] == 1) & a["market"].isin(ALTS) & (a["snapshot"] == "flag") & a["week"].isin(list(weeks))]
     a = a.sort_values("time").drop_duplicates(["game_id", "player_id", "stat", "line", "side"])

@@ -1,6 +1,24 @@
 """(a) Week 13 (Dec 2-7): projection behind each logged prop snapshot (open/flag/refresh/close) vs the
 board's projection (docs/data.json from git) (i) at the commit just before the snapshot and (ii) the last
 board before kickoff. Main lines, over rows, 4 stats. Read-only (git show)."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os, json, subprocess, numpy as np, pandas as pd
 R = os.environ.get("REVIEW_REPOS", os.path.expanduser("~/rhyman7")); B = R + "/fb-value-board"
 log = subprocess.run(["git", "-C", B, "log", "--since=2026-11-30", "--format=%H %ct", "--", "docs/data.json"], capture_output=True, text=True).stdout.split("\n")
@@ -14,7 +32,7 @@ def board(h):
 def before(ts):
     c = [h for t, h in commits if t <= ts]; return c[-1] if c else None
 sm = {"player_pass_yds": "pass_yds", "player_rush_yds": "rush_yds", "player_reception_yds": "rec_yds", "player_receptions": "receptions"}
-pl = pd.read_csv(B + "/data/props/prop_log.csv", low_memory=False, dtype={"player_id": str})
+pl = pd.read_csv(_prop_log(B + "/data/props/prop_log.csv"), low_memory=False, dtype={"player_id": str})
 w = pl[(pl.week == 13) & (pl.side == "over") & pl.market.isin(sm)].copy(); w["stat"] = w.market.map(sm)
 w["ts"] = ((pd.to_datetime(w.time) - pd.Timestamp("1970-01-01")) // pd.Timedelta("1s")).astype(int)
 w["ko"] = pd.to_datetime(w.commence, utc=True, errors="coerce")

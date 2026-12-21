@@ -2695,9 +2695,13 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   the pipelines). `pytest.ini` limits collection to `tests/`: the `experiments/*_test.py`
   scripts are run by hand, and a `test_*` function in one of them would otherwise break the
   Update board Actions' test step.
-- If a template changed: `python site/make_cfb_template.py`, then rebuild both boards
-  (`python run.py --no-backtest`, `python run_cfb.py --no-backtest`) and commit the generated
-  `docs/` files with the template.
+- If a template changed: `python site/make_cfb_template.py` and commit `site/cfb-template.html`
+  with the template. Rebuild both boards locally to check them (`python run.py --no-backtest`,
+  `python run_cfb.py --no-backtest`), but leave the rebuilt `docs/` pages out of the pull request:
+  the board builds commit `docs/` several times a day, so a pull request carrying them goes stale
+  and conflicts. After the merge, start Update college board, then Update board (they share the
+  `board-commits` group), or let the next scheduled build publish the change. (Dec 21, 2026: the
+  rule had said to commit the pages; #685, #687 and #688 didn't, and this is how it is done.)
 - Serve the repo root (`python -m http.server`) and load the landing page and both boards'
   sections you touched at desktop and phone widths with no page errors.
 

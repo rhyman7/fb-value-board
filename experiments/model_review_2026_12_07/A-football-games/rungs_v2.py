@@ -3,6 +3,24 @@ game/player/stat/line), graded in prop_results.csv. College: data/props/cfb_prop
 logged per game/player/stat/line), graded here from docs/cfb/archive/<wk>.json 'actuals' (player missing = skipped).
 Each DK/FD price is a row; SEs clustered by game. Compares Brier of RUNG_CAL / CFB_RUNG_CAL (the code's tables, read
 from nflmodel/parlays.py), implied/1.10 (flat 10% margin), raw implied; bias = mean(hit - chance) by band."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os, sys, json, glob, numpy as np, pandas as pd
 REPO=os.environ.get('REVIEW_REPOS',os.path.expanduser('~/rhyman7'))+'/fb-value-board'
 sys.path.insert(0,REPO)
@@ -27,7 +45,7 @@ def rep(x,cal_name,lab):
     t=x.groupby('band',observed=True).apply(lambda b: pd.Series(dict(n=len(b),implied=b.imp.mean(),cal=b.cal.mean(),hit=b.y.mean(),bias_se=cl(b.y-b.cal,b.g)[1])),include_groups=False)
     print(t.round(3).to_string().replace('\n','\n     '))
 # NFL
-a=pd.read_csv(REPO+'/data/props/prop_log.csv',low_memory=False); r=pd.read_csv(REPO+'/data/props/prop_results.csv')
+a=pd.read_csv(_prop_log(REPO+'/data/props/prop_log.csv'),low_memory=False); r=pd.read_csv(REPO+'/data/props/prop_results.csv')
 a=a[(a.one_sided==1)&a.market.str.endswith('_alternate')&(a.snapshot=='flag')].merge(r[['row_id','result']],on='row_id')
 a=a[a.result.isin(['win','loss'])].sort_values('time').drop_duplicates(['game_id','player_id','stat','line','side'])
 rows=[]

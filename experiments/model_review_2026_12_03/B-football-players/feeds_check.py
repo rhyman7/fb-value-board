@@ -1,6 +1,24 @@
 """Football data feeds and scheduled tasks: how often bad or missing data reached a live board.
 Read-only on git clones (history fetched with --depth=300). Prints tables.
 """
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os as _os  # review paths: set REVIEW_REPOS (folder holding the repo clones) and REVIEW_WORK (scratch folder)
 REPOS = _os.environ.get("REVIEW_REPOS", _os.path.expanduser("~/rhyman7"))
 WORK = _os.environ.get("REVIEW_WORK", _os.path.expanduser("~/review/work"))
@@ -41,7 +59,7 @@ for lg in ['nfl', 'cfb']:
         print('    gap', ts[i-1], '->', ts[i], f'{g[i]:.0f} h')
 
 print('\n=== NFL prop snapshots: games with a pricing (flag) and a close snapshot ===')
-pl = pd.read_csv(B + 'data/props/prop_log.csv', usecols=['snapshot', 'week', 'game_id', 'event_id', 'time', 'commence'])
+pl = pd.read_csv(_prop_log(B + 'data/props/prop_log.csv'), usecols=['snapshot', 'week', 'game_id', 'event_id', 'time', 'commence'])
 arch = {}
 for fn in sorted(glob.glob(B + 'docs/archive/2026_w*.json')):
     d = json.load(open(fn))

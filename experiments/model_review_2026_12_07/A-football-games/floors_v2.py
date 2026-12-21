@@ -3,6 +3,24 @@ Floors from the frozen weekly archive (docs/archive/<wk>.json players[].floor, a
 Rungs: data/props/prop_log.csv alternate over rungs (one_sided=1), earliest 'flag' snapshot, graded in prop_results.csv.
 For each player-stat with a floor, the highest rung whose line is below the floor ('under-floor top rung'),
 each DK/FD price: hit rate, RUNG_CAL chance, flat ROI at that price."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os as _os  # review paths: set REVIEW_REPOS (folder holding the repo clones) and REVIEW_WORK (scratch folder)
 REPOS = _os.environ.get("REVIEW_REPOS", _os.path.expanduser("~/rhyman7"))
 WORK = _os.environ.get("REVIEW_WORK", _os.path.expanduser("~/review/work"))
@@ -22,7 +40,7 @@ for f in sorted(glob.glob(B+'docs/archive/2026_w*.json')):
             for k,v in (p.get('floor') or {}).items():
                 st={'pass':'pass_yds','rush':'rush_yds','rec':'rec_yds'}.get(k)
                 if st and v and v.get('floor') is not None: fl[(p['game'],p['id'],st)]=v['floor']
-a=pd.read_csv(B+'data/props/prop_log.csv',low_memory=False); r=pd.read_csv(B+'data/props/prop_results.csv')
+a=pd.read_csv(_prop_log(B+'data/props/prop_log.csv'),low_memory=False); r=pd.read_csv(B+'data/props/prop_results.csv')
 a=a[(a.one_sided==1)&a.market.str.endswith('_alternate')&(a.snapshot=='flag')].merge(r[['row_id','result']],on='row_id')
 a=a[a.result.isin(['win','loss'])].sort_values('time').drop_duplicates(['game_id','player_id','stat','line'])
 a['floor']=[fl.get((g,p,s)) for g,p,s in zip(a.game_id,a.player_id,a.stat)]

@@ -31,6 +31,24 @@ score (holdout 2026 weeks 8-13, the live prop log; weeks 8-10 and 11-13 also rep
   main line, team projected to lose by 7+).
 """
 from __future__ import annotations
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 
 import json
 import sys
@@ -77,7 +95,7 @@ def mains_2025() -> pd.DataFrame:
 
 
 def mains_2026() -> pd.DataFrame:
-    log = pd.read_csv(C.DATA / "props" / "prop_log.csv", low_memory=False)
+    log = pd.read_csv(_prop_log(C.DATA / "props" / "prop_log.csv"), low_memory=False)
     m = log[(log["snapshot"] == "flag") & log["market"].isin(MAIN) & log["book"].isin(BOOKS)].copy()
     m["stat"], m["side"] = m["market"].map(MAIN), m["side"].str.lower()
     m = m.sort_values("time")

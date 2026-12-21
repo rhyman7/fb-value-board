@@ -2,10 +2,28 @@
 games). proplog.grade looks up game-day availability by (season, week, team, player_id), so a wrong week can
 turn 'active, no stats' into 'did not play' (void). Checks voids against nflverse snap counts.
 Usage: python fb_week_label_voids.py <fb repo> <ext dir>"""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import sys, os
 import pandas as pd
 REPO, EXT = sys.argv[1], sys.argv[2]
-log = pd.read_csv(os.path.join(REPO, "data/props/prop_log.csv"), dtype={"player_id": str}, low_memory=False)
+log = pd.read_csv(_prop_log(os.path.join(REPO, "data/props/prop_log.csv")), dtype={"player_id": str}, low_memory=False)
 res = pd.read_csv(os.path.join(REPO, "data/props/prop_results.csv"))
 x = log[log.snapshot == "flag"].merge(res, on="row_id")
 x["gw"] = x.game_id.str.split("_").str[1].astype(int)

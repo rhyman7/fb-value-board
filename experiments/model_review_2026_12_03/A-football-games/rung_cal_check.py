@@ -3,6 +3,24 @@
 One row per player/stat/line (earliest 'flag' snapshot), each DK/FD price separately.
 Compares Brier of: raw implied (vig in), RUNG_CAL(implied), implied/1.10 (flat margin), and the log's own 'fair'.
 Also the college CFB_RUNG_CAL on data/props/cfb_prop_log.csv if graded results exist."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os as _os  # review paths: set REVIEW_REPOS (folder holding the repo clones) and REVIEW_WORK (scratch folder)
 REPOS = _os.environ.get("REVIEW_REPOS", _os.path.expanduser("~/rhyman7"))
 WORK = _os.environ.get("REVIEW_WORK", _os.path.expanduser("~/review/work"))
@@ -15,7 +33,7 @@ RUNG_CAL = [(0.0, 0.0), (0.0561, 0.0361), (0.1651, 0.1326), (0.3225, 0.2868), (0
 xs,ys=zip(*RUNG_CAL)
 def imp(a):
     a=float(a); return 100/(a+100) if a>0 else -a/(-a+100)
-a=pd.read_csv(D+'prop_log.csv',low_memory=False); r=pd.read_csv(D+'prop_results.csv')
+a=pd.read_csv(_prop_log(D+'prop_log.csv'),low_memory=False); r=pd.read_csv(D+'prop_results.csv')
 a=a[(a.one_sided==1)&a.market.str.endswith('_alternate')&(a.snapshot=='flag')]
 a=a.merge(r[['row_id','result']],on='row_id')
 a=a[a.result.isin(['win','loss'])]

@@ -2,13 +2,31 @@
 not only the 36 the Recommended track published: side=under, two-sided main line, model over chance < 0.35,
 stats receptions, rec_yds, and RB rush_yds / rush attempts. Earliest 'flag' snapshot per player/stat/line,
 price = the logged best of DK/FD. Flat ROI, and CLV from prop_results.clv_ev where graded."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os as _os  # review paths: set REVIEW_REPOS (folder holding the repo clones) and REVIEW_WORK (scratch folder)
 REPOS = _os.environ.get("REVIEW_REPOS", _os.path.expanduser("~/rhyman7"))
 WORK = _os.environ.get("REVIEW_WORK", _os.path.expanduser("~/review/work"))
 PFF = _os.environ.get("REVIEW_PFF", _os.path.expanduser("~/pff-data"))
 import pandas as pd, numpy as np
 D=REPOS+'/fb-value-board/data/props/'
-a=pd.read_csv(D+'prop_log.csv',low_memory=False); r=pd.read_csv(D+'prop_results.csv')
+a=pd.read_csv(_prop_log(D+'prop_log.csv'),low_memory=False); r=pd.read_csv(D+'prop_results.csv')
 a=a[(a.one_sided==0)&(a.side=='under')&(a.snapshot=='flag')].merge(r,on='row_id')
 print('stats in log:',sorted(a.stat.unique()))
 keep=a.stat.isin(['receptions','rec_yds'])|(a.stat.isin(['rush_yds','carries','rush_att'])&(a.pos=='RB'))
