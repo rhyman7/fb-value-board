@@ -90,7 +90,9 @@ Rules (market and availability: the same ones the tasks followed):
                  once, at the first check after it appears (since the previous Watchdog run): an
                  NFL game that kicked off with no closing snapshot (only while the closing clock
                  is on), a game left unpriced 3 hours after its daily run (NFL and college), or the
-                 Props section's week not matching the board's 3 hours after a build. Each is
+                 Props section's week not matching the board's 3 hours after a build (NFL Props one
+                 week ahead, normal around a Monday night game: only from 24 hours after the last
+                 kickoff of the board's week, Dec 21, 2026). Each is
                  written to ALERT_FILE; the Action then fails its last step, so GitHub emails, and
                  the chain carries on. It starts nothing for these.
   Injury files   (fix C7, Dec 4, 2026; the college injury tags once went 55 hours, Nov 29 - Dec 1.)
@@ -100,7 +102,10 @@ Rules (market and availability: the same ones the tasks followed):
                  newer of the file's own time and the last successful run of the Action that writes
                  it, since those Actions commit only when something changed. The conference
                  availability file counts only from Wednesday 00:00 to Sunday 06:00 ET, when reports
-                 are posted (none run Saturday night to Monday evening). Same rules as the status
+                 are posted (none run Saturday night to Monday evening). The college injury tags count
+                 only while the CFB dashboard's week has a game still to play in the next 7 days
+                 (Dec 21, 2026: the daily update has no team to read after the week's last game, which
+                 raised false alerts on Dec 7 and 14). Same rules as the status
                  page (rhyman7.github.io/status/): change both together. Alerts only; starts nothing.
   Dashboards     (Dec 7, 2026; the CFB dashboard went Dec 3 - Dec 6 without a data refresh over
                  championship weekend.) In a game week, raise an alert when a dashboard's data file
@@ -178,6 +183,9 @@ INJURY_FILES = (
     ("College conference availability reports", "cfb", "https://rhyman7.github.io/cfb/data/availability.json", "fetched", ("cfb", "fetch-availability.yml"), 24, True),
 )
 GAME_WEEK_DAYS = 7
+# Files the daily update refreshes only for teams with a game still to play on the dashboard's week: name ->
+# the dashboard's data file (its weekGames). If that can't be read, the ordinary game-week rule applies.
+TO_PLAY = {"College injury tags": "https://rhyman7.github.io/cfb/data/data.json"}
 # Dec 7, 2026: the dashboards' data files, written once a day by the dashboard daily update tasks
 # (Claude scheduled tasks, so there is no Action run to read). 54 h is the status page's red line.
 DASHBOARD_FILES = (
@@ -368,8 +376,8 @@ def coverage_alerts(cov: dict, since: datetime, now: datetime, clock: bool) -> l
                 out.append(f"NFL props: {g['label']} kicked off {ko:%a %H:%M} UTC with no closing snapshot")
             if st["pricing"] == "missing" and since < slot_due <= now:
                 out.append(f"{names[lg]} props: {g['label']} ({ko:%a %H:%M} UTC) has no pricing snapshot after the {slot:%a %H:%M} UTC run")
-        built = R._t(b.get("board_built"))
-        if built and b.get("props_week") != b.get("board_week") and since < built + timedelta(hours=3) <= now:
+        off = R.week_off_due(lg, b)
+        if off and since < off <= now:
             out.append(f"{names[lg]} props: the Props section is on Week {b.get('props_week')}, the board on Week {b.get('board_week')}")
     return out
 
@@ -379,6 +387,11 @@ def game_week(t: datetime, kickoffs: list[datetime]) -> bool:
     return any(abs(k - t) <= timedelta(days=GAME_WEEK_DAYS) for k in kickoffs)
 
 
+def games_to_play(t: datetime, kickoffs: list[datetime]) -> bool:
+    """A game kicks off after `t` and within the next 7 days."""
+    return any(timedelta(0) < k - t <= timedelta(days=GAME_WEEK_DAYS) for k in kickoffs)
+
+
 def report_days(t: datetime) -> bool:
     """Wednesday 00:00 to Sunday 06:00 ET: when the conference availability reports are posted."""
     et = t.astimezone(ET)
@@ -386,10 +399,11 @@ def report_days(t: datetime) -> bool:
 
 
 def injury_overdue(t: datetime, last: datetime | None, limit_h: float, report_only: bool,
-                   kickoffs: list[datetime]) -> int | None:
+                   kickoffs: list[datetime], to_play: bool = False) -> int | None:
     """At time `t`: None if the file is within its limit (or the rule doesn't apply then); otherwise
     how many whole days past the limit it is (0 in the first 24 hours)."""
-    if not game_week(t, kickoffs) or (report_only and not report_days(t)):
+    in_scope = games_to_play(t, kickoffs) if to_play else game_week(t, kickoffs)
+    if not in_scope or (report_only and not report_days(t)):
         return None
     if last is None:
         return 0
@@ -399,10 +413,11 @@ def injury_overdue(t: datetime, last: datetime | None, limit_h: float, report_on
 
 def injury_alerts(items: list[dict], since: datetime, now: datetime) -> list[str]:
     """Each injury file newly overdue in (since, now], plus once more for each further 24 hours.
-    `items`: dicts with name, last (datetime or None), limit_h, report_only, kickoffs."""
+    `items`: dicts with name, last (datetime or None), limit_h, report_only, kickoffs, and to_play for a
+    file that counts only while a game is still to play."""
     out = []
     for it in items:
-        args = (it["last"], it["limit_h"], it["report_only"], it["kickoffs"])
+        args = (it["last"], it["limit_h"], it["report_only"], it["kickoffs"], it.get("to_play", False))
         n_now, n_then = injury_overdue(now, *args), injury_overdue(since, *args)
         if n_now is None or (n_then is not None and n_then >= n_now):
             continue
@@ -445,10 +460,20 @@ def injury_items(now: datetime, files=INJURY_FILES) -> list[dict]:
             print(f"{name}: no refresh time could be read; not checked.")
             continue
         last = max(times)
+        ks, to_play = kicks[lg], False
+        if name in TO_PLAY:
+            try:
+                ks = [_t(g["start"]) for g in _get_json(f"{TO_PLAY[name]}?t={int(now.timestamp())}")["weekGames"]
+                      if g.get("start") and not g.get("completed")]
+                to_play = True
+            except Exception as e:
+                print(f"{name}: the dashboard's games could not be read ({str(e)[:80]}); using the board's.")
+        scope = ("games still to play" if games_to_play(now, ks) else "no game left to play in the next 7 days") if to_play \
+            else ("game week" if game_week(now, ks) else "no game within 7 days")
         print(f"{name}: last refreshed {last:%a %H:%M} UTC ({(now - last).total_seconds() / 3600:.1f} h ago; "
               f"limit {limit_h} h{', Wed-Sat report days only' if report_only else ''}; "
-              f"{'game week' if game_week(now, kicks[lg]) else 'no game within 7 days'}).")
-        items.append({"name": name, "last": last, "limit_h": limit_h, "report_only": report_only, "kickoffs": kicks[lg]})
+              f"{scope}).")
+        items.append({"name": name, "last": last, "limit_h": limit_h, "report_only": report_only, "kickoffs": ks, "to_play": to_play})
     return items
 
 
