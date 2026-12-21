@@ -1,5 +1,5 @@
 {
- "written": "2026-12-21T12:03:40Z",
+ "written": "2026-12-21T12:55:36Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -185,16 +185,16 @@
   "board_week": 20,
   "board_built": "2026-12-20T23:13:00Z",
   "props_week": 20,
-  "newest_price": "2026-12-20T12:55:38Z",
+  "newest_price": "2026-12-21T12:55:36Z",
   "games": [
    {
     "id": "2026_20_APP_MTSU",
     "week": 20,
     "label": "APP at MTSU",
     "kickoff": "2026-12-21T16:00:00Z",
-    "posted": false,
-    "pricing": null,
-    "close": null
+    "posted": true,
+    "pricing": "2026-12-20T12:55:38Z",
+    "close": "2026-12-21T12:55:36Z"
    },
    {
     "id": "2026_20_WMU_TXST",
@@ -210,8 +210,8 @@
     "week": 20,
     "label": "DEL at M-OH",
     "kickoff": "2026-12-22T18:30:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-21T12:55:36Z",
     "close": null
    },
    {
@@ -219,8 +219,8 @@
     "week": 20,
     "label": "TOL at GASO",
     "kickoff": "2026-12-22T22:00:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-21T12:55:36Z",
     "close": null
    },
    {
@@ -228,8 +228,8 @@
     "week": 20,
     "label": "ASU at WASH",
     "kickoff": "2026-12-23T01:30:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-21T12:55:36Z",
     "close": null
    },
    {
