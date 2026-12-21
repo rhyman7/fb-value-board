@@ -1,0 +1,122 @@
+{
+ "by": "claude",
+ "week_by": "claude",
+ "week_notes": [
+  "The Playoff so far: the four first-round games (Dec 18-19). Bowl games are left off this review. Side leans 2-2, total leans 3-1. On the merits: sides 1-1 (TTU +7.5 won, IU +1 lost), totals 2-0 (the IU-BYU and IOWA-TENN overs). Chance decided the rest.",
+  "Average miss on the margin: model 6.47, market 6.62, about level. On the total: model 5.75, market 9.12, the model closer in 3 of 4. Two margins were nearly exact (IOWA-TENN within 0.6, TTU-MIA within 0.4). Four games is far too few to read anything into.",
+  "Biggest real misses: IU by 4.1 against BYU by 10, with a 100-yard interception return in it, and BOIS-TEX (10.8 off after BOIS lost its quarterback).",
+  "Injuries during games shaped the week: Madsen (BOIS QB), Bishop (TENN's lead back, first drive) and Richard (IU's lead back, first quarter). Nothing before kickoff could price those.",
+  "Repeats from earlier weeks: projected players who didn't play (Moa, Baker, Howard, Carter, Upshaw), and backs whose role had already shrunk in the previous game (J'Koby Williams). Two gaps in the chance ledger also showed: a quarterback recovering his own fumble for a TD is counted as a return TD, and overtime points aren't counted at all.",
+  "Players: 33 of 75 scored projections were met (44%) and 44 (59%) reached the model's typical number. Three players left early (4 stat lines) and aren't counted; 7 projected players had no stats. The shut-out scorecard wasn't built (the private snap data wasn't reachable).",
+  "Staked bets: 1-0, +0.88 units (IOWA-TENN over 37)."
+ ],
+ "games": {
+  "2026_20_IU_BYU": {
+   "by": "claude",
+   "headline": "BYU beat IU 31-21, so IU +1 lost, and the model (IU by 4.1) was on the wrong team. The over 44 won with 52. The night's biggest play was a 100-yard interception return on IU's opening drive.",
+   "verdict": {
+    "spread": "L",
+    "total": "W"
+   },
+   "right": [
+    "Over 44 won with 52 points. The model's 48.5 was closer than the market (missed by 3.5 against 8). IU scored on 4 of 9 drives and BYU put up 3.9 points a drive; it went over at 5:40 of the third, with 7 of the points coming from a return.",
+    "Josh Hoover threw for 224 (183 projected) and Charlie Becker caught 116 (72): IU trailed by 9+ on 71% of its plays and had to throw."
+   ],
+   "wrong": [
+    "IU +1 lost: the model had IU by 4.1 and missed by 14.1 (market 9). IU won play for play (success 51% to 48%, EPA +0.13 to +0.10), but threw 2 interceptions in or near the end zone.",
+    "Turbo Richard ran for 17 on 4 carries (64.5 on 12.6 projected). His last carry was at 7:30 of the first; Yahoo Sports' live blog had him leaving hurt on that play. It is an injury, not a projection miss.",
+    "Legend Glasker caught 6 on 2 targets (64 projected, after 161 last time out). BYU used him as a runner instead: 41 yards on 2 carries, one a 34-yard reverse.",
+    "Nick Marsh had 3 on 4 targets (54 projected) after 12 in the previous game: two quiet games running while Becker took the yards. LJ Martin needed 17 carries for 43 (71 projected)."
+   ],
+   "chance": [
+    "Faletau Satuala returned Hoover's goal-line pass 100 yards for a TD (Salt Lake Tribune). The chance ledger takes off 7 points, but IU was at the goal line about to score itself, so the true swing was nearer two scores. With the ledger's even luck BYU still wins by 4.5, so the side stays a loss on the merits."
+   ],
+   "improve": [
+    "IU was 3-10 against the spread coming in, and the model leaned its way again. One team is not evidence. Field Level Media's preview had two IU offensive line starters and a cornerback already out; a possibility is that the rating still held the healthier team.",
+    "Possibility: both teams came off a break (IU 13 days, BYU 20), and IU travelled two time zones to a cold night (36 degrees).",
+    "Data check: Sione Moa (30 rushing yards projected) had no stats. When was that known?"
+   ]
+  },
+  "2026_20_IOWA_TENN": {
+   "by": "claude",
+   "headline": "IOWA won 25-24 at TENN on a fumble its own quarterback fell on in the end zone with 2:35 left. The model (IOWA by 0.4) was almost exact, but that bounce made the +3.5 cover, so the side goes to chance. The over 37 won with 49.",
+   "verdict": {
+    "spread": "chance",
+    "total": "W"
+   },
+   "right": [
+    "Over 37 won with 49 (the staked bet, +0.88 units). The model's 44.1 missed by 4.9, the market by 12. It went over at 7:39 of the fourth, before the last score.",
+    "On the margin the model missed by 0.6, the market by 4.5.",
+    "George MacIntyre threw for 245 (139 projected) and Javin Gordon ran for 114 (43) once DeSean Bishop was hurt; L.J. Phillips Jr. ran for 109 (69) for IOWA."
+   ],
+   "wrong": [
+    "DeSean Bishop ran 3 times for 19 (82 on 20.9 projected). He hurt his right shoulder on TENN's first drive (Yahoo Sports); the play-by-play has the injury at 8:09 of the first. Not a projection miss.",
+    "Xavier Williams had 1 carry for 1 yard (34 on 7.9 projected): Phillips took the work and no source says why."
+   ],
+   "chance": [
+    "Hank Brown ran 17 yards, lost the ball at the TENN 3 and recovered it himself in the end zone (AP; play-by-play). If TENN falls on it, IOWA is still behind 24-19 and +3.5 is losing.",
+    "The facts file calls that score a defensive or return touchdown, and it isn't: it was IOWA's own offense. So the 'TENN by 7.5 with even luck' figure is too high; without that item it is TENN by about 0.5.",
+    "TENN was better play for play (success 46% to 35%, EPA +0.03 to -0.10), lost its lead back on the first drive, and still led until 2:35. Three field goals were missed or blocked (TENN 2, IOWA 1)."
+   ],
+   "improve": [
+    "Data fix to consider (Ryan's call): plays typed 'Fumble Recovery (Own) Touchdown' count as return touchdowns in the chance ledger. The season's play-by-play has 6 of them.",
+    "Bishop missed the last regular game with a lower-body injury and was projected for a full load (20.9 carries). Possibility: a lead back on his first game back carries more risk of an early exit; one game proves nothing.",
+    "Data check: Justin Baker (36 projected) and Dayton Howard (21) had no stats. TK Keys caught 56 without a projection."
+   ]
+  },
+  "2026_20_BOIS_TEX": {
+   "by": "claude",
+   "headline": "TEX beat BOIS 44-18. BOIS lost quarterback Maddux Madsen early in the second quarter, down 7-0, and the +18.5 lost by 7.5. The over 51.5 won, with help from a return TD and 16 garbage-time points.",
+   "verdict": {
+    "spread": "chance",
+    "total": "chance"
+   },
+   "right": [
+    "On the total the model (54.2) missed by 7.8 and the market by 10.5, but see chance.",
+    "Ryan Wingo caught 105 (79 projected). Freshman Derrek Cooper ran for 143 against 28."
+   ],
+   "wrong": [
+    "BOIS +18.5 lost: TEX by 26, the model TEX by 15.2 (missed by 10.8, the market by 7.5). TEX had 10 explosive plays to 4 and 3.7 points a drive to 1.4.",
+    "Dylan Riley (16 on 6 carries against 81 on 16.5) and Sire Gaines (16 on 8 against 63 on 14.7) both lost their work to the score: BOIS trailed by 9+ on 69% of its plays, with a backup quarterback. They also managed under 3 yards a carry.",
+    "Cam Coleman caught 4 on 3 targets (53 projected, 40 a game this season, 16 last time): TEX led by 9+ on 69% of its plays and Wingo had the touchdowns. Raleek Brown had 24 on 6 carries (50 projected) as Cooper took over.",
+    "Arch Manning ran 3 times for -3 (21 on 9.1 projected). He came in with a shoulder injury from the SEC title game (Yahoo Sports), a reason to keep him in the pocket."
+   ],
+   "chance": [
+    "Madsen's head hit the turf on a throwaway early in the second quarter and he didn't return (Idaho Statesman; AP): 100 yards on 15 throws against 179 projected. Max Cutforth finished.",
+    "BOIS returned a TEX backward pass 53 yards for a TD (AP), which helped both the cover and the over. Canaan Moore missed from 50 and 34 (collegefootballplayoff.com).",
+    "The total passed 51.5 at 12:03 of the fourth with TEX up 41-12. 16 points came in garbage time; without them it is 46."
+   ],
+   "improve": [
+    "Possibility: a quarterback playing through a known shoulder injury should have a lower rushing projection. A candidate check: designed carries for college QBs in the game after an upper-body injury.",
+    "Possibility: Coleman was projected above his season average (53 against 40) off quiet recent games. Worth seeing what lifted it."
+   ]
+  },
+  "2026_20_TTU_MIA": {
+   "by": "claude",
+   "headline": "MIA won 35-33 in double overtime. TTU +7.5 won and the model's MIA by 2.4 was almost exact. The under 62 was cruising at 40 points in regulation and lost only because overtime added 28.",
+   "verdict": {
+    "spread": "W",
+    "total": "chance"
+   },
+   "right": [
+    "TTU +7.5 won: MIA by 2. The model missed by 0.4, the market by 5.5. TTU led 20-17 until MIA's field goal with 6 seconds left.",
+    "Kenny Johnson caught 105 (67 projected); Darian Mensah threw for 360 (287), helped by overtime."
+   ],
+   "wrong": [
+    "J'Koby Williams ran 5 times for 30 (71 on 13.3 projected). Cameron Dickey had 69 against 33 projected, so the split went the other way. Williams has now had 36 and 30 in two games against a season average near 96, and the projection was still 71.",
+    "MIA's backs got little on the ground: Mark Fletcher Jr. 28 on 12 (52 projected), Javian Mallory 15 on 7 (37), Jordan Lyle no carries (23). They were used as receivers instead: Fletcher caught 58 and Mallory 56.",
+    "Malcolm Simmons had no targets (36 projected) after -3 last time; the play-by-play has him only on kick and punt returns. Cooper Barkate caught 45 on 7 targets (70 projected)."
+   ],
+   "chance": [
+    "Overtime decided the total. It was 20-20 after four quarters, 22 under the line; the two overtimes added 28 points. The draft called this a loss on the merits; I moved it to chance.",
+    "The under was a thin lean anyway: the model's 61.2 was 0.8 below the line, and regulation came in 21 under that too. Both numbers were high for how the game was played.",
+    "JJ Dunnigan's interception at the MIA 12 with 57 seconds left kept MIA alive (AP)."
+   ],
+   "improve": [
+    "Data fix to consider (Ryan's call): the chance ledger has no line for overtime points, so an under beaten in overtime reads as a miss.",
+    "Possibility: a back or receiver whose last game was far below his average (Williams 36, Simmons -3) may be losing his role. Candidate check: does the last game's usage deserve more weight late in the season?",
+    "Data check: Daylyn Upshaw (54 projected) had no stats. Was he listed out before kickoff?"
+   ]
+  }
+ }
+}
