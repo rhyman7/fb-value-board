@@ -162,6 +162,57 @@ def test_coverage_alert_for_an_unpriced_game_and_a_week_mismatch():
     assert W.coverage_alerts(None, now, now, clock=True) == []
 
 
+def _week_cov(props, board, built="2026-12-21T12:03:00Z"):
+    return {"nfl": {"board_week": board, "props_week": props, "board_built": built,
+                    "games": [{"label": "NE at KC", "week": 15, "kickoff": "2026-12-22T01:15:00Z",
+                               "pricing": "2026-12-19T13:30:24Z", "close": "2026-12-22T00:50:00Z"}]}}
+
+
+def test_nfl_props_one_week_ahead_waits_for_monday_night():
+    t = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=UTC)
+    ahead = _week_cov(16, 15)
+    assert W.coverage_alerts(ahead, t(21, 14, 55), t(21, 15, 6), clock=True) == []             # Dec 21: the false alert
+    assert W.coverage_alerts(_week_cov(16, 15, "2026-12-22T05:00:00Z"), t(22, 7, 50), t(22, 8, 15), clock=True) == []
+    a = W.coverage_alerts(ahead, t(23, 1), t(23, 1, 30), clock=True)                           # a stuck board, with no new build
+    assert len(a) == 1 and "Week 16" in a[0]
+    assert W.coverage_alerts(ahead, t(23, 1, 30), t(23, 2), clock=True) == []                  # raised once
+    for props in (14, 17):                                                                     # behind, or two ahead: as before
+        assert len(W.coverage_alerts(_week_cov(props, 15), t(21, 14, 55), t(21, 15, 6), clock=True)) == 1
+    college = {"cfb": _week_cov(16, 15)["nfl"]}                                                # the wait is NFL only
+    assert len(W.coverage_alerts(college, t(21, 14, 55), t(21, 15, 6), clock=True)) == 1
+
+
+def test_college_tags_count_only_with_a_game_to_play():
+    def alert(last, games, since, now):
+        it = [{"name": "College injury tags", "last": last, "limit_h": 26, "report_only": False, "kickoffs": games, "to_play": True}]
+        return W.injury_alerts(it, since, now)
+    t = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=UTC)
+    assert alert(t(6, 7, 50), [t(5, 17), t(6, 1)], t(7, 9), t(7, 13)) == []                    # Dec 7: every game played
+    assert len(alert(t(20, 5, 20), [t(19, 17), t(21, 16)], t(21, 3), t(21, 8, 16))) == 1       # Dec 21: a real miss
+    assert alert(t(1, 0), [t(20, 17)], t(2, 1), t(2, 4)) == []                                 # next game over 7 days off
+
+
+def test_college_tags_read_the_dashboard_and_fall_back_to_the_board(monkeypatch):
+    now = datetime(2026, 12, 21, 8, 16, tzinfo=UTC)
+    board = [datetime(2026, 12, 19, 17, tzinfo=UTC)]
+    monkeypatch.setattr(W, "nfl_kickoffs", lambda *a, **k: board)
+    files = [f for f in W.INJURY_FILES if f[0] == "College injury tags"]
+    games = {"weekGames": [{"start": "2026-12-20T00:00Z", "completed": True}, {"start": "2026-12-21T16:00Z", "completed": False}]}
+
+    def get(url, token=False):
+        if "injuries.json" in url:
+            return {"generatedAt": "2026-12-20T05:20:16+00:00"}
+        if games is None:
+            raise OSError("down")
+        return games
+    monkeypatch.setattr(W, "_get_json", get)
+    it = W.injury_items(now, files)[0]
+    assert it["to_play"] and it["kickoffs"] == [datetime(2026, 12, 21, 16, tzinfo=UTC)]
+    games = None
+    it = W.injury_items(now, files)[0]
+    assert not it["to_play"] and it["kickoffs"] == board
+
+
 def test_watchdog_wakes_after_each_kickoff_and_for_the_daily_props_check():
     now = datetime(2026, 12, 6, 17, 40, tzinfo=UTC)
     ko = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)

@@ -26,7 +26,8 @@ page (rhyman7.github.io/status/) repeats them in JavaScript. Change both togethe
         games and most bowls have none; NFL weeknight games do get one from the closing clock,
         fix C1).
   Both  newest price more than 26 hours older than the board's build while a game is due is
-        amber; the Props section's week not matching the board's is red.
+        amber; the Props section's week not matching the board's is red (NFL Props one week ahead: only
+        from 24 hours after the last kickoff of the board's week, `week_off_due`).
 """
 from __future__ import annotations
 
@@ -43,7 +44,7 @@ UTC = timezone.utc
 RULES = {
     "nfl": {"daily_utc": [12, 47], "pricing_hours": 72, "close_minutes": 30},
     "cfb": {"daily_utc": [12, 13], "pricing_hours": 40, "close_hours": 5},
-    "grace_hours": 3, "stale_hours": 26,
+    "grace_hours": 3, "stale_hours": 26, "week_ahead_hours": 24,
 }
 
 
@@ -204,6 +205,22 @@ def judge(league: str, game: dict, now: datetime) -> dict:
     else:
         close = "ok" if cl else "no_close"
     return {"pricing": pricing, "close": close}
+
+
+def week_off_due(league: str, block: dict) -> datetime | None:
+    """When the Props section's week not matching the board's becomes a problem; None if they match.
+    Normally the grace period (3 hours) after the board build. NFL Props exactly one week ahead is
+    normal around a Monday night game (the morning run logs next week's openers while the board waits
+    for the game), so that waits until 24 hours after the last kickoff of the board's week (Dec 21, 2026)."""
+    built, pw, bw = _t(block.get("board_built")), block.get("props_week"), block.get("board_week")
+    if not built or pw == bw:
+        return None
+    due = built + timedelta(hours=RULES["grace_hours"])
+    if league == "nfl" and pw is not None and bw is not None and pw == bw + 1:
+        kicks = [_t(g["kickoff"]) for g in block.get("games") or [] if g.get("week") == bw and g.get("kickoff")]
+        if kicks:
+            due = max(due, max(kicks) + timedelta(hours=RULES["week_ahead_hours"]))
+    return due
 
 
 def stale(block: dict, league: str, now: datetime) -> bool:

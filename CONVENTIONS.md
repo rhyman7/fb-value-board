@@ -741,7 +741,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   Its `judge()` holds the rules; the status page (rhyman7.github.io/status/) repeats them in
   JavaScript, so change both together. The Watchdog reads the file and raises each new problem once
   (a missed NFL close while the closing clock is on, a game unpriced 3 hours after its daily run, the
-  Props week off the board's 3 hours after a build): its last step fails, and the alert goes to the
+  Props week off the board's 3 hours after a build; NFL Props exactly one week ahead is normal around a
+  Monday night game, so that one waits until 24 hours after the last kickoff of the board's week,
+  `week_off_due`, Dec 21, 2026): its last step fails, and the alert goes to the
   phone through ntfy (secret `NTFY_TOPIC`, review item B6, Dec 18, 2026; GitHub's failure email went
   to github-actions[bot], which starts every chained run, so it never reached Ryan). The chain
   carries on. With the closing clock on, the chain also wakes 10 minutes after each kickoff for
@@ -750,7 +752,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   /cfb/data/availability.json) and their Actions' last successful runs (public, no credits), and
   raises an alert when one goes longer than its limit without a refresh in a game week (a game on
   that league's board within 7 days either way): 24 hours for the NFL tags and the availability
-  reports (those only Wednesday 00:00 to Sunday 06:00 ET), 26 for the once-a-day college tags; then
+  reports (those only Wednesday 00:00 to Sunday 06:00 ET), 26 for the once-a-day college tags (those only while the CFB
+  dashboard's `weekGames` has a game still to play in the next 7 days, `TO_PLAY`, Dec 21, 2026: with none
+  left the daily update has no team to read); then
   once more for each further day. `INJURY_FILES` holds the rules; the status page repeats them in
   JavaScript, so change both together. Same email route as the prop-coverage alerts.
   **Dashboards and results (Dec 7, 2026; the CFB dashboard went Dec 3-6 without a data refresh and
