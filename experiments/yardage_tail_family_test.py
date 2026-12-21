@@ -64,6 +64,24 @@ claude/january-recheck-additions-nov20.md; the rule below is that row's, unchang
 Writes experiments/out/yardage_tail_family_<stage>.json.
 """
 from __future__ import annotations
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 
 import argparse
 import json
@@ -479,7 +497,7 @@ def live_snaps(kind: str, after: str | None = None, before: str | None = None, a
     kind 'flag' = each line's first pricing-snapshot row at each book; 'close' = its last close row.
     Only games whose kickoff (`commence`, UTC) is after `after` and/or before `before`.
     """
-    log = pd.read_csv(C.DATA / "props" / "prop_log.csv", low_memory=False)
+    log = pd.read_csv(_prop_log(C.DATA / "props" / "prop_log.csv"), low_memory=False)
     mk = set(MAIN.values()) | set(ALT.values())
     a = log[(log["snapshot"] == kind) & log["market"].isin(mk)].copy()
     t = pd.to_datetime(a["commence"], utc=True, errors="coerce")

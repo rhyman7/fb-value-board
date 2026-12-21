@@ -1,6 +1,24 @@
 """NFL frozen board projections (docs/archive/2026_w*.json, weeks with actuals) vs actuals, with
 week-13 (Dec 3+) slice; Typical reach vs its 50% target (SE clustered by game); every-game floor
 clear rate, and floor-or-below over rungs at DK/FD vs raw no-vig (logged fair, 10% margin for one-sided rungs)."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os, json, glob, numpy as np, pandas as pd
 R = os.environ.get("REVIEW_REPOS", os.path.expanduser("~/rhyman7")); B = R + "/fb-value-board/"
 rows = []
@@ -43,7 +61,7 @@ for pos, g in ty.groupby("pos"):
 fl = sig[sig.floor.notna()].copy(); fl["hit"] = (fl.actual >= fl.floor).astype(float)
 m, se, n, G = cl(fl.hit, fl.game); print(f"\nfloor cleared (actual >= floor): {m:.3f} ± {se:.3f} (n={n}, games={G}); week 13: {fl[fl.week==13].hit.mean():.3f} (n={(fl.week==13).sum()})")
 # floor vs market: lowest alt over rung >= floor - i.e. rungs at or below floor
-pl = pd.read_csv(B + "data/props/prop_log.csv", low_memory=False, dtype={"player_id": str}); pr = pd.read_csv(B + "data/props/prop_results.csv")
+pl = pd.read_csv(_prop_log(B + "data/props/prop_log.csv"), low_memory=False, dtype={"player_id": str}); pr = pd.read_csv(B + "data/props/prop_results.csv")
 mk = {"player_pass_yds_alternate": "pass_yds", "player_rush_yds_alternate": "rush_yds", "player_reception_yds_alternate": "rec_yds"}
 a = pl[(pl.snapshot == "flag") & pl.market.isin(mk) & (pl.side == "over")].merge(pr, on="row_id")
 a = a[a.result.isin(["win", "loss"])].assign(stat=lambda x: x.market.map(mk))

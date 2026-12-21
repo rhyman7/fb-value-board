@@ -4,11 +4,29 @@
 power no-vig, shaded by nflmodel/propshade (what parlays._nv_main returns); model = our_p of the over row.
 Versions: nv (no nudge), cap 0.03, cap 0.075 (live). Brier vs result, push out; paired, SE clustered by game.
 Also the model alone (pure our_p) for reference."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import sys, json, numpy as np, pandas as pd
 sys.path.insert(0, "/home/claude/fb-value-board")
 from nflmodel import odds as O, propshade
 P = "/home/claude/fb-value-board/data/props/"
-p = pd.read_csv(P + "prop_log.csv", low_memory=False); r = pd.read_csv(P + "prop_results.csv")
+p = pd.read_csv(_prop_log(P + "prop_log.csv"), low_memory=False); r = pd.read_csv(P + "prop_results.csv")
 p = p[(p.one_sided == 0) & (p.side == "over") & ~p.market.str.contains("alternate|anytime")]
 p = p.merge(r[["row_id", "actual", "result"]], on="row_id"); p = p[p.result.isin(["win", "loss"])]
 p["rank"] = p.snapshot.map({"close": 3, "refresh": 2, "flag": 1, "open": 0})

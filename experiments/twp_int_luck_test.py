@@ -39,6 +39,25 @@ Writes experiments/out/twp_int_luck_test.json (scores only, never PFF rows).
 """
 from __future__ import annotations
 
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
+
 import json
 import sys
 import warnings
@@ -266,9 +285,9 @@ def run_3b() -> dict:
 
 def live_int_lines() -> dict:
     p = C.DATA / "props" / "prop_log.csv"
-    if not p.exists():
+    if not p.exists() and not p.with_suffix("").is_dir():   # weekly files since Dec 19, 2026 (B1)
         return {}
-    x = pd.read_csv(p, usecols=lambda c: c in ("market", "side", "season", "game_id", "player_id", "line"))
+    x = pd.read_csv(_prop_log(p), usecols=lambda c: c in ("market", "side", "season", "game_id", "player_id", "line"))
     x = x[x["market"] == "player_pass_interceptions"]
     return {"rows": int(len(x)), "lines": int(x.drop_duplicates(["game_id", "player_id", "line"]).shape[0])}
 

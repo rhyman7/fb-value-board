@@ -3,9 +3,27 @@
 has no snap of any kind; 'wait' if counts not in and <7 days; zero otherwise. Compare to prop_results.
 Also classify active-no-stat player-games by offensive vs special-teams-only snaps, and check
 prop_results CLV fields (close_fair/clv_fair) against the log's close snapshot."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os, json, numpy as np, pandas as pd
 R = os.environ.get("REVIEW_REPOS", os.path.expanduser("~/rhyman7")); B = R + "/fb-value-board/data/"
-pl = pd.read_csv(B + "props/prop_log.csv", low_memory=False, dtype={"player_id": str}); pr = pd.read_csv(B + "props/prop_results.csv")
+pl = pd.read_csv(_prop_log(B + "props/prop_log.csv"), low_memory=False, dtype={"player_id": str}); pr = pd.read_csv(B + "props/prop_results.csv")
 pg = pd.read_csv(B + "cache/player_games_2026.csv", dtype={"player_id": str}); av = pd.read_csv(B + "cache/player_avail_2026.csv", dtype={"player_id": str})
 sn = pd.read_csv(B + "cache/snaps_2026.csv", dtype={"player_id": str}); bio = pd.read_csv(B + "cache/bio.csv", dtype={"player_id": str})
 cols = {"rec_yds": ["rec_yds"], "receptions": ["receptions"], "rush_yds": ["rush_yds", "kneel_yds"], "carries": ["carries", "kneels"], "pass_yds": ["pass_yds"],

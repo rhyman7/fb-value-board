@@ -4,6 +4,24 @@ Snapshot: last build before kickoff (scripts/shadow_read.load). Measures, each p
   |total miss| on proj_*, win Brier on win_adj. Outcomes: nfl/data/weeks/13.json scores; props actual from
   fb-value-board data/props/prop_log.csv + prop_results.csv. Prints column - live (negative = column better, i.e.
   the live piece HURTS). Builds before Dec 7 have no drift control (weather): noted. EARLY: one NFL Sunday."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 from pathlib import Path
 import sys, os, json, numpy as np, pandas as pd
 R = os.environ.get("REVIEW_REPOS", "/home/claude"); LOG = os.environ.get("SHADOW_LOG", "/home/claude/imprev/work/B/shadow/fb-value-board")
@@ -21,7 +39,7 @@ for wk in (13, 14):
     p = f"{R}/nfl/data/weeks/{wk}.json"
     for g in json.load(open(p))["schedule"]["games"]:
         if g.get("homeScore") is not None: sched[g["id"]] = g
-pl = pd.read_csv(f"{R}/fb-value-board/data/props/prop_log.csv", usecols=["row_id", "game_id", "player_id", "stat"], dtype=str)
+pl = pd.read_csv(_prop_log(f"{R}/fb-value-board/data/props/prop_log.csv"), usecols=["row_id", "game_id", "player_id", "stat"], dtype=str)
 pr = pd.read_csv(f"{R}/fb-value-board/data/props/prop_results.csv", usecols=["row_id", "actual", "result"])
 a = pl.merge(pr, on="row_id"); a = a[a.result != "void"].dropna(subset=["actual"])
 act = a.groupby(["game_id", "player_id", "stat"]).actual.agg(lambda s: s.mode().iloc[0]).to_dict()

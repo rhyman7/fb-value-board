@@ -1,9 +1,27 @@
 """Reviewer D: fb-value-board NFL prop grading (prop_log flag rows + prop_results) vs nflverse
 stats_player_week_2026 (+ snap counts). Usage: python fb_nfl_props_check.py <fb repo> <ext dir>"""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import sys, os, collections
 import pandas as pd, numpy as np
 REPO, EXT = sys.argv[1], sys.argv[2]
-log = pd.read_csv(os.path.join(REPO, "data/props/prop_log.csv"), dtype={"player_id": str}, low_memory=False)
+log = pd.read_csv(_prop_log(os.path.join(REPO, "data/props/prop_log.csv")), dtype={"player_id": str}, low_memory=False)
 res = pd.read_csv(os.path.join(REPO, "data/props/prop_results.csv"))
 print("results rows", len(res), "dup row_ids", res.row_id.duplicated().sum())
 x = log[log.snapshot == "flag"].merge(res, on="row_id", how="inner")

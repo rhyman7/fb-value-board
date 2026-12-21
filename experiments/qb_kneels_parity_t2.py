@@ -9,6 +9,24 @@ without (the plain fit, the row's off), and as priced Nov 10 - Dec 14 (the offic
 Result on Dec 14, 2026 (main + H13): 62 lines, 44 games, 27 QBs, over rate 0.403. Brier with 0.2586,
 plain fit 0.2519, as priced 0.2515, books 0.2487; with minus as priced +0.0071 ± 0.0137 (by game).
 """
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import sys
 from pathlib import Path
 
@@ -37,7 +55,7 @@ kneels.project, players.board = project, board
 pipeline.run(refresh=False, with_backtest=False, verbose=False)
 pp, K = cap["pproj"], cap["kin"]
 
-log = pd.read_csv(ROOT / "data/props/prop_log.csv", dtype={"player_id": str}, low_memory=False)
+log = pd.read_csv(_prop_log(ROOT / "data/props/prop_log.csv"), dtype={"player_id": str}, low_memory=False)
 q = log[(log.stat == "carries") & (log.pos == "QB") & (log.market == "player_rush_attempts") & (log.season == 2026)
         & (log.side.astype(str).str.lower() == "over")]
 q = q[pd.to_datetime(q.time, utc=True) < pd.to_datetime(q.commence, utc=True)]

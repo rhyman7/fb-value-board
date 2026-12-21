@@ -1,9 +1,27 @@
 """Share of NFL and college games with a closing prop snapshot, by week, before vs after Dec 3, 2026.
 NFL: prop_log.csv snapshot=='close' (minutes before kickoff from commence); games = events with a flag snapshot.
 College: cfb_prop_log.csv 'snapshot' (time the books' prices were taken) per game; last snapshot minutes before kickoff."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os, numpy as np, pandas as pd
 R = os.environ.get("REVIEW_REPOS", os.path.expanduser("~/rhyman7")); D = R + "/fb-value-board/data/props/"
-pl = pd.read_csv(D + "prop_log.csv", low_memory=False, usecols=["snapshot", "week", "game_id", "event_id", "commence", "time"])
+pl = pd.read_csv(_prop_log(D + "prop_log.csv"), low_memory=False, usecols=["snapshot", "week", "game_id", "event_id", "commence", "time"])
 ko = pl.dropna(subset=["commence"]).groupby("game_id").commence.first()
 ko = pd.to_datetime(ko, utc=True)
 games = pl[pl.snapshot == "flag"].groupby("game_id").week.first().to_frame()

@@ -5,10 +5,28 @@ Fixes vs the Dec 3 script: (1) one row per side at its FIRST flag pricing (dedup
     the shaded number is reported alongside; (3) model chance conditioned on no push;
 (4) CLV vs the raw no-vig close at the same line; (5) slice: games kicking off Dec 3+ (week 13).
 Reads fb-value-board/data/props/prop_log.csv + prop_results.csv. Read-only. SE clustered by game."""
+def _prop_log(path):
+    """The NFL prop log became weekly files under data/props/prop_log/ on Dec 19, 2026 (review item B1).
+    Given the old prop_log.csv path, hand pandas the weekly files joined, header once (same rows,
+    same order as nflmodel.proplog.read_log). The old file is used if it still exists."""
+    import glob as _g, io as _io, os as _os
+    path = str(path)
+    if _os.path.exists(path):
+        return path
+    files = sorted(_g.glob(_os.path.join(path[:-len(".csv")], "*.csv")))
+    if not files:
+        return path
+    parts = []
+    for i, f in enumerate(files):
+        with open(f, newline="") as fh:
+            t = fh.read()
+        parts.append(t if i == 0 else t.split("\n", 1)[1] if "\n" in t else "")
+    return _io.StringIO("".join(parts))
+
 import os, json, numpy as np, pandas as pd
 R = os.environ.get("REVIEW_REPOS", os.path.expanduser("~/rhyman7"))
 D = R + "/fb-value-board/data/props/"
-pl = pd.read_csv(D + "prop_log.csv", low_memory=False, dtype={"player_id": str})
+pl = pd.read_csv(_prop_log(D + "prop_log.csv"), low_memory=False, dtype={"player_id": str})
 pr = pd.read_csv(D + "prop_results.csv")
 
 def imp(o): o = float(o); return 100/(o+100) if o > 0 else -o/(-o+100)
