@@ -1,5 +1,5 @@
 {
- "written": "2026-12-21T15:41:09Z",
+ "written": "2026-12-21T15:49:12Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -18,7 +18,8 @@
    "close_hours": 5
   },
   "grace_hours": 3,
-  "stale_hours": 26
+  "stale_hours": 26,
+  "week_ahead_hours": 24
  },
  "nfl": {
   "board_week": 15,
@@ -183,7 +184,7 @@
  },
  "cfb": {
   "board_week": 20,
-  "board_built": "2026-12-21T15:32:00Z",
+  "board_built": "2026-12-21T15:46:00Z",
   "props_week": 20,
   "newest_price": "2026-12-21T12:55:36Z",
   "games": [
