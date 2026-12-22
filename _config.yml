@@ -1,0 +1,22 @@
+# What GitHub Pages publishes (review item I25, Dec 22, 2026).
+# Pages builds this site from the repo root with Jekyll, which skips every folder listed here.
+# The files stay in the repo, where the scripts, Actions, tests and scheduled tasks read them;
+# they are only left off the website. No page may link to or fetch a file in these folders.
+# A new folder of bulk data under data/ goes on this list. data/recommended/ must stay off it:
+# the Picks record page links its CSVs. Check: python scripts/published_site.py --check
+exclude:
+  - "data/cache/"
+  - "data/cfb/"
+  - "data/exchange_depth/"
+  - "data/forecast_log/"
+  - "data/market/"
+  - "data/nfelo_log/"
+  - "data/nfl/"
+  - "data/ol_watch/"
+  - "data/parlays/"
+  - "data/polymarket_us/"
+  - "data/props/"
+  - "data/qb_check/"
+  - "data/shadow/"
+  - "data/td_tracker/"
+  - "data/teasers/"
