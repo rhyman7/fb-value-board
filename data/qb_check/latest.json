@@ -1,18 +1,38 @@
 {
- "checked_utc": "2026-12-21T17:42:41Z",
- "games": 17,
- "compared": 2,
- "not_in_nfelo": 30,
- "disagree": [],
- "changed": true,
- "key": [],
- "own": [
+ "checked_utc": "2026-12-22T17:47:06Z",
+ "games": 16,
+ "compared": 32,
+ "not_in_nfelo": 0,
+ "disagree": [
   {
-   "game_id": "2026_16_ARI_NO",
-   "team": "ARI",
-   "card": "Kedon Slovis",
-   "passes_to": "Carson Beck"
+   "game_id": "2026_16_HOU_PHI",
+   "team": "PHI",
+   "board": "Joe Milton III",
+   "nfelo": "Tanner McKee",
+   "kickoff": "2026-12-25T01:15Z"
   },
+  {
+   "game_id": "2026_16_BUF_DEN",
+   "team": "DEN",
+   "board": "Bo Nix",
+   "nfelo": "Jarrett Stidham",
+   "kickoff": "2026-12-25T21:30Z"
+  },
+  {
+   "game_id": "2026_16_LAC_MIA",
+   "team": "MIA",
+   "board": "Kyle McCord",
+   "nfelo": "Malik Willis",
+   "kickoff": "2026-12-27T18:00Z"
+  }
+ ],
+ "changed": true,
+ "key": [
+  "2026_16_BUF_DEN|DEN|Bo Nix|Jarrett Stidham",
+  "2026_16_HOU_PHI|PHI|Joe Milton III|Tanner McKee",
+  "2026_16_LAC_MIA|MIA|Kyle McCord|Malik Willis"
+ ],
+ "own": [
   {
    "game_id": "2026_16_LAC_MIA",
    "team": "MIA",
@@ -28,12 +48,8 @@
  ],
  "books": [],
  "conflict_key": [
-  "own|2026_16_ARI_NO|ARI|Kedon Slovis|Carson Beck",
   "own|2026_16_JAX_DAL|JAX|Trevor Lawrence|Quinn Ewers",
   "own|2026_16_LAC_MIA|MIA|Kyle McCord|Malik Willis"
  ],
- "conflict_new": [
-  "own|2026_16_ARI_NO|ARI|Kedon Slovis|Carson Beck",
-  "own|2026_16_LAC_MIA|MIA|Kyle McCord|Malik Willis"
- ]
+ "conflict_new": []
 }
