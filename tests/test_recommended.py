@@ -321,3 +321,28 @@ def test_the_eight_h_d5_flags_are_published_nfl_price_picks():
 def test_page_tags_flagged_picks_and_footnotes_the_track():
     html = (R.ROOT / "docs" / "recommended" / "index.html").read_text()
     assert "Outside the rule (${esc(p.flag.rule)})" in html and "flagTag(p)" in html and "flagNote(t)" in html
+
+
+def test_track_cards_lead_with_clv_and_color_it_only_past_one_se():
+    """Review item I18 (Dec 22, 2026)."""
+    import shutil
+    import subprocess
+    html = (R.ROOT / "docs" / "recommended" / "index.html").read_text()
+    edge = html[html.index('<article class="eg-card eg-trk'):]
+    assert edge.index("clvBig(t)") < edge.index("money(t.dollars)")
+    paper = html[html.index('<section class="track">'):]
+    assert paper.index("clvBig(t)") < paper.index("money(t.dollars)")
+    if not shutil.which("node"):
+        return
+    fns = "\n".join(line for line in html.splitlines()
+                    if line.startswith(("const spct =", "const pm =", "const clvTone =", "const clvBig =", "const clvSub =")))
+    cases = [{"graded": 46, "clv": 0.0394, "clv_se": 0.0181, "clv_n": 46, "clv_of": 46},
+             {"graded": 50, "clv": -0.0134, "clv_se": 0.02, "clv_n": 50, "clv_of": 50},
+             {"graded": 90, "clv": -0.03, "clv_se": 0.01, "clv_n": 80, "clv_of": 90},
+             {"graded": 36, "clv": None, "clv_se": None, "clv_n": 0, "clv_of": 36},
+             {"graded": 0, "clv": None, "clv_se": None, "clv_n": 0, "clv_of": 0}]
+    out = subprocess.run(["node", "-e", fns + "\nconsole.log(JSON.stringify(" + json.dumps(cases)
+                          + ".map((t) => [clvTone(t), clvBig(t), clvSub(t)])))"], capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == [["good", "+3.9% ± 1.8%", "on 46 picks"], ["", "−1.3% ± 2.0%", "on 50 picks"],
+                               ["bad", "−3.0% ± 1.0%", "80 of 90 picks had a close"],
+                               ["", "None recorded", "0 of 36 picks had a close"], ["", "—", "no graded picks yet"]]
