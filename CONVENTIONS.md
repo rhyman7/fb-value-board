@@ -2126,8 +2126,8 @@ printed page is as before (checked page by page against `main`).
 - **Picks record** (`docs/recommended/index.html`): the record view only. `reportPage()` takes the
   look off (a week's report is a print document), and `recordPage()` puts it back. `egRecord()` adds
   a running-total chart ($10 on every graded pick in kickoff order, a bet on two tracks once; Both,
-  NFL, College), the tracks as cards (a ring toward 100 graded picks and the track's own running
-  total) and the weeks as bars with their report and PDF; `drawOpen()` adds open picks as cards by
+  NFL, College), the tracks as cards (a ring toward 100 graded picks, closing line value first, and the track's own
+  running total) and the weeks as bars with their report and PDF; `drawOpen()` adds open picks as cards by
   day. The tables they stand in for stay in the page as `.eg-print-only` (hidden on screen, printed).
   The weekly report PDFs are rendered from the file, where the site bar does not load, so they are
   never in the look.
@@ -2868,8 +2868,13 @@ unchanged.** The address, the folder and the code names stay "recommended".
   line value above or below zero, and "a small sample" under 300 graded picks). It keeps to the
   Project doc's rule on what may be said about the record: counts and ranges, never "accurate" or
   "winning". Change its wording only with Ryan.
-- **Track cards (`.track`):** name, status, the rule as the data file gives it, record, the
-  $10-a-pick total and a bar toward 100 graded picks. Return, closing line value, picks to 100
+- **Track cards lead with closing line value (review item I18, Dec 22, 2026; Ryan approved).** Both the
+  printed card (`.track`) and the +EDGE card (`.eg-trk`) show the track's CLV first, with its ± (1 SE) and
+  how many picks it covers (`clvBig`, `clvSub`; "None recorded" with no closes), then the record and the
+  $10-a-pick total. On screen it is green or red only when it is more than 1 SE from zero, plain otherwise
+  (`clvTone`). Display only: it is the recorded CLV in the data file, while the season review judges on the
+  raw no-vig close. The cards also carry the name, status, the rule as the data file gives it, and progress
+  toward 100 graded picks. Return, closing line value, picks to 100
   and the backtest note are in the table behind "Return, closing line value and backtest for each
   track" (the old `m-tracks` table, unchanged).
 - **Open picks** show five rows with an All / College / NFL switch and a "Show all" button, on

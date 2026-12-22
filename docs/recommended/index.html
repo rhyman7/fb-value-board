@@ -268,8 +268,11 @@ body:not(.report) h1 { font-size: clamp(36px, 8vw, 64px); line-height: 0.95; }
   .eg-ring svg { width: 66px; height: 66px; transform: rotate(-90deg); }
   .eg-ring span { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: 700 17px/1 "Archivo Narrow", "Arial Narrow", var(--sans); }
   .eg-ring span small { display: block; font: 600 10px var(--sans); color: var(--ink-2); margin-top: 2px; }
-  .eg-rec { font: 700 24px/1 "Archivo Narrow", "Arial Narrow", var(--sans); }
-  .eg-rec em { font-style: normal; font-size: 15px; margin-left: 6px; }
+  .eg-clv { font: 700 26px/1.05 "Archivo Narrow", "Arial Narrow", var(--sans); }
+  .eg-clv.none { font-size: 18px; color: var(--ink-2); }
+  .eg-clv-l { display: block; font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .eg-money { display: grid; grid-template-columns: auto minmax(60px, 1fr); gap: 12px; align-items: center; font-size: 14px; color: var(--ink-2); }
+  .eg-money b { color: var(--ink); }
   .eg-spark { display: block; width: 100%; height: 34px; margin-top: 4px; }
   .eg-rule { font-size: 13.5px; color: var(--ink-2); }
   .eg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -332,6 +335,11 @@ const clvCell = (t) => {
   const sub = `${t.clv_n} of ${of}` + (t.legs_close != null ? ` · legs at close ${pct(t.legs_close)}` : "");
   return `${pm(t.clv, t.clv_se)}<br><span style="color:var(--ink-2);font-size:12px">${sub}</span>`;
 };
+// the track cards lead with closing line value (review item I18): green or red only when it is a full
+// standard error from zero, the same distance the season review uses; plain when it is inside that
+const clvTone = (t) => t.clv == null || t.clv_se == null ? "" : t.clv - t.clv_se > 0 ? "good" : t.clv + t.clv_se < 0 ? "bad" : "";
+const clvBig = (t) => !t.graded ? "—" : t.clv == null ? "None recorded" : pm(t.clv, t.clv_se);
+const clvSub = (t) => { const of = t.clv_of != null ? t.clv_of : t.graded; return !t.graded ? "no graded picks yet" : t.clv == null || t.clv_n < of ? `${t.clv_n || 0} of ${of} picks had a close` : `on ${t.clv_n} ${t.clv_n === 1 ? "pick" : "picks"}`; };
 const pm = (x, se) => x == null ? "Too few yet" : spct(x) + (se == null ? "" : " ± " + (se * 100).toFixed(1) + "%");
 const price = (o) => o == null ? "" : minus(o > 0 ? "+" + Math.round(o) : String(Math.round(o)));
 const units = (u) => u == null ? "" : (u >= 0 ? "+" : "−") + Math.abs(u).toFixed(2);
@@ -419,7 +427,8 @@ function recordPage() {
   const t3 = (label, value, note, good) => `<div class="wgb-tile"><div class="wgb-tile-label">${label}</div><div class="wgb-tile-value${good ? " wgb-good" : ""}">${value}</div><div class="wgb-tile-note">${note}</div></div>`;
   const card = (t) => `<section class="track"><div class="track-head"><h3>${esc(t.name)}</h3>${chip(t.status)}</div>
 <p class="rule">${esc(minus(t.rule))}</p>
-<div class="rec"><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b>${t.graded ? `<span class="usd${t.dollars > 0 ? " up" : ""}">${money(t.dollars)}</span><small>at $10 a pick</small>` : `<small>no graded picks yet</small>`}</div>
+<div class="rec"><b>${clvBig(t)}</b> <small>closing line value, ${clvSub(t)}</small></div>
+<div class="rec sub"><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b> ${t.graded ? `<span class="usd${t.dollars > 0 ? " up" : ""}">${money(t.dollars)}</span> <small>at $10 a pick</small>` : `<small>no graded picks yet</small>`}</div>
 ${t.flagged ? `<p class="prog">${t.flagged} outside the rule, left out of this record (footnote below).</p>` : ""}${t.status === "held" ? `<p class="prog">No new picks. ${t.graded} graded.</p>` : `<div class="bar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, t.graded))}%"></i></div><p class="prog">${t.graded >= 100 ? "100 graded picks reached; needs a full season" : t.graded + " of 100 graded picks"}</p>`}</section>`;
   let h = `<div class="wrap">
 <header class="top wgb-title">
@@ -652,13 +661,14 @@ function egRecord(ps, tracks, weeks) {
   cards.innerHTML = tracks.map((t) => {
     const held = t.status === "held" || t.status === "paused";
     return `<article class="eg-card eg-trk${held ? " held" : ""}"><div class="eg-trk-h"><div><b>${esc(t.name)}</b><small>${NAME[t.league]}</small></div>${chip(t.status)}</div>
-<div class="eg-trk-mid">${egRing(t.graded, held ? "#9ba3b8" : "#81f393")}<div><div class="eg-rec">${t.w}-${t.l}${t.p ? "-" + t.p : ""}${t.graded ? `<em class="${t.dollars >= 0 ? "eg-pos" : "eg-neg"}">${money(t.dollars)}</em>` : ""}</div>${egSpark(t)}</div></div>
+<div class="eg-trk-mid">${egRing(t.graded, held ? "#9ba3b8" : "#81f393")}<div><div class="eg-clv${{ good: " eg-pos", bad: " eg-neg" }[clvTone(t)] || ""}${t.clv == null ? " none" : ""}">${clvBig(t)}</div><small class="eg-clv-l">Closing line value, ${clvSub(t)}</small></div></div>
+<div class="eg-money"><span><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b>${t.graded ? ` ${money(t.dollars)} at $10 a pick` : ""}</span>${egSpark(t)}</div>
 <p class="eg-rule">${esc(minus(t.rule))}</p>
-<div class="eg-tags">${t.status === "held" ? `<span class="eg-tag">No new picks</span>` : `<span class="eg-tag">${t.graded >= 100 ? "100 reached; needs a full season" : t.to_go + " to go"}</span>`}${t.open ? `<span class="eg-tag">${t.open} open</span>` : ""}${t.clv_n ? `<span class="eg-tag ${t.clv >= 0 ? "good" : "bad"}" title="Closing line value">CLV ${spct(t.clv)}</span>` : ""}${t.flagged ? `<span class="eg-tag rule" title="${esc(FLAG_TIP)}">${t.flagged} outside the rule</span>` : ""}</div>${t.flagged ? `<p class="eg-rule fnote">${flagNote(t)}</p>` : ""}</article>`;
+<div class="eg-tags">${t.status === "held" ? `<span class="eg-tag">No new picks</span>` : `<span class="eg-tag">${t.graded >= 100 ? "100 reached; needs a full season" : t.to_go + " to go"}</span>`}${t.open ? `<span class="eg-tag">${t.open} open</span>` : ""}${t.flagged ? `<span class="eg-tag rule" title="${esc(FLAG_TIP)}">${t.flagged} outside the rule</span>` : ""}</div>${t.flagged ? `<p class="eg-rule fnote">${flagNote(t)}</p>` : ""}</article>`;
   }).join("");
   old.before(cards);
   old.classList.add("eg-print-only");
-  app.querySelector("#tracks-h + .h-sub").insertAdjacentHTML("beforeend", `<span class="eg-only"> The ring fills toward the 100 graded picks it needs before its status can change; the line is its own running total.</span>`);
+  app.querySelector("#tracks-h + .h-sub").insertAdjacentHTML("beforeend", `<span class="eg-only"> The ring fills toward the 100 graded picks it needs before its status can change. Closing line value comes first: it compares each pick’s price with the final line, and it settles down sooner than wins do. It is green or red only when it is more than its ± from zero. The line is the track’s running total in dollars.</span>`);
   // weeks as bars (the table stays for print)
   const wt = app.querySelector("table.m-weeks");
   if (wt) {
