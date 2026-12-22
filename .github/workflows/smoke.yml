@@ -25,6 +25,8 @@ on:
       - "review/index.html"
       - "smoke.json"
       - "scripts/smoke.py"
+      - "_config.yml"
+      - "scripts/published_site.py"
       - ".github/workflows/smoke.yml"
   workflow_dispatch:
 
@@ -54,3 +56,5 @@ jobs:
         run: python scripts/whats_live.py --check
       - name: Every model setting has a What's live row or an exemption
         run: python scripts/whats_live_coverage.py --check
+      - name: The published site is under the size limit
+        run: python scripts/published_site.py --check

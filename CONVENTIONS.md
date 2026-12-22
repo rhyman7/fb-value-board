@@ -4,7 +4,8 @@ Read this before changing anything in this repo, and update it in the same pull 
 whenever a convention changes. README.md describes the model and every section of the
 boards in detail; this file is the rules.
 
-- Live site: GitHub Pages, branch `main`, **repository root**
+- Live site: GitHub Pages, branch `main`, **repository root**, less the data folders `_config.yml` leaves
+  off ("Site and pages")
   - Landing page: https://rhyman7.github.io/fb-value-board/ (`index.html`)
   - NFL board: https://rhyman7.github.io/fb-value-board/docs/ (`docs/index.html`)
   - College board: https://rhyman7.github.io/fb-value-board/docs/cfb/ (`docs/cfb/index.html`)
@@ -74,6 +75,19 @@ boards in detail; this file is the rules.
 
 ## Site and pages (moved from "How changes get made", I10, Dec 19, 2026)
 
+- **What the website publishes (review item I25, Dec 22, 2026; `_config.yml`).** Pages builds the
+  repo root with Jekyll, and `_config.yml`'s `exclude` list leaves the bulk data folders under
+  `data/` (market, props, cfb, cache and so on) off the website. The site had grown to 1.43 GB
+  against GitHub's 1 GB guide; it is about 0.17 GB with the list. The files stay in the repo, where
+  scripts, Actions, tests and scheduled tasks read them from a checkout. Published: `index.html`,
+  `docs/`, `review/`, `data/recommended/` (the Picks record page links its CSVs), the loose files in
+  `data/`, the notes, the code and `experiments/`.
+  - A page must not link to or fetch a file in an excluded folder: it would be a 404 on the live
+    site while working on a local server. Have the build write what the page needs under `docs/`.
+  - A new folder of bulk data under `data/` goes on the list. Never put `data/recommended/` on it.
+  - `python scripts/published_site.py --check` prints the published size and fails over 800 MB or if
+    a needed path is excluded. The Smoke test runs it on pull requests. It is kept out of pytest
+    because the board builds run pytest, and the site's size must never stop a board.
 - **One site with the dashboards (Ryan's call, Nov 20, 2026).** The value boards, Parlays and the
   Weekly Review are sections of +EDGE (rhyman7.github.io), which lists them on
   its hub page. This replaced the earlier "kept separate" rule.
