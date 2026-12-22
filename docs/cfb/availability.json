@@ -1,6 +1,6 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2026-12-22T17:37Z",
+ "fetched": "2026-12-22T21:07Z",
  "today": "2026-12-22",
  "teams": {
   "Miami (OH)": {
@@ -255,6 +255,144 @@
      "name": "OJ Alexander",
      "pos": "DL",
      "number": "99",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Toledo": {
+   "conf": "MAC",
+   "abbr": "TOL",
+   "report": "Game Day",
+   "published": "2026-12-22",
+   "posted": "16:00:00",
+   "game_date": "2026-12-22",
+   "game_time": "17:00:00",
+   "opponent": "",
+   "players": [
+    {
+     "name": "Trenton Jones",
+     "pos": "WR",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Terrell Crosby Jr.",
+     "pos": "WR",
+     "number": "5",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Langston Long",
+     "pos": "DE",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "John Alan Richter",
+     "pos": "QB",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "CJ Miller",
+     "pos": "RB",
+     "number": "22",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Israel Petite",
+     "pos": "CB",
+     "number": "23",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Dane Nauman",
+     "pos": "RB",
+     "number": "27",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Sam Smith Jr.",
+     "pos": "LB",
+     "number": "28",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Emilio Duran",
+     "pos": "P",
+     "number": "36",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nathan Gersh",
+     "pos": "LB",
+     "number": "36",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Cam Gwinn",
+     "pos": "DT",
+     "number": "41",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Isaac Zay",
+     "pos": "LB",
+     "number": "44",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Ibrahim Traore",
+     "pos": "OL",
+     "number": "55",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Grant Zimmerly",
+     "pos": "OL",
+     "number": "63",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Stephen Gales",
+     "pos": "OL",
+     "number": "65",
+     "status": "Questionable",
+     "season_out": false
+    },
+    {
+     "name": "Ahmad Carwise",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Zach Johnson",
+     "pos": "DE",
+     "number": "90",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Laith Shamma",
+     "pos": "DT",
+     "number": "91",
      "status": "Out",
      "season_out": false
     }
