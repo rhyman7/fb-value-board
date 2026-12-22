@@ -286,6 +286,71 @@ def shop(df: pd.DataFrame, dist: dict, hdist: dict | None, quotes: dict, books: 
     return B.with_post_at(out)             # best EV first; Kalshi rows get post_at / post_match
 
 
+LADDER_REACH = {"tt": 6.0, "h1_spread": 6.0, "h1_total": 6.0}    # points either side of the centre, half-point steps
+
+
+def ladder(df: pd.DataFrame, dist: dict, hdist: dict | None, quotes: dict, margins=None, totals=None, snap=None,
+           sharp: str = "pinnacle", r: int = 4) -> dict:
+    """The market's no-vig chance at every half point for team totals and first-half lines, for
+    the page's boost pricer (review item I26). Market curves only, never the model's. Per game:
+    {"tt_home": {"q": quoted, "l": [[line, P(over)], ...]}, "tt_away": ..., "h1_spread": {"q", "l":
+    [[home-positive line, P(home covers)], ...]}, "h1_total": ..., "h1_ml": {"q", "p": P(home)}},
+    pushes set aside. "q" is True where the sharp book quotes that market (the curve is anchored to
+    its no-vig number, and the first-half moneyline is that number itself); False means the chance is
+    only implied by its full-game line. Page information only, so a failure prints a line and returns
+    {} (the box then says it has nothing to price); it never stops a board."""
+    try:
+        return _ladder(df, dist, hdist, quotes, margins, totals, snap, sharp, r)
+    except Exception as exc:
+        print(f"  derivative chances for the boost pricer skipped ({type(exc).__name__}: {exc})")
+        return {}
+
+
+def _ladder(df, dist, hdist, quotes, margins, totals, snap, sharp, r) -> dict:
+    df = df.reset_index(drop=True)
+    if df.empty:
+        return {}
+    MG = D.MARGINS if margins is None else margins
+    TT = D.TOTALS if totals is None else totals
+    cv = B.curves(df, dist, "line", MG, TT, snap)
+    hv = half_curves(df, dist, hdist, quotes, "line", MG, TT, snap, sharp) if hdist else None
+    pts = team_support(MG, TT)
+    half = lambda x: float(np.round(x * 2) / 2)
+    steps = lambda c, reach: [half(c) + k / 2 for k in range(int(-2 * reach), int(2 * reach) + 1)]
+    share = lambda a, push: round(float(a / max(1 - push, 1e-9)), r)
+    out: dict = {}
+    for i, gid in enumerate(df["game_id"]):
+        if not (np.isfinite(cv["spread"][i]) and np.isfinite(cv["total"][i])):
+            continue
+        sq, rec = _q(quotes, gid, sharp), {}
+        has = lambda *ks: all(k in sq for k in ks)
+        for team in ("home", "away"):
+            pm = team_pmf(cv["pm"][i], cv["pt"][i], MG, TT, team)
+            keys = (f"tt_{team}_line", f"tt_{team}_over_odds", f"tt_{team}_under_odds")
+            quoted = has(*keys)
+            if quoted:
+                L = snap(sq[keys[0]]) if snap else sq[keys[0]]
+                pm = shift(pm, pts, anchor_pmf(pm, pts, L, O.no_vig(sq[keys[1]], sq[keys[2]])[0]))
+            rows = []
+            for L in steps(float((pm * pts).sum()), LADDER_REACH["tt"]):
+                if L <= 0:
+                    continue
+                over, push, _ = D.over_push_under(pm[None, :], pts, L)
+                rows.append([L, share(over[0], push[0])])
+            rec["tt_" + team] = {"q": quoted, "l": rows}
+        if hv is not None:
+            at = lambda market, side, L: share(*B._side_prob(hv, i, market, side, L))
+            rec["h1_spread"] = {"q": has("h1_spread_line", "h1_home_spread_odds", "h1_away_spread_odds"),
+                                "l": [[L, at("Spread", "home", L)] for L in steps(hv["loc_m"][i], LADDER_REACH["h1_spread"])]}
+            rec["h1_total"] = {"q": has("h1_total_line", "h1_over_odds", "h1_under_odds"),
+                               "l": [[L, at("Total", "over", L)] for L in steps(hv["loc_t"][i], LADDER_REACH["h1_total"]) if L > 0]}
+            ml = has("h1_home_moneyline", "h1_away_moneyline")
+            rec["h1_ml"] = {"q": ml, "p": round(float(O.no_vig_power(sq["h1_home_moneyline"], sq["h1_away_moneyline"])[0]), r)
+                            if ml else at("Moneyline", "home", None)}
+        out[gid] = rec
+    return out
+
+
 def _label(market: str, side: str, home: str, away: str, line) -> str:
     team = home if side.startswith("home") else away
     fmt = lambda x: "PK" if x == 0 else f"{x:+g}"

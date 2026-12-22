@@ -23,3 +23,23 @@ def test_boost_box_has_no_model_sized_stake():
         assert "evAt(b.prob)" not in body, name
         assert "not used for stakes" in body, name
         assert "bet up to the book's boost cap" in body, name
+
+
+def test_only_a_sharp_reference_gives_a_verdict():
+    """Review item I26 (Ryan, Dec 22, 2026, option A): props and derivatives the sharp book doesn't quote
+    show an estimate, never "+EV" or "bet up to the cap"."""
+    for name in ("template.html", "cfb-template.html"):
+        body = _render_boost(name)
+        assert 'sharp = ref === "sharp"' in body, name
+        assert "sharp && ev > 0 ? H(" in body, name                     # the chip
+        assert '(!sharp ? "" : ev > 0 ?' in body, name                  # the bet / no bet line
+        assert body.count("Estimate only") == 2 and "Rough estimate" in body, name
+
+
+def test_the_books_own_line_is_priced():
+    for name in ("template.html", "cfb-template.html"):
+        text = (SITE / name).read_text()
+        for el in ("boost-type", "boost-game", "boost-player", "boost-side", "boost-line", "boost-rung", "boost-book", "boost-odds", "boost-pct"):
+            assert f'id="{el}"' in text, (name, el)
+        body = _render_boost(name)
+        assert "o.at(x)" in body and "b.market_prob" not in body, name   # the chance at the line entered, not the anchor's

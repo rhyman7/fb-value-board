@@ -196,6 +196,7 @@ def build(frame: pd.DataFrame, dist: dict, engine, builder=None, records: dict |
     priced_alts = ALT.price(priced, dist)          # alternate lines and teaser legs off the curve
     # derivatives: team totals and first-half lines at every book, off the same curves (derivs.py)
     derivs = DV.entries(priced, DV.shop(priced, dist, hdist, quotes["latest"], MK.RETAIL + [MK.SHARP], "proj", haircut=haircut))
+    ladders = DV.ladder(priced, dist, hdist, quotes["latest"])     # the market's chance at every derivative line, for the boost pricer (I26)
 
     games = []
     for g in up.sort_values(["week", "gameday", "gametime", "game_id"]).itertuples(index=False):
@@ -212,6 +213,7 @@ def build(frame: pd.DataFrame, dist: dict, engine, builder=None, records: dict |
                 **bet_books(shopped, g.game_id, r.market, r.side),
             })
         dv = derivs.get(g.game_id, [])
+        lad = ladders.get(g.game_id)
         # the game cap runs later, on the final stakes (sheet.cap_games, fix H8b): written there
         capped = {"game_stake": 0.0, "stake_scale": 1.0}
 
@@ -252,7 +254,7 @@ def build(frame: pd.DataFrame, dist: dict, engine, builder=None, records: dict |
             "win": {"adj": round(float(ml.loc["home", "model_prob"]), 4) if "home" in ml.index else None,
                     "raw": round(float(ml.loc["home", "raw_prob"]), 4) if "home" in ml.index else None,
                     "market": round(float(ml.loc["home", "market_prob"]), 4) if "home" in ml.index else None},
-            "bets": bets, "derivs": dv, **capped, **priced_alts.get(g.game_id, {}),
+            "bets": bets, "dladder": lad, "derivs": dv, **capped, **priced_alts.get(g.game_id, {}),
         })
         SH.annotate(games[-1], "nfl")              # tier, gap, opener gap, line move and why, per bet (and derivative side)
     return {"weeks": sorted({g["week"] for g in games}), "games": games, "book_lines": n_book,

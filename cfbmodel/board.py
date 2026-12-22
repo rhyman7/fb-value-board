@@ -367,6 +367,7 @@ def entries(up, dist, engine, builder, records_for, abbr, names, opened, quotes=
     priced_alts = ALT.price(coded, dist, margins=B.MARGINS, totals=B.TOTALS, snap=B.half)   # alternate lines and teaser legs off the curve
     derivs = DV.entries(coded, DV.shop(coded, dist, hdist, quotes["latest"], MK.RETAIL + [MK.SHARP], "proj",
                                        margins=B.MARGINS, totals=B.TOTALS, snap=B.half, haircut=haircut))   # team totals and first-half lines
+    ladders = DV.ladder(coded, dist, hdist, quotes["latest"], margins=B.MARGINS, totals=B.TOTALS, snap=B.half)   # for the boost pricer (I26)
     games = []
     for g in up.sort_values(["week", "kickoff", "game_id"]).itertuples(index=False):
         gb = b[b.game_id == g.game_id]
@@ -377,6 +378,7 @@ def entries(up, dist, engine, builder, records_for, abbr, names, opened, quotes=
                  "fair": fair_american(r.model_prob), "stake": round(r.stake, 4),
                  **bet_books(shopped, g.game_id, r.market, r.side)} for r in gb.itertuples(index=False)]
         dv = derivs.get(g.game_id, [])
+        lad = ladders.get(g.game_id)
         # the game cap runs later, on the final stakes (sheet.cap_games, fix H8b): written there
         capped = {"game_stake": 0.0, "stake_scale": 1.0}
         ha, aa = abbr.get(g.home_team, g.home_team), abbr.get(g.away_team, g.away_team)
@@ -414,7 +416,7 @@ def entries(up, dist, engine, builder, records_for, abbr, names, opened, quotes=
             "model": {"margin": round(float(g.model_margin), 2), "total": round(float(g.model_total), 2)},
             "proj": {"margin": round(float(g.proj_margin), 2), "total": round(float(g.proj_total), 2)},
             "win": {"adj": round(float(w["adj"]), 4), "raw": round(float(w["raw"]), 4), "market": round(float(w["market"]), 4)},
-            "bets": bets, "derivs": dv, **capped, **priced_alts.get(g.game_id, {}),
+            "bets": bets, "dladder": lad, "derivs": dv, **capped, **priced_alts.get(g.game_id, {}),
         })
         SH.annotate(games[-1], "cfb")              # tier, gap, opener gap, line move and why, per bet (and derivative side)
     return games

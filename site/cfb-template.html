@@ -1249,15 +1249,20 @@ td .act { font-weight: 700; }
       <section aria-labelledby="boost-h">
         <div class="section-head">
           <h2 id="boost-h">Price a boost or a promo</h2>
-          <p class="note">A book's odds boost, no-sweat bet or profit boost on one of this week's sides, priced against the sharp no-vig number (the model's own chance is shown for reference; it sizes nothing). Enter the odds the book is offering after the boost; for a profit boost, enter the base odds and the boost percentage.</p>
+          <p class="note">A book's odds boost, no-sweat bet or profit boost on one of this week's bets, priced at the line the book is offering against the no-vig number (the model's own chance is shown for reference; it sizes nothing). Pick a book to fill in its line and price from the board, then change either to match your slip. Enter the odds after an odds boost; for a profit boost, enter the base odds and the boost percentage.</p>
         </div>
         <div class="filters" role="group" aria-label="Boost">
-          <label class="field-label" for="boost-side">Side<select class="money" id="boost-side"></select></label>
+          <div class="field-label"><span id="f-boost-type">Bet type</span><div class="seg" id="boost-type" role="group" aria-labelledby="f-boost-type"></div></div>
+          <label class="field-label" for="boost-game">Game<select class="money" id="boost-game"></select></label>
+          <label class="field-label" for="boost-player" id="boost-player-wrap" hidden>Player<select class="money" id="boost-player"></select></label>
+          <label class="field-label" for="boost-side">Bet<select class="money" id="boost-side"></select></label>
+          <label class="field-label" for="boost-book">Book<select class="money" id="boost-book"><option value="">Any book</option><option value="draftkings">DraftKings</option><option value="fanduel">FanDuel</option><option value="kalshi">Kalshi (taker fee)</option><option value="kalshi_maker">Kalshi (maker fee)</option></select></label>
+          <label class="field-label" for="boost-line" id="boost-line-wrap">Book's line<input class="money" id="boost-line" type="number" step="0.5" inputmode="decimal"></label>
+          <label class="field-label" for="boost-rung" id="boost-rung-wrap" hidden>Book's line<select class="money" id="boost-rung"></select></label>
           <label class="field-label" for="boost-odds">Odds offered<input class="money" id="boost-odds" type="number" step="1" placeholder="-110" inputmode="numeric"></label>
           <label class="field-label" for="boost-pct">Profit boost %<input class="money" id="boost-pct" type="number" step="5" min="0" placeholder="0" inputmode="numeric"></label>
-          <label class="field-label" for="boost-book">Book<select class="money" id="boost-book"><option value="">Any book</option><option value="kalshi">Kalshi (taker fee)</option><option value="kalshi_maker">Kalshi (maker fee)</option></select></label>
         </div>
-        <p class="note" id="boost-out">Pick a side and enter the odds.</p>
+        <p class="note" id="boost-out" aria-live="polite">Pick a bet and enter the odds.</p>
         <div class="note promo-tips">
           <p><strong>Where each promo is worth most</strong> (rules of thumb from past seasons' prices; not a pick on this week's sides)</p>
           <ul>
@@ -2202,29 +2207,114 @@ function boostOdds(odds, pct, book) {
   if (book === "kalshi" || book === "kalshi_maker") { const p = 1 / dec, fee = (book === "kalshi" ? 0.07 : 0.0175) * p * (1 - p); dec = 1 / Math.min(0.999, p + fee); }
   return dec;
 }
+/* Review item I26: the box prices the line the book is offering, not the board's anchor line, and covers team
+   totals, first halves and player props. Every option carries what its chance is measured against (ref):
+   "sharp"   the anchor's no-vig number, carried to the book's line by the key-number curve (g.alts, g.dladder)
+   "implied" a derivative the sharp book does not quote: only what its full-game line implies
+   "books"   a prop with both sides priced: DraftKings' and FanDuel's own no-vig number (Pinnacle is not on file)
+   "rung"    a prop with only the over priced: the books' price less an assumed margin
+   Only "sharp" can say +EV or bet; the rest show the worth as an estimate. */
+const BOOST = { type: "game", props: {}, key: "" };
+const BOOST_TYPES = [["game", "Game line"], ["tt", "Team total"], ["h1", "First half"], ["prop", "Player prop"]];
+const BOOST_STAT = { pass_yds: "passing yards", rush_yds: "rushing yards", rec_yds: "receiving yards", receptions: "receptions", carries: "carries",
+  pass_att: "pass attempts", completions: "completions", pass_td: "passing TDs", ints: "interceptions" };
+const signed = x => x === 0 ? "PK" : (x > 0 ? "+" : "") + x;
+const boostBook = () => $("#boost-book").value.replace("_maker", "");
+const boostBase = (qs, dflt) => { const q = (qs || []).find(x => x.book === boostBook()); return q ? { line: q.line ?? dflt, odds: q.odds } : { line: dflt, odds: null }; };
+/* this week's prop file, fetched the first time Player prop is picked */
+function boostProps() {
+  const w = state.week, c = BOOST.props;
+  if (c[w]) return c[w].rows;
+  c[w] = { rows: null };
+  fetch("props/index.json", { cache: "no-cache" }).then(r => r.json())
+    .then(ix => { const f = (ix.weeks || []).filter(x => x.week === w).pop(); return f ? fetch("props/" + f.file, { cache: "no-cache" }).then(r => r.json()) : { props: [] }; })
+    .then(d => { c[w].rows = (d.props || []).filter(p => p.fo != null && !p.res && new Date(p.ko) > new Date()); })
+    .catch(() => { c[w].rows = []; c[w].failed = true; })
+    .then(() => { if (BOOST.type === "prop") renderBoost(); });
+  return null;
+}
+/* the bets on offer for a game: { key, text, at(line) -> chance, pick(line), ref, quote, line, model(line) } */
+function boostOptions(g) {
+  const T = BOOST.type, out = [], ab = s => s === "home" ? g.home : g.away, L = g.dladder || {};
+  const row = (rows, x) => rows.find(r => r[0] === x), flip = (p, yes) => p == null ? null : yes ? p : 1 - p;
+  if (T === "game") g.bets.forEach(b => {
+    if (b.market === "Moneyline") return out.push({ key: b.market + b.side, text: b.pick, fixed: true, at: () => b.market_prob, model: () => b.prob, pick: () => b.pick, ref: "sharp", quote: boostBase(b.books, null) });
+    const sp = b.market === "Spread", rows = (g.alts || {})[sp ? "spread" : "total"] || [], base = sp ? (b.side === "home" ? -g.market.spread : g.market.spread) : g.market.total;
+    const find = x => rows.find(r => r.line === (sp && b.side === "home" ? -x : x)), nm = sp ? ab(b.side) : (b.side === "over" ? "Over" : "Under");
+    out.push({ key: b.market + b.side, text: sp ? nm + " spread" : nm, line: base, ref: "sharp", quote: boostBase(b.books, base), pick: x => nm + " " + (sp ? signed(x) : x),
+      at: x => x === base ? b.market_prob : (find(x) || {})[b.side], model: x => x === base ? b.prob : (find(x) || {})[b.side + "_proj"] });
+  });
+  const dq = (m, s, d) => boostBase(((g.derivs || []).find(x => x.market === m && x.side === s) || {}).books, d);
+  const mid = rows => rows.reduce((a, r) => Math.abs(r[1] - .5) < Math.abs(a[1] - .5) ? r : a, rows[0])[0];
+  if (T === "tt") ["away", "home"].forEach(t => ["over", "under"].forEach(s => { const d = L["tt_" + t]; if (!d || !d.l.length) return; const m = mid(d.l);
+    out.push({ key: t + s, text: ab(t) + " " + s, line: m, ref: d.q ? "sharp" : "implied", quote: dq("Team total", t + "_" + s, m), pick: x => ab(t) + " team total " + s + " " + x, at: x => flip((row(d.l, x) || [])[1], s === "over") }); }));
+  if (T === "h1") {
+    const S = L.h1_spread, O = L.h1_total, M = L.h1_ml;
+    if (S) ["away", "home"].forEach(t => { const m = mid(S.l), own = t === "home" ? -m : m;
+      out.push({ key: "s" + t, text: "1H " + ab(t) + " spread", line: own, ref: S.q ? "sharp" : "implied", quote: dq("1H Spread", t, own), pick: x => "1H " + ab(t) + " " + signed(x), at: x => flip((row(S.l, t === "home" ? -x : x) || [])[1], t === "home") }); });
+    if (O) ["over", "under"].forEach(s => { const m = mid(O.l); out.push({ key: "t" + s, text: "1H " + s, line: m, ref: O.q ? "sharp" : "implied", quote: dq("1H Total", s, m), pick: x => "1H " + s + " " + x, at: x => flip((row(O.l, x) || [])[1], s === "over") }); });
+    if (M) ["away", "home"].forEach(t => out.push({ key: "m" + t, text: "1H " + ab(t) + " to lead (tie refunds)", fixed: true, ref: M.q ? "sharp" : "implied", quote: dq("1H Moneyline", t, null), pick: () => "1H " + ab(t) + " ML", at: () => flip(M.p, t === "home") }));
+  }
+  return out;
+}
+function boostPropOptions(rows) {
+  const by = {}; rows.forEach(p => (by[p.s] = by[p.s] || []).push(p));
+  return Object.keys(by).flatMap(s => ["over", "under"].map(d => {
+    const i = d === "over" ? 0 : 1, rs = by[s].filter(p => Object.values(p.bk || {}).some(q => q && q[i] != null)).sort((a, b) => a.L - b.L);
+    if (!rs.length) return null;
+    const f = x => rs.find(p => p.L === x), main = rs.find(p => !p.alt) || rs[0], q = x => ((f(x) || {}).bk || {})[boostBook()], two = x => Object.values(f(x).bk).some(v => v && v[0] != null && v[1] != null);
+    const own = boostBook() && !(main.bk || {})[boostBook()] ? (rs.find(p => (p.bk || {})[boostBook()]) || main) : main, td = s === "anytime_td";
+    return { key: s + d, text: td ? (d === "over" ? "Anytime TD" : "No TD") : BOOST_STAT[s] + " " + d, prop: f, rungs: rs.map(p => p.L), td, line: own.L, quoteAt: x => { const v = q(x); return v ? v[i] : null; },
+      ref: x => two(x) ? "books" : "rung", pick: x => main.n + (td ? (d === "over" ? " anytime TD" : " no TD") : " " + d + " " + x + " " + BOOST_STAT[s]), at: x => f(x) && (i ? 1 - f(x).fo : f(x).fo),
+      model: x => { const p = f(x), n = p && p.po != null && p.pu != null ? p.po + p.pu : 0; return n && !/(^|,)starter(,|$)/.test(p.wn || "") ? (i ? p.pu : p.po) / n : null; } };
+  }).filter(Boolean));
+}
+const boostFill = (sel, items) => { const cur = sel.value; sel.replaceChildren(...items.map(([v, t]) => H("option", { value: v, text: t }))); if (items.some(([v]) => v === cur)) sel.value = cur; return sel.value; };
 function renderBoost() {
-  const sel = $("#boost-side"), out = $("#boost-out");
-  const opts = games().flatMap(g => g.bets.map(b => ({ g, b })));
-  const cur = sel.value;
-  sel.replaceChildren(...opts.map(({ g, b }, i) => H("option", { value: String(i), text: g.away + " @ " + g.home + ": " + b.pick })));
-  if (cur && opts[+cur]) sel.value = cur;
-  const o = parseFloat($("#boost-odds").value), boost = parseFloat($("#boost-pct").value) || 0, book = $("#boost-book").value;
-  if (!opts.length || !(Math.abs(o) >= 100)) { out.textContent = "Pick a side and enter the odds (American, -110 or +150)."; return; }
-  const { g, b } = opts[+sel.value || 0];
-  const dec = boostOdds(o, boost, book), net = toAm(1 / dec);
+  const out = $("#boost-out"), T = BOOST.type, gs = games(), isProp = T === "prop", say = t => { out.textContent = t; };
+  $("#boost-type").replaceChildren(...BOOST_TYPES.map(([k, t]) => H("button", { type: "button", "aria-pressed": String(k === T), text: t, onclick: () => { BOOST.type = k; renderBoost(); const n = $("#boost-type [aria-pressed=true]"); if (n) n.focus(); } })));
+  const all = isProp ? boostProps() : null, on = isProp && all ? gs.filter(g => all.some(p => p.g === g.id)) : gs;
+  const gid = boostFill($("#boost-game"), on.map(g => [g.id, g.away + " @ " + g.home])), g = on.find(x => x.id === gid);
+  $("#boost-player-wrap").hidden = !isProp;
+  let opts = [];
+  if (isProp && all && g) {
+    const mine = all.filter(p => p.g === g.id), who = new Map(); mine.forEach(p => who.set(p.id, p.n + " (" + p.t + (p.pos ? " " + p.pos : "") + ")"));
+    const pid = boostFill($("#boost-player"), [...who].sort((a, b) => a[1].localeCompare(b[1])));
+    opts = boostPropOptions(mine.filter(p => p.id === pid));
+  } else if (!isProp && g) opts = boostOptions(g);
+  if (isProp && !opts.length) boostFill($("#boost-player"), []);
+  const okey = boostFill($("#boost-side"), opts.map(o => [o.key, o.text])), o = opts.find(x => x.key === okey), bookKey = $("#boost-book").value;
+  $("#boost-line-wrap").hidden = isProp || !!(o && o.fixed); $("#boost-rung-wrap").hidden = !isProp || !!(o && o.td);
+  if (!o) return say(isProp && !all ? "Loading this week's props…" : isProp && BOOST.props[state.week].failed ? "The prop file didn't load. Refresh the page to try again." : isProp ? "No upcoming player props are posted for this week yet." : "Nothing to price for this game yet.");
+  // a new bet or book fills in that book's line and price from the board; what is typed after that stays
+  const key = [state.week, T, gid, isProp ? $("#boost-player").value : "", okey, bookKey].join("|"), fresh = key !== BOOST.key; BOOST.key = key;
+  if (isProp) { boostFill($("#boost-rung"), o.rungs.map(x => [String(x), String(x)])); if (fresh) { $("#boost-rung").value = String(o.line); } }
+  else if (fresh) $("#boost-line").value = o.fixed ? "" : String(o.quote.line);
+  const x = isProp ? parseFloat($("#boost-rung").value) : o.fixed ? null : parseFloat($("#boost-line").value);
+  if (fresh || (isProp && BOOST.rung !== x)) { const q = isProp ? o.quoteAt(x) : o.quote.odds; $("#boost-odds").value = q == null ? "" : String(Math.round(q)); }
+  BOOST.rung = x;
+  const p = o.at(x), ref = isProp ? o.ref(x) : o.ref, am = parseFloat($("#boost-odds").value), boost = parseFloat($("#boost-pct").value) || 0;
+  if (p == null || !(p > 0 && p < 1)) return say(Number.isFinite(x) ? "The board has no chance for " + o.pick(x) + ". It prices half-point lines near the market's number (" + o.pick(o.line) + ")." : "Enter the book's line.");
+  if (!(Math.abs(am) >= 100)) return say(o.pick(x) + ": " + (bookKey && o.line != null ? "no " + bookName(boostBook()) + " price on file at this line. " : "") + "Enter the odds (American, -110 or +150).");
+  const dec = boostOdds(am, boost, bookKey === "draftkings" || bookKey === "fanduel" ? "" : bookKey), net = toAm(1 / dec);
   // Review item I12 (Ryan, Dec 19, 2026): the box is judged on the sharp no-vig chance only. The boards
   // stake the model at 0 (HAIRCUT_CAP), so the model's chance is shown as information and sizes nothing.
-  const evAt = p => p * (dec - 1) - (1 - p);               // pushes are already set aside in the chances
-  const evMkt = evAt(b.market_prob);
+  const evAt = q => q * (dec - 1) - (1 - q);               // pushes are already set aside in the chances
+  const ev = evAt(p), sharp = ref === "sharp", mod = o.model ? o.model(x) : null, moved = sharp && !o.fixed && x !== o.line && T === "game";
+  const against = { sharp: "the sharp no-vig chance", implied: "the chance the full-game line implies", books: "the books' no-vig chance" + (isProp && o.prop(x).sh ? ", with the props table's shading correction" : ""), rung: "the book's price less its usual margin" }[ref];
+  const why = { implied: "Estimate only: " + SHARP_NAME() + " isn't quoting this market, so there is no sharp number to judge it on.",
+    books: "Estimate only: this is " + (isProp ? Object.keys(o.prop(x).bk).map(bookName).join(" and ") : "the books") + "'s own number, not a sharp book's.",
+    rung: "Rough estimate: only one side is priced, so the margin is assumed." }[ref];
   out.replaceChildren(...[
-    H("strong", { text: b.pick + " at " + odds(Math.round(net)) + (boost || book ? " net" : "") + ". " }),
-    document.createTextNode("Against the sharp no-vig chance (" + pct(b.market_prob) + ") the bet is worth " + spct(evMkt) + " per dollar" + (evMkt > 0 ? " " : "")),
-    evMkt > 0 ? H("span", { class: "chip", text: "+EV against the sharp number" }) : null,
-    document.createTextNode(". Fair price for the market's chance is " + odds(fairOf(b.market_prob)) + ". "
-      + (evMkt > 0 ? "+EV against the sharp number: bet up to the book's boost cap." : "Not +EV against the sharp number: no bet.")),
-    H("span", { class: "muted", text: " Model's own chance: " + pct(b.prob) + " (not used for stakes; the board stakes the model at 0)." })].filter(Boolean));
+    H("strong", { text: o.pick(x) + " at " + odds(Math.round(net)) + (boost || bookKey.startsWith("kalshi") ? " net" : "") + ". " }),
+    document.createTextNode("Against " + against + (moved ? " at this line" : "") + " (" + pct(p) + ") the bet is worth " + spct(ev) + " per dollar" + (sharp && ev > 0 ? " " : "")),
+    sharp && ev > 0 ? H("span", { class: "chip", text: "+EV against the sharp number" }) : null,
+    document.createTextNode(". Fair price is " + odds(fairOf(p)) + (moved ? " (the board's line is " + o.pick(o.line) + ", " + pct(o.at(o.line)) + ")" : "") + ". "
+      + (!sharp ? "" : ev > 0 ? "+EV against the sharp number: bet up to the book's boost cap." : "Not +EV against the sharp number: no bet.")),
+    why ? H("strong", { text: why }) : null,
+    mod != null ? H("span", { class: "muted", text: " Model's own chance: " + pct(mod) + " (not used for stakes; the board stakes the model at 0)." }) : null].filter(Boolean));
 }
-["#boost-side", "#boost-odds", "#boost-pct", "#boost-book"].forEach(id => $(id).addEventListener("input", renderBoost));
+["#boost-game", "#boost-player", "#boost-side", "#boost-line", "#boost-rung", "#boost-odds", "#boost-pct", "#boost-book"].forEach(id => $(id).addEventListener("input", renderBoost));
 /* ---------------- bet sheet ----------------
    Every bet carries a tier from the build (nflmodel/sheet.py): price (a retail price beats
    Pinnacle's no-vig number with no model), opener (the model is 2+ points off the opening line
