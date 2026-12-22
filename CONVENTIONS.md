@@ -1154,7 +1154,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   replacement level only when the list marks the change confirmed or reported. Injury
   designations are applied after it, so a listed starter who is Out or Doubtful is still
   replaced. A list for another season or week changes nothing; `tests/test_cfb.py` checks
-  the rules and the saved copy. Ryan approved this second exception to "model inputs belong
+  the rules and the saved copy. In the postseason the list's week is 20 and the games frame's raw
+  week is 1: `resolve` compares the list with `config.board_week` (fix, Dec 22, 2026; until then the
+  list was skipped for every bowl and playoff game). Ryan approved this second exception to "model inputs belong
   to the Model project" (Oct 22, 2026). Don't edit the copy by hand: fix the list in
   rhyman7/cfb and re-run **Update college board**. The daily value-board check may make that
   fix itself (Ryan's call, Oct 24, 2026): when news confirms that a team's listed starter is out

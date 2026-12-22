@@ -295,6 +295,21 @@ def test_starters_rules(tmp_path):
     assert S.resolve({**lst, "season": 2025}, games, qb, verbose=False).empty
 
 
+def test_starters_postseason_week():
+    """Bowls and playoff games are week 1 in the games frame (ESPN's numbering) and week 20 in the
+    dashboard's list (config.POSTSEASON_WEEK): the list still applies (Dec 22, 2026)."""
+    from cfbmodel import starters as S
+    games = pd.DataFrame({
+        "game_id": [1, 2], "season": [2026] * 2, "week": [15, 1], "postseason": [0, 1], "order": [202615, 202620],
+        "home_team": ["Team A", "Team A"], "away_team": ["Team B", "Team B"], "played": [True, False]})
+    qb = pd.DataFrame({"season": [2026] * 2, "team": ["Team A", "Team B"], "name": ["A Starter", "B Starter"], "qb_id": ["10", "20"]})
+    lst = {"season": 2026, "week": 20, "starters": {"Team A": {"qb": "Backup Kid", "status": "confirmed"},
+                                                     "Team B": {"qb": "B Starter", "status": "no change"}}}
+    picks = S.resolve(lst, games, qb, verbose=False)
+    assert set(zip(picks["game_id"], picks["team"], picks["qb_id"])) == {(2, "Team A", "replacement"), (2, "Team B", "20")}
+    assert S.resolve({**lst, "week": 1}, games, qb, verbose=False).empty
+
+
 def test_starters_file_is_valid():
     """docs/cfb/starters.json, the saved copy of the CFB dashboard's list (if present)."""
     import datetime as dt
