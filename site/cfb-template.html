@@ -1964,7 +1964,12 @@ const fav = (g, margin) => { const r = Math.round(margin * 10) / 10; return r ==
 const nick = name => name.split(" ").slice(-1)[0];
 // A frozen bet's stake as the board showed it: model, book or bucket (fix H5; archive.shown_stake).
 const shownStake = b => Math.max(b.stake || 0, b.bucket_stake || 0, ...(b.books || []).map(q => q.stake || 0));
-const stakeText = b => b.stake > 0 ? "$" + comma(Math.round(b.stake * state.bankroll)) + " (" + pct(b.stake) + ")" : "—";
+// Ryan bets $10 units by hand (review item I19): the same stake in units, to a tenth. Display only; never rounded to a
+// whole unit, because a rounded stake would be a staking rule
+const UNIT = 10;
+const unitsText = s => { const u = s * state.bankroll / UNIT; return u < 0.05 ? "under 0.1 units" : u.toFixed(1) === "1.0" ? "1 unit" : u.toFixed(1) + " units"; };
+const stakeMoney = s => "$" + comma(Math.round(s * state.bankroll)) + " (" + pct(s) + ")";
+const stakeText = b => b.stake > 0 ? stakeMoney(b.stake) + ", " + unitsText(b.stake) : "—";
 const fairOf = p => p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
 
 /* ---------------- hero ---------------- */
@@ -1986,7 +1991,7 @@ function renderHero() {
     const cardTop = all.flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => {
       const q = egQuote(b), se = stakeEdge(b, q), ev = se ? se.ev : (q && q.ev != null ? q.ev : evOf(b));
       return { pick: pickOf(b), book: q ? bookName(q.book) : "", odds: q ? odds(q.odds) : odds(b.odds), ev, word: se ? EDGE_WORD[se.basis] : "model",
-               stake: "$" + comma(Math.round(sheetStake(b, q) * state.bankroll)),
+               stake: "$" + comma(Math.round(sheetStake(b, q) * state.bankroll)) + " (" + unitsText(sheetStake(b, q)) + ")",
                betTo: (t => !t ? "" : t.ln ? t.ln.replace("Still a bet to ", "bet to ") : t.bks.length ? "bet to: " + t.bks[0] : "")(betToText(b)) };   // I3
     })).sort((a, b) => b.ev - a.ev)[0];
     const stat = (label, value, note, cls) => H("div", {}, H("span", { text: label }), H("b", { class: cls || "", text: String(value) }), H("small", { text: note }));
@@ -2522,7 +2527,7 @@ function renderBestBets() {
         const why = H("span", {}, H("b", { text: TIER[tierOf(b)].h + ". " }), whyNode(g, b));
         return { cls: isStale(b) ? "stale" : "", cells: [{ v: String(++n), cls: "n nw" }, { v: H("span", {}, H("b", { text: pickOf(b) }), H("br"), document.createTextNode(g.away + " @ " + g.home), H("br"), document.createTextNode(kickoff(g).replace(" ET", ""))), cls: "nw" },
           { v: withBetTo(b, postText(q) ? H("span", {}, document.createTextNode(where), H("br"), postNode(q)) : document.createTextNode(where)), cls: "nw" }, { v: (se => se && se.basis === "bucket" ? H("span", { title: "The bucket's record at this price, the edge the stake is sized from (review item B3)" }, evCell(se.ev), H("br"), H("span", { class: "ko rec", text: "bucket record · Pinnacle " + spct(se.pin) })) : tierOf(b) === "price" && b.sharp_ev != null ? evCell(b.sharp_ev) : evPair(b, tierOf(b) === "model"))(stakeEdge(b, q)), cls: "nw" },
-          { v: st > 0 ? stakeText({ stake: st }) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "") : b.price_hold || b.opener_hold ? "— tracked" : "—", cls: "nw" },
+          { v: st > 0 ? H("span", {}, document.createTextNode(stakeMoney(st) + ((q ? q.stake : bestStake(b)) <= 0 ? " (bucket)" : "")), H("br"), document.createTextNode(unitsText(st))) : b.price_hold || b.opener_hold ? "— tracked" : "—", cls: "nw" },
           { v: why, cls: "wrap" }, { v: H("span", {}, H("span", { class: "verdict " + tm.cls, text: tm.t + "." }), document.createTextNode(" " + [tm.d, moveText(g, b)].filter(Boolean).join(" "))), cls: "wrap" }] };
       }));
     kids.push(t);
@@ -4665,7 +4670,7 @@ function egWhere(g, b, q) {
 function egProb(b, q) { return state.basis === "adj" && q && q.prob != null ? q.prob : probOf(b); }
 function egWhen(g) { return kickoff(g).replace(" ET", "").replace(/^(\w{3}) \w{3} \d+, /, "$1 "); }
 function egSideTeam(g, b) { return b.side === "home" ? g.home : b.side === "away" ? g.away : null; }
-function egStake(b, q) { const s = sheetStake(b, q); return s > 0 ? { t: "$" + comma(Math.round(s * state.bankroll)), p: pct(s), bucket: (q ? q.stake : bestStake(b)) <= 0 } : null; }
+function egStake(b, q) { const s = sheetStake(b, q); return s > 0 ? { t: "$" + comma(Math.round(s * state.bankroll)), p: pct(s), u: unitsText(s), bucket: (q ? q.stake : bestStake(b)) <= 0 } : null; }
 
 /* the bet sheet: one card per bet, in the sheet's own groups and order */
 function egSheet() {
@@ -4696,7 +4701,7 @@ function egBetCard(g, b) {
       H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), ev.lab || ev.sub ? H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") }) : null)),
     p != null ? H("div", { class: "eg-prob", title: "Model chance, with the break-even mark" }, H("i", { style: "width:" + (p * 100).toFixed(1) + "%" }), be ? H("u", { style: "left:" + (be * 100).toFixed(1) + "%" }) : null) : null,
     H("div", { class: "eg-bet-foot" }, H("span", {}, q ? H("b", { text: bookName(q.book) + " " + qLine(b, q) + odds(q.odds) }) : null, q ? document.createTextNode(q.odds_net !== q.odds ? " (" + odds(Math.round(q.odds_net)) + " after fee)" : "") : document.createTextNode(egWhere(g, b, q)), postText(q) ? document.createTextNode(" · " + postText(q)) : null),
-      H("span", { class: "eg-stake" }, st ? st.t + " " : "—", st ? H("small", { text: st.p + (st.bucket ? " · bucket" : "") }) : null)));
+      H("span", { class: "eg-stake" }, st ? st.t + " " : "—", st ? H("small", { text: st.u + " · " + st.p + (st.bucket ? " · bucket" : "") }) : null)));
   return card;
 }
 
@@ -4803,7 +4808,7 @@ function egDetails(g, b) {
     H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) }), H("em", { text: "no vig" })),
     H("div", { class: "eg-kv" }, H("span", { text: "Price" }), H("b", { text: q ? odds(q.odds) : odds(b.odds) }), H("em", { text: q ? bookName(q.book) + " " + qLine(b, q).trim() + (q.odds_net !== q.odds ? ", " + odds(Math.round(q.odds_net)) + " after fee" : "") : "no book quote" })),
     H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") || " " }))));
-  left.append(H("div", { class: "eg-verdict" }, H("b", { text: TIER[tierOf(b)] ? TIER[tierOf(b)].h + ". " : "" }), document.createTextNode(st ? "Stake " + st.t + " (" + st.p + (st.bucket ? ", sized from its bucket's own record" : "") + "). " : "No stake. "),
+  left.append(H("div", { class: "eg-verdict" }, H("b", { text: TIER[tierOf(b)] ? TIER[tierOf(b)].h + ". " : "" }), document.createTextNode(st ? "Stake " + st.t + ", " + st.u + " (" + st.p + (st.bucket ? ", sized from its bucket's own record" : "") + "). " : "No stake. "),
     H("b", { text: tm.t + ". " }), document.createTextNode([tm.d, moveText(g, b)].filter(Boolean).join(" ")), postText(q) ? H("span", {}, H("br"), document.createTextNode(postText(q))) : null, betToNode(b) ? H("span", {}, H("br"), betToNode(b)) : null));
   if ((b.books || []).length) {
     const tb = H("table", { class: "eg-tbl" }, H("thead", {}, H("tr", {}, ...["Book", "Line", "Price", "After fee", "EV per $1"].map(t => H("th", { text: t })))));

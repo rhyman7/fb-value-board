@@ -1267,6 +1267,15 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   the Nov 30 test (`claude/dog-timing-test-results-2026-11-30.md`) found backwards on spreads.
   A timing verdict comes back only from a pre-set test (review item N1).
 
+- **Stakes also read in $10 units (review item I19, Dec 22, 2026; Ryan chose option A).** `unitsText` in
+  `site/template.html` (`UNIT = 10`) gives the same stake in units to a tenth, from the Bankroll box:
+  "$13 (1.3%), 1.3 units" in the tables (`stakeText`), on its own line under the stake on the Best bets
+  card and PDF (a longer cell squeezes the Why column), "$13 1.3 units · 1.3%" on the
+  bet cards (`egStake`), and in the top tile and the game page's verdict. Under 0.05 of a unit reads "under
+  0.1 units". **Never round it to a whole unit:** a rounded stake would be a staking rule, which takes Ryan's
+  dated decision. The kickoff alert still gives the stake as a percentage (it can't see the Bankroll box).
+  Football only: the basketball boards show no stakes. `tests/test_stake_units.py`.
+
 ## Game-model inputs, pulled lines and the college postseason (moved from "How changes get made", I10, Dec 19, 2026)
 
 - **College game-model inputs (`cfbmodel/extra.py`, from Nov 4, 2026).** `data/cfb/cache/`
