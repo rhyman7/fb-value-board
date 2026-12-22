@@ -12,6 +12,10 @@ its own page. The Weekly Digest and My Bets are two separate things: this task n
 writes the My Bets page (https://claude.ai/artifact/GbeQrR9ZWhxRRBf8CymFCA) and never mentions
 his bets.
 
+**Changed Dec 22, 2026 (Ryan's request, Review tracker I23):** the digest also covers basketball (NBA
+and college), in a section of its own (step 5b), and runs through April. Football's sections are
+unchanged. Decisions and failing Actions for both sports go in "Needs a decision".
+
 **Scope.** This task reads. It writes one thing: a digest document in the Weekly Digest page's own
 data (step 6). It never commits, opens pull requests, starts Actions, changes the model, the
 betting logic, the boards or any file in any repo, and never spends Odds API credits.
@@ -26,6 +30,12 @@ GitHub here: GraphQL is blocked, so use `gh api` (REST) only.
 "The week" is the seven days ending last night: last Tuesday through Monday. The NFL week that
 just finished is the latest week whose games are all played (through Monday night); the college
 week is the one played last Thursday to Saturday. Name both by number in the digest.
+
+For basketball, the week is the game nights dated last Tuesday through last night (Monday).
+
+**When football is over** (no finished football week since the last digest): leave out steps 2 to 4 and
+their three sections, unless something in fb-value-board changed the model or a test was written up.
+Basketball and "Needs a decision" go on. The title is then "Week of <Mon D> (basketball)".
 
 ## Steps
 
@@ -73,8 +83,8 @@ week is the one played last Thursday to Saturday. Name both by number in the dig
    Report plainly, including a losing week. Don't explain a result the data doesn't explain.
 
 5. **What needs a decision from Ryan.** Only things in evidence:
-   - Open pull requests in rhyman7/fb-value-board, rhyman7/nfl, rhyman7/cfb, rhyman7/rhyman7.github.io
-     and rhyman7/prop-ladder (`gh api repos/rhyman7/<repo>/pulls --jq '.[]|[.number,.title,.created_at]|@tsv'`):
+   - Open pull requests in rhyman7/fb-value-board, rhyman7/nfl, rhyman7/cfb, rhyman7/rhyman7.github.io,
+     rhyman7/prop-ladder, rhyman7/bb-value-board, rhyman7/nba and rhyman7/cbb (`gh api repos/rhyman7/<repo>/pulls --jq '.[]|[.number,.title,.created_at]|@tsv'`):
      each one, with how long it has been open.
    - A result written up this week as a trade-off for him: in the pull requests of steps 2 and 3
      and in FEATURES.md, CFB_FEATURES.md, PLAYERS.md and PROPS.md, lines added this week
@@ -83,10 +93,11 @@ week is the one played last Thursday to Saturday. Name both by number in the dig
      by "applied", "not kept", "waiting" or "Ryan's call". Name each in one line. (Since Dec 3, 2026 a
      trade-off doesn't go live: Ryan's decision is whether to record it as waiting, switched off with a
      shadow column, or drop it. CONVENTIONS.md, the keep rule.)
-   - Anything failing: for each of the five repos, the latest run of each Action
+   - Anything failing: for each of the eight repos, the latest run of each Action
      (`gh api "repos/rhyman7/<repo>/actions/runs?per_page=40" --jq '.workflow_runs[]|[.name,.status,.conclusion,.created_at]|@tsv'`,
      first row per name) whose conclusion is not success, skipped or cancelled; and one still in
-     progress after more than 2 hours.
+     progress after more than 2 hours (not bb-value-board's "NBA pre-tip updates", which runs all
+     evening by design).
    - Candidate tests the two Weekly Reviews named this week: `review/data/<league>/index.json`,
      the latest week's `real_misses` (count them and name the games; say whether the market missed
      them by about as much (`mkt`). They are candidates only; nothing changes the model without the
@@ -94,6 +105,34 @@ week is the one played last Thursday to Saturday. Name both by number in the dig
    - A date coming up in the next two weeks that he set (for example the January rechecks run on
      Jan 11, 2027; a board's season ending).
    If there is nothing, say "Nothing needs a decision this week."
+
+5b. **Basketball** (step added Dec 22, 2026). One section, at most about 8 items, NBA first. Get the
+   repo: `git clone https://github.com/rhyman7/bb-value-board.git /home/claude/bb-value-board` (or, if it
+   is there, fetch and fast-forward main as in step 1). If it can't be reached, the section is one
+   line with the exact error, and the rest of the digest goes out as usual.
+   - **Changes and tests.** The pull requests merged in the week, as in steps 2 and 3, in
+     rhyman7/bb-value-board. A pull request changed the model if it touched `nbamodel/`,
+     `cbbmodel/` or `data/*.json` by hand and moves a number on a board; read its description, since
+     many of them only record or display something. One line each for a model change and for a test
+     result (the test record is README.md); everything else in one line together. If there were none,
+     say "No basketball model changes or tests this week." From `data/whats_live.json`: how many
+     pieces are live (`applied`) and waiting (`waiting`), and any that moved.
+   - **How the models did**, one line per league, from `docs/archive/nba/index.json` and
+     `docs/archive/cbb/index.json`. Take the `nights` in the week and add them up: `ats` (w, l, p),
+     and `model_mae` and `line_mae`, each weighted by that night's `with_line`. Then the same figures
+     from `season`. Lead with the miss (model against the line), since that is the test the model has to
+     pass, and say plainly when the line was better. The record against the spread is the model's side
+     of every game: the basketball boards stake nothing, so never call these bets or picks. Leave
+     over/unders out.
+   - **NBA tracked groups**, one line each, season to date. Tracked props, `docs/nba/prop_picks.json`:
+     `status` (and `stopped_since`), and `release`: `mean_pts` plus or minus `se_pts` on `n` of `need`.
+     Sharp-price spreads, `docs/nba/sharp.json`: `status`, and `release`: `mean` plus or minus `se`
+     on `n` of `need`. Say "tracked, not bets", and say if a status changed this week
+     (`git log --since="7 days ago" -p -- <file>`, looking only at `status`).
+   - Never quote prices or rows from the logs, and don't explain a result the data doesn't explain.
+   - A basketball pull request, trade-off, failing Action or date that needs Ryan goes in "Needs a
+     decision" (step 5), starting with "Basketball:", and not here.
+   - Out of season (July to mid-October, or no graded night in the week), leave the section out.
 
 6. **Save the digest to the Weekly Digest page.** Read and write the page's data with the built-in
    `ArtifactData` tool (ToolSearch `select:ArtifactData`) and the artifact URL
@@ -105,20 +144,20 @@ week is the one played last Thursday to Saturday. Name both by number in the dig
      "sections": [{"heading": "What changed in the model", "items": ["<one line>", ...]},
                   {"heading": "Tests run this week", "items": [...]},
                   {"heading": "How the picks did", "items": [...]},
+                  {"heading": "Basketball", "items": [...]},
                   {"heading": "Needs a decision", "items": [...]}]}`
    Plain text only in every string (the page shows them as text): no Markdown, no HTML. Keep the
-   four headings exactly as written and in that order. At most about 8 items a section, one
+   five headings exactly as written and in that order (leave out a section only where a step says to). At most about 8 items a section, one
    sentence each. The page lists digests by `date` in its top-bar date picker, newest first, and
 shows the title, the summary and each heading with its items.
    If the page can't be written, say so in the message.
 
-7. **Send the message** with SendUserMessage (load it with ToolSearch if hidden): the same four
-   parts, short enough to read on a phone (about 15 lines in all), most important line first,
+7. **Send the message** with SendUserMessage (load it with ToolSearch if hidden): the same
+   parts, short enough to read on a phone (about 18 lines in all, 3 or 4 of them basketball), most important line first,
    ending with the page's address so he can open past weeks:
    https://claude.ai/artifact/6VRRLYBbC66u7pqTT74sve
    Then end the run's final reply with the same digest, because the phone notification and the
-   email are made from that reply. Send it every week in season, even a quiet one. If both seasons
-   are over (past mid-February, no finished week since the last digest), say so, so he can turn
-   this task off.
+   email are made from that reply. Send it every week in season, even a quiet one. It runs from
+   August through April. The last run in April says the task is finished until August.
 
 If anything is unclear, or a step would change a file in a repo, stop and tell Ryan instead.
