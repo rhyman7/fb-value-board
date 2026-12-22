@@ -82,7 +82,9 @@ def resolve(d: dict, games: pd.DataFrame, qb: pd.DataFrame, verbose: bool = True
         mine = up[(up["home_team"] == team) | (up["away_team"] == team)].sort_values("order")
         if mine.empty:
             continue
-        if int(mine.iloc[0]["week"]) != int(d.get("week", -1)):
+        nxt = mine.iloc[0]                        # the board's week: 20 for bowls and playoff games (H1),
+        wk = C.board_week(nxt["week"], nxt["postseason"] if "postseason" in mine.columns else 0)
+        if int(wk) != int(d.get("week", -1)):    # whose raw week is 1 (fix, Dec 22, 2026)
             continue                              # the list is for another week
         cand = qb[(qb["season"] == season) & (qb["team"] == team)]
         hit = cand.loc[cand["name"].map(norm) == norm(name), "qb_id"]
