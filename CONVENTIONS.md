@@ -1573,8 +1573,9 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
   - `scripts/tasks/weekly_review.md`: the two **Weekly Review** tasks.
   - `scripts/tasks/weekly_digest.md`: the **Weekly digest** task (Tuesday 2:40 pm ET, Nov 25, 2026):
     one message a week on what changed in the model, the tests run, how the picks did and what
-    needs a decision. It reads this repo, saves the digest to Ryan's private **Weekly Digest** page
-    (https://claude.ai/artifact/6VRRLYBbC66u7pqTT74sve, past weeks in its top-bar date picker) and
+    needs a decision, for football and, since Dec 22, 2026 (review item I23), basketball (its own
+    section, read from bb-value-board); it runs August through April. It reads the repos, saves the
+    digest to Ryan's private **Weekly Digest** page (https://claude.ai/artifact/6VRRLYBbC66u7pqTT74sve, past weeks in its top-bar date picker) and
     writes nothing to any repo. Since Dec 2, 2026 (Ryan's call) the digest and My Bets are two
     separate things: the task never reads or writes My Bets and never mentions his bets.
 - **Web addresses are the one exception.** In scheduled runs WebFetch only opens an address written
