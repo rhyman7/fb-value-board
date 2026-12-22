@@ -155,3 +155,47 @@ def test_derivative_snapshot_rows_and_budget(tmp_path):
     flipped = pd.DataFrame({"game_id": ["x"], "home_team": ["DEN"], "away_team": ["KC"], "gameday": ["2026-11-01"]})
     qf = M.latest(M.match_games(rows[rows["event_id"] == "e1"], flipped, "nfl"))["x"]["pinnacle"]
     assert qf["tt_away_line"] == 23.5 and qf["tt_home_line"] == 20.5 and qf["h1_spread_line"] == -1.5
+
+
+def test_ladder_matches_the_priced_chances():
+    """The boost pricer's ladder (review item I26) gives the same market chance as shop() at every quoted line."""
+    g = _one_game(spread_line=3.0, total_line=44.5)
+    q = _quotes(g.game_id[0])
+    L = DV.ladder(g, DIST, HDIST, q)[g.game_id[0]]
+    n = 0
+    for (_, market, side), rows in DV.shop(g, DIST, HDIST, q, list(q[g.game_id[0]])).items():
+        for x in rows:
+            if market == "Team total":
+                p = dict(map(tuple, L["tt_" + side.split("_")[0]]["l"]))[x["line"]]
+                want = p if side.endswith("over") else 1 - p
+            elif market == "1H Spread":
+                p = dict(map(tuple, L["h1_spread"]["l"]))[-x["line"] if side == "home" else x["line"]]
+                want = p if side == "home" else 1 - p
+            elif market == "1H Total":
+                p = dict(map(tuple, L["h1_total"]["l"]))[x["line"]]
+                want = p if side == "over" else 1 - p
+            else:
+                continue
+            assert want == pytest.approx(x["prob_line"], abs=2e-4), (market, side, x)
+            n += 1
+    assert n >= 6
+    # quoted by the sharp book, or only implied by its full-game line
+    assert L["tt_home"]["q"] and not L["tt_away"]["q"] and L["h1_spread"]["q"] and L["h1_total"]["q"]
+
+
+def test_ladder_first_half_moneyline_and_no_half_curve():
+    g = _one_game(spread_line=3.0, total_line=44.5)
+    gid = g.game_id[0]
+    ml = DV.ladder(g, DIST, HDIST, {gid: {"pinnacle": {"h1_home_moneyline": -150, "h1_away_moneyline": 130}}})[gid]["h1_ml"]
+    assert ml["q"] and 0.57 < ml["p"] < 0.60                          # the sharp book's own no-vig number
+    none = DV.ladder(g, DIST, HDIST, {})[gid]
+    assert not none["h1_ml"]["q"] and not none["tt_home"]["q"]
+    assert set(DV.ladder(g, DIST, None, {})[gid]) == {"tt_home", "tt_away"}
+
+
+def test_ladder_failure_never_stops_a_board(monkeypatch, capsys):
+    def broken(*a, **k):
+        raise ValueError("no curve")
+    monkeypatch.setattr(DV, "_ladder", broken)
+    assert DV.ladder(_one_game(), DIST, HDIST, {}) == {}
+    assert "skipped" in capsys.readouterr().out
