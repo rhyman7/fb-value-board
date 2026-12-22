@@ -2,13 +2,13 @@
  "_about": "This week's starting QB for every FBS team playing, checked on every daily run (WEEKLY_PROMPT.md step 7e). scripts/build_data.py uses it for the game header (this week and later unplayed weeks) and the EPA page, only while 'week' matches the build's current week. status: confirmed / reported (a change from the last game's starter), uncertain (open question; the listed QB is the default and the note names the alternative), no change.",
  "season": 2026,
  "week": 20,
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "starters": {
   "Air Force": {
    "qb": "Evan Medders",
    "status": "no change",
-   "source": "prior check; SportsBettingDime tracker, Dec 20 2026",
-   "note": "Szarka out for season (leg); Kemper Hodges (FB/QB) off bowl depth chart; Medders starting"
+   "source": "prior check",
+   "note": "Szarka out for season (leg); Medders starting"
   },
   "Alabama": {
    "qb": "Keelon Russell",
@@ -25,37 +25,38 @@
   "Arizona": {
    "qb": "Noah Fifita",
    "status": "no change",
-   "source": "Yahoo Sports Holiday Bowl preview, Dec 14 2026",
-   "note": "Fourth-year starter; no injury/opt-out news"
+   "source": "The GameHaus Holiday Bowl preview, Dec 16 2026",
+   "note": "Starter; no injury/opt-out news"
   },
   "Arizona State": {
    "qb": "Jake Fette",
    "status": "reported",
-   "source": "Arizona Sports, Dec 8 2026",
-   "note": "Fette likely starter; Boley gone via portal"
+   "source": "Arizona Sports, Dec 2026",
+   "note": "Fette likely starter"
   },
   "Army": {
    "qb": "Cale Hellums",
    "status": "no change",
-   "source": "The Game Haus Military Bowl preview, Dec 16 2026",
-   "note": "Named Army QB; no injury/opt-out/portal news; SBR tracker says Army roster intact"
+   "source": "The GameHaus Military Bowl preview, Dec 16 2026",
+   "note": "Starter; no injury/opt-out news"
   },
   "Auburn": {
    "qb": "Byrum Brown",
    "status": "no change",
-   "source": "The Game Haus Gator Bowl preview, Dec 17 2026",
-   "note": "Named Auburn QB; no injury/opt-out news"
+   "source": "Heavy, 2026-12-16",
+   "note": "Brown preparing for Gator Bowl; no injury/opt-out"
   },
   "BYU": {
    "qb": "Bear Bachmeier",
    "status": "no change",
-   "note": "No QB injury reported after first-round win over Indiana"
+   "source": "AP (Boston Globe), Dec 19, 2026",
+   "note": "Led win over Indiana; injury reports found are from 2025"
   },
   "Baylor": {
    "qb": "Nate Bennett",
    "status": "reported",
-   "source": "BettorsInsider, Dec 10 2026",
-   "note": "DJ Lagway entering portal, skipping Texas Bowl; Bennett expected to start; alt Edward Griffin"
+   "source": "TheGameHaus Texas Bowl preview, 2026-12-18; Bettors Insider, 2026-12-10",
+   "note": "Bennett expected to start; DJ Lagway opted out (transfer portal)"
   },
   "Boise State": {
    "qb": "Maddux Madsen",
@@ -66,8 +67,8 @@
   "Central Michigan": {
    "qb": "Jadyn Glasser",
    "status": "uncertain",
-   "source": "TheGameHaus preview, Dec 15 2026 (re-read Dec 21)",
-   "note": "Preview says Glasser in portal and Marcus Beamon expected to start; uncorroborated. Alt Marcus Beamon; Angel Flores injured"
+   "source": "The GameHaus 68 Ventures Bowl preview, Dec 15 2026",
+   "note": "Single preview says Glasser in portal, Marcus Beamon expected to start; uncorroborated. Angel Flores injured (concussion)"
   },
   "Cincinnati": {
    "qb": "JC French IV",
@@ -78,32 +79,32 @@
   "Clemson": {
    "qb": "Trent Pearman",
    "status": "no change",
-   "source": "The Game Haus Pop-Tarts Bowl preview, Dec 16 2026; SBR opt-out tracker, Dec 18 2026",
-   "note": "Pearman finished season as QB, no injury/opt-out; Vizzina in portal but SBR lists him active for bowl; Tait Reynolds out (season-ending injury)"
+   "source": "TheGameHaus preview, 2026-12-16; Fox Carolina, 2026-12-19",
+   "note": "Pearman finished season as QB, bowl billed as his final game; no starter formally named; Vizzina entering portal; Reynolds out (knee/meniscus)"
   },
   "Delaware": {
    "qb": "Nick Minicucci",
    "status": "no change",
-   "source": "Delaware bowl game notes, Dec 16 2026",
-   "note": "Minicucci listed starter, started last 6"
+   "source": "VSiN, Dec 21-22 2026",
+   "note": "Minicucci starting, not opting out"
   },
   "Duke": {
    "qb": "Dan Mahan",
    "status": "uncertain",
-   "source": "SI Duke, Dec 14 2026; Yahoo Sports, Dec 14 2026",
-   "note": "No starter named; Mahan played most of finale vs Wake Forest; alt Walker Eget. Terry Walker III questionable (injury) per SBR tracker Dec 18"
+   "source": "SI (Blue Devil Country), Dec 14 2026",
+   "note": "Starter 'up in the air'; Mahan played most of finale; alt Walker Eget (season starter, not returning 2027)"
   },
   "East Carolina": {
    "qb": "Mitch Griffis",
    "status": "uncertain",
-   "source": "The Game Haus Birmingham Bowl preview, Dec 16 2026",
-   "note": "No starter named; both played this season; alternative Emory Williams (season leader, 1,240 yds)"
+   "source": "The GameHaus Birmingham Bowl preview, Dec 16 2026; Yardbarker",
+   "note": "No starter named; Yardbarker preview lists Emory Williams (season leader) as QB; alt Emory Williams"
   },
   "Florida": {
    "qb": "Aaron Philo",
-   "status": "confirmed",
-   "source": "The Game Haus ReliaQuest Bowl preview, Dec 17 2026",
-   "note": "Philo returning 2027; no QB injury notes in preview (site questionable tag unconfirmed)"
+   "status": "no change",
+   "source": "TheGameHaus ReliaQuest preview, 2026-12-17",
+   "note": "Philo returning 2027; no shoulder injury reported (site questionable tag unconfirmed)"
   },
   "Florida Atlantic": {
    "qb": "Caden Veltkamp",
@@ -114,25 +115,26 @@
   "Georgia": {
    "qb": "Gunner Stockton",
    "status": "no change",
-   "note": "No postseason injury/opt-out reported"
+   "source": "SBR opt-out tracker, Dec 21, 2026",
+   "note": "No QB injury/opt-out listed; Beck-injury hits are 2024"
   },
   "Georgia Southern": {
    "qb": "Max Johnson",
    "status": "no change",
-   "source": "SportsBettingDime opt-out tracker, Dec 18 2026",
-   "note": "No QB injury listed; Questionable tag unsupported"
+   "source": "VSiN, Dec 21 2026",
+   "note": "Johnson playing final game; no injury reported"
   },
   "Houston": {
    "qb": "Keisean Henderson",
    "status": "reported",
-   "source": "SBR opt-out tracker, Dec 18 2026",
-   "note": "Henderson starting; Weigman questionable (shoulder)"
+   "source": "TheGameHaus Alamo Bowl preview, 2026-12-16",
+   "note": "Weigman questionable (shoulder); Henderson starts if Weigman can't go"
   },
   "Illinois": {
    "qb": "Dane Eisenmenger",
    "status": "uncertain",
-   "source": "Roundtable, Dec 9 2026; NBC Chicago, Dec 9 2026",
-   "note": "Houser out (hand); Clayton II in portal; Eisenmenger or Carson Boyd will start, not decided (alt Carson Boyd)"
+   "source": "NBC Chicago / Roundtable, Dec 9 2026; The GameHaus, Dec 15 2026",
+   "note": "Houser out (hand); Clayton II in portal; Eisenmenger or Carson Boyd, not named (alt Carson Boyd)"
   },
   "Indiana": {
    "qb": "Josh Hoover",
@@ -143,85 +145,86 @@
   "Iowa": {
    "qb": "Hank Brown",
    "status": "no change",
-   "source": "Field Level Media, Dec 17 2026; SportsBettingDime opt-out tracker, Dec 18 2026",
-   "note": "Brown starting; no injury reported"
+   "source": "AP (Boston Globe), Dec 19-20, 2026",
+   "note": "Brown started CFP win over Tennessee; no new injury reported"
   },
   "Iowa State": {
    "qb": "Jaylen Raynor",
    "status": "no change",
-   "note": "No opt-out/injury reported"
+   "source": "SBR opt-out tracker, Dec 21, 2026",
+   "note": "No QB opt-out/injury listed"
   },
   "Jacksonville State": {
    "qb": "Jack Moran",
    "status": "confirmed",
-   "source": "Gadsden Times via Yahoo Sports, Dec 15 2026; SportsBettingDime tracker, Dec 20 2026",
-   "note": "Creel entered portal, will not play New Orleans Bowl; Moran named starter"
+   "source": "prior check; The Game Haus, Dec 12 2026",
+   "note": "Creel out (opt-out, transfer portal); Moran starts"
   },
   "James Madison": {
    "qb": "JC Evans",
    "status": "no change",
-   "source": "no new reporting found Dec 19",
-   "note": "Evans starter since early Nov; alt Camden Coleman"
+   "source": "Heavy, Dec 17 2026; The GameHaus, Dec 15 2026",
+   "note": "No bowl starter named; alt Camden Coleman (reportedly entering portal after bowl)"
   },
   "Kentucky": {
    "qb": "Kenny Minchey",
    "status": "no change",
-   "source": "The Game Haus Music City Bowl preview, Dec 17 2026",
-   "note": "Named UK QB; no QB injury/opt-out"
+   "source": "TheGameHaus Music City preview, 2026-12-17",
+   "note": "No QB injury/opt-out news"
   },
   "LSU": {
    "qb": "Sam Leavitt",
    "status": "confirmed",
-   "source": "WAFB / wire story, Dec 17 2026",
-   "note": "Kiffin says Leavitt is LSU's bowl QB, despite expected portal exit; Landen Clark out (portal)"
+   "source": "Kiffin comments (yesterday's check); SBR tracker Dec 21, 2026",
+   "note": "Leavitt is bowl QB; Landen Clark out (portal)"
   },
   "Liberty": {
    "qb": "Deshawn Purdie",
    "status": "no change",
-   "source": "Albuquerque Journal, Dec 6 2026",
-   "note": "Starter; no injury/opt-out news"
+   "source": "Liberty Champion, Dec 19 2026",
+   "note": "No QB injury/opt-out news"
   },
   "Louisiana": {
    "qb": "Lunch Winfield",
    "status": "no change",
-   "source": "The Game Haus preview, Dec 12 2026",
-   "note": "Starter; no injury/portal news"
+   "source": "The Game Haus, Dec 12 2026",
+   "note": "Winfield starter; no injury/portal news"
   },
   "Louisiana Tech": {
    "qb": "Jackson Bradley",
    "status": "reported",
-   "source": "The Game Haus bowl preview, Dec 18 2026",
-   "note": "Blake Baker and Trey Kukuk both in portal, not expected to play; Bradley (#10) expected to start; alt Marcus Calwise Jr."
+   "source": "TheGamehaus, Dec 18, 2026",
+   "note": "Blake Baker and Trey Kukuk in portal, not expected to play; alt Marcus Calwise Jr."
   },
   "Louisville": {
    "qb": "Lincoln Kienholz",
    "status": "uncertain",
-   "source": "The Game Haus Gator Bowl preview, Dec 17 2026; SDS/On3, Dec 7 2026; SBR opt-out tracker, Dec 18 2026",
+   "source": "Heavy/On3, 2026-12-07; TheGameHaus, 2026-12-17",
    "note": "Kienholz OUT (leg injury); replacement not named: Davin Wydner or Briggs Cherry"
   },
   "Marshall": {
    "qb": "Carlos Del Rio-Wilson",
    "status": "no change",
-   "source": "TheGameHaus preview, Dec 15 2026",
-   "note": "Preview vaguely says 'down to third-string QB', no name/reason, uncorroborated"
+   "source": "The GameHaus 68 Ventures Bowl preview, Dec 15 2026",
+   "note": "Preview vaguely says 'third-string QB', unnamed and uncorroborated"
   },
   "Memphis": {
    "qb": "Air Noland",
    "status": "reported",
-   "source": "The Game Haus bowl preview, Dec 18 2026; BroBible, Dec 18 2026",
-   "note": "Noland expected to start; Marcus Stokes in portal, will not play. Huff: Noland's bowl showing will shape portal plans; Noland disputed the report"
+   "source": "TheGamehaus, Dec 18, 2026; BroBible, Dec 18, 2026",
+   "note": "Noland expected to start; Marcus Stokes in portal, will not play"
   },
   "Miami": {
    "qb": "Darian Mensah",
    "status": "no change",
-   "source": "SportsBettingDime opt-out tracker, Dec 18 2026",
-   "note": "No QB injury news"
+   "source": "Deseret News / AP, 2026-12-19/20",
+   "note": "Played full 2OT win vs Texas Tech; no injury"
   },
   "Miami (OH)": {
    "qb": "Drew Bellisari",
-   "status": "no change",
-   "source": "SportsBettingDime tracker, Dec 20 2026; Sportsbook Review tracker, Dec 19 2026",
-   "note": "Bellisari started last two, expected to lead; McComb out (season-ending, portal); Heavner questionable"
+   "status": "reported",
+   "source": "VSiN, Dec 21-22 2026",
+   "note": "Bellisari likely starter (started last 3); McComb out for season; no QB opt-outs reported"
   },
   "Middle Tennessee": {
    "qb": "Peter Costelli",
@@ -232,119 +235,122 @@
   "Minnesota": {
    "qb": "Max Shikenjanski",
    "status": "uncertain",
-   "source": "TheGameHaus preview, Dec 16 2026",
-   "note": "Drake Lindsey + two other QBs in portal; no starter named; alt Brady Palmer"
+   "source": "Heavy, Dec 20 2026",
+   "note": "Drake Lindsey in portal (opt-out); Fleck has not named starter; alt Brady Palmer"
   },
   "Missouri": {
    "qb": "Matt Zollers",
    "status": "confirmed",
-   "source": "Field Level Media, Dec 2026",
-   "note": "Drinkwitz named Zollers starter; Austin Simmons opted out (NFL draft)"
+   "source": "Field Level Media / News Tribune, Dec 8-9, 2026",
+   "note": "Drinkwitz named Zollers Texas Bowl starter; Austin Simmons opted out (NFL draft)"
   },
   "Nebraska": {
    "qb": "Anthony Colandrea",
    "status": "no change",
-   "source": "The Game Haus ReliaQuest Bowl preview, Dec 17 2026",
-   "note": "Named starter, returning next season; no QB injury/opt-out"
+   "source": "TheGameHaus ReliaQuest preview, 2026-12-17",
+   "note": "Season starter, returning; no injury/opt-out"
   },
   "New Mexico": {
    "qb": "Luke Moga",
    "status": "reported",
-   "source": "Albuquerque Journal, Dec 12 2026",
-   "note": "Moga took over after Fa'avae was benched; Fa'avae plans to enter portal, unclear if he plays; bowl starter not officially named"
+   "source": "Albuquerque Journal / Liberty Champion, Dec 19 2026",
+   "note": "Moga took over; Fa'avae entering portal, status uncertain; starter not officially named"
   },
   "North Carolina": {
    "qb": "Travis Burgess",
    "status": "reported",
-   "source": "SI All Tar Heels portal tracker, updated Dec 16 2026",
-   "note": "Burgess expected starter; not on UNC portal tracker (no QB departures); Edwards Jr. injured"
+   "source": "The GameHaus Duke's Mayo Bowl preview, Dec 15 2026; SI (UNC)",
+   "note": "Burgess expected starter; Billy Edwards Jr. injured"
   },
   "North Dakota State": {
    "qb": "Nathan Hayes",
    "status": "no change",
-   "note": "Hayes set to finish career in Arizona Bowl; no injury reported; alt Preston Brown"
+   "source": "TheGamehaus, Dec 18, 2026",
+   "note": "Hayes expected starter; no injury noted"
   },
   "Northwestern": {
    "qb": "Nicco Marchiol",
    "status": "reported",
-   "source": "SI All Wildcats, Dec 17 2026",
-   "note": "Marchiol expected starter; Chiles (injured, out since Oct 31) announced return for 2027, no bowl status given"
+   "source": "SI (All Virginia), Dec 14 2026; The GameHaus, Dec 15 2026",
+   "note": "Marchiol expected starter; Aidan Chiles out since Oct 31 (upper body), with team, return unlikely"
   },
   "Notre Dame": {
    "qb": "CJ Carr",
    "status": "no change",
-   "note": "No postseason injury/opt-out reported"
+   "source": "SBR opt-out tracker, Dec 21, 2026",
+   "note": "No QB injury/opt-out listed"
   },
   "Ohio": {
    "qb": "Levi Davis",
    "status": "uncertain",
-   "source": "Dec 18 2026 check (Hauser comments); nothing new found Dec 19 or Dec 21",
-   "note": "Nick Poulos questionable, lower-body injury; Davis starts if Poulos out; alt Nick Poulos if healthy"
+   "source": "SBR opt-out tracker, Dec 21, 2026; TheGamehaus, Dec 18, 2026",
+   "note": "Nick Poulos questionable (injured vs Toledo); Davis starts if Poulos out; alt Nick Poulos"
   },
   "Oklahoma": {
    "qb": "John Mateer",
    "status": "no change",
-   "note": "No opt-out/injury news for Mateer found"
+   "source": "SBR opt-out tracker, Dec 21, 2026",
+   "note": "No opt-out/injury reported"
   },
   "Oklahoma State": {
    "qb": "Broderick Vehrs",
-   "status": "reported",
-   "source": "SportsBettingDime tracker, Dec 20 2026",
-   "note": "Mestemaker opted out (NFL draft); freshman Vehrs expected to start, not officially named"
+   "status": "confirmed",
+   "source": "News9, 2026-12-16",
+   "note": "Vehrs to make first career start; Mestemaker out (opted out, NFL draft), will be on sideline"
   },
   "Ole Miss": {
    "qb": "Trinidad Chambliss",
    "status": "confirmed",
-   "source": "Covers/TopTierState trackers, Dec 18 2026 check",
-   "note": "Chambliss plans to play; no opt-out; nothing new today"
+   "source": "TheGameHaus Las Vegas Bowl preview, 2026-12-18",
+   "note": "Chambliss plans to play; no opt-out"
   },
   "Oregon": {
    "qb": "Dylan Raiola",
    "status": "confirmed",
-   "source": "SBR opt-out tracker, Dec 18 2026; OPB, Dec 15 2026",
-   "note": "Raiola starting; Dante Moore out (season-ending concussion), returning 2027"
+   "source": "TheGameHaus Alamo Bowl preview, 2026-12-16",
+   "note": "Raiola starter; Dante Moore out (season-ending)"
   },
   "Oregon State": {
    "qb": "Maalik Murphy",
    "status": "uncertain",
-   "source": "SportsBettingDime tracker, Dec 20 2026; SBR tracker, Dec 19 2026",
-   "note": "OC Mitch Dahlen (Dec 15) plans to play both Murphy and Braden Atkinson (right hand, missed last 3 games); no starter named; alt Braden Atkinson"
+   "source": "KATU, Dec 19 2026; Heavy, Dec 2026",
+   "note": "Atkinson (right hand, missed last 3) entering transfer portal but still practicing; bowl status unclear; no starter named; alt Braden Atkinson"
   },
   "Penn State": {
    "qb": "Rocco Becht",
-   "status": "confirmed",
-   "source": "The Game Haus Music City Bowl preview, Dec 17 2026",
-   "note": "Named PSU QB; no QB injury/opt-out"
+   "status": "no change",
+   "source": "TheGameHaus Music City preview, 2026-12-17",
+   "note": "No QB injury/opt-out news"
   },
   "Pittsburgh": {
    "qb": "Corey Dailey",
    "status": "uncertain",
-   "source": "Newsweek (Oct 2026); Boston Globe, Dec 6 2026",
+   "source": "The GameHaus Fenway Bowl preview, Dec 15 2026",
    "note": "Heintschel out (ACL); no bowl starter named; alt Holden Geriner"
   },
   "SMU": {
    "qb": "Kevin Jennings",
    "status": "uncertain",
-   "source": "The Game Haus Sun Bowl preview, Dec 17 2026; SBR tracker, Dec 18 2026",
-   "note": "Jennings questionable (ankle); Ty Hawkins named fill-in but also questionable (missed finale); alt Charlie Fiser/Cole Leinart"
+   "source": "No new reporting found (latest: SI, 2026-12-17 names Jennings as SMU QB)",
+   "note": "Jennings questionable (ankle); alt Ty Hawkins (also questionable), then Charlie Fiser/Cole Leinart"
   },
   "San Diego State": {
    "qb": "Stone Saunders",
    "status": "no change",
-   "source": "no new reporting found Dec 19",
-   "note": "Saunders started down the stretch; Denegal questionable"
+   "source": "The Game Haus, Dec 7 2026",
+   "note": "Saunders started down the stretch; Denegal backup, no injury news found"
   },
   "South Carolina": {
    "qb": "LaNorris Sellers",
    "status": "confirmed",
-   "source": "The Game Haus Birmingham Bowl preview, Dec 16 2026",
-   "note": "Sellers playing bowl, returning 2027; no QB injury notes"
+   "source": "The GameHaus Birmingham Bowl preview, Dec 16 2026",
+   "note": "Sellers playing bowl, returning 2027; no QB injury"
   },
   "Stanford": {
    "qb": "Davis Warren",
    "status": "no change",
-   "source": "no new reporting found Dec 19",
-   "note": "Season starter; no injury/opt-out/portal news"
+   "source": "Fox Sports game page, Dec 2026",
+   "note": "Season starter; no injury/opt-out news"
   },
   "Tennessee": {
    "qb": "George MacIntyre",
@@ -355,8 +361,8 @@
   "Texas": {
    "qb": "Arch Manning",
    "status": "no change",
-   "source": "SportsBettingDime opt-out tracker, Dec 18 2026",
-   "note": "Manning 'ready to roll' after sling photo; no new issue"
+   "source": "TheGamehaus Rose Bowl preview, Dec 20, 2026",
+   "note": "Manning expected starter; said ready after sling photo"
   },
   "Texas State": {
    "qb": "Brad Jackson",
@@ -372,27 +378,27 @@
   },
   "Toledo": {
    "qb": "Khamoni Robinson",
-   "status": "reported",
-   "source": "Toledo Blade / WTOL, Dec 16 2026; SportsBettingDime tracker, Dec 20 2026",
-   "note": "Richter skipping Cure Bowl, entering portal; Robinson 'first option', not officially named; alt Walter Moses"
+   "status": "uncertain",
+   "source": "VSiN, Dec 21 2026",
+   "note": "Richter out (opt-out, transfer portal); starter not named, Robinson or Walter Moses"
   },
   "Tulane": {
    "qb": "Trace Johnson",
-   "status": "no change",
-   "source": "TheGameHaus preview, Dec 13 2026",
-   "note": "Johnson most snaps; Semonza out / in portal"
+   "status": "reported",
+   "source": "Albuquerque Journal, Dec 19 2026",
+   "note": "Johnson displaced Semonza; Semonza entering portal (opt-out)"
   },
   "UCF": {
    "qb": "Alonza Barnett III",
    "status": "no change",
-   "source": "TheGameHaus preview, Dec 16 2026",
-   "note": "Barnett played finale, leads team in passing (hamstring tag stale); Jenkins/Marriott also played; no starter named"
+   "source": "The GameHaus Cactus Bowl preview, Dec 16 2026",
+   "note": "Barnett played finale, leads team in passing; Jenkins/Marriott also played; no starter named"
   },
   "UCLA": {
    "qb": "Ty Dieffenbach",
    "status": "confirmed",
-   "source": "The Game Haus Sun Bowl preview, Dec 17 2026; SI, Dec 13 2026",
-   "note": "Dieffenbach expected to play (hip, near full health); Nico Iamaleava out, season-ending"
+   "source": "SI All Bruins, 2026-12-19",
+   "note": "Dieffenbach treated as bowl QB; Nico Iamaleava out (torn ACL, season-ending)"
   },
   "UConn": {
    "qb": "Kalieb Osborne",
@@ -403,49 +409,50 @@
   "UNLV": {
    "qb": "Jackson Arnold",
    "status": "no change",
-   "source": "Fox5 Vegas, Nov 30 2026",
-   "note": "Starter; no injury/portal news"
+   "source": "The GameHaus Hawaii Bowl preview, Dec 7 2026",
+   "note": "Season starter; no injury/portal news"
   },
   "USC": {
    "qb": "Jayden Maiava",
    "status": "confirmed",
-   "source": "Roundtable (USC), Dec 2026",
-   "note": "Maiava to play in Las Vegas Bowl vs Ole Miss; nothing new today"
+   "source": "Roundtable; TheGameHaus Las Vegas Bowl preview, 2026-12-18",
+   "note": "Maiava to play vs Ole Miss"
   },
   "UTSA": {
    "qb": "Owen McCown",
    "status": "no change",
-   "source": "SportsBettingDime tracker, Dec 20 2026",
-   "note": "Expected to play; no opt-out"
+   "source": "no new 2026 reporting found",
+   "note": "No opt-out/injury news found"
   },
   "Utah": {
    "qb": "Devon Dampier",
    "status": "no change",
-   "source": "ClutchPoints (Dampier announces 2027 return before CFP), Dec 2026",
-   "note": "Dampier returning; no postseason injury news"
+   "source": "Deseret News, 2026-12-19",
+   "note": "Heisman finalist; no injury news"
   },
   "Virginia": {
    "qb": "Beau Pribula",
    "status": "no change",
-   "source": "no new reporting found Dec 19",
-   "note": "Season starter; no opt-out reported"
+   "source": "The GameHaus Pinstripe Bowl preview, Dec 15 2026",
+   "note": "Season starter; no injury/opt-out reported"
   },
   "Virginia Tech": {
    "qb": "Ethan Grunkemeyer",
    "status": "no change",
-   "source": "The Game Haus Military Bowl preview, Dec 16 2026",
-   "note": "Named VT starter; no injury/opt-out/portal news"
+   "source": "The GameHaus Military Bowl preview, Dec 16 2026",
+   "note": "Starter; no injury/opt-out news"
   },
   "Wake Forest": {
    "qb": "Gio Lopez",
    "status": "no change",
-   "note": "No injury or portal news"
+   "source": "TheGamehaus Rose Bowl preview, Dec 20, 2026",
+   "note": "Lopez expected starter; HC Dickert left for Michigan"
   },
   "Washington": {
    "qb": "Demond Williams Jr.",
    "status": "reported",
-   "source": "Arizona Sports, Dec 8 2026; SportsBettingDime tracker, Dec 18 2026",
-   "note": "Likely starter; no current injury reported (Questionable tag unsupported)"
+   "source": "Arizona Sports, Dec 2026",
+   "note": "Williams likely starter; no current injury reported (rib tag is from regular season)"
   },
   "Western Michigan": {
    "qb": "Broc Lowry",
@@ -456,13 +463,14 @@
   "Wisconsin": {
    "qb": "Colton Joseph",
    "status": "no change",
-   "note": "No Wisconsin QB opt-outs or injuries found"
+   "source": "News 9, Dec 7, 2026; SBR tracker Dec 21",
+   "note": "Fickell expects full QB room available"
   },
   "Wyoming": {
    "qb": "Landon Sims",
    "status": "uncertain",
-   "source": "SportsBettingDime tracker, Dec 20 2026; TheGameHaus, Dec 13 2026",
-   "note": "Tyler Hughes (forearm, missed last 3) back at practice Dec 7 and on track to play; no starter named; alt Tyler Hughes"
+   "source": "Albuquerque Journal, Dec 19 2026",
+   "note": "Tyler Hughes (forearm, missed last 3) expected back; no starter named; alt Tyler Hughes"
   }
  }
 }
