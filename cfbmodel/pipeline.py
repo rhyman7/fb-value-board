@@ -405,6 +405,11 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
         dashfeed.write("cfb", out)
     except Exception as exc:
         print(f"  dashboard feed skipped ({exc})")
+    try:                                          # the Today page's feed (docs/feed/today_cfb.json; review item N3)
+        from nflmodel import todayfeed
+        todayfeed.write("cfb", out, C.DATA / "bestbets.csv")
+    except Exception as exc:
+        print(f"::warning title=Today page feed (college)::not written: {type(exc).__name__}: {exc}")
     try:                                          # the college report's TD scorer tracker (docs/feed/td_tracker_cfb.json)
         from . import tdtracker
         tdtracker.write(out.get("meta", {}).get("season"))
