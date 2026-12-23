@@ -33,6 +33,11 @@ GitHub often drops scheduled runs. Three of this repo's Actions matter too much 
                                             alone. On the full-backtest slot (NFL Tuesday, college
                                             Monday 12:43) only a scheduled run or one named
                                             "(backtest)" counts, and a started run asks for the backtest.
+  Shadow columns (shadow-columns.yml)       the January rechecks' shadow builds: the daily 13:31 UTC run,
+                                            and one 65 minutes before each NFL kickoff and each College
+                                            Football Playoff kickoff (second review F6, Dec 23, 2026:
+                                            GitHub started the daily run 4 to 8 hours late, and only 7 of
+                                            44 NFL games had a build within 6 hours of kickoff).
   Polymarket US log (polymarket-us-log.yml)  record-only Polymarket US prices and Kalshi/Polymarket
                                             order-book depth for the Dec 28, 2026 comparison (Dec 10,
                                             2026: GitHub started 1 of ~4 runs a day Dec 2-4 and 3 of
@@ -86,6 +91,16 @@ Rules (market and availability: the same ones the tasks followed):
                  16:40 UTC is queued, running or succeeded, start one (workflow_dispatch skips its
                  18-hour gate, and the gate then stops the day's late scheduled run from repeating
                  it). Free: nfelo's public file, no Odds API. Two failures and it is left alone.
+  Shadow columns (Dec 23, 2026, second review F6.) No Odds API credits. Daily: from 40 minutes to 3 hours
+                 after 13:31 UTC (September to February), if no run of both boards created since 20
+                 minutes before is queued, running or succeeded, start one (the late scheduled run then
+                 cancels itself). Kickoffs: from 66 to 45 minutes before each NFL kickoff, or
+                 college Playoff kickoff, if no run of that board created in the 90 minutes before it is
+                 queued, running or succeeded, start one for that board only. The inactives are in by
+                 then (they are due 90 minutes before and merged about 75 to 55 before), and the run has
+                 time to finish: a game that kicks off before it ends is left out of that run
+                 (shadow_columns.merge). Never for bowls, which no test counts. Two failures and it is
+                 left alone; a run cancelled in the queue is started again.
   Prop coverage  Reads docs/props/coverage.json (scripts/props_coverage.py) and raises each problem
                  once, at the first check after it appears (since the previous Watchdog run): an
                  NFL game that kicked off with no closing snapshot (only while the closing clock
@@ -134,6 +149,7 @@ Needs GH_TOKEN (the Action's own token, with actions: write) and GITHUB_REPOSITO
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import sys
@@ -178,10 +194,16 @@ BOARD_BUILDS = (
     ("Update board", "update.yml", {9, 10, 11, 12, 1, 2}, (11, 17), {}, (1, (11, 17))),
     ("Update college board", "update-cfb.yml", {8, 9, 10, 11, 12, 1}, (12, 43), {5: ((16, 43), (20, 43))}, (0, (12, 43))),
 )
+SHADOW_MONTHS = {9, 10, 11, 12, 1, 2}           # second review F6: shadow-columns.yml's season
+SHADOW_DAILY = (13, 31)                         # UTC, its daily cron
+SHADOW_LEAD = 65                                # wake this many minutes before each NFL and college Playoff kickoff
+SHADOW_FROM, SHADOW_UNTIL = 66, 45              # start a run from 66 to 45 minutes before
+SHADOW_COVERS = 90                              # a run created this many minutes before the kickoff, or later, covers it
 PROPS_AFTER = 10                                # with the clock on, wake this many minutes after each kickoff (coverage alert)
 COVERAGE = Path(__file__).resolve().parent.parent / "docs" / "props" / "coverage.json"
 NFL_BOARD = Path(__file__).resolve().parent.parent / "docs" / "data.json"
 CFB_BOARD = Path(__file__).resolve().parent.parent / "docs" / "cfb" / "data.json"
+POSTSEASON = Path(__file__).resolve().parent.parent / "data" / "cfb" / "postseason.csv"
 
 # Fix C7: the dashboards' injury files. (name, league, published file, its time field, repo and
 # workflow that writes it or None, limit in hours, only in the availability report days?)
@@ -235,6 +257,50 @@ def nfl_kickoffs(path: Path = NFL_BOARD) -> list[datetime]:
 def board_kickoffs(paths=(NFL_BOARD, CFB_BOARD)) -> list[datetime]:
     """The distinct kickoff times (UTC) on both published boards (fix A4)."""
     return sorted({k for p in paths for k in nfl_kickoffs(p)})
+
+
+def playoff_kickoffs(board: Path = CFB_BOARD, listing: Path = POSTSEASON) -> list[datetime]:
+    """The kickoff times (UTC) of the College Football Playoff games on the college board, by ESPN id from
+    data/cfb/postseason.csv (nflmodel/bowls.py writes it). Bowls and regular-season games are not included."""
+    try:
+        with open(listing, newline="") as f:
+            cfp = {r["game_id"] for r in csv.DictReader(f) if r.get("kind") == "cfp"}
+        games = (json.loads(Path(board).read_text()).get("slate") or {}).get("games") or []
+    except (OSError, ValueError, KeyError):
+        return []
+    out = set()
+    for g in games:
+        if str(g.get("game_id")) in cfp and g.get("kickoff"):
+            try:
+                out.add(datetime.strptime(str(g["kickoff"]).replace("Z", ""), "%Y-%m-%dT%H:%M").replace(tzinfo=UTC))
+            except ValueError:
+                continue
+    return sorted(out)
+
+
+def shadow_daily_slot(now: datetime) -> datetime | None:
+    """The daily Shadow columns run this check is for: today's 13:31 UTC if it was 40 minutes to 3 hours ago (F6)."""
+    if now.month not in SHADOW_MONTHS:
+        return None
+    slot = datetime(now.year, now.month, now.day, *SHADOW_DAILY, tzinfo=UTC)
+    return slot if timedelta(minutes=40) <= now - slot < timedelta(hours=3) else None
+
+
+def shadow_kick_due(now: datetime, kickoffs: list[datetime]) -> datetime | None:
+    """The earliest kickoff 66 to 45 minutes away, when a last shadow run should start (F6)."""
+    if now.month not in SHADOW_MONTHS:
+        return None
+    for k in kickoffs:
+        if timedelta(minutes=SHADOW_UNTIL) <= k - now <= timedelta(minutes=SHADOW_FROM):
+            return k
+    return None
+
+
+def shadow_run_covers(board: str):
+    """Which Shadow columns runs count for `board` ("nfl", "cfb" or "both"): shadow-columns.yml's run-name ends
+    "(nfl)", "(cfb)" or "(both)"; runs before Dec 23, 2026 have no suffix and did both."""
+    others = {"nfl": ("(cfb)",), "cfb": ("(nfl)",), "both": ("(nfl)", "(cfb)")}[board]
+    return lambda r: not any(o in (r.get("display_title") or "") for o in others)
 
 
 def kickoff_due(now: datetime, kickoffs: list[datetime]) -> datetime | None:
@@ -574,7 +640,8 @@ def decide(runs: list[dict], since: datetime) -> tuple[bool, str]:
 
 
 def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: bool = False,
-               windows: list[datetime] = (), cfb_kicks: list[datetime] = ()) -> int:
+               windows: list[datetime] = (), cfb_kicks: list[datetime] = (),
+               shadow_kicks: list[datetime] = ()) -> int:
     """Seconds until the next check is worth making. `kickoffs`: NFL kickoff times to wake
     PROPS_LEAD minutes before (only when the closing-props clock is on); `soon`: a closing-props run
     was just started, so look again in 5 minutes in case the board-commits queue cancels it."""
@@ -597,6 +664,15 @@ def next_sleep(now: datetime, acted: bool, kickoffs: list[datetime] = (), soon: 
             t = k - timedelta(minutes=m)
             if t > now and t.month in AVAIL_MONTHS:
                 cands.append(t)
+    for k in shadow_kicks:                        # F6: 65 minutes before each NFL and college Playoff kickoff
+        t = k - timedelta(minutes=SHADOW_LEAD)
+        if t > now and t.month in SHADOW_MONTHS:
+            cands.append(t)
+    for back in (0, 1):                           # F6: the next daily shadow check, 13:31 UTC + 40 minutes
+        day = (now + timedelta(days=back)).date()
+        t = datetime(day.year, day.month, day.day, *SHADOW_DAILY, tzinfo=UTC) + timedelta(minutes=40)
+        if t > now and t.month in SHADOW_MONTHS:
+            cands.append(t)
     for back in (0, 1):                           # fix A4: the next College props check, a slot + 40 minutes
         for t, _ in cfb_props_slots((now + timedelta(days=back)).date()):
             t += timedelta(minutes=40)
@@ -782,6 +858,23 @@ def main() -> int:
         acted |= safe_check(failed, f"Polymarket US log, {pm:%a %H:%M} UTC run", "polymarket-us-log.yml", pm - timedelta(minutes=20), dry)
     else:
         print("Polymarket US log: not due (checked from 40 minutes after each of its runs).")
+    ss = shadow_daily_slot(now)                   # second review F6 (Dec 23, 2026): the rechecks' shadow builds
+    if ss:
+        acted |= safe_check(failed, f"Shadow columns, {ss:%a %H:%M} UTC daily run", "shadow-columns.yml", ss - timedelta(minutes=20),
+                            dry, inputs={"board": "both"}, only=shadow_run_covers("both"), ignore_cancelled=True)
+    shadow_kicks = {}
+    try:
+        shadow_kicks = {"nfl": nfl_kickoffs(NFL_BOARD), "cfb": playoff_kickoffs()}
+    except Exception as e:  # noqa: BLE001
+        print(f"Shadow columns kickoffs: could not be read ({type(e).__name__}: {str(e)[:120]}).")
+    due = {b: k for b, ks in shadow_kicks.items() if (k := shadow_kick_due(now, ks))}
+    for b, k in due.items():
+        acted |= safe_check(failed, f"Shadow columns ({b}), {k:%a %H:%M} UTC kickoff", "shadow-columns.yml",
+                            k - timedelta(minutes=SHADOW_COVERS), dry, inputs={"board": b}, only=shadow_run_covers(b),
+                            ignore_cancelled=True)
+    if not ss and not due:
+        print("Shadow columns: not due (checked from 40 minutes to 3 hours after 13:31 UTC, and 66 to 45 minutes "
+              "before each NFL and college Playoff kickoff).")
     alerts = []
     since = previous_check(now)
     try:
@@ -837,7 +930,7 @@ def main() -> int:
             print(f"NFL closing props: not due ({nxt}; started 30 to 8 minutes before each kickoff).")
     else:
         print("NFL closing props: clock off (repository variable PROPS_CLOSE_CLOCK is not \"on\").")
-    print(f"sleep={next_sleep(now, acted, kicks, soon, windows, cfb_kicks)}")
+    print(f"sleep={next_sleep(now, acted, kicks, soon, windows, cfb_kicks, sorted(k for ks in shadow_kicks.values() for k in ks))}")
     if failed:                                    # raised like a coverage alert: the job ends red after the sleep is recorded
         msg = f"Watchdog could not check: {', '.join(failed)} (GitHub API error; see the log)"
         print(f"ALERT {msg}")

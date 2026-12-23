@@ -520,3 +520,38 @@ def test_backtest_day_starts_a_backtest_when_only_quick_builds_ran(monkeypatch):
     # on an ordinary day the same quick build covers the slot
     calls.clear()
     assert not W.check("Update board", "update.yml", now - timedelta(minutes=90), False)
+
+
+# Second review F6 (Dec 23, 2026): the January rechecks' shadow builds
+def test_shadow_runs_are_due_after_the_daily_slot_and_66_to_45_minutes_before_a_kickoff():
+    k = datetime(2026, 12, 27, 18, 0, tzinfo=UTC)
+    assert W.shadow_kick_due(k - timedelta(minutes=67), [k]) is None
+    assert W.shadow_kick_due(k - timedelta(minutes=64), [k]) == k
+    assert W.shadow_kick_due(k - timedelta(minutes=44), [k]) is None          # too late to finish
+    assert W.shadow_daily_slot(datetime(2026, 12, 27, 14, 0, tzinfo=UTC)) is None
+    assert W.shadow_daily_slot(datetime(2026, 12, 27, 14, 12, tzinfo=UTC)) == datetime(2026, 12, 27, 13, 31, tzinfo=UTC)
+    assert W.shadow_daily_slot(datetime(2027, 3, 1, 14, 12, tzinfo=UTC)) is None
+    now = k - timedelta(minutes=74)
+    assert W.next_sleep(now, False, shadow_kicks=[k]) == 9 * 60 + 60          # wakes at 65 minutes
+
+
+def test_a_shadow_run_covers_only_its_own_board():
+    old, both, nfl = ({"display_title": t} for t in ("Shadow columns", "Shadow columns (both)", "Shadow columns (nfl)"))
+    assert all(W.shadow_run_covers("nfl")(r) for r in (old, both, nfl))
+    assert not W.shadow_run_covers("cfb")(nfl) and not W.shadow_run_covers("both")(nfl)
+
+
+def test_only_playoff_games_on_the_college_board_get_a_shadow_run(tmp_path):
+    b, p = tmp_path / "data.json", tmp_path / "post.csv"
+    b.write_text(json.dumps({"slate": {"games": [{"game_id": 1, "kickoff": "2026-12-31T00:30Z"},
+                                                   {"game_id": 2, "kickoff": "2026-12-31T17:00Z"},
+                                                   {"game_id": 3, "kickoff": "2026-12-31T20:00Z"}]}}))
+    p.write_text("game_id,season,kind,note\n1,2026,cfp,x\n2,2026,bowl,y\n")
+    assert W.playoff_kickoffs(b, p) == [datetime(2026, 12, 31, 0, 30, tzinfo=UTC)]
+    assert W.playoff_kickoffs(b, tmp_path / "none.csv") == []
+
+
+def test_the_shadow_workflow_names_its_runs_for_the_watchdog():
+    y = (Path(W.__file__).resolve().parent.parent / ".github/workflows/shadow-columns.yml").read_text()
+    assert "run-name: Shadow columns (${{ inputs.board || 'both' }})" in y and "options: [both, nfl, cfb]" in y
+    assert f"{W.SHADOW_DAILY[1]} {W.SHADOW_DAILY[0]} * 9-12,1-2 *" in y

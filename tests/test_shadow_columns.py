@@ -175,3 +175,31 @@ def test_live_combo_rows_are_judged_rows():
     rows = {e["id"]: e for e in data["applied"]}
     for rid in S.combo_rows(data):
         assert rid in rows and S.judged(dict(rows[rid], _sec="applied")), rid
+
+
+def test_merge_leaves_out_a_game_that_kicked_off_before_the_run_ended(tmp_path):
+    """Second review F6 (Dec 23, 2026): the builds drop a game's market at its kickoff, so a run still going
+    then leaves the game out and the reader uses the run before it."""
+    log = tmp_path / "log"
+    log.mkdir()
+    early, late = pd.Timestamp("2026-12-27T18:00:00Z").timestamp(), pd.Timestamp("2026-12-27T21:05:00Z").timestamp()
+    for i, (built, secs, v) in enumerate((("2026-12-27T14:20:00Z", 2400, 1.0), ("2026-12-27T17:05:00Z", 3400, 2.0))):
+        parts = tmp_path / f"parts{i}"
+        parts.mkdir()
+        _part(parts / "nfl_1of1.csv.gz", [("live", "game|G1|kickoff", early), ("live", "game|G2|kickoff", late),
+                                           ("live", "game|G1|proj_margin", v), ("live", "game|G2|proj_margin", v),
+                                           ("live", "prop|G1|p1|rec|4.5|main|p_over", 0.5), ("live", "corr|nfl:a|rho", 0.1),
+                                           ("a", "game|G1|proj_margin", v + 9), ("a", "game|G2|proj_margin", v + 0.5)])
+        _meta(parts / "nfl_1of1.json", "1/1", ["a"])
+        m = json.loads((parts / "nfl_1of1.json").read_text())
+        (parts / "nfl_1of1.json").write_text(json.dumps({**m, "built": built, "seconds": secs}))
+        S.merge(parts, log)
+    d = pd.read_csv(log / "nfl" / "2026_w14.csv.gz")
+    second = d[d["built"] == "2026-12-27T17:05:00Z"]            # ended 18:01:40, after G1 kicked off
+    assert not second["key"].str.startswith("G1").any() and (second["kind"] == "corr").any()
+    got = SR.load(log, "nfl", "a", kind="game", qty="proj_margin").set_index("key")
+    assert got.loc["G1", "live"] == 1.0 and got.loc["G1", "shadow"] == 10.0     # the 14:20 run
+    assert got.loc["G2", "live"] == 2.0 and got.loc["G2", "shadow"] == 2.5      # the 17:05 run
+    assert "G1" in pd.read_csv(log / "runs.csv")["notes"].iloc[-1]
+    assert SR.age_line(got.reset_index()) == ("build age at kickoff: median 3.8 h over 2 games; 0 under 1.5 h, "
+                                              "2 under 6 h, 0 12 h or more")

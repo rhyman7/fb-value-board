@@ -419,6 +419,17 @@ def _read_part(path: Path) -> dict[str, dict]:
     return out
 
 
+def _kicked_off_during(ds: list[dict]) -> set[str]:
+    """Games that kicked off before the last shard of this run finished (second review F6, Dec 23, 2026).
+    A build drops a game's market line at its kickoff (market.quotes), so columns built after it would
+    differ from live for that reason alone. The whole run leaves such a game out, and shadow_read.py then
+    uses the last run that finished before the kickoff."""
+    ends = [dt.datetime.fromisoformat(d["built"].replace("Z", "+00:00")).timestamp() + (d.get("seconds") or 0) for d in ds]
+    live = _read_part(ds[0]["_csv"]).get("live", {})
+    return {k.split("|")[1] for k, v in live.items()
+            if k.startswith("game|") and k.endswith("|kickoff") and v is not None and v <= max(ends)}
+
+
 def merge(parts: Path, log: Path) -> int:
     """Append each board's run to <league>/<season>_w<WW>.csv.gz and one line per board to runs.csv
     and per column to runs_columns.csv. `live` is shard 1's baseline; each other shard's baseline is
@@ -444,6 +455,7 @@ def merge(parts: Path, log: Path) -> int:
                 print(f"{board}: shard 1 is missing; nothing merged for this board")
                 continue
             stamp = ds[0]["built"]
+            late = _kicked_off_during(ds)
             live = _read_part(ds[0]["_csv"]).get("live", {})
             lines = [("live", k, v) for k, v in live.items()]
             shard_eq = []
@@ -465,6 +477,10 @@ def merge(parts: Path, log: Path) -> int:
                         continue
                     lines.append(("shard", f"meta|{c}|shard", float(k_)))
                     lines += [(c, k, v) for k, v in part.get(c, {}).items()]
+            if late:
+                lines = [x for x in lines if x[1].split("|", 2)[1] not in late]
+                ds[0]["notes"] = ds[0]["notes"] + [f"left out (kicked off before the run ended): {', '.join(sorted(late))}"]
+                print(f"{board}: {ds[0]['notes'][-1]}")
             buf = io.StringIO()
             bw = csv.writer(buf, lineterminator="\n")
             for c, k, v in lines:
