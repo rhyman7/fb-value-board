@@ -197,7 +197,7 @@ Update the row in the same pull request when a piece or its backup changes.
 | Piece | What stops | What covers it | How you'd know |
 |---|---|---|---|
 | **The Odds API key** (`ODDS_API_KEY`: one account and one credit balance for this repo, bb-value-board, prop-ladder and nfl; 16 workflows use it, 6 of them on a schedule or chain) | New prices, closes and props on every board, and Prop Ladder | No second source for book prices. The boards still build, on the last stored prices, **with no age limit**. This repo stops spending at 200 credits left (`PROPS_RESERVE`); bb-value-board and prop-ladder don't. Prop Ladder keeps its last prices and its run ends red (Dec 22, 2026) | Watchdog push when Prop Ladder's prices are over 3 hours old, and when Market lines or a props workflow fails twice in a row. Those runs go red; the board's price time and the status page's Market lines row age (amber 10 h, red 26 h) |
-| **The ntfy topic** (`NTFY_TOPIC`: one topic for line moves, the kickoff card, QB conflicts and both Watchdogs) | Every phone alert, both sports | Line moves also go to the `opener-alerts` issue and the kickoff card to the `best-bets` issue; Watchdog alerts also turn the run red. QB conflicts have no second route (`data/qb_check/latest.json` keeps them) | Nothing says so: a failed push only logs "push failed" and the run stays green |
+| **The ntfy topic** (`NTFY_TOPIC`: one topic for line moves, the kickoff card, card changes, QB conflicts and both Watchdogs) | Every phone alert, both sports | Line moves also go to the `opener-alerts` issue and the kickoff card to the `best-bets` issue; Watchdog alerts also turn the run red. QB conflicts have no second route (`data/qb_check/latest.json` keeps them); card changes have none either (the build's log keeps the text) | Nothing says so: a failed push only logs "push failed" and the run stays green |
 | **The Watchdog chain** (`watchdog.yml`; each run starts the next) | The stand-in for GitHub's skipped runs: lines, props, closes, availability, Kickoff refresh, QB check, both board builds | Its own cron every 2 hours, August to February, revives it. After two failed tries at a slot it leaves that slot alone | Status page and the Actions tab. Giving up on a slot is only logged, but a workflow that failed twice in a row is pushed (Dec 22, 2026). **Nothing pushes if the Watchdog itself stops** |
 | **Each board's build** (`update.yml`, `update-cfb.yml`) | That board | Three starters: GitHub's cron, the Watchdog (since Dec 19, 2026, I8) and the Value Boards daily check task. All three run the same workflow, so a failing test or a code error stops them all; the page keeps the last good build | Watchdog push after two failed builds in a row; status page (board build row); the daily check's message |
 | **The `board-commits` queue** (shared by both builds, Market lines, props, College props and the QB check) | One long run holds up the rest, and GitHub keeps only one waiting run, so a newer one cancels it | The Watchdog starts a cancelled board build or closing-props run again; for its other checks a cancelled run is one of the two tries | Cancelled runs in the Actions tab |
@@ -883,6 +883,17 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   H:MM ET · N h M min ago" from `meta.inputs.market` (amber past `STALE_H`; the "ago" is hidden in print
   and the PDF); the Top bet tile and the phone summary add the line ("bet to Under 39.5"). The kickoff
   alert adds a "bet to" line under each bet (`kickoff.bet_to_line`, with the prices' time).
+  **Card-change push (both boards, review item N7, Dec 23, 2026).** After a board build pushes,
+  `nflmodel/cardpush.py` compares it with the board it replaced (`$RUNNER_TEMP/before.json`) and sends one
+  ntfy message per build (same `NTFY_TOPIC`) for card bets still to kick off: one that **left the card**
+  (`bestbets.on_card`), with the new board's reason; one still on the card whose DraftKings or FanDuel price
+  went **past its "still a bet to" number** (it met `kickoff.qualifies` before and doesn't now); and one whose
+  **Kalshi ceiling** (`post_at`) moved `CEILING_MOVE` (2) cents or more or is quoted at another line. Not
+  sent: a bet joining the card, a changed stake or book, a one-cent ceiling move. It keeps no state, so each
+  change is sent once. A bet that leaves and comes back is not announced again. Information only: nothing
+  reads it, it can't see what Ryan has bet, and a failure never fails the build. Football only: the
+  basketball boards have no staked card. Replayed over the builds of Dec 17-23, 2026: 27 NFL messages
+  (2-9 a day) and 3 college.
   **Derivatives (both boards, Oct 30, 2026):** the same Action fetches the derivative markets
   (`team_totals`, `spreads_h1`, `totals_h1`, `h2h_h1`; `nflmodel/derivs.py`) into the same
   files on the first run at or after 14:00 UTC on those days, scheduled or started by the
