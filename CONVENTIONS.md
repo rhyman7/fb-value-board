@@ -1474,7 +1474,8 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
   the week-20 pages, players included).
 - **Tests and backtests:** see "Model tests: the keep rule". `cfbmodel/backtest.py` drops bowls from the
   summary, the opener report and the wind report; its postseason bucket and cumulative label read
-  "Playoff". The board itself still prices and shows bowl games.
+  "Playoff". The board itself still prices and shows bowl games. The Kalshi resting-order forward test
+  (`experiments/kalshi_habits_forward.py`, scored Jan 11, 2027) drops them too (added Dec 23, 2026).
 - **The Prop Ladder** (rhyman7/prop-ladder) and the dashboards' Best Overall record (rhyman7/cfb) follow
   the same rule in their own repos.
 
