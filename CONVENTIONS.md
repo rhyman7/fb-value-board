@@ -158,10 +158,10 @@ Update the row in the same pull request when a piece or its backup changes.
 
 | Piece | What stops | What covers it | How you'd know |
 |---|---|---|---|
-| **The Odds API key** (`ODDS_API_KEY`: one account and one credit balance for this repo, bb-value-board, prop-ladder and nfl; 16 workflows use it, 6 of them on a schedule or chain) | New prices, closes and props on every board, and Prop Ladder | No second source for book prices. The boards still build, on the last stored prices, **with no age limit**. This repo stops spending at 200 credits left (`PROPS_RESERVE`); bb-value-board and prop-ladder don't. Prop Ladder's next full run (every 6 hours) publishes an **empty ladder** and still ends green | Market lines runs go red. The board's price time and the status page's Market lines row age (amber 10 h, red 26 h). **No phone push** |
+| **The Odds API key** (`ODDS_API_KEY`: one account and one credit balance for this repo, bb-value-board, prop-ladder and nfl; 16 workflows use it, 6 of them on a schedule or chain) | New prices, closes and props on every board, and Prop Ladder | No second source for book prices. The boards still build, on the last stored prices, **with no age limit**. This repo stops spending at 200 credits left (`PROPS_RESERVE`); bb-value-board and prop-ladder don't. Prop Ladder keeps its last prices and its run ends red (Dec 22, 2026) | Watchdog push when Prop Ladder's prices are over 3 hours old, and when Market lines or a props workflow fails twice in a row. Those runs go red; the board's price time and the status page's Market lines row age (amber 10 h, red 26 h) |
 | **The ntfy topic** (`NTFY_TOPIC`: one topic for line moves, the kickoff card, QB conflicts and both Watchdogs) | Every phone alert, both sports | Line moves also go to the `opener-alerts` issue and the kickoff card to the `best-bets` issue; Watchdog alerts also turn the run red. QB conflicts have no second route (`data/qb_check/latest.json` keeps them) | Nothing says so: a failed push only logs "push failed" and the run stays green |
-| **The Watchdog chain** (`watchdog.yml`; each run starts the next) | The stand-in for GitHub's skipped runs: lines, props, closes, availability, Kickoff refresh, QB check, both board builds | Its own cron every 2 hours, August to February, revives it. After two failed tries at a slot it leaves that slot alone | Status page and the Actions tab. **Giving up is only logged, not pushed** |
-| **Each board's build** (`update.yml`, `update-cfb.yml`) | That board | Three starters: GitHub's cron, the Watchdog (since Dec 19, 2026, I8) and the Value Boards daily check task. All three run the same workflow, so a failing test or a code error stops them all; the page keeps the last good build | Status page (board build row); the daily check's message |
+| **The Watchdog chain** (`watchdog.yml`; each run starts the next) | The stand-in for GitHub's skipped runs: lines, props, closes, availability, Kickoff refresh, QB check, both board builds | Its own cron every 2 hours, August to February, revives it. After two failed tries at a slot it leaves that slot alone | Status page and the Actions tab. Giving up on a slot is only logged, but a workflow that failed twice in a row is pushed (Dec 22, 2026). **Nothing pushes if the Watchdog itself stops** |
+| **Each board's build** (`update.yml`, `update-cfb.yml`) | That board | Three starters: GitHub's cron, the Watchdog (since Dec 19, 2026, I8) and the Value Boards daily check task. All three run the same workflow, so a failing test or a code error stops them all; the page keeps the last good build | Watchdog push after two failed builds in a row; status page (board build row); the daily check's message |
 | **The `board-commits` queue** (shared by both builds, Market lines, props, College props and the QB check) | One long run holds up the rest, and GitHub keeps only one waiting run, so a newer one cancels it | The Watchdog starts a cancelled board build or closing-props run again; for its other checks a cancelled run is one of the two tries | Cancelled runs in the Actions tab |
 | **`PFF_DATA_TOKEN`** (reads private rhyman7/pff-data) | The PFF inputs to the QB, passing and receiving numbers | The build carries on without them, so **projections change without an error** | Build log only ("PFF data (private)" step) |
 | **`CFBD_API_KEY`** | College lines for games ESPN hasn't priced | ESPN, then the cfbfastR consensus | Build log only |
@@ -803,9 +803,15 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   `RESULTS_LIMIT_H`), each once more per further day. Alerts only: a Claude task can't be restarted
   from an Action, and an ungraded week is usually the results source (nflverse, cfbfastR) not having
   published yet. The feed (`docs/feed/<league>.json`) now carries `games_through` and each game's
-  kickoff (`ko`), which the status page's "Results graded" rows read. **The Watchdog
-  keeps itself going:** each run ends by waiting until the next check is due and starting the
-  next run, since a schedule can't fix a schedule that doesn't fire; a two-hourly cron only
+  kickoff (`ko`), which the status page's "Results graded" rows read. **Keeps failing
+  (Dec 22, 2026; Project doc plan-silent-failure-alerts-2026-12-22):** the Watchdog also raises an alert when the
+  last two finished runs of a workflow in `STREAKS` both failed and nothing has worked since (cancelled runs
+  are ignored), and, August to December, when a sport's Prop Ladder prices have not been read for over 3
+  hours (`sportOk` in its `docs/data.json`; bb-value-board's Watchdog has January to June); each once more per
+  further 24 hours. The rules are in `scripts/fail_streaks.py`, the same file in both board repos, so change
+  both together; `tests/test_fail_streaks.py`. A workflow added to a schedule or chain goes into `STREAKS`. **The Watchdog
+  keeps itself going:** each run ends by waiting until the next check is due, at most 1 hour (5 until
+  Dec 22, 2026), and starting the next run, since a schedule can't fix a schedule that doesn't fire; a two-hourly cron only
   revives the chain. To stop it, set the repository variable `WATCHDOG_CHAIN` to `off`. If the
   three daily times or the report hours change, change `MARKET_SLOTS` / `availability_window`
   in the script (and `tests/test_watchdog.py`) with them. The closing-props times come from the
