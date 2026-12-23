@@ -30,8 +30,14 @@ Rule: a piece passes only if measures 1-4 each favour the candidate by at least 
 is above zero by at least 1 standard error. Anything else is reported as a trade-off or a fail. A pass is
 provisional and is rechecked on the 2027 regular season.
 
+College bowls are left out of everything here (Ryan's Dec 20, 2026 decision; added to this script Dec 23, 2026,
+second review F8, before either batch was opened; addendum in the plan). College Football Playoff games count.
+`college_bowls` finds them by matching each event's teams and kickoff to the college board's week-20 games. A
+Playoff pairing books listed that was never played (both teams known, no such game) is left out too. Any other
+college game kicking off from Dec 14, 2026 that can't be matched stops the run: it could be a bowl.
+
 Reported, not judged: fill shares and hours to fill by league, market and gap; realized return; the taker
-comparison; NFL and college separately; college regular season against bowls and playoffs (kickoff on or after
+comparison; NFL and college separately; college regular season against Playoff games (kickoff on or after
 Dec 14, 2026, ET); Piece 1's share of orders cut short and median window. Writes
 experiments/out/kalshi_maker_fill/forward_result.json.
 """
@@ -45,7 +51,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
 import kalshi_maker_fill as K  # noqa: E402
 
 BASE = K.OUT
@@ -66,6 +73,46 @@ def load():
     r = pd.concat(rows, ignore_index=True).drop_duplicates(["event_id", "market", "side", "line", "t0", "post"])
     r["line"] = r["line"].fillna(0.0)
     return r.reset_index(drop=True), cand, summ
+
+
+def postseason_games(root: Path = ROOT) -> pd.DataFrame:
+    """The college board's 2026 postseason games (week 20): the frozen archive, then the live board."""
+    out = {}
+    for f in (root / "docs" / "cfb" / "archive" / "2026_w20.json", root / "docs" / "cfb" / "data.json"):
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text())
+        gs = d.get("games") or (d.get("slate") or {}).get("games") or []
+        for g in (gs.values() if isinstance(gs, dict) else gs):
+            if str(g.get("id", "")).startswith("2026_20_") and g.get("game_id") is not None:
+                out.setdefault(str(g["game_id"]), {"game_id": str(g["game_id"]), "home_team": g["home_name"], "away_team": g["away_name"], "kickoff": g["kickoff"]})
+    return pd.DataFrame(list(out.values()), columns=["game_id", "home_team", "away_team", "kickoff"])
+
+
+def college_bowls(rows: pd.DataFrame, games: pd.DataFrame | None = None) -> tuple[set, set]:
+    """The event_ids among `rows` to leave out: (college bowl games, by nflmodel/bowls.py; Playoff pairings listed
+    ahead of time and never played)."""
+    from nflmodel import bowls, market as M
+    ev = rows[rows["league"] == "cfb"].drop_duplicates("event_id")
+    if ev.empty:
+        return set(), set()
+    games = (postseason_games() if games is None else games).copy()
+    plain = lambda s: s.str.replace("['\u2019]", "", regex=True)      # "Ragin' Cajuns" at one book, "Ragin Cajuns" at another
+    ev = ev.reindex(columns=M.COLS)
+    for d, cols in ((games, ("home_team", "away_team")), (ev, ("home_name", "away_name"))):
+        for c in cols:
+            d[c] = plain(d[c])
+    names = {n: n for c in ("home_team", "away_team") for n in games[c]}
+    m = M.match_games(ev, games, "cfb", names)
+    lost = m[m["game_id"].isna() & (pd.to_datetime(m["commence"], utc=True) >= pd.Timestamp(BOWLS_FROM, unit="s", tz="UTC"))]
+    known = {M._norm(n) for n in names}
+    known |= {M._norm(a) for k, v in M.CFB_ALIASES.items() for a in (k, v) if M._norm(k) in known or M._norm(v) in known}
+    phantom = lost["home_name"].map(M._norm).isin(known) & lost["away_name"].map(M._norm).isin(known)
+    never, lost = set(lost.loc[phantom, "event_id"]), lost[~phantom]
+    if len(lost):
+        raise SystemExit("not scored: these college games can't be told bowl from Playoff: "
+                         + "; ".join(f"{r.away_name} at {r.home_name}, {r.commence}" for r in lost.itertuples()))
+    return set(m.loc[m["game_id"].notna() & m["game_id"].map(lambda v: v is not None and bowls.is_bowl(v)), "event_id"]), never
 
 
 def per_order(d: pd.DataFrame, col: str, states) -> pd.Series:
@@ -104,6 +151,9 @@ def realized(d):
 
 def main() -> int:
     all_rows, cand, summ = load()
+    bowl, never = college_bowls(all_rows)                       # Dec 20, 2026 decision: bowls are never scored
+    left_out = {k: {"games": len(v), "rows": int(all_rows["event_id"].isin(v).sum())} for k, v in (("college_bowls", bowl), ("never_played", never))}
+    all_rows = all_rows[~all_rows["event_id"].isin(bowl | never)].reset_index(drop=True)
     rows = all_rows[all_rows["ticker"].notna()].copy()
     base = K.fills(rows, cand)
     base = base[base["fill"].notna()].copy()                    # at least one whole hour before kickoff
@@ -127,6 +177,7 @@ def main() -> int:
 
     res = {"rule": "claude/plan-kalshi-resting-order-forward-test-2026-12-02.md",
            "fetch": {p: {k: s.get(k) for k in ("run_utc", "window", "fetch", "rows_accounting", "matching")} for p, s in summ.items()},
+           "left_out": left_out,
            "accounting": K.accounting(K.fills(all_rows, cand)),
            "piece1_recheck_and_repost": judge(p1, base),
            "piece2_two_cents_below": judge(p2, comp2)}
@@ -139,7 +190,7 @@ def main() -> int:
             rep[name][lg] = shares(g)
         cfb = d[d["league"] == "cfb"]
         rep[name]["cfb_regular_season"] = shares(cfb[cfb["tk"] < BOWLS_FROM])
-        rep[name]["cfb_bowls_and_playoffs"] = shares(cfb[cfb["tk"] >= BOWLS_FROM])
+        rep[name]["cfb_playoff"] = shares(cfb[cfb["tk"] >= BOWLS_FROM])
     rep["by_league_market_gap_and_taker"] = K.analyse(base)
     res["reported_not_judged"] = rep
     (BASE / "forward_result.json").write_text(json.dumps(res, indent=1, default=str))
