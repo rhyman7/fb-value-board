@@ -150,6 +150,30 @@ boards in detail; this file is the rules.
   `safe_check`, so one GitHub API error doesn't skip the rest; it is raised as a Watchdog alert (the job
   ends red after the sleep is recorded). `tests/test_failed_downloads_h16.py`.
 
+## Single points of failure (review item I27, Dec 22, 2026)
+
+What stops more than one thing when it fails, and what covers it. Checked against the workflows and
+scripts on Dec 22, 2026. Basketball's own list is in rhyman7/bb-value-board CONVENTIONS.md, same heading.
+Update the row in the same pull request when a piece or its backup changes.
+
+| Piece | What stops | What covers it | How you'd know |
+|---|---|---|---|
+| **The Odds API key** (`ODDS_API_KEY`: one account and one credit balance for this repo, bb-value-board, prop-ladder and nfl; 16 workflows use it, 6 of them on a schedule or chain) | New prices, closes and props on every board, and Prop Ladder | No second source for book prices. The boards still build, on the last stored prices, **with no age limit**. This repo stops spending at 200 credits left (`PROPS_RESERVE`); bb-value-board and prop-ladder don't. Prop Ladder's next full run (every 6 hours) publishes an **empty ladder** and still ends green | Market lines runs go red. The board's price time and the status page's Market lines row age (amber 10 h, red 26 h). **No phone push** |
+| **The ntfy topic** (`NTFY_TOPIC`: one topic for line moves, the kickoff card, QB conflicts and both Watchdogs) | Every phone alert, both sports | Line moves also go to the `opener-alerts` issue and the kickoff card to the `best-bets` issue; Watchdog alerts also turn the run red. QB conflicts have no second route (`data/qb_check/latest.json` keeps them) | Nothing says so: a failed push only logs "push failed" and the run stays green |
+| **The Watchdog chain** (`watchdog.yml`; each run starts the next) | The stand-in for GitHub's skipped runs: lines, props, closes, availability, Kickoff refresh, QB check, both board builds | Its own cron every 2 hours, August to February, revives it. After two failed tries at a slot it leaves that slot alone | Status page and the Actions tab. **Giving up is only logged, not pushed** |
+| **Each board's build** (`update.yml`, `update-cfb.yml`) | That board | Three starters: GitHub's cron, the Watchdog (since Dec 19, 2026, I8) and the Value Boards daily check task. All three run the same workflow, so a failing test or a code error stops them all; the page keeps the last good build | Status page (board build row); the daily check's message |
+| **The `board-commits` queue** (shared by both builds, Market lines, props, College props and the QB check) | One long run holds up the rest, and GitHub keeps only one waiting run, so a newer one cancels it | The Watchdog starts a cancelled board build or closing-props run again; for its other checks a cancelled run is one of the two tries | Cancelled runs in the Actions tab |
+| **`PFF_DATA_TOKEN`** (reads private rhyman7/pff-data) | The PFF inputs to the QB, passing and receiving numbers | The build carries on without them, so **projections change without an error** | Build log only ("PFF data (private)" step) |
+| **`CFBD_API_KEY`** | College lines for games ESPN hasn't priced | ESPN, then the cfbfastR consensus | Build log only |
+| **rhyman7/cfb's daily update** (one Claude task) | College injury tags and starting quarterbacks | The last file stays in use; official conference reports come from a separate Action | Watchdog push after 26 h in a game week (injury tags) |
+| **`site-bar.js`** (rhyman7.github.io; loaded by the boards, dashboards and Prop Ladder) | The shared menu on every site | The value boards, football and basketball, show their own bar | On sight |
+| **GitHub** (Actions, Pages, the repos) **and the free feeds** (nflverse, cfbfastR, ESPN) | Builds, publishing, schedules, scores and grading | None for GitHub. A failed build leaves the last published page up, and grading catches up later | Status page |
+
+**If prices stop everywhere,** check the Odds API key and balance first (`python scripts/credit_use.py`;
+the balance is the last column of `data/props/api_usage.csv`). A new key goes into the `ODDS_API_KEY`
+secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A new ntfy topic goes into
+`NTFY_TOPIC` in fb-value-board and bb-value-board, and into the phone app.
+
 ## Build switches and side logs (moved from "How changes get made", I10, Dec 19, 2026)
 
 - **Play-by-play values hold switch (`config.HOLD_PBP_VALUES`, normally False).** While True,
