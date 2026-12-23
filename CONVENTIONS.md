@@ -845,7 +845,8 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   (Dec 22, 2026; Project doc plan-silent-failure-alerts-2026-12-22):** the Watchdog also raises an alert when the
   last two finished runs of a workflow in `STREAKS` both failed and nothing has worked since (cancelled runs
   are ignored), and, August to December, when a sport's Prop Ladder prices have not been read for over 3
-  hours (`sportOk` in its `docs/data.json`; bb-value-board's Watchdog has January to June); each once more per
+  hours (`sportOk` in its `docs/data.json`) or its last two finished refreshes both failed (second review F18,
+  Dec 23, 2026: a Kalshi, Pinnacle or Fixed step can fail while the prices stay fresh); bb-value-board's Watchdog has January to June; each once more per
   further 24 hours. The rules are in `scripts/fail_streaks.py`, the same file in both board repos, so change
   both together; `tests/test_fail_streaks.py`. A workflow added to a schedule or chain goes into `STREAKS`. **The Watchdog
   keeps itself going:** each run ends by waiting until the next check is due, at most 1 hour (5 until
