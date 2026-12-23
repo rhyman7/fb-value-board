@@ -19,7 +19,9 @@ effect. A recheck leaves drift rows out (--drop-drift) and reports how many ther
 before the control existed have drift False (unknown): restrict those to rows the switch can touch.
 
 Snapshots (--snap), per game, using only builds before its kickoff:
-  last        the last build before kickoff (game-day)
+  last        the last build before kickoff (game-day). The command prints how old those builds were at
+              kickoff: report it beside the verdict (second review F6, Dec 23, 2026; before that most were
+              12 hours old or more, so they missed the inactives)
   friday      the last build on or before the Friday before kickoff, US Eastern (bet-time, NFL);
               for a Thursday or Friday game, the last build at least 24 hours before kickoff
   hours:N     the last build at least N hours before kickoff
@@ -140,6 +142,16 @@ def _snapshot(d: pd.DataFrame, snap: str) -> pd.DataFrame:
     return d.sort_values("built").groupby(["kind", "key", "qty"], as_index=False).tail(1)
 
 
+def age_line(df: pd.DataFrame) -> str:
+    """How old the builds used were at kickoff, one figure per game."""
+    if df.empty or df["kickoff"].isna().all():
+        return "build age at kickoff: no games"
+    g = df.groupby("game").agg(kickoff=("kickoff", "first"), built=("built", "max"))
+    h = (g["kickoff"] - g["built"]).dt.total_seconds() / 3600
+    return (f"build age at kickoff: median {h.median():.1f} h over {len(h)} games; "
+            f"{int((h < 1.5).sum())} under 1.5 h, {int((h < 6).sum())} under 6 h, {int((h >= 12).sum())} 12 h or more")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", type=Path, required=True)
@@ -163,6 +175,8 @@ def main() -> int:
           + (" (left out)" if a.drop_drift and nd else ""))
     if a.drop_drift:
         df = df[~df["drift"]]
+    if a.snap != "all" and a.kind != "corr":
+        print(age_line(df))
     if a.out:
         df.to_csv(a.out, index=False)
         print(f"{len(df)} rows -> {a.out}")

@@ -797,7 +797,7 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   minutes before each kickoff of either league) and **College props** (fix A4; from 40 minutes to 3
   hours after 12:13 UTC daily with mode `day`, and after 16:13, 20:13 and 23:13 UTC on Saturdays with
   mode `kick`, the same rule as the daily Player props run; `CFB_PROPS_DAILY` / `CFB_PROPS_SAT` in the
-  script must match `cfb-props.yml`'s cron), the **QB starter check** (Dec 15, 2026: GitHub ran it about
+  script must match `cfb-props.yml`'s cron), **Shadow columns** (Dec 23, 2026; see "Shadow columns"), the **QB starter check** (Dec 15, 2026: GitHub ran it about
   once a day but mostly 1-8 AM ET, and not at all on Dec 6 or 14; from 40 minutes to 3 hours after 17:00 UTC,
   Monday to Saturday, September to February, when no `qb-check.yml` run since 16:40 UTC is active or
   succeeded; a dispatched run skips the workflow's 18-hour gate, and the gate then stops the day's late
@@ -1980,6 +1980,18 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   own runner (`live@<k>` where it differs from shard 1's `live`, plus a `shard` row), and
   `shadow_read.py` compares it with that baseline. The two Dec 4 runs before this were re-based on
   shard 1's baseline and carry that small drift in shards 2-4.
+- **When it runs, and the kickoff guard (second review F6, Dec 23, 2026).** GitHub started the 13:31 UTC run 4 to 8
+  hours late (17:53, 21:46 and 19:58 UTC on Dec 20-22), so of the 44 NFL games from Dec 4 to 21 only 7 had a build
+  within 6 hours of kickoff. The **Watchdog** now starts it: the daily run of both boards from 40 minutes after
+  13:31 UTC, and a run of one board 65 minutes before each NFL and each college Playoff kickoff (never a bowl; no
+  Odds API credits). That is late enough for the inactives, which are merged about 75 to 55 minutes before kickoff.
+  A late scheduled daily run cancels itself when that day's already worked (the `gate` job). The run-name ends
+  "(both)", "(nfl)" or "(cfb)", which is how the Watchdog tells what a run covers: keep it.
+  *The guard:* a build drops a game's market line at its kickoff, so a column built after it differs from live for
+  that reason alone. `merge` leaves out of a run any game that kicked off before its last shard finished (named in
+  `runs.csv` `notes`), and `shadow_read.py` then uses the run before. Runs before Dec 23, 2026 had no guard.
+  *In a recheck:* `shadow_read.py` prints how old the builds were at kickoff; report that line beside the verdict.
+  "Game-day" numbers before Dec 24, 2026 were mostly half a day old.
 - **Drift control (Dec 7, 2026).** Each shard builds one more column last, `noop@<k>`: the baseline
   again with nothing switched. It should differ from the baseline nowhere; any number it changes is
   drift (an input that moved between builds in the run), and `shadow_read.py` marks those numbers

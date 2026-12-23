@@ -1,4 +1,6 @@
 name: Shadow columns
+# The board in brackets tells the Watchdog which runs cover which board (scripts/watchdog.py): keep it.
+run-name: Shadow columns (${{ inputs.board || 'both' }})
 
 # Shadow columns (fix D1, Dec 4, 2026; CONVENTIONS.md "Shadow columns"): for every row in
 # data/whats_live.json, the board's numbers rebuilt with that row switched (off for a live row, on
@@ -9,12 +11,21 @@ name: Shadow columns
 # Apart from the board builds on purpose: it never writes docs/ or main, and a red run never stops a
 # board. It commits only to the shadow-log branch. Builds are offline from the same inputs (the
 # reach check's flips, scripts/whats_live_reach.py): no Odds API key here, no credits.
+#
+# The Watchdog starts it too (second review F6, Dec 23, 2026): the daily run when GitHub is late, and one
+# board only 65 minutes before each NFL and college Playoff kickoff, so the last build before kickoff
+# has the inactives. A late daily run then stands down (the gate job).
 on:
   schedule:
-    - cron: "31 13 * 9-12,1-2 *"     # daily 13:31 UTC, after Update board (11:17), College props (12:13), Update college board (12:43) and Player props (12:47)
+    - cron: "31 13 * 9-12,1-2 *"     # daily 13:31 UTC (the Watchdog and the gate job know this line: keep them in step), after Update board (11:17), College props (12:13), Update college board (12:43) and Player props (12:47)
     - cron: "31 17,21 * 11-12,1 6"   # Saturdays, after the 16:43 and 20:43 college builds (and the late-season NFL Saturday games)
   workflow_dispatch:
     inputs:
+      board:
+        description: "Which board to rebuild"
+        type: choice
+        options: [both, nfl, cfb]
+        default: both
       params:
         description: "Also build the 2025-fitted NFL prop parameters (role-change variants; once)"
         type: boolean
@@ -22,12 +33,36 @@ on:
 
 permissions:
   contents: write
+  actions: write     # the gate reads this workflow's recent runs and cancels its own late duplicate
 
 concurrency:
   group: shadow-columns
   cancel-in-progress: false
 
 jobs:
+  gate:
+    # GitHub starts the daily run hours late (Dec 20-22, 2026: 17:53, 21:46, 19:58 UTC for 13:31). When a run of
+    # both boards already worked since 13:11 UTC that day, the late one has nothing to add. It cancels itself,
+    # not "success": the Watchdog would count a success as a build that covers the next kickoff.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        if: github.event_name == 'schedule' && github.event.schedule == '31 13 * 9-12,1-2 *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u +%Y-%m-%dT13:11:00Z)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/shadow-columns.yml/runs?status=success&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .created_at >= \"$since\") | select(.display_title | test(\"\\\\((nfl|cfb)\\\\)\") | not)] | length") || n=0
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Today's daily run already worked: nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            gh run cancel ${{ github.run_id }} --repo "${{ github.repository }}" && sleep 60
+          fi
+
   params:
     if: github.event_name == 'workflow_dispatch' && inputs.params
     runs-on: ubuntu-latest
@@ -56,8 +91,8 @@ jobs:
     # One download for every shard, so all of them build from the same inputs: the raw data, and the
     # college live inputs (ESPN/CFBD lines, wind forecasts, starting QBs) recorded once and replayed
     # by every college build (scripts/shadow_cfb_build.py).
-    needs: params
-    if: always() && needs.params.result != 'failure'
+    needs: [gate, params]
+    if: always() && needs.params.result != 'failure' && needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -120,7 +155,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        board: [nfl, cfb]
+        board: ${{ fromJSON(inputs.board == 'nfl' && '["nfl"]' || inputs.board == 'cfb' && '["cfb"]' || '["nfl","cfb"]') }}
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v5
