@@ -164,7 +164,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Market lines snapshot"
           # GitHub sometimes rejects a push with a passing server error (Nov 24, 2026): try up to 4 times, 15 s apart
           for i in 1 2 3 4; do
-            git pull --rebase origin main && git push && break
+            # review item N9: a commit that rewrites or breaks a record is never pushed (scripts/records_check.py)
+            if git pull --rebase origin main; then python scripts/records_check.py || exit 1; git push && break; fi
             [ "$i" = 4 ] && { echo "could not push after 4 attempts"; exit 1; }
             echo "push failed (attempt $i); retrying in 15 s"; git rebase --abort 2>/dev/null || true; sleep 15
           done
