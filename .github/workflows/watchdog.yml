@@ -8,7 +8,7 @@ name: Watchdog
 # doesn't fire, so each run ends with a job that waits until the next check is due and starts
 # the next run itself (workflow_dispatch from GITHUB_TOKEN is allowed to start runs). The wait
 # is 20 minutes in the Game Day report hours and otherwise until 40 minutes after the next daily
-# snapshot, never more than 5 hours. It starts the next run only if no other Watchdog run is
+# snapshot, never more than 1 hour (5 until Dec 22, 2026). It starts the next run only if no other Watchdog run is
 # queued or running, so duplicate chains die out. The cron below only revives the chain if it
 # ever breaks.
 # STOP THE CHAIN: set repository variable WATCHDOG_CHAIN to "off"
@@ -27,7 +27,8 @@ name: Watchdog
 # and pushes it to the phone through ntfy (review item B6, Dec 18, 2026: GitHub's failure email went
 # to the bot that started the run); the chain carries on either way. Fix C7 (Dec 4, 2026): it does the same when a
 # dashboard injury file (NFL injury tags, college injury tags, college availability reports) goes
-# more than 24 hours without a refresh in a game week (26 h for the once-a-day college tags).
+# more than 24 hours without a refresh in a game week (26 h for the once-a-day college tags). Dec 22, 2026:
+# and when a workflow's last two runs failed, or Prop Ladder's prices stop (scripts/fail_streaks.py).
 on:
   workflow_dispatch:
   schedule:
@@ -69,7 +70,7 @@ jobs:
       # never reached Ryan. Each new alert now also goes to the phone through ntfy (secret NTFY_TOPIC,
       # the same topic as the line-movement, kickoff and QB alerts); the job still fails so the run
       # is marked red.
-      - name: Alert on a prop-coverage or injury-file problem
+      - name: Alert on a prop-coverage, injury-file or keeps-failing problem
         if: always()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}

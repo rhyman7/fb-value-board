@@ -119,6 +119,13 @@ Rules (market and availability: the same ones the tasks followed):
                  Usually the results source (nflverse, cfbfastR) hasn't published yet; the alert says
                  so rather than starting a build. Same rule as the status page's "Results graded" rows.
 
+  Keeps failing  (Dec 22, 2026.) Raise an alert when the last two finished runs of a workflow in STREAKS
+                 both failed and nothing has worked since, and once more for each further 24 hours,
+                 whether or not a slot is due (the Dec 16-17 college builds failed between slots, and
+                 giving up on a slot was only logged). August to December, also when Prop Ladder's
+                 prices have not been read for over 3 hours (bb-value-board's Watchdog has January to
+                 June). Rules: scripts/fail_streaks.py, the same file in both repos. Starts nothing.
+
     python scripts/watchdog.py            # check, start what is due, print what happened
     python scripts/watchdog.py --dry-run  # check and print only
 
@@ -135,6 +142,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fail_streaks as FS  # noqa: E402
+
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
 MARKET_SLOTS = ((2, 5), (14, 5), (20, 5))       # UTC, the "three a day" cron in market.yml
@@ -143,7 +153,7 @@ AVAIL_MONTHS = {8, 9, 10, 11, 12, 1}
 AVAIL_KICK = (85, 55)                           # fix G4: minutes before each college kickoff, any day, to check the reports
 AVAIL_KICK_LATE = timedelta(minutes=25)         # a kickoff check still counts this long after its time
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
-MIN_SLEEP, MAX_SLEEP = 300, 5 * 3600            # a job may run 6 hours; stay well under it
+MIN_SLEEP, MAX_SLEEP = 300, 3600                # at least hourly, so a streak of failures is raised soon (was 5 h until Dec 22, 2026)
 PM_DAILY = ((2, 12), (14, 12), (20, 12), (23, 12))   # UTC, polymarket-us-log.yml's "four a day" cron
 PM_HOURLY = {5: range(14, 24), 6: range(14, 21)}     # weekday (Sat=5, Sun=6) -> UTC hours with a :52 run
 PROPS_MONTHS = {9, 10, 11, 12, 1, 2}            # props.yml's season
@@ -192,6 +202,11 @@ DASHBOARD_FILES = (
     ("NFL dashboard data", "nfl", "https://rhyman7.github.io/nfl/data/data.json", "generatedAt", None, 54, False),
     ("CFB dashboard data", "cfb", "https://rhyman7.github.io/cfb/data/data.json", "generatedAt", None, 54, False),
 )
+# Dec 22, 2026: workflows raised when their last two finished runs failed (fail_streaks.py)
+STREAKS = (("Update board", "update.yml"), ("Update college board", "update-cfb.yml"), ("Market lines", "market.yml"),
+           ("Player props", "props.yml"), ("College props", "cfb-props.yml"), ("Kickoff refresh", "kickoff.yml"),
+           ("QB starter check", "qb-check.yml"), ("College availability", "cfb-availability.yml"))
+LADDER_MONTHS = {8, 9, 10, 11, 12}              # Prop Ladder's prices; bb-value-board's Watchdog has January to June
 RESULTS_LIMIT_H = 48     # a finished game still ungraded this long after kickoff is raised
 
 
@@ -670,6 +685,25 @@ def safe_check(failed: list, name: str, *args, **kw) -> bool:
         return False
 
 
+def failing_alerts(failed: list, since: datetime, now: datetime) -> list[str]:
+    """Workflows that keep failing, and Prop Ladder prices that stopped (scripts/fail_streaks.py)."""
+    out = []
+    for name, wf in STREAKS:
+        try:
+            a = FS.streak_alert(name, _api(f"actions/workflows/{wf}/runs?per_page=100")["workflow_runs"], since, now)
+            out += [a] if a else []
+        except Exception as e:  # noqa: BLE001
+            print(f"{name}: failure streak could not be checked ({type(e).__name__}: {str(e)[:120]}).")
+            failed.append(f"{name} (failure streak)")
+    if now.month in LADDER_MONTHS:
+        try:
+            a = FS.prices_alert(_get_json(f"{FS.PRICES_URL}?t={int(now.timestamp())}"), since, now)
+            out += [a] if a else []
+        except Exception as e:  # noqa: BLE001
+            print(f"Prop Ladder prices: could not be read ({type(e).__name__}: {str(e)[:120]}).")
+    return out
+
+
 def previous_check(now: datetime) -> datetime:
     """When the previous Watchdog run started, so each coverage problem is raised once; an hour ago if unknown."""
     try:
@@ -778,6 +812,10 @@ def main() -> int:
             print("Results: no new problems.")
     except Exception as e:
         print(f"Results: could not be checked ({str(e)[:120]}).")
+    stuck = failing_alerts(failed, since, now)    # Dec 22, 2026
+    alerts += stuck
+    if not stuck:
+        print("Keeps failing: no new problems.")
     for a in alerts:
         print(f"ALERT {a}")
     if alerts and os.environ.get("ALERT_FILE"):
