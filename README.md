@@ -289,13 +289,16 @@ CONVENTIONS.md and the Project doc it names.
 The opener edge is the line moving to the model, so the **Line movement** section under the
 Bet sheet lists every side the model is far enough off the opener to be in that bucket (NFL
 spreads 2+, college totals 3+ and spreads 5+; the rest folded away): model, opened, now, how
-much of the gap the market has closed, and a status. **Live**: bet it now. **Partly gone**:
+much of the gap the market has closed, a status, and whether the board stakes the side ("Staked $X",
+"Tracked, no stake" or "No stake"). It tracks lines; it is not a list of bets. **Live**: the gap at
+today's line still clears the threshold. **Partly gone**:
 the line has come part of the way. **Missed**: it has reached the model. Each row has the
 side's 6-point teaser leg and whether it clears a two-team teaser at -120 (73.9%), with Wong
-legs marked, for when the number has gone.
+legs marked.
 
 After every Market lines snapshot the section is re-measured at Pinnacle's newest line
-(`docs/moves.json`), and any side that is new or changes status is pushed to the phone. To
+(`docs/moves.json`), and any side that is new or changes status is pushed to the phone, with its
+stake status. To
 get the pushes: install the **ntfy** app (iOS or Android), subscribe to a topic name only you
 know (a long random string), and save that name as the repository secret `NTFY_TOPIC`
 (Settings, Secrets and variables, Actions). The same alerts are posted to the open

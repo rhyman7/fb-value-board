@@ -1882,8 +1882,9 @@ const REC_SHARE = () => { const M = DATA.meta, f = M.haircut_factor, se = M.hair
 const REC_TIP = () => "Record-adjusted: counts " + REC_SHARE() + ". The small figure is what the model itself claims.";
 const evPair = (b, lead = true) => {
   const r = evRecOf(b), m = evOf(b);
-  if (r == null) return evCell(m);
-  return H("span", { class: "evrec", title: REC_TIP() }, lead ? evCell(r) : H("span", { class: "ko rec", text: "record-adjusted " + spct(r) }), H("br"), H("span", { class: "ko rec", text: "model " + spct(m) }));
+  const cell = ON_CARD(b) ? evCell : spct;   // F5: the highlight is for a staked bet
+  if (r == null) return typeof cell(m) === "string" ? H("span", { text: cell(m) }) : cell(m);
+  return H("span", { class: "evrec", title: REC_TIP() }, lead ? (typeof cell(r) === "string" ? document.createTextNode(cell(r)) : cell(r)) : H("span", { class: "ko rec", text: "record-adjusted " + spct(r) }), H("br"), H("span", { class: "ko rec", text: "model " + spct(m) }));
 };
 
 /* ---------------- state ---------------- */
@@ -1953,7 +1954,7 @@ const withBetTo = (b, node) => { const bt = betToNode(b); return bt ? H("span", 
 /* the pick with the best book's line when it differs from the anchor's */
 const pickOf = b => { if (b.deriv) return b.pick; if (!shopped(b) || b.best_ev < b.ev || b.best_line == null || b.market === "Moneyline") return b.pick; const l = b.best_line, parts = b.pick.split(" "), anchor = parseFloat(parts[1].replace("PK", "0").replace("−", "-").replace("+", "")); return Math.abs(l - anchor) < 0.01 ? b.pick : parts[0] + " " + (b.market === "Total" ? String(l) : line(l)); };
 const bestCell = b => { if (!b.best) return "—"; const q = b.books.find(x => x.book === b.best) || {}; const parts = [document.createTextNode(bookName(b.best) + " " + (b.market === "Moneyline" ? "" : (b.market === "Total" ? q.line : line(q.line)) + " ") + odds(q.odds))];
-  if (b.beats_sharp) { parts.push(document.createTextNode(" ")); parts.push(H("span", { class: "chip", text: "beats " + bookName(M.sharp_book || "pinnacle"), title: "This price beats the sharp book's no-vig number at this line on its own, before the model: " + spct(b.sharp_ev) + " per dollar" })); }
+  if (b.beats_sharp) { parts.push(document.createTextNode(" ")); parts.push(H("span", { class: ON_CARD(b) ? "chip" : "tag", text: "beats " + bookName(M.sharp_book || "pinnacle"), title: "This price beats the sharp book's no-vig number at this line on its own, before the model: " + spct(b.sharp_ev) + " per dollar" })); }
   return H("span", {}, ...parts); };
 const probOf = b => state.basis === "adj" ? b.prob : b.raw_prob;
 const lean = (g, market) => g.bets.filter(b => b.market === market).sort((a, b) => evOf(b) - evOf(a))[0];
@@ -2045,6 +2046,8 @@ function renderCards() {
   if (!gs.length) { node.replaceChildren(H("p", { class: "note", text: "No games with lines this week." })); return; }
   node.replaceChildren(...gs.map(g => {
     const b = best(g), ev = evOf(b), p = g.win.adj;
+    // F5: the card leads with the game's staked bet and the edge it was staked on; with none, the model's best side in plain text
+    const staked = g.bets.filter(ON_CARD).map(x => { const q = egQuote(x), se = stakeEdge(x, q); return { x, q, ev: se ? se.ev : (q && q.ev != null ? q.ev : evOf(x)), st: sheetStake(x, q) }; }).sort((x, y) => y.ev - x.ev)[0];
     const cell = (t, cls) => H("span", { class: cls || "", text: t });
     const team = (code, rec, win, on) => H("div", { class: "bug-team" + (on ? " fav" : "") }, teamSwatch(code), H("span", { class: "code", text: code }), H("span", { class: "rec", text: rec }), H("span", { class: "win", text: pct(win, 0) }));
     return H("a", { class: "bug", href: "#" + g.id, "aria-label": g.away_name + " at " + g.home_name },
@@ -2055,7 +2058,8 @@ function renderCards() {
         cell("Spread"), cell(fav(g, g.market.spread), "r"), cell(fav(g, g.model.margin), "r b"),
         cell("Total"), cell(g.market.total.toFixed(1), "r"), cell(g.model.total.toFixed(1), "r b")),
       H("div", { class: "bug-foot" },
-        ev > 0 ? H("span", {}, H("span", { class: "chip", text: spct(ev) }), document.createTextNode(" " + pickOf(b) + " " + odds(oddsOf(b)) + (bookOf(b) ? " " + bookOf(b) : "")))
+        staked ? H("span", {}, H("span", { class: "chip", text: spct(staked.ev) }), document.createTextNode(" " + pickOf(staked.x) + " " + odds(staked.q ? staked.q.odds : staked.x.odds) + (staked.q ? " " + bookName(staked.q.book) : "") + " · stake $" + comma(Math.round(staked.st * state.bankroll))))
+          : ev > 0 ? H("span", { class: "muted", text: "Model likes " + pickOf(b) + " " + odds(oddsOf(b)) + (bookOf(b) ? " " + bookOf(b) : "") + " (its own claim " + spct(ev) + "). " + noStakeWord(b) })
                : H("span", { class: "muted", text: "No bet clears break-even" }),
         H("span", { class: "go", text: "Open game" })));
   }));
@@ -2350,6 +2354,10 @@ const takenStake = b => {
   const s = (q ? q.stake : b.stake) || 0;
   return s > 0 ? s : (b.bucket_stake || 0);
 };
+/* Second review F5 (Dec 23, 2026): green and betting words are for a bet with a stake behind it. A side without one says so:
+   "Tracked, no stake" when a release rule holds it (I1, H-D3, derivatives), else "No stake". */
+const noStakeWord = b => b && (b.opener_hold || b.price_hold || b.deriv_hold) ? "Tracked, no stake" : "No stake";
+const moveBet = (g, r) => g ? g.bets.find(b => b.market === r.market && b.side === r.side) : null;
 const ON_CARD = b => !!tierOf(b) && !(tierOf(b) === "model" && LG === "nfl") && takenStake(b) > 0;
 const hoursTo = g => g.kickoff ? (Date.parse(g.kickoff) - Date.now()) / 36e5 : null;
 const hoursText = h => h == null ? "" : h < 0 ? "kicked off" : h < 1 ? "in " + Math.round(h * 60) + " min" : h < 48 ? "in " + Math.round(h) + " h" : "in " + Math.round(h / 24) + " days";
@@ -2537,6 +2545,7 @@ const movesReady = Promise.race([
   }).catch(() => {}),
   new Promise(res => setTimeout(res, 2500)),
 ]);
+const moveStake = (g, r) => { const b = moveBet(g, r); return b && ON_CARD(b) ? "Staked $" + comma(Math.round(takenStake(b) * state.bankroll)) : noStakeWord(b); };   // F5
 const moveSv = (r, x) => r.market === "Total" ? String(x) : (v => v === 0 ? "PK" : line(v))(r.side === "home" ? -x : x);
 function renderMoves() {
   const host = $("#moves");
@@ -2544,10 +2553,10 @@ function renderMoves() {
   const upcoming = MOVES.rows.filter(r => wk.has(r.game) && !(r.kickoff && Date.parse(r.kickoff) < Date.now()));
   const edge = upcoming.filter(r => r.bucket), other = upcoming.filter(r => !r.bucket);
   const n = s => edge.filter(r => r.status === s).length;
-  $("#moves-note").textContent = "The edge the backtests found is the line moving to the model. These are the sides the model is far enough off the opener to be in that bucket ("
-    + (LG === "nfl" ? "2+ points on spreads" : "3+ on totals, 5+ on spreads") + "), and how far the market has come since. Live: the gap at today's line still clears the threshold; bet it now. "
-    + "Partly gone: the line has come part of the way, and the edge left is smaller than the record says. Missed: the line has reached the model. Once it has moved, the 6-point teaser leg on the same side is the way in when it clears a two-team teaser at −120 (73.9%)."
-    + ` This week: ${n("Live")} live, ${n("Partly gone")} partly gone, ${n("Missed")} missed.`;
+  $("#moves-note").textContent = "Lines being tracked, not a list of bets: a side has a stake only where it says so, and those are on the bet sheet. The edge the backtests found is the line moving to the model. These are the sides the model is far enough off the opener to be in that bucket ("
+    + (LG === "nfl" ? "2+ points on spreads" : "3+ on totals, 5+ on spreads") + "), and how far the market has come since. "
+    + "Live: the gap at today's line still clears the threshold. Partly gone: the line has come part of the way, and the gap left is smaller than the record says. Missed: the line has reached the model. The teaser leg is the same side moved 6 points, and whether it clears a two-team teaser at −120 (73.9%)."
+    + ` This week: ${n("Live")} live, ${n("Partly gone")} partly gone, ${n("Missed")} missed; ${edge.filter(r => { const b = moveBet(gi[r.game], r); return b && ON_CARD(b); }).length || "none"} with a stake.`;
   $("#moves-asof").textContent = MOVES.fresh && MOVES.at ? "Pinnacle's line as of " + MOVES.at + " UTC, refreshed with every line snapshot. A phone alert goes out when a side is new or changes status." : "Lines as of the board build" + (M.inputs && M.inputs.market ? " (book prices " + M.inputs.market + " UTC)" : "") + ".";
   const tbl = rows => {
     const tb = H("table", { class: "sheet moves" });
@@ -2558,7 +2567,7 @@ function renderMoves() {
         return { cls: r.status === "Missed" ? "missed" : "", cells: [
           { v: H("span", {}, g ? H("a", { href: "#" + g.id, text: r.pick }) : document.createTextNode(r.pick), H("br"), H("span", { class: "ko rec", text: r.away + " @ " + r.home + (g ? ", " + kickoff(g).replace(" ET", "").replace(/^(\w{3}) \w{3} \d+, /, "$1 ") + (hoursTo(g) != null ? " (" + hoursText(hoursTo(g)) + ")" : "") : "") })), cls: "strong" },
           moveSv(r, r.model), moveSv(r, r.opener), moveSv(r, r.now) + " (" + mv + ")", snum(r.left, 1),
-          { v: H("span", {}, document.createTextNode(r.status), r.closed != null && r.closed > 0 ? H("span", { class: "closed", title: Math.round(r.closed * 100) + "% of the gap closed" }, H("i", { style: "width:" + Math.round(r.closed * 100) + "%" })) : null),
+          { v: H("span", {}, document.createTextNode(r.status), H("br"), H("span", { class: "ko rec", text: moveStake(g, r) }), r.closed != null && r.closed > 0 ? H("span", { class: "closed", title: Math.round(r.closed * 100) + "% of the gap closed" }, H("i", { style: "width:" + Math.round(r.closed * 100) + "%" })) : null),
             cls: "st " + (r.status === "Partly gone" ? "partly" : r.status === "Missed" ? "missed" : "") },
           tz ? H("span", {}, document.createTextNode((r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.clears ? ", clears" : ", short of 73.9%")), tz.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null) : "—",
           { v: r.bucket ? `${r.market === "Total" ? "Totals" : "Spreads"} ${r.bucket.threshold}+ off the opener: ${pct(r.bucket.win_pct)}, ${spct(r.bucket.roi)} on ${comma(r.bucket.n)}.` : "No backtested edge at this gap.", cls: "why" },
@@ -4820,9 +4829,9 @@ function edgeMoves() {
   const box = H("div", { class: "eg-moves" });
   edge.forEach(r => {
     const g = gi[r.game], tz = r.tease;
-    const st = r.status === "Missed" ? "bad" : r.status === "Partly gone" ? "warn" : "good";
+    const mb = moveBet(g, r), st = mb && ON_CARD(mb) ? "good" : "";   // F5: green only with a stake
     box.append(H("div", { class: "eg-mv" },
-      H("div", { class: "eg-mv-top" }, H("span", {}, g ? H("a", { href: "#" + g.id, text: r.pick.replace("-", "−") }) : document.createTextNode(r.pick), H("span", { class: "g", text: r.away + " @ " + r.home + (g ? " · " + egWhen(g) : "") })), H("span", { class: "eg-tag " + st, text: r.status })),
+      H("div", { class: "eg-mv-top" }, H("span", {}, g ? H("a", { href: "#" + g.id, text: r.pick.replace("-", "−") }) : document.createTextNode(r.pick), H("span", { class: "g", text: r.away + " @ " + r.home + (g ? " · " + egWhen(g) : "") })), H("span", { class: "eg-tag " + st, text: r.status + " · " + moveStake(g, r) })),
       egTrack(r),
       H("div", { class: "eg-mv-note", text: egMoveNote(r) + (tz ? " Teaser leg " + (r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.clears ? ", clears 73.9%." : ", short of 73.9%.") : "") }),
       H("div", { class: "eg-mv-note", text: `${r.market === "Total" ? "Totals" : "Spreads"} ${r.bucket.threshold}+ off the opener: ${pct(r.bucket.win_pct)}, ${spct(r.bucket.roi)} on ${comma(r.bucket.n)}.` })));
@@ -4910,7 +4919,7 @@ function egDetails(g, b) {
     left.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("Every book"), H("small", { text: "model's EV per $1 at each price" })), H("div", { style: "overflow-x:auto" }, tb)));
   }
   const mvr = MOVES.rows.find(r => r.game === g.id && r.market === b.market && r.side === b.side);
-  if (mvr) left.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("How the line has moved"), H("span", { class: "eg-tag " + (mvr.status === "Missed" ? "bad" : mvr.status === "Partly gone" ? "warn" : "good"), text: mvr.status })), egTrack(mvr), H("p", { class: "eg-mv-note", text: egMoveNote(mvr) })));
+  if (mvr) left.append(H("section", { class: "eg-card" }, H("h3", {}, document.createTextNode("How the line has moved"), H("span", { class: "eg-tag", text: mvr.status })), egTrack(mvr), H("p", { class: "eg-mv-note", text: egMoveNote(mvr) })));
   // alternate lines: the market-adjusted chance at each line near the posted one (the board's own alt table)
   const alts = isTot ? (g.alts || {}).total : b.market === "Spread" ? (g.alts || {}).spread : null;
   const L = q && q.line != null ? q.line : parseFloat(String(b.pick).split(" ").pop().replace("PK", "0").replace("−", "-"));

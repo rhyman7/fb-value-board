@@ -171,6 +171,22 @@ def _tease_txt(t: dict | None, e: dict | None = None) -> str:
     return f"6-pt tease to {to} ({t['prob']:.0%}{', Wong' if t['wong'] else ''}{', clears -120' if t['clears'] else ''})"
 
 
+def stake_word(games: list[dict], r: dict) -> str:
+    """What the published board stakes on a line-movement side (second review F5, Dec 23, 2026), in the page's
+    words (site/template.html, moveStake): "Staked 1.1% of bankroll", "Tracked, no stake" when a release rule
+    holds the side (I1, H-D3), else "No stake". Read from the board's final bets: sheet.line_moves runs before
+    the holds."""
+    from nflmodel import sheet as SH
+    g = next((x for x in games if x["id"] == r["game"]), None) or {}
+    b = next((x for x in g.get("bets") or [] if x.get("market") == r["market"] and x.get("side") == r["side"]), None)
+    if not b:
+        return "No stake"
+    s = SH.taken_stake(b)
+    if s > 0:
+        return f"Staked {s:.1%} of bankroll"
+    return "Tracked, no stake" if b.get("opener_hold") or b.get("price_hold") else "No stake"
+
+
 def cmd_alerts(args) -> int:
     """Line movement against the model, after each snapshot (README "Line movement"). For
     both boards: every side the model is MOVE_GAP or more off the opener, measured at
@@ -179,7 +195,7 @@ def cmd_alerts(args) -> int:
     A side with a backtested edge (sheet.bucket_record) that is new, or whose status has
     changed (Live -> Partly gone -> Missed), is an alert: logged to data/market/gaps.csv,
     written as Markdown to --out (the issue comment) and as a phone push to --push (first
-    line the title)."""
+    line the title). Every alert says whether the board stakes the side (stake_word)."""
     try:                     # fix H1: the bowls' week-1 ids in data/market, once, after the college build relabelled
         from cfbmodel import relabel_postseason
         relabel_postseason.market()
@@ -208,7 +224,7 @@ def cmd_alerts(args) -> int:
             was = state.get(key)
             if was == r["status"] or (was is None and r["status"] == "Missed"):
                 continue
-            events.append({"league": lg, "event": "new" if was is None else f"{was} -> {r['status']}", **r})
+            events.append({"league": lg, "event": "new" if was is None else f"{was} -> {r['status']}", "stake": stake_word(games, r), **r})
             state[key] = r["status"]
         print(f"{lg}: {len(rows)} sides off the opener, {len(live[lg])} live with a backtested edge; lines as of {as_of}")
     GAPS_STATE.parent.mkdir(parents=True, exist_ok=True)
@@ -226,7 +242,7 @@ def cmd_alerts(args) -> int:
         mv = "unmoved" if not e["move"] else f"moved {abs(e['move']):g} {'toward' if e['move'] > 0 else 'against'}"
         return (f"{e['pick']} ({e['away']} @ {e['home']}): model {_sv(e, e['model'])}, opened {_sv(e, e['opener'])}, now {_sv(e, e['now'])} ({mv}); "
                 f"{e['left']:g} left. {e['status']}" + (f" (was {e['event'].split(' -> ')[0]})" if e["event"] != "new" else "")
-                + (f". {_tease_txt(e['tease'], e)}" if e["tease"] else ""))
+                + f". {e['stake']}" + (f". {_tease_txt(e['tease'], e)}" if e["tease"] else ""))
     if args.push:
         head = ", ".join(f"{lg.upper()} {len(xs)}" for lg, xs in by.items() if xs)
         body = []
@@ -242,13 +258,13 @@ def cmd_alerts(args) -> int:
             if not xs:
                 continue
             md += [f"**{'NFL' if lg == 'nfl' else 'College'}** ({len(live[lg])} live with a backtested edge)", "",
-                   "| Side | Game | Model | Opened | Now | Left | Status | Teaser leg |", "|---|---|---|---|---|---|---|---|"]
+                   "| Side | Game | Model | Opened | Now | Left | Status | Stake | Teaser leg |", "|---|---|---|---|---|---|---|---|---|"]
             md += [f"| **{e['pick']}** | {e['away']} @ {e['home']} | {_sv(e, e['model'])} | {_sv(e, e['opener'])} | {_sv(e, e['now'])} | {e['left']:g} | "
-                   f"{e['status']}{'' if e['event'] == 'new' else ' (was ' + e['event'].split(' -> ')[0] + ')'} | {_tease_txt(e['tease'], e)} |" for e in xs]
+                   f"{e['status']}{'' if e['event'] == 'new' else ' (was ' + e['event'].split(' -> ')[0] + ')'} | {e['stake']} | {_tease_txt(e['tease'], e)} |" for e in xs]
             md.append("")
         Path(args.out).write_text("\n".join(md) + "\nThe model off the opener by the backtested threshold, at Pinnacle's newest line (spreads home-positive). "
                                   "Live: the gap at the current line still clears it; Partly gone: the line has come part of the way; Missed: it has reached the model. "
-                                  "The edge is the line moving to the model, so bet a Live side early; once it has moved, the teaser leg is the way in. cc @rhyman7\n")
+                                  "Lines being tracked, not a list of bets: the Stake column says which sides the board stakes. cc @rhyman7\n")
     print(f"{len(events)} alerts")
     return 0
 
