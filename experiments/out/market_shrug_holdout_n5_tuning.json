@@ -1,0 +1,223 @@
+{
+ "quarterback_prior_pff": true,
+ "versions": {
+  "A": {
+   "margin": {
+    "n": 184,
+    "mean": 3.0951,
+    "se": 1.0468,
+    "z": 2.96
+   },
+   "return": {
+    "n": 184,
+    "mean": 0.1145,
+    "se": 0.0712,
+    "z": 1.61
+   },
+   "record": "104-78-2",
+   "by_season": {
+    "2014": {
+     "record": "13-7-0",
+     "margin": 4.6,
+     "return": 0.253
+    },
+    "2015": {
+     "record": "18-17-1",
+     "margin": 1.22,
+     "return": 0.013
+    },
+    "2016": {
+     "record": "24-14-0",
+     "margin": 2.5,
+     "return": 0.232
+    },
+    "2017": {
+     "record": "21-22-1",
+     "margin": 1.75,
+     "return": -0.046
+    },
+    "2018": {
+     "record": "28-18-0",
+     "margin": 5.68,
+     "return": 0.19
+    }
+   }
+  },
+  "B": {
+   "margin": {
+    "n": 119,
+    "mean": 4.2479,
+    "se": 1.3701,
+    "z": 3.1
+   },
+   "return": {
+    "n": 119,
+    "mean": 0.187,
+    "se": 0.0872,
+    "z": 2.14
+   },
+   "record": "72-46-1",
+   "by_season": {
+    "2014": {
+     "record": "11-5-0",
+     "margin": 5.28,
+     "return": 0.317
+    },
+    "2015": {
+     "record": "14-12-1",
+     "margin": 2.8,
+     "return": 0.055
+    },
+    "2016": {
+     "record": "16-6-0",
+     "margin": 4.61,
+     "return": 0.41
+    },
+    "2017": {
+     "record": "10-14-0",
+     "margin": 1.02,
+     "return": -0.187
+    },
+    "2018": {
+     "record": "21-9-0",
+     "margin": 7.32,
+     "return": 0.371
+    }
+   }
+  }
+ },
+ "reported": {
+  "no move": {
+   "margin": {
+    "n": 65,
+    "mean": 0.9846,
+    "se": 1.5573,
+    "z": 0.63
+   },
+   "return": {
+    "n": 65,
+    "mean": -0.0182,
+    "se": 0.1219,
+    "z": -0.15
+   },
+   "record": "32-32-1",
+   "by_season": {
+    "2014": {
+     "record": "2-2-0",
+     "margin": 1.88,
+     "return": -0.007
+    },
+    "2015": {
+     "record": "4-5-0",
+     "margin": -3.5,
+     "return": -0.112
+    },
+    "2016": {
+     "record": "8-8-0",
+     "margin": -0.41,
+     "return": -0.014
+    },
+    "2017": {
+     "record": "11-8-1",
+     "margin": 2.62,
+     "return": 0.122
+    },
+    "2018": {
+     "record": "7-9-0",
+     "margin": 2.62,
+     "return": -0.149
+    }
+   }
+  },
+  "followed": {
+   "margin": {
+    "n": 181,
+    "mean": -0.2845,
+    "se": 0.9733,
+    "z": -0.29
+   },
+   "return": {
+    "n": 181,
+    "mean": -0.1074,
+    "se": 0.0708,
+    "z": -1.52
+   },
+   "record": "78-94-9",
+   "by_season": {
+    "2014": {
+     "record": "6-10-1",
+     "margin": 0.71,
+     "return": -0.229
+    },
+    "2015": {
+     "record": "13-15-5",
+     "margin": -1.35,
+     "return": -0.075
+    },
+    "2016": {
+     "record": "20-24-0",
+     "margin": -1.32,
+     "return": -0.117
+    },
+    "2017": {
+     "record": "13-17-1",
+     "margin": -1.77,
+     "return": -0.148
+    },
+    "2018": {
+     "record": "26-28-2",
+     "margin": 1.68,
+     "return": -0.059
+    }
+   }
+  }
+ },
+ "chosen": "B",
+ "accounting": [
+  {
+   "season": 2014,
+   "played": 267,
+   "with_opener": 236,
+   "with_close": 267,
+   "news_games": 37,
+   "bets": 16,
+   "bets_with_a_stored_price": 16
+  },
+  {
+   "season": 2015,
+   "played": 267,
+   "with_opener": 235,
+   "with_close": 267,
+   "news_games": 69,
+   "bets": 27,
+   "bets_with_a_stored_price": 27
+  },
+  {
+   "season": 2016,
+   "played": 267,
+   "with_opener": 235,
+   "with_close": 267,
+   "news_games": 82,
+   "bets": 22,
+   "bets_with_a_stored_price": 22
+  },
+  {
+   "season": 2017,
+   "played": 267,
+   "with_opener": 250,
+   "with_close": 267,
+   "news_games": 75,
+   "bets": 24,
+   "bets_with_a_stored_price": 24
+  },
+  {
+   "season": 2018,
+   "played": 267,
+   "with_opener": 248,
+   "with_close": 267,
+   "news_games": 102,
+   "bets": 30,
+   "bets_with_a_stored_price": 30
+  }
+ ]
+}
