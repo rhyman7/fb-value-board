@@ -301,6 +301,10 @@ know (a long random string), and save that name as the repository secret `NTFY_T
 (Settings, Secrets and variables, Actions). The same alerts are posted to the open
 `opener-alerts` issue, which mentions the owner, so the GitHub app notifies too.
 
+The same topic also gets a message when a board build changes a bet on the Best bets card that has not
+kicked off: it left the card, a DraftKings or FanDuel price went past its "still a bet to" number, or the
+Kalshi ceiling moved (`nflmodel/cardpush.py`). Information only.
+
 The whole week fits on one document, **Best bets** (`#bestbets`): the card in tier order, the
 teaser legs that clear, and the week's prop flags. The Bet sheet links to it, the Update
 Actions render it to `best-bets.pdf` next to each board (`scripts/build_pdf.py`), and the

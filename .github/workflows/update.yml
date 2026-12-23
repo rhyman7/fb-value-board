@@ -61,6 +61,8 @@ jobs:
         run: |
           pip install playwright
           python -m playwright install --with-deps chromium || python -m playwright install chromium
+      - name: Keep the board this build replaces
+        run: cp docs/data.json "$RUNNER_TEMP/before.json" || echo "no earlier board"   # for the card-change push below (review item N7)
       - name: Build the board
         run: |
           # Full backtest on the scheduled Tuesday run (after Monday night) or when asked; otherwise
@@ -99,3 +101,18 @@ jobs:
             [ "$i" = 4 ] && { echo "could not push after 4 attempts"; exit 1; }
             echo "push failed (attempt $i); retrying in 15 s"; git rebase --abort 2>/dev/null || true; sleep 15
           done
+      - name: Phone push when a card bet changed
+        # review item N7 (Dec 23, 2026; nflmodel/cardpush.py): a bet that left the card, a DraftKings or
+        # FanDuel price past its "still a bet to" number, or a moved Kalshi ceiling. Runs only once the
+        # board is pushed, and never fails the build. Same ntfy topic as the other alerts.
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python -m nflmodel.cardpush --league nfl --before "$RUNNER_TEMP/before.json" --push /tmp/card_push.txt
+          [ -s /tmp/card_push.txt ] || exit 0
+          if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC not set: no push"; exit 0; fi
+          title=$(head -n 1 /tmp/card_push.txt)
+          tail -n +2 /tmp/card_push.txt | head -c 3800 > /tmp/card_body.txt
+          curl -sS --fail -H "Title: $title" -H "Tags: bell" -H "Click: https://rhyman7.github.io/fb-value-board/docs/#bestbets" \
+            --data-binary @/tmp/card_body.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"
