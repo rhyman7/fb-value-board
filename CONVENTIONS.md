@@ -74,13 +74,42 @@ boards in detail; this file is the rules.
 - **Push retries (Nov 24, 2026).** Every Action that commits to `main` pushes in a loop: pull
   `--rebase` and push, up to 4 tries 15 s apart, then fail the run (a QB starter check push
   failed on a passing GitHub "Internal Server Error"). College availability keeps its own
-  5-try loop. A new Action that pushes copies the same loop.
+  5-try loop. A new Action that pushes copies the same loop, with the records check in it when it commits a
+  record (next section).
 
 - **Component rules are in their own sections below (review item I10, Dec 19, 2026).** This section
   holds only how changes are made. The rules for each part of the boards (data files, logs, stakes, the
   ledger, players and injuries, and so on) were moved, word for word, into the topic sections that
   follow, from "Site and pages" to "The ledger and the Best Bets record". As before, read every
   section about what you are changing.
+
+## The records check (review item N9, Dec 23, 2026)
+
+`scripts/records_check.py` compares the commit an Action is about to push with `main` and stops the push
+when a record was rewritten or a grade is wrong. **Update board**, **Update college board**, **Player props**
+and **Market lines** run it between the rebase and the push; the **Records check** Action runs it on pull
+requests that touch `data/` or the weekly archives. It needs only git and the standard library, and takes
+about 5 seconds.
+
+- **Rewrites.** A row on `main` in a file listed in `scripts/records_rules.py` `RECORDS` must still be there
+  with the same values. Adding rows or a column is fine. The shadow test files are held to this from each
+  game's kickoff, and so are the weekly archives' forecasts; an archived grade is final once given. College
+  games marked `backfilled` (weeks 1-7 and one week 14 game, the replay) are rebuilt by each full backtest, so
+  only their grades are held.
+- **Consistency** (`CHECKS`): no duplicate ids, every result has a pick, units match the price after the fee,
+  and W/L/P matches the score saved with it. Covers the ledgers, both Best Bets readings, Recommended, Parlays,
+  teaser sides and the prop log. First-half bets are checked for units only (no half-time score is saved).
+- **What stops a push:** a rewrite, or a consistency problem that commit adds. A problem already on `main`
+  is only a warning in the run, so an old bad row can't freeze a board. A stopped run ends red, the page keeps
+  its last build, and the Watchdog pushes to the phone after two failures in a row.
+- **An approved correction** (Ryan's dated decision, with a before-and-after) adds its done-marker in the same
+  commit: `data/corrections/<name>.json` with `files` (the exact paths it rewrites), `decision` and `date`. It
+  covers only those files, only in that commit. Markers from before Dec 23, 2026 stay where they are.
+- **A new append-only log or results file** gets a line in `RECORDS`, and in `CHECKS` if it is graded, in the
+  same pull request.
+- `records_check.py` is the same file in rhyman7/bb-value-board: change both. `records_rules.py` is each repo's own.
+- Checked before it went in: replayed over every commit since the records began, it stops the approved
+  corrections (none had a marker of this kind) and no routine build.
 
 ## Site and pages (moved from "How changes get made", I10, Dec 19, 2026)
 
