@@ -1,55 +1,66 @@
 {
- "checked_utc": "2026-12-22T17:47:06Z",
+ "checked_utc": "2026-12-23T17:43:41Z",
  "games": 16,
  "compared": 32,
  "not_in_nfelo": 0,
  "disagree": [
   {
-   "game_id": "2026_16_HOU_PHI",
-   "team": "PHI",
-   "board": "Joe Milton III",
-   "nfelo": "Tanner McKee",
-   "kickoff": "2026-12-25T01:15Z"
-  },
-  {
    "game_id": "2026_16_BUF_DEN",
    "team": "DEN",
-   "board": "Bo Nix",
-   "nfelo": "Jarrett Stidham",
+   "board": "Jarrett Stidham",
+   "nfelo": "Bo Nix",
    "kickoff": "2026-12-25T21:30Z"
-  },
-  {
-   "game_id": "2026_16_LAC_MIA",
-   "team": "MIA",
-   "board": "Kyle McCord",
-   "nfelo": "Malik Willis",
-   "kickoff": "2026-12-27T18:00Z"
   }
  ],
  "changed": true,
  "key": [
-  "2026_16_BUF_DEN|DEN|Bo Nix|Jarrett Stidham",
-  "2026_16_HOU_PHI|PHI|Joe Milton III|Tanner McKee",
-  "2026_16_LAC_MIA|MIA|Kyle McCord|Malik Willis"
+  "2026_16_BUF_DEN|DEN|Jarrett Stidham|Bo Nix"
  ],
  "own": [
   {
-   "game_id": "2026_16_LAC_MIA",
+   "game_id": "2026_17_BUF_MIA",
    "team": "MIA",
    "card": "Kyle McCord",
    "passes_to": "Malik Willis"
   },
   {
-   "game_id": "2026_16_JAX_DAL",
-   "team": "JAX",
-   "card": "Trevor Lawrence",
-   "passes_to": "Quinn Ewers"
+   "game_id": "2026_17_NO_ATL",
+   "team": "ATL",
+   "card": "Daniel Jones",
+   "passes_to": "Andy Dalton"
+  },
+  {
+   "game_id": "2026_17_NO_ATL",
+   "team": "NO",
+   "card": "Spencer Rattler",
+   "passes_to": "Tyler Shough"
+  },
+  {
+   "game_id": "2026_17_LV_ARI",
+   "team": "ARI",
+   "card": "Kedon Slovis",
+   "passes_to": "Carson Beck"
   }
  ],
- "books": [],
- "conflict_key": [
-  "own|2026_16_JAX_DAL|JAX|Trevor Lawrence|Quinn Ewers",
-  "own|2026_16_LAC_MIA|MIA|Kyle McCord|Malik Willis"
+ "books": [
+  {
+   "game_id": "2026_16_BUF_DEN",
+   "team": "DEN",
+   "posted": "Bo Nix"
+  }
  ],
- "conflict_new": []
+ "conflict_key": [
+  "books|2026_16_BUF_DEN|DEN|Bo Nix",
+  "own|2026_17_BUF_MIA|MIA|Kyle McCord|Malik Willis",
+  "own|2026_17_LV_ARI|ARI|Kedon Slovis|Carson Beck",
+  "own|2026_17_NO_ATL|ATL|Daniel Jones|Andy Dalton",
+  "own|2026_17_NO_ATL|NO|Spencer Rattler|Tyler Shough"
+ ],
+ "conflict_new": [
+  "books|2026_16_BUF_DEN|DEN|Bo Nix",
+  "own|2026_17_BUF_MIA|MIA|Kyle McCord|Malik Willis",
+  "own|2026_17_LV_ARI|ARI|Kedon Slovis|Carson Beck",
+  "own|2026_17_NO_ATL|ATL|Daniel Jones|Andy Dalton",
+  "own|2026_17_NO_ATL|NO|Spencer Rattler|Tyler Shough"
+ ]
 }
