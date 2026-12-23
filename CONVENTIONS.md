@@ -1165,8 +1165,10 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   start Fetch injuries there. All four tasks read the file; none carries its own copy. Kickoffs those times miss get a one-time run of the same wording about 75
   minutes before kickoff (Nov 12, 2026: ten for the rest of the 2026 regular season: Munich,
   Thanksgiving eve and day, the Friday after, Saturday Dec 19, Christmas; the list is in the Project
-  doc `claude/late-availability-task-prompt-2026-11-11.md`). Week 18 and the playoffs need theirs
-  once the league sets the times. Use `out`
+  doc `claude/late-availability-task-prompt-2026-11-11.md`). Week 18's
+  Saturday 1:00 and 4:30 pm games and the seven playoff kickoffs the four miss got theirs on Dec 23, 2026
+  (second review F3); the playoff times are estimates, so those runs start 30 minutes early and wait for the
+  inactives. Check them against the league's times each week in January (same Project doc). Use `out`
   only for confirmed news the nflverse schedule or the
   official injury report hasn't picked up yet, and put the source and date in `source`. Rows
   only touch games not yet played, so they lapse by themselves; delete stale rows when you
