@@ -112,7 +112,7 @@ def apply(games: pd.DataFrame, picks: pd.DataFrame, engine=None, verbose: bool =
     season = int(g.loc[g["played"], "season"].max())
     up = g.loc[~g["played"] & (g["season"] == season)]
     if engine is not None and len(up):
-        now = int(up["order"].min())
+        now = int(up["order"].max())              # the last game played by each team, its Playoff rounds included (F16)
         last = engine.last_qb[engine.last_qb["order"] < now].groupby("team").tail(1).set_index("team")["qb_id"].to_dict()
     changed = set()
     for r in picks.itertuples(index=False):

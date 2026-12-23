@@ -335,6 +335,27 @@ def load_half_scores(refresh: bool = False, verbose: bool = True, last_season: i
     return pd.concat(out, ignore_index=True)[HALF_COLS] if out else pd.DataFrame(columns=HALF_COLS)
 
 
+def playoff_step(games: pd.DataFrame) -> np.ndarray:
+    """0 for the regular season and the postseason's first stretch, then 1 more from the first kickoff of
+    each later Playoff round (fix F16, Dec 23, 2026). Added to `order`, so a quarterfinal's ratings read the
+    first round, and a title game's read every round before it. A bowl takes the step of the day it is
+    played: it reads what was over before that round began, and never a result from later. A season or game
+    not in data/cfb/postseason.csv stays at 0, as before."""
+    from nflmodel import bowls
+    out = np.zeros(len(games), dtype=int)
+    post = (games["postseason"] == 1).to_numpy()
+    if not post.any():
+        return out
+    p = pd.DataFrame({"i": np.flatnonzero(post), "season": games.loc[post, "season"].to_numpy(),
+                      "ko": pd.to_datetime(games.loc[post, "kickoff"], utc=True).to_numpy(),
+                      "round": [bowls.round_of(g) for g in games.loc[post, "game_id"]]})
+    for _, s in p.groupby("season"):
+        starts = s[s["round"].notna() & ~s["round"].isin(["Bowl", "Playoff"])].groupby("round")["ko"].min().sort_values().dropna()
+        for start in starts.iloc[1:]:
+            out[s.loc[s["ko"] >= start, "i"].to_numpy()] += 1
+    return out
+
+
 def load_all(refresh: bool = False, verbose: bool = True, last_season: int | None = None):
     """Return (games, team_games, qb_games) for every season, joined to a running order."""
     now = last_season or current_season()
@@ -356,6 +377,7 @@ def load_all(refresh: bool = False, verbose: bool = True, last_season: int | Non
     games["kickoff"] = pd.to_datetime(games["kickoff"], utc=True)
     games["gameday"] = games["kickoff"].dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
     games["order"] = games["season"] * 100 + np.where(games["postseason"] == 1, C.POSTSEASON_WEEK, games["week"])
+    games["order"] += playoff_step(games)          # fix F16: later Playoff rounds are 21, 22, 23 here only
     games["played"] = games["home_score"].notna() & games["away_score"].notna()
     games["result"] = games["home_score"] - games["away_score"]
     games["total"] = games["home_score"] + games["away_score"]
