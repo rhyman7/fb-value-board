@@ -14,7 +14,9 @@ Pre-registered (Oct 29, 2026); not to be changed while the test runs:
   players  receiving yards + the opponent's missed-tackle rate and yards per target allowed;
            interceptions + the opponent's pressure rate (defense.py)
 Rule: a shadow version replaces the board's only if its average miss is lower on the rest of
-2026 (week 9 on) and, separately, on 2027. experiments/shadow_score.py scores it.
+2026 (week 9 on) and, separately, on 2027. experiments/shadow_score.py scores it. Since Dec 23,
+2026 (Ryan, review item N8): lower by at least 1 paired standard error in each window; anything
+less is a trade-off and does not go live.
 
 Logs (data/shadow/, written by the Update board Action):
   defense_games.csv    one row per game: raw model margin and total, current and shadow
@@ -26,7 +28,8 @@ late October 2026"): the board's margin features plus d_miss_pc, the share of th
 pass catchers (WR/TE) missing now (injuries.py), which helped in every season since 2020 but
 not before. Logged to passcatchers_games.csv under the same freeze-at-kickoff rule and scored
 by experiments/shadow_score.py; same rule as above: it replaces the board's spread model only
-if its average miss is lower on the rest of 2026 (week 9 on) and, separately, on 2027.
+if its average miss is lower on the rest of 2026 (week 9 on) and, separately, on 2027, by the
+same 1 standard error bar.
 """
 from __future__ import annotations
 

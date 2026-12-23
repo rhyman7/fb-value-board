@@ -6,7 +6,8 @@ For every logged game that has been played: the raw model's miss on the margin a
 current against shadow; for every logged player who played: receiving yards (non-quarterbacks)
 and interceptions (quarterbacks with 10+ attempts). Shown for the pre-registered windows, the
 rest of 2026 (week 9 on) and 2027, with paired standard errors (players clustered by game).
-The shadow version replaces the board's only if it is lower in both windows. The second
+The shadow version replaces the board's only if it is lower in both windows, by at least 1 paired
+standard error in each (bar added Dec 23, 2026, review item N8). The second
 spread version, pass catchers out (shadow.PC_LOG, FEATURES.md "Edge tests, late October
 2026"), is scored the same way on the margin.
 """

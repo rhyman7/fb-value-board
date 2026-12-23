@@ -498,7 +498,10 @@ The past-season numbers differ a little from the tables above because the board'
 builds each season from it and the two before, as it will live. **Rule:** a shadow version
 replaces the board's only if its average miss is lower on the rest of 2026 (week 9 on) and,
 separately, on 2027. Score it with `python experiments/shadow_score.py`. Until then, don't
-change the inputs.
+change the inputs. **Bar raised Dec 23, 2026 (Ryan, review item N8), before either window is
+judged:** the miss must be lower by at least 1 paired standard error in each window, to match
+the keep rule since Nov 11 and Dec 3, 2026. Lower but under 1 standard error in either window is a
+trade-off: it comes to Ryan and does not go live. The inputs and windows are unchanged.
 A second spread version, pass catchers out, was added to the shadow on the same date and
 under the same rule, logged in its own file (see "Edge tests, late October 2026", item 5).
 
