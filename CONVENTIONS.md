@@ -24,6 +24,15 @@ boards in detail; this file is the rules.
   and keep each one's eligibility rules the same as its report's `td_rows`. The college tracker
   reads the board's archived weeks (chances frozen at kickoff, box scores in `actuals`; weeks the
   walk-forward backfill wrote are marked "rebuilt") and the live college props for prices.
+- **The Today page's feed (review item N3, Dec 22, 2026; Ryan approved the mockup).** Every board build
+  also writes `docs/feed/today_<league>.json` (`nflmodel/todayfeed.py`), which
+  https://rhyman7.github.io/today/ draws. The page must agree with the Best bets card, so what is a bet is
+  worked out only here, with `bestbets.on_card`, `ledger._taken`, `sheet.taken_stake` and `bet_to`: never in
+  the page. `hold` marks a tracked side (no stake) with the rule that holds it: price (H-D3), opener (I1) or
+  deriv (#674). Only DraftKings, FanDuel and Kalshi quotes are in it (H-D1), and model leans are not. A game
+  that has kicked off keeps, for 24 hours, the card as it stood at kickoff (`bestbets.final`) and the tracked
+  sides from the last file before kickoff. A new release rule needs its `<name>_hold` flag added to
+  `todayfeed._hold`. Its keys are an interface: change them with the page. Display only.
 
 ## How changes get made
 
