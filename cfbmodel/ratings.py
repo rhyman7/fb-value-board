@@ -21,6 +21,7 @@ from . import config as C
 class CFBRatingEngine(RatingEngine):
     QB_REPLACEMENT = C.QB_REPLACEMENT
     MARKET_DEFAULT = {"hfa": 2.5, "avg_total": 55.0}
+    CLOCK_LAST_WEEK = C.POSTSEASON_WEEK   # F16: the Playoff rounds' orders (21-23) set which games are read, not how old they are
 
     def __init__(self, team_games: pd.DataFrame, qb_games: pd.DataFrame, *, ridge: dict | None = None,
                  extra: dict | None = None, **kw):

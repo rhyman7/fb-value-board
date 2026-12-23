@@ -38,6 +38,7 @@ class RatingEngine:
     # Sport-specific constants, overridden by the college engine (cfbmodel/ratings.py).
     QB_REPLACEMENT = C.QB_REPLACEMENT
     MARKET_DEFAULT = {"hfa": 2.0, "avg_total": 44.0}
+    CLOCK_LAST_WEEK: int | None = None   # weeks past this one count as it when a game's age is worked out (college, F16)
 
     def __init__(self, team_games: pd.DataFrame, qb_games: pd.DataFrame, *,
                  half_life: float = C.HALF_LIFE_GAMES, carry: float = C.OFFSEASON_CARRY,
@@ -104,8 +105,14 @@ class RatingEngine:
         self.last_qb = top.sort_values("order")[["order", "team", "qb_id"]]
 
     # ------------------------------------------------------------------
+    def _clock(self, order):
+        """_time, with the week capped at CLOCK_LAST_WEEK where the sport sets one."""
+        if self.CLOCK_LAST_WEEK is None:
+            return _time(order)
+        return (order // 100) * SEASON_LEN + np.minimum(order % 100, self.CLOCK_LAST_WEEK)
+
     def _weights(self, order_now: int, orders: np.ndarray) -> np.ndarray:
-        age = _time(order_now) - _time(orders)
+        age = self._clock(order_now) - self._clock(orders)
         seasons_back = order_now // 100 - orders // 100
         return 0.5 ** (age / self.half_life) * self.carry ** seasons_back
 
@@ -146,7 +153,7 @@ class RatingEngine:
         qo, qid, qdb, qepa, qteam = (a[qmask] for a in (self.q_order, self.q_id, self.q_db, self.q_epa, self.q_team))
         lg = out["pass"]["mu"]
         # Decay by time (a long half-life: quarterbacks are more stable than teams).
-        age = _time(order_now) - _time(qo)
+        age = self._clock(order_now) - self._clock(qo)
         qw = 0.5 ** (age / (self.qb_half_life / 35.0))
         df = pd.DataFrame({"id": qid, "w_db": qw * qdb, "w_epa": qw * (qepa - lg * qdb)})
         s = df.groupby("id").sum()
@@ -167,7 +174,7 @@ class RatingEngine:
         # The quarterback mix behind the market-implied ratings: the same short half-life
         # as _market, so a starter who misses a game is taken out of what the lines assumed.
         mrec = (qo < order_now) & (qo // 100 >= order_now // 100 - 1)
-        mw = 0.5 ** ((_time(order_now) - _time(qo[mrec])) / self.mkt_half_life) * self.carry ** (order_now // 100 - qo[mrec] // 100) * qdb[mrec]
+        mw = 0.5 ** ((self._clock(order_now) - self._clock(qo[mrec])) / self.mkt_half_life) * self.carry ** (order_now // 100 - qo[mrec] // 100) * qdb[mrec]
         mv = pd.Series(qid[mrec]).map(qb_val).to_numpy()
         mnum = np.bincount(qteam[mrec], weights=mw * mv, minlength=self.n)
         mden = np.bincount(qteam[mrec], weights=mw, minlength=self.n)
@@ -188,7 +195,7 @@ class RatingEngine:
         if len(idx) < 16:
             return {"R": np.zeros(n), "T": np.zeros(n), **self.MARKET_DEFAULT}
         o = self.m_order[idx]
-        w = 0.5 ** ((_time(order_now) - _time(o)) / self.mkt_half_life) * self.carry ** (order_now // 100 - o // 100)
+        w = 0.5 ** ((self._clock(order_now) - self._clock(o)) / self.mkt_half_life) * self.carry ** (order_now // 100 - o // 100)
         rows = np.arange(len(idx))
         X = np.zeros((len(idx), n + 1))
         X[rows, self.m_home[idx]] = 1.0

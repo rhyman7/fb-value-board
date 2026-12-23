@@ -232,8 +232,8 @@ def apply_qbs(games: pd.DataFrame, qb: pd.DataFrame, out_rows: pd.DataFrame, eng
     cov = applies(qbo, up.rename(columns={"order": "t"}))
     if cov.empty:
         return g
-    order_now = int(up["order"].min())
-    last = engine.last_qb[engine.last_qb["order"] < order_now].groupby("team").tail(1).set_index("team")["qb_id"]
+    at = up.set_index(["game_id", "team"])["order"]    # each game's own order: a quarterfinal's last starter
+    #                                                    played in the first round, bowls still to come or not (F16)
     cur = qb[qb["season"] == season]
     for r in cov.itertuples():
         side = up.loc[(up["game_id"] == r.game_id) & (up["team"] == r.team_name), "side"]
@@ -243,7 +243,8 @@ def apply_qbs(games: pd.DataFrame, qb: pd.DataFrame, out_rows: pd.DataFrame, eng
         col = f"{side}_qb_id"
         starter = g.loc[g["game_id"] == r.game_id, col].iloc[0]
         if not isinstance(starter, str):
-            starter = last.get(r.team_name)
+            lq = engine.last_qb[(engine.last_qb["team"] == r.team_name) & (engine.last_qb["order"] < at.get((r.game_id, r.team_name), 0))]
+            starter = lq["qb_id"].iloc[-1] if len(lq) else None
         if starter is None or norm(engine.q_name.get(starter)) != r.key:
             continue                                    # the out quarterback is not the starter
         team_out = set(cov.loc[cov["team_name"] == r.team_name, "key"])

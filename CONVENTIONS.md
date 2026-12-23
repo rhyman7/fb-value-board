@@ -1428,6 +1428,17 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   postseason games were read out of order (row position), so a CFP team's later game could miss
   its latest one; the Dec 3 small fix (6) had covered defenders-missing only. Plan:
   `claude/plan-h15-cfb-postseason-order-2026-12-14.md`.
+- **Later Playoff rounds read the earlier ones (fix F16, Dec 23, 2026).** H15 covered the player
+  projections; the game model still gave every postseason game the same `order` (season x 100 + 20), so a
+  quarterfinal, semifinal or title game was rated as if no Playoff game had been played.
+  `data.playoff_step` now adds 1 to `order` from the first kickoff of each Playoff round after the first
+  (21, 22, 23; the title game is 21 in the four-team seasons), by the round names in
+  `data/cfb/postseason.csv`. A bowl takes the step of the day it is played. The step only decides which
+  games are read: the board's week, ids and files stay 20 (`config.board_week`; `pipeline` caps
+  `order_now % 100`), and `CFBRatingEngine.CLOCK_LAST_WEEK` keeps a game's age as it was, so older games
+  don't fade faster. Never show `order % 100` as a week. The NFL is unchanged. An input fix, not a model
+  change (not rechecked as one). Before-and-after: Project doc
+  `claude/plan-f16-cfb-playoff-round-order-2026-12-23.md`.
 
 ## College bowls: left out of every record, test and backtest (Dec 20, 2026)
 

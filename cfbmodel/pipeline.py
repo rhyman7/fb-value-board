@@ -240,7 +240,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     out = {
         "meta": {
             "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            "season": season, "week": int(order_now % 100),
+            "season": season, "week": min(int(order_now % 100), C.POSTSEASON_WEEK),   # F16: later rounds are still week 20
             "games_through": pd.Timestamp(graded_games[graded_games.played].kickoff.max()).tz_convert("America/New_York").strftime("%b %-d, %Y"),
             **espn_note,
             "seasons_of_data": f"{C.FIRST_SEASON}-{season}",
@@ -380,7 +380,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     C.DOCS.mkdir(parents=True, exist_ok=True)
     (C.DOCS / "data.json").write_text(json.dumps(out, separators=(",", ":")))
     try:
-        week_now = int(order_now % 100)
+        week_now = min(int(order_now % 100), C.POSTSEASON_WEEK)
         have_past = any(int(f.stem.split("_w")[1]) < week_now for f in archive.ARCH.glob(f"{season}_w*.json"))
         done = graded_games[graded_games.played & (graded_games.season == season)]   # incl. late ESPN finals (fix G3)
         close = market.closing_quotes(done, "cfb", {g.game_id: pd.Timestamp(g.kickoff) for g in done.itertuples()},
