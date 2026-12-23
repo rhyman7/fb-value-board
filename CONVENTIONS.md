@@ -954,6 +954,12 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   `data/market/gaps.csv`, the last status per side kept in `data/market/gaps_state.json`
   (both written only by the Action), pushed to the phone through ntfy when the `NTFY_TOPIC`
   secret is set, and posted to the open `opener-alerts` issue with an @-mention of the owner.
+  **No stake, no green (second review F5, Dec 23, 2026, Ryan's OK).** On both football boards a green
+  edge or tag, and any betting words, belong only to a side with a stake (`ON_CARD`). Line movement, the
+  game cards and Best prices say "Tracked, no stake" (a release rule holds it), "No stake" or the stake
+  (`noStakeWord`, `moveStake`); a game card leads with the game's staked bet, else the model's best side in
+  plain text. Every alert line and the issue's Stake column say the same (`run_market.stake_word`), read from
+  the board's final bets because `sheet.line_moves` runs before the holds. Pinned by `tests/test_no_stake_no_green.py`.
   `data/market/alerts.csv` is the old raw-model log, no longer written. Step guards in the
   workflow test `/tmp` files with the shell, never `hashFiles()` (which only sees the
   workspace).
