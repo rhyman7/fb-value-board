@@ -8,9 +8,7 @@ and email), and the same digest is saved to his private **Weekly Digest** page, 
 weeks by release date in its top bar.
 
 **Changed Dec 2, 2026 (Ryan's request):** the digest no longer includes his own bets, and it has
-its own page. The Weekly Digest and My Bets are two separate things: this task never reads or
-writes the My Bets page (https://claude.ai/artifact/GbeQrR9ZWhxRRBf8CymFCA) and never mentions
-his bets.
+its own page. Never mention his bets.
 
 **Changed Dec 22, 2026 (Ryan's request, Review tracker I23):** the digest also covers basketball (NBA
 and college), in a section of its own (step 5b), and runs through April. Football's sections are
