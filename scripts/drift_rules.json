@@ -1,0 +1,30 @@
+{
+ "_about": "Retired wording the drift check looks for (scripts/drift_check.py, review item N8, Dec 23, 2026). When a rule, path or name is retired, add a line here in the same pull request. 'allow' marks a line that only records history. No task ids, Project ids or private data here: this repo is public.",
+ "task_model": "claude-opus-5-5",
+ "push_off_ok": "backup",
+ "old_project_ok": ["Value Boards daily check", "NFL dashboard daily update", "CFB dashboard daily update", "NFL Value Board Tuesday player results", "College Value Board Monday player results"],
+ "rules": [
+  {"id": "merge-yourself", "since": "2026-12-18", "now": "Ryan merges pull requests; a task may merge only its own data-file ones",
+   "find": "merge (it|them) yourself|open and merge the|then merge \\(squash\\)|self-merge",
+   "allow": "until dec 18|used to say|this said|said \"|data-file|own data files|, from \"merge"},
+  {"id": "odds-api-allowance", "since": "2026-12-18", "now": "ask before any new recurring pull, or a one-time pull over 50,000 credits",
+   "find": "(most|much) of the( monthly)? Odds API|Odds API allowance|300,000 credits", "allow": "until dec 18|used to say"},
+  {"id": "old-tracker-doc", "since": "2026-12-19", "now": "the Master tracker or the Review tracker; the old docs are in the archive repo",
+   "find": "claude/(fix-tracker-prompts|open-items|unfinished-audit)[\\w-]*\\.md", "allow": "archive|replaced by|history"},
+  {"id": "old-tracker-id", "since": "2026-12-17", "now": "old ids are finished; 'do <id>' works only for Master and Review tracker ids",
+   "find": "[\"'\u201c\u2018]do (?:[ACDEGHSUW]|H-D)\\d+", "allow": "finished"},
+  {"id": "old-site-name", "since": "2026-12-20", "now": "+EDGE", "find": "Nightly Hardwood (Slate|Board)|Weekly Gridiron Board",
+   "allow": "used to|until|formerly|was renamed|old name"},
+  {"id": "single-file-log", "since": "2026-12-18", "now": "weekly folders, read with proplog.read_log() or track.load()",
+   "find": "(?<!cfb_)\\bprop_log\\.csv|\\b(fixed_|pin_)?plays_log\\.json|\\bcompare_(fixed|fixed_alt|pin)_log\\.json",
+   "allow": "until|weekly|per week|track\\.load|read_log|was \\d+ MB|over 100 MB|split"},
+  {"id": "kalshi-depth-path", "since": "2026-12-15", "now": "raw Kalshi data only in the private kalshi-data repo",
+   "find": "data/kalshi_depth|data/exchange_depth/kalshi", "allow": "moved|gitignore|blocks|removed|private|fbv/|off main|maker fill's"},
+  {"id": "nfl-opener-staked", "since": "2026-12-19", "now": "NFL opener bets are held at no stake until their release rule passes",
+   "find": "staked:[^.]*NFL[^.]*opener", "allow": "held|no stake|until dec 19"},
+  {"id": "nba-props-shown", "since": "2026-12-19", "now": "NBA tracked props are stopped and not shown",
+   "find": "NBA prop picks,? shown as tracked", "allow": "stopped|until dec 19"},
+  {"id": "task-model", "since": "2026-11-25", "now": "every task runs on Opus 5.5",
+   "find": "runs? on (Claude )?(Opus (?!5\\.5)|Sonnet|Haiku|Fable)", "allow": "used to|until|was"}
+ ]
+}

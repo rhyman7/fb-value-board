@@ -1631,6 +1631,11 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
     digest to Ryan's private **Weekly Digest** page (https://claude.ai/artifact/6VRRLYBbC66u7pqTT74sve, past weeks in its top-bar date picker) and
     writes nothing to any repo. Since Dec 2, 2026 (Ryan's call) the digest and My Bets are two
     separate things: the task never reads or writes My Bets and never mentions his bets.
+  - `scripts/tasks/drift_check.md`: the **Monthly drift check** (review item N8, Dec 23, 2026), football and
+    basketball. Read-only: it looks for retired rules, paths, names and settings still in use in the repos'
+    rule files, the task files and prompts, Ryan's skills and the live Project docs, and reports them.
+    `scripts/drift_check.py` does the part a script can. **When you retire a rule, a path or a name, add a
+    line to `scripts/drift_rules.json` in the same pull request.** It holds no ids and no private data.
 - **Web addresses are the one exception.** In scheduled runs WebFetch only opens an address written
   out in the task's prompt or returned by a search; an address read from a file is not trusted. The
   Value Boards daily check fetches Covers team pages, so its prompt ends with the full Covers list
