@@ -1,0 +1,201 @@
+{
+ "version": "B",
+ "measures": {
+  "3 margin beyond the close": {
+   "n": 193,
+   "mean": 1.0674,
+   "se": 0.9115,
+   "z": 1.17
+  },
+  "4 return at the close": {
+   "n": 193,
+   "mean": 0.0521,
+   "se": 0.0686,
+   "z": 0.76
+  },
+  "5 return at DK/FD": {
+   "n": 151,
+   "mean": 0.0853,
+   "se": 0.0759,
+   "z": 1.12
+  }
+ },
+ "passes": {
+  "3 margin beyond the close": true,
+  "4 return at the close": false,
+  "5 return at DK/FD": true
+ },
+ "record": "104-86-3",
+ "by_season": {
+  "2019": {
+   "record": "17-20-0",
+   "margin": -1.53,
+   "return": -0.122
+  },
+  "2020": {
+   "record": "14-11-0",
+   "margin": -0.9,
+   "return": 0.091
+  },
+  "2021": {
+   "record": "21-12-0",
+   "margin": 1.77,
+   "return": 0.232
+  },
+  "2022": {
+   "record": "13-9-1",
+   "margin": 2.48,
+   "return": 0.145
+  },
+  "2023": {
+   "record": "14-13-0",
+   "margin": 1.59,
+   "return": -0.008
+  },
+  "2024": {
+   "record": "13-10-2",
+   "margin": 2.5,
+   "return": 0.068
+  },
+  "2025": {
+   "record": "12-11-0",
+   "margin": 2.78,
+   "return": -0.009
+  }
+ },
+ "dk_fd_by_season": {
+  "2020": {
+   "n": 23,
+   "return": 0.161
+  },
+  "2021": {
+   "n": 30,
+   "return": 0.203
+  },
+  "2022": {
+   "n": 23,
+   "return": 0.128
+  },
+  "2023": {
+   "n": 27,
+   "return": -0.012
+  },
+  "2024": {
+   "n": 25,
+   "return": 0.036
+  },
+  "2025": {
+   "n": 23,
+   "return": -0.02
+  }
+ },
+ "dk_fd_line_gap_from_consensus": {
+  "mean": 0.16,
+  "over_1_point": 2
+ },
+ "accounting": [
+  {
+   "season": 2019,
+   "played": 267,
+   "with_opener": 251,
+   "with_close": 267,
+   "news_games": 124,
+   "bets": 37,
+   "bets_with_a_stored_price": 37,
+   "bets_with_a_dk_fd_quote": null
+  },
+  {
+   "season": 2020,
+   "played": 269,
+   "with_opener": 235,
+   "with_close": 269,
+   "news_games": 91,
+   "bets": 25,
+   "bets_with_a_stored_price": 25,
+   "bets_with_a_dk_fd_quote": 23
+  },
+  {
+   "season": 2021,
+   "played": 285,
+   "with_opener": 246,
+   "with_close": 285,
+   "news_games": 101,
+   "bets": 33,
+   "bets_with_a_stored_price": 33,
+   "bets_with_a_dk_fd_quote": 30
+  },
+  {
+   "season": 2022,
+   "played": 284,
+   "with_opener": 251,
+   "with_close": 284,
+   "news_games": 115,
+   "bets": 23,
+   "bets_with_a_stored_price": 23,
+   "bets_with_a_dk_fd_quote": 23
+  },
+  {
+   "season": 2023,
+   "played": 285,
+   "with_opener": 250,
+   "with_close": 285,
+   "news_games": 97,
+   "bets": 27,
+   "bets_with_a_stored_price": 27,
+   "bets_with_a_dk_fd_quote": 27
+  },
+  {
+   "season": 2024,
+   "played": 285,
+   "with_opener": 250,
+   "with_close": 285,
+   "news_games": 96,
+   "bets": 25,
+   "bets_with_a_stored_price": 25,
+   "bets_with_a_dk_fd_quote": 25
+  },
+  {
+   "season": 2025,
+   "played": 285,
+   "with_opener": 248,
+   "with_close": 285,
+   "news_games": 89,
+   "bets": 23,
+   "bets_with_a_stored_price": 23,
+   "bets_with_a_dk_fd_quote": 23
+  }
+ ],
+ "reported_not_judged": {
+  "followed games": {
+   "margin": {
+    "n": 337,
+    "mean": 1.1588,
+    "se": 0.6445,
+    "z": 1.8
+   },
+   "return": {
+    "n": 337,
+    "mean": 0.0516,
+    "se": 0.0522,
+    "z": 0.99
+   },
+   "record": "179-151-7"
+  },
+  "2026 to date": {
+   "margin": {
+    "n": 11,
+    "mean": 1.7273,
+    "se": 4.3617,
+    "z": 0.4
+   },
+   "return": {
+    "n": 11,
+    "mean": 0.2924,
+    "se": 0.2627,
+    "z": 1.11
+   },
+   "record": "7-3-1"
+  }
+ },
+ "verdict": "4 of 5: a trade-off for Ryan, not kept by the rule"
+}

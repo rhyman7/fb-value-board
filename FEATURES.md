@@ -3524,7 +3524,8 @@ closing line toward the news by 3.1 (1.05) points; in followed games −0.3 (0.9
 the close (`market_shrug_record.py`, added after the run, tuning only): news side 104-78-2 on a shrug
 (72-46-1 where the line moved away, 32-32-1 where it did not move), 78-94-9 where the line followed.
 A lead found on the tuning seasons, not a result: the holdout was not read, so it can still be tested
-with a rule written first.
+with a rule written first. (Read on Dec 23, 2026: a trade-off, 4 of 5; see "The market shrug lead on its
+holdout".)
 
 Both tests were run twice with identical output. No error was found in a judged measure.
 
@@ -3941,3 +3942,20 @@ official attempts (box score + spikes, as G7 settles them).
   attempts for starters who played; spikes add about 0.12 more. Lines from prop-ladder `data/history`
   (about 60 min before kickoff; 978 / 1,016 / 984 priced in 2023, every quote matched a game). Two full
   runs identical. Nothing on the boards changed. Training keeps leaving spikes out (PROPS.md, G7).
+
+## The market shrug lead on its holdout (N5, Dec 23, 2026)
+
+Rule written and committed before the run: Project doc `claude/plan-n5-market-shrug-holdout-2026-12-23.md`;
+results `claude/n5-market-shrug-holdout-results-2026-12-23.md`; script `experiments/market_shrug_holdout_n5.py`.
+**Not kept: a trade-off, 4 of 5. Nothing on the boards changed.** The bet: the side newly-out starters favor,
+at the closing spread, when the line moved away from that news between the opener and the close.
+
+- Tuning 2014-18 (seen in Nov): zero or away (A) 104-78-2, +3.10 (1.05) points beyond the close; away only (B)
+  72-46-1, +4.25 (1.37), return +18.7% (8.7). B had the higher z and was chosen. "Line didn't move" alone was
+  32-32-1, so the lead was never about still lines.
+- Holdout 2019-25, B, 193 bets: 104-86-3, +1.07 (0.91) points (pass, 1.2 SE); return at the close +5.2% (6.9)
+  (**miss, 0.8 SE**); return at the better of DK/FD, 2020-25, 151 bets, +8.5% (7.6) (pass, 1.1 SE).
+- Reported, not judged: games where the line moved **toward** the news did as well on the holdout (337 games,
+  179-151-7, +1.16 (0.64) points), after -0.28 (0.97) on tuning. The shrug itself separated nothing there.
+- The bet is made at the close, so closing line value is about minus the vig by construction and could never
+  support a stake. No props check: no projection or price moves. Two runs identical.
