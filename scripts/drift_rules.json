@@ -25,6 +25,8 @@
   {"id": "nba-props-shown", "since": "2026-12-19", "now": "NBA tracked props are stopped and not shown",
    "find": "NBA prop picks,? shown as tracked", "allow": "stopped|until dec 19"},
   {"id": "task-model", "since": "2026-11-25", "now": "every task runs on Opus 5.5",
-   "find": "runs? on (Claude )?(Opus (?!5\\.5)|Sonnet|Haiku|Fable)", "allow": "used to|until|was"}
+   "find": "runs? on (Claude )?(Opus (?!5\\.5)|Sonnet|Haiku|Fable)", "allow": "used to|until|was"},
+  {"id": "my-bets-page", "since": "2026-12-23", "now": "Ryan's own bets aren't tracked anywhere; the My Bets page and its settle task were deleted",
+   "find": "\\bMy Bets\\b", "allow": "deleted|retired|used to|until|private"}
  ]
 }
