@@ -1,21 +1,11 @@
 {
- "checked_utc": "2026-12-23T17:43:41Z",
+ "checked_utc": "2026-12-24T17:43:46Z",
  "games": 16,
  "compared": 32,
  "not_in_nfelo": 0,
- "disagree": [
-  {
-   "game_id": "2026_16_BUF_DEN",
-   "team": "DEN",
-   "board": "Jarrett Stidham",
-   "nfelo": "Bo Nix",
-   "kickoff": "2026-12-25T21:30Z"
-  }
- ],
+ "disagree": [],
  "changed": true,
- "key": [
-  "2026_16_BUF_DEN|DEN|Jarrett Stidham|Bo Nix"
- ],
+ "key": [],
  "own": [
   {
    "game_id": "2026_17_BUF_MIA",
@@ -40,27 +30,23 @@
    "team": "ARI",
    "card": "Kedon Slovis",
    "passes_to": "Carson Beck"
-  }
- ],
- "books": [
+  },
   {
-   "game_id": "2026_16_BUF_DEN",
-   "team": "DEN",
-   "posted": "Bo Nix"
+   "game_id": "2026_17_PHI_SF",
+   "team": "PHI",
+   "card": "Joe Milton III",
+   "passes_to": "Tanner McKee"
   }
  ],
+ "books": [],
  "conflict_key": [
-  "books|2026_16_BUF_DEN|DEN|Bo Nix",
   "own|2026_17_BUF_MIA|MIA|Kyle McCord|Malik Willis",
   "own|2026_17_LV_ARI|ARI|Kedon Slovis|Carson Beck",
   "own|2026_17_NO_ATL|ATL|Daniel Jones|Andy Dalton",
-  "own|2026_17_NO_ATL|NO|Spencer Rattler|Tyler Shough"
+  "own|2026_17_NO_ATL|NO|Spencer Rattler|Tyler Shough",
+  "own|2026_17_PHI_SF|PHI|Joe Milton III|Tanner McKee"
  ],
  "conflict_new": [
-  "books|2026_16_BUF_DEN|DEN|Bo Nix",
-  "own|2026_17_BUF_MIA|MIA|Kyle McCord|Malik Willis",
-  "own|2026_17_LV_ARI|ARI|Kedon Slovis|Carson Beck",
-  "own|2026_17_NO_ATL|ATL|Daniel Jones|Andy Dalton",
-  "own|2026_17_NO_ATL|NO|Spencer Rattler|Tyler Shough"
+  "own|2026_17_PHI_SF|PHI|Joe Milton III|Tanner McKee"
  ]
 }
