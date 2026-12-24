@@ -141,6 +141,10 @@ Rules (market and availability: the same ones the tasks followed):
                  prices have not been read for over 3 hours or its last two refreshes failed
                  (bb-value-board's Watchdog has January to June). Rules: scripts/fail_streaks.py, the same file in both repos. Starts nothing.
 
+  Stopped or     (Second review F17 and F31, Dec 23, 2026.) Raise an alert when basketball's Watchdog has had no run for
+  unpublished    1.5 hours, a board's live page has missed a build for over an hour, or the shadow log has had nothing
+                 new for 36 hours while games are ahead. Starts nothing; scripts/watchdog_alive.py restarts this one.
+
     python scripts/watchdog.py            # check, start what is due, print what happened
     python scripts/watchdog.py --dry-run  # check and print only
 
@@ -227,7 +231,13 @@ DASHBOARD_FILES = (
 # Dec 22, 2026: workflows raised when their last two finished runs failed (fail_streaks.py)
 STREAKS = (("Update board", "update.yml"), ("Update college board", "update-cfb.yml"), ("Market lines", "market.yml"),
            ("Player props", "props.yml"), ("College props", "cfb-props.yml"), ("Kickoff refresh", "kickoff.yml"),
-           ("QB starter check", "qb-check.yml"), ("College availability", "cfb-availability.yml"))
+           ("QB starter check", "qb-check.yml"), ("College availability", "cfb-availability.yml"),
+           ("Shadow columns", "shadow-columns.yml"))      # second review F31
+BOTH_MONTHS = {10, 11, 12, 1, 2}                # both Watchdogs in season: each looks at the other (F17)
+LIVE_FEEDS = (("NFL board", "docs/feed/nfl.json"), ("College board", "docs/feed/cfb.json"))   # F31
+LIVE_SITE = "https://rhyman7.github.io/fb-value-board/"
+OTHER_WATCHDOG = "https://api.github.com/repos/rhyman7/bb-value-board/actions/workflows/watchdog.yml/runs?per_page=20"
+SHADOW_LOG_H = 36        # the shadow log is written daily; its longest gap Dec 4-23, 2026 was 30 hours
 LADDER_MONTHS = {8, 9, 10, 11, 12}              # Prop Ladder's prices; bb-value-board's Watchdog has January to June
 RESULTS_LIMIT_H = 48     # a finished game still ungraded this long after kickoff is raised
 
@@ -785,6 +795,35 @@ def failing_alerts(failed: list, since: datetime, now: datetime) -> list[str]:
     return out
 
 
+def quiet_alerts(failed: list, since: datetime, now: datetime) -> list[str]:
+    """Things that stop without a red run (second review F17, F31): basketball's Watchdog, a board's published
+    page, the shadow log. Rules: scripts/fail_streaks.py."""
+    out = []
+
+    def ask(name, fn):
+        try:
+            a = fn()
+            out.extend([a] if a else [])
+        except Exception as e:  # noqa: BLE001
+            print(f"{name}: could not be checked ({type(e).__name__}: {str(e)[:120]}).")
+    if now.month in BOTH_MONTHS:
+        ask("Basketball's Watchdog", lambda: FS.stopped_alert(
+            "Basketball's Watchdog", _get_json(OTHER_WATCHDOG, token=True)["workflow_runs"], since, now))
+    for name, path in LIVE_FEEDS:
+        def live(name=name, path=path):
+            mine = json.loads((Path(__file__).resolve().parent.parent / path).read_text())["generated"]
+            theirs = _get_json(f"{LIVE_SITE}{path}?t={int(now.timestamp())}")["generated"]
+            if FS.built_at(theirs) >= FS.built_at(mine):
+                return None
+            cs = _api(f"commits?path={path}&since={FS.built_at(theirs):%Y-%m-%dT%H:%M:%SZ}&per_page=100")
+            return FS.live_alert(name, theirs, mine, [c["commit"]["committer"]["date"] for c in cs], since, now)
+        ask(f"{name} live page", live)
+    if now.month in SHADOW_MONTHS and any(k > now for k in board_kickoffs()):
+        ask("Shadow log", lambda: FS.log_alert(
+            "Football shadow log", _api("commits?sha=shadow-log&per_page=1")[0]["commit"]["committer"]["date"], since, now, SHADOW_LOG_H))
+    return out
+
+
 def previous_check(now: datetime) -> datetime:
     """When the previous Watchdog run started, so each coverage problem is raised once; an hour ago if unknown."""
     try:
@@ -914,6 +953,13 @@ def main() -> int:
     alerts += stuck
     if not stuck:
         print("Keeps failing: no new problems.")
+    try:                                          # second review F17, F31
+        quiet = quiet_alerts(failed, since, now)
+        alerts += quiet
+        if not quiet:
+            print("Stopped or unpublished: no new problems.")
+    except Exception as e:  # noqa: BLE001
+        print(f"Stopped or unpublished: could not be checked ({str(e)[:120]}).")
     for a in alerts:
         print(f"ALERT {a}")
     if alerts and os.environ.get("ALERT_FILE"):
