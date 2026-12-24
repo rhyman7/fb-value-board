@@ -1,44 +1,8 @@
 {
  "source": "Covers.com",
  "url": "https://www.covers.com/sport/football/ncaaf/injuries",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "players": [
-  {
-   "team": "AFA",
-   "name": "G. Stalfort",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "AFA",
-   "name": "Sylas Maiava-Alaimalo",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "ARIZ",
-   "name": "D. Austin",
-   "pos": "S",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-09-25",
-   "season": true
-  },
-  {
-   "team": "ARIZ",
-   "name": "T. Spivey",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Ankle",
-   "updated": "2026-10-04",
-   "season": true
-  },
   {
    "team": "ARIZ",
    "name": "C. Rusk",
@@ -56,6 +20,15 @@
    "injury": "",
    "updated": "2026-10-10",
    "season": false
+  },
+  {
+   "team": "ARIZ",
+   "name": "D. Austin",
+   "pos": "S",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-25",
+   "season": true
   },
   {
    "team": "ARIZ",
@@ -85,17 +58,17 @@
    "season": false
   },
   {
-   "team": "ARMY",
-   "name": "B. Mott",
+   "team": "ARIZ",
+   "name": "T. Spivey",
    "pos": "WR",
    "d": "O",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
+   "injury": "Ankle",
+   "updated": "2026-10-04",
+   "season": true
   },
   {
    "team": "ARMY",
-   "name": "Brady Anderson",
+   "name": "Anderson",
    "pos": "WR",
    "d": "Q",
    "injury": "",
@@ -104,9 +77,27 @@
   },
   {
    "team": "ARMY",
-   "name": "Noah Dolbin",
+   "name": "Boyle",
+   "pos": "TE",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "ARMY",
+   "name": "Dolbin",
    "pos": "WR",
    "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "ARMY",
+   "name": "Mott",
+   "pos": "WR",
+   "d": "O",
    "injury": "",
    "updated": "2026-10-17",
    "season": false
@@ -121,9 +112,36 @@
    "season": false
   },
   {
-   "team": "ARMY",
-   "name": "R. Boyle",
+   "team": "AUB",
+   "name": "E. Smith",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-20",
+   "season": false
+  },
+  {
+   "team": "AUB",
+   "name": "H. Herring",
    "pos": "TE",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-09-20",
+   "season": false
+  },
+  {
+   "team": "AUB",
+   "name": "N. Davenport",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-20",
+   "season": false
+  },
+  {
+   "team": "CLEM",
+   "name": "C. Gipson",
+   "pos": "CB",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-17",
@@ -149,24 +167,6 @@
   },
   {
    "team": "CLEM",
-   "name": "P. Streko",
-   "pos": "RB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-08-11",
-   "season": true
-  },
-  {
-   "team": "CLEM",
-   "name": "C. Gipson",
-   "pos": "CB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "CLEM",
    "name": "Jarvis Green",
    "pos": "RB",
    "d": "Q",
@@ -184,11 +184,20 @@
    "season": false
   },
   {
+   "team": "CLEM",
+   "name": "P. Streko",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-08-11",
+   "season": true
+  },
+  {
    "team": "CMU",
    "name": "Jaden Allen",
    "pos": "TE",
    "d": "O",
-   "injury": "Knee",
+   "injury": "",
    "updated": "2026-09-15",
    "season": false
   },
@@ -230,12 +239,30 @@
   },
   {
    "team": "HOU",
+   "name": "E. Noel",
+   "pos": "K",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "HOU",
    "name": "J. Hebert",
    "pos": "RB",
    "d": "O",
    "injury": "Leg",
    "updated": "2026-10-05",
    "season": true
+  },
+  {
+   "team": "HOU",
+   "name": "J. Strozier Jr.",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
   },
   {
    "team": "HOU",
@@ -253,24 +280,6 @@
    "d": "O",
    "injury": "Foot",
    "updated": "2026-08-11",
-   "season": false
-  },
-  {
-   "team": "HOU",
-   "name": "E. Noel",
-   "pos": "K",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "HOU",
-   "name": "J. Strozier Jr.",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
    "season": false
   },
   {
@@ -298,15 +307,6 @@
    "d": "O",
    "injury": "",
    "updated": "2026-08-23",
-   "season": false
-  },
-  {
-   "team": "ILL",
-   "name": "T. Hollinger",
-   "pos": "TE",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-08-11",
    "season": false
   },
   {
@@ -365,6 +365,15 @@
   },
   {
    "team": "ILL",
+   "name": "T. Hollinger",
+   "pos": "TE",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-08-11",
+   "season": false
+  },
+  {
+   "team": "ILL",
    "name": "W. Vala III",
    "pos": "TE",
    "d": "Q",
@@ -382,98 +391,116 @@
    "season": false
   },
   {
-   "team": "JVST",
-   "name": "A. Paul",
-   "pos": "RB",
+   "team": "LOU",
+   "name": "A. O'neal",
+   "pos": "OG",
    "d": "O",
    "injury": "",
-   "updated": "2026-10-07",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "LOU",
+   "name": "A. Watts",
+   "pos": "CB",
+   "d": "O",
+   "injury": "Knee",
+   "updated": "2026-09-25",
+   "season": false
+  },
+  {
+   "team": "LOU",
+   "name": "E. Lewis",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "LOU",
+   "name": "H. Atkins",
+   "pos": "TE",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "LOU",
+   "name": "K. Hughes",
+   "pos": "WR",
+   "d": "O",
+   "injury": "Lower Body",
+   "updated": "2026-08-11",
+   "season": false
+  },
+  {
+   "team": "LOU",
+   "name": "M. Quisenberry",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "LOU",
+   "name": "P. Cook",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "MIA",
+   "name": "C. Brown",
+   "pos": "RB",
+   "d": "O",
+   "injury": "Lower Body",
+   "updated": "2026-09-21",
    "season": true
   },
   {
-   "team": "JVST",
-   "name": "A. Watkins",
+   "team": "MIA",
+   "name": "J. Moore",
    "pos": "WR",
    "d": "O",
-   "injury": "",
-   "updated": "2026-10-13",
+   "injury": "Upper Body",
+   "updated": "2026-09-21",
    "season": false
   },
   {
-   "team": "JVST",
-   "name": "F. Baret Jr.",
-   "pos": "WR",
+   "team": "MIA",
+   "name": "L. Gilbert",
+   "pos": "TE",
    "d": "O",
    "injury": "",
-   "updated": "2026-10-13",
+   "updated": "2026-08-11",
    "season": false
   },
   {
-   "team": "JVST",
-   "name": "L. Watkins",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-13",
-   "season": false
-  },
-  {
-   "team": "JVST",
-   "name": "N. Hoyt",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-13",
-   "season": false
-  },
-  {
-   "team": "JVST",
-   "name": "R. Pinto",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-13",
-   "season": false
-  },
-  {
-   "team": "LIB",
-   "name": "J. Marshall",
-   "pos": "RB",
-   "d": "O",
-   "injury": "Leg",
-   "updated": "2026-10-08",
-   "season": false
-  },
-  {
-   "team": "LIB",
-   "name": "B. Burklow",
+   "team": "MIA",
+   "name": "O. Ruskavich",
    "pos": "TE",
    "d": "Q",
    "injury": "",
-   "updated": "2026-10-09",
-   "season": false
-  },
-  {
-   "team": "LIB",
-   "name": "C. Ryan",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-09",
-   "season": false
-  },
-  {
-   "team": "LIB",
-   "name": "C. Wood",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-09",
+   "updated": "2026-10-18",
    "season": false
   },
   {
    "team": "MINN",
-   "name": "R. Estrada",
+   "name": "Bates",
+   "pos": "RB",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-11",
+   "season": false
+  },
+  {
+   "team": "MINN",
+   "name": "Estrada",
    "pos": "RB",
    "d": "O",
    "injury": "Knee",
@@ -482,16 +509,7 @@
   },
   {
    "team": "MINN",
-   "name": "A. Turner",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-11",
-   "season": false
-  },
-  {
-   "team": "MINN",
-   "name": "B. Stevens",
+   "name": "Stevens",
    "pos": "WR",
    "d": "Q",
    "injury": "Illness",
@@ -500,7 +518,7 @@
   },
   {
    "team": "MINN",
-   "name": "B. Sunderland",
+   "name": "Sunderland",
    "pos": "K",
    "d": "Q",
    "injury": "",
@@ -509,29 +527,11 @@
   },
   {
    "team": "MINN",
-   "name": "Z. Bates",
+   "name": "Turner",
    "pos": "RB",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-11",
-   "season": false
-  },
-  {
-   "team": "NU",
-   "name": "J. Fussell",
-   "pos": "CB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-10",
-   "season": false
-  },
-  {
-   "team": "NU",
-   "name": "T. McGlinchey",
-   "pos": "TE",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-10",
    "season": false
   },
   {
@@ -563,6 +563,15 @@
   },
   {
    "team": "NU",
+   "name": "J. Fussell",
+   "pos": "CB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-10",
+   "season": false
+  },
+  {
+   "team": "NU",
    "name": "J. McDuffie",
    "pos": "WR",
    "d": "Q",
@@ -577,6 +586,15 @@
    "d": "Q",
    "injury": "",
    "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "NU",
+   "name": "T. McGlinchey",
+   "pos": "TE",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-10",
    "season": false
   },
   {
@@ -608,24 +626,6 @@
   },
   {
    "team": "ORE",
-   "name": "I. Hooks",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "ORE",
-   "name": "Jeremiah McClellan",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Foot",
-   "updated": "2026-09-21",
-   "season": false
-  },
-  {
-   "team": "ORE",
    "name": "D. Gresham",
    "pos": "WR",
    "d": "Q",
@@ -640,6 +640,24 @@
    "d": "Q",
    "injury": "",
    "updated": "2026-10-19",
+   "season": false
+  },
+  {
+   "team": "ORE",
+   "name": "I. Hooks",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "ORE",
+   "name": "Jeremiah McClellan",
+   "pos": "WR",
+   "d": "O",
+   "injury": "Foot",
+   "updated": "2026-09-21",
    "season": false
   },
   {
@@ -679,12 +697,57 @@
    "season": false
   },
   {
+   "team": "PSU",
+   "name": "B. Kortovich",
+   "pos": "TE",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "PSU",
+   "name": "D. Sheffey",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "PSU",
+   "name": "K. Howard",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-23",
+   "season": false
+  },
+  {
+   "team": "PSU",
+   "name": "M. Granville",
+   "pos": "DL",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-12",
+   "season": true
+  },
+  {
    "team": "SC",
    "name": "D. Stewart",
    "pos": "DL",
    "d": "O",
    "injury": "Back",
    "updated": "2026-09-20",
+   "season": false
+  },
+  {
+   "team": "SC",
+   "name": "G. Brownlow-Dindy",
+   "pos": "DL",
+   "d": "Q",
+   "injury": "Upper Body",
+   "updated": "2026-10-08",
    "season": false
   },
   {
@@ -698,30 +761,21 @@
   },
   {
    "team": "SC",
-   "name": "J. Sellers",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Lower Body",
-   "updated": "2026-08-17",
-   "season": true
-  },
-  {
-   "team": "SC",
-   "name": "G. Brownlow-Dindy",
-   "pos": "DL",
-   "d": "Q",
-   "injury": "Upper Body",
-   "updated": "2026-10-08",
-   "season": false
-  },
-  {
-   "team": "SC",
    "name": "J. Peak",
    "pos": "OG",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-08",
    "season": false
+  },
+  {
+   "team": "SC",
+   "name": "J. Sellers",
+   "pos": "WR",
+   "d": "O",
+   "injury": "Lower Body",
+   "updated": "2026-08-17",
+   "season": true
   },
   {
    "team": "SC",
@@ -841,48 +895,12 @@
    "season": false
   },
   {
-   "team": "STAN",
-   "name": "L. Bironas",
-   "pos": "K",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "STAN",
-   "name": "N. Prongos",
-   "pos": "OG",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "STAN",
-   "name": "A. Kilstrom",
-   "pos": "OG",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "STAN",
-   "name": "C. Shaw",
+   "team": "TULN",
+   "name": "A. Parham",
    "pos": "WR",
    "d": "Q",
    "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "STAN",
-   "name": "D. Sharper",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
+   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -892,15 +910,6 @@
    "d": "O",
    "injury": "Foot",
    "updated": "2026-09-27",
-   "season": false
-  },
-  {
-   "team": "TULN",
-   "name": "A. Parham",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -923,6 +932,15 @@
   },
   {
    "team": "UCF",
+   "name": "D. Wade",
+   "pos": "TE",
+   "d": "Q",
+   "injury": "Shoulder",
+   "updated": "2026-10-10",
+   "season": false
+  },
+  {
+   "team": "UCF",
    "name": "Duane Thomas Jr.",
    "pos": "WR",
    "d": "O",
@@ -940,21 +958,39 @@
    "season": false
   },
   {
-   "team": "UCF",
-   "name": "D. Wade",
-   "pos": "TE",
+   "team": "UK",
+   "name": "A. Afari Jr.",
+   "pos": "LB",
    "d": "Q",
-   "injury": "Shoulder",
-   "updated": "2026-10-10",
+   "injury": "",
+   "updated": "2026-10-18",
    "season": false
   },
   {
-   "team": "UL",
-   "name": "Darrell Smith",
+   "team": "UK",
+   "name": "L. Watkins",
+   "pos": "TE",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "UK",
+   "name": "T. Mizell",
    "pos": "RB",
    "d": "O",
    "injury": "",
-   "updated": "2026-10-07",
+   "updated": "2026-08-22",
+   "season": true
+  },
+  {
+   "team": "UNC",
+   "name": "C. Warren",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -973,15 +1009,6 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-10",
-   "season": false
-  },
-  {
-   "team": "UNC",
-   "name": "C. Warren",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -1012,76 +1039,13 @@
    "season": false
   },
   {
-   "team": "UNM",
-   "name": "A. Williams",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-09-20",
-   "season": false
-  },
-  {
-   "team": "UNM",
-   "name": "J. Layne",
-   "pos": "QB",
-   "d": "O",
-   "injury": "Elbow",
-   "updated": "2026-08-27",
-   "season": false
-  },
-  {
-   "team": "UNM",
-   "name": "J. Olsen",
-   "pos": "TE",
-   "d": "O",
-   "injury": "Knee",
-   "updated": "2026-08-11",
-   "season": false
-  },
-  {
-   "team": "UNM",
-   "name": "S. Miller",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "UNM",
-   "name": "Tripp Walsh",
-   "pos": "TE",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "UNM",
-   "name": "Troy Omeire",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-02",
-   "season": false
-  },
-  {
-   "team": "UNM",
-   "name": "D. Bowers",
-   "pos": "RB",
+   "team": "UTAH",
+   "name": "J. Hart",
+   "pos": "CB",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-18",
    "season": false
-  },
-  {
-   "team": "UTSA",
-   "name": "B. Donnell",
-   "pos": "RB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-10",
-   "season": true
   },
   {
    "team": "UVA",
@@ -1121,6 +1085,24 @@
   },
   {
    "team": "UVA",
+   "name": "Kameron Courtney",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-20",
+   "season": false
+  },
+  {
+   "team": "UVA",
+   "name": "P. Lewis",
+   "pos": "RB",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "UVA",
    "name": "R. Flores Jr.",
    "pos": "WR",
    "d": "O",
@@ -1147,54 +1129,9 @@
    "season": false
   },
   {
-   "team": "UVA",
-   "name": "Kameron Courtney",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-20",
-   "season": false
-  },
-  {
-   "team": "UVA",
-   "name": "P. Lewis",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
    "team": "VT",
    "name": "B. Davis",
    "pos": "RB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "VT",
-   "name": "L. Stuewe",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "VT",
-   "name": "S. Peterkin",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Foot",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "VT",
-   "name": "T. Heath",
-   "pos": "WR",
    "d": "O",
    "injury": "",
    "updated": "2026-10-17",
@@ -1220,6 +1157,15 @@
   },
   {
    "team": "VT",
+   "name": "L. Stuewe",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "VT",
    "name": "M. Cunningham",
    "pos": "OG",
    "d": "Q",
@@ -1228,11 +1174,47 @@
    "season": false
   },
   {
+   "team": "VT",
+   "name": "S. Peterkin",
+   "pos": "WR",
+   "d": "O",
+   "injury": "Foot",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "VT",
+   "name": "T. Heath",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "WYO",
+   "name": "D. DeBlanc",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "Toe",
+   "updated": "2026-10-19",
+   "season": false
+  },
+  {
    "team": "WYO",
    "name": "D. Hubbard",
    "pos": "RB",
    "d": "O",
    "injury": "Knee",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "WYO",
+   "name": "Jackson Holman",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
    "updated": "2026-10-18",
    "season": false
   },
@@ -1253,24 +1235,6 @@
    "injury": "Knee",
    "updated": "2026-08-11",
    "season": true
-  },
-  {
-   "team": "WYO",
-   "name": "D. DeBlanc",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "Toe",
-   "updated": "2026-10-19",
-   "season": false
-  },
-  {
-   "team": "WYO",
-   "name": "Jackson Holman",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
   }
  ]
 }
