@@ -194,3 +194,11 @@ jobs:
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$wf/dispatches" -f ref=main
           done
           [ -n "$wfs" ] || echo "no rebuild: not a game day and no alerts"
+      - name: Start the Watchdog if it has died
+        # second review F17: it can't restart itself (scripts/watchdog_alive.py). Never fails this run.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ vars.WATCHDOG_CHAIN }}
+        run: python3 scripts/watchdog_alive.py

@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write     # starts the Watchdog if it has died (F17)
 
 concurrency:
   group: board-commits      # shared with the college board, so the two never push at once
@@ -116,3 +117,11 @@ jobs:
           tail -n +2 /tmp/card_push.txt | head -c 3800 > /tmp/card_body.txt
           curl -sS --fail -H "Title: $title" -H "Tags: bell" -H "Click: https://rhyman7.github.io/fb-value-board/docs/#bestbets" \
             --data-binary @/tmp/card_body.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"
+      - name: Start the Watchdog if it has died
+        # second review F17: it can't restart itself (scripts/watchdog_alive.py). Never fails this run.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ vars.WATCHDOG_CHAIN }}
+        run: python3 scripts/watchdog_alive.py
