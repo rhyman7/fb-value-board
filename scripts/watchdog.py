@@ -138,8 +138,8 @@ Rules (market and availability: the same ones the tasks followed):
                  both failed and nothing has worked since, and once more for each further 24 hours,
                  whether or not a slot is due (the Dec 16-17 college builds failed between slots, and
                  giving up on a slot was only logged). August to December, also when Prop Ladder's
-                 prices have not been read for over 3 hours (bb-value-board's Watchdog has January to
-                 June). Rules: scripts/fail_streaks.py, the same file in both repos. Starts nothing.
+                 prices have not been read for over 3 hours or its last two refreshes failed
+                 (bb-value-board's Watchdog has January to June). Rules: scripts/fail_streaks.py, the same file in both repos. Starts nothing.
 
     python scripts/watchdog.py            # check, start what is due, print what happened
     python scripts/watchdog.py --dry-run  # check and print only
@@ -777,6 +777,11 @@ def failing_alerts(failed: list, since: datetime, now: datetime) -> list[str]:
             out += [a] if a else []
         except Exception as e:  # noqa: BLE001
             print(f"Prop Ladder prices: could not be read ({type(e).__name__}: {str(e)[:120]}).")
+        try:                                      # F18: a step can fail while the prices stay fresh
+            a = FS.streak_alert("Prop Ladder refresh", _get_json(FS.REFRESH_RUNS_URL, token=True)["workflow_runs"], since, now)
+            out += [a] if a else []
+        except Exception as e:  # noqa: BLE001
+            print(f"Prop Ladder refresh: failure streak could not be checked ({type(e).__name__}: {str(e)[:120]}).")
     return out
 
 
