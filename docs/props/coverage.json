@@ -1,5 +1,5 @@
 {
- "written": "2026-12-25T05:35:43Z",
+ "written": "2026-12-25T12:04:10Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -23,19 +23,10 @@
  },
  "nfl": {
   "board_week": 16,
-  "board_built": "2026-12-25T01:58:00Z",
+  "board_built": "2026-12-25T12:03:00Z",
   "props_week": 16,
   "newest_price": "2026-12-25T00:53:11Z",
   "games": [
-   {
-    "id": "2026_16_HOU_PHI",
-    "week": 16,
-    "label": "HOU at PHI",
-    "kickoff": "2026-12-25T01:15:00Z",
-    "open": "2026-12-21T13:37:23Z",
-    "pricing": "2026-12-22T13:33:52Z",
-    "close": "2026-12-25T00:53:11Z"
-   },
    {
     "id": "2026_16_GB_CHI",
     "week": 16,
@@ -181,6 +172,24 @@
     "close": null
    },
    {
+    "id": "2026_17_WAS_JAX",
+    "week": 17,
+    "label": "WAS at JAX",
+    "kickoff": "2027-01-02T21:30:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_17_KC_LAC",
+    "week": 17,
+    "label": "KC at LAC",
+    "kickoff": "2027-01-03T01:00:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
     "id": "2026_17_BUF_MIA",
     "week": 17,
     "label": "BUF at MIA",
@@ -190,27 +199,9 @@
     "close": null
    },
    {
-    "id": "2026_17_DEN_NE",
-    "week": 17,
-    "label": "DEN at NE",
-    "kickoff": "2027-01-03T18:00:00Z",
-    "open": null,
-    "pricing": null,
-    "close": null
-   },
-   {
     "id": "2026_17_IND_CLE",
     "week": 17,
     "label": "IND at CLE",
-    "kickoff": "2027-01-03T18:00:00Z",
-    "open": null,
-    "pricing": null,
-    "close": null
-   },
-   {
-    "id": "2026_17_KC_LAC",
-    "week": 17,
-    "label": "KC at LAC",
     "kickoff": "2027-01-03T18:00:00Z",
     "open": null,
     "pricing": null,
@@ -271,15 +262,6 @@
     "close": null
    },
    {
-    "id": "2026_17_WAS_JAX",
-    "week": 17,
-    "label": "WAS at JAX",
-    "kickoff": "2027-01-03T18:00:00Z",
-    "open": null,
-    "pricing": null,
-    "close": null
-   },
-   {
     "id": "2026_17_LV_ARI",
     "week": 17,
     "label": "LV at ARI",
@@ -293,6 +275,33 @@
     "week": 17,
     "label": "DET at CHI",
     "kickoff": "2027-01-03T21:25:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_17_PHI_SF",
+    "week": 17,
+    "label": "PHI at SF",
+    "kickoff": "2027-01-03T21:25:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_17_DEN_NE",
+    "week": 17,
+    "label": "DEN at NE",
+    "kickoff": "2027-01-04T01:20:00Z",
+    "open": null,
+    "pricing": null,
+    "close": null
+   },
+   {
+    "id": "2026_17_HOU_GB",
+    "week": 17,
+    "label": "HOU at GB",
+    "kickoff": "2027-01-05T01:15:00Z",
     "open": null,
     "pricing": null,
     "close": null
