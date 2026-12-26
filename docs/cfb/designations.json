@@ -1,7 +1,7 @@
 {
  "source": "Covers.com",
  "url": "https://www.covers.com/sport/football/ncaaf/injuries",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "players": [
   {
    "team": "ARIZ",
@@ -73,7 +73,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-17",
-   "season": false
+   "season": true
   },
   {
    "team": "ARMY",
@@ -157,6 +157,51 @@
    "season": false
   },
   {
+   "team": "BYU",
+   "name": "A. Gentry",
+   "pos": "OG",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "BYU",
+   "name": "B. Laga",
+   "pos": "K",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "BYU",
+   "name": "J. Nye",
+   "pos": "TE",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "BYU",
+   "name": "LJ Martin",
+   "pos": "RB",
+   "d": "O",
+   "injury": "Ankle",
+   "updated": "2026-10-07",
+   "season": false
+  },
+  {
+   "team": "BYU",
+   "name": "S. Moa",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-20",
+   "season": false
+  },
+  {
    "team": "CLEM",
    "name": "C. Gipson",
    "pos": "CB",
@@ -181,16 +226,7 @@
    "d": "O",
    "injury": "Leg",
    "updated": "2026-09-28",
-   "season": false
-  },
-  {
-   "team": "CLEM",
-   "name": "Jarvis Green",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "Shoulder",
-   "updated": "2026-10-20",
-   "season": false
+   "season": true
   },
   {
    "team": "CLEM",
@@ -253,7 +289,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-12",
-   "season": false
+   "season": true
   },
   {
    "team": "FLA",
@@ -361,7 +397,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-08-23",
-   "season": false
+   "season": true
   },
   {
    "team": "ILL",
@@ -424,7 +460,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-08-11",
-   "season": false
+   "season": true
   },
   {
    "team": "ILL",
@@ -433,6 +469,15 @@
    "d": "Q",
    "injury": "",
    "updated": "2026-10-11",
+   "season": false
+  },
+  {
+   "team": "IOWA",
+   "name": "L.J. Phillips Jr.",
+   "pos": "RB",
+   "d": "Q",
+   "injury": "Ankle",
+   "updated": "2026-10-20",
    "season": false
   },
   {
@@ -523,7 +568,7 @@
    "d": "O",
    "injury": "Upper Body",
    "updated": "2026-09-21",
-   "season": false
+   "season": true
   },
   {
    "team": "MIA",
@@ -532,7 +577,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-08-11",
-   "season": false
+   "season": true
   },
   {
    "team": "MIA",
@@ -641,6 +686,24 @@
    "injury": "",
    "updated": "2026-09-20",
    "season": false
+  },
+  {
+   "team": "ND",
+   "name": "B. Hebert",
+   "pos": "QB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "ND",
+   "name": "Q. Porter",
+   "pos": "WR",
+   "d": "O",
+   "injury": "Knee",
+   "updated": "2026-09-28",
+   "season": true
   },
   {
    "team": "NEB",
@@ -919,7 +982,7 @@
    "d": "O",
    "injury": "Lower Body",
    "updated": "2026-08-17",
-   "season": false
+   "season": true
   },
   {
    "team": "SC",
@@ -991,7 +1054,7 @@
    "d": "O",
    "injury": "Knee",
    "updated": "2026-08-26",
-   "season": false
+   "season": true
   },
   {
    "team": "SMU",
@@ -1018,6 +1081,60 @@
    "d": "O",
    "injury": "Pectoral",
    "updated": "2026-10-20",
+   "season": true
+  },
+  {
+   "team": "TEX",
+   "name": "C. Simmons",
+   "pos": "DL",
+   "d": "Q",
+   "injury": "Ankle",
+   "updated": "2026-10-19",
+   "season": false
+  },
+  {
+   "team": "TEX",
+   "name": "D. McCutcheon",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "Illness",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "TEX",
+   "name": "H. Smothers",
+   "pos": "RB",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-19",
+   "season": false
+  },
+  {
+   "team": "TEX",
+   "name": "K. Lockett",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "TEX",
+   "name": "T. Goosby",
+   "pos": "OG",
+   "d": "O",
+   "injury": "Knee",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "TEX",
+   "name": "Z. Williams",
+   "pos": "DL",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -1070,7 +1187,7 @@
    "name": "M. Matthews",
    "pos": "WR",
    "d": "O",
-   "injury": "Lower-leg",
+   "injury": "Lower-leg injury",
    "updated": "2026-09-21",
    "season": true
   },
@@ -1090,6 +1207,33 @@
    "d": "Q",
    "injury": "",
    "updated": "2026-10-11",
+   "season": false
+  },
+  {
+   "team": "UGA",
+   "name": "D. Dowdell",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-05",
+   "season": false
+  },
+  {
+   "team": "UGA",
+   "name": "Isiah Canion",
+   "pos": "WR",
+   "d": "O",
+   "injury": "Leg",
+   "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "UGA",
+   "name": "T. Blackshear",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "Upper Body",
+   "updated": "2026-10-17",
    "season": false
   },
   {
@@ -1205,7 +1349,7 @@
    "name": "R. Ison",
    "pos": "WR",
    "d": "Q",
-   "injury": "Foot",
+   "injury": "",
    "updated": "2026-10-11",
    "season": false
   },
@@ -1387,6 +1531,24 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-17",
+   "season": false
+  },
+  {
+   "team": "WAKE",
+   "name": "E. Otieno",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "WAKE",
+   "name": "N. Carr",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
    "season": false
   }
  ]
