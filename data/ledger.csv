@@ -472,3 +472,7 @@ row_id,flagged_at,season,week,game_id,data_id,kickoff,market,side,pick,tier,book
 2026_17_IND_CLE|Spread|home,2026-12-28 01:42,2026,17,2026_17_IND_CLE,2026_17_IND_CLE,2027-01-03T18:00Z,Spread,home,CLE -6,price,kalshi,-5.5,104.0,-103.1,-0.0388,0.0026,pinnacle,6.0,40.0,2.64,38.06,0.01,price
 2026_17_MIN_NYJ|Spread|home,2026-12-28 01:42,2026,17,2026_17_MIN_NYJ,2026_17_MIN_NYJ,2027-01-03T18:00Z,Spread,home,NYJ +3.5,model,draftkings,4.5,-110.0,-110.0,0.0216,0.0,pinnacle,-3.5,39.5,-2.0,42.91,0.0216,model
 2026_17_PHI_SF|Total|under,2026-12-28 01:42,2026,17,2026_17_PHI_SF,2026_17_PHI_SF,2027-01-03T21:25Z,Total,under,Under 45.5,model,draftkings,46.5,-110.0,-110.0,0.0069,0.0,pinnacle,17.5,45.5,13.5,44.49,0.0069,model
+2026_17_LA_TB|Moneyline|away,2026-12-28 07:21,2026,17,2026_17_LA_TB,2026_17_LA_TB,2027-01-03T18:00Z,Moneyline,away,LA ML,price,draftkings,,-178.0,-178.0,0.0027,0.005,pinnacle,-3.5,40.5,-2.69,43.57,0.0112,price
+2026_17_NO_ATL|Moneyline|away,2026-12-28 07:21,2026,17,2026_17_NO_ATL,2026_17_NO_ATL,2027-01-03T18:00Z,Moneyline,away,NO ML,price,fanduel,,-148.0,-148.0,-0.0102,0.0075,pinnacle,-2.5,45.0,0.1,45.33,0.0201,price
+2026_17_PIT_TEN|Total|under,2026-12-28 07:21,2026,17,2026_17_PIT_TEN,2026_17_PIT_TEN,2027-01-03T18:00Z,Total,under,Under 38.5,model,fanduel,38.5,-106.0,-106.0,0.0093,0.0,pinnacle,-2.0,38.5,2.04,36.66,0.0093,model
+2026_17_DET_CHI|Total|over,2026-12-28 07:21,2026,17,2026_17_DET_CHI,2026_17_DET_CHI,2027-01-03T21:25Z,Total,over,Over 51.5,model,kalshi,51.5,108.0,100.7,0.005,0.0,consensus,3.5,51.5,4.84,51.97,0.005,model
