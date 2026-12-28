@@ -1,7 +1,7 @@
 {
  "source": "Covers.com",
  "url": "https://www.covers.com/sport/football/ncaaf/injuries",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "players": [
   {
    "team": "ARIZ",
@@ -28,7 +28,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-09-25",
-   "season": true
+   "season": false
   },
   {
    "team": "ARIZ",
@@ -64,7 +64,7 @@
    "d": "O",
    "injury": "Ankle",
    "updated": "2026-10-04",
-   "season": true
+   "season": false
   },
   {
    "team": "ARMY",
@@ -73,7 +73,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-17",
-   "season": false
+   "season": true
   },
   {
    "team": "ARMY",
@@ -145,7 +145,7 @@
    "d": "O",
    "injury": "Knee",
    "updated": "2026-09-05",
-   "season": true
+   "season": false
   },
   {
    "team": "BAY",
@@ -244,7 +244,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-08-11",
-   "season": true
+   "season": false
   },
   {
    "team": "DUKE",
@@ -262,7 +262,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-12",
-   "season": false
+   "season": true
   },
   {
    "team": "FLA",
@@ -289,7 +289,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-09-05",
-   "season": true
+   "season": false
   },
   {
    "team": "FLA",
@@ -343,15 +343,6 @@
    "d": "O",
    "injury": "Foot",
    "updated": "2026-08-11",
-   "season": false
-  },
-  {
-   "team": "IOWA",
-   "name": "Hank Brown",
-   "pos": "QB",
-   "d": "O",
-   "injury": "Shoulder",
-   "updated": "2026-10-20",
    "season": false
   },
   {
@@ -550,7 +541,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-08",
-   "season": true
+   "season": false
   },
   {
    "team": "LT",
@@ -568,7 +559,7 @@
    "d": "O",
    "injury": "Lower Body",
    "updated": "2026-09-21",
-   "season": true
+   "season": false
   },
   {
    "team": "MIA",
@@ -667,7 +658,7 @@
    "d": "O",
    "injury": "Knee",
    "updated": "2026-09-28",
-   "season": true
+   "season": false
   },
   {
    "team": "NDSU",
@@ -676,7 +667,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-09",
-   "season": true
+   "season": false
   },
   {
    "team": "NDSU",
@@ -694,7 +685,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-09",
-   "season": true
+   "season": false
   },
   {
    "team": "NDSU",
@@ -712,7 +703,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-09",
-   "season": true
+   "season": false
   },
   {
    "team": "NDSU",
@@ -730,7 +721,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-09",
-   "season": true
+   "season": false
   },
   {
    "team": "NDSU",
@@ -793,7 +784,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-10-19",
-   "season": true
+   "season": false
   },
   {
    "team": "OHIO",
@@ -946,7 +937,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-09-12",
-   "season": true
+   "season": false
   },
   {
    "team": "SC",
@@ -973,7 +964,7 @@
    "d": "O",
    "injury": "Lower Body",
    "updated": "2026-08-17",
-   "season": false
+   "season": true
   },
   {
    "team": "SC",
@@ -1003,15 +994,6 @@
    "season": false
   },
   {
-   "team": "SC",
-   "name": "Mazeo Bennett Jr.",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-09",
-   "season": false
-  },
-  {
    "team": "SMU",
    "name": "C. Reed",
    "pos": "WR",
@@ -1036,7 +1018,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-09-29",
-   "season": true
+   "season": false
   },
   {
    "team": "SMU",
@@ -1045,7 +1027,7 @@
    "d": "O",
    "injury": "Knee",
    "updated": "2026-08-26",
-   "season": true
+   "season": false
   },
   {
    "team": "SMU",
@@ -1153,7 +1135,7 @@
    "d": "O",
    "injury": "Lower-leg",
    "updated": "2026-09-21",
-   "season": true
+   "season": false
   },
   {
    "team": "UCLA",
@@ -1225,7 +1207,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-08-22",
-   "season": true
+   "season": false
   },
   {
    "team": "USC",
@@ -1234,7 +1216,7 @@
    "d": "O",
    "injury": "Knee",
    "updated": "2026-10-02",
-   "season": true
+   "season": false
   },
   {
    "team": "USC",
@@ -1252,7 +1234,7 @@
    "d": "O",
    "injury": "",
    "updated": "2026-08-11",
-   "season": true
+   "season": false
   },
   {
    "team": "USC",
@@ -1277,7 +1259,7 @@
    "name": "R. Ison",
    "pos": "WR",
    "d": "Q",
-   "injury": "Foot",
+   "injury": "",
    "updated": "2026-10-11",
    "season": false
   },
