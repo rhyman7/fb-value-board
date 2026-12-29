@@ -1806,6 +1806,33 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
   waits. This is about parts of a change, not measures: a part must still pass every one of its own
   measures, and a measure dropped after the results are seen makes a trade-off. Plans saved before
   Dec 29, 2026 are not rewritten. Cost accepted: each listed part is one more read of the holdout.
+- **The sealed 2027 window (from Dec 29, 2026, Ryan; Second review tracker Q11, Review tracker N6).**
+  The 2019-on holdout has been read by about 190 tests, so a pass on it proves less each time. To
+  get one clean read a year:
+  - **What is sealed:** every NFL and college football game in **week 10 or later of the 2027
+    season**, playoffs included (college bowls are out of every test anyway). Weeks 1-9 are not
+    sealed: the Nov 2 and Nov 3, 2027 reads use weeks 1-8.
+  - **What "sealed" means:** no new test, look, scan, lead-hunt or check reads those games' results
+    (scores, player stats, or lines against outcomes) until the judging read. That holds for every
+    chat and every scheduled task.
+  - **Not affected:** building, grading and publishing the boards, the records, the Weekly Review
+    and the logs; and any one-time read whose rule and window were saved before Dec 29, 2026, or
+    that sits in a What's live row's own recheck rule (the season-end rechecks, the shadow test's
+    check 3 of 3, the college altitude test). Each of those is a single read by a rule fixed
+    beforehand, which is the point of the seal.
+  - **The five:** at most five tests are judged on the sealed window. Ryan names them **by Aug 1,
+    2027**, each with a plan saved by then: one version per test, chosen on seasons up to 2026 only,
+    with its measures and props check. A listed part of a bundle counts as one of the five. Ideas
+    wait until then on the candidates list in the Project doc `claude/sealed-2027-football-holdout.md`.
+  - **The judging read:** once, all five together, after the 2027 season is graded (with the
+    season-end rechecks). A test passes only if it is better on every one of its measures on the
+    sealed window, each by at least 1 standard error; under about 100 games or lines it is too
+    small to judge. A pass is a provisional keep and still needs Ryan's OK and an apply plan.
+  - **Everything else is unchanged.** A test outside the five still runs under the keep rule on
+    the older seasons, and anything it keeps is provisional and rechecked as before.
+  - Football only. Basketball is decided at the April 2027 rechecks. Ryan can change or end the
+    seal by a dated decision; once a sealed game has been read outside this rule, say so in
+    `claude/fix-decisions.md`, because the window is no longer clean for that question.
 - Every model test includes a props check where relevant.
 - **The board's player fit is not the tests' fit (found Nov 19, 2026; `claude/board-fit-vs-test-fit-2026-11-19.md`).**
   The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to the
