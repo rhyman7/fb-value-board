@@ -4921,7 +4921,13 @@ function egDetails(g, b) {
     addEventListener("keydown", e => { if (e.key === "Escape") egClose(); });
     addEventListener("hashchange", egClose);
   }
-  const q = egQuote(b), p = egProb(b, q), ev = egEv(b), tm = timing(g, b), st = egStake(b, q), side = egSideTeam(g, b), isTot = b.market === "Total";
+  /* The panel leads with the same chance, fair odds and edge as the bet's card (egBetCard): the stake's own
+     basis when it has one (stakeEdge: Pinnacle's chance for a price bet, the bucket's record for an opener
+     or wind bet), with the model's figure as the small line under each. Until second review F14 (Dec 29,
+     2026) it showed the model's alone, so a staked wind under read +7.7% on its card and -3.1% here. */
+  const q = egQuote(b), se = stakeEdge(b, q), pm = egProb(b, q), p = se ? se.p : pm, evm = egEv(b), tm = timing(g, b), st = egStake(b, q), side = egSideTeam(g, b), isTot = b.market === "Total";
+  const mWord = state.basis === "adj" ? "market-adjusted" : "raw model";
+  const ev = se ? { v: se.ev, lab: EDGE_WORD[se.basis], sub: [se.basis === "bucket" ? "Pinnacle " + spct(se.pin) : "", "model " + spct(evOf(b))].filter(Boolean).join(" · ") } : evm;
   const panel = H("div", { class: "eg-panel" });
   panel.append(H("div", { class: "eg-dhead", style: "--tc:" + (side ? egTeam(side).fill : "#3a4569") },
     side ? egChip(side) : H("span", { class: "eg-chip", style: "--tc:#28324f;--tc-on:#f4f5f7", text: "O/U" }),
@@ -4929,8 +4935,8 @@ function egDetails(g, b) {
     H("button", { type: "button", class: "eg-x", "aria-label": "Close", text: "✕", onclick: egClose })));
   const left = H("div", { class: "eg-dcol" }), right = H("div", { class: "eg-dcol" });
   left.append(H("div", { class: "eg-big4" },
-    H("div", { class: "eg-kv" }, H("span", { text: "Model chance" }), H("b", { text: pct(p) }), H("em", { text: state.basis === "adj" ? "market-adjusted" : "raw model" })),
-    H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) }), H("em", { text: "no vig" })),
+    H("div", { class: "eg-kv" }, H("span", { text: se ? CHANCE_WORD[se.basis] : "Model chance" }), H("b", { text: pct(p) }), H("em", { text: se ? "model " + pct(pm) + " (" + mWord + ")" : mWord })),
+    H("div", { class: "eg-kv" }, H("span", { text: "Fair odds" }), H("b", { text: egFair(p) }), H("em", { text: se ? "model " + egFair(pm) : "no vig" })),
     H("div", { class: "eg-kv" }, H("span", { text: "Price" }), H("b", { text: q ? odds(q.odds) : odds(b.odds) }), H("em", { text: q ? bookName(q.book) + " " + qLine(b, q).trim() + (q.odds_net !== q.odds ? ", " + odds(Math.round(q.odds_net)) + " after fee" : "") : "no book quote" })),
     H("div", { class: "eg-kv" }, H("span", { text: "EV per $1" }), H("b", { class: egCls(ev.v), text: spct(ev.v) }), H("em", { text: [ev.lab, ev.sub].filter(Boolean).join(" · ") || " " }))));
   left.append(H("div", { class: "eg-verdict" }, H("b", { text: TIER[tierOf(b)] ? TIER[tierOf(b)].h + ". " : "" }), document.createTextNode(st ? "Stake " + st.t + ", " + st.u + " (" + st.p + (st.bucket ? ", sized from its bucket's own record" : "") + "). " : "No stake. "),
