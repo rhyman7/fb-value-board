@@ -1925,9 +1925,18 @@ const qLine = (b, q) => b.market === "Moneyline" || b.market === "1H Moneyline" 
 /* Kalshi ceiling (worded as a ceiling since Dec 1, 2026: the maker-fill measurement found resting orders at this price
    fill mostly when the line has moved against them): the highest contract price (cents) at which a resting order is still +EV against the board's
    chance net of the 1.75% maker fee (q.post_at), and the price that matches the best retail book's EV (q.post_match);
-   bets.with_post_at. The quote itself is the taker price. */
-const POST_TIP = "The most you can pay on Kalshi and still break even after the 1.75% maker fee, against the chance the stakes are sized from: Pinnacle's no-vig number (the haircut toward the model is capped at 0 on both boards, NFL since Dec 9, 2026), or, for a bet staked from its bucket's record, that number plus the bucket's edge (since Dec 18, 2026). A ceiling, not a bet to place and leave. In a check of 6,085 resting orders at this kind of price (Oct 30 to Nov 30, 2026), about half filled for certain, and those had dropped to about \u22121% to \u22123% by kickoff: the orders that fill tend to be the ones the line has moved against. If you post, check the order again when the board updates and pull or re-price it if the line has moved: on the same month that did better than leaving it until kickoff, though still only about break-even (being rechecked on December games).";
-const postText = q => q && q.book === "kalshi" && q.post_at != null ? "Kalshi: pay no more than " + q.post_at + "\u00a2" + (q.post_match != null && q.post_match !== q.post_at ? " (" + q.post_match + "\u00a2 to match the best retail price)" : "") : "";
+   bets.with_post_at. The quote itself is the taker price. q.take_at (second review F15, Dec 29, 2026) is the same ceiling for an
+   order that fills at once, net of the 7% taker fee: both are shown, because paying the resting price as a taker loses. Data from
+   before that date has no take_at and keeps the old wording. */
+const POST_TIP = "Two ceilings, because Kalshi charges by how the order fills. Resting order: the most you can pay and still break even after the 1.75% fee on an order that waits to be filled. If it fills now: the same after the 7% fee on an order that fills at once. Both are against the chance the stakes are sized from: Pinnacle's no-vig number (the haircut toward the model is capped at 0 on both boards, NFL since Dec 9, 2026), or, for a bet staked from its bucket's record, that number plus the bucket's edge (since Dec 18, 2026). A ceiling, not a bet to place and leave. In a check of 6,085 resting orders at this kind of price (Oct 30 to Nov 30, 2026), about half filled for certain, and those had dropped to about \u22121% to \u22123% by kickoff: the orders that fill tend to be the ones the line has moved against. If you post, check the order again when the board updates and pull or re-price it if the line has moved: on the same month that did better than leaving it until kickoff, though still only about break-even (being rechecked on December games).";
+const postText = q => {
+  if (!(q && q.book === "kalshi" && q.post_at != null)) return "";
+  const c = "\u00a2", match = q.post_match != null && q.post_match !== q.post_at ? " (" + q.post_match + c + " to match the best retail price)" : "";
+  if (!("take_at" in q)) return "Kalshi: pay no more than " + q.post_at + c + match;
+  if (q.take_at == null) return "Kalshi: resting order only, up to " + q.post_at + c + match;
+  if (q.take_at === q.post_at) return "Kalshi: pay no more than " + q.post_at + c + ", resting or filling now" + match;
+  return "Kalshi: resting order up to " + q.post_at + c + match + ", or " + q.take_at + c + " if it fills now";
+};
 /* Pinnacle since flagged: how far Pinnacle's own price for the bet has moved since the board first
    flagged it (ledger.pin_moves), at the ledger's line and price; the same measure as the Live
    record's "Pinnacle moved our way" column, with now in place of the close */
@@ -3013,7 +3022,7 @@ function renderGame(g) {
       ] }));
     });
     table(bt, [{ t: "Pick", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Model" }, { t: "EV per $1" }, { t: "Stake" }, { t: "", l: 1 }], rows);
-    books = sec("Every book", "Each side at each book's own line, best price first, priced from the market-adjusted projection; Kalshi prices are the taker price, net of the 7% taker fee in brackets." + (KALSHI_MINE ? " A Kalshi row also gives a ceiling: the highest contract price that still breaks even against the board's chance after the 1.75% maker fee, and the price that matches the best retail book. Resting orders left at that price have filled mostly when the line moved against them, so check one again when the board updates." : " Kalshi is shown as a price to compare: it never makes a bet, a stake or the Best book."),
+    books = sec("Every book", "Each side at each book's own line, best price first, priced from the market-adjusted projection; Kalshi prices are the taker price, net of the 7% taker fee in brackets." + (KALSHI_MINE ? " A Kalshi row also gives two ceilings: the highest contract price that still breaks even against the board's chance as a resting order (1.75% fee) and as an order that fills at once (7% fee), and the resting price that matches the best retail book. Resting orders left at that price have filled mostly when the line moved against them, so check one again when the board updates." : " Kalshi is shown as a price to compare: it never makes a bet, a stake or the Best book."),
       H("div", { class: "scroll" }, bt), everyBook(bt));
   }
 

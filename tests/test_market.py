@@ -107,6 +107,11 @@ def test_kalshi_maker_post_price():
     assert O.kalshi_post_at(0.55, match_ev=-0.5)["post_match"] == 54            # never above the break-even cent
     assert O.kalshi_post_at(0.004)["post_at"] is None                            # no cent is +EV
     assert O.kalshi_post_at(0.52, 0.04)["post_at"] == 53                         # pushes set aside, as the quotes carry them
+    # F15 (Dec 29, 2026): the ceiling for an order that fills at once pays the 7% taker fee, so it is lower
+    assert r["take_at"] == 53
+    assert O.expected_value(0.55, O.kalshi_net_odds_at(53, maker=False)) >= 0 > O.expected_value(0.55, O.kalshi_net_odds_at(54, maker=False))
+    assert all((x := O.kalshi_post_at(p / 100))["take_at"] is None or x["take_at"] <= x["post_at"] for p in range(1, 100))
+    assert O.kalshi_post_at(0.004)["take_at"] is None and O.kalshi_post_at(0.011) == {"post_at": 1, "post_match": None, "take_at": 1}
     # the maker fee is a quarter of the taker fee on the game series
     assert O.kalshi_fee(0.5, maker=True) == pytest.approx(O.kalshi_fee(0.5) / 4)
 

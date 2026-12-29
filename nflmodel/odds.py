@@ -112,11 +112,16 @@ def kalshi_post_at(p_win, p_push: float = 0.0, match_ev: float | None = None) ->
     net of the maker fee is still >= 0 (`post_at`), and the highest at which the EV equals or
     beats `match_ev`, the best retail book's EV on the same side (`post_match`; None when no
     retail price is on file or no price gets there). Both None when no cent is +EV. A resting
-    order may never fill, and the market can move before it does."""
+    order may never fill, and the market can move before it does. `take_at` (second review F15,
+    Dec 29, 2026) is the same ceiling for an order that fills at once, net of the taker fee:
+    never above `post_at`, and None when no cent is +EV that way. Display only."""
     cents = np.arange(1, 100)
     ev = expected_value(float(p_win), kalshi_net_odds_at(cents, maker=True), float(p_push))
     ok = cents[ev >= 0]
-    out = {"post_at": int(ok.max()) if len(ok) else None, "post_match": None}
+    out = {"post_at": int(ok.max()) if len(ok) else None, "post_match": None, "take_at": None}
+    if out["post_at"] is not None:
+        now = cents[expected_value(float(p_win), kalshi_net_odds_at(cents, maker=False), float(p_push)) >= 0]
+        out["take_at"] = int(now.max()) if len(now) else None
     if match_ev is not None and out["post_at"] is not None:
         hit = cents[ev >= max(float(match_ev), 0.0)]          # never above the break-even cent
         out["post_match"] = int(hit.max()) if len(hit) else None

@@ -6,7 +6,8 @@ to kick off, reports:
   left    a card bet (`bestbets.on_card`: tiered, with a stake) is not on the card any more;
   passed  a card bet still on the card, but DraftKings or FanDuel quoted a price that qualified and
           now quotes one past its "still a bet to" number (`kickoff.qualifies`, the stake's own rule);
-  ceiling the Kalshi ceiling ("pay no more than", `post_at`) of a bet still on the card moved by
+  ceiling the Kalshi ceiling (the resting-order price, `post_at`; the line also gives `take_at`,
+          the price for an order that fills at once, F15) of a bet still on the card moved by
           CEILING_MOVE cents or more, or is quoted at another line, so a resting order may be wrong.
 A bet that joins the card, a changed stake and a changed book are not reported. The comparison keeps no
 state: a build that never published is never compared, and each change is reported once.
@@ -89,10 +90,30 @@ def changes(before: dict, after: dict, league: str, now: dt.datetime | None = No
             if c is None:
                 out["ceiling"].append(f"{_name(g, o, a.get('line'), now)}: no Kalshi price is worth paying now (was up to {ceil}¢).")
             elif not same:
-                out["ceiling"].append(f"{_name(g, o, a.get('line'), now)}: Kalshi now quotes {K._pick(n['market'], n['pick'], b.get('line'))}, up to {c}¢. Check any order at the old line (was up to {ceil}¢).")
+                out["ceiling"].append(f"{_name(g, o, a.get('line'), now)}: Kalshi now quotes {K._pick(n['market'], n['pick'], b.get('line'))}, {_ceil(b)}. Check any order at the old line (was up to {ceil}¢).")
             elif abs(c - ceil) >= CEILING_MOVE:
-                out["ceiling"].append(f"{_name(g, o, a.get('line'), now)}: pay no more than {c}¢ (was {ceil}¢).")
+                out["ceiling"].append(f"{_name(g, o, a.get('line'), now)}: {'Kalshi ' if 'take_at' in b else ''}{_ceil(b)} (was {_was(a)}).")
     return out
+
+
+def _ceil(q: dict) -> str:
+    """The Kalshi ceiling in words (second review F15, Dec 29, 2026): the resting-order price
+    (`post_at`, 1.75% fee) and the price for an order that fills at once (`take_at`, 7% fee).
+    A quote from before `take_at` existed keeps the old wording."""
+    c = q.get("post_at")
+    if "take_at" not in q:
+        return f"pay no more than {c}¢"
+    t = q["take_at"]
+    if t is None:
+        return f"resting order only, up to {c}¢"
+    if t == c:
+        return f"up to {c}¢, resting or filling now"
+    return f"resting order up to {c}¢, or {t}¢ if it fills now"
+
+
+def _was(q: dict) -> str:
+    c, t = q.get("post_at"), q.get("take_at")
+    return f"{c}¢ and {t}¢" if t is not None and t != c else f"{c}¢"
 
 
 HEADS = {"left": "Left the card", "passed": "Past its number", "ceiling": "Kalshi ceiling moved"}

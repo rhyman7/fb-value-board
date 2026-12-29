@@ -9,7 +9,7 @@ NOW = dt.datetime(2026, 12, 20, 17, 0, tzinfo=dt.timezone.utc)
 
 
 def _bet(book="draftkings", stake=0.01, tier="wind", market="Total", **kw):
-    q = {"book": book, "line": 41.5, "odds": -110, "odds_net": -110, "ev": 0.01, "ev_line": 0.02, "stake": stake, "post_at": 52 if book == "kalshi" else None}
+    q = {"book": book, "line": 41.5, "odds": -110, "odds_net": -110, "ev": 0.01, "ev_line": 0.02, "stake": stake, "post_at": 52 if book == "kalshi" else None, **({"take_at": 50} if book == "kalshi" else {})}
     return {"market": market, "side": "under", "pick": "Under 42", "tier": tier, "odds": -110, "ev": 0.01, "stake": stake,
             "best": book, "books": [q], **kw}
 
@@ -26,6 +26,7 @@ def test_card_bets_and_held_sides():
     assert [(r["stake"] > 0, r["hold"]) for r in f["bets"]] == [(True, None), (False, "opener"), (False, "deriv")]
     b = f["bets"][0]
     assert (b["book"], b["line"], b["post_at"], b["bet_to"]["line"]) == ("kalshi", 41.5, 52, 39.5)
+    assert b["take_at"] == 50 and "take_at" not in f["bets"][1]          # F15: the fills-now ceiling rides with the resting one
     assert f["prices"] == "2026-12-20 14:52" and f["games"] == [["2026_15_CLE_NYG", "2026-12-20T18:00Z"]] and list(f["colors"]) == ["CLE"]
 
 
