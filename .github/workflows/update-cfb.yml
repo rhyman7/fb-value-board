@@ -87,6 +87,9 @@ jobs:
       - name: Prop coverage
         # docs/props/coverage.json for the status page and the Watchdog (fix C3). Never stops the build.
         run: python scripts/props_coverage.py || echo "prop coverage skipped"
+      - name: Red zone usage
+        # data/cfb/red_zone/ (scripts/cfb_red_zone_usage.py, Dec 29, 2026): data only, read by no model or page. Never stops the build.
+        run: python scripts/cfb_red_zone_usage.py || echo "college red zone usage skipped"
       - name: Commit the result
         run: |
           git config user.name "github-actions[bot]"
@@ -101,6 +104,7 @@ jobs:
           if [ -d data/recommended ]; then git add data/recommended; fi   # the Recommended list's picks and results (nflmodel/recommended.py)
           if [ -d docs/recommended ]; then git add docs/recommended; fi   # its page data and weekly PDFs
           if [ -d data/forecast_log ]; then git add data/forecast_log; fi   # every forecast shown before kickoff (nflmodel/forecastlog.py)
+          if [ -d data/cfb/red_zone ]; then git add data/cfb/red_zone; fi   # college red zone usage per player per game (scripts/cfb_red_zone_usage.py)
           for f in data/cfb/wind_log.csv data/cfb/backtest.json data/cfb/ledger.csv data/cfb/ledger_results.csv data/cfb/ledger_status.csv data/cfb/ledger_discovery.csv data/cfb/bestbets.csv data/cfb/bestbets_results.csv data/cfb/bestbets_first_results.csv data/cfb/relabel_postseason_done.json data/cfb/espn_finals.csv data/cfb/close_at_fill.json data/cfb/postseason.csv; do if [ -f "$f" ]; then git add "$f"; fi; done   # close_at_fill.json: the one-time close_at fill's done marker (review item I5, Dec 19, 2026); bestbets_first_results.csv grades the Best Bets record at each bet's first card entry (I11, Dec 19, 2026)
           git diff --cached --quiet && exit 0
           git commit -m "Update college board"

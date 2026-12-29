@@ -403,6 +403,32 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   read higher here while `car_10` and `tgt_10` are equal; and it counts kneel-downs as carries, so
   a quarterback reads higher there. Both leave out two-point tries and plays wiped out by a penalty.
   Counted with the page's rules, the 2026 play-by-play matched it on every figure compared.
+- **Red zone usage (college): `data/cfb/red_zone/`** (`scripts/cfb_red_zone_usage.py`, from Dec 29,
+  2026; Project doc `claude/plan-red-zone-usage-2026-12-28.md`, "College: is the data there?"). The
+  college twin of the NFL files above, and data only: no projection, model, board or page reads it.
+  `<season>.csv` (2014 on, regular season and postseason, bowls included since this is not a record
+  or a test) has one row per player per game with a carry or a target: carries snapped at or inside
+  the 20, 10 and 5, targets and catches at or inside the 20 and 10, end zone targets, his touchdowns
+  on each, the team's totals and his share. `rollup_<season>.csv` (this season) has each player's
+  season to date and last 3 games played. Players are keyed by ESPN athlete id.
+  **How far to trust it (checked on every season file, Dec 29, 2026):** carries, catches and
+  touchdowns by zone are good for every season. Targets are good from 2025 only: an incompletion
+  names its receiver 87-89% of the time in 2025-26, 71-73% in 2014-20, and 54%, 47%, 41% and 19% in
+  2021-24, so 2021-24 targets are not usable. `team_inc_named` gives that share for each team-game.
+  End zone targets start in Week 9 of 2025, when the source began carrying air yards; `ez_tgt` is
+  blank, not zero, in a team-game with air yards on under half its passes (`team_air_named`).
+  **Counting:** the play filters of `cfbmodel/players_data.py` (plays wiped out by a penalty and
+  kneel-downs out; sacks out of targets and of carries), plus two-point tries left out as in the NFL
+  files. The college cache's own `targets`, `rz_targets`, `rz_carries` and `gl_carries` keep
+  two-point tries, so they run slightly higher; `--check` counts them the cache's way and compares
+  this season exactly. An earlier season's saved cache can differ on a few dozen rows, because the
+  source file has been revised since that season's one build; `--check` prints those as notes. A
+  college box score counts sacks as quarterback runs and these carries do not, so a quarterback's
+  carries here are below his box score. Every **Update college board** run rebuilds this season's
+  two files from the same play-by-play download (no Odds API call, no new task); earlier seasons are
+  built once. A failure never stops the build. The college touchdown chain shares touchdowns out by
+  catches and carries and uses none of this: using these columns in a projection is a model change
+  under the keep rule.
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to
