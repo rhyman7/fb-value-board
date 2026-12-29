@@ -779,3 +779,22 @@ practice; the candidate adds a team's (or head coach's) shrunk earlier residual.
   −0.0019 ± 0.0010), but picking one now would be choosing after the results. The best is under 1% of the baseline Brier
   (0.222). 2026 to date, reported only: worse, +0.0012 ± 0.0029.
 - About 12 listings a team a season. Lowest over 2017-25: PHI, HOU, PIT, BUF, CIN; highest: TB, CAR, NYJ, SF, DET.
+
+### Sack props from pressure (Dec 28, 2026): a no-price check; pressure adds a little to past sacks; no prices yet
+
+A check with no prices, so nothing can be kept from it (`experiments/sack_pressure_check.py`; pre-set rule: Project doc
+`claude/plan-sack-props-pressure-check-2026-12-28.md`; results `claude/sack-props-pressure-check-results-2026-12-28.md`).
+Nothing on the boards changed. Defenders with 4+ earlier games and 15+ pass-rush snaps a game; outcome 1+ official sack
+(base rate 22-23%). Three walk-forward logistic models: S past sacks, P pressure with no past sacks, B both. PFF pass-rush
+rows are read from the private pff-data checkout; only scores are saved.
+
+| Candidate minus S | Tuning 2019-22 (10,790 rows): Brier, log loss | Holdout 2023-25 (8,250 rows): Brier, log loss |
+|---|---|---|
+| P, pressure only | −0.00001 ± 0.00037, −0.0010 ± 0.0010 | −0.00050 ± 0.00049, −0.0014 ± 0.0013 |
+| B, both (chosen on tuning) | −0.00050 ± 0.00024, −0.0019 ± 0.0007 | −0.00084 ± 0.00034, −0.0024 ± 0.0009 |
+
+B clears the rule (both holdout measures by 1 SE, about 2.5), so the idea may go on to a price test. Read it soberly:
+pressure in place of past sacks is no better than past sacks; pressure added to them improves Brier by about 0.5%
+(S is 0.1669). 2026 to date, reported only: −0.0004 ± 0.0006. Season to season (760 player pairs to 2022): sack rate
+to next year's sack rate 0.40, pressure rate to next year's pressure rate 0.69, pressure rate to next year's sack rate
+0.52. No sack prop prices are stored, so whether the books' lines are off is untested; a price pull needs Ryan's OK.

@@ -1,0 +1,299 @@
+{
+ "stage": "holdout",
+ "seasons": [
+  2023,
+  2025
+ ],
+ "accounting": [
+  {
+   "season": 2016,
+   "pff_rows": 7009,
+   "with_league_id": 7009,
+   "with_team_and_opponent": 7009,
+   "eligible": 1870,
+   "eligible_with_qb": 1870
+  },
+  {
+   "season": 2017,
+   "pff_rows": 6948,
+   "with_league_id": 6948,
+   "with_team_and_opponent": 6948,
+   "eligible": 2463,
+   "eligible_with_qb": 2463
+  },
+  {
+   "season": 2018,
+   "pff_rows": 6903,
+   "with_league_id": 6903,
+   "with_team_and_opponent": 6903,
+   "eligible": 2711,
+   "eligible_with_qb": 2711
+  },
+  {
+   "season": 2019,
+   "pff_rows": 6928,
+   "with_league_id": 6928,
+   "with_team_and_opponent": 6928,
+   "eligible": 2599,
+   "eligible_with_qb": 2599
+  },
+  {
+   "season": 2020,
+   "pff_rows": 7167,
+   "with_league_id": 7167,
+   "with_team_and_opponent": 7167,
+   "eligible": 2541,
+   "eligible_with_qb": 2541
+  },
+  {
+   "season": 2021,
+   "pff_rows": 7417,
+   "with_league_id": 7417,
+   "with_team_and_opponent": 7417,
+   "eligible": 2904,
+   "eligible_with_qb": 2904
+  },
+  {
+   "season": 2022,
+   "pff_rows": 7369,
+   "with_league_id": 7368,
+   "with_team_and_opponent": 7368,
+   "eligible": 2746,
+   "eligible_with_qb": 2746
+  },
+  {
+   "season": 2023,
+   "pff_rows": 7494,
+   "with_league_id": 7494,
+   "with_team_and_opponent": 7494,
+   "eligible": 2869,
+   "eligible_with_qb": 2869
+  },
+  {
+   "season": 2024,
+   "pff_rows": 7564,
+   "with_league_id": 7564,
+   "with_team_and_opponent": 7564,
+   "eligible": 2621,
+   "eligible_with_qb": 2621
+  },
+  {
+   "season": 2025,
+   "pff_rows": 7527,
+   "with_league_id": 7527,
+   "with_team_and_opponent": 7527,
+   "eligible": 2760,
+   "eligible_with_qb": 2760
+  },
+  {
+   "season": 2026,
+   "pff_rows": 6843,
+   "with_league_id": 6755,
+   "with_team_and_opponent": 6755,
+   "eligible": 2365,
+   "eligible_with_qb": 2355
+  }
+ ],
+ "chosen": "B",
+ "holdout": {
+  "rows": 8250,
+  "games": 816,
+  "base_rate": 0.233,
+  "brier_S": 0.166924,
+  "logloss_S": 0.509292,
+  "versions": {
+   "P": {
+    "brier": [
+     -0.000502,
+     0.000485
+    ],
+    "logloss": [
+     -0.00137,
+     0.001326
+    ]
+   },
+   "B": {
+    "brier": [
+     -0.000841,
+     0.000335
+    ],
+    "logloss": [
+     -0.002395,
+     0.000906
+    ]
+   }
+  },
+  "top_tenth_hit_rate": {
+   "S": 0.4533,
+   "P": 0.4473,
+   "B": 0.4594
+  }
+ },
+ "verdict": "goes on to a costed price-logging plan",
+ "reported_any_sack_credit": {
+  "tuning": {
+   "rows": 10790,
+   "games": 1055,
+   "base_rate": 0.2603,
+   "brier_S": 0.177937,
+   "logloss_S": 0.535592,
+   "versions": {
+    "P": {
+     "brier": [
+      -0.00032,
+      0.000421
+     ],
+     "logloss": [
+      -0.001835,
+      0.001095
+     ]
+    },
+    "B": {
+     "brier": [
+      -0.000821,
+      0.000291
+     ],
+     "logloss": [
+      -0.002604,
+      0.000763
+     ]
+    }
+   },
+   "top_tenth_hit_rate": {
+    "S": 0.4875,
+    "P": 0.4819,
+    "B": 0.4958
+   }
+  },
+  "holdout": {
+   "rows": 8250,
+   "games": 816,
+   "base_rate": 0.2752,
+   "brier_S": 0.184998,
+   "logloss_S": 0.55112,
+   "versions": {
+    "P": {
+     "brier": [
+      -0.000692,
+      0.000546
+     ],
+     "logloss": [
+      -0.001821,
+      0.001388
+     ]
+    },
+    "B": {
+     "brier": [
+      -0.000993,
+      0.00041
+     ],
+     "logloss": [
+      -0.002641,
+      0.001031
+     ]
+    }
+   },
+   "top_tenth_hit_rate": {
+    "S": 0.5127,
+    "P": 0.4994,
+    "B": 0.5152
+   }
+  }
+ },
+ "reported_2026": {
+  "rows": 2355,
+  "games": 239,
+  "base_rate": 0.2234,
+  "brier_S": 0.166928,
+  "logloss_S": 0.51187,
+  "versions": {
+   "P": {
+    "brier": [
+     3e-05,
+     0.000913
+    ],
+    "logloss": [
+     -0.000927,
+     0.002425
+    ]
+   },
+   "B": {
+    "brier": [
+     -0.000419,
+     0.000602
+    ],
+    "logloss": [
+     -0.001936,
+     0.001592
+    ]
+   }
+  },
+  "top_tenth_hit_rate": {
+   "S": 0.3856,
+   "P": 0.3432,
+   "B": 0.3517
+  }
+ },
+ "calibration_holdout": [
+  {
+   "said": 0.073,
+   "S_said": 0.081,
+   "got": 0.067,
+   "n": 825
+  },
+  {
+   "said": 0.112,
+   "S_said": 0.115,
+   "got": 0.112,
+   "n": 825
+  },
+  {
+   "said": 0.147,
+   "S_said": 0.146,
+   "got": 0.139,
+   "n": 825
+  },
+  {
+   "said": 0.181,
+   "S_said": 0.177,
+   "got": 0.167,
+   "n": 825
+  },
+  {
+   "said": 0.216,
+   "S_said": 0.208,
+   "got": 0.228,
+   "n": 825
+  },
+  {
+   "said": 0.249,
+   "S_said": 0.239,
+   "got": 0.235,
+   "n": 825
+  },
+  {
+   "said": 0.283,
+   "S_said": 0.269,
+   "got": 0.281,
+   "n": 825
+  },
+  {
+   "said": 0.319,
+   "S_said": 0.306,
+   "got": 0.308,
+   "n": 825
+  },
+  {
+   "said": 0.367,
+   "S_said": 0.35,
+   "got": 0.333,
+   "n": 825
+  },
+  {
+   "said": 0.465,
+   "S_said": 0.438,
+   "got": 0.459,
+   "n": 825
+  }
+ ]
+}
