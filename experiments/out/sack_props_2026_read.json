@@ -1,0 +1,313 @@
+{
+ "season": 2026,
+ "threshold": 0.05,
+ "accounting": [
+  {
+   "season": 2026,
+   "games_with_sack_props_flag": 47,
+   "games_with_sack_props_close": 238,
+   "posted_sides_flag": 493,
+   "posted_sides_close": 4350,
+   "flag_matched_to_player": 466,
+   "close_matched_to_player": 4131,
+   "flag_lines": {
+    "0.5": 435,
+    "0.25": 52,
+    "0.75": 6
+   },
+   "flag_sides": {
+    "over": 464,
+    "under": 29
+   },
+   "flag_by_book": {
+    "fanduel": 435,
+    "draftkings": 58
+   },
+   "close_by_book": {
+    "fanduel": 2432,
+    "draftkings": 1918
+   },
+   "model_weeks": [
+    1,
+    16
+   ],
+   "close_sides_in_playoff_or_unmodelled_weeks": 0
+  }
+ ],
+ "judged": {
+  "bets": 478,
+  "record": "193-278-7",
+  "return": {
+   "n": 478,
+   "mean": -0.0548,
+   "se": 0.0652
+  },
+  "avg_price_decimal": 2.925
+ },
+ "verdict": "not kept",
+ "by_side": {
+  "over": {
+   "bets": 299,
+   "record": "81-211-7",
+   "return": {
+    "n": 299,
+    "mean": -0.08304,
+    "se": 0.09422
+   },
+   "avg_price_decimal": 3.702
+  },
+  "under": {
+   "bets": 179,
+   "record": "112-67-0",
+   "return": {
+    "n": 179,
+    "mean": -0.00762,
+    "se": 0.05625
+   },
+   "avg_price_decimal": 1.626
+  }
+ },
+ "by_side_line": {
+  "over 0.25": {
+   "bets": 129,
+   "record": "40-89-0",
+   "return": {
+    "n": 129,
+    "mean": -0.07239,
+    "se": 0.12864
+   },
+   "avg_price_decimal": 3.087
+  },
+  "over 0.5": {
+   "bets": 170,
+   "record": "41-122-7",
+   "return": {
+    "n": 170,
+    "mean": -0.09113,
+    "se": 0.12324
+   },
+   "avg_price_decimal": 4.169
+  },
+  "under 0.25": {
+   "bets": 179,
+   "record": "112-67-0",
+   "return": {
+    "n": 179,
+    "mean": -0.00762,
+    "se": 0.05625
+   },
+   "avg_price_decimal": 1.626
+  }
+ },
+ "by_book": {
+  "draftkings": {
+   "bets": 308,
+   "record": "152-156-0",
+   "return": {
+    "n": 308,
+    "mean": -0.03474,
+    "se": 0.06644
+   },
+   "avg_price_decimal": 2.238
+  },
+  "fanduel": {
+   "bets": 170,
+   "record": "41-122-7",
+   "return": {
+    "n": 170,
+    "mean": -0.09113,
+    "se": 0.12324
+   },
+   "avg_price_decimal": 4.169
+  }
+ },
+ "by_week_half": {
+  "weeks 1-8": {
+   "bets": 239,
+   "record": "97-141-1",
+   "return": {
+    "n": 239,
+    "mean": -0.13111,
+    "se": 0.08876
+   },
+   "avg_price_decimal": 2.817
+  },
+  "weeks 9 on": {
+   "bets": 239,
+   "record": "96-137-6",
+   "return": {
+    "n": 239,
+    "mean": 0.02151,
+    "se": 0.09537
+   },
+   "avg_price_decimal": 3.033
+  }
+ },
+ "picked_with_S": {
+  "bets": 462,
+  "record": "216-243-3",
+  "return": {
+   "n": 462,
+   "mean": -0.10093,
+   "se": 0.05106
+  },
+  "avg_price_decimal": 2.36
+ },
+ "pricing_snapshot_rule": {
+  "bets": 59,
+  "record": "19-38-2",
+  "return": {
+   "n": 59,
+   "mean": -0.09812,
+   "se": 0.17425
+  },
+  "move": {
+   "n": 58,
+   "mean": 0.01191,
+   "se": 0.00313
+  },
+  "avg_price_decimal": 3.61,
+  "by_book": {
+   "fanduel": 49,
+   "draftkings": 10
+  },
+  "by_side_line": {
+   "over 0.25": 4,
+   "over 0.5": 49,
+   "under 0.25": 6
+  },
+  "by_season": {
+   "2026": {
+    "bets": 59,
+    "return": {
+     "n": 59,
+     "mean": -0.09812,
+     "se": 0.17425
+    }
+   }
+  }
+ },
+ "books_vs_model_close": {
+  "overs": 3022,
+  "hit_rate": 0.2647,
+  "mean_implied": 0.3254,
+  "mean_B": 0.2577,
+  "mean_S": 0.2346,
+  "brier_book_implied": 0.18692,
+  "B_minus_book": {
+   "n": 3022,
+   "mean": -0.0024,
+   "se": 0.00192
+  },
+  "S_minus_book": {
+   "n": 3022,
+   "mean": -0.00092,
+   "se": 0.00232
+  },
+  "return_every_over": {
+   "n": 3022,
+   "mean": -0.19947,
+   "se": 0.03493
+  },
+  "return_by_book": {
+   "draftkings": {
+    "n": 844,
+    "mean": -0.09776,
+    "se": 0.04505
+   },
+   "fanduel": {
+    "n": 2178,
+    "mean": -0.23889,
+    "se": 0.0372
+   }
+  },
+  "return_by_price_band": {
+   "20-30%": {
+    "n": 799,
+    "mean": -0.22232,
+    "se": 0.05893
+   },
+   "30-40%": {
+    "n": 905,
+    "mean": -0.20729,
+    "se": 0.05544
+   },
+   "40%+": {
+    "n": 798,
+    "mean": -0.1294,
+    "se": 0.04681
+   },
+   "under 20%": {
+    "n": 520,
+    "mean": -0.25831,
+    "se": 0.10309
+   }
+  }
+ },
+ "books_vs_model_flag": {
+  "overs": 411,
+  "hit_rate": 0.2141,
+  "mean_implied": 0.3043,
+  "mean_B": 0.237,
+  "mean_S": 0.2185,
+  "brier_book_implied": 0.16735,
+  "B_minus_book": {
+   "n": 411,
+   "mean": -0.00882,
+   "se": 0.00432
+  },
+  "S_minus_book": {
+   "n": 411,
+   "mean": -0.008,
+   "se": 0.00477
+  },
+  "return_every_over": {
+   "n": 411,
+   "mean": -0.31209,
+   "se": 0.07789
+  },
+  "return_by_book": {
+   "draftkings": {
+    "n": 26,
+    "mean": -0.44885,
+    "se": 0.25113
+   },
+   "fanduel": {
+    "n": 385,
+    "mean": -0.30286,
+    "se": 0.07731
+   }
+  },
+  "return_by_price_band": {
+   "20-30%": {
+    "n": 121,
+    "mean": -0.27066,
+    "se": 0.15028
+   },
+   "30-40%": {
+    "n": 93,
+    "mean": -0.4214,
+    "se": 0.12262
+   },
+   "40%+": {
+    "n": 100,
+    "mean": -0.16931,
+    "se": 0.13219
+   },
+   "under 20%": {
+    "n": 97,
+    "mean": -0.40619,
+    "se": 0.22233
+   }
+  }
+ },
+ "every_dk_under_025_close": {
+  "return": {
+   "n": 844,
+   "mean": -0.0326,
+   "se": 0.02523
+  },
+  "hit_rate": 0.6481,
+  "mean_implied": 0.6684
+ }
+}

@@ -821,3 +821,18 @@ Reported only, decides nothing: the same rule at closing prices returned +7.2% �
 every DraftKings under 0.25 at the close was about break-even (−1.7% ± 1.8%, +2.6% ± 2.1%; computed after the results).
 The books' overs imply about 37% and hit 28-32%. Model B's Brier beat the books' raw over price at the close in 2025
 (−0.0099 ± 0.0023) and was level in 2024; a raw one-sided price carries the vig, so that flatters the model.
+
+### Sack props, a clean read on 2026 closing prices (Dec 29, 2026): not kept
+
+One rule fixed before any 2026 sack price was pulled (`experiments/sack_props_2026_read.py`; Project doc
+`claude/plan-sack-props-2026-clean-read-2026-12-29.md`; results `claude/sack-props-2026-clean-read-results-2026-12-29.md`):
+model B, any posted side at +5% expected value or more at the close, better price of DraftKings and FanDuel, 2026 weeks
+1-16. The 2026 prices were pulled once on Ryan's OK (2,859 credits). Nothing on the boards changed.
+
+- **Judged:** 478 bets, 193-278-7, **−5.5% ± 6.5%**. Not kept. The +7.2% (2024) and +8.0% (2025) seen at closing prices
+  in the earlier, reported-only view did not repeat.
+- By side: unders 0.25 at DraftKings 179 bets, −0.8% ± 5.6%; overs 299 bets, −8.3% ± 9.4%. Picked with the past-sacks
+  model instead: 462 bets, −10.1% ± 5.1%.
+- The books in 2026: every posted over at the close −19.9% ± 3.5% (FanDuel −23.9%, DraftKings −9.8%); every DraftKings
+  under 0.25, −3.3% ± 2.5%. DraftKings posted far fewer sack props at the close than in 2024-25 (1,918 sides against
+  3,776 and 3,136) and FanDuel more.
