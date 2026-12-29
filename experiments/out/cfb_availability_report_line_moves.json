@@ -1,0 +1,355 @@
+{
+ "plan": "claude/plan-cfb-availability-report-line-moves-check-2026-12-29.md",
+ "accounting": {
+  "log_rows": 21478,
+  "team_games_in_log": 350,
+  "team_reports_in_log": 1132,
+  "reports_using_first_logged_time": 0,
+  "team_games_matched_to_schedule": 350,
+  "team_games_bowls_left_out": 5,
+  "team_games_matched_to_market_log": 314,
+  "team_reports_kept": 1016,
+  "report_teams": 94,
+  "report_teams_matched_to_snap_history": 92,
+  "listed_players (team-game)": 3457,
+  "listed_players_matched_to_snap_history": 2607,
+  "listed_players_who_are_starters": 742,
+  "newly_out_starters": 154,
+  "newly_out_starters_by_report": {
+   "Game Day": 64,
+   "Update 2": 40,
+   "Initial": 39,
+   "Update 1": 11
+  },
+  "newly_out_quarterbacks": 7,
+  "team_reports_with_a_previous_report": 922,
+  "team_reports_with_newly_out_starter": 129,
+  "dropped_both_teams_in_same_report": 30
+ },
+ "events_draftkings_fanduel": {
+  "reports": 99,
+  "dropped_no_before_or_close": 9,
+  "with_before_and_close": 90,
+  "with_after_within_3h": 37,
+  "dropped_no_after_within_3h": 53,
+  "m1_after_to_close": {
+   "mean": 0.0811,
+   "se": 0.1269,
+   "n": 37,
+   "games": 35
+  },
+  "m2_before_to_after": {
+   "mean": -0.0608,
+   "se": 0.1124,
+   "n": 37,
+   "games": 35
+  },
+  "m3_before_to_close_same_events": {
+   "mean": 0.0203,
+   "se": 0.162,
+   "n": 37,
+   "games": 35
+  },
+  "before_to_close_all": {
+   "mean": -0.1139,
+   "se": 0.1194,
+   "n": 90,
+   "games": 71
+  },
+  "after_minutes_median": 55.0,
+  "share_moved_by_after": 0.649,
+  "share_moved_after_to_close": 0.378,
+  "share_after_to_close_toward_news": 0.243,
+  "share_after_to_close_away_from_news": 0.135
+ },
+ "by_report_type": {
+  "Game Day": {
+   "reports": 27,
+   "with_before_and_close": 27,
+   "with_after_within_3h": 27,
+   "dropped_no_after_within_3h": 0,
+   "m1_after_to_close": {
+    "mean": 0.0093,
+    "se": 0.0593,
+    "n": 27,
+    "games": 27
+   },
+   "m2_before_to_after": {
+    "mean": -0.037,
+    "se": 0.1486,
+    "n": 27,
+    "games": 27
+   },
+   "m3_before_to_close_same_events": {
+    "mean": -0.0278,
+    "se": 0.1495,
+    "n": 27,
+    "games": 27
+   },
+   "before_to_close_all": {
+    "mean": -0.0278,
+    "se": 0.1495,
+    "n": 27,
+    "games": 27
+   },
+   "after_minutes_median": 55.0,
+   "share_moved_by_after": 0.704,
+   "share_moved_after_to_close": 0.333,
+   "share_after_to_close_toward_news": 0.185,
+   "share_after_to_close_away_from_news": 0.148
+  },
+  "Initial": {
+   "reports": 26,
+   "with_before_and_close": 26,
+   "with_after_within_3h": 6,
+   "dropped_no_after_within_3h": 20,
+   "m1_after_to_close": {
+    "mean": 0.0,
+    "se": 0.6236,
+    "n": 6,
+    "games": 6
+   },
+   "m2_before_to_after": {
+    "mean": -0.25,
+    "se": 0.1559,
+    "n": 6,
+    "games": 6
+   },
+   "m3_before_to_close_same_events": {
+    "mean": -0.25,
+    "se": 0.598,
+    "n": 6,
+    "games": 6
+   },
+   "before_to_close_all": {
+    "mean": -0.3269,
+    "se": 0.2629,
+    "n": 26,
+    "games": 26
+   },
+   "after_minutes_median": 101.0,
+   "share_moved_by_after": 0.333,
+   "share_moved_after_to_close": 0.5,
+   "share_after_to_close_toward_news": 0.333,
+   "share_after_to_close_away_from_news": 0.167
+  },
+  "Update 1": {
+   "reports": 9,
+   "with_before_and_close": 9,
+   "with_after_within_3h": 0,
+   "dropped_no_after_within_3h": 9,
+   "m1_after_to_close": {
+    "mean": null,
+    "se": null,
+    "n": 0,
+    "games": 0
+   },
+   "m2_before_to_after": {
+    "mean": null,
+    "se": null,
+    "n": 0,
+    "games": 0
+   },
+   "m3_before_to_close_same_events": {
+    "mean": null,
+    "se": null,
+    "n": 0,
+    "games": 0
+   },
+   "before_to_close_all": {
+    "mean": 0.5,
+    "se": 0.3829,
+    "n": 9,
+    "games": 9
+   }
+  },
+  "Update 2": {
+   "reports": 28,
+   "with_before_and_close": 28,
+   "with_after_within_3h": 4,
+   "dropped_no_after_within_3h": 24,
+   "m1_after_to_close": {
+    "mean": 0.6875,
+    "se": 0.3466,
+    "n": 4,
+    "games": 4
+   },
+   "m2_before_to_after": {
+    "mean": 0.0625,
+    "se": 0.1849,
+    "n": 4,
+    "games": 4
+   },
+   "m3_before_to_close_same_events": {
+    "mean": 0.75,
+    "se": 0.5154,
+    "n": 4,
+    "games": 4
+   },
+   "before_to_close_all": {
+    "mean": -0.1964,
+    "se": 0.2619,
+    "n": 28,
+    "games": 28
+   },
+   "after_minutes_median": 62.5,
+   "share_moved_by_after": 0.75,
+   "share_moved_after_to_close": 0.5,
+   "share_after_to_close_toward_news": 0.5,
+   "share_after_to_close_away_from_news": 0.0
+  }
+ },
+ "quarterbacks": {
+  "reports": 4,
+  "with_before_and_close": 4,
+  "with_after_within_3h": 2,
+  "dropped_no_after_within_3h": 2,
+  "m1_after_to_close": {
+   "mean": 1.125,
+   "se": 0.0884,
+   "n": 2,
+   "games": 2
+  },
+  "m2_before_to_after": {
+   "mean": 0.125,
+   "se": 0.0884,
+   "n": 2,
+   "games": 2
+  },
+  "m3_before_to_close_same_events": {
+   "mean": 1.25,
+   "se": 0.1768,
+   "n": 2,
+   "games": 2
+  },
+  "before_to_close_all": {
+   "mean": 0.9375,
+   "se": 0.6019,
+   "n": 4,
+   "games": 4
+  },
+  "after_minutes_median": 37.0,
+  "share_moved_by_after": 0.5,
+  "share_moved_after_to_close": 1.0,
+  "share_after_to_close_toward_news": 1.0,
+  "share_after_to_close_away_from_news": 0.0
+ },
+ "events_pinnacle": {
+  "reports": 99,
+  "dropped_no_before_or_close": 3,
+  "with_before_and_close": 96,
+  "with_after_within_3h": 45,
+  "dropped_no_after_within_3h": 51,
+  "m1_after_to_close": {
+   "mean": -0.0222,
+   "se": 0.0885,
+   "n": 45,
+   "games": 43
+  },
+  "m2_before_to_after": {
+   "mean": 0.0111,
+   "se": 0.1192,
+   "n": 45,
+   "games": 43
+  },
+  "m3_before_to_close_same_events": {
+   "mean": -0.0111,
+   "se": 0.1582,
+   "n": 45,
+   "games": 43
+  },
+  "before_to_close_all": {
+   "mean": -0.0573,
+   "se": 0.1186,
+   "n": 96,
+   "games": 79
+  },
+  "after_minutes_median": 55.0,
+  "share_moved_by_after": 0.422,
+  "share_moved_after_to_close": 0.178,
+  "share_after_to_close_toward_news": 0.089,
+  "share_after_to_close_away_from_news": 0.089
+ },
+ "control_no_newly_out_starter": {
+  "reports": 698,
+  "dropped_no_before_or_close": 50,
+  "with_before_and_close": 648,
+  "with_after_within_3h": 225,
+  "dropped_no_after_within_3h": 423,
+  "m1_after_to_close": {
+   "mean": -0.0033,
+   "se": 0.0068,
+   "n": 225,
+   "games": 89
+  },
+  "m2_before_to_after": {
+   "mean": -0.0167,
+   "se": 0.0099,
+   "n": 225,
+   "games": 89
+  },
+  "m3_before_to_close_same_events": {
+   "mean": -0.02,
+   "se": 0.0124,
+   "n": 225,
+   "games": 89
+  },
+  "before_to_close_all": {
+   "mean": -0.0062,
+   "se": 0.0083,
+   "n": 648,
+   "games": 127
+  },
+  "after_minutes_median": 70.0,
+  "share_moved_by_after": 0.462,
+  "share_moved_after_to_close": 0.364,
+  "share_after_to_close_toward_news": 0.178,
+  "share_after_to_close_away_from_news": 0.187
+ },
+ "totals_offensive_starters_toward_under": {
+  "reports": 48,
+  "dropped_no_before_or_close": 5,
+  "with_before_and_close": 43,
+  "with_after_within_3h": 14,
+  "dropped_no_after_within_3h": 29,
+  "m1_after_to_close": {
+   "mean": 0.2143,
+   "se": 0.2065,
+   "n": 14,
+   "games": 14
+  },
+  "m2_before_to_after": {
+   "mean": -0.0714,
+   "se": 0.1503,
+   "n": 14,
+   "games": 14
+  },
+  "m3_before_to_close_same_events": {
+   "mean": 0.1429,
+   "se": 0.2964,
+   "n": 14,
+   "games": 14
+  },
+  "before_to_close_all": {
+   "mean": 0.093,
+   "se": 0.2005,
+   "n": 43,
+   "games": 38
+  },
+  "after_minutes_median": 70.0,
+  "share_moved_by_after": 0.429,
+  "share_moved_after_to_close": 0.214,
+  "share_after_to_close_toward_news": 0.143,
+  "share_after_to_close_away_from_news": 0.071
+ },
+ "verdict": {
+  "measure_1": {
+   "mean": 0.0811,
+   "se": 0.1269,
+   "n": 37,
+   "games": 35
+  },
+  "min_events": 40,
+  "result": "too small to judge"
+ }
+}

@@ -837,3 +837,27 @@ multipliers (A) were better on 2 of 4 measures and a per-spread push factor (B) 
 about 1 standard error or less. Neither passed tuning, so the holdout (2015-2018) was not read. Plan: Project
 doc `claude/plan-push-rate-by-spread-test-2026-12-28.md`; `python experiments/push_by_spread_test.py --cfb`;
 scores in `experiments/out/push_by_spread_test_cfb.json`. Nothing on the college board changed.
+
+## College availability reports and line moves (Dec 29, 2026): too small to judge, and nothing to be early on (`experiments/cfb_availability_report_line_moves.py`)
+
+A read-only check, not a model test: it could keep nothing. Pre-set rule: CFB/NFL Model project doc
+`claude/plan-cfb-availability-report-line-moves-check-2026-12-29.md`; results
+`claude/cfb-availability-report-line-moves-check-results-2026-12-29.md`. Nothing on the boards changed. No Odds API
+credits. The question: after a conference availability report lists a starter as newly Out, do DraftKings and FanDuel
+spreads keep moving toward that news? Reports from Nov 4 to Dec 28, 2026 (`data/cfb/availability/2026/conf_log.csv`),
+bowls left out; lines from the market log. A starter is a player with at least half his team's top snap total on his side
+of the ball (PFF snaps, private; counts only here).
+
+| Signed move, points against the team with the newly-Out starter | Mean ± SE | Reports |
+|---|---|---|
+| 1 First snapshot after the report (within 3 hours) to the close (judged) | +0.08 ± 0.13 | 37 |
+| 2 Last snapshot before the report to the first after | −0.06 ± 0.11 | 37 |
+| 3 Before the report to the close, every report with both | −0.11 ± 0.12 | 90 |
+| Same as row 1, reports with no newly-Out starter (ordinary drift) | −0.00 ± 0.01 | 225 |
+
+Verdict by the rule: too small to judge (37 reports with a snapshot inside 3 hours; 40 needed). The wider read says the
+same thing more plainly: across all 90 reports the spread did not move toward the news at all by the close, at
+DraftKings/FanDuel or at Pinnacle (−0.06 ± 0.12 on 96). A starter by snaps is mostly a lineman or a defender, and the
+line does not react to one. The four newly-Out starting quarterbacks did move it (+0.9 ± 0.6 points before to close), but
+four is not a sample. Limits: 53 of 90 reports had no snapshot within 3 hours (midweek evening reports); 75% of listed
+players matched a snap history; eight weeks of one season.
