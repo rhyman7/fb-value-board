@@ -1,112 +1,4 @@
 {
-"ARIZ|C. Rusk": {
-"team": "ARIZ",
-"name": "C. Rusk",
-"pos": "TE",
-"d": "Q",
-"injury": "Leg",
-"updated": "2026-10-10",
-"season": false
-},
-"ARIZ|C. Warren III": {
-"team": "ARIZ",
-"name": "C. Warren III",
-"pos": "RB",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-10",
-"season": false
-},
-"ARIZ|D. Austin": {
-"team": "ARIZ",
-"name": "D. Austin",
-"pos": "S",
-"d": "O",
-"injury": "",
-"updated": "2026-09-25",
-"season": false
-},
-"ARIZ|Giovanni Richardson": {
-"team": "ARIZ",
-"name": "Giovanni Richardson",
-"pos": "WR",
-"d": "Q",
-"injury": "Hamstring",
-"updated": "2026-10-10",
-"season": false
-},
-"ARIZ|M. Harris": {
-"team": "ARIZ",
-"name": "M. Harris",
-"pos": "LB",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-10",
-"season": false
-},
-"ARIZ|S. Brennan": {
-"team": "ARIZ",
-"name": "S. Brennan",
-"pos": "WR",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-10",
-"season": false
-},
-"ARIZ|T. Spivey": {
-"team": "ARIZ",
-"name": "T. Spivey",
-"pos": "WR",
-"d": "O",
-"injury": "Ankle",
-"updated": "2026-10-04",
-"season": false
-},
-"ARMY|B. Mott": {
-"team": "ARMY",
-"name": "B. Mott",
-"pos": "WR",
-"d": "O",
-"injury": "",
-"updated": "2026-10-17",
-"season": true
-},
-"ARMY|Brady Anderson": {
-"team": "ARMY",
-"name": "Brady Anderson",
-"pos": "WR",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"ARMY|Noah Dolbin": {
-"team": "ARMY",
-"name": "Noah Dolbin",
-"pos": "WR",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"ARMY|Parker Poloskey": {
-"team": "ARMY",
-"name": "Parker Poloskey",
-"pos": "TE",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"ARMY|R. Boyle": {
-"team": "ARMY",
-"name": "R. Boyle",
-"pos": "TE",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
 "AUB|E. Smith": {
 "team": "AUB",
 "name": "E. Smith",
@@ -141,7 +33,7 @@
 "d": "O",
 "injury": "Knee",
 "updated": "2026-09-05",
-"season": false
+"season": true
 },
 "BAY|T. Williams Jr.": {
 "team": "BAY",
@@ -240,24 +132,6 @@
 "d": "O",
 "injury": "",
 "updated": "2026-08-11",
-"season": false
-},
-"DUKE|A. Pellicciotta": {
-"team": "DUKE",
-"name": "A. Pellicciotta",
-"pos": "S",
-"d": "O",
-"injury": "",
-"updated": "2026-10-19",
-"season": false
-},
-"DUKE|C. Salas": {
-"team": "DUKE",
-"name": "C. Salas",
-"pos": "K",
-"d": "O",
-"injury": "",
-"updated": "2026-10-12",
 "season": true
 },
 "FLA|Aaron Philo": {
@@ -285,7 +159,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-09-05",
-"season": false
+"season": true
 },
 "FLA|V. Brown III": {
 "team": "FLA",
@@ -537,7 +411,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-10-08",
-"season": false
+"season": true
 },
 "LT|Dylone Brooks": {
 "team": "LT",
@@ -548,14 +422,14 @@
 "updated": "2026-10-19",
 "season": false
 },
-"MIA|C. Brown": {
+"MIA|CharMar Brown": {
 "team": "MIA",
-"name": "C. Brown",
+"name": "CharMar Brown",
 "pos": "RB",
 "d": "O",
 "injury": "Lower Body",
 "updated": "2026-09-21",
-"season": false
+"season": true
 },
 "MIA|J. Moore": {
 "team": "MIA",
@@ -654,7 +528,7 @@
 "d": "O",
 "injury": "Knee",
 "updated": "2026-09-28",
-"season": false
+"season": true
 },
 "NDSU|B. Toliver": {
 "team": "NDSU",
@@ -663,7 +537,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-10-09",
-"season": false
+"season": true
 },
 "NDSU|B. Walton": {
 "team": "NDSU",
@@ -681,7 +555,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-10-09",
-"season": false
+"season": true
 },
 "NDSU|C. LeGrant": {
 "team": "NDSU",
@@ -699,7 +573,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-10-09",
-"season": false
+"season": true
 },
 "NDSU|DJ Scott": {
 "team": "NDSU",
@@ -717,7 +591,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-10-09",
-"season": false
+"season": true
 },
 "NDSU|Nyeoti Punni": {
 "team": "NDSU",
@@ -780,7 +654,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-10-19",
-"season": false
+"season": true
 },
 "OHIO|H. Grand": {
 "team": "OHIO",
@@ -933,7 +807,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-09-12",
-"season": false
+"season": true
 },
 "SC|D. Stewart": {
 "team": "SC",
@@ -960,7 +834,7 @@
 "d": "O",
 "injury": "Lower Body",
 "updated": "2026-08-17",
-"season": true
+"season": false
 },
 "SC|J. Peak": {
 "team": "SC",
@@ -1014,7 +888,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-09-29",
-"season": false
+"season": true
 },
 "SMU|L. Rhodes": {
 "team": "SMU",
@@ -1023,7 +897,7 @@
 "d": "O",
 "injury": "Knee",
 "updated": "2026-08-26",
-"season": false
+"season": true
 },
 "SMU|M. Uter": {
 "team": "SMU",
@@ -1203,7 +1077,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-08-22",
-"season": false
+"season": true
 },
 "USC|C. Simms": {
 "team": "USC",
@@ -1212,7 +1086,7 @@
 "d": "O",
 "injury": "Knee",
 "updated": "2026-10-02",
-"season": false
+"season": true
 },
 "USC|Deshonne Redeaux": {
 "team": "USC",
@@ -1230,7 +1104,7 @@
 "d": "O",
 "injury": "",
 "updated": "2026-08-11",
-"season": false
+"season": true
 },
 "USC|K. Reddick": {
 "team": "USC",
@@ -1293,69 +1167,6 @@
 "d": "Q",
 "injury": "",
 "updated": "2026-10-18",
-"season": false
-},
-"VT|B. Davis": {
-"team": "VT",
-"name": "B. Davis",
-"pos": "RB",
-"d": "O",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"VT|B. Meadows": {
-"team": "VT",
-"name": "B. Meadows",
-"pos": "OG",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"VT|K. Altuner": {
-"team": "VT",
-"name": "K. Altuner",
-"pos": "OG",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"VT|L. Stuewe": {
-"team": "VT",
-"name": "L. Stuewe",
-"pos": "WR",
-"d": "O",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"VT|M. Cunningham": {
-"team": "VT",
-"name": "M. Cunningham",
-"pos": "OG",
-"d": "Q",
-"injury": "",
-"updated": "2026-10-17",
-"season": false
-},
-"VT|S. Peterkin": {
-"team": "VT",
-"name": "S. Peterkin",
-"pos": "WR",
-"d": "O",
-"injury": "Foot",
-"updated": "2026-10-17",
-"season": false
-},
-"VT|T. Heath": {
-"team": "VT",
-"name": "T. Heath",
-"pos": "WR",
-"d": "O",
-"injury": "",
-"updated": "2026-10-17",
 "season": false
 },
 "WAKE|E. Otieno": {

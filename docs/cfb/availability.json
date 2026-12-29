@@ -1,58 +1,6 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2026-12-28T17:37Z",
- "today": "2026-12-28",
- "teams": {
-  "Miami": {
-   "conf": "CFP",
-   "abbr": "MIA",
-   "report": "Initial",
-   "published": "2026-12-27",
-   "posted": "19:10:00",
-   "game_date": "2026-12-30",
-   "game_time": "18:30:00",
-   "opponent": "Utah",
-   "players": [
-    {
-     "name": "Joshua Moore",
-     "pos": "WR",
-     "number": "3",
-     "status": "Probable",
-     "season_out": false
-    },
-    {
-     "name": "CharMar Brown",
-     "pos": "RB",
-     "number": "6",
-     "status": "Out",
-     "season_out": true
-    },
-    {
-     "name": "Javian Mallory",
-     "pos": "RB",
-     "number": "21",
-     "status": "Questionable",
-     "season_out": false
-    },
-    {
-     "name": "Romanas \"OJ\" Frederique Jr.",
-     "pos": "DB",
-     "number": "29",
-     "status": "Doubtful",
-     "season_out": false
-    }
-   ]
-  },
-  "Utah": {
-   "conf": "CFP",
-   "abbr": "UTAH",
-   "report": "Initial",
-   "published": "2026-12-27",
-   "posted": "19:10:00",
-   "game_date": "2026-12-30",
-   "game_time": "18:30:00",
-   "opponent": "Miami",
-   "players": []
-  }
- }
+ "fetched": "2026-12-29T17:38Z",
+ "today": "2026-12-29",
+ "teams": {}
 }
