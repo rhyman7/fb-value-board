@@ -4119,3 +4119,29 @@ Seen-season record, for the file only: alternate under 24-3, +24.4% ± 8.6%; the
 matched a close with a rung at exactly 6 above. Limits: closing prices, not the day-before prices a bettor would
 take; 2026 has no stored alternate totals; no Kalshi history. The forward rule (a tag with no stake, read once at
 40 graded bets) is written in the plan and not started.
+
+## NFL week-ahead ("lookahead") lines (Dec 28, 2026): not kept
+
+Spreads failed the tuning gate; totals cleared it and were too small to judge on the holdout (35 bets, under the plan's
+40), and better by 1 SE on 1 of 3 measures there. Nothing on the boards changed. Plan before any week-ahead line was
+scored: Project doc `claude/plan-nfl-lookahead-lines-test-2026-12-28.md`; results
+`claude/nfl-lookahead-lines-test-results-2026-12-28.md`. Script `experiments/nfl_lookahead_test.py`, output
+`experiments/out/nfl_lookahead_test_{tuning,holdout}.json`. Each stage ran twice with identical output. No Odds API credits.
+
+The bet: on the Wednesday 16:00 UTC snapshot of the week before, the model's side when its number is 2+ points from the
+spread or 3+ from the total, at the better of DraftKings and FanDuel. The model is the raw walk-forward with no starters,
+injuries or weather and ratings one week staler than the opener test's (each game's `order` moved back a week, trained the
+same way). Regular season weeks 2-18. Measures: closing line value against Pinnacle's close in points and in percent, and
+percent against the same game's opener bet (0 when there is none). Standard errors clustered by week.
+
+| | Bets | CLV, points | CLV, % | Against waiting, % | Record, return |
+|---|---|---|---|---|---|
+| Spreads, tuning 2023-24 | 179 | +0.88 ± 0.17 | −0.05 ± 1.00 | +0.17 ± 1.00 | 84-94-1, −10.0% ± 8.3% |
+| Totals, tuning 2023-24 | 79 | +1.35 ± 0.31 | +3.76 ± 1.46 | +2.52 ± 1.46 | 44-34-1, +7.6% ± 10.1% |
+| Totals, holdout 2025 | 35 | +1.11 ± 0.26 | +1.45 ± 1.59 | +0.27 ± 1.58 | 20-15, +8.1% ± 19.2% |
+
+The spread holdout was not read. The line does move toward the week-ahead bet (about half a point by Monday's open, about
+a point by the close), but on spreads that is worth no more than the vig. 2019-25 had already been seen for the opener
+rule, and the week-ahead side matched the opener side in 131 of 134 games that had both. Week 18 has no week-ahead line
+(16 games a season, the only drops). Found on the way: the stored Wednesday and Friday snapshots (2023-25) hold next
+week's DraftKings and FanDuel lines for every game of weeks 2-17.
