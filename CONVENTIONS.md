@@ -872,7 +872,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   both together; `tests/test_fail_streaks.py`. A workflow added to a schedule or chain goes into `STREAKS`. **The Watchdog
   keeps itself going:** each run ends by waiting until the next check is due, at most 1 hour (5 until
   Dec 22, 2026), and starting the next run, since a schedule can't fix a schedule that doesn't fire; a two-hourly cron only
-  revives the chain. To stop it, set the repository variable `WATCHDOG_CHAIN` to `off` (basketball's Watchdog
+  revives the chain. When the check itself fails and gives no wait (GitHub's checkout hung on Dec 26 and Dec 29, 2026), the next check
+  starts 3 minutes later (20 until Dec 29, 2026, second review F6: the wait made a check miss the shadow build's start
+  window before the Dec 28 Monday night game). To stop it, set the repository variable `WATCHDOG_CHAIN` to `off` (basketball's Watchdog
   will then say once a day that it has stopped). **Stopped or unpublished (second review F17 and F31, Dec 23, 2026;
   `quiet_alerts`):** it also raises an alert when basketball's Watchdog has had no run for 1.5 hours; when a board's
   live page is an older build than `main` for over an hour after the first build it missed; and when the shadow
