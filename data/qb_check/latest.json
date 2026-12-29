@@ -1,38 +1,22 @@
 {
- "checked_utc": "2026-12-28T17:49:29Z",
- "games": 17,
- "compared": 2,
- "not_in_nfelo": 30,
+ "checked_utc": "2026-12-29T17:46:00Z",
+ "games": 16,
+ "compared": 0,
+ "not_in_nfelo": 32,
  "disagree": [],
  "changed": false,
  "key": [],
  "own": [
   {
-   "game_id": "2026_17_BUF_MIA",
-   "team": "MIA",
-   "card": "Kyle McCord",
-   "passes_to": "Malik Willis"
-  },
-  {
    "game_id": "2026_17_MIN_NYJ",
    "team": "NYJ",
    "card": "Geno Smith",
    "passes_to": "Cade Klubnik"
-  },
-  {
-   "game_id": "2026_17_LV_ARI",
-   "team": "ARI",
-   "card": "Kedon Slovis",
-   "passes_to": "Carson Beck"
   }
  ],
  "books": [],
  "conflict_key": [
-  "own|2026_17_BUF_MIA|MIA|Kyle McCord|Malik Willis",
-  "own|2026_17_LV_ARI|ARI|Kedon Slovis|Carson Beck",
   "own|2026_17_MIN_NYJ|NYJ|Geno Smith|Cade Klubnik"
  ],
- "conflict_new": [
-  "own|2026_17_MIN_NYJ|NYJ|Geno Smith|Cade Klubnik"
- ]
+ "conflict_new": []
 }
