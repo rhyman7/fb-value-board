@@ -549,6 +549,8 @@ def raw_projection(p: pd.DataFrame, att_model: Lin, car_model: Lin) -> pd.DataFr
     team_td = (p["imp_pts"].clip(3, 45) / 7.6)
     team_ptd, team_rtd = team_td * p["ptd_share"], team_td * (1 - p["ptd_share"])
     rz_t = (p["targets_p"] * p["rz_tgt_rate"])
+    if C.REC_TD_POS_WEIGHT:                                               # waiting: nfl-rec-td-position-weight
+        rz_t = rz_t * p["group"].map(C.REC_TD_POS_WEIGHTS).fillna(1.0)
     rz_c = (p["carries_p"] * (0.5 * p["rz_car_rate"] + 0.5 * p["gl_car_rate"] * 2))
     key = [p["game_id"], p["team"]]
     p["rec_td_p"] = team_ptd * rz_t / rz_t.groupby(key).transform("sum").replace(0, np.nan)

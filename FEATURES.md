@@ -4085,6 +4085,11 @@ backs down 3 to 4 points. Prices matched to a projection: 91%, 90%, 85% (close) 
 (snapshot) for 2023-25, under 95% each season; the unmatched are lower-chance players (books' chance
 about 11% against 16% for the matched).
 
+Recorded waiting on Ryan's choice, Dec 28, 2026: `REC_TD_POS_WEIGHT = False` in `nflmodel/config.py`
+[whats_live: nfl-rec-td-position-weight], with a shadow column logging it on. With the switch on,
+`players.walk_forward` reproduces version A to the last digit (checked on 2024-26, bet-time). It is read at
+the fall 2027 recheck on games from the merge through 2027 week 8; the row holds the rule.
+
 ## NFL forecast-wind under as a single alternate total: a price check (Dec 28, 2026): Ryan's call, nothing kept
 
 From the Dec 4 weather-teaser write-up's untested lead. Plan before any alternate price in a wind game was read:

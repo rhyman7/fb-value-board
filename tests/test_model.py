@@ -306,6 +306,35 @@ def test_player_shares_and_starter():
     assert r.loc[r["att_share"] == 1, "player_id"].tolist() == ["returning"]
 
 
+def test_rec_td_position_weight_is_off_and_moves_only_receiving_tds(monkeypatch):
+    """Waiting row nfl-rec-td-position-weight (Dec 28, 2026): off, the share is targets x red zone rate;
+    on, a back's share is weighted down and a receiver's up, the team's receiving TDs still add up, and
+    no other raw projection moves."""
+    from nflmodel import config as C, players as PL
+    assert C.REC_TD_POS_WEIGHT is False
+    base = dict(game_id="g", team="PHI", opp="DAL", season=2026, week=7, t=1, played=False, def_ypt=1, def_catch=1, imp_pts=24.0, ptd_share=0.6, catch=0.65, ypt=8.0, ypc=4.2, def_ypc=1.0,
+                comp=0.64, def_comp=1.0, ypa=7.0, def_ypa=1.0, int_rate=0.02, rz_tgt_rate=0.1, rz_car_rate=0.1, gl_car_rate=0.03,
+                car_share_raw=0.0, att_share_raw=0.0, tgt_share_raw=0.0, prev_qb="qb", active=1)
+    p = pd.DataFrame([dict(base, player_id="qb", group="QB", att_share_raw=0.9),
+                      dict(base, player_id="rb", group="RB", tgt_share_raw=0.2, car_share_raw=0.7),
+                      dict(base, player_id="wr", group="WR", tgt_share_raw=0.5),
+                      dict(base, player_id="te", group="TE", tgt_share_raw=0.3)])
+    for c in PL.VOL_FEATS:
+        p[c] = 1.0
+    const = type("M", (), {"predict": lambda self, X: np.full(len(X), 35.0)})()
+    off = PL.raw_projection(p, const, const).set_index("player_id")
+    assert abs(off.loc["rb", "rec_td_p"] / off.loc["wr", "rec_td_p"] - 0.4) < 1e-9          # by targets alone
+    monkeypatch.setattr(C, "REC_TD_POS_WEIGHT", True)
+    on = PL.raw_projection(p, const, const).set_index("player_id")
+    w = C.REC_TD_POS_WEIGHTS
+    assert abs(on.loc["rb", "rec_td_p"] / on.loc["wr", "rec_td_p"] - 0.4 * w["RB"] / w["WR"]) < 1e-9
+    assert on.loc["rb", "rec_td_p"] < off.loc["rb", "rec_td_p"] and on.loc["wr", "rec_td_p"] > off.loc["wr", "rec_td_p"]
+    assert abs(on["rec_td_p"].sum() - off["rec_td_p"].sum()) < 1e-9                          # one team pool
+    for c in PL.STATS:
+        if c != "rec_td":
+            assert np.allclose(on[c + "_p"], off[c + "_p"])
+
+
 def test_archive_freezes_at_kickoff_and_grades(tmp_path):
     from nflmodel import archive as A
     games = pd.DataFrame([{"game_id": "2026_07_A_B", "gameday": pd.Timestamp("2026-10-25"), "gametime": "13:00",

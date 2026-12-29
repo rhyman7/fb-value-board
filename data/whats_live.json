@@ -930,6 +930,25 @@
       "prs": [457],
       "kept": "fix",
       "why": "Switched off by fix H2 (Dec 13, 2026) because its tails were clipped to 0.1% and 99.9%; the docs had described only its effect in the middle. Its shadow column logs the board with the clipped map on, for comparison only."
+    },
+    {
+      "id": "nfl-rec-td-position-weight",
+      "status": "waiting",
+      "league": "NFL",
+      "area": "Player projections",
+      "title": "A position weight in the receiving touchdown share (version A)",
+      "basis": "Kept under the rule, 10 of 10 (Dec 28, 2026 pre-set test, version A; smallest holdout or price gain 1.8 SE), but the 2019-25 holdout and the 2023-25 prices were the seasons that produced the idea, so the pass is weak evidence. Recorded waiting on Ryan's choice, Dec 28, 2026 (option 1 of waiting, apply or close)",
+      "what": "Each player's projected targets x red zone target rate is multiplied by his position's weight (running backs 0.673, wide receivers 1.094, tight ends 1.045; from 2014-18) before a team's passing touchdowns are split, so a back's target counts for less than a receiver's. It moves receiving touchdown projections and the anytime-TD chance (Players, Props, the touchdown lists, Parlays legs): backup backs down about a point, a team's top receivers up about a point, lead backs down 3 to 4 points. Rushing touchdowns, every yardage and volume stat, quarterbacks' passing, college and the game model are unchanged.",
+      "flip": {"boards": ["nfl"], "note": "Waiting, so switched off: the flip turns it on.", "edits": [{"file": "nflmodel/config.py", "find": "REC_TD_POS_WEIGHT = False", "to": "REC_TD_POS_WEIGHT = True"}]},
+      "settings": [{"label": "REC_TD_POS_WEIGHT", "file": "nflmodel/config.py", "regex": "^REC_TD_POS_WEIGHT = (\\S+)"}, {"label": "REC_TD_POS_WEIGHTS", "file": "nflmodel/config.py", "regex": "^REC_TD_POS_WEIGHTS = (\\{[^}]*\\})"}],
+      "off": "It is off: REC_TD_POS_WEIGHT = False in nflmodel/config.py. The flip turns it on.",
+      "unseen": "NFL games kicked off after this row was merged (2026 week 17 on); the Dec 28 test and the W6 diagnosis read 2014-25 and 2026 to week 16.",
+      "rule": "Goes on only if, on WR/TE/RB who played in NFL games kicked off from the first Shadow columns run after the merge through 2027 week 8 (shadow column against live, last pre-kickoff rows), it is better on all 4 measures: anytime-TD Brier for players with a live chance of 5% or more, by at least 1 paired SE clustered by game; squared miss of receiving touchdowns for players with 1+ projected reception; Brier at the DraftKings/FanDuel anytime-TD prices at the pricing snapshot and at the close, with the books' own Brier reported beside them. Read at the fall 2027 recheck (Nov 3, 2027), not in January 2027: weeks 17-18 and the playoffs are about 45 games, under the 100 the rule asks for. Better on all 4 but under 1 SE on the anytime-TD Brier: it stays waiting and comes to Ryan. Worse on any: the row is removed. Never switched on without Ryan's OK.",
+      "code": ["nflmodel/config.py", "nflmodel/players.py"],
+      "docs": ["claude/position-rec-td-share-test-results-2026-12-28.md", "claude/plan-position-rec-td-share-test-2026-12-28.md", "claude/w6-td-chances-vs-books-results-2026-12-28.md", "FEATURES.md: a position term in the receiving touchdown projection"],
+      "prs": [770],
+      "since": "2026-12-28",
+      "why": "W6 diagnosis, Dec 28: running backs' receiving touchdowns were projected about 40% high and wide receivers' about 11% low in 2019-22, 2023-25 and 2026, because the share has no position term. Version A was better on every measure, but only a little (about 4% of the books' lead at the close), it lowers lead backs who were already low, and the seasons that passed it are the ones that suggested it. So it waits in shadow for games it has not seen."
     }
   ]
 }
