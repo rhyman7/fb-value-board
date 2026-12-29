@@ -1789,6 +1789,23 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
   setting that moves everything) is judged whole. A piece split out after the results are seen is a
   trade-off, so it waits (above): the seasons that picked the piece cannot also confirm it (the
   Nov 17 role-change pieces and the Nov 29 RB rushing-yards lead are examples).
+- **A bundled test lists each part on its own (from Dec 29, 2026, Ryan).** A test whose candidate
+  changes more than one thing (two or more inputs, settings or steps that could each be switched on
+  without the others) is a bundle. Its plan, saved before the run, lists each part as its own
+  lettered version (that part alone against the current model) beside the whole bundle, and gives
+  each its own measures and, where it can reach a prop, its own props check. A bundle is not run
+  until its plan does. Each listed part is taken through the tuning seasons and the holdout on its
+  own, like a piece above: "one version chosen on tuning" still applies between different forms of
+  the same part, not between parts. A listed part that passes the keep rule alone is a clean keep
+  (provisional like any other) even if the bundle or another part fails. The plan also says, before
+  the run, what goes live when more than one version passes. If it doesn't: the whole bundle is kept
+  when it passes; if it fails and exactly one part passes, that part is kept; if it fails and two or
+  more parts pass, they are a trade-off and wait, because their combination was never scored and
+  the pieces' effects don't add up. If the parts cannot be separated, the plan says so and the
+  change is judged whole. A part pulled out after the results are seen is still a trade-off and
+  waits. This is about parts of a change, not measures: a part must still pass every one of its own
+  measures, and a measure dropped after the results are seen makes a trade-off. Plans saved before
+  Dec 29, 2026 are not rewritten. Cost accepted: each listed part is one more read of the holdout.
 - Every model test includes a props check where relevant.
 - **The board's player fit is not the tests' fit (found Nov 19, 2026; `claude/board-fit-vs-test-fit-2026-11-19.md`).**
   The boards call `players.walk_forward(ptable, first_test=season)`, which ties the calibration history to the
