@@ -20,6 +20,11 @@ from . import odds as O
 # is still shopped and shown in "Every book", marked `mine: False` at stake 0, as a price to compare.
 BET_BOOKS = L.MY_BOOKS
 
+
+def bet_books() -> tuple:
+    """BET_BOOKS as of now: ledger.my_books(), which drops Kalshi from ledger.KALSHI_UNTIL on (F19)."""
+    return L.my_books()
+
 DEFAULT_PRICE = -110.0  # used when a spread or total has no recorded price
 
 
@@ -272,17 +277,18 @@ def with_post_at(out: dict) -> dict:
     quotes sort after his (H-D1, Dec 13, 2026)."""
     def chance(q):
         return q["p_post"] if q.get("p_post") is not None else q["prob"] * (1 - q["p_push"])
+    mine_now = bet_books()
     for k, qs in out.items():
         # H-D1 (Dec 13, 2026): a book Ryan does not bet (BetMGM) is a price to see, never a stake.
         # The sharp book keeps its own quote untouched (derivs.entries reads it as the reference).
         for q in qs:
-            q["mine"] = q["book"] in BET_BOOKS
+            q["mine"] = q["book"] in mine_now
             if not q["mine"] and q["book"] != "pinnacle":
                 q["stake"] = 0.0
         qs.sort(key=lambda x: (not x["mine"], -x["ev"]))      # his books first, best EV first
         retail = [float(O.expected_value(chance(q), q["odds_net"], q["p_push"])) for q in qs
                   if q["mine"] and q["book"] != "kalshi"]   # post_match: DraftKings and FanDuel only
         for q in qs:
-            if q["book"] == "kalshi":
+            if q["book"] == "kalshi" and q["mine"]:        # F19: no ceiling at a book he can't use
                 q.update(O.kalshi_post_at(chance(q), q["p_push"], max(retail) if retail else None))
     return out

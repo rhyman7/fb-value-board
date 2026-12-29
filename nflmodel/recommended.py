@@ -135,6 +135,16 @@ STATUS["nfl_prop_under"] = "held"
 HELD = {k for k, v in STATUS.items() if v == "held"}
 NAMES = {k: n for k, _, n, *_ in TRACKS}
 
+
+def rule_text(rule: str) -> str:
+    """A track's rule sentence as published. While Kalshi is one of Ryan's books (ledger.KALSHI_UNTIL
+    None) it is the sentence in TRACKS, unchanged. From that date the sentence names DraftKings and
+    FanDuel, and says when Kalshi stopped counting; picks already published are not touched (F19)."""
+    if L.kalshi_mine():
+        return rule
+    new = rule.replace("DraftKings, FanDuel and Kalshi", "DraftKings and FanDuel").replace("DraftKings, FanDuel or Kalshi", "DraftKings or FanDuel")
+    return new if new == rule else f"{new} From {L.KALSHI_UNTIL}: Kalshi is no longer one of the books."
+
 COLS = ["row_id", "track", "league", "at", "season", "week", "game_id", "data_id", "kickoff", "label", "market", "side",
         "pick", "book", "line", "odds", "model", "opener", "legs", "built"]
 RES_COLS = L.RES_COLS
@@ -201,7 +211,8 @@ def _dec(a: float) -> float:
 
 
 def _mine(b: dict) -> list[dict]:
-    return [q for q in (b.get("books") or []) if str(q.get("book", "")).lower() in MY_BOOKS and _ok(q.get("odds"))]
+    mine_now = L.my_books()            # a pick is published at his books as of now (F19: Kalshi until ledger.KALSHI_UNTIL)
+    return [q for q in (b.get("books") or []) if str(q.get("book", "")).lower() in mine_now and _ok(q.get("odds"))]
 
 
 def _book_gap(b: dict, g: dict, q: dict) -> float | None:
@@ -667,7 +678,7 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
         if key == "nfl_wong_teaser":
             lg_ = legs[legs["row_id"].isin(set(x.loc[(x["track"] == key) & x["result"].isin(["W", "L", "P"]), "row_id"]))]
             extra = {"legs_close": round(float(lg_["leg_close_prob"].astype(float).mean()), 4) if len(lg_) else None, "legs_close_n": int(len(lg_))}
-        tracks.append({"key": key, "name": name, "rule": rule, "before": before, "status": STATUS[key], **rec, **extra, **flag_extra,
+        tracks.append({"key": key, "name": name, "rule": rule_text(rule), "before": before, "status": STATUS[key], **rec, **extra, **flag_extra,
                        "to_go": max(0, NEED - rec["graded"])})
     weeks, run = [], 0.0
     for (s, w), y in one.groupby(["season", "week"], sort=True):

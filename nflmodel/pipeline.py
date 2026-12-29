@@ -288,6 +288,8 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
             "seasons_of_data": f"{C.FIRST_SEASON}-{season}",
             "kelly_fraction": C.KELLY_FRACTION, "max_stake": C.MAX_STAKE, "max_game_stake": C.MAX_GAME_STAKE,
             "haircut": haircut, "haircut_on": bool(C.EDGE_HAIRCUT), "haircut_factor": h_factor,
+            "my_books": list(ledger.my_books()),   # the books that may make a bet now (ledger.my_books; F19)
+            "kalshi_until": ledger.KALSHI_UNTIL,    # None while Kalshi is one of them
             "haircut_note": ("the share of its claimed edge that showed up in the last eight seasons' graded bets is too small to tell from zero"
                              if h_capped else None),
             "colors": {k: list(v) for k, v in C.TEAM_COLORS.items()},
