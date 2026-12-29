@@ -90,6 +90,13 @@ def problems(data: dict) -> list[str]:
             seen.add(e["id"])
             if e.get("status") != STATUS[sec]:
                 out.append(f"{e['id']}: \"status\" is {e.get('status')!r}; rows in \"{sec}\" are {STATUS[sec]!r}")
+            if e.get("read") is not None:      # a row another task reads, on its own date (F44, Dec 29, 2026)
+                try:
+                    date.fromisoformat(e["read"]["date"])
+                    if not e["read"]["task"]:
+                        raise ValueError
+                except (KeyError, TypeError, ValueError):
+                    out.append(f"{e['id']}: \"read\" needs a \"date\" (YYYY-MM-DD) and the \"task\" that reads it")
             if sec == "waiting" and (not e.get("flip") or "skip" in e["flip"]):
                 out.append(f"{e['id']}: a waiting row needs a flip that turns it on (its shadow column), not a skip")
             if sec == "applied" and e.get("since", "") >= WAITING_FROM and not e.get("before_0_3"):
@@ -172,6 +179,13 @@ def edge_extras(applied: list, rc: dict, by: dict) -> tuple[str, str]:
     return timeline, filters
 
 
+def read_note(e: dict) -> str:
+    """A row that is not read by the main recheck run says when it is read and by which task
+    ("read": {"date", "task"} in data/whats_live.json; second review F44, Dec 29, 2026)."""
+    r = e.get("read")
+    return f'<br><small>Read {day(r["date"])}: {esc(r["task"])}</small>' if r else ""
+
+
 def render(data: dict) -> str:
     applied, waiting, fitted, groups = data["applied"], data.get("waiting", []), data.get("fitted", []), data["groups"]
     rc = data["recheck"]
@@ -195,7 +209,7 @@ def render(data: dict) -> str:
 <td class="l t"><strong>{esc(e['title'])}</strong></td><td class="l">{settings_html(e)}</td>
 <td class="w">{esc(e['why'])}</td><td class="w">{esc(e['rule'])}</td></tr>""" for e in fitted)
     held_rows = "".join(f"""<tr id="{esc(e['id'])}"><td class="l"><span class="chip {esc(e['league'].lower())}">{esc(e['league'])}</span></td>
-<td class="l t"><strong>{esc(e['title'])}</strong><br><small>Waiting since {day(e['since'])}</small></td><td class="l">{settings_html(e)}</td>
+<td class="l t"><strong>{esc(e['title'])}</strong><br><small>Waiting since {day(e['since'])}</small>{read_note(e)}</td><td class="l">{settings_html(e)}</td>
 <td class="w">{esc(e['why'])}</td><td class="w">{esc(e['rule'])}</td></tr>""" for e in waiting)
     group_html = "".join(f"""<article class="item group" id="{esc(g['id'])}"><header><span class="chip both">{esc(g['league'])}</span>
 <h3>{esc(g['title'])}</h3></header><p>{esc(g['what'])}</p><p class="rule"><strong>What decides them:</strong> {esc(g['rule'])}</p>
@@ -371,7 +385,7 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
   </div>
 </header>
 <header class="top-note">
-  <p class="note">The settings are read from the code each time this page is built, so they are what the boards are running. The rules were written before each test and are judged in the <strong>{esc(rc['task'])}</strong> run on {day(rc['date'])}. Basketball's list is on its own page: <a href="/bb-value-board/docs/whats-live/">What's live: basketball</a>.</p>
+  <p class="note">The settings are read from the code each time this page is built, so they are what the boards are running. The rules were written before each test and are judged in the <strong>{esc(rc['task'])}</strong> run on {day(rc['date'])}, except a waiting row that names its own read date under its title. Basketball's list is on its own page: <a href="/bb-value-board/docs/whats-live/">What's live: basketball</a>.</p>
 </header>
 <section aria-label="Summary">
   <div class="tiles">

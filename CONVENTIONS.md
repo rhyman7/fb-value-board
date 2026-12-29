@@ -1807,8 +1807,11 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
   those whose college seasons included bowls is in the Project doc
   `claude/plan-bowls-out-of-record-2026-12-20.md`). The forecast and prop logs keep every row; a read
   leaves the bowl rows out. NFL and basketball tests are unaffected.
-- **Anything kept is provisional.** It is rechecked on the next full season it has not seen and
-  removed if it is worse there. Why: the 2019-on holdout has been used by well over a hundred tests,
+- **Anything kept is provisional.** It is rechecked on the first games it has not seen, at the next
+  season-end recheck, and stays on only if it passes the bar under "One bar in January" below:
+  better on every measure there, the main one by at least 1 paired SE. Anything less, or a window
+  under about 100 scored units, moves it to waiting. (Until second review F44, Dec 29, 2026, this
+  line still said "removed if it is worse there", the bar "One bar" replaced on Dec 7.) Why: the 2019-on holdout has been used by well over a hundred tests,
   so a fresh season is the only real out-of-sample check left, and gains smaller than their standard
   error are as likely noise as signal (the Nov 4-6, 2026 college additions were 0.011 to 0.016 points
   better on the tested seasons and 0.015 worse on 2026). The January recheck judges everything kept
