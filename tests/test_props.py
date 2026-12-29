@@ -898,6 +898,7 @@ def test_props_build_writes_latest_rows_and_pricing_copy(tmp_path, monkeypatch):
     body = json.loads((tmp_path / "props" / "2026_w14.json").read_text())
     pricing = json.loads((tmp_path / "props" / "pricing" / "2026_w14.json").read_text())
     assert body["view"] == "latest" and body["priced_at"] == "2026-12-11 13:29:00"
+    assert body["times"] == "UTC"            # every bare time in the file is UTC (W11, Dec 29, 2026)
     assert [p["L"] for p in body["props"]] == [62.5] and [p["L"] for p in pricing["props"]] == [60.5]
     assert pricing["props"][0]["snap"] == "flag"
 

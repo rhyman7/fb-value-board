@@ -78,6 +78,7 @@ def test_upcoming_games_show_latest_prices_record_stays_first_seen(monkeypatch, 
     CB.build(now=dt.datetime(2026, 12, 16, 23, tzinfo=dt.timezone.utc), out_dir=tmp_path, payload={}, model=object())
     w = json.loads((tmp_path / "2026_w20.json").read_text())
     assert w["view"] == "latest_upcoming" and w["priced_at"] == "2026-12-16 21:00"
+    assert w["times"] == "UTC"
     up = {p["L"]: p for p in w["props"] if p["g"] == "2026_20_A_B"}
     assert set(up) == {50.5, 55.5} and up[50.5]["bk"] == {"fanduel": [110, -140]} and up[50.5]["fo"] == 0.48
     old = [p for p in w["props"] if p["g"] == "2026_20_C_D"]

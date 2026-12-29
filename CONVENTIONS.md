@@ -2510,6 +2510,12 @@ Ryan approved the "Results" mockup on Nov 30 ("go"). **Display only and screen o
   `/*NFL-ONLY*/` and cut from the college page (the script checks the number of blocks: update
   its count when adding one). Each page reads `props/` next to it, one file per week plus
   `index.json` and `outlook.json`:
+  - **Times in these files are UTC (Dec 29, 2026, tracker item W11).** A row's `at`, a week's
+    `priced_at` and the index's `updated` are written bare (`2026-12-28 13:43:36`; college to the
+    minute) from the prop log's UTC clock. Each week file, pricing copy and index says so in
+    `"times": "UTC"` (`propboard.TIMES`). The values keep their format: the pages read `priced_at`
+    as UTC and print it in Eastern time, and `propboard.SHADE_FROM` compares it as text. A row's
+    kickoff (`ko`) carries its own `Z`.
   - NFL: `docs/props/`, written by `nflmodel/propboard.py` on every props run from the
     append-only prop log. **Two views (Dec 9, 2026, Ryan's call):** the week files the page reads
     (`docs/props/<season>_w<WW>.json`, `"view": "latest"`) show each game's latest daily price run
