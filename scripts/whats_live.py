@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "data" / "whats_live.json"
 PAGE = ROOT / "docs" / "whats-live" / "index.html"
 REPO = "https://github.com/rhyman7/fb-value-board"
-SECTIONS = ("applied", "waiting", "fitted")     # live changes, trade-offs waiting (switched off), fitted values due a check
+SECTIONS = ("applied", "waiting", "fitted")     # live changes, changes waiting (switched off), fitted values due a check
 STATUS = {"applied": "live", "waiting": "waiting", "fitted": "live"}
 WAITING_FROM = "2026-12-03"                     # decision 0.3: rows applied on or after this date can't be trade-offs
 #   (from Dec 7, 2026; it was "after"). A row applied on Dec 3 before the decision (about 10:10 PM ET) carries
@@ -376,7 +376,7 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
 <section aria-label="Summary">
   <div class="tiles">
     <div class="tile"><span class="label">Provisional changes live</span><span class="value">{len(applied)}</span><span class="sub">{by['NFL']} NFL · {by['College']} college · {by['Both']} both boards</span></div>
-    <div class="tile"><span class="label">Trade-offs waiting</span><span class="value">{len(waiting)}</span><span class="sub">switched off; shadow column until the recheck</span></div>
+    <div class="tile"><span class="label">Changes waiting</span><span class="value">{len(waiting)}</span><span class="sub">switched off; shadow column until the recheck</span></div>
     <div class="tile"><span class="label">Fitted settings due a check</span><span class="value">{len(fitted)}</span><span class="sub">not model changes; checked on 2026 data</span></div>
     <div class="tile"><span class="label">Rechecked</span><span class="value">{day(rc['date']).split(',')[0]}</span><span class="sub">{day(rc['date']).split(', ')[1]}, once the 2026 season is in</span></div>
   </div>
@@ -392,8 +392,8 @@ footer.page {{ font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }}
   <div class="items">{group_html}</div>
 </section>
 <section id="waiting">
-  <h2>Trade-offs waiting (switched off)</h2>
-  <p class="note">Since Dec 3, 2026 a trade-off (a mixed, flat or under-1-SE result, or a piece split out after the results) is recorded here instead of going live. Its setting stays off; at each board build the shadow log records the board's number with it on. It goes live only if its recheck on games it never saw passes the keep rule.</p>
+  <h2>Waiting (switched off)</h2>
+  <p class="note">Changes that are switched off and waiting for a recheck. Most are trade-offs: since Dec 3, 2026 a mixed, flat or under-1-SE result, or a piece split out after the results, is recorded here instead of going live. A change that passed its test can wait here too, by Ryan's choice, when the seasons that passed it are the ones that suggested it. Each row's "Why it waits" says which. The setting stays off; at each board build the shadow log records the board's number with it on. It goes live only if its recheck on games it never saw passes the keep rule.</p>
   <div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Change</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody>{held_rows}</tbody></table></div>
 </section>
 <section id="fitted">
@@ -438,7 +438,7 @@ def main() -> int:
         return 1 if bad else 0
     PAGE.parent.mkdir(parents=True, exist_ok=True)
     PAGE.write_text(page)
-    print(f"Wrote {PAGE.relative_to(ROOT)}: {len(data['applied'])} provisional changes live, {len(data.get('waiting', []))} trade-offs waiting, {len(data.get('fitted', []))} fitted settings due a check.")
+    print(f"Wrote {PAGE.relative_to(ROOT)}: {len(data['applied'])} provisional changes live, {len(data.get('waiting', []))} changes waiting, {len(data.get('fitted', []))} fitted settings due a check.")
     for b in bad:
         print("PROBLEM  " + b)
     return 1 if bad else 0
