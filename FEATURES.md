@@ -4204,3 +4204,56 @@ Ryan's choices, Dec 29, 2026: the down piece is recorded waiting, `RUSH_TD_BOOST
 the up piece is closed (Project doc "Not for January"). With the switch on, the step in
 `players_ml.rush_td_from_boosted` reproduces the tested down piece, version A, to the last digit on
 2019-26, game-day and bet-time. It is read at the fall 2027 recheck; the row holds the rule.
+
+## NFL: a steadier version of the New projections (Dec 29, 2026): the average of 8 fits kept (provisional, not applied); earlier-seasons-only averages and the bundle not kept
+
+Pre-set test, a bundle with each part listed on its own (CONVENTIONS.md, "A bundled test lists each part on
+its own"). Plan `claude/plan-steadier-new-projections-test-2026-12-29.md`, saved before any scoring (Ryan:
+"go"); results `claude/steadier-new-projections-test-results-2026-12-29.md`. Scripts
+`experiments/steadier_new_projections_test.py`, `steadier_measures.py`, `steadier_p2.py` and
+`steadier_accounting.py` (the first three committed before any score was computed); scores in
+`experiments/out/steadier/`. Lead: tracker W16, the boosted step is one chain of 400 trees with no averaging,
+so any change to its training rows gives a different fit, and a new week of games changes those rows.
+Nothing on the boards, the model or the scheduled tasks changed.
+
+Candidate minus current; negative is better. Tuning 2015-18, holdout 2019-25, prices 2023-25.
+
+**Part 1, a steadier fit.** Both forms beat the board on all 8 tuning measures; the average of 8 fits (each on a
+fixed 80% of the training rows) was chosen by the plan's tie-break, the lower 2018 rushing-yards spread (0.75
+against 1.06 for the stiffer single fit, board 1.96). The stiffer fit's holdout was not read.
+
+| Measure, average of 8 fits | Tuning | Holdout / prices | Gain in SE |
+|---|---|---|---|
+| RB carries RMSE | −0.047 ± 0.010 | −0.029 ± 0.006 | 5.1 |
+| RB rushing yards RMSE | −0.219 ± 0.051 | −0.201 ± 0.036 | 5.6 |
+| WR receptions RMSE | −0.0067 ± 0.0025 | −0.0055 ± 0.0014 | 4.0 |
+| WR receiving yards RMSE | −0.178 ± 0.043 | −0.087 ± 0.022 | 4.1 |
+| RB receptions RMSE | −0.0073 ± 0.0025 | −0.0033 ± 0.0014 | 2.4 |
+| RB receiving yards RMSE | −0.120 ± 0.027 | −0.072 ± 0.014 | 5.0 |
+| Row-drop spread, rushing yards (2018 / 2025) | 1.96 → 0.75 | 1.69 → 0.64 | 33.8 |
+| Row-drop spread, receiving yards (2018 / 2025) | 1.60 → 0.62 | 1.05 → 0.41 | 57.5 |
+| Brier, main lines, close (38,923; books 0.2413) | | 0.24893 → 0.24822, −0.00071 ± 0.00026 | 2.7 |
+| Brier, main lines, pricing snapshot (22,561; books 0.2407) | | 0.24557 → 0.24496, −0.00061 ± 0.00033 | 1.9 |
+| Brier, floor rungs, close (21,250; books 0.1669) | | 0.17715 → 0.17598, −0.00116 ± 0.00025 | 4.6 |
+| Brier, floor rungs, pricing snapshot (15,041; books 0.1660) | | 0.17555 → 0.17453, −0.00102 ± 0.00030 | 3.4 |
+
+Kept by the rule, 20 of 20, every holdout, price and spread gain at 1.9 SE or more. Provisional: every season
+here has been used before; recheck on 2027 weeks 1-8. 2026 to date, reported: all six RMSE measures lower
+(rushing yards −0.06 ± 0.08). The boosted step takes about 6 to 7 times longer with 8 fits.
+
+**Part 2, earlier-seasons-only averages** (`steadier_p2.py`: the position and league averages in `players.py`
+from seasons before the row's own, and a fixed tie-break for "last game's starting quarterback"). The identity
+check passed: with a week taken out, all 43,284 (2018) and 147,243 (2025) earlier-season rows keep identical
+boosted inputs, against none today. On tuning it was better on 5 of 8: the week spread goes to zero (rushing
+yards 1.92 → 0, receiving yards 1.49 → 0), but QB passing yards RMSE +0.19 ± 0.19, RB rushing yards
++0.03 ± 0.06 and receptions +0.0002 ± 0.0015 were worse. Not better on every tuning measure, so its holdout and
+prices were not read. Not kept.
+
+**Bundle** (the average of 8 with Part 2): 9 of 10 on tuning; QB passing yards +0.19 ± 0.19 again (the boosted
+step does not touch it). Holdout and prices not read. Not kept.
+
+Reported, not judged: with the average of 8 alone, the week spread falls from 1.92 to 0.72 (2018) and 1.63 to
+0.64 (2025) for rushing yards, so a new week still moves a back's New projection, by about a third as much.
+Prop joins: 94-95% of two-sided main lines were scored (93.8% to 95.2% by season and snapshot); about 1% had
+no name match and the rest were players the pricing step does not price (inactive, or no model for that
+position and stat).
