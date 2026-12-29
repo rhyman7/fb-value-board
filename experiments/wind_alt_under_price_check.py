@@ -47,7 +47,8 @@ OFFSETS = [3, 4, 5, 6, 7, 10]
 
 def imp(price):
     p = np.asarray(price, dtype=float)
-    return np.where(p < 0, -p / (100 - p), 100 / (p + 100))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(p < 0, -p / (100 - p), 100 / (p + 100))
 
 
 def pay(price: float) -> float:

@@ -1,0 +1,435 @@
+{
+ "plan": "claude/plan-wind-alt-under-price-check-2026-12-28.md",
+ "seasons": [
+  2024,
+  2025
+ ],
+ "teaser_breakeven": 0.7385,
+ "sample_accounting": {
+  "legs_file": {
+   "2024": {
+    "ruleA": 16,
+    "W": 8
+   },
+   "2025": {
+    "ruleA": 25,
+    "W": 19
+   }
+  },
+  "legs_found_in_games": 41,
+  "by_group": {
+   "W": {
+    "2024": {
+     "games": 8,
+     "with_dclose": 8,
+     "dk_rung": 8,
+     "fd_rung": 8,
+     "either_rung": 8,
+     "main_from_ladder_rows": 0,
+     "rung_not_exact_6": 0
+    },
+    "2025": {
+     "games": 19,
+     "with_dclose": 19,
+     "dk_rung": 19,
+     "fd_rung": 19,
+     "either_rung": 19,
+     "main_from_ladder_rows": 0,
+     "rung_not_exact_6": 0
+    }
+   },
+   "ruleA": {
+    "2024": {
+     "games": 16,
+     "with_dclose": 16,
+     "dk_rung": 16,
+     "fd_rung": 16,
+     "either_rung": 16,
+     "main_from_ladder_rows": 0,
+     "rung_not_exact_6": 0
+    },
+    "2025": {
+     "games": 25,
+     "with_dclose": 25,
+     "dk_rung": 25,
+     "fd_rung": 25,
+     "either_rung": 25,
+     "main_from_ladder_rows": 0,
+     "rung_not_exact_6": 0
+    }
+   },
+   "control": {
+    "2024": {
+     "games": 171,
+     "with_dclose": 171,
+     "dk_rung": 171,
+     "fd_rung": 169,
+     "either_rung": 171,
+     "main_from_ladder_rows": 0,
+     "rung_not_exact_6": 0
+    },
+    "2025": {
+     "games": 168,
+     "with_dclose": 168,
+     "dk_rung": 168,
+     "fd_rung": 166,
+     "either_rung": 168,
+     "main_from_ladder_rows": 0,
+     "rung_not_exact_6": 0
+    }
+   }
+  }
+ },
+ "m1_W_price": {
+  "draftkings": {
+   "n": 27,
+   "median_be": 0.7067,
+   "median_price": -241,
+   "q25_be": 0.701,
+   "q75_be": 0.7163,
+   "mean_be": 0.7089
+  },
+  "fanduel": {
+   "n": 27,
+   "median_be": 0.726,
+   "median_price": -265,
+   "q25_be": 0.7143,
+   "q75_be": 0.726,
+   "mean_be": 0.7205
+  },
+  "game_price": {
+   "n": 27,
+   "median_be": 0.7126,
+   "median_price": -248,
+   "q25_be": 0.7041,
+   "q75_be": 0.7199,
+   "mean_be": 0.7137
+  }
+ },
+ "m2_control_price": {
+  "draftkings": {
+   "n": 339,
+   "median_be": 0.705,
+   "median_price": -239,
+   "q25_be": 0.6979,
+   "q75_be": 0.711,
+   "mean_be": 0.7045
+  },
+  "fanduel": {
+   "n": 335,
+   "median_be": 0.7222,
+   "median_price": -260,
+   "q25_be": 0.7101,
+   "q75_be": 0.726,
+   "mean_be": 0.7198
+  },
+  "game_price": {
+   "n": 339,
+   "median_be": 0.7067,
+   "median_price": -241,
+   "q25_be": 0.6992,
+   "q75_be": 0.7143,
+   "mean_be": 0.7081
+  }
+ },
+ "m2_W_minus_control_be": {
+  "diff_mean_be": 0.0055,
+  "se": 0.0024,
+  "diff_median_be": 0.0059
+ },
+ "main_under_price": {
+  "W": {
+   "n": 54,
+   "median_be": 0.5261,
+   "median_price": -111,
+   "q25_be": 0.514,
+   "q75_be": 0.5349,
+   "mean_be": 0.5241
+  },
+  "control": {
+   "n": 674,
+   "median_be": 0.5238,
+   "median_price": -110,
+   "q25_be": 0.5192,
+   "q75_be": 0.5316,
+   "mean_be": 0.5241
+  }
+ },
+ "m3_W_record": {
+  "all": {
+   "w": 24,
+   "l": 3,
+   "p": 0,
+   "pct": 0.8889,
+   "ret": 0.244,
+   "ret_se": 0.0864,
+   "mean_be": 0.7137
+  },
+  "2024": {
+   "w": 8,
+   "l": 0,
+   "p": 0,
+   "pct": 1.0,
+   "ret": 0.3945,
+   "ret_se": 0.0093,
+   "mean_be": 0.7173
+  },
+  "2025": {
+   "w": 16,
+   "l": 3,
+   "p": 0,
+   "pct": 0.8421,
+   "ret": 0.1807,
+   "ret_se": 0.1206,
+   "mean_be": 0.7122
+  }
+ },
+ "m4_same_games": {
+  "main_under": {
+   "all": {
+    "w": 16,
+    "l": 11,
+    "p": 0,
+    "pct": 0.5926,
+    "ret": 0.1295,
+    "ret_se": 0.1837,
+    "mean_be": 0.5238
+   },
+   "2024": {
+    "w": 5,
+    "l": 3,
+    "p": 0,
+    "pct": 0.625,
+    "ret": 0.1979,
+    "ret_se": 0.3508,
+    "mean_be": 0.5248
+   },
+   "2025": {
+    "w": 11,
+    "l": 8,
+    "p": 0,
+    "pct": 0.5789,
+    "ret": 0.1008,
+    "ret_se": 0.2213,
+    "mean_be": 0.5234
+   }
+  },
+  "teaser_leg": {
+   "all": {
+    "w": 23,
+    "l": 3,
+    "p": 1,
+    "pct": 0.8846,
+    "needs": 0.7385
+   },
+   "2024": {
+    "w": 7,
+    "l": 0,
+    "p": 1,
+    "pct": 1.0,
+    "needs": 0.7385
+   },
+   "2025": {
+    "w": 16,
+    "l": 3,
+    "p": 0,
+    "pct": 0.8421,
+    "needs": 0.7385
+   }
+  }
+ },
+ "m5_ruleA": {
+  "price": {
+   "draftkings": {
+    "n": 41,
+    "median_be": 0.7067,
+    "median_price": -241,
+    "q25_be": 0.6997,
+    "q75_be": 0.7151,
+    "mean_be": 0.7076
+   },
+   "fanduel": {
+    "n": 41,
+    "median_be": 0.726,
+    "median_price": -265,
+    "q25_be": 0.7101,
+    "q75_be": 0.726,
+    "mean_be": 0.7192
+   },
+   "game_price": {
+    "n": 41,
+    "median_be": 0.7101,
+    "median_price": -245,
+    "q25_be": 0.7015,
+    "q75_be": 0.7175,
+    "mean_be": 0.7108
+   }
+  },
+  "record": {
+   "all": {
+    "w": 32,
+    "l": 9,
+    "p": 0,
+    "pct": 0.7805,
+    "ret": 0.0969,
+    "ret_se": 0.092,
+    "mean_be": 0.7108
+   },
+   "2024": {
+    "w": 12,
+    "l": 4,
+    "p": 0,
+    "pct": 0.75,
+    "ret": 0.0528,
+    "ret_se": 0.1571,
+    "mean_be": 0.7125
+   },
+   "2025": {
+    "w": 20,
+    "l": 5,
+    "p": 0,
+    "pct": 0.8,
+    "ret": 0.1251,
+    "ret_se": 0.1149,
+    "mean_be": 0.7098
+   }
+  }
+ },
+ "control_record": {
+  "all": {
+   "w": 221,
+   "l": 117,
+   "p": 1,
+   "pct": 0.6538,
+   "ret": -0.0763,
+   "ret_se": 0.0366,
+   "mean_be": 0.7082
+  },
+  "2024": {
+   "w": 112,
+   "l": 58,
+   "p": 1,
+   "pct": 0.6588,
+   "ret": -0.0721,
+   "ret_se": 0.0514,
+   "mean_be": 0.7109
+  },
+  "2025": {
+   "w": 109,
+   "l": 59,
+   "p": 0,
+   "pct": 0.6488,
+   "ret": -0.0805,
+   "ret_se": 0.0524,
+   "mean_be": 0.7055
+  }
+ },
+ "offsets_W": {
+  "3": {
+   "n": 27,
+   "median_be": 0.6255,
+   "median_price": -167,
+   "q25_be": 0.6212,
+   "q75_be": 0.6324,
+   "mean_be": 0.6272,
+   "record": {
+    "w": 22,
+    "l": 5,
+    "p": 0,
+    "pct": 0.8148,
+    "ret": 0.2995,
+    "ret_se": 0.1216,
+    "mean_be": 0.6272
+   }
+  },
+  "4": {
+   "n": 27,
+   "median_be": 0.6552,
+   "median_price": -190,
+   "q25_be": 0.6473,
+   "q75_be": 0.6627,
+   "mean_be": 0.656,
+   "record": {
+    "w": 22,
+    "l": 5,
+    "p": 0,
+    "pct": 0.8148,
+    "ret": 0.2426,
+    "ret_se": 0.1163,
+    "mean_be": 0.656
+   }
+  },
+  "5": {
+   "n": 27,
+   "median_be": 0.6825,
+   "median_price": -215,
+   "q25_be": 0.6758,
+   "q75_be": 0.6923,
+   "mean_be": 0.6844,
+   "record": {
+    "w": 22,
+    "l": 5,
+    "p": 0,
+    "pct": 0.8148,
+    "ret": 0.191,
+    "ret_se": 0.1114,
+    "mean_be": 0.6844
+   }
+  },
+  "6": {
+   "n": 27,
+   "median_be": 0.7126,
+   "median_price": -248,
+   "q25_be": 0.7041,
+   "q75_be": 0.7199,
+   "mean_be": 0.7137,
+   "record": {
+    "w": 24,
+    "l": 3,
+    "p": 0,
+    "pct": 0.8889,
+    "ret": 0.244,
+    "ret_se": 0.0864,
+    "mean_be": 0.7137
+   }
+  },
+  "7": {
+   "n": 27,
+   "median_be": 0.7396,
+   "median_price": -284,
+   "q25_be": 0.7286,
+   "q75_be": 0.7439,
+   "mean_be": 0.7392,
+   "record": {
+    "w": 24,
+    "l": 3,
+    "p": 0,
+    "pct": 0.8889,
+    "ret": 0.2008,
+    "ret_se": 0.0834,
+    "mean_be": 0.7392
+   }
+  },
+  "10": {
+   "n": 27,
+   "median_be": 0.811,
+   "median_price": -429,
+   "q25_be": 0.8024,
+   "q75_be": 0.8143,
+   "mean_be": 0.8104,
+   "record": {
+    "w": 25,
+    "l": 2,
+    "p": 0,
+    "pct": 0.9259,
+    "ret": 0.1417,
+    "ret_se": 0.0634,
+    "mean_be": 0.8104
+   }
+  }
+ },
+ "gate": {
+  "median_be_W_game_price": 0.7126,
+  "verdict": "ryans_call"
+ }
+}
