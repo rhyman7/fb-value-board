@@ -1899,7 +1899,14 @@ const games = () => ALL.filter(g => g.week === state.week);
 const BOOK = { pinnacle: "Pinnacle", draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", kalshi: "Kalshi" };
 /* H-D1 (Dec 13, 2026): only these books make a bet, a stake or the Best book. Any other (BetMGM) is a price to compare,
    tagged "Not your book" (the NBA prop picks wording); bets.with_post_at marks each quote `mine`. */
-const MY_BOOKS = ["draftkings", "fanduel", "kalshi"];
+/* F19 (Dec 29, 2026): the build says which books are his now (meta.my_books, ledger.my_books): Kalshi drops out of
+   it from ledger.KALSHI_UNTIL. The list here is only the fallback for a data file built before that. */
+const MY_BOOKS = Array.isArray(M.my_books) && M.my_books.length ? M.my_books : ["draftkings", "fanduel", "kalshi"];
+const andList = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : (a[0] || "");
+const MY_NAMES = andList(MY_BOOKS.map(b => BOOK[b] || b)), KALSHI_MINE = MY_BOOKS.includes("kalshi");
+/* The label on a record's "where you bet" row: a Kalshi bet flagged before the end date still counts there (ledger.mine_mask). */
+const MINE_ROW = KALSHI_MINE ? "DraftKings, FanDuel + Kalshi (where you bet)" : "DraftKings + FanDuel, and Kalshi until " + (M.kalshi_until || "it closed to you") + " (where you bet)";
+const OTHER_ROW = KALSHI_MINE ? "Other books (BetMGM)" : "Other books (BetMGM, and Kalshi since)";
 const isMine = q => q.mine != null ? !!q.mine : MY_BOOKS.includes(q.book);
 const mineFirst = (x, y) => (isMine(y) - isMine(x)) || (y.ev - x.ev);
 const bookTag = q => isMine(q) || q.sharp ? bookName(q.book) + (q.sharp ? " (sharp)" : "")
@@ -2138,7 +2145,7 @@ const priceRow = b => { const p = probOf(b); return [{ v: b.pick, cls: "strong" 
 const priceNote = () => (state.basis === "adj"
     ? "Priced from the market-adjusted projection. "
     : "Priced from the raw model alone, which has overstated its edge in every season tested. Stakes are only sized from the market-adjusted numbers. ")
-    + "Odds and EV are at the anchor line; Best book is the best price across DraftKings, FanDuel and Kalshi, the books you bet, at that book's own line (Kalshi net of its fee), and the EV shown is the better of the two. BetMGM's prices are shown in Every book, tagged \u201cNot your book\u201d, but never make a bet, a stake or the Best book. A \u201cbeats\u201d chip means the book's price beats the sharp anchor's no-vig number before the model says anything. Fair price is the odds at which the bet breaks even, so any book offering better is value. Stake is " + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly, capped at " + pct(M.max_stake, 0) + " of bankroll" + (M.max_game_stake ? " and at " + pct(M.max_game_stake, 0) + " on one game, all sides together" : "") + "."
+    + "Odds and EV are at the anchor line; Best book is the best price across " + MY_NAMES + ", the books you bet, at that book's own line" + (KALSHI_MINE ? " (Kalshi net of its fee)" : "") + ", and the EV shown is the better of the two. " + (KALSHI_MINE ? "BetMGM's prices are" : "BetMGM's and Kalshi's prices are") + " shown in Every book, tagged \u201cNot your book\u201d, but never make a bet, a stake or the Best book. A \u201cbeats\u201d chip means the book's price beats the sharp anchor's no-vig number before the model says anything. Fair price is the odds at which the bet breaks even, so any book offering better is value. Stake is " + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly, capped at " + pct(M.max_stake, 0) + " of bankroll" + (M.max_game_stake ? " and at " + pct(M.max_game_stake, 0) + " on one game, all sides together" : "") + "."
     + (M.haircut_on && M.haircut_factor != null && M.haircut_factor < 1 && M.haircut_note ? " No stake is sized from the model: " + M.haircut_note + ". The EV column leads with the record-adjusted figure (the model's edge counted at that share); the model's own claim is the small figure under it."
     : M.haircut_on && M.haircut_factor != null && M.haircut_factor < 1 ? (M.haircut_factor > 0 ? " Stakes are sized as if only " + pct(M.haircut_factor, 0) + " of the claimed edge were real" : " No stake is sized, because none of the claimed edge")
       + (M.haircut_factor > 0 ? ", the share that" : "") + " showed up in the graded bets of the last eight seasons (" + (M.haircut && M.haircut.seasons ? M.haircut.seasons + ", " : "") + "realized profit regressed on claimed EV); the EV and chances shown are still the model's." : "");
@@ -2987,7 +2994,7 @@ function renderGame(g) {
       ] }));
     });
     table(bt, [{ t: "Pick", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Model" }, { t: "EV per $1" }, { t: "Stake" }, { t: "", l: 1 }], rows);
-    books = sec("Every book", "Each side at each book's own line, best price first, priced from the market-adjusted projection; Kalshi prices are the taker price, net of the 7% taker fee in brackets. A Kalshi row also gives a ceiling: the highest contract price that still breaks even against the board's chance after the 1.75% maker fee, and the price that matches the best retail book. Resting orders left at that price have filled mostly when the line moved against them, so check one again when the board updates.",
+    books = sec("Every book", "Each side at each book's own line, best price first, priced from the market-adjusted projection; Kalshi prices are the taker price, net of the 7% taker fee in brackets." + (KALSHI_MINE ? " A Kalshi row also gives a ceiling: the highest contract price that still breaks even against the board's chance after the 1.75% maker fee, and the price that matches the best retail book. Resting orders left at that price have filled mostly when the line moved against them, so check one again when the board updates." : " Kalshi is shown as a price to compare: it never makes a bet, a stake or the Best book."),
       H("div", { class: "scroll" }, bt), everyBook(bt));
   }
 
@@ -3215,7 +3222,7 @@ function ledgerCounted(L) { return L.rows.filter(r => r.counted !== false); }
   table($("#live-tiers"), [{ t: "Kind", l: 1 }, { t: "Flagged" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "CLV (beat close)" }, { t: "Claimed EV" },
     ...(a.disc_n ? [{ t: "Pinnacle moved our way" }] : [])],
     [...LEDGER_KINDS.filter(t => L.by_tier[t]).map(t => recRow(TIER[t].h, L.by_tier[t])), ...Object.keys(L.by_market).map(m => recRow(m + "s", L.by_market[m])),
-     ...(L.by_books ? [recRow("DraftKings, FanDuel + Kalshi (where you bet)", L.by_books.mine), recRow("Other books (BetMGM)", L.by_books.other)] : []),
+     ...(L.by_books ? [recRow(MINE_ROW, L.by_books.mine), recRow(OTHER_ROW, L.by_books.other)] : []),
      ...(L.kept ? [recRow("Still on the sheet at kickoff", L.kept), recRow("Withdrawn before kickoff", L.withdrawn)] : [])]);
   $("#live-claim-note").textContent = a.claimed_basis === undefined ? "" : "Claimed EV is the edge that made each kind a bet, at the price written down: for price bets, the book's price against Pinnacle's no-vig number when flagged; for opener and wind bets, the bucket's own edge (Pinnacle's chance plus the bucket's measured win rate, the chance their stakes are sized from); for the model's sides, the model's EV. Price bets flagged before Dec 14, 2026 have theirs rebuilt from Pinnacle's flag-time quote once graded; opener and wind bets flagged before then have none recorded, so their row shows the model's EV in brackets. The other rows average each bet's own claim.";
   // The Close column in the pick's own terms (fix H4, Dec 13, 2026): ledger close_line is stored
@@ -3336,7 +3343,7 @@ function bbFirstLine(R) {
   table($("#bbrec-weeks"), [{ t: "Week, then kind", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return per unit" }, { t: "Profit on stakes" }, { t: "CLV (beat close)" }],
     [...R.by_week.slice().reverse().map(w => ["Week " + w.week + (w.season !== R.by_week[R.by_week.length - 1].season ? ", " + w.season : ""), w.n, ...rec(w)]),
      ...["price", "opener", "wind", "model"].filter(t => R.by_tier[t]).map(t => [TIER[t].h, R.by_tier[t].n, ...rec(R.by_tier[t])]),
-     ...(R.by_books ? [["DraftKings, FanDuel + Kalshi (where you bet)", R.by_books.mine.n, ...rec(R.by_books.mine)], ["Other books", R.by_books.other.n, ...rec(R.by_books.other)]] : []),
+     ...(R.by_books ? [[MINE_ROW, R.by_books.mine.n, ...rec(R.by_books.mine)], ["Other books", R.by_books.other.n, ...rec(R.by_books.other)]] : []),
      ...(R.staked ? [["Bets with a stake", R.staked.n, ...rec(R.staked)]] : []),
      ...(ns && ns.n ? [["No-stake bets (on cards before Dec 17)", ns.n, ...rec(ns)]] : [])]);
   table($("#bbrec-rows"), [{ t: "Kickoff", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Claimed EV" }, { t: "Stake" }, { t: "Result" }, { t: "CLV" }],

@@ -49,7 +49,7 @@ ALERT_LEAD = min(LEADS)   # the window's last refresh sends its card
 ET = ZoneInfo("America/New_York")
 BOOKS = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "kalshi": "Kalshi", "consensus": "Consensus"}
 MY_BOOKS = L.MY_BOOKS                  # where Ryan bets (DraftKings, FanDuel, Kalshi): the alert shows only these
-MINE = "DraftKings, FanDuel or Kalshi"
+MINE = L.books_text("or")              # "DraftKings, FanDuel or Kalshi" (F19: without Kalshi from ledger.KALSHI_UNTIL)
 NAMES = {"nfl": "NFL", "cfb": "College"}
 
 
@@ -181,8 +181,9 @@ def _bet_line(r, b: dict | None) -> tuple[str, bool]:
     teams = str(r["game_id"]).split("_")[2:]
     game = f"{teams[0]}@{'_'.join(teams[1:])}: " if len(teams) >= 2 else ""
     pick = str(r["pick"])
-    quotes = [q for q in ((b or {}).get("books") or []) if q.get("book") in MY_BOOKS and q.get("odds") is not None]
-    if not quotes and r["book"] in MY_BOOKS:       # the board entry is missing: the record's own row
+    mine_now = L.my_books()
+    quotes = [q for q in ((b or {}).get("books") or []) if q.get("book") in mine_now and q.get("odds") is not None]
+    if not quotes and r["book"] in mine_now:       # the board entry is missing: the record's own row
         quotes = [{"book": r["book"], "line": r["line"], "odds": r["odds"], "ev": r["ev"], "stake": r["stake"],
                    "ev_line": SH.PRICE_MIN}]
         b = b or {"tier": "opener"}
@@ -300,7 +301,7 @@ def main(argv=None) -> int:
             return 0
         title, body = msg
         a.push.write_text(title + "\n" + body + "\n")
-        a.md.write_text(f"**{title}**\n\n" + body.replace("\n", "  \n") + "\n\nThe Best bets card at the last rebuild before kickoff, at DraftKings, FanDuel and Kalshi only (Kalshi after its fee). Lines move: check the book before betting.\n")
+        a.md.write_text(f"**{title}**\n\n" + body.replace("\n", "  \n") + "\n\nThe Best bets card at the last rebuild before kickoff, at " + L.books_text() + " only" + (" (Kalshi after its fee)" if L.kalshi_mine() else "") + ". Lines move: check the book before betting.\n")
         print(title + "\n" + body)
         return 0
     for at, lg, label, alert in plan(dt.datetime.now(dt.timezone.utc), a.horizon):

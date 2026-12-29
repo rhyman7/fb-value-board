@@ -452,8 +452,65 @@ def pin_moves(slate_games: list[dict], path: Path, flag: dict, now_q: dict, curv
 
 
 SPORTSBOOKS = ("draftkings", "fanduel")        # the sportsbooks Ryan bets: props, teasers, parlays and boosts live here
-MY_BOOKS = SPORTSBOOKS + ("kalshi",)           # everywhere he bets game lines (Kalshi added Nov 26, 2026; priced after its
-                                               # fee, `odds_net`). The kickoff alert and the Recommended list read this.
+
+# The switch for Kalshi closing to Ryan (second review F19, his decision of Dec 29, 2026; Master M20).
+# None = Kalshi is one of his books, as it has been since Nov 26, 2026, and nothing below changes anything.
+# Set to "YYYY-MM-DD" (a US Eastern day) ONLY by his dated decision in claude/fix-decisions.md: from that
+# day Kalshi is a price he sees, like BetMGM. It is still shopped and shown; it never qualifies, stakes or
+# headlines a bet; and it has no "pay no more than" ceiling. Rows already in the records are not touched:
+# a Kalshi bet flagged before that day still counts as his (`mine_mask`), one flagged on or after it does
+# not. Kalshi reopening to him is a new dated decision: clear this and note the gap in CONVENTIONS.md.
+KALSHI_UNTIL: str | None = None
+
+
+def _et_day(when=None) -> str:
+    """The US Eastern calendar day of `when` (a time, a "2026-12-29 14:05" UTC string as the records
+    write it, or None for now), as YYYY-MM-DD; "" when it can't be read."""
+    try:
+        t = pd.Timestamp.now(tz="UTC") if when is None else pd.Timestamp(when)
+        if t is pd.NaT:
+            return ""
+        t = t.tz_localize("UTC") if t.tzinfo is None else t
+        return t.tz_convert("America/New_York").strftime("%Y-%m-%d")
+    except (ValueError, TypeError):
+        return ""
+
+
+def kalshi_mine(when=None) -> bool:
+    """Is Kalshi one of Ryan's books at `when` (now when None)?"""
+    if KALSHI_UNTIL is None:
+        return True
+    d = _et_day(when)
+    return bool(d) and d < KALSHI_UNTIL           # a time that can't be read is not counted as his
+
+
+def my_books(when=None) -> tuple:
+    """The books that may make a bet, take a stake or headline a side at `when` (now when None)."""
+    return SPORTSBOOKS + (("kalshi",) if kalshi_mine(when) else ())
+
+
+def mine_mask(x: pd.DataFrame, at: str | None = None) -> pd.Series:
+    """Which record rows were logged at one of Ryan's books AS OF THE DAY THEY WERE FLAGGED: DraftKings
+    and FanDuel always, Kalshi until KALSHI_UNTIL. `at` is the row's time column (`flagged_at` in the
+    ledger, `at` in the card record; found when not given). With KALSHI_UNTIL None this is exactly the
+    old `book in MY_BOOKS`."""
+    book = x["book"].astype(str).str.lower()
+    if KALSHI_UNTIL is None:
+        return book.isin(SPORTSBOOKS + ("kalshi",))
+    col = at or next((c for c in ("flagged_at", "at") if c in x.columns), None)
+    if col is None:
+        return book.isin(my_books())
+    day = x[col].map(lambda v: _et_day(v) if pd.notna(v) and str(v) else "")
+    return book.isin(SPORTSBOOKS) | (book.eq("kalshi") & (day < KALSHI_UNTIL) & day.ne(""))
+
+
+def books_text(joiner: str = "and", when=None) -> str:
+    """His books in words, for page and alert text: "DraftKings, FanDuel and Kalshi" today."""
+    return f"DraftKings, FanDuel {joiner} Kalshi" if kalshi_mine(when) else f"DraftKings {joiner} FanDuel"
+
+
+MY_BOOKS = my_books()                          # everywhere he bets game lines NOW (Kalshi added Nov 26, 2026; priced after its
+                                               # fee, `odds_net`). Code that chooses a book calls my_books(); a record uses mine_mask.
 
 
 PRICE_NO_SHARP = "price_cons"                  # the record's name for a price bet flagged on a game the sharp book did not quote
@@ -475,7 +532,7 @@ def by_books(x: pd.DataFrame) -> dict:
     Kalshi, where Ryan bets; Kalshi since Nov 26, 2026, applied to every row) and `other` (BetMGM). The other rows are still
     logged, since a price that beats the sharp line there says something about the method, but
     the record that counts for his betting is `mine`."""
-    mine = x["book"].astype(str).str.lower().isin(MY_BOOKS)
+    mine = mine_mask(x)
     return {"mine": _rec(x[mine]), "other": _rec(x[~mine])}
 
 

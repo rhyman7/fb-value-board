@@ -134,7 +134,8 @@ def bet_books(shopped: dict, gid, market: str, side: str) -> dict:
     q = shopped.get((gid, market, side)) or []
     if not q:
         return {}
-    mine = [x for x in q if x.get("mine", x["book"] in B.BET_BOOKS)]
+    mine_now = B.bet_books()
+    mine = [x for x in q if x.get("mine", x["book"] in mine_now)]
     top = mine[0] if mine else None
     lined = [x for x in mine if x.get("ev_line") is not None]
     by_line = max(lined, key=lambda x: x["ev_line"]) if lined else None

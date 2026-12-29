@@ -67,7 +67,7 @@ def changes(before: dict, after: dict, league: str, now: dt.datetime | None = No
         if not g.get("kickoff") or K._parse(g["kickoff"]) <= now or not BB.on_card(o, league):
             continue
         t = L._taken(o, g)
-        if t["book"] not in L.MY_BOOKS:
+        if t["book"] not in L.my_books():
             continue
         g2, n = new.get(key, (g, None))
         was, ceil = f"{K._price(t)} {K.BOOKS[t['book']]}", _q(o, "kalshi").get("post_at")

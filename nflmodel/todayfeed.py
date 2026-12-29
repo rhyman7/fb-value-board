@@ -53,7 +53,7 @@ def _live(g: dict, league: str) -> list[dict]:
         if not on and not (hold and b.get("tier")):
             continue
         t = ledger._taken(b, g)
-        if t["book"] not in ledger.MY_BOOKS:
+        if t["book"] not in ledger.my_books():
             continue
         q = next((x for x in b.get("books") or [] if x["book"] == t["book"]), None)
         out.append(_row(g["id"], g["kickoff"], g["away"], g["home"], b["market"], b["side"], b["pick"], b["tier"],
@@ -74,7 +74,7 @@ def build(league: str, data: dict, prev: dict | None = None, card: pd.DataFrame 
     bets = [r for g in slate if at(g["kickoff"]) > now for r in _live(g, league)]
     bets += [r for r in prev.get("bets") or [] if r.get("hold") and recent(r["ko"])]
     for r in (card if card is not None else pd.DataFrame()).to_dict("records"):
-        if recent(r["kickoff"]) and float(r["stake"] or 0) > 0 and r["book"] in ledger.MY_BOOKS:
+        if recent(r["kickoff"]) and float(r["stake"] or 0) > 0 and r["book"] in ledger.my_books(r.get("at")):   # the card as he could bet it when it was logged (F19)
             away, home = str(r["game_id"]).split("_")[2:4]
             bets.append(_row(r["game_id"], r["kickoff"], away, home, r["market"], r["side"], r["pick"], r["tier"], r["stake"], None, r))
     bets.sort(key=lambda r: (r["ko"], r["id"], r["market"], r["side"]))

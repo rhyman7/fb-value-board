@@ -290,7 +290,7 @@ def bucket_post_at(b: dict, lift: float) -> int:
               for x in qs if x["book"] != "kalshi" and x.get("mine", True) and (c := chance(x)) is not None]
     done = 0
     for q in qs:
-        c = chance(q) if q["book"] == "kalshi" else None
+        c = chance(q) if q["book"] == "kalshi" and q.get("mine", True) else None   # F19: no ceiling at a book he can't use
         if c is None:
             continue
         q.update(O.kalshi_post_at(c, q.get("p_push") or 0.0, max(retail) if retail else None))
@@ -443,7 +443,7 @@ def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
     x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
     x = bowls.drop_bowls(x)   # college bowls never count (Ryan, Dec 20, 2026)
     x = x[(x["tier"].fillna("") == "price") & (x["anchor"].astype(str).str.lower() == "pinnacle")
-          & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
+          & LG.mine_mask(x)]
     if markets is not None:
         x = x[x["market"].isin(list(markets))]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
@@ -494,7 +494,7 @@ def opener_release_stat(ledger_path, results_path, market: str) -> dict:
     x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
     x = bowls.drop_bowls(x)   # college bowls never count (Ryan, Dec 20, 2026)
     x = x[(x["tier"].fillna("") == "opener") & (x["market"] == market)
-          & x["book"].astype(str).str.lower().isin(LG.MY_BOOKS)]
+          & LG.mine_mask(x)]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
     return _with_fresh(x, _clv_stat(x))
 

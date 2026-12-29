@@ -635,6 +635,28 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   price record and `sheet.clv_guard` hold his books only and the "Other books (BetMGM)" line keeps
   growing. Ledger and Best Bets rows from before Dec 13 are unchanged (append-only). Adding a
   book that may bet means adding it to `ledger.MY_BOOKS` (Ryan's call).
+- **The Kalshi end date (`ledger.KALSHI_UNTIL`; second review F19, Ryan's decision of Dec 29, 2026).**
+  Empty (`None`) today: Kalshi is one of his books and every build is what it was before the setting
+  existed, apart from two new fields in each board's `meta` (`my_books`, `kalshi_until`). It is set,
+  to a US Eastern day, only by Ryan's dated decision in `claude/fix-decisions.md`, in the same pull
+  request as the basketball setting (bb-value-board `oddsapi/books.py`). From that day Kalshi is a
+  price he sees, exactly as BetMGM is above: `bets.with_post_at` marks its quotes `mine: False` at
+  stake 0 and gives them no ceiling (`post_at`, `post_match`; `sheet.bucket_post_at` the same), so it
+  never sets a tier, a stake, the Best book, "Bet now" or cap use; a side his other books also beat
+  the sharp line on is staked there, and one only Kalshi beats it on is tracked at no stake as
+  `price_other`. Code that chooses a book calls `ledger.my_books()` (`bets.bet_books()`): the bet
+  card, the Picks record's quotes (`recommended._mine`), the kickoff alert, the card push and the
+  Today feed. `ledger.MY_BOOKS` and `bets.BET_BOOKS` are that list when the build starts. **Records
+  are read by each row's own day, and no row is rewritten:** `ledger.mine_mask` counts a Kalshi row
+  as his when it was flagged (`flagged_at`, or `at` in the card record, in Eastern time) before the
+  end date, and `ledger.by_books`, `sheet.price_release_stat` and `sheet.opener_release_stat` use
+  it, so the release rules count Kalshi bets made before that day and only DraftKings and FanDuel
+  after. Wording follows the setting: `ledger.books_text()` (kickoff alert), `recommended.rule_text`
+  (each track's rule sentence, with the date Kalshi stopped counting) and, in both templates,
+  `MY_BOOKS`/`MY_NAMES`/`KALSHI_MINE`/`MINE_ROW` from `meta.my_books`. Not covered, to reword by
+  hand when the date is set: the Manual, Start here and the Today page (rhyman7.github.io), and the
+  Prop Ladder. The condition that reverses it: Kalshi reopens to him, by a new dated decision;
+  clear the date and note the gap here. Tests: `tests/test_kalshi_until.py`.
 - **College price tier: tracked at no stake until it beats the close (H-D3, Dec 13, 2026; Ryan's
   call; staking rule).** `cfbmodel/config.PRICE_STAKE_RULE = "clv_release"` (the NFL board has no
   such setting and is unchanged). At each college build, after `sheet.clv_guard`,
