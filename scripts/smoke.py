@@ -21,15 +21,17 @@ A page fails when:
 smoke.json: {"base": "/nfl/", "pages": [{"path": "epa.html", "need": {"#epaLeague tbody tr": 30}}]}
   path           relative to the base; may carry ?query or #hash
   need           CSS selector -> fewest elements that must be there
-  follow         {"link": selector, "need": {...}}: open the first matching link and check that page
+  follow         {"link": selector, "need": {...}}: open the first matching link and check that page.
+                 It may carry its own "follow" (a link on that page), and "optional": true skips
+                 it, with a line saying so, when no link matches (a day with no games)
   from_template  {"template": "site/template.html", "data": "docs/data.json"}: serve this page as
                  the template with the data inlined (the same replace the board build does), so a
                  template change is tested before the board is rebuilt
   optional       skip the page if its file is not in the checkout
   wait           seconds to wait for "need" (default 30)
 
-This file is the same in rhyman7/nfl, rhyman7/cfb, rhyman7/fb-value-board and rhyman7.github.io;
-change it in all four. Each repo's smoke.json is its own.
+This file is the same in rhyman7/nfl, rhyman7/cfb, rhyman7/nba, rhyman7/cbb, rhyman7/fb-value-board,
+rhyman7/bb-value-board and rhyman7.github.io; change it in all seven. Each repo's smoke.json is its own.
 """
 from __future__ import annotations
 
@@ -59,7 +61,7 @@ def main() -> int:
         if not url_path.startswith(base):
             return None
         rel = url_path[len(base):]
-        if base == "/" and re.match(r"(nfl|cfb|nba|cbb|fb-value-board|prop-ladder)/", rel):
+        if base == "/" and re.match(r"(nfl|cfb|nba|cbb|fb-value-board|bb-value-board|prop-ladder)/", rel):
             return None                                  # other repos' pages: the live site
         f = ROOT / rel
         if rel == "" or rel.endswith("/") or f.is_dir():
@@ -138,15 +140,20 @@ def main() -> int:
             try:
                 page.goto(f"https://{SITE}{base}{path}", wait_until="load", timeout=60000)
                 check(page, path or "(home)", spec, errors)
-                fol = spec.get("follow")
-                if fol:
+                fol, label = spec.get("follow"), path
+                while fol:                                # each follow may carry the next one
                     href = page.locator(fol["link"]).first.get_attribute("href") if page.locator(fol["link"]).count() else None
+                    if not href and fol.get("optional"):
+                        print(f"skip  {label}: no link matches {fol['link']} (optional)")
+                        break
                     if not href:
-                        failures.append(f"{path}: no link matches {fol['link']}")
-                        print(f"FAIL  {path}: no link matches {fol['link']}")
-                    else:
-                        page.goto(page.evaluate("h => new URL(h, location.href).href", href), wait_until="load", timeout=60000)
-                        check(page, f"{path} → {href}", fol, errors)
+                        failures.append(f"{label}: no link matches {fol['link']}")
+                        print(f"FAIL  {label}: no link matches {fol['link']}")
+                        break
+                    page.goto(page.evaluate("h => new URL(h, location.href).href", href), wait_until="load", timeout=60000)
+                    label = f"{label} → {href}"
+                    check(page, label, fol, errors)
+                    fol = fol.get("follow")
             except Exception as e:                        # a page that never loads is a failure too
                 msg = f"{path}: could not be loaded: {str(e).splitlines()[0][:200]}"
                 failures.append(msg)
