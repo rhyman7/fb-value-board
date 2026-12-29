@@ -4257,3 +4257,45 @@ Reported, not judged: with the average of 8 alone, the week spread falls from 1.
 Prop joins: 94-95% of two-sided main lines were scored (93.8% to 95.2% by season and snapshot); about 1% had
 no name match and the rest were players the pricing step does not price (inactive, or no model for that
 position and stat).
+
+## NFL: a longer memory for the red zone rates in the touchdown shares (Dec 29, 2026): receiving piece kept (provisional, not applied); rushing piece not kept
+
+Pre-set test (Dec 28 follow-ups tracker, W14). Plan `claude/plan-red-zone-longer-memory-test-2026-12-29.md`, saved
+before any scoring; results `claude/red-zone-longer-memory-test-results-2026-12-29.md`. Script
+`experiments/red_zone_longer_test.py`, scores in `experiments/out/red_zone_longer_test.json`. Lead: the Dec 28
+test above found a shorter memory worse at every step. Same pieces, measures and code, with half-lives of 9 games
+(D) and 12 games (E) in place of 6; priors, last season x 0.6 and the two-season limit unchanged. Nothing on the
+boards, the model or the scheduled tasks changed.
+
+Candidate minus current, paired standard error in brackets; negative is better.
+
+| Tuning 2014-18 | D receiving | E receiving | D rushing | E rushing |
+|---|---|---|---|---|
+| Anytime-TD Brier, game-day (25,297) | −0.000165 (0.000023) | −0.000253 (0.000036) | −0.000003 (0.000015) | 0.000000 (0.000023) |
+| Anytime-TD Brier, bet-time (25,552) | −0.000123 (0.000017) | −0.000191 (0.000027) | +0.000001 (0.000010) | +0.000004 (0.000016) |
+| The piece's TD RMSE, game-day | −0.00039 (0.00006) | −0.00061 (0.00009) | −0.00022 (0.00010) | −0.00030 (0.00015) |
+| The piece's TD RMSE, bet-time | −0.00030 (0.00004) | −0.00046 (0.00007) | −0.00016 (0.00007) | −0.00022 (0.00011) |
+
+**Receiving piece: kept by the rule, 10 of 10, with E** (chosen by the plan's tie-break):
+
+| E receiving, holdout 2019-25 and prices 2023-25 | Now | E | Difference | Gain in SE |
+|---|---|---|---|---|
+| Anytime-TD Brier, game-day (35,557) | 0.14175 | 0.14152 | −0.000238 (0.000036) | 6.6 |
+| Anytime-TD Brier, bet-time (35,287) | 0.14244 | 0.14221 | −0.000230 (0.000033) | 7.0 |
+| Receiving-TD RMSE, game-day (27,565) | 0.44049 | 0.43986 | −0.00063 (0.00009) | 7.3 |
+| Receiving-TD RMSE, bet-time (27,495) | 0.44114 | 0.44055 | −0.00060 (0.00008) | 7.5 |
+| Brier on priced players, close (21,357; books 0.11297) | 0.11590 | 0.11580 | −0.000095 (0.000040) | 2.4 |
+| Brier on priced players, pricing snapshot (21,238; books 0.10892) | 0.11016 | 0.11008 | −0.000089 (0.000039) | 2.3 |
+
+The gain is in separation (Murphy resolution 0.01491 to 0.01509 game-day), not calibration. It closes about 3% of
+the books' lead at the close and 7% at the pricing snapshot. The tuning seasons produced the lead, so the holdout
+is the evidence; no memory length had been scored on it before, but many other tests have read it.
+
+**Rushing piece: not kept.** Neither version beat the current model on bet-time anytime-TD Brier (flat), so its
+holdout and prices were not read. Its own RMSE was better by about 2 SE in both versions.
+
+Reported only: on 2026 through Week 16 E receiving was better on all four (anytime-TD Brier, bet-time −0.00032 ±
+0.00011). Weekly top-15 list with E: 1,028 of 2,280 scored in 2019-25 (1,026 now), 138 of 240 in 2026 (136 now).
+Prices matched 85% to 92% a season, under 95%: the unmatched are mostly team defenses and spelling differences,
+priced a little lower than the rest. Not scored together: this and the waiting position weight
+(`nfl-rec-td-position-weight`), which act on the same share. Run twice, identical output.
