@@ -18,7 +18,9 @@ BET (fixed)    At the pricing snapshot (`flag`), any posted side whose expected 
   for the same line and side. Flat stake. One bet per player, game and side (the line with the
   higher expected value). Versions: threshold 0%, 5%, 10%.
 
-SEASONS        tuning 2023; holdout 2024-2025, read once for the chosen version.
+SEASONS        tuning 2024; holdout 2025, read once for the chosen version. (Amended Dec 29, 2026,
+  after the pull and before any price was scored: the Odds API's history holds no 2023 sack
+  props. Also added then, reported only: the same rule at closing prices, return only.)
 
 MEASURES (2, higher is better, SEs clustered by game)
   1 return       at the pricing-snapshot price.
@@ -49,7 +51,7 @@ from nflmodel import odds as O, propbackfill as PB  # noqa: E402
 from nflmodel.propmarket import norm_name  # noqa: E402
 
 OUT = HERE / "out"
-TUNING, HOLDOUT = [2023], [2024, 2025]
+TUNING, HOLDOUT = [2024], [2025]   # amended Dec 29, 2026 before scoring: the history holds no 2023 sack props
 THRESHOLDS = (0.0, 0.05, 0.10)
 BOOKS = ("draftkings", "fanduel")
 MIN_TUNING, MIN_HOLDOUT = 30, 100
@@ -232,7 +234,8 @@ def main(argv=None):
         best = max(ok, key=lambda k: ok[k]["return"]["mean"]) if ok else None
         gate = bool(best and t[best]["return"]["mean"] > 0 and (t[best]["move"]["mean"] or 0) > 0)
         rep = {"stage": "tuning", "seasons": TUNING, "accounting": acct, "versions_B": t, "chosen": best, "gate": gate,
-               "picked_with_S": version_table(fl, cl, "S"), "books_vs_model_flag": books_vs_model(fl), "books_vs_model_close": books_vs_model(cl)}
+               "picked_with_S": version_table(fl, cl, "S"), "reported_at_close_prices": version_table(cl, cl),
+               "books_vs_model_flag": books_vs_model(fl), "books_vs_model_close": books_vs_model(cl)}
     else:
         if not tpath.exists():
             sys.exit("run --stage tuning first")
@@ -246,6 +249,7 @@ def main(argv=None):
         rep = {"stage": "holdout", "seasons": HOLDOUT, "accounting": acct, "chosen": tun["chosen"],
                "holdout_chosen": version_table(fl, cl)[tun["chosen"]], "verdict": "pass" if passed else "not kept",
                "picked_with_S": version_table(fl, cl, "S")[tun["chosen"]],
+               "reported_at_close_prices": version_table(cl, cl)[tun["chosen"]],
                "books_vs_model_flag": books_vs_model(fl), "books_vs_model_close": books_vs_model(cl)}
     (OUT / f"sack_props_price_test_{a.stage}.json").write_text(json.dumps(rep, indent=1, default=str))
     print(json.dumps(rep, indent=1, default=str))
