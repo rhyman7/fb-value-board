@@ -4145,3 +4145,56 @@ a point by the close), but on spreads that is worth no more than the vig. 2019-2
 rule, and the week-ahead side matched the opener side in 131 of 134 games that had both. Week 18 has no week-ahead line
 (16 games a season, the only drops). Found on the way: the stored Wednesday and Friday snapshots (2023-25) hold next
 week's DraftKings and FanDuel lines for every game of weeks 2-17.
+
+## NFL: running backs' rushing touchdown share from the boosted carries (Dec 29, 2026): down piece kept (provisional, not applied), up piece a trade-off
+
+Lead: the W6 diagnosis (Project doc `claude/w6-td-chances-vs-books-results-2026-12-28.md`): backs whose
+carry share had dropped were too high on anytime TD. The board shows RB carries from the boosted step
+(`players_ml`), but `players.raw_projection` builds the touchdown share from the plain chain's carries.
+Rule written and approved before the run, with the two pieces named before any scoring: Project doc
+`claude/plan-rush-td-from-boosted-carries-test-2026-12-28.md`. Script
+`experiments/rush_td_boosted_carries_test.py` (committed before its first run), scores in
+`experiments/out/rush_td_boosted_carries_test.json`; run twice, identical. Candidate minus current,
+paired standard error in brackets, clustered by game; negative is better. Nothing on the boards changed.
+
+ratio = boosted carries / plain-chain carries for a running back (0.5 to 2; under 0.5 plain carries
+unchanged). Versions: A, his `rush_td_proj` x ratio and the team rescaled to its old rushing-TD total;
+B, x ratio only. Pieces: down (only ratio < 1) and up (only ratio > 1). Four candidates. Every stat but
+rushing touchdowns was checked unchanged. Tuning is 2016-18 (the boosted step run from 2016 for the
+test); its settings were chosen on seasons before 2019, which flatters the candidates there.
+
+| Tuning 2016-18 | Down A | Down B | Up A | Up B |
+|---|---|---|---|---|
+| Anytime-TD Brier, game-day (16,646; now 0.13543) | −0.00050 (0.00007) | −0.00046 (0.00009) | −0.00018 (0.00006) | −0.00009 (0.00010) |
+| Anytime-TD Brier, bet-time (17,068; now 0.13377) | −0.00029 (0.00007) | −0.00025 (0.00009) | −0.00022 (0.00007) | −0.00017 (0.00011) |
+| Rushing-TD RMSE, game-day (4,071; now 0.5272) | −0.0023 (0.0005) | **+0.0005 (0.0008)** | −0.0014 (0.0004) | −0.0018 (0.0008) |
+| Rushing-TD RMSE, bet-time (3,907; now 0.5363) | −0.0011 (0.0006) | **+0.0009 (0.0008)** | −0.0019 (0.0005) | −0.0024 (0.0010) |
+
+Down: only A passed. Up: both passed; A chosen (lower game-day Brier).
+
+| Holdout 2019-25 and the 2023-25 prices (both **seen**) | Down A | Up A |
+|---|---|---|
+| Anytime-TD Brier, game-day (39,363; now 0.13975) | −0.00037 (0.00005) | −0.00007 (0.00003) |
+| Anytime-TD Brier, bet-time (39,216; now 0.14004) | −0.00026 (0.00004) | −0.00001 (0.00004), under 1 SE |
+| Rushing-TD RMSE, game-day (10,172; now 0.5554) | −0.0014 (0.0003) | −0.0004 (0.0002) |
+| Rushing-TD RMSE, bet-time (9,587; now 0.5669) | −0.0012 (0.0003) | −0.0001 (0.0003), under 1 SE |
+| Brier at DK/FD anytime-TD prices, close, game-day (21,211; books 0.11353) | −0.00034 (0.00005); 0.11669 to 0.11636 | −0.00004 (0.00004) |
+| Same, pricing snapshot, bet-time (19,004; books 0.11841) | −0.00025 (0.00006); 0.12086 to 0.12061 | **+0.00001 (0.00005), worse** |
+
+**Down piece, version A: kept by the rule, 10 of 10, every holdout and price gain at least 4 SE.
+Provisional and not applied.** **Up piece, version A: 9 of 10, a trade-off** (flat at the pricing
+snapshot, two holdout gains under 1 SE); it also made starting quarterbacks' anytime Brier worse
+(+0.00029, 0.00009). Four candidates on a seen holdout: about a one-in-five chance one passes by luck;
+the down piece's margins are well past that. Murphy (anytime Brier, reliability / resolution, current to
+down A): holdout game-day 0.00004 / 0.01450 to 0.00006 / 0.01490; close 0.00009 / 0.01677 to 0.00011 /
+0.01716. The gain is separation.
+
+Down A, reported: it closes about 10% of the books' lead at the close. Backs whose boosted carries are
+10%+ under the plain chain's (2,449 at the 2023-25 close): scored 10.9%, now 16.0%, with it 14.2%, books
+12.5%. By role (scored / now / with it / books): RB1 43.9 / 41.8 / 42.5 / 43.4; RB2 17.7 / 21.0 / 20.2 /
+18.6; RB3 5.2 / 9.4 / 8.5 / 7.0. Starting quarterbacks −0.00018 (0.00019). 2026, not judged: anytime
+Brier −0.00037 (0.00013) game-day, −0.00026 (0.00011) bet-time; prices Weeks 1-8 −0.00024 (0.00012)
+close, −0.00018 (0.00013) snapshot. Likeliest TD Scorers top 15: 2019-25 1,026 to 1,038 of 2,280; 2026
+135 to 139 of 240. Upcoming games: the largest moves are backup backs down 5 to 7 points. At game-day
+the boosted carries sit under the plain chain's for 59% of backs (median ratio 0.93); at bet time it is
+even (median 1.00). Prices matched 85% to 92% a season, under 95%; the unmatched are lower-chance players.
