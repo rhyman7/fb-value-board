@@ -96,7 +96,7 @@ def week_before_quotes(season: int, g: pd.DataFrame, kind: str) -> dict:
         return {}
     m = M.match_games(rows, g, "nfl", None)
     m = m[m["game_id"].notna()]
-    lead = (m["game_id"].map(dict(zip(g["game_id"], g["kickoff"]))) - m["requested"]).dt.total_seconds() / 86400
+    lead = (m["game_id"].map(dict(zip(g["game_id"], g["kickoff"]))) - pd.to_datetime(m["snapshot"], utc=True)).dt.total_seconds() / 86400
     lo, hi = LEAD[kind]
     return M.latest(m[(lead > lo) & (lead < hi)])
 

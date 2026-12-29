@@ -1,0 +1,279 @@
+{
+ "stage": "tuning",
+ "seasons": [
+  2023,
+  2024
+ ],
+ "pieces": [
+  "Spread",
+  "Total"
+ ],
+ "gap": {
+  "Spread": 2.0,
+  "Total": 3.0
+ },
+ "accounting": [
+  {
+   "season": 2023,
+   "games": 256,
+   "played": 256,
+   "wed_dk": 239,
+   "wed_fd": 240,
+   "wed_either": 240,
+   "fri_either": 228,
+   "model": 256,
+   "pin_close": 256,
+   "mon_open": 255
+  },
+  {
+   "season": 2024,
+   "games": 256,
+   "played": 256,
+   "wed_dk": 234,
+   "wed_fd": 237,
+   "wed_either": 238,
+   "fri_either": 230,
+   "model": 256,
+   "pin_close": 256,
+   "mon_open": 256
+  }
+ ],
+ "results": {
+  "Spread": {
+   "bets": 179,
+   "no_pinnacle_close": 0,
+   "clv_pts": {
+    "n": 179,
+    "mean": 0.87989,
+    "se": 0.17263
+   },
+   "clv": {
+    "n": 179,
+    "mean": -0.0005,
+    "se": 0.01001
+   },
+   "vs_wait": {
+    "n": 179,
+    "mean": 0.00165,
+    "se": 0.00995
+   },
+   "record": "84-94-1",
+   "return": {
+    "n": 179,
+    "mean": -0.09977,
+    "se": 0.08342
+   },
+   "with_opener_bet": 86,
+   "opener_same_side": 83,
+   "move_to_open_pts": {
+    "n": 174,
+    "mean": 0.49425,
+    "se": 0.1466
+   },
+   "friday": {
+    "bets": 158,
+    "clv": {
+     "n": 158,
+     "mean": -0.00715,
+     "se": 0.01031
+    },
+    "clv_pts": {
+     "n": 158,
+     "mean": 0.80696,
+     "se": 0.18411
+    },
+    "return": {
+     "n": 158,
+     "mean": -0.09968,
+     "se": 0.08816
+    }
+   },
+   "by_book": {
+    "draftkings": {
+     "bets": 97,
+     "clv": {
+      "n": 97,
+      "mean": 0.00724,
+      "se": 0.01381
+     },
+     "return": {
+      "n": 97,
+      "mean": -0.12618,
+      "se": 0.11072
+     }
+    },
+    "fanduel": {
+     "bets": 82,
+     "clv": {
+      "n": 82,
+      "mean": -0.00965,
+      "se": 0.01468
+     },
+     "return": {
+      "n": 82,
+      "mean": -0.06854,
+      "se": 0.10993
+     }
+    }
+   },
+   "by_season": {
+    "2023": {
+     "bets": 90,
+     "clv": {
+      "n": 90,
+      "mean": 0.02286,
+      "se": 0.01248
+     },
+     "clv_pts": {
+      "n": 90,
+      "mean": 1.17222,
+      "se": 0.22825
+     },
+     "return": {
+      "n": 90,
+      "mean": -0.02314,
+      "se": 0.13215
+     }
+    },
+    "2024": {
+     "bets": 89,
+     "clv": {
+      "n": 89,
+      "mean": -0.02412,
+      "se": 0.01361
+     },
+     "clv_pts": {
+      "n": 89,
+      "mean": 0.58427,
+      "se": 0.24342
+     },
+     "return": {
+      "n": 89,
+      "mean": -0.17727,
+      "se": 0.10217
+     }
+    }
+   }
+  },
+  "Total": {
+   "bets": 79,
+   "no_pinnacle_close": 0,
+   "clv_pts": {
+    "n": 79,
+    "mean": 1.35443,
+    "se": 0.31084
+   },
+   "clv": {
+    "n": 79,
+    "mean": 0.03763,
+    "se": 0.01463
+   },
+   "vs_wait": {
+    "n": 79,
+    "mean": 0.02516,
+    "se": 0.01457
+   },
+   "record": "44-34-1",
+   "return": {
+    "n": 79,
+    "mean": 0.07578,
+    "se": 0.10103
+   },
+   "with_opener_bet": 34,
+   "opener_same_side": 34,
+   "move_to_open_pts": {
+    "n": 78,
+    "mean": 0.5641,
+    "se": 0.224
+   },
+   "friday": {
+    "bets": 69,
+    "clv": {
+     "n": 69,
+     "mean": 0.0265,
+     "se": 0.0147
+    },
+    "clv_pts": {
+     "n": 69,
+     "mean": 1.18116,
+     "se": 0.31709
+    },
+    "return": {
+     "n": 69,
+     "mean": 0.04994,
+     "se": 0.10378
+    }
+   },
+   "by_book": {
+    "draftkings": {
+     "bets": 40,
+     "clv": {
+      "n": 40,
+      "mean": 0.06095,
+      "se": 0.01957
+     },
+     "return": {
+      "n": 40,
+      "mean": 0.09782,
+      "se": 0.1577
+     }
+    },
+    "fanduel": {
+     "bets": 39,
+     "clv": {
+      "n": 39,
+      "mean": 0.01371,
+      "se": 0.02053
+     },
+     "return": {
+      "n": 39,
+      "mean": 0.05318,
+      "se": 0.12676
+     }
+    }
+   },
+   "by_season": {
+    "2023": {
+     "bets": 48,
+     "clv": {
+      "n": 48,
+      "mean": 0.05214,
+      "se": 0.01427
+     },
+     "clv_pts": {
+      "n": 48,
+      "mean": 1.60417,
+      "se": 0.28418
+     },
+     "return": {
+      "n": 48,
+      "mean": 0.01531,
+      "se": 0.12965
+     }
+    },
+    "2024": {
+     "bets": 31,
+     "clv": {
+      "n": 31,
+      "mean": 0.01515,
+      "se": 0.029
+     },
+     "clv_pts": {
+      "n": 31,
+      "mean": 0.96774,
+      "se": 0.63949
+     },
+     "return": {
+      "n": 31,
+      "mean": 0.16942,
+      "se": 0.16541
+     }
+    }
+   }
+  }
+ },
+ "gate": {
+  "Spread": false,
+  "Total": true
+ }
+}

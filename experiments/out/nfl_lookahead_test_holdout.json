@@ -1,0 +1,130 @@
+{
+ "stage": "holdout",
+ "seasons": [
+  2025
+ ],
+ "pieces": [
+  "Total"
+ ],
+ "gap": {
+  "Spread": 2.0,
+  "Total": 3.0
+ },
+ "accounting": [
+  {
+   "season": 2025,
+   "games": 256,
+   "played": 256,
+   "wed_dk": 240,
+   "wed_fd": 240,
+   "wed_either": 240,
+   "fri_either": 239,
+   "model": 256,
+   "pin_close": 256,
+   "mon_open": 256
+  }
+ ],
+ "results": {
+  "Total": {
+   "bets": 35,
+   "no_pinnacle_close": 0,
+   "clv_pts": {
+    "n": 35,
+    "mean": 1.11429,
+    "se": 0.25714
+   },
+   "clv": {
+    "n": 35,
+    "mean": 0.01451,
+    "se": 0.01592
+   },
+   "vs_wait": {
+    "n": 35,
+    "mean": 0.00269,
+    "se": 0.01577
+   },
+   "record": "20-15-0",
+   "return": {
+    "n": 35,
+    "mean": 0.08091,
+    "se": 0.19153
+   },
+   "with_opener_bet": 14,
+   "opener_same_side": 14,
+   "move_to_open_pts": {
+    "n": 35,
+    "mean": 0.57143,
+    "se": 0.26007
+   },
+   "friday": {
+    "bets": 34,
+    "clv": {
+     "n": 34,
+     "mean": 0.01164,
+     "se": 0.01542
+    },
+    "clv_pts": {
+     "n": 34,
+     "mean": 1.07353,
+     "se": 0.26529
+    },
+    "return": {
+     "n": 34,
+     "mean": 0.11314,
+     "se": 0.19761
+    }
+   },
+   "by_book": {
+    "draftkings": {
+     "bets": 16,
+     "clv": {
+      "n": 16,
+      "mean": 0.04528,
+      "se": 0.02441
+     },
+     "return": {
+      "n": 16,
+      "mean": 0.07285,
+      "se": 0.23435
+     }
+    },
+    "fanduel": {
+     "bets": 19,
+     "clv": {
+      "n": 19,
+      "mean": -0.0114,
+      "se": 0.02172
+     },
+     "return": {
+      "n": 19,
+      "mean": 0.0877,
+      "se": 0.20929
+     }
+    }
+   },
+   "by_season": {
+    "2025": {
+     "bets": 35,
+     "clv": {
+      "n": 35,
+      "mean": 0.01451,
+      "se": 0.01592
+     },
+     "clv_pts": {
+      "n": 35,
+      "mean": 1.11429,
+      "se": 0.25714
+     },
+     "return": {
+      "n": 35,
+      "mean": 0.08091,
+      "se": 0.19153
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "Total": "too small to judge"
+ }
+}
