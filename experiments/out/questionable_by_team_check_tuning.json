@@ -1,0 +1,168 @@
+{
+ "stage": "tuning",
+ "seasons": [
+  2018,
+  2021
+ ],
+ "accounting": [
+  {
+   "season": 2016,
+   "questionable_rows": 565,
+   "on_roster": 564,
+   "regular_season_game": 495,
+   "with_practice": 495,
+   "with_coach": 495
+  },
+  {
+   "season": 2017,
+   "questionable_rows": 428,
+   "on_roster": 426,
+   "regular_season_game": 393,
+   "with_practice": 392,
+   "with_coach": 393
+  },
+  {
+   "season": 2018,
+   "questionable_rows": 416,
+   "on_roster": 413,
+   "regular_season_game": 389,
+   "with_practice": 386,
+   "with_coach": 389
+  },
+  {
+   "season": 2019,
+   "questionable_rows": 396,
+   "on_roster": 394,
+   "regular_season_game": 357,
+   "with_practice": 353,
+   "with_coach": 357
+  },
+  {
+   "season": 2020,
+   "questionable_rows": 452,
+   "on_roster": 443,
+   "regular_season_game": 418,
+   "with_practice": 412,
+   "with_coach": 418
+  },
+  {
+   "season": 2021,
+   "questionable_rows": 465,
+   "on_roster": 458,
+   "regular_season_game": 441,
+   "with_practice": 435,
+   "with_coach": 441
+  },
+  {
+   "season": 2022,
+   "questionable_rows": 490,
+   "on_roster": 486,
+   "regular_season_game": 467,
+   "with_practice": 460,
+   "with_coach": 467
+  },
+  {
+   "season": 2023,
+   "questionable_rows": 516,
+   "on_roster": 482,
+   "regular_season_game": 469,
+   "with_practice": 460,
+   "with_coach": 469
+  },
+  {
+   "season": 2024,
+   "questionable_rows": 438,
+   "on_roster": 411,
+   "regular_season_game": 398,
+   "with_practice": 391,
+   "with_coach": 398
+  },
+  {
+   "season": 2025,
+   "questionable_rows": 382,
+   "on_roster": 361,
+   "regular_season_game": 343,
+   "with_practice": 332,
+   "with_coach": 343
+  },
+  {
+   "season": 2026,
+   "questionable_rows": 335,
+   "on_roster": 312,
+   "regular_season_game": 312,
+   "with_practice": 310,
+   "with_coach": 312
+  }
+ ],
+ "tuning": {
+  "listings": 1605,
+  "played_rate": 0.6368,
+  "brier_p0": 0.22515,
+  "versions": {
+   "A25": {
+    "diff": -0.001947,
+    "se": 0.002752
+   },
+   "A50": {
+    "diff": -0.002331,
+    "se": 0.001967
+   },
+   "A100": {
+    "diff": -0.002006,
+    "se": 0.001296
+   },
+   "A200": {
+    "diff": -0.001397,
+    "se": 0.000788
+   },
+   "B25": {
+    "diff": -0.003177,
+    "se": 0.001977
+   },
+   "B50": {
+    "diff": -0.002655,
+    "se": 0.001374
+   },
+   "B100": {
+    "diff": -0.001869,
+    "se": 0.000879
+   },
+   "B200": {
+    "diff": -0.001152,
+    "se": 0.000521
+   },
+   "C25": {
+    "diff": -0.003911,
+    "se": 0.002449
+   },
+   "C50": {
+    "diff": -0.003634,
+    "se": 0.00173
+   },
+   "C100": {
+    "diff": -0.002713,
+    "se": 0.001121
+   },
+   "C200": {
+    "diff": -0.001726,
+    "se": 0.000666
+   }
+  }
+ },
+ "chosen": "C25",
+ "gate": true,
+ "league_rate_by_season": {
+  "2016": 0.7152,
+  "2017": 0.6234,
+  "2018": 0.6067,
+  "2019": 0.619,
+  "2020": 0.6364,
+  "2021": 0.678
+ },
+ "spread_tuning": {
+  "team_seasons": 114,
+  "median_listings": 11.0,
+  "sd_observed": 0.186,
+  "sd_chance_alone": 0.1495
+ }
+}
