@@ -320,6 +320,10 @@ KNEELS_LABEL = "Rush attempts (with kneels)"
 
 
 AGREE = 0.35                          # model-agreed under: the board's over chance below this
+# Every bare time in a props file (a row's "at", a week's "priced_at", the index's "updated") is UTC:
+# the prop log's clock (proplog._now). Each file says so in "times" (Dec 29, 2026, tracker item W11);
+# the values and their format are unchanged, because the pages and SHADE_FROM below read them as they are.
+TIMES = "UTC"
 SHADE_FROM = "2026-11-10 00:00:00"    # rows priced from here carry the shaded books' number (propshade.py)
 
 
@@ -387,14 +391,14 @@ def build(out_dir=OUT) -> dict:
         for (season, week), x in rec.groupby(["season", "week"]):
             f = f"{int(season)}_w{int(week):02d}.json"
             summ = summary(x)
-            _dump(out_dir / "pricing" / f, {"season": int(season), "week": int(week), "view": "pricing", "props": _rows(x)})
+            _dump(out_dir / "pricing" / f, {"season": int(season), "week": int(week), "times": TIMES, "view": "pricing", "props": _rows(x)})
             y = sh.get((season, week), x)
             pt = y.loc[y["snapshot"].isin(["flag", "refresh"]), "time"]
-            body = {"season": int(season), "week": int(week), "view": "latest",
+            body = {"season": int(season), "week": int(week), "times": TIMES, "view": "latest",
                     "priced_at": str(pt.max()) if len(pt) else None, "summary": summ, "props": _rows(y)}
             _dump(out_dir / f, body)
             weeks.append({"file": f, "season": int(season), "week": int(week), **{k: v for k, v in summ.items() if not k.startswith("calibration")}})
-    ix = {"updated": PLOG._now(), "flags_on": _flags_on(), "weeks": weeks, "wind_tag": wind,
+    ix = {"updated": PLOG._now(), "times": TIMES, "flags_on": _flags_on(), "weeks": weeks, "wind_tag": wind,
           "season": summary(rec) if len(rec) else {"props": 0}}
     _dump(out_dir / "index.json", ix)
     return ix
