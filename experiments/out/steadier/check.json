@@ -1,0 +1,64 @@
+{
+ "base 2018": {
+  "earlier rows": 43284,
+  "identical in every input": 0,
+  "inputs that changed": {
+   "car_share_raw": 43284,
+   "def_ypc": 43284,
+   "tgt_share_raw": 43284,
+   "def_ypa": 43284,
+   "ypc": 43284,
+   "ypt": 43284,
+   "catch": 43284,
+   "def_ypt": 37175,
+   "receptions_proj": 36556,
+   "rec_yds_proj": 36545,
+   "receptions_p": 31415,
+   "rush_yds_p": 31415,
+   "rec_yds_p": 31415,
+   "carries_p": 31415,
+   "car_share": 31415,
+   "tgt_share": 31415,
+   "rush_yds_proj": 20799,
+   "carries_proj": 19514
+  },
+  "largest change": 3.1961074108563103
+ },
+ "base 2025": {
+  "earlier rows": 147243,
+  "identical in every input": 0,
+  "inputs that changed": {
+   "car_share_raw": 147243,
+   "def_ypc": 147243,
+   "tgt_share_raw": 147243,
+   "def_ypa": 147243,
+   "ypc": 147243,
+   "ypt": 147243,
+   "catch": 147243,
+   "def_ypt": 127214,
+   "receptions_proj": 113701,
+   "rec_yds_proj": 110673,
+   "receptions_p": 86075,
+   "rush_yds_p": 86075,
+   "rec_yds_p": 86075,
+   "carries_p": 86075,
+   "car_share": 86075,
+   "tgt_share": 86075,
+   "rush_yds_proj": 62661,
+   "carries_proj": 59960
+  },
+  "largest change": 10.97190703971257
+ },
+ "p2 2018": {
+  "earlier rows": 43284,
+  "identical in every input": 43284,
+  "inputs that changed": {},
+  "largest change": 0.0
+ },
+ "p2 2025": {
+  "earlier rows": 147243,
+  "identical in every input": 147243,
+  "inputs that changed": {},
+  "largest change": 0.0
+ }
+}
