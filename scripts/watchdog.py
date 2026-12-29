@@ -236,6 +236,9 @@ STREAKS = (("Update board", "update.yml"), ("Update college board", "update-cfb.
 BOTH_MONTHS = {10, 11, 12, 1, 2}                # both Watchdogs in season: each looks at the other (F17)
 LIVE_FEEDS = (("NFL board", "docs/feed/nfl.json"), ("College board", "docs/feed/cfb.json"))   # F31
 LIVE_SITE = "https://rhyman7.github.io/fb-value-board/"
+PFF_BUILDS = (("NFL board", "update.yml"), ("College board", "update-cfb.yml"))    # second review F49
+PFF_STEP = "PFF data missing"      # the step both builds run only when the private PFF data could not be read
+PFF_LOOK = 40                      # builds looked back through while it lasts, about 4 days in season
 OTHER_WATCHDOG = "https://api.github.com/repos/rhyman7/bb-value-board/actions/workflows/watchdog.yml/runs?per_page=20"
 SHADOW_LOG_H = 36        # the shadow log is written daily; its longest gap Dec 4-23, 2026 was 30 hours
 LADDER_MONTHS = {8, 9, 10, 11, 12}              # Prop Ladder's prices; bb-value-board's Watchdog has January to June
@@ -797,7 +800,7 @@ def failing_alerts(failed: list, since: datetime, now: datetime) -> list[str]:
 
 def quiet_alerts(failed: list, since: datetime, now: datetime) -> list[str]:
     """Things that stop without a red run (second review F17, F31): basketball's Watchdog, a board's published
-    page, the shadow log. Rules: scripts/fail_streaks.py."""
+    page, the shadow log; and a board built without the PFF data (F49). Rules: scripts/fail_streaks.py."""
     out = []
 
     def ask(name, fn):
@@ -818,10 +821,35 @@ def quiet_alerts(failed: list, since: datetime, now: datetime) -> list[str]:
             cs = _api(f"commits?path={path}&since={FS.built_at(theirs):%Y-%m-%dT%H:%M:%SZ}&per_page=100")
             return FS.live_alert(name, theirs, mine, [c["commit"]["committer"]["date"] for c in cs], since, now)
         ask(f"{name} live page", live)
+    for name, wf in PFF_BUILDS:
+        ask(f"{name} PFF data", lambda name=name, wf=wf: pff_alert(
+            name, _api(f"actions/workflows/{wf}/runs?per_page=50")["workflow_runs"], pff_missing, since, now))
     if now.month in SHADOW_MONTHS and any(k > now for k in board_kickoffs()):
         ask("Shadow log", lambda: FS.log_alert(
             "Football shadow log", _api("commits?sha=shadow-log&per_page=1")[0]["commit"]["committer"]["date"], since, now, SHADOW_LOG_H))
     return out
+
+
+def pff_alert(board: str, runs: list[dict], missing, since: datetime, now: datetime) -> str | None:
+    """A board built without the private PFF data (second review F49, Dec 29, 2026): projections move and the run
+    stays green. `runs`: the build's recent runs, newest first; `missing(run)`: did its PFF_STEP step run? Asked only
+    as far back as the builds without it go, PFF_LOOK at most. Raised once, then once more a day while it lasts."""
+    first = last = None
+    done = [r for r in runs if r.get("status") == "completed" and r.get("conclusion") in ("success", "failure")]
+    for r in done[:PFF_LOOK]:
+        if not missing(r):
+            break
+        first, last = r, last or r
+    if not first or not FS._due(FS._t(first.get("updated_at") or first["created_at"]), since, now):
+        return None
+    return (f"{board}: built without the PFF data since {FS._t(first['created_at']):%a %b %-d %H:%M} UTC, so its projections "
+            f"have moved. The PFF_DATA_TOKEN secret may have expired. Latest: {last.get('html_url', '')}").rstrip()
+
+
+def pff_missing(run: dict) -> bool:
+    """Did this build's "PFF data missing" step run? (It is skipped when the PFF data was read.)"""
+    jobs = _api(f"actions/runs/{run['id']}/jobs")["jobs"]
+    return any(s.get("name") == PFF_STEP and s.get("conclusion") == "success" for j in jobs for s in j.get("steps") or [])
 
 
 def previous_check(now: datetime) -> datetime:

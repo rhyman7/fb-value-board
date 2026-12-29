@@ -43,6 +43,7 @@ jobs:
       # .pff-data/ (git-ignored, never added below). Without the PFF_DATA_TOKEN secret, or if the
       # checkout fails, the board builds without them, as before Nov 5, 2026 (QB prior -0.13).
       - name: PFF data (private)
+        id: pff
         uses: actions/checkout@v5
         continue-on-error: true
         with:
@@ -54,6 +55,11 @@ jobs:
             nfl/**/*_passing_summary.csv.gz
             nfl/**/*_team_overview.csv.gz
           sparse-checkout-cone-mode: false
+      # Second review F49 (Dec 29, 2026): continue-on-error makes GitHub report the step above as passed even when
+      # it failed, so this one runs only then. The Watchdog looks for it by name (watchdog.PFF_STEP) and pushes.
+      - name: PFF data missing
+        if: steps.pff.outcome == 'failure'
+        run: echo "::warning::PFF data could not be read, so this board is built without the quarterback prior and the passing and receiving inputs. Check the PFF_DATA_TOKEN secret (expired?)."
       - name: Browser for the best-bets PDF
         # never fails the build: the PDF step skips itself without a browser (scripts/build_pdf.py).
         # On Nov 11, 2026 the system-package half of --with-deps could not reach Ubuntu's mirrors and

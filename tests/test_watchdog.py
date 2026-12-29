@@ -555,3 +555,31 @@ def test_the_shadow_workflow_names_its_runs_for_the_watchdog():
     y = (Path(W.__file__).resolve().parent.parent / ".github/workflows/shadow-columns.yml").read_text()
     assert "run-name: Shadow columns (${{ inputs.board || 'both' }})" in y and "options: [both, nfl, cfb]" in y
     assert f"{W.SHADOW_DAILY[1]} {W.SHADOW_DAILY[0]} * 9-12,1-2 *" in y
+
+
+def test_a_board_built_without_the_pff_data_is_raised_once_then_daily():
+    """Second review F49: the build stays green without the PFF data, so the Watchdog asks each run for its marker step."""
+    d = lambda h: datetime(2026, 12, 29, 0, 0, tzinfo=UTC) + timedelta(hours=h)
+    runs = [run(4, d(6)), run(3, d(4), conclusion="cancelled"), run(2, d(2)), run(1, d(0))]      # newest first, as GitHub lists them
+    a = lambda gone, since, now, rs=runs: W.pff_alert("NFL board", rs, lambda r: r["id"] in gone, d(since), d(now))
+    assert a(set(), 5.5, 6.5) is None                                  # the data was read
+    assert a({1, 2}, 5.5, 6.5) is None                                 # it is back in the latest build
+    msg = a({4}, 5.5, 6.5)
+    assert msg and "NFL board" in msg and "PFF_DATA_TOKEN" in msg and "Dec 29 06:00" in msg
+    assert a({4}, 6.5, 7.5) is None                                    # already raised
+    assert a({2, 4}, 5.5, 6.5) is None                                 # same trouble since the 02:00 build (a cancelled run says nothing)
+    assert a({2, 4}, 25.5, 26.5) is not None                           # a day on
+    assert a({4}, 5.5, 6.5, [run(5, d(6.4), status="in_progress", conclusion=None)] + runs) is not None
+
+
+def test_the_pff_marker_step_is_read_from_the_run_and_is_in_both_builds(monkeypatch):
+    jobs = lambda end: {"jobs": [{"steps": [{"name": "PFF data (private)", "conclusion": "success"}, {"name": W.PFF_STEP, "conclusion": end}]}]}
+    monkeypatch.setattr(W, "_api", lambda p: jobs("success"))
+    assert W.pff_missing({"id": 1})
+    monkeypatch.setattr(W, "_api", lambda p: jobs("skipped"))
+    assert not W.pff_missing({"id": 1})
+    monkeypatch.setattr(W, "_api", lambda p: {"jobs": [{"steps": [{"name": "PFF data (private)", "conclusion": "success"}]}]})
+    assert not W.pff_missing({"id": 1})                                # a build from before the step
+    for _, wf in W.PFF_BUILDS:
+        text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / wf).read_text()
+        assert f"- name: {W.PFF_STEP}\n        if: steps.pff.outcome == 'failure'" in text and "id: pff\n" in text
