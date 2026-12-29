@@ -396,6 +396,13 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   projections still share touchdowns out by red-zone targets, red-zone carries and carries inside
   the 5 only: the finer zones were tested on Nov 22, 2026 and not kept (FEATURES.md, "goal-line
   zones"), so using these columns in a projection is a model change under the keep rule.
+  **Against outside listings (Dec 29, 2026; tracker item W8, Project doc
+  `claude/w8-red-zone-second-source-results-2026-12-29.md`):** these columns will not equal
+  Pro-Football-Reference's red zone tables, by definition and not by error. That page leaves out
+  snaps at exactly the 20 and at exactly the 5 (it keeps the 10), so `car_20`, `car_5` and `tgt_20`
+  read higher here while `car_10` and `tgt_10` are equal; and it counts kneel-downs as carries, so
+  a quarterback reads higher there. Both leave out two-point tries and plays wiped out by a penalty.
+  Counted with the page's rules, the 2026 play-by-play matched it on every figure compared.
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to
