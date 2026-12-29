@@ -104,7 +104,10 @@ jobs:
         run: |
           month=$(date -u +%-m)
           if [ "$month" -ge 3 ] && [ "$month" -le 7 ]; then echo "out of season (March to July): chain ends; the August cron restarts it"; exit 0; fi
-          secs=${SLEEP:-1200}                       # the check failed: look again in 20 minutes
+          # No sleep came back: the check itself failed (a hung checkout, say). Look again in 3 minutes, not 20
+          # (second review F6, Dec 29, 2026): on Dec 29 a check 64 minutes before a kickoff hung, the next came 38
+          # minutes before, and that game got no shadow build (the start window is 66 to 45 minutes before).
+          secs=${SLEEP:-180}
           echo "waiting $secs seconds"
           sleep "$secs"
           # Second review F17 (Dec 23, 2026): one GitHub error here (an HTTP 500 or 502) ended the chain twice in four
