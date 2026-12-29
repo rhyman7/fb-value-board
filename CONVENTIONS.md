@@ -1854,7 +1854,9 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
     Dec 3, 2026 also says how it was kept: `"kept": "rule"` (passed the keep rule) or `"fix"` (a bug
     fix or input correction). A trade-off can't be applied.
   - `waiting`: trade-offs recorded but not applied (`"status": "waiting"`, `since` = the day it was
-    recorded). The switch is off, the flip turns it on, and the shadow column logs the board with it
+    recorded). Ryan may also put a change that passed the rule here in place of applying it, when the
+    seasons that passed it are the ones that suggested it (first: `nfl-rec-td-position-weight`, Dec 28,
+    2026); its `basis` says so. The switch is off, the flip turns it on, and the shadow column logs the board with it
     on until the recheck. When the recheck passes, the pull request that switches it on moves the
     row to `applied` with `"kept": "rule"`; when it fails, the row is removed.
   - `fitted`: fitted values the boards use that are due a check on new data (the totals cap, the

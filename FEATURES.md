@@ -4084,3 +4084,8 @@ Reported, not judged: 2026 anytime Brier −0.00023 (0.00015) game-day and −0.
 backs down 3 to 4 points. Prices matched to a projection: 91%, 90%, 85% (close) and 92%, 91%, 86%
 (snapshot) for 2023-25, under 95% each season; the unmatched are lower-chance players (books' chance
 about 11% against 16% for the matched).
+
+Recorded waiting on Ryan's choice, Dec 28, 2026: `REC_TD_POS_WEIGHT = False` in `nflmodel/config.py`
+[whats_live: nfl-rec-td-position-weight], with a shadow column logging it on. With the switch on,
+`players.walk_forward` reproduces version A to the last digit (checked on 2024-26, bet-time). It is read at
+the fall 2027 recheck on games from the merge through 2027 week 8; the row holds the rule.

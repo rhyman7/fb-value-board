@@ -34,6 +34,10 @@ Opportunity times efficiency, using only what was known before each game.
 5. **Touchdowns.** Team touchdowns from the game model's implied points, split
    into passing and rushing by the team's tendency, then shared out by red-zone
    targets and carries. Anytime-TD chance assumes a Poisson count.
+   Waiting, switched off (Dec 28, 2026, [whats_live: nfl-rec-td-position-weight]): a position weight on
+   the receiving share (RB 0.673, WR 1.094, TE 1.045), so a back's target counts for less than a
+   receiver's. Passed its test on seasons that had suggested it; logged in shadow until fall 2027
+   (FEATURES.md, "a position term in the receiving touchdown projection").
 6. **Calibration.** A last regression per stat, fitted on earlier seasons, that
    blends the chain above with the player's recent per-game average (per start,
    for quarterbacks) and takes in wind and, for receivers, the defense's missing
