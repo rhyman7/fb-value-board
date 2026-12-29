@@ -40,6 +40,8 @@ def _row(gid, ko, away, home, market, side, pick, tier, stake, hold, t, q=None, 
          "odds": _num(t["odds"]), "odds_net": _num(t["odds_net"])}
     if (q or {}).get("post_at") is not None:
         r["post_at"] = q["post_at"]
+        if "take_at" in q:                       # F15: the ceiling for an order that fills at once (7% fee)
+            r["take_at"] = q["take_at"]
     if bet_to:
         r["bet_to"] = bet_to
     return r

@@ -71,6 +71,21 @@ def test_kalshi_ceiling_moves_of_two_cents_or_a_new_line():
     assert "old line" in _run(now)["ceiling"][0]
 
 
+def test_kalshi_ceiling_says_resting_and_fills_now():
+    """Second review F15: the push gives both ceilings; a quote from before `take_at` keeps the old words."""
+    def line(post, take, was_take=64):
+        old, now = _board(), _after()
+        _bet(old)["books"][2]["take_at"] = was_take
+        _bet(now)["books"][2].update(post_at=post, take_at=take)
+        return _run(now, old)["ceiling"][0]
+    assert line(63, 61).endswith("Kalshi resting order up to 63¢, or 61¢ if it fills now (was 66¢ and 64¢).")
+    assert line(63, 63).endswith("Kalshi up to 63¢, resting or filling now (was 66¢ and 64¢).")
+    assert line(2, None, 66).endswith("Kalshi resting order only, up to 2¢ (was 66¢).")
+    now = _after()
+    _bet(now)["books"][2]["post_at"] = 63
+    assert _run(now)["ceiling"][0].endswith("pay no more than 63¢ (was 66¢).")
+
+
 def test_what_is_not_reported():
     assert not any(P.changes(_board("2026-12-23T17:00Z"), _after(tier=None), "nfl", NOW).values())      # kicked off
     assert not any(P.changes(_after(tier=None), _board(), "nfl", NOW).values())                          # joined the card
