@@ -1,0 +1,107 @@
+{
+ "stage": "tuning",
+ "seasons": [
+  2019,
+  2022
+ ],
+ "accounting": [
+  {
+   "season": 2016,
+   "pff_rows": 7009,
+   "with_league_id": 7009,
+   "with_team_and_opponent": 7009,
+   "eligible": 1870,
+   "eligible_with_qb": 1870
+  },
+  {
+   "season": 2017,
+   "pff_rows": 6948,
+   "with_league_id": 6948,
+   "with_team_and_opponent": 6948,
+   "eligible": 2463,
+   "eligible_with_qb": 2463
+  },
+  {
+   "season": 2018,
+   "pff_rows": 6903,
+   "with_league_id": 6903,
+   "with_team_and_opponent": 6903,
+   "eligible": 2711,
+   "eligible_with_qb": 2711
+  },
+  {
+   "season": 2019,
+   "pff_rows": 6928,
+   "with_league_id": 6928,
+   "with_team_and_opponent": 6928,
+   "eligible": 2599,
+   "eligible_with_qb": 2599
+  },
+  {
+   "season": 2020,
+   "pff_rows": 7167,
+   "with_league_id": 7167,
+   "with_team_and_opponent": 7167,
+   "eligible": 2541,
+   "eligible_with_qb": 2541
+  },
+  {
+   "season": 2021,
+   "pff_rows": 7417,
+   "with_league_id": 7417,
+   "with_team_and_opponent": 7417,
+   "eligible": 2904,
+   "eligible_with_qb": 2904
+  },
+  {
+   "season": 2022,
+   "pff_rows": 7369,
+   "with_league_id": 7368,
+   "with_team_and_opponent": 7368,
+   "eligible": 2746,
+   "eligible_with_qb": 2746
+  }
+ ],
+ "tuning": {
+  "rows": 10790,
+  "games": 1055,
+  "base_rate": 0.2206,
+  "brier_S": 0.159417,
+  "logloss_S": 0.491648,
+  "versions": {
+   "P": {
+    "brier": [
+     -8e-06,
+     0.00037
+    ],
+    "logloss": [
+     -0.001045,
+     0.001017
+    ]
+   },
+   "B": {
+    "brier": [
+     -0.000501,
+     0.000239
+    ],
+    "logloss": [
+     -0.001915,
+     0.000653
+    ]
+   }
+  },
+  "top_tenth_hit_rate": {
+   "S": 0.4356,
+   "P": 0.43,
+   "B": 0.4384
+  }
+ },
+ "chosen": "B",
+ "gate": true,
+ "carry_over_to_2022": {
+  "pairs": 760,
+  "sack_to_next_sack": 0.403,
+  "pressure_to_next_pressure": 0.693,
+  "pressure_to_next_sack": 0.523
+ }
+}
