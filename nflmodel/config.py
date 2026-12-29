@@ -64,6 +64,17 @@ POSTED_OFFSET = False
 # Project doc claude/vacated-usage-test-results-2026-12-02.md.
 TGT_SHARE_NO_FLOOR = False
 
+# A position weight in the receiving touchdown share (Dec 28, 2026; experiments/pos_rec_td_share_test.py, version
+# A): kept under the rule, 10 of 10, but the holdout and the prices were the seasons that produced the idea, so
+# on Ryan's choice (Dec 28, 2026) it waits [whats_live: nfl-rec-td-position-weight], switched off. True multiplies
+# each player's projected targets x red zone target rate by his position's weight before a team's passing
+# touchdowns are split, so a back's target counts for less than a receiver's. Only receiving touchdowns and the
+# anytime-TD chance move. The weights are the position's receiving TDs per unit of (targets x red zone target
+# rate) over the same for RB, WR and TE together, active players' played games 2014-18; other positions 1.
+# The shadow columns log it on. Project doc claude/position-rec-td-share-test-results-2026-12-28.md.
+REC_TD_POS_WEIGHT = False
+REC_TD_POS_WEIGHTS = {"RB": 0.6730556362146298, "WR": 1.094040343194985, "TE": 1.0450898656145924}
+
 # Carry share without the 0.85 floor (Dec 2, 2026; experiments/vacated_usage_test.py, piece nfl_car, version
 # A): kept under the rule, 13 of 13, plus a no-harm check on receiving that passed (Dec 10, 2026;
 # experiments/carries_no_floor_receiving_check.py). Live, provisional [whats_live: nfl-car-share-no-floor];
