@@ -120,9 +120,12 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
             from . import players_ml, roles
             R = R if R is not None else roles.load_all(games, refresh_current=refresh, verbose=False)
             pall = players.walk_forward(ptable, first_test=C.FIRST_TEST_SEASON)
-            ml = players_ml.questionable(players_ml.walk_forward(players_ml.add_features(pall, R), first=boosted_first()),
-                                         first=C.FIRST_TEST_SEASON, snaps=R.get("snaps"))
+            boosted = players_ml.walk_forward(players_ml.add_features(pall, R), first=boosted_first())
+            ml = players_ml.questionable(boosted, first=C.FIRST_TEST_SEASON, snaps=R.get("snaps"))
             new = ml[ml["season"] == season]
+            if C.RUSH_TD_BOOSTED_DOWN:           # waiting, switched off [whats_live: nfl-rush-td-boosted-carries-down]
+                pproj = players_ml.rush_td_from_boosted(pproj, boosted)
+                new = players_ml.rush_td_from_boosted(new, boosted)
             print("  PFF route inputs:", "on" if players_ml.feats_for(ml) != players_ml.FEATS else "off (no private PFF data; as before Nov 5, 2026)")
         except Exception as exc:
             print(f"  new projections skipped ({exc})")

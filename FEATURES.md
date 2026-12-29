@@ -4198,3 +4198,9 @@ close, −0.00018 (0.00013) snapshot. Likeliest TD Scorers top 15: 2019-25 1,026
 135 to 139 of 240. Upcoming games: the largest moves are backup backs down 5 to 7 points. At game-day
 the boosted carries sit under the plain chain's for 59% of backs (median ratio 0.93); at bet time it is
 even (median 1.00). Prices matched 85% to 92% a season, under 95%; the unmatched are lower-chance players.
+
+Ryan's choices, Dec 29, 2026: the down piece is recorded waiting, `RUSH_TD_BOOSTED_DOWN = False` in
+`nflmodel/config.py` [whats_live: nfl-rush-td-boosted-carries-down], with a shadow column logging it on;
+the up piece is closed (Project doc "Not for January"). With the switch on, the step in
+`players_ml.rush_td_from_boosted` reproduces the tested down piece, version A, to the last digit on
+2019-26, game-day and bet-time. It is read at the fall 2027 recheck; the row holds the rule.

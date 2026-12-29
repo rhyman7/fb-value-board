@@ -335,6 +335,27 @@ def test_rec_td_position_weight_is_off_and_moves_only_receiving_tds(monkeypatch)
             assert np.allclose(on[c + "_p"], off[c + "_p"])
 
 
+def test_rush_td_from_boosted_marks_down_only_and_keeps_the_team_total():
+    """Waiting row nfl-rush-td-boosted-carries-down (Dec 29, 2026): off by default. The step lowers a back
+    whose boosted carries are under his plain-chain carries, leaves a back marked up alone before the
+    re-split, keeps the team's rushing touchdowns, and touches no other team or stat."""
+    from nflmodel import config as C, players_ml as ML
+    assert C.RUSH_TD_BOOSTED_DOWN is False
+    proj = pd.DataFrame({"game_id": ["g"] * 4 + ["h"], "team": ["A", "A", "A", "B", "A"], "player_id": ["r1", "r2", "qb", "r3", "r4"],
+                         "group": ["RB", "RB", "QB", "RB", "RB"], "rush_td_proj": [0.40, 0.20, 0.10, 0.30, 0.25], "rec_td_proj": [0.1] * 5})
+    boosted = pd.DataFrame({"game_id": ["g", "g", "g", "g", "h"], "player_id": ["r1", "r2", "qb", "r3", "r4"],
+                            "carries_proj_lin": [15.0, 8.0, 3.0, 12.0, 0.4], "carries_proj": [18.0, 4.0, 1.0, 12.0, 0.1]})
+    out = ML.rush_td_from_boosted(proj, boosted).set_index("player_id")
+    a = out[(out["game_id"] == "g") & (out["team"] == "A")]
+    assert abs(a["rush_td_proj"].sum() - 0.70) < 1e-12                 # the team total is kept
+    f = 0.70 / (0.40 + 0.20 * 0.5 + 0.10)                              # r2 halved (4 / 8), then one factor for the team
+    assert abs(out.loc["r2", "rush_td_proj"] - 0.20 * 0.5 * f) < 1e-12
+    assert abs(out.loc["r1", "rush_td_proj"] - 0.40 * f) < 1e-12       # marked up: only the re-split moves him
+    assert abs(out.loc["qb", "rush_td_proj"] - 0.10 * f) < 1e-12       # a quarterback's own ratio is never used
+    assert out.loc["r3", "rush_td_proj"] == 0.30 and out.loc["r4", "rush_td_proj"] == 0.25   # level ratio; under 0.5 plain carries
+    assert (out["rec_td_proj"] == 0.1).all()
+
+
 def test_archive_freezes_at_kickoff_and_grades(tmp_path):
     from nflmodel import archive as A
     games = pd.DataFrame([{"game_id": "2026_07_A_B", "gameday": pd.Timestamp("2026-10-25"), "gametime": "13:00",

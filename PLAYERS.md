@@ -38,6 +38,9 @@ Opportunity times efficiency, using only what was known before each game.
    the receiving share (RB 0.673, WR 1.094, TE 1.045), so a back's target counts for less than a
    receiver's. Passed its test on seasons that had suggested it; logged in shadow until fall 2027
    (FEATURES.md, "a position term in the receiving touchdown projection").
+   Also waiting, switched off (Dec 29, 2026, [whats_live: nfl-rush-td-boosted-carries-down]): where the
+   boosted step marks a running back's carries down, his rushing touchdowns follow, and the team's
+   rushing touchdowns are re-split (FEATURES.md, "rushing touchdown share from the boosted carries").
 6. **Calibration.** A last regression per stat, fitted on earlier seasons, that
    blends the chain above with the player's recent per-game average (per start,
    for quarterbacks) and takes in wind and, for receivers, the defense's missing

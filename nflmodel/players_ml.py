@@ -100,6 +100,33 @@ def questionable(p: pd.DataFrame, first: int = 2014, shrink: float = Q_SHRINK,
     return p
 
 
+def rush_td_from_boosted(proj: pd.DataFrame, boosted: pd.DataFrame, lo: float = 0.5, hi: float = 2.0) -> pd.DataFrame:
+    """proj with running backs' rush_td_proj following the boosted carries where the board marks a back down
+    [whats_live: nfl-rush-td-boosted-carries-down] (waiting; config.RUSH_TD_BOOSTED_DOWN).
+    boosted: walk_forward's output, before the Questionable multiplier (carries_proj and carries_proj_lin).
+    For a running back with 0.5+ plain-chain carries whose boosted carries are lower, rush_td_proj is
+    multiplied by boosted / plain (held to lo-hi); then every row of his team in that game is scaled by
+    one factor so the team's projected rushing touchdowns add up as before. A back the board marks up,
+    and every other stat, is left alone."""
+    p = proj.copy()
+    if "carries_proj_lin" not in boosted or not len(p):
+        return p
+    b = boosted.drop_duplicates(["game_id", "player_id"])
+    at = pd.MultiIndex.from_arrays([p["game_id"], p["player_id"].astype(str)])
+    bi = pd.MultiIndex.from_arrays([b["game_id"], b["player_id"].astype(str)])
+    lin = pd.Series(b["carries_proj_lin"].to_numpy(float), index=bi).reindex(at).to_numpy()
+    new = pd.Series(b["carries_proj"].to_numpy(float), index=bi).reindex(at).to_numpy()
+    ok = (p["group"] == "RB").to_numpy() & np.isfinite(lin) & np.isfinite(new) & (np.nan_to_num(lin) >= 0.5)
+    r = np.where(ok, np.clip(new / np.where(np.nan_to_num(lin) > 0, lin, 1.0), lo, hi), 1.0)
+    r = np.where(r < 1, r, 1.0)
+    old = p["rush_td_proj"].fillna(0).to_numpy(float)
+    out = old * r
+    key = [p["game_id"].to_numpy(), p["team"].to_numpy()]
+    scale = (pd.Series(old).groupby(key).transform("sum") / pd.Series(out).groupby(key).transform("sum").replace(0, np.nan)).fillna(1.0).to_numpy()
+    p["rush_td_proj"] = out * scale
+    return p
+
+
 def _model():
     return HistGradientBoostingRegressor(loss="poisson", learning_rate=0.05, max_iter=400, max_leaf_nodes=31,
                                          min_samples_leaf=200, l2_regularization=1.0, early_stopping=False, random_state=0)

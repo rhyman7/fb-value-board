@@ -75,6 +75,18 @@ TGT_SHARE_NO_FLOOR = False
 REC_TD_POS_WEIGHT = False
 REC_TD_POS_WEIGHTS = {"RB": 0.6730556362146298, "WR": 1.094040343194985, "TE": 1.0450898656145924}
 
+# Running backs' rushing touchdowns follow the board's own carries where it marks a back down (Dec 29, 2026;
+# experiments/rush_td_boosted_carries_test.py, down piece, version A): kept under the rule, 10 of 10, each
+# holdout and price gain at least 4 SE, but the holdout and the prices were the seasons that produced the idea
+# and the boosted carries are jumpy (tracker W16), so on Ryan's choice (Dec 29, 2026) it waits
+# [whats_live: nfl-rush-td-boosted-carries-down], switched off. True: for a running back whose boosted carries
+# (players_ml) are under his plain-chain carries, rush_td_proj x (boosted / plain, held to 0.5-2; under 0.5
+# plain carries unchanged), then every player on his team is scaled by one factor so the team's projected
+# rushing touchdowns add up as before (players_ml.rush_td_from_boosted, called in pipeline.py). Only rushing
+# touchdowns and the anytime-TD chance move. The up piece (backs marked up) was a trade-off and was closed.
+# Project doc claude/rush-td-from-boosted-carries-test-results-2026-12-29.md.
+RUSH_TD_BOOSTED_DOWN = False
+
 # Carry share without the 0.85 floor (Dec 2, 2026; experiments/vacated_usage_test.py, piece nfl_car, version
 # A): kept under the rule, 13 of 13, plus a no-harm check on receiving that passed (Dec 10, 2026;
 # experiments/carries_no_floor_receiving_check.py). Live, provisional [whats_live: nfl-car-share-no-floor];
