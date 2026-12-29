@@ -3991,3 +3991,58 @@ were not read. The shorter the memory, the worse the result, and the loss is in 
 resolution 0.01183 now; 0.01073 with A on receiving), not calibration. Reported only: on 2026 the
 receiving piece was worse in every version (A +0.0017 game-day) and the rushing piece worse or flat.
 Run twice with identical output. Not tested: a longer memory than the current one.
+
+## NFL: a position term in the receiving touchdown projection (Dec 28, 2026): version A kept, provisional, not applied
+
+Lead: the W6 diagnosis (Project doc `claude/w6-td-chances-vs-books-results-2026-12-28.md`) found running
+backs' receiving touchdowns projected about 40% high and wide receivers' about 11% low in 2019-22,
+2023-25 and 2026. `players.raw_projection` splits a team's passing touchdowns by projected targets x
+`rz_tgt_rate` with no position term, and the last step is one fit on every position. Rule written and
+approved before the run: Project doc `claude/plan-position-rec-td-share-test-2026-12-28.md`. Script
+`experiments/pos_rec_td_share_test.py` (committed before its first run), scores in
+`experiments/out/pos_rec_td_share_test.json`; run twice, identical. Candidate minus current, paired
+standard error in brackets, clustered by game; negative is better. Nothing on the boards changed.
+
+Versions (only `rec_td_proj` changes; every other stat was checked unchanged to the last digit): A, a
+position weight on targets x `rz_tgt_rate` before the team split (2014-18: RB 0.673, WR 1.094, TE
+1.045); B, the receiving-TD last step fitted on RB, WR and TE separately; C, both. It cannot split into
+pieces (one team pool).
+
+| Tuning 2014-18 | A | B | C |
+|---|---|---|---|
+| Anytime-TD Brier, game-day (25,297; now 0.14014) | −0.00015 (0.00006) | −0.00010 (0.00010) | −0.00009 (0.00010) |
+| Anytime-TD Brier, bet-time (25,552; now 0.13891) | −0.00011 (0.00005) | **+0.00007 (0.00010)** | **+0.00008 (0.00010)** |
+| Receiving-TD RMSE, game-day (18,981; now 0.4435) | −0.0006 (0.0001) | −0.0010 (0.0002) | −0.0009 (0.0002) |
+| Receiving-TD RMSE, bet-time (18,996; now 0.4431) | −0.0006 (0.0001) | −0.0010 (0.0002) | −0.0010 (0.0002) |
+
+Only A was better on all four, so A went to the holdout. B and C fix the level fully (projected / actual
+receiving TDs: RB 1.41 to 0.93, WR 0.91 to 1.00) but lose separation at bet time (Murphy resolution
+0.01136 to 0.01125 with B), the Dec 1 quarterback pattern again.
+
+| A, holdout 2019-25 and the 2023-25 prices (both **seen**: they produced the idea) | Result |
+|---|---|
+| Anytime-TD Brier, game-day (35,557; now 0.14175) | −0.00024 (0.00005) |
+| Anytime-TD Brier, bet-time (35,287; now 0.14244) | −0.00017 (0.00005) |
+| Receiving-TD RMSE, game-day (27,565; now 0.4405) | −0.0009 (0.0001) |
+| Receiving-TD RMSE, bet-time (27,494; now 0.4411) | −0.0008 (0.0001) |
+| Brier at DK/FD anytime-TD prices, close, game-day (19,481) | −0.00014 (0.00006); board 0.11572 to 0.11559, books 0.11269 |
+| Same, pricing snapshot, bet-time (17,413) | −0.00012 (0.00007); board 0.12049 to 0.12037, books 0.11808 |
+
+**A: kept by the rule, 10 of 10, every holdout and price gain at least 1 SE (smallest 1.8). Provisional
+and not applied.** The holdout and the prices produced the idea, so the pass is weak evidence; the first
+games it has not seen are 2026 Week 17 on, and 2027 is the confirmation. Murphy (anytime Brier,
+reliability / resolution, current to A): tuning game-day 0.00009 / 0.01183 to 0.00006 / 0.01202; holdout
+bet-time 0.00009 / 0.01449 to 0.00006 / 0.01479; close 0.00009 / 0.01747 to 0.00014 / 0.01764. The gain
+is separation.
+
+Size and limits: A closes about 4% of the books' lead at the close (0.0030). It moves the level part of
+the way only (holdout projected / actual: RB 1.44 to 1.15, WR 0.89 to 0.93, TE 0.98 to 1.00), because
+the all-positions last step undoes part of it. By role at the 2023-25 close (scored / now / A / books):
+RB2 17.7 / 21.0 / 20.0 / 18.6; RB3 5.2 / 9.4 / 8.9 / 7.0; WR1 33.6 / 28.2 / 29.1 / 31.6; WR2 25.0 / 20.5 /
+21.2 / 22.2. Two roles move the wrong way: RB1 43.9 / 41.8 / 40.1 / 43.4 and WR4+ 5.7 / 6.9 / 7.3 / 6.3.
+Reported, not judged: 2026 anytime Brier −0.00023 (0.00015) game-day and −0.00024 (0.00015) bet-time;
+2026 prices Weeks 1-8 −0.00012 (0.00017) close, −0.00016 (0.00017) snapshot; top-15 Likeliest TD Scorers
+2019-25 1,026 to 1,035 of 2,280, 2026 135 to 139 of 240. On upcoming games the largest moves are lead
+backs down 3 to 4 points. Prices matched to a projection: 91%, 90%, 85% (close) and 92%, 91%, 86%
+(snapshot) for 2023-25, under 95% each season; the unmatched are lower-chance players (books' chance
+about 11% against 16% for the matched).

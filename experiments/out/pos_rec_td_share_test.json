@@ -1,0 +1,2597 @@
+{
+ "accounting": {
+  "player-games in the tables by season (game-day)": {
+   "2012": 8159,
+   "2013": 8099,
+   "2014": 7961,
+   "2015": 7993,
+   "2016": 10745,
+   "2017": 16585,
+   "2018": 16813,
+   "2019": 16358,
+   "2020": 13823,
+   "2021": 14579,
+   "2022": 14183,
+   "2023": 14074,
+   "2024": 14129,
+   "2025": 14356,
+   "2026": 13890
+  },
+  "game-day to bet-time rows, gameday": 175489,
+  "game-day to bet-time rows, bettime": 175489,
+  "prices, closing": {
+   "2023": {
+    "priced player-games": 7780,
+    "matched to a projection": 7080,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 700,
+    "matched but did not play": 46,
+    "played, quarterbacks (not scored)": 581,
+    "scored (WR/TE/RB who played)": 6453,
+    "share matched": 0.91,
+    "books' chance, matched / unmatched": [
+     0.1554,
+     0.1072
+    ]
+   },
+   "2024": {
+    "priced player-games": 8029,
+    "matched to a projection": 7187,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 842,
+    "matched but did not play": 81,
+    "played, quarterbacks (not scored)": 574,
+    "scored (WR/TE/RB who played)": 6532,
+    "share matched": 0.8951,
+    "books' chance, matched / unmatched": [
+     0.1591,
+     0.1138
+    ]
+   },
+   "2025": {
+    "priced player-games": 8312,
+    "matched to a projection": 7090,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 1222,
+    "matched but did not play": 19,
+    "played, quarterbacks (not scored)": 575,
+    "scored (WR/TE/RB who played)": 6496,
+    "share matched": 0.853,
+    "books' chance, matched / unmatched": [
+     0.1579,
+     0.105
+    ]
+   }
+  },
+  "prices, pricing snapshot": {
+   "2023": {
+    "priced player-games": 7425,
+    "matched to a projection": 6834,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 591,
+    "matched but did not play": 727,
+    "played, quarterbacks (not scored)": 510,
+    "scored (WR/TE/RB who played)": 5597,
+    "share matched": 0.9204,
+    "books' chance, matched / unmatched": [
+     0.1672,
+     0.1207
+    ]
+   },
+   "2024": {
+    "priced player-games": 8006,
+    "matched to a projection": 7318,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 688,
+    "matched but did not play": 759,
+    "played, quarterbacks (not scored)": 544,
+    "scored (WR/TE/RB who played)": 6015,
+    "share matched": 0.9141,
+    "books' chance, matched / unmatched": [
+     0.1751,
+     0.1193
+    ]
+   },
+   "2025": {
+    "priced player-games": 8258,
+    "matched to a projection": 7086,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 1172,
+    "matched but did not play": 748,
+    "played, quarterbacks (not scored)": 537,
+    "scored (WR/TE/RB who played)": 5801,
+    "share matched": 0.8581,
+    "books' chance, matched / unmatched": [
+     0.1669,
+     0.1098
+    ]
+   }
+  },
+  "prices 2026, closing": {
+   "2026": {
+    "priced player-games": 3589,
+    "matched to a projection": 3079,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 510,
+    "matched but did not play": 5,
+    "played, quarterbacks (not scored)": 242,
+    "scored (WR/TE/RB who played)": 2832,
+    "share matched": 0.8579,
+    "books' chance, matched / unmatched": [
+     0.1532,
+     0.1041
+    ]
+   }
+  },
+  "prices 2026, pricing snapshot": {
+   "2026": {
+    "priced player-games": 3656,
+    "matched to a projection": 3165,
+    "two players with one name in a game": 0,
+    "no projection row (name not matched or not an offensive skill player)": 491,
+    "matched but did not play": 268,
+    "played, quarterbacks (not scored)": 236,
+    "scored (WR/TE/RB who played)": 2661,
+    "share matched": 0.8657,
+    "books' chance, matched / unmatched": [
+     0.1591,
+     0.105
+    ]
+   }
+  },
+  "WR/TE/RB who played, by season (game-day)": {
+   "2014": 6138,
+   "2015": 6108,
+   "2016": 7115,
+   "2017": 6963,
+   "2018": 6741,
+   "2019": 6307,
+   "2020": 6490,
+   "2021": 6812,
+   "2022": 6736,
+   "2023": 6701,
+   "2024": 6725,
+   "2025": 6717,
+   "2026": 5733
+  }
+ },
+ "version A weights (2014-18)": {
+  "RB": 0.6731,
+  "WR": 1.094,
+  "TE": 1.0451
+ },
+ "tuning 2014-18": {
+  "A": {
+   "anytime Brier gameday": {
+    "n": 25297,
+    "now": 0.14014,
+    "candidate": 0.13999,
+    "diff": -0.000154,
+    "se": 5.9e-05,
+    "murphy": {
+     "current": {
+      "n": 25297,
+      "brier": 0.14014,
+      "reliability": 9e-05,
+      "resolution": 0.01183,
+      "uncertainty": 0.15271,
+      "within": -0.00083,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6552,
+        0.073,
+        0.0679
+       ],
+       [
+        0.1,
+        0.2,
+        8578,
+        0.1464,
+        0.1463
+       ],
+       [
+        0.2,
+        0.3,
+        5713,
+        0.2461,
+        0.2454
+       ],
+       [
+        0.3,
+        0.4,
+        2884,
+        0.3429,
+        0.3263
+       ],
+       [
+        0.4,
+        0.5,
+        1172,
+        0.441,
+        0.4292
+       ],
+       [
+        0.5,
+        0.6,
+        339,
+        0.5361,
+        0.5369
+       ],
+       [
+        0.6,
+        0.7,
+        52,
+        0.6277,
+        0.4808
+       ],
+       [
+        0.7,
+        0.8,
+        7,
+        0.7321,
+        0.7143
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25297,
+      "brier": 0.13999,
+      "reliability": 6e-05,
+      "resolution": 0.01202,
+      "uncertainty": 0.15271,
+      "within": -0.00076,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6397,
+        0.0741,
+        0.065
+       ],
+       [
+        0.1,
+        0.2,
+        8716,
+        0.1463,
+        0.1453
+       ],
+       [
+        0.2,
+        0.3,
+        5729,
+        0.246,
+        0.2477
+       ],
+       [
+        0.3,
+        0.4,
+        2991,
+        0.3422,
+        0.327
+       ],
+       [
+        0.4,
+        0.5,
+        1162,
+        0.4404,
+        0.4466
+       ],
+       [
+        0.5,
+        0.6,
+        271,
+        0.5344,
+        0.5277
+       ],
+       [
+        0.6,
+        0.7,
+        27,
+        0.6281,
+        0.5185
+       ],
+       [
+        0.7,
+        0.8,
+        4,
+        0.7243,
+        0.75
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00015,
+      "reliability": -3e-05,
+      "resolution": 0.00019,
+      "within": 7e-05
+     }
+    }
+   },
+   "rec_td RMSE gameday": {
+    "n": 18981,
+    "now": 0.44349,
+    "candidate": 0.44287,
+    "diff": -0.000624,
+    "se": 0.000134
+   },
+   "anytime Brier bettime": {
+    "n": 25552,
+    "now": 0.13891,
+    "candidate": 0.13879,
+    "diff": -0.000112,
+    "se": 4.5e-05,
+    "murphy": {
+     "current": {
+      "n": 25552,
+      "brier": 0.13891,
+      "reliability": 8e-05,
+      "resolution": 0.01136,
+      "uncertainty": 0.15102,
+      "within": -0.00083,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7224,
+        0.0726,
+        0.0718
+       ],
+       [
+        0.1,
+        0.2,
+        8516,
+        0.1458,
+        0.1475
+       ],
+       [
+        0.2,
+        0.3,
+        5586,
+        0.2459,
+        0.2499
+       ],
+       [
+        0.3,
+        0.4,
+        2750,
+        0.3432,
+        0.3276
+       ],
+       [
+        0.4,
+        0.5,
+        1117,
+        0.4412,
+        0.4306
+       ],
+       [
+        0.5,
+        0.6,
+        307,
+        0.5375,
+        0.5081
+       ],
+       [
+        0.6,
+        0.7,
+        44,
+        0.6325,
+        0.5
+       ],
+       [
+        0.7,
+        0.8,
+        8,
+        0.7264,
+        0.75
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25552,
+      "brier": 0.13879,
+      "reliability": 3e-05,
+      "resolution": 0.01141,
+      "uncertainty": 0.15102,
+      "within": -0.00085,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7106,
+        0.0733,
+        0.0708
+       ],
+       [
+        0.1,
+        0.2,
+        8634,
+        0.1457,
+        0.1466
+       ],
+       [
+        0.2,
+        0.3,
+        5588,
+        0.2461,
+        0.2495
+       ],
+       [
+        0.3,
+        0.4,
+        2843,
+        0.3431,
+        0.3349
+       ],
+       [
+        0.4,
+        0.5,
+        1090,
+        0.4413,
+        0.433
+       ],
+       [
+        0.5,
+        0.6,
+        257,
+        0.5353,
+        0.5097
+       ],
+       [
+        0.6,
+        0.7,
+        30,
+        0.6366,
+        0.5333
+       ],
+       [
+        0.7,
+        0.8,
+        4,
+        0.7197,
+        0.75
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00012,
+      "reliability": -5e-05,
+      "resolution": 5e-05,
+      "within": -2e-05
+     }
+    }
+   },
+   "rec_td RMSE bettime": {
+    "n": 18996,
+    "now": 0.44308,
+    "candidate": 0.4425,
+    "diff": -0.00058,
+    "se": 0.000104
+   },
+   "projected / actual receiving TDs, game-day": {
+    "now": {
+     "RB": 1.414,
+     "WR": 0.909,
+     "TE": 0.969
+    },
+    "candidate": {
+     "RB": 1.165,
+     "WR": 0.95,
+     "TE": 0.99
+    }
+   }
+  },
+  "B": {
+   "anytime Brier gameday": {
+    "n": 25297,
+    "now": 0.14014,
+    "candidate": 0.14005,
+    "diff": -9.5e-05,
+    "se": 0.000102,
+    "murphy": {
+     "current": {
+      "n": 25297,
+      "brier": 0.14014,
+      "reliability": 9e-05,
+      "resolution": 0.01183,
+      "uncertainty": 0.15271,
+      "within": -0.00083,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6552,
+        0.073,
+        0.0679
+       ],
+       [
+        0.1,
+        0.2,
+        8578,
+        0.1464,
+        0.1463
+       ],
+       [
+        0.2,
+        0.3,
+        5713,
+        0.2461,
+        0.2454
+       ],
+       [
+        0.3,
+        0.4,
+        2884,
+        0.3429,
+        0.3263
+       ],
+       [
+        0.4,
+        0.5,
+        1172,
+        0.441,
+        0.4292
+       ],
+       [
+        0.5,
+        0.6,
+        339,
+        0.5361,
+        0.5369
+       ],
+       [
+        0.6,
+        0.7,
+        52,
+        0.6277,
+        0.4808
+       ],
+       [
+        0.7,
+        0.8,
+        7,
+        0.7321,
+        0.7143
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25297,
+      "brier": 0.14005,
+      "reliability": 0.00011,
+      "resolution": 0.01168,
+      "uncertainty": 0.15271,
+      "within": -0.00109,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        5712,
+        0.0769,
+        0.063
+       ],
+       [
+        0.1,
+        0.2,
+        9292,
+        0.1459,
+        0.1404
+       ],
+       [
+        0.2,
+        0.3,
+        6057,
+        0.2462,
+        0.2501
+       ],
+       [
+        0.3,
+        0.4,
+        2916,
+        0.342,
+        0.3302
+       ],
+       [
+        0.4,
+        0.5,
+        1088,
+        0.4402,
+        0.4559
+       ],
+       [
+        0.5,
+        0.6,
+        216,
+        0.5335,
+        0.5139
+       ],
+       [
+        0.6,
+        0.7,
+        12,
+        0.6325,
+        0.4167
+       ],
+       [
+        0.7,
+        0.8,
+        4,
+        0.7102,
+        0.75
+       ]
+      ]
+     },
+     "change": {
+      "brier": -9e-05,
+      "reliability": 2e-05,
+      "resolution": -0.00015,
+      "within": -0.00026
+     }
+    }
+   },
+   "rec_td RMSE gameday": {
+    "n": 18981,
+    "now": 0.44349,
+    "candidate": 0.44252,
+    "diff": -0.000976,
+    "se": 0.000206
+   },
+   "anytime Brier bettime": {
+    "n": 25552,
+    "now": 0.13891,
+    "candidate": 0.13898,
+    "diff": 7.1e-05,
+    "se": 0.000101,
+    "murphy": {
+     "current": {
+      "n": 25552,
+      "brier": 0.13891,
+      "reliability": 8e-05,
+      "resolution": 0.01136,
+      "uncertainty": 0.15102,
+      "within": -0.00083,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7224,
+        0.0726,
+        0.0718
+       ],
+       [
+        0.1,
+        0.2,
+        8516,
+        0.1458,
+        0.1475
+       ],
+       [
+        0.2,
+        0.3,
+        5586,
+        0.2459,
+        0.2499
+       ],
+       [
+        0.3,
+        0.4,
+        2750,
+        0.3432,
+        0.3276
+       ],
+       [
+        0.4,
+        0.5,
+        1117,
+        0.4412,
+        0.4306
+       ],
+       [
+        0.5,
+        0.6,
+        307,
+        0.5375,
+        0.5081
+       ],
+       [
+        0.6,
+        0.7,
+        44,
+        0.6325,
+        0.5
+       ],
+       [
+        0.7,
+        0.8,
+        8,
+        0.7264,
+        0.75
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25552,
+      "brier": 0.13898,
+      "reliability": 6e-05,
+      "resolution": 0.01125,
+      "uncertainty": 0.15102,
+      "within": -0.00085,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6059,
+        0.0766,
+        0.0668
+       ],
+       [
+        0.1,
+        0.2,
+        9543,
+        0.1455,
+        0.1404
+       ],
+       [
+        0.2,
+        0.3,
+        5925,
+        0.246,
+        0.2496
+       ],
+       [
+        0.3,
+        0.4,
+        2794,
+        0.342,
+        0.3404
+       ],
+       [
+        0.4,
+        0.5,
+        1008,
+        0.4398,
+        0.4444
+       ],
+       [
+        0.5,
+        0.6,
+        200,
+        0.5316,
+        0.51
+       ],
+       [
+        0.6,
+        0.7,
+        22,
+        0.6355,
+        0.5
+       ],
+       [
+        0.7,
+        0.8,
+        1,
+        0.7181,
+        1.0
+       ]
+      ]
+     },
+     "change": {
+      "brier": 7e-05,
+      "reliability": -2e-05,
+      "resolution": -0.00011,
+      "within": -2e-05
+     }
+    }
+   },
+   "rec_td RMSE bettime": {
+    "n": 18996,
+    "now": 0.44308,
+    "candidate": 0.44207,
+    "diff": -0.001011,
+    "se": 0.000206
+   },
+   "projected / actual receiving TDs, game-day": {
+    "now": {
+     "RB": 1.414,
+     "WR": 0.909,
+     "TE": 0.969
+    },
+    "candidate": {
+     "RB": 0.934,
+     "WR": 0.998,
+     "TE": 1.098
+    }
+   }
+  },
+  "C": {
+   "anytime Brier gameday": {
+    "n": 25297,
+    "now": 0.14014,
+    "candidate": 0.14005,
+    "diff": -9.2e-05,
+    "se": 0.000104,
+    "murphy": {
+     "current": {
+      "n": 25297,
+      "brier": 0.14014,
+      "reliability": 9e-05,
+      "resolution": 0.01183,
+      "uncertainty": 0.15271,
+      "within": -0.00083,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6552,
+        0.073,
+        0.0679
+       ],
+       [
+        0.1,
+        0.2,
+        8578,
+        0.1464,
+        0.1463
+       ],
+       [
+        0.2,
+        0.3,
+        5713,
+        0.2461,
+        0.2454
+       ],
+       [
+        0.3,
+        0.4,
+        2884,
+        0.3429,
+        0.3263
+       ],
+       [
+        0.4,
+        0.5,
+        1172,
+        0.441,
+        0.4292
+       ],
+       [
+        0.5,
+        0.6,
+        339,
+        0.5361,
+        0.5369
+       ],
+       [
+        0.6,
+        0.7,
+        52,
+        0.6277,
+        0.4808
+       ],
+       [
+        0.7,
+        0.8,
+        7,
+        0.7321,
+        0.7143
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25297,
+      "brier": 0.14005,
+      "reliability": 0.0001,
+      "resolution": 0.01176,
+      "uncertainty": 0.15271,
+      "within": -0.00099,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        5708,
+        0.077,
+        0.0641
+       ],
+       [
+        0.1,
+        0.2,
+        9264,
+        0.146,
+        0.1396
+       ],
+       [
+        0.2,
+        0.3,
+        6059,
+        0.2463,
+        0.2472
+       ],
+       [
+        0.3,
+        0.4,
+        2943,
+        0.3418,
+        0.3337
+       ],
+       [
+        0.4,
+        0.5,
+        1093,
+        0.4397,
+        0.4584
+       ],
+       [
+        0.5,
+        0.6,
+        214,
+        0.533,
+        0.514
+       ],
+       [
+        0.6,
+        0.7,
+        12,
+        0.6315,
+        0.4167
+       ],
+       [
+        0.7,
+        0.8,
+        4,
+        0.7105,
+        0.75
+       ]
+      ]
+     },
+     "change": {
+      "brier": -9e-05,
+      "reliability": 1e-05,
+      "resolution": -7e-05,
+      "within": -0.00016
+     }
+    }
+   },
+   "rec_td RMSE gameday": {
+    "n": 18981,
+    "now": 0.44349,
+    "candidate": 0.44256,
+    "diff": -0.000931,
+    "se": 0.000211
+   },
+   "anytime Brier bettime": {
+    "n": 25552,
+    "now": 0.13891,
+    "candidate": 0.13899,
+    "diff": 8.1e-05,
+    "se": 0.000104,
+    "murphy": {
+     "current": {
+      "n": 25552,
+      "brier": 0.13891,
+      "reliability": 8e-05,
+      "resolution": 0.01136,
+      "uncertainty": 0.15102,
+      "within": -0.00083,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7224,
+        0.0726,
+        0.0718
+       ],
+       [
+        0.1,
+        0.2,
+        8516,
+        0.1458,
+        0.1475
+       ],
+       [
+        0.2,
+        0.3,
+        5586,
+        0.2459,
+        0.2499
+       ],
+       [
+        0.3,
+        0.4,
+        2750,
+        0.3432,
+        0.3276
+       ],
+       [
+        0.4,
+        0.5,
+        1117,
+        0.4412,
+        0.4306
+       ],
+       [
+        0.5,
+        0.6,
+        307,
+        0.5375,
+        0.5081
+       ],
+       [
+        0.6,
+        0.7,
+        44,
+        0.6325,
+        0.5
+       ],
+       [
+        0.7,
+        0.8,
+        8,
+        0.7264,
+        0.75
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 25552,
+      "brier": 0.13899,
+      "reliability": 7e-05,
+      "resolution": 0.01139,
+      "uncertainty": 0.15102,
+      "within": -0.00072,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        6050,
+        0.0766,
+        0.0666
+       ],
+       [
+        0.1,
+        0.2,
+        9532,
+        0.1455,
+        0.1391
+       ],
+       [
+        0.2,
+        0.3,
+        5912,
+        0.2461,
+        0.2514
+       ],
+       [
+        0.3,
+        0.4,
+        2831,
+        0.3421,
+        0.3384
+       ],
+       [
+        0.4,
+        0.5,
+        1007,
+        0.4398,
+        0.4489
+       ],
+       [
+        0.5,
+        0.6,
+        199,
+        0.5322,
+        0.5075
+       ],
+       [
+        0.6,
+        0.7,
+        20,
+        0.6385,
+        0.5
+       ],
+       [
+        0.7,
+        0.8,
+        1,
+        0.7169,
+        1.0
+       ]
+      ]
+     },
+     "change": {
+      "brier": 8e-05,
+      "reliability": -1e-05,
+      "resolution": 3e-05,
+      "within": 0.00011
+     }
+    }
+   },
+   "rec_td RMSE bettime": {
+    "n": 18996,
+    "now": 0.44308,
+    "candidate": 0.4421,
+    "diff": -0.000982,
+    "se": 0.00021
+   },
+   "projected / actual receiving TDs, game-day": {
+    "now": {
+     "RB": 1.414,
+     "WR": 0.909,
+     "TE": 0.969
+    },
+    "candidate": {
+     "RB": 0.935,
+     "WR": 1.0,
+     "TE": 1.1
+    }
+   }
+  }
+ },
+ "result": {
+  "better on every tuning measure": [
+   "A"
+  ],
+  "chosen": "A",
+  "holdout 2019-25 (seen)": {
+   "anytime Brier gameday": {
+    "n": 35557,
+    "now": 0.14175,
+    "candidate": 0.14152,
+    "diff": -0.000237,
+    "se": 5.3e-05,
+    "murphy": {
+     "current": {
+      "n": 35557,
+      "brier": 0.14175,
+      "reliability": 5e-05,
+      "resolution": 0.01491,
+      "uncertainty": 0.1572,
+      "within": -0.00058,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        9209,
+        0.0728,
+        0.0677
+       ],
+       [
+        0.1,
+        0.2,
+        11993,
+        0.1458,
+        0.142
+       ],
+       [
+        0.2,
+        0.3,
+        7471,
+        0.246,
+        0.254
+       ],
+       [
+        0.3,
+        0.4,
+        3978,
+        0.3444,
+        0.3371
+       ],
+       [
+        0.4,
+        0.5,
+        1995,
+        0.444,
+        0.4341
+       ],
+       [
+        0.5,
+        0.6,
+        747,
+        0.5395,
+        0.5502
+       ],
+       [
+        0.6,
+        0.7,
+        158,
+        0.6332,
+        0.6456
+       ],
+       [
+        0.7,
+        0.8,
+        6,
+        0.719,
+        0.5
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 35557,
+      "brier": 0.14152,
+      "reliability": 6e-05,
+      "resolution": 0.01508,
+      "uncertainty": 0.1572,
+      "within": -0.00066,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        8961,
+        0.0741,
+        0.0667
+       ],
+       [
+        0.1,
+        0.2,
+        12120,
+        0.146,
+        0.1387
+       ],
+       [
+        0.2,
+        0.3,
+        7614,
+        0.2463,
+        0.253
+       ],
+       [
+        0.3,
+        0.4,
+        4188,
+        0.3441,
+        0.3493
+       ],
+       [
+        0.4,
+        0.5,
+        1950,
+        0.4432,
+        0.4431
+       ],
+       [
+        0.5,
+        0.6,
+        613,
+        0.5377,
+        0.553
+       ],
+       [
+        0.6,
+        0.7,
+        108,
+        0.6296,
+        0.6852
+       ],
+       [
+        0.7,
+        0.8,
+        3,
+        0.7076,
+        0.6667
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00023,
+      "reliability": 1e-05,
+      "resolution": 0.00017,
+      "within": -8e-05
+     }
+    }
+   },
+   "rec_td RMSE gameday": {
+    "n": 27565,
+    "now": 0.44049,
+    "candidate": 0.43964,
+    "diff": -0.000857,
+    "se": 0.00012
+   },
+   "anytime Brier bettime": {
+    "n": 35287,
+    "now": 0.14244,
+    "candidate": 0.14227,
+    "diff": -0.000168,
+    "se": 4.9e-05,
+    "murphy": {
+     "current": {
+      "n": 35287,
+      "brier": 0.14244,
+      "reliability": 9e-05,
+      "resolution": 0.01449,
+      "uncertainty": 0.15761,
+      "within": -0.00078,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        9401,
+        0.0729,
+        0.0696
+       ],
+       [
+        0.1,
+        0.2,
+        12032,
+        0.1458,
+        0.1479
+       ],
+       [
+        0.2,
+        0.3,
+        7251,
+        0.2451,
+        0.2593
+       ],
+       [
+        0.3,
+        0.4,
+        3895,
+        0.3436,
+        0.3366
+       ],
+       [
+        0.4,
+        0.5,
+        1832,
+        0.443,
+        0.435
+       ],
+       [
+        0.5,
+        0.6,
+        720,
+        0.5415,
+        0.5528
+       ],
+       [
+        0.6,
+        0.7,
+        147,
+        0.6338,
+        0.6531
+       ],
+       [
+        0.7,
+        0.8,
+        9,
+        0.7077,
+        0.3333
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 35287,
+      "brier": 0.14227,
+      "reliability": 6e-05,
+      "resolution": 0.01479,
+      "uncertainty": 0.15761,
+      "within": -0.00062,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        9185,
+        0.0739,
+        0.0686
+       ],
+       [
+        0.1,
+        0.2,
+        12187,
+        0.146,
+        0.1451
+       ],
+       [
+        0.2,
+        0.3,
+        7362,
+        0.2456,
+        0.2582
+       ],
+       [
+        0.3,
+        0.4,
+        4044,
+        0.3436,
+        0.345
+       ],
+       [
+        0.4,
+        0.5,
+        1780,
+        0.4423,
+        0.4506
+       ],
+       [
+        0.5,
+        0.6,
+        614,
+        0.5386,
+        0.5651
+       ],
+       [
+        0.6,
+        0.7,
+        113,
+        0.6314,
+        0.6549
+       ],
+       [
+        0.7,
+        0.8,
+        2,
+        0.706,
+        0.5
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00017,
+      "reliability": -3e-05,
+      "resolution": 0.0003,
+      "within": 0.00016
+     }
+    }
+   },
+   "rec_td RMSE bettime": {
+    "n": 27494,
+    "now": 0.44111,
+    "candidate": 0.44034,
+    "diff": -0.000778,
+    "se": 0.000109
+   }
+  },
+  "prices 2023-25 (seen)": {
+   "closing, game-day": {
+    "n": 19481,
+    "now": 0.11572,
+    "candidate": 0.11559,
+    "diff": -0.000136,
+    "se": 6.2e-05,
+    "books": 0.11269,
+    "scored": 0.1591,
+    "murphy": {
+     "current": {
+      "n": 19481,
+      "brier": 0.11572,
+      "reliability": 9e-05,
+      "resolution": 0.01747,
+      "uncertainty": 0.13377,
+      "within": -0.00067,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        8547,
+        0.0505,
+        0.0496
+       ],
+       [
+        0.1,
+        0.2,
+        4921,
+        0.1455,
+        0.1366
+       ],
+       [
+        0.2,
+        0.3,
+        3047,
+        0.2459,
+        0.2642
+       ],
+       [
+        0.3,
+        0.4,
+        1674,
+        0.3436,
+        0.3369
+       ],
+       [
+        0.4,
+        0.5,
+        830,
+        0.4443,
+        0.4422
+       ],
+       [
+        0.5,
+        0.6,
+        373,
+        0.5389,
+        0.5523
+       ],
+       [
+        0.6,
+        0.7,
+        86,
+        0.6359,
+        0.686
+       ],
+       [
+        0.7,
+        0.8,
+        3,
+        0.7143,
+        0.6667
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 19481,
+      "brier": 0.11559,
+      "reliability": 0.00014,
+      "resolution": 0.01764,
+      "uncertainty": 0.13377,
+      "within": -0.00068,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        8406,
+        0.052,
+        0.0481
+       ],
+       [
+        0.1,
+        0.2,
+        5024,
+        0.1456,
+        0.1344
+       ],
+       [
+        0.2,
+        0.3,
+        3093,
+        0.2468,
+        0.2635
+       ],
+       [
+        0.3,
+        0.4,
+        1744,
+        0.3435,
+        0.3492
+       ],
+       [
+        0.4,
+        0.5,
+        852,
+        0.4438,
+        0.4519
+       ],
+       [
+        0.5,
+        0.6,
+        296,
+        0.5357,
+        0.5473
+       ],
+       [
+        0.6,
+        0.7,
+        65,
+        0.629,
+        0.7385
+       ],
+       [
+        0.7,
+        0.8,
+        1,
+        0.7089,
+        1.0
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00013,
+      "reliability": 5e-05,
+      "resolution": 0.00017,
+      "within": -1e-05
+     }
+    }
+   },
+   "pricing snapshot, bet-time": {
+    "n": 17413,
+    "now": 0.12049,
+    "candidate": 0.12037,
+    "diff": -0.000116,
+    "se": 6.5e-05,
+    "books": 0.11808,
+    "scored": 0.1661,
+    "murphy": {
+     "current": {
+      "n": 17413,
+      "brier": 0.12049,
+      "reliability": 0.00018,
+      "resolution": 0.01738,
+      "uncertainty": 0.13854,
+      "within": -0.00084,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7212,
+        0.0534,
+        0.053
+       ],
+       [
+        0.1,
+        0.2,
+        4601,
+        0.1455,
+        0.14
+       ],
+       [
+        0.2,
+        0.3,
+        2806,
+        0.2458,
+        0.2673
+       ],
+       [
+        0.3,
+        0.4,
+        1609,
+        0.3434,
+        0.3306
+       ],
+       [
+        0.4,
+        0.5,
+        738,
+        0.4437,
+        0.4377
+       ],
+       [
+        0.5,
+        0.6,
+        352,
+        0.5415,
+        0.5625
+       ],
+       [
+        0.6,
+        0.7,
+        89,
+        0.6356,
+        0.6966
+       ],
+       [
+        0.7,
+        0.8,
+        6,
+        0.7093,
+        0.3333
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 17413,
+      "brier": 0.12037,
+      "reliability": 0.00017,
+      "resolution": 0.01778,
+      "uncertainty": 0.13854,
+      "within": -0.00055,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        7116,
+        0.0549,
+        0.0519
+       ],
+       [
+        0.1,
+        0.2,
+        4657,
+        0.1457,
+        0.1355
+       ],
+       [
+        0.2,
+        0.3,
+        2852,
+        0.2465,
+        0.2675
+       ],
+       [
+        0.3,
+        0.4,
+        1676,
+        0.3437,
+        0.3389
+       ],
+       [
+        0.4,
+        0.5,
+        746,
+        0.4432,
+        0.4651
+       ],
+       [
+        0.5,
+        0.6,
+        300,
+        0.5399,
+        0.56
+       ],
+       [
+        0.6,
+        0.7,
+        64,
+        0.6327,
+        0.7188
+       ],
+       [
+        0.7,
+        0.8,
+        2,
+        0.706,
+        0.5
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00012,
+      "reliability": -1e-05,
+      "resolution": 0.0004,
+      "within": 0.00029
+     }
+    }
+   }
+  },
+  "better on": "10 of 10",
+  "kept": true,
+  "verdict": "Kept (provisional; the holdout and prices were seen).",
+  "reported, not judged": {
+   "projected / actual receiving TDs, holdout, game-day": {
+    "now": {
+     "RB": 1.44,
+     "WR": 0.892,
+     "TE": 0.98
+    },
+    "candidate": {
+     "RB": 1.149,
+     "WR": 0.934,
+     "TE": 1.005
+    }
+   },
+   "by position and role, 2023-25 close": {
+    "position": {
+     "RB": {
+      "n": 5686,
+      "scored": 0.2015,
+      "now": 0.2188,
+      "candidate": 0.2092,
+      "books": 0.2077
+     },
+     "TE": {
+      "n": 5128,
+      "scored": 0.1078,
+      "now": 0.1115,
+      "candidate": 0.1141,
+      "books": 0.1094
+     },
+     "WR": {
+      "n": 8667,
+      "scored": 0.1615,
+      "now": 0.1481,
+      "candidate": 0.154,
+      "books": 0.1551
+     }
+    },
+    "role": {
+     "RB1": {
+      "n": 1696,
+      "scored": 0.4393,
+      "now": 0.4182,
+      "candidate": 0.401,
+      "books": 0.4337
+     },
+     "RB2": {
+      "n": 1664,
+      "scored": 0.1767,
+      "now": 0.2098,
+      "candidate": 0.2004,
+      "books": 0.186
+     },
+     "RB3": {
+      "n": 1337,
+      "scored": 0.0516,
+      "now": 0.0939,
+      "candidate": 0.0889,
+      "books": 0.0699
+     },
+     "RB4+": {
+      "n": 989,
+      "scored": 0.0384,
+      "now": 0.0604,
+      "candidate": 0.0577,
+      "books": 0.043
+     },
+     "TE1": {
+      "n": 1596,
+      "scored": 0.2274,
+      "now": 0.2053,
+      "candidate": 0.2081,
+      "books": 0.2165
+     },
+     "TE2": {
+      "n": 1523,
+      "scored": 0.0689,
+      "now": 0.0938,
+      "candidate": 0.0964,
+      "books": 0.0842
+     },
+     "TE3": {
+      "n": 1327,
+      "scored": 0.0482,
+      "now": 0.0578,
+      "candidate": 0.06,
+      "books": 0.0465
+     },
+     "TE4+": {
+      "n": 682,
+      "scored": 0.0308,
+      "now": 0.0363,
+      "candidate": 0.0388,
+      "books": 0.037
+     },
+     "WR1": {
+      "n": 1693,
+      "scored": 0.3361,
+      "now": 0.2817,
+      "candidate": 0.2907,
+      "books": 0.3156
+     },
+     "WR2": {
+      "n": 1634,
+      "scored": 0.2497,
+      "now": 0.2053,
+      "candidate": 0.2118,
+      "books": 0.222
+     },
+     "WR3": {
+      "n": 1521,
+      "scored": 0.1348,
+      "now": 0.1366,
+      "candidate": 0.1421,
+      "books": 0.137
+     },
+     "WR4+": {
+      "n": 3819,
+      "scored": 0.0571,
+      "now": 0.0689,
+      "candidate": 0.0733,
+      "books": 0.0625
+     }
+    }
+   },
+   "2026 (not judged)": {
+    "anytime Brier gameday": {
+     "n": 4218,
+     "now": 0.14174,
+     "candidate": 0.14151,
+     "diff": -0.000231,
+     "se": 0.000152,
+     "murphy": {
+      "current": {
+       "n": 4218,
+       "brier": 0.14174,
+       "reliability": 0.00017,
+       "resolution": 0.01865,
+       "uncertainty": 0.16077,
+       "within": -0.00055,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1088,
+         0.0728,
+         0.0662
+        ],
+        [
+         0.1,
+         0.2,
+         1362,
+         0.1463,
+         0.1446
+        ],
+        [
+         0.2,
+         0.3,
+         937,
+         0.2461,
+         0.2391
+        ],
+        [
+         0.3,
+         0.4,
+         452,
+         0.3431,
+         0.3562
+        ],
+        [
+         0.4,
+         0.5,
+         208,
+         0.4432,
+         0.4183
+        ],
+        [
+         0.5,
+         0.6,
+         108,
+         0.5447,
+         0.5833
+        ],
+        [
+         0.6,
+         0.7,
+         57,
+         0.6438,
+         0.7018
+        ],
+        [
+         0.7,
+         0.8,
+         6,
+         0.7351,
+         0.8333
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 4218,
+       "brier": 0.14151,
+       "reliability": 0.00029,
+       "resolution": 0.01961,
+       "uncertainty": 0.16077,
+       "within": 6e-05,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1053,
+         0.0734,
+         0.0522
+        ],
+        [
+         0.1,
+         0.2,
+         1370,
+         0.1467,
+         0.1489
+        ],
+        [
+         0.2,
+         0.3,
+         973,
+         0.2467,
+         0.2415
+        ],
+        [
+         0.3,
+         0.4,
+         465,
+         0.3417,
+         0.3505
+        ],
+        [
+         0.4,
+         0.5,
+         200,
+         0.4419,
+         0.465
+        ],
+        [
+         0.5,
+         0.6,
+         105,
+         0.5426,
+         0.581
+        ],
+        [
+         0.6,
+         0.7,
+         48,
+         0.6372,
+         0.7292
+        ],
+        [
+         0.7,
+         0.8,
+         4,
+         0.7262,
+         0.75
+        ]
+       ]
+      },
+      "change": {
+       "brier": -0.00023,
+       "reliability": 0.00012,
+       "resolution": 0.00096,
+       "within": 0.00061
+      }
+     }
+    },
+    "rec_td RMSE gameday": {
+     "n": 3229,
+     "now": 0.43991,
+     "candidate": 0.43915,
+     "diff": -0.000754,
+     "se": 0.000367
+    },
+    "anytime Brier bettime": {
+     "n": 4191,
+     "now": 0.14326,
+     "candidate": 0.14303,
+     "diff": -0.000237,
+     "se": 0.000148,
+     "murphy": {
+      "current": {
+       "n": 4191,
+       "brier": 0.14326,
+       "reliability": 0.00015,
+       "resolution": 0.01788,
+       "uncertainty": 0.16168,
+       "within": -0.00068,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1079,
+         0.0726,
+         0.0704
+        ],
+        [
+         0.1,
+         0.2,
+         1365,
+         0.1468,
+         0.148
+        ],
+        [
+         0.2,
+         0.3,
+         914,
+         0.2463,
+         0.2473
+        ],
+        [
+         0.3,
+         0.4,
+         463,
+         0.341,
+         0.324
+        ],
+        [
+         0.4,
+         0.5,
+         201,
+         0.4442,
+         0.4577
+        ],
+        [
+         0.5,
+         0.6,
+         97,
+         0.5453,
+         0.5567
+        ],
+        [
+         0.6,
+         0.7,
+         60,
+         0.6372,
+         0.65
+        ],
+        [
+         0.7,
+         0.8,
+         12,
+         0.7325,
+         0.9167
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 4191,
+       "brier": 0.14303,
+       "reliability": 0.00041,
+       "resolution": 0.01894,
+       "uncertainty": 0.16168,
+       "within": -0.00013,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1053,
+         0.0731,
+         0.0646
+        ],
+        [
+         0.1,
+         0.2,
+         1360,
+         0.1471,
+         0.1463
+        ],
+        [
+         0.2,
+         0.3,
+         964,
+         0.2473,
+         0.25
+        ],
+        [
+         0.3,
+         0.4,
+         462,
+         0.3404,
+         0.3182
+        ],
+        [
+         0.4,
+         0.5,
+         194,
+         0.4422,
+         0.5
+        ],
+        [
+         0.5,
+         0.6,
+         100,
+         0.5451,
+         0.54
+        ],
+        [
+         0.6,
+         0.7,
+         49,
+         0.6323,
+         0.7347
+        ],
+        [
+         0.7,
+         0.8,
+         9,
+         0.7243,
+         0.8889
+        ]
+       ]
+      },
+      "change": {
+       "brier": -0.00023,
+       "reliability": 0.00026,
+       "resolution": 0.00106,
+       "within": 0.00055
+      }
+     }
+    },
+    "rec_td RMSE bettime": {
+     "n": 3187,
+     "now": 0.4379,
+     "candidate": 0.43704,
+     "diff": -0.000864,
+     "se": 0.000352
+    }
+   },
+   "likeliest list": {
+    "2019-25": {
+     "now": {
+      "picks": 2280,
+      "scored": 1026,
+      "rate": 0.45,
+      "expected": 0.4841
+     },
+     "candidate": {
+      "picks": 2280,
+      "scored": 1035,
+      "rate": 0.4539,
+      "expected": 0.4729
+     }
+    },
+    "2026": {
+     "now": {
+      "picks": 240,
+      "scored": 135,
+      "rate": 0.5625,
+      "expected": 0.5631
+     },
+     "candidate": {
+      "picks": 240,
+      "scored": 139,
+      "rate": 0.5792,
+      "expected": 0.5492
+     }
+    }
+   },
+   "upcoming games, ten largest moves (bet-time)": [
+    {
+     "player": "RJ Harvey",
+     "team": "DEN",
+     "pos": "RB",
+     "now": 0.351,
+     "candidate": 0.307,
+     "move": -0.043
+    },
+    {
+     "player": "Ashton Jeanty",
+     "team": "LV",
+     "pos": "RB",
+     "now": 0.484,
+     "candidate": 0.441,
+     "move": -0.043
+    },
+    {
+     "player": "Christian McCaffrey",
+     "team": "SF",
+     "pos": "RB",
+     "now": 0.646,
+     "candidate": 0.606,
+     "move": -0.039
+    },
+    {
+     "player": "Christian McCaffrey",
+     "team": "SF",
+     "pos": "RB",
+     "now": 0.618,
+     "candidate": 0.579,
+     "move": -0.039
+    },
+    {
+     "player": "RJ Harvey",
+     "team": "DEN",
+     "pos": "RB",
+     "now": 0.31,
+     "candidate": 0.271,
+     "move": -0.039
+    },
+    {
+     "player": "Josh Jacobs",
+     "team": "GB",
+     "pos": "RB",
+     "now": 0.52,
+     "candidate": 0.482,
+     "move": -0.038
+    },
+    {
+     "player": "Josh Jacobs",
+     "team": "GB",
+     "pos": "RB",
+     "now": 0.481,
+     "candidate": 0.445,
+     "move": -0.036
+    },
+    {
+     "player": "Alvin Kamara",
+     "team": "NO",
+     "pos": "RB",
+     "now": 0.289,
+     "candidate": 0.255,
+     "move": -0.034
+    },
+    {
+     "player": "Ashton Jeanty",
+     "team": "LV",
+     "pos": "RB",
+     "now": 0.363,
+     "candidate": 0.33,
+     "move": -0.034
+    },
+    {
+     "player": "Kyren Williams",
+     "team": "LA",
+     "pos": "RB",
+     "now": 0.424,
+     "candidate": 0.391,
+     "move": -0.033
+    }
+   ],
+   "2026 prices (not judged)": {
+    "closing, game-day": {
+     "n": 2832,
+     "now": 0.11566,
+     "candidate": 0.11554,
+     "diff": -0.000119,
+     "se": 0.000167,
+     "books": 0.11346,
+     "scored": 0.1607,
+     "murphy": {
+      "current": {
+       "n": 2832,
+       "brier": 0.11566,
+       "reliability": 0.00027,
+       "resolution": 0.01882,
+       "uncertainty": 0.13485,
+       "within": -0.00064,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1300,
+         0.0481,
+         0.0492
+        ],
+        [
+         0.1,
+         0.2,
+         640,
+         0.1474,
+         0.1484
+        ],
+        [
+         0.2,
+         0.3,
+         464,
+         0.2463,
+         0.2608
+        ],
+        [
+         0.3,
+         0.4,
+         241,
+         0.3434,
+         0.3361
+        ],
+        [
+         0.4,
+         0.5,
+         105,
+         0.4446,
+         0.3905
+        ],
+        [
+         0.5,
+         0.6,
+         47,
+         0.5408,
+         0.617
+        ],
+        [
+         0.6,
+         0.7,
+         32,
+         0.6507,
+         0.6875
+        ],
+        [
+         0.7,
+         0.8,
+         3,
+         0.7413,
+         0.6667
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 2832,
+       "brier": 0.11554,
+       "reliability": 0.00027,
+       "resolution": 0.01943,
+       "uncertainty": 0.13485,
+       "within": -0.00015,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1286,
+         0.0498,
+         0.0435
+        ],
+        [
+         0.1,
+         0.2,
+         631,
+         0.147,
+         0.1569
+        ],
+        [
+         0.2,
+         0.3,
+         493,
+         0.2467,
+         0.2535
+        ],
+        [
+         0.3,
+         0.4,
+         252,
+         0.3431,
+         0.3413
+        ],
+        [
+         0.4,
+         0.5,
+         96,
+         0.4429,
+         0.4167
+        ],
+        [
+         0.5,
+         0.6,
+         43,
+         0.5415,
+         0.6512
+        ],
+        [
+         0.6,
+         0.7,
+         28,
+         0.6403,
+         0.6786
+        ],
+        [
+         0.7,
+         0.8,
+         3,
+         0.7173,
+         0.6667
+        ]
+       ]
+      },
+      "change": {
+       "brier": -0.00012,
+       "reliability": 0.0,
+       "resolution": 0.00061,
+       "within": 0.00049
+      }
+     }
+    },
+    "pricing snapshot, bet-time": {
+     "n": 2661,
+     "now": 0.12058,
+     "candidate": 0.12042,
+     "diff": -0.000157,
+     "se": 0.000174,
+     "books": 0.11885,
+     "scored": 0.1684,
+     "murphy": {
+      "current": {
+       "n": 2661,
+       "brier": 0.12058,
+       "reliability": 0.0001,
+       "resolution": 0.01878,
+       "uncertainty": 0.14001,
+       "within": -0.00076,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1165,
+         0.0513,
+         0.0524
+        ],
+        [
+         0.1,
+         0.2,
+         610,
+         0.1471,
+         0.1541
+        ],
+        [
+         0.2,
+         0.3,
+         454,
+         0.2456,
+         0.2577
+        ],
+        [
+         0.3,
+         0.4,
+         249,
+         0.3413,
+         0.3253
+        ],
+        [
+         0.4,
+         0.5,
+         103,
+         0.4454,
+         0.4466
+        ],
+        [
+         0.5,
+         0.6,
+         44,
+         0.5445,
+         0.5455
+        ],
+        [
+         0.6,
+         0.7,
+         29,
+         0.6456,
+         0.6552
+        ],
+        [
+         0.7,
+         0.8,
+         7,
+         0.7298,
+         0.8571
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 2661,
+       "brier": 0.12042,
+       "reliability": 0.00012,
+       "resolution": 0.01942,
+       "uncertainty": 0.14001,
+       "within": -0.0003,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         1158,
+         0.0532,
+         0.0501
+        ],
+        [
+         0.1,
+         0.2,
+         604,
+         0.1479,
+         0.1556
+        ],
+        [
+         0.2,
+         0.3,
+         480,
+         0.2477,
+         0.25
+        ],
+        [
+         0.3,
+         0.4,
+         249,
+         0.3407,
+         0.3414
+        ],
+        [
+         0.4,
+         0.5,
+         95,
+         0.443,
+         0.4632
+        ],
+        [
+         0.5,
+         0.6,
+         44,
+         0.5434,
+         0.5455
+        ],
+        [
+         0.6,
+         0.7,
+         26,
+         0.6403,
+         0.7308
+        ],
+        [
+         0.7,
+         0.8,
+         5,
+         0.7237,
+         0.8
+        ]
+       ]
+      },
+      "change": {
+       "brier": -0.00016,
+       "reliability": 2e-05,
+       "resolution": 0.00064,
+       "within": 0.00046
+      }
+     }
+    }
+   }
+  }
+ }
+}
