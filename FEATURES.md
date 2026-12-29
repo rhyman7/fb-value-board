@@ -3962,3 +3962,32 @@ at the closing spread, when the line moved away from that news between the opene
   179-151-7, +1.16 (0.64) points), after -0.28 (0.97) on tuning. The shrug itself separated nothing there.
 - The bet is made at the close, so closing line value is about minus the vig by construction and could never
   support a stake. No props check: no projection or price moves. Two runs identical.
+
+## NFL: recent red zone usage in the touchdown shares (Dec 28, 2026): nothing kept
+
+Ryan asked whether a player's last three games of red zone usage should replace the longer history in
+the touchdown shares, after a touchdown ranking for Giants at Lions. Rule written before the run:
+Project doc `claude/plan-red-zone-last3-test-2026-12-28.md`. Script
+`experiments/red_zone_last3_test.py`, scores in `experiments/out/red_zone_last3_test.json`. Candidate
+minus current, paired standard error in brackets; negative is better. Nothing on the boards changed.
+
+The current rates (`rz_tgt_rate`, `rz_car_rate`, `gl_car_rate`) are already decayed: half-life 6 games,
+last season times 0.6. Tested, as a receiving piece and a rushing piece each: flat sums over the last 3
+games played (A), the average of the current rate and A (B), and a half-life of 3 games (C).
+
+**Not kept, 0 of 4 tuning measures for every version of both pieces.** Tuning 2014-18:
+
+| | A, last 3 | B, half and half | C, half-life 3 |
+|---|---|---|---|
+| Receiving piece: anytime-TD Brier, game-day (25,297) | +0.00128 (0.00014) | +0.00059 (0.00008) | +0.00036 (0.00005) |
+| anytime-TD Brier, bet-time (25,552) | +0.00097 (0.00011) | +0.00043 (0.00006) | +0.00026 (0.00004) |
+| receiving-TD RMSE, game-day / bet-time | +0.0025 / +0.0021 | +0.0012 / +0.0010 | +0.0008 / +0.0006 |
+| Rushing piece: anytime-TD Brier, game-day | +0.00030 (0.00011) | +0.00008 (0.00006) | +0.00004 (0.00003) |
+| anytime-TD Brier, bet-time | +0.00010 (0.00008) | +0.00002 (0.00004) | +0.00001 (0.00002) |
+| rushing-TD RMSE, game-day / bet-time | +0.0045 / +0.0023 | +0.0015 / +0.0008 | +0.0008 / +0.0005 |
+
+No version was better on any tuning measure, so the holdout (2019-25) and the 2023-25 anytime-TD prices
+were not read. The shorter the memory, the worse the result, and the loss is in separation (Murphy
+resolution 0.01183 now; 0.01073 with A on receiving), not calibration. Reported only: on 2026 the
+receiving piece was worse in every version (A +0.0017 game-day) and the rushing piece worse or flat.
+Run twice with identical output. Not tested: a longer memory than the current one.
