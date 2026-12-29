@@ -2394,6 +2394,13 @@ bet sheet or its order, a stake, the generator, `data.json` or any Action.
     price, how the line has moved (the bet's `slate.moves` row), the alternate lines from the game's
     `alts` (`*_proj`, market-adjusted; price and EV only at the posted line) and the model's
     inputs (`why`), with a link to the game's own page.
+    **The panel's chance, fair odds and EV are the card's (second review F14, Dec 29, 2026; mockup shown
+    to Ryan):** `egDetails` reads `stakeEdge()` exactly as `egBetCard` does, so a bucket-staked bet
+    leads with "Bucket chance" and a price bet with "Pinnacle chance", and the model's own chance,
+    fair odds and EV sit as the small line under each. Until F14 the panel showed the model's alone,
+    so a staked wind under read +9.4% on its card and -1.9% in red in its panel, beside "Bet now".
+    A bet with no stake basis (`stakeEdge` null) keeps "Model chance". The "Alternate lines" card in
+    the panel is still the model's, and says "market-adjusted". Change the card and the panel together.
   - **Line movement:** each bucket side as a track from the opener through now to the model, with
     the teaser leg and the bucket's record under it. The edge table is hidden on screen; "Other
     sides" stays as it was.
