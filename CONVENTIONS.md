@@ -382,6 +382,20 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
 
 ## Logs kept by the builds (moved from "How changes get made", I10, Dec 19, 2026)
 
+- **Red zone usage (NFL): `data/nfl/red_zone/`** (`scripts/red_zone_usage.py`, from Dec 28, 2026;
+  Project doc `claude/plan-red-zone-usage-2026-12-28.md`). Data only: no projection, model, board or
+  page reads it. `<season>.csv` (2012 on) has one row per player per game with a carry or a target:
+  carries snapped at or inside the 20, 10 and 5, targets at or inside the 20 and 10, end zone
+  targets (thrown at least as far as the goal line, from anywhere), his touchdowns on each, the
+  team's total of each count and his share. `rollup_<season>.csv` (this season) has each player's
+  season to date and last 3 games played. Plays are counted the way `nflmodel/players_data.py`
+  counts them, so `car_20`, `car_5` and `tgt_20` equal the projections' `rz_carries`, `gl_carries`
+  and `rz_targets`; `--check` compares them and checks that each team-game's shares add to 1. Every
+  **Update board** run rebuilds this season's two files from the same nflverse play-by-play (no
+  Odds API call, no new task); earlier seasons are built once. A failure never stops the build. The
+  projections still share touchdowns out by red-zone targets, red-zone carries and carries inside
+  the 5 only: the finer zones were tested on Nov 22, 2026 and not kept (FEATURES.md, "goal-line
+  zones"), so using these columns in a projection is a model change under the keep rule.
 - **Wong teaser record (NFL): `data/teasers/`** (`nflmodel/teaserlog.py`, from Nov 6, 2026; the
   Project doc `claude/betting-strategies.md`, strategy 2). Every **Update board** run logs each side
   whose DraftKings, FanDuel or anchor line is in a Wong range (underdog +1.5 to +2.5, favourite -7.5 to

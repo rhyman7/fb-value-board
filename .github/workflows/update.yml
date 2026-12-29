@@ -80,6 +80,9 @@ jobs:
       - name: Prop coverage
         # docs/props/coverage.json for the status page and the Watchdog (fix C3). Never stops the build.
         run: python scripts/props_coverage.py || echo "prop coverage skipped"
+      - name: Red zone usage
+        # data/nfl/red_zone/ (scripts/red_zone_usage.py, Dec 28, 2026): data only, read by no model or page. Never stops the build.
+        run: python scripts/red_zone_usage.py || echo "red zone usage skipped"
       - name: Commit the result
         run: |
           git config user.name "github-actions[bot]"
@@ -93,6 +96,7 @@ jobs:
           if [ -d data/teasers ]; then git add data/teasers; fi   # Wong underdog teaser live record (nflmodel/teaserlog.py)
           if [ -d data/forecast_log ]; then git add data/forecast_log; fi   # every forecast shown before kickoff (nflmodel/forecastlog.py)
           if [ -d data/recommended ]; then git add data/recommended; fi   # the Recommended list's picks and results (nflmodel/recommended.py)
+          if [ -d data/nfl/red_zone ]; then git add data/nfl/red_zone; fi   # red zone usage per player per game (scripts/red_zone_usage.py)
           if [ -d data/ol_watch ]; then git add data/ol_watch; fi   # teams missing 2+ usual linemen, a paper record (nflmodel/olwatch.py)
           git diff --cached --quiet || git commit -m "Update board"
           # GitHub sometimes rejects a push with a passing server error (Nov 24, 2026): try up to 4 times, 15 s apart
