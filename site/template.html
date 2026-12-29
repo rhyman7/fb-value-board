@@ -1967,6 +1967,25 @@ const kickoff = g => {
   const [h, m] = g.time.split(":").map(Number);
   return g.date + ", " + ((h + 11) % 12 + 1) + ":" + String(m).padStart(2, "0") + (h < 12 ? " AM" : " PM") + " ET";
 };
+/* A week's name as the matchup dashboards give it (second review F35, Dec 29, 2026): the NFL playoff
+   rounds by name (weeks 19-22 of an 18-week season: nfl common.js PLAYOFF_NAMES) and college week 20,
+   the postseason, as "Bowls & Playoff" (cfb app.js weekName). Every other week is "Week N". Use this
+   wherever a week is named on the page; never write "Week " + n. */
+const PLAYOFF_NAMES = { 19: "Wild Card", 20: "Divisional", 21: "Conference", 22: "Super Bowl" };
+const wkName = w => LG === "nfl" ? (PLAYOFF_NAMES[w] || "Week " + w) : (Number(w) === 20 ? "Bowls & Playoff" : "Week " + w);
+/* The same inside a sentence: "the Wild Card round", "the Super Bowl", "week 12". */
+const wkIn = w => { const n = wkName(w); return /^Week /.test(n) ? "week " + w : n === "Super Bowl" ? "the Super Bowl" : LG === "nfl" ? "the " + n + " round" : "the bowls and Playoff"; };
+/* A stored time, shown in Eastern (F35): the data keeps UTC ("2026-12-29 18:55 UTC", "2026-12-29 18:15"),
+   the page prints "Dec 29, 1:55 PM ET". A date with no time prints as "Dec 29". No board page shows UTC. */
+const etStamp = s => {
+  if (!s) return "";
+  s = String(s);
+  const dateOnly = /^\d{4}-\d\d-\d\d$/.test(s);
+  const t = new Date(dateOnly ? s + "T12:00:00Z" : s.replace(" UTC", "").replace(" ", "T").replace(/Z?$/, "Z"));
+  if (isNaN(t)) return s;
+  return dateOnly ? t.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+    : t.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
+};
 const homeLine = (g, margin) => g.home + " " + line(-margin);
 /* A spread written the usual way: the favorite and the points it gives. */
 const fav = (g, margin) => { const r = Math.round(margin * 10) / 10; return r === 0 ? "Pick" : (r > 0 ? g.home : g.away) + " −" + Math.abs(r).toFixed(1).replace(/\.0$/, ""); };
@@ -1984,7 +2003,7 @@ const fairOf = p => p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 *
 /* ---------------- hero ---------------- */
 function renderHero() {
   const all = games();
-  $("#title").textContent = (LG === "nfl" ? "NFL" : "College") + " value board, Week " + state.week;
+  $("#title").textContent = (LG === "nfl" ? "NFL" : "College") + " value board, " + wkName(state.week);
   const bets = all.flatMap(g => g.bets.map(b => ({ g, b }))).sort((a, b) => evOf(b.b) - evOf(a.b));
   const plus = bets.filter(x => evOf(x.b) > 0), lede = $("#lede");
   const beatPin = bets.filter(x => x.b.beats_sharp && x.b.sharp_ev > 0).sort((a, b) => b.b.sharp_ev - a.b.sharp_ev),
@@ -2035,7 +2054,7 @@ $("#lede-more").addEventListener("click", e => {
   e.currentTarget.setAttribute("aria-expanded", String(open));
   e.currentTarget.textContent = open ? "Hide the full summary" : "Read the full summary";
 });
-$("#stamp").textContent = M.season + " season. Results through " + M.games_through + ". Updated " + M.generated + ".";
+$("#stamp").textContent = M.season + " season. Results through " + M.games_through + ". Updated " + etStamp(M.generated) + ".";
 $("#games-note").textContent = "Open a game for its full page: how the spread is built, the quarterbacks, how the two teams match up, and recent form. Win chance is the model weighed against the market."
   + (M.blend.early != null ? " Games " + M.blend.early_days + " or more days away are marked as early lines, which is where the model has done best." : "");
 $("#slate-note").textContent = "Each row is one game, between the away team on the left and the home team on the right. The yellow dot sits " + pct(M.blend.friday ? M.blend.friday.weight : M.blend.margin, 0) + " of the way from the market toward the model on sides (" + pct(M.blend.total, 0) + " on totals), which is how much the model's disagreements have been worth over the last " + M.blend.lookback + " seasons" + (M.blend.friday ? " with the information public before kickoff (the Friday injury report, no game-day inactives)" : "") + "."
@@ -2485,7 +2504,7 @@ const moreBtn = () => H("button", { class: "btn sheet-more", type: "button", "ar
 function renderSheet() {
   const host = $("#sheet"), gs = games();
   const inp = M.inputs || {};
-  $("#sheet-asof").textContent = "Data as of: board built " + (inp.generated || M.generated) + (inp.market ? "; book prices " + inp.market + " UTC" : "; no book prices on file") + (inp.injuries ? "; injury report " + inp.injuries : "") + (inp.designations ? "; injury designations checked " + inp.designations : "") + ". Lines move: check the book before betting.";
+  $("#sheet-asof").textContent = "Data as of: board built " + etStamp(inp.generated || M.generated) + (inp.market ? "; book prices " + etStamp(inp.market) : "; no book prices on file") + (inp.injuries ? "; injury report " + etStamp(inp.injuries) : "") + (inp.designations ? "; injury designations checked " + etStamp(inp.designations) : "") + ". Lines move: check the book before betting.";
   const rows = gs.flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => ({ g, b })));
   const nModelOff = gs.flatMap(g => sheetBets(g).filter(b => tierOf(b) === "model" && LG === "nfl")).length;
   const nOff = gs.flatMap(g => sheetBets(g).filter(b => tierOf(b) && !ON_CARD(b) && !(tierOf(b) === "model" && LG === "nfl"))).length;
@@ -2560,7 +2579,7 @@ function renderMoves() {
     + (LG === "nfl" ? "2+ points on spreads" : "3+ on totals, 5+ on spreads") + "), and how far the market has come since. "
     + "Live: the gap at today's line still clears the threshold. Partly gone: the line has come part of the way, and the gap left is smaller than the record says. Missed: the line has reached the model. The teaser leg is the same side moved 6 points, and whether it clears a two-team teaser at −120 (73.9%)."
     + ` This week: ${n("Live")} live, ${n("Partly gone")} partly gone, ${n("Missed")} missed; ${edge.filter(r => { const b = moveBet(gi[r.game], r); return b && ON_CARD(b); }).length || "none"} with a stake.`;
-  $("#moves-asof").textContent = MOVES.fresh && MOVES.at ? "Pinnacle's line as of " + MOVES.at + " UTC, refreshed with every line snapshot. A phone alert goes out when a side is new or changes status." : "Lines as of the board build" + (M.inputs && M.inputs.market ? " (book prices " + M.inputs.market + " UTC)" : "") + ".";
+  $("#moves-asof").textContent = MOVES.fresh && MOVES.at ? "Pinnacle's line as of " + etStamp(MOVES.at) + ", refreshed with every line snapshot. A phone alert goes out when a side is new or changes status." : "Lines as of the board build" + (M.inputs && M.inputs.market ? " (book prices " + etStamp(M.inputs.market) + ")" : "") + ".";
   const tbl = rows => {
     const tb = H("table", { class: "sheet moves" });
     table(tb, [{ t: "Side", l: 1 }, { t: "Model" }, { t: "Opened" }, { t: "Now" }, { t: "Left" }, { t: "Status", l: 1 }, { t: "Teaser leg", l: 1 }, { t: "Record of this kind", l: 1 }],
@@ -2602,12 +2621,12 @@ function renderBestBets() {
   const lg = LG === "nfl" ? "NFL" : "College football";
   const el = (tag, text, cls) => H(tag, { text, class: cls || "" });
   const kids = [];
-  kids.push(el("h1", lg + " best bets, Week " + state.week));
+  kids.push(el("h1", lg + " best bets, " + wkName(state.week)));
   const BR = DATA.best_record && (DATA.best_record.staked || DATA.best_record.all);   // B9: bets with a stake
   if (BR && BR.graded) kids.push(el("p", `Best Bets record so far${DATA.best_record.staked ? " (bets with a stake)" : ""}: ${BR.w}-${BR.l}${BR.p ? "-" + BR.p : ""} (${pct(BR.win_pct)}), ${spct(BR.roi)} per unit${BR.clv_n ? ", CLV " + spct(BR.clv) : ""}. Full record on the board's Model record page.`, "stamp"));
   const BF = bbFirstLine(DATA.best_record);   // I11 (Dec 19, 2026)
   if (BR && BR.graded && BF) kids.push(el("p", BF, "stamp"));
-  kids.push(el("p", `Board built ${inp.generated || M.generated}${inp.market ? "; book prices as of " + inp.market + " UTC" : "; no book prices on file"}${inp.injuries ? "; injury report " + inp.injuries : ""}${inp.designations ? "; injury designations checked " + inp.designations : ""}. Results through ${M.games_through}. Bankroll $${comma(state.bankroll)}. Lines move: check the book before betting.`, "stamp"));
+  kids.push(el("p", `Board built ${etStamp(inp.generated || M.generated)}${inp.market ? "; book prices as of " + etStamp(inp.market) : "; no book prices on file"}${inp.injuries ? "; injury report " + etStamp(inp.injuries) : ""}${inp.designations ? "; injury designations checked " + etStamp(inp.designations) : ""}. Results through ${M.games_through}. Bankroll $${comma(state.bankroll)}. Lines move: check the book before betting.`, "stamp"));
 
   /* 1. the card */
   const rows = gs.flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => ({ g, b }))).sort((x, y) => (TIER_ORDER[tierOf(x.b)] - TIER_ORDER[tierOf(y.b)]) || (evOf(y.b) - evOf(x.b)));
@@ -2683,8 +2702,8 @@ function renderLeans() {
   const lg = LG === "nfl" ? "NFL" : "College football";
   const el = (tag, text, cls) => H(tag, { text, class: cls || "" });
   const kids = [];
-  kids.push(el("h1", lg + " model leans, Week " + state.week));
-  kids.push(el("p", `Board built ${inp.generated || M.generated}${inp.market ? "; book prices as of " + inp.market + " UTC" : ""}. Not bets: these are where the model disagrees with the market and why. The bets are on the Best bets card.`, "stamp"));
+  kids.push(el("h1", lg + " model leans, " + wkName(state.week)));
+  kids.push(el("p", `Board built ${etStamp(inp.generated || M.generated)}${inp.market ? "; book prices as of " + etStamp(inp.market) : ""}. Not bets: these are where the model disagrees with the market and why. The bets are on the Best bets card.`, "stamp"));
   if (LG === "nfl") {
     const rows = gs.flatMap(g => sheetBets(g).filter(b => tierOf(b) === "model").map(b => ({ g, b }))).sort((x, y) => evOf(y.b) - evOf(x.b));
     kids.push(el("h2", "The model's own edges: " + rows.length));
@@ -2792,7 +2811,7 @@ $("#tease-odds").addEventListener("input", e => { const v = parseFloat(e.target.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 function renderGames() { renderHero(); renderSheet(); renderMoves(); renderCards(); redrawBoard(); renderBets(); renderBoost(); renderTeasers(); edgeGames(); }
-seg($("#seg-week"), DATA.slate.weeks.map(w => ({ v: w, t: "Week " + w })), () => state.week, v => { state.week = Number(v); renderGames(); });
+seg($("#seg-week"), DATA.slate.weeks.map(w => ({ v: w, t: wkName(w) })), () => state.week, v => { state.week = Number(v); renderGames(); });
 seg($("#seg-market"), ["Spread", "Total", "Moneyline"].map(m => ({ v: m, t: m })), () => state.market, v => { state.market = v; redrawBoard(); });
 seg($("#seg-basis"), [{ v: "adj", t: "Market-adjusted" }, { v: "raw", t: "Raw model" }], () => state.basis, v => { state.basis = v; renderGames(); if (shownGame) renderGame(shownGame); });
 renderGames();
@@ -2871,7 +2890,7 @@ function renderGame(g) {
       big(g.away, g.away_name, g.away_record, d.rest ? d.rest.away : null, as0, 1 - pw, pw < 0.5),
       H("div", {}, H("span", { class: "sep" })),
       big(g.home, g.home_name, g.home_record, d.rest ? d.rest.home : null, hs0, pw, pw >= 0.5)),
-    H("p", { class: "note", text: "Week " + g.week + ", " + kickoff(g) + (place ? ". " + place + "." : ".") + (g.early ? " Early line." : "") }),
+    H("p", { class: "note", text: wkName(g.week) + ", " + kickoff(g) + (place ? ". " + place + "." : ".") + (g.early ? " Early line." : "") }),
     verdict);
 
   /* --- summary --- */
@@ -3345,7 +3364,7 @@ function bbFirstLine(R) {
   if (fl) $("#bbrec-first").textContent = fl;
   const rec = r => [r.graded ? `${r.w}-${r.l}${r.p ? "-" + r.p : ""}` : "—", r.graded ? pct(r.win_pct) : "—", r.graded ? spct(r.roi) : "—", r.staked > 0 && r.graded ? spct(r.return) : "—", r.clv_n ? spct(r.clv) + " (" + r.beat_close + " of " + r.clv_n + ")" : "—"];
   table($("#bbrec-weeks"), [{ t: "Week, then kind", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return per unit" }, { t: "Profit on stakes" }, { t: "CLV (beat close)" }],
-    [...R.by_week.slice().reverse().map(w => ["Week " + w.week + (w.season !== R.by_week[R.by_week.length - 1].season ? ", " + w.season : ""), w.n, ...rec(w)]),
+    [...R.by_week.slice().reverse().map(w => [wkName(w.week) + (w.season !== R.by_week[R.by_week.length - 1].season ? ", " + w.season : ""), w.n, ...rec(w)]),
      ...["price", "opener", "wind", "model"].filter(t => R.by_tier[t]).map(t => [TIER[t].h, R.by_tier[t].n, ...rec(R.by_tier[t])]),
      ...(R.by_books ? [[MINE_ROW, R.by_books.mine.n, ...rec(R.by_books.mine)], ["Other books", R.by_books.other.n, ...rec(R.by_books.other)]] : []),
      ...(R.staked ? [["Bets with a stake", R.staked.n, ...rec(R.staked)]] : []),
@@ -3559,7 +3578,7 @@ function bbFirstLine(R) {
     draw();
   });
   $("#p-search").addEventListener("input", e => { ps.q = e.target.value.trim().toLowerCase(); draw(); });
-  seg($("#seg-pweek"), weeks.map(w => ({ v: w, t: "Week " + w })), () => ps.week, v => { ps.week = +v; draw(); });
+  seg($("#seg-pweek"), weeks.map(w => ({ v: w, t: wkName(w) })), () => ps.week, v => { ps.week = +v; draw(); });
   seg($("#seg-pos"), ["All", "QB", "RB", "WR", "TE"].map(v => ({ v, t: v })), () => ps.pos, v => { ps.pos = v; ps.key = "score"; ps.dir = -1; draw(); });
   $("#players-note").textContent = "Projected box scores for every quarterback, running back, receiver and tight end with a role this week. Each projection is volume times efficiency: the team's expected passes and runs (from its pace, the opponent, the projected score and wind), the player's share of them (recent games weighted more, with injured teammates' usage passed on to those available), and his own efficiency, adjusted for what this defense allows. Select a player to see how his numbers are built.";
   // "typical" and "floor" carry data-glossary, so the site's glossary hints (rhyman7.github.io/glossary.js) mark them
@@ -3697,7 +3716,7 @@ const historyView = (function () {
       drawSeason();
       // cross-link (Nov 26, 2026): weeks the Weekly Review has written up get a "Review" link on each graded game
       fetch(REVIEW_DIR + "/data/" + LG + "/index.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.weeks) { j.weeks.forEach(x => reviewed.add(x.season + "_" + x.week)); show(); } }).catch(() => {});
-      seg($("#seg-hweek"), index.map(w => ({ v: w.file, t: "Week " + w.week })), () => cur, v => { cur = v; show(); });
+      seg($("#seg-hweek"), index.map(w => ({ v: w.file, t: wkName(w.week) })), () => cur, v => { cur = v; show(); });
       egWeekMarks(index);
       seg($("#seg-hpos"), ["All", "QB", "RB", "WR", "TE"].map(v => ({ v, t: v })), () => hs.pos, v => { hs.pos = v; drawPlayers(); });
       $("#hp-team").addEventListener("change", e => { hs.team = e.target.value; drawPlayers(); });
@@ -3740,7 +3759,7 @@ const historyView = (function () {
     const tot = { graded: n, spread: add("spread"), total: add("total"), bets: sum("bets"), bet_wlp: add("bet_wlp"), units: sum("units"), staked: sum("staked"),
       clv_n: sum("clv_n"), beat_close: sum("beat_close"), winners: winners ? add("winners").slice(0, 2) : null, line_winners: winners ? add("line_winners").slice(0, 2) : null,
       miss: winners ? { margin: wavg("margin"), line_margin: wavg("line_margin"), total: wavg("total"), line_total: wavg("line_total") } : null };
-    table($("#season-weeks"), head, [...done.map(w => line(w, H("a", { href: "#matchups/" + archive.token(w.file), text: "Week " + w.week + (w.backfilled ? "*" : "") }))), line(tot, H("strong", { text: "Season" }), "group")]);
+    table($("#season-weeks"), head, [...done.map(w => line(w, H("a", { href: "#matchups/" + archive.token(w.file), text: wkName(w.week) + (w.backfilled ? "*" : "") }))), line(tot, H("strong", { text: "Season" }), "group")]);
     $("#sw-note").textContent = `${season}, ${n} graded games over ${done.length} weeks. Each week's record as it was graded; a week's name opens its matchups.`;
     $("#sw-foot").textContent = `"Side" is the side of each spread and total the board's market-adjusted chance favoured (most near 50%, so this is mostly noise). Flagged bets are the ones the board staked; "beat the close" counts the flagged bets whose price beat the sharp closing line, the one short-run sign of an edge.` + (winners ? " Winners picked and the misses compare the projection with the closing line on the same games." : "");
     $("#season-games").hidden = false;
@@ -3798,7 +3817,7 @@ const historyView = (function () {
     foldTable($("#hist-games"), 6, "games");
     egHistWeek(d, w, rows, cur, reviewed.has(w.season + "_" + w.week));
     const fz = [...new Set(rows.map(g => g.frozen_at))].filter(Boolean).sort();
-    $("#hist-foot").textContent = `"Side" is whichever side the board's market-adjusted chance favours, with that chance; most are close to 50%, so a week's record is mostly noise. Flagged bets are the ones the board staked. Predictions frozen ${fz.length > 1 ? "between " + fz[0] + " and " + fz[fz.length - 1] : "at " + (fz[0] || "kickoff")}.`;
+    $("#hist-foot").textContent = `"Side" is whichever side the board's market-adjusted chance favours, with that chance; most are close to 50%, so a week's record is mostly noise. Flagged bets are the ones the board staked. Predictions frozen ${fz.length > 1 ? "between " + etStamp(fz[0]) + " and " + etStamp(fz[fz.length - 1]) : "at " + (fz[0] ? etStamp(fz[0]) : "kickoff")}.`;
   }
 
   const COLS = {
@@ -4019,7 +4038,7 @@ const propsView = (function () {
         return;
       }
       cur = weeks[weeks.length - 1].file;
-      seg($("#seg-prweek"), weeks.map(w => ({ v: w.file, t: (w.season !== weeks[weeks.length - 1].season ? w.season + " " : "") + "Week " + w.week })), () => cur, v => { cur = v; ps.open = null; show(); });
+      seg($("#seg-prweek"), weeks.map(w => ({ v: w.file, t: (w.season !== weeks[weeks.length - 1].season ? w.season + " " : "") + wkName(w.week) })), () => cur, v => { cur = v; ps.open = null; show(); });
       $("#pr-stat").addEventListener("change", e => { ps.stat = e.target.value; ps.open = null; draw(); });
       $("#pr-team").addEventListener("change", e => { ps.team = e.target.value; draw(); });
       $("#pr-search").addEventListener("input", e => { ps.q = e.target.value.trim().toLowerCase(); draw(); });
@@ -4192,7 +4211,7 @@ const propsView = (function () {
   function drawWeeks(weeks) {
     $("#prweeks-note").textContent = "Each week's props in one line. Brier score: the squared error of the chance of the over, lower is better; ours against the books' no-vig chance on the same props. Lines moved: for main lines, how often the closing line moved toward the side we leaned, against away from it.";
     table($("#props-weeks"), [{ t: "Week", l: 1 }, { t: "Main lines" }, { t: "Ladder rungs" }, { t: "Graded" }, { t: "Brier, ours" }, { t: "Brier, books'" }, { t: "Lines moved toward / away" }, { t: "Flagged bets" }],
-      weeks.slice().reverse().map(w => [w.season + " week " + w.week, comma(w.main_lines || 0), comma(w.ladder_rungs || 0), comma(w.graded || 0),
+      weeks.slice().reverse().map(w => [w.season + " " + (/^Week /.test(wkName(w.week)) ? "week " + w.week : wkName(w.week)), comma(w.main_lines || 0), comma(w.ladder_rungs || 0), comma(w.graded || 0),
         w.brier_ours == null ? "–" : { v: w.brier_ours.toFixed(4), cls: w.brier_ours <= w.brier_books ? "strong" : "" }, w.brier_books == null ? "–" : w.brier_books.toFixed(4),
         w.moved_toward == null ? "–" : pct(w.moved_toward, 0) + " / " + pct(w.moved_away, 0), index.flags_on ? (w.flagged ? w.flag_record : "None") : "Paused"]));
   }
@@ -4210,7 +4229,7 @@ const matchups = (() => {
      (#matchups/<season>_w<week>, e.g. #matchups/2026_w07), where the predictions are as frozen
      at kickoff and the results and the players' actual lines sit next to them. */
   const LIVE = { tok: null, week: WEEK, games: ALL.filter(g => g.week === WEEK), players: (DATA.players && DATA.players.players) || [],
-    teams: {}, actuals: {}, results: {}, when: "updated " + M.generated };
+    teams: {}, actuals: {}, results: {}, when: "updated " + etStamp(M.generated) };
   ((DATA.players && DATA.players.teams) || []).forEach(t => { LIVE.teams[t.game + "|" + t.team] = t; });
   let C = LIVE;
   const PAST = {};
@@ -4219,7 +4238,7 @@ const matchups = (() => {
     Object.values(d.teams || {}).flat().forEach(t => { teams[t.game + "|" + t.team] = t; });
     const fz = [...new Set(Object.values(d.games).map(g => g.frozen_at))].filter(Boolean).sort();
     return { tok, week: d.week, games: Object.values(d.games), players, teams, actuals: d.actuals || {}, results: d.results || {},
-      when: "frozen " + (fz.length > 1 ? "between " + fz[0] + " and " + fz[fz.length - 1] : "at " + (fz[0] || "kickoff")) };
+      when: "frozen " + (fz.length > 1 ? "between " + etStamp(fz[0]) + " and " + etStamp(fz[fz.length - 1]) : "at " + (fz[0] ? etStamp(fz[0]) : "kickoff")) };
   }
   const load = tok => PAST[tok] ? Promise.resolve(PAST[tok]) : archive.get(tok + ".json").then(d => (PAST[tok] = ctxFrom(tok, d)));
   const past = () => !!C.tok;
@@ -4373,9 +4392,9 @@ const matchups = (() => {
     if (!wired) {
       wired = true;
       host.innerHTML = `<div class="week-head">
-          <div><h1 class="week-title" id="mx-title">Week ${WEEK}</h1><p class="week-sub" id="mx-sub"></p></div>
+          <div><h1 class="week-title" id="mx-title">${wkName(WEEK)}</h1><p class="week-sub" id="mx-sub"></p></div>
           <div class="week-filters" role="group" aria-label="Filter games">
-            <select id="mx-week" aria-label="Week" hidden><option value="">Week ${WEEK}, this week</option></select>
+            <select id="mx-week" aria-label="Week" hidden><option value="">${wkName(WEEK)}, this week</option></select>
             <input type="search" id="mx-q" placeholder="Find a team" aria-label="Find a team" autocomplete="off">
             <select id="mx-conf" aria-label="Conference" hidden><option value="">All conferences</option></select>
             <button class="print-btn" id="mx-print-all-btn" type="button">Print all</button>
@@ -4391,7 +4410,7 @@ const matchups = (() => {
       archive.get("index.json").then(ix => {
         const weeks = ix.weeks.filter(w => w.week < WEEK && w.games > 0).sort((a, b) => b.season - a.season || b.week - a.week);
         if (!weeks.length) return;
-        $("#mx-week").append(...weeks.map(w => H("option", { value: archive.token(w.file), text: `Week ${w.week}` + (w.graded < w.games ? ` (${w.graded} of ${w.games} played)` : "") })));
+        $("#mx-week").append(...weeks.map(w => H("option", { value: archive.token(w.file), text: wkName(w.week) + (w.graded < w.games ? ` (${w.graded} of ${w.games} played)` : "") })));
         $("#mx-week").hidden = false;
         $("#mx-week").value = shownTok || "";
       }).catch(() => {});
@@ -4411,7 +4430,7 @@ const matchups = (() => {
       if (!confs.includes(st.conf)) st.conf = "";
       cs.replaceChildren(H("option", { value: "", text: "All conferences" }), ...confs.map(c => H("option", { value: c, text: c, ...(c === st.conf ? { selected: "" } : {}) })));
       cs.hidden = !confs.length;
-      $("#mx-title").textContent = "Week " + C.week;
+      $("#mx-title").textContent = wkName(C.week);
       $("#mx-print-all-btn").textContent = shown.length < all.length ? `Print ${shown.length} shown` : "Print all";
       $("#mx-print-all-btn").disabled = !shown.length;
       const played = all.filter(result).length;
@@ -4621,7 +4640,7 @@ const matchups = (() => {
     const where = [dayName(g) + (g.time ? ", " + clock(g.time) + " ET" : ""), (g.detail && g.detail.stadium) || ""].filter(Boolean).join(". ");
     const r = result(g);
     const fin = r ? ` Final ${esc(g.away)} ${n0(r.away_score)}, ${esc(g.home)} ${n0(r.home_score)}.` : "";
-    return `<div class="mx-game"><div class="mx-print-head"><b>Week ${C.week}: ${esc(nameOf(g, "away"))} ${g.neutral ? "vs" : "at"} ${esc(nameOf(g, "home"))}</b><span>${esc(where)}</span><span>Spread ${esc(spreadText(g))}, total ${g.market.total != null ? g.market.total : "—"}. Projections from the value model, ${esc(C.when)}.${fin}</span></div>
+    return `<div class="mx-game"><div class="mx-print-head"><b>${wkName(C.week)}: ${esc(nameOf(g, "away"))} ${g.neutral ? "vs" : "at"} ${esc(nameOf(g, "home"))}</b><span>${esc(where)}</span><span>Spread ${esc(spreadText(g))}, total ${g.market.total != null ? g.market.total : "—"}. Projections from the value model, ${esc(C.when)}.${fin}</span></div>
       <div class="cards">${card(g, "away")}${card(g, "home")}</div>
       <p class="mx-foot">Every number is this game's projection from the value model, not a season average.${r ? " The blue number under each is what happened: the final score and the box score. A player who was not projected before the game is listed with a dash for his projection." : ""} Team volume comes from each side's pace, the projected score and the opponent; player lines are the team's volume times the player's share and efficiency, adjusted for this defense. Dial ranks are out of the ${weekTable().n} teams playing ${past() ? "that" : "this"} week. Quarterback lines assume he starts.${LEAGUE === "nfl" ? " Injury tags are from the official report." : " College football has no official injury report: Out and Doubtful come from Covers.com and get no projection, and their usage goes to the teammates who play. Injured linemen and defenders are listed but don't change the numbers."}</p>
       <p class="mx-print-disc">For research and entertainment. Past results do not predict future results, and nothing here is betting advice.</p></div>`;
@@ -4630,10 +4649,10 @@ const matchups = (() => {
   function game(tok, g) {
     const host = $("#view-matchup");
     const paint = gm => {
-      host.innerHTML = `<div class="mx-actions"><a class="back-link" href="#matchups${C.tok ? "/" + C.tok : ""}">← ${C.tok ? "Week " + C.week + " matchups" : "This week's matchups"}</a>
+      host.innerHTML = `<div class="mx-actions"><a class="back-link" href="#matchups${C.tok ? "/" + C.tok : ""}">← ${C.tok ? wkName(C.week) + " matchups" : "This week's matchups"}</a>
           <button class="print-btn" id="mx-print" type="button">Print matchup</button></div>${gameBlock(gm)}`;
       $("#mx-print").addEventListener("click", () => window.print());
-      document.title = `${gm.away} at ${gm.home}, ${result(gm) ? "projected and actual" : "projected"}${C.tok ? ", week " + C.week : ""} · NFL value board · +EDGE`;
+      document.title = `${gm.away} at ${gm.home}, ${result(gm) ? "projected and actual" : "projected"}${C.tok ? ", " + (/^Week /.test(wkName(C.week)) ? "week " + C.week : wkName(C.week)) : ""} · NFL value board · +EDGE`;
     };
     if (!tok) { C = LIVE; paint(g); return; }
     const want = "#matchups/" + tok + "/" + encodeURIComponent(g);
@@ -4643,7 +4662,7 @@ const matchups = (() => {
       C = ctx;
       const gm = ctx.games.find(x => x.id === g);
       if (gm) paint(gm);
-      else host.innerHTML = `<div class="mx-actions"><a class="back-link" href="#matchups/${tok}">← Week ${ctx.week} matchups</a></div><div class="empty-note">That game is not in the archive for week ${ctx.week}.</div>`;
+      else host.innerHTML = `<div class="mx-actions"><a class="back-link" href="#matchups/${tok}">← ${wkName(ctx.week)} matchups</a></div><div class="empty-note">That game is not in the archive for ${wkIn(ctx.week)}.</div>`;
     }).catch(e => { if (location.hash === want) host.innerHTML = `<div class="mx-actions"><a class="back-link" href="#matchups">← This week's matchups</a></div><div class="empty-note">${esc(e.message === "404" ? "There is no archived week at that address." : OFFLINE)}</div>`; });
   }
   wireTips($("#view-matchup"));
@@ -4714,7 +4733,7 @@ function route() {
   if (g) { shownGame = g; renderGame(g); document.title = g.away + " at " + g.home + " · NFL value board · +EDGE"; }
   else if (name === "matchup") { shownGame = null; }   // matchups.game sets the title
   else if (name === "matchups") { shownGame = null; document.title = (tok ? "Past Matchups" : "This Week's Matchups") + " · NFL value board · +EDGE"; }
-  else if (name === "bestbets") { shownGame = null; document.title = "NFL best bets, Week " + state.week + " · +EDGE"; }
+  else if (name === "bestbets") { shownGame = null; document.title = "NFL best bets, " + wkName(state.week) + " · +EDGE"; }
   else { shownGame = null; document.title = "NFL value board · +EDGE"; }
   window.scrollTo(0, 0);
 }
@@ -5058,7 +5077,7 @@ function egModel() {
         '<div class="eg-rtiles two" style="margin:8px 0 12px">' + egRTile("Record", B.all.graded ? egRecTxt(B.all) : "—", B.all.graded ? pct(B.all.win_pct) + " of " + B.all.graded : "") +
           egRTile("Return, one unit a bet", B.all.graded ? spct(B.all.roi) : "—", B.all.graded ? snum(B.all.units, 2) + " units" : "", "", B.all.roi >= 0 ? "eg-pos" : "eg-neg") + "</div>" +
         '<div class="eg-wbars">' + bw.map(w => { const f = 50 * Math.abs(w.units) / bmx;
-          return '<div class="eg-wbar"><span>Week ' + w.week + '</span><span class="tr"><i style="' + (w.units >= 0 ? "left:50%" : "right:50%") + ";width:" + f.toFixed(1) + "%;background:" + (w.units >= 0 ? "var(--eg-edge)" : "var(--eg-loss)") + '"></i></span><b class="' + (w.units >= 0 ? "eg-pos" : "eg-neg") + '">' + snum(w.units, 2) + "u</b></div>"; }).join("") + "</div>" +
+          return '<div class="eg-wbar"><span>' + wkName(w.week) + '</span><span class="tr"><i style="' + (w.units >= 0 ? "left:50%" : "right:50%") + ";width:" + f.toFixed(1) + "%;background:" + (w.units >= 0 ? "var(--eg-edge)" : "var(--eg-loss)") + '"></i></span><b class="' + (w.units >= 0 ? "eg-pos" : "eg-neg") + '">' + snum(w.units, 2) + "u</b></div>"; }).join("") + "</div>" +
         (B.all.clv_n ? '<p class="eg-note" style="margin:8px 0 0">Beat the close on ' + B.all.beat_close + " of " + B.all.clv_n + " (" + spct(B.all.clv) + ").</p>" : "") + "</section>" : "") +
       (acc ? '<section class="eg-card"><div class="eg-sh"><h2>Backtest, ' + BT.first_season + " to " + BT.last_season + "</h2></div>" +
         '<p class="eg-note" style="margin:0">Average miss on the final margin, in points. Shorter is better.</p><div class="eg-vbars">' +

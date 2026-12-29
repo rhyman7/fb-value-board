@@ -34,7 +34,7 @@ sub('<i aria-hidden="true"></i>NFL Value Board</a>', '<i aria-hidden="true"></i>
 sub(' · NFL value board · +EDGE"; }', ' · College value board · +EDGE"; }', 2)   # game page, matchups board
 sub(' · NFL value board · +EDGE`;', ' · College value board · +EDGE`;')              # one matchup (this week or a past week)
 sub('document.title = "NFL value board · +EDGE";', 'document.title = "College value board · +EDGE";')
-sub('"NFL best bets, Week "', '"College best bets, Week "')
+sub('"NFL best bets, " + wkName', '"College best bets, " + wkName')
 sub('"nflvb.bankroll"', '"cfbvb.bankroll"', None)
 # the shared page frame's title blocks (Nov 28, 2026)
 sub("Value Boards · NFL</div>", "Value Boards · College</div>", 4)
@@ -65,8 +65,8 @@ sub('''`The final number moves only part of the way from the line toward the mod
     '''(M.blend.stacked ? `On sides the final number is the line plus what each of the model's inputs has earned against the line in past seasons, each input weighted on its own and recent seasons counting more (half-life ${M.blend.stack_half_life} seasons), so inputs the line already knows get little. On totals it moves only part of the way from the line toward the model: ${pct(M.blend.total, 0)}, the share earned over the last ${M.blend.lookback} seasons.` : `The final number moves only part of the way from the line toward the model: ${pct(M.blend.margin, 0)} on sides and ${pct(M.blend.total, 0)} on totals, the share the model has earned over the last ${M.blend.lookback} seasons.`)''')
 
 # ---- games ---------------------------------------------------------------------------
-sub('$("#stamp").textContent = M.season + " season. Results through " + M.games_through + ". Updated " + M.generated + ".";',
-    '$("#stamp").textContent = M.season + " season, FBS games against FBS opponents. Results through " + M.games_through + ". Lines: " + M.lines_from + ". Updated " + M.generated + ".";')
+sub('$("#stamp").textContent = M.season + " season. Results through " + M.games_through + ". Updated " + etStamp(M.generated) + ".";',
+    '$("#stamp").textContent = M.season + " season, FBS games against FBS opponents. Results through " + M.games_through + ". Lines: " + M.lines_from + ". Updated " + etStamp(M.generated) + ".";')
 sub("ticks = [-21, -17, -14, -10, -7, -3, 0, 3, 7, 10, 14, 17, 21].filter(t => t > lo && t < hi);",
     "ticks = [-42, -35, -28, -21, -14, -10, -7, -3, 0, 3, 7, 10, 14, 21, 28, 35, 42].filter(t => t > lo && t < hi);")
 sub('mark.append(S("text", { x: 4, y: cy + 6.5, class: "disp t-ink", "font-size": 20, "font-weight": 800 }, g.away + " @ " + g.home));',
@@ -186,8 +186,8 @@ sub("`Average miss per player-game since ${BTp.from}, scored only with what was 
 
 # ---- past weeks -------------------------------------------------------------------------------
 sub('  const LEAGUE_REC = "targets";', '  const LEAGUE_REC = "receptions";')
-sub('''      seg($("#seg-hweek"), index.map(w => ({ v: w.file, t: "Week " + w.week })), () => cur, v => { cur = v; show(); });''',
-    '''      seg($("#seg-hweek"), index.map(w => ({ v: w.file, t: "Week " + w.week + (w.backfilled ? "*" : "") })), () => cur, v => { cur = v; show(); });''')
+sub('''      seg($("#seg-hweek"), index.map(w => ({ v: w.file, t: wkName(w.week) })), () => cur, v => { cur = v; show(); });''',
+    '''      seg($("#seg-hweek"), index.map(w => ({ v: w.file, t: wkName(w.week) + (w.backfilled ? "*" : "") })), () => cur, v => { cur = v; show(); });''')
 sub('''      box(String(w.graded) + " of " + w.games, pend ? "games graded (" + pend + " to play)" : "games graded"));''',
     '''      box(String(w.graded) + " of " + w.games, pend ? "games graded (" + pend + " to play)" : "games graded"),
       ...(w.graded && w.winners ? [box(pr(w.winners), `Winners picked (the line ${pr(w.line_winners)})`),
@@ -200,11 +200,11 @@ sub('''      box(String(w.graded) + " of " + w.games, pend ? "games graded (" + 
       const avg = k => done.reduce((a, x) => a + (x.miss ? x.miss[k] * x.graded : 0), 0) / n;
       $("#hist-rec").append(H("p", { class: "note", style: "flex-basis:100%;margin:4px 0 0", text: `Season so far (${n} games): board's side ${pr(add("spread"))} on spreads and ${pr(add("total"))} on totals; winners ${pr(add("winners"))} against the line's ${pr(add("line_winners"))}; average miss ${avg("margin").toFixed(2)} on the margin (line ${avg("line_margin").toFixed(2)}) and ${avg("total").toFixed(2)} on the total (line ${avg("line_total").toFixed(2)}).` }));
     }''')
-sub('''    $("#hist-foot").textContent = `"Side" is whichever side the board's market-adjusted chance favours, with that chance; most are close to 50%, so a week's record is mostly noise. Flagged bets are the ones the board staked. Predictions frozen ${fz.length > 1 ? "between " + fz[0] + " and " + fz[fz.length - 1] : "at " + (fz[0] || "kickoff")}.`;''',
+sub('''    $("#hist-foot").textContent = `"Side" is whichever side the board's market-adjusted chance favours, with that chance; most are close to 50%, so a week's record is mostly noise. Flagged bets are the ones the board staked. Predictions frozen ${fz.length > 1 ? "between " + etStamp(fz[0]) + " and " + etStamp(fz[fz.length - 1]) : "at " + (fz[0] ? etStamp(fz[0]) : "kickoff")}.`;''',
     '''    const replay = rows.some(g => g.backfilled);
     $("#hist-foot").textContent = `"Side" is whichever side the board's market-adjusted chance favours, with that chance; most are close to 50%, so a week's record is mostly noise. Flagged bets are the ones the board staked. ` + (replay
       ? "* Weeks marked with a star are a replay: the board was not live yet, so these are the same model's walk-forward predictions, made only from earlier games and priced at the closing consensus line."
-      : `Predictions frozen ${fz.length > 1 ? "between " + fz[0] + " and " + fz[fz.length - 1] : "at " + (fz[0] || "kickoff")}.`);''')
+      : `Predictions frozen ${fz.length > 1 ? "between " + etStamp(fz[0]) + " and " + etStamp(fz[fz.length - 1]) : "at " + (fz[0] ? etStamp(fz[0]) : "kickoff")}.`);''')
 sub('''    WR: [["targets", "Targets"], ["receptions", "Rec"], ["rec_yds", "Rec yds"]],''', '''    WR: [["receptions", "Rec"], ["rec_yds", "Rec yds"], ["rec_td", "Rec TD"]],''')
 sub('"No player projections were archived for this week (they start with week 7)."', '"No player projections were archived for this week."')
 

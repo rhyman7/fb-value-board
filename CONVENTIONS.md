@@ -2201,6 +2201,26 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   colour tokens to light inside those.
 - Parlays' own green header with links to the boards is gone: the shared bar does that job.
 
+## Week names and times on the boards (second review F35, Dec 29, 2026; Ryan's OK, option A)
+
+- **Week names come from one helper, `wkName(w)` in `site/template.html`** (the college template is
+  made from it). It gives the matchup dashboards' names: NFL weeks 19-22 are "Wild Card",
+  "Divisional", "Conference" and "Super Bowl" (rhyman7/nfl `common.js` `PLAYOFF_NAMES`), and college
+  week 20, the postseason, is "Bowls & Playoff" (rhyman7/cfb `app.js` `weekName`). Every other week is
+  "Week N". It is used everywhere a board names a week: titles, the week pickers, game notes, the
+  matchup view, print headers, and past weeks in the record and archive tables. Never write
+  `"Week " + n` on a board; `wkIn(w)` is the same inside a sentence ("the Wild Card round"). If a
+  dashboard renames a round, change the helper in the same task. The numbers 19-22 assume an 18-week
+  season, as the dashboard does.
+- **No board page shows UTC.** The data files keep UTC (`meta.generated`, `inputs.market`,
+  `frozen_at` and the rest); `etStamp(s)` prints them in Eastern, "Dec 29, 1:55 PM ET", and a date
+  with no time as "Dec 29". Every stored time a board prints goes through it. This is about what a
+  page shows: schedules in rule files still follow "Schedule times" above.
+- **`site/make_cfb_template.py` copies several template lines word for word.** When one of those
+  lines changes in `template.html`, change the maker's copy too, or it stops with "expected 1 of
+  this".
+- Not covered by F35: the Parlays, Picks record and Weekly Review pages still write "Week N".
+
 ## The shared page frame on the boards (Nov 28, 2026)
 
 Step 4 of the one-page-frame plan (Project docs `claude/plan-one-page-frame-2026-11-28.md` and
