@@ -3992,6 +3992,44 @@ resolution 0.01183 now; 0.01073 with A on receiving), not calibration. Reported 
 receiving piece was worse in every version (A +0.0017 game-day) and the rushing piece worse or flat.
 Run twice with identical output. Not tested: a longer memory than the current one.
 
+## Push rate by spread: key-number multipliers by spread band, or a push factor (Dec 28, 2026): not kept, both boards
+
+Lead: the boards' own push tables (`key_numbers.pushes`) give a push at a spread of 10 about 3.6% of the
+time against 8.7% actual (NFL 2016-2025, 69 games) and 7.0% (college 2019-2026, 143 games), each about
+1.5 standard errors. Rule written before the run: Project doc
+`claude/plan-push-rate-by-spread-test-2026-12-28.md`. Script `experiments/push_by_spread_test.py`
+(`--cfb`), scores in `experiments/out/push_by_spread_test_<league>.json`. Nothing on the boards changed.
+
+Versions, the width and the anchor unchanged: **A** margin multipliers fitted separately in three
+spread-size bands, shrunk toward the all-games ones; **B** a factor on the favourite-wins-by-exactly-the-
+spread bucket at each whole-number spread (actual over expected pushes, pseudo-count 3). Tuning is the
+seasons that gave the lead (NFL 2016-2025, college 2019-2026), scored leave-one-season-out; the holdout
+(NFL 2006-2015, college 2015-2018) was never looked at for this. Candidate minus current, paired
+standard error in brackets; negative is better.
+
+| Tuning measure | NFL A | NFL B | College A | College B |
+|---|---|---|---|---|
+| Three-way log loss at the closing spread, whole-number spreads (1,332 / 2,684 games) | +0.00064 (0.00061) | −0.00051 (0.00106) | +0.00008 (0.00037) | +0.00087 (0.00080) |
+| Push Brier, the same games | +0.000043 (0.000040) | +0.000205 (0.000097) | −0.000004 (0.000030) | +0.000064 (0.000058) |
+| Alternate-line log loss, ±0.5 to ±6.5 (2,761 / 5,778 games) | +0.000014 (0.000087) | +0.000021 (0.000033) | −0.000029 (0.000051) | +0.000013 (0.000017) |
+| Teaser-leg log loss, 6 points | +0.000052 (0.000164) | +0.000045 (0.000052) | +0.000073 (0.000075) | −0.000006 (0.000027) |
+| Better on | 0 of 4 | 1 of 4 | 2 of 4 | 1 of 4 |
+
+**Not kept: no version was better on all four tuning measures on either board, so neither holdout was
+read** (the script does not score it). B does pull the push chance at 10 toward what happened (NFL 3.6%
+to 5.6%, college 3.6% to 5.4%), but its factors at the other spreads are mostly noise and cost as much
+as that gains: NFL push Brier is 2.1 standard errors worse. The fitted factor at 10 is about 1.6 on both
+boards (1.64 NFL, 1.61 college); that is still the lead's own seasons and proves nothing. A's multiplier
+on 10 in the widest band is 0.82 (NFL), so banding moves the push at 10 the wrong way there.
+Reported only, NFL 2026 (239 games, 68 at a whole-number spread): every difference under 1 SE. The
+price guard and the team-totals check were not reached. Run twice, identical output.
+
+Found on the way: the NFL data's closing spread sits on a whole number in 135-145 games a season through
+2024, then 71 in 2025 and 68 in 2026. DraftKings' own stored closes show the same fall (48% whole-number
+in 2024, 26% in 2025; Pinnacle 51% to 42%), so the curve's fit is seeing fewer pushes because the books
+post fewer whole-number spreads. No college bowl has a closing spread in the cache, so none was in the
+test. The holdout seasons stay unseen for this question.
+
 ## NFL: a position term in the receiving touchdown projection (Dec 28, 2026): version A kept, provisional, not applied
 
 Lead: the W6 diagnosis (Project doc `claude/w6-td-chances-vs-books-results-2026-12-28.md`) found running
