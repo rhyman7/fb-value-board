@@ -762,3 +762,20 @@ gives passing touchdowns up to six seasons, never before 2013, whatever season i
 stat keeps the board's fit. Completions (a trade-off) is recorded as waiting on its own line; attempts and
 interceptions stay on one season. Rechecked after the 2026 season on games kicked off after Dec 5, 2026
 (`data/whats_live.json`, `nfl-pass-td-history`).
+
+### Questionable tags by team (Dec 28, 2026): the habit carries over, but it barely helps; stops here
+
+A read-only persistence check, not a model test (`python experiments/questionable_by_team_check.py`; pre-set rule: Project
+doc `claude/plan-questionable-by-team-check-2026-12-28.md`; results `claude/questionable-by-team-check-results-2026-12-28.md`).
+Nothing on the boards changed. Questionable QB, RB, WR, TE and FB on the final report, 2016 on (after the Probable tag
+ended); played = an offensive snap or any stat. The baseline chance is the earlier seasons' rate by position and last
+practice; the candidate adds a team's (or head coach's) shrunk earlier residual.
+
+- **Carry-over is real:** a team's rate above or below the baseline correlates +0.26 ± 0.08 with its earlier seasons
+  (235 team-seasons, 2018-25), and +0.25 ± 0.08 by head coach. Team-season rates spread 0.169 where chance alone gives 0.145.
+- **It barely improves the chance to play.** Every version beat the baseline on tuning (2018-21, 1,605 listings); the one
+  chosen there (team, last two seasons, K 25: −0.0039 ± 0.0024 Brier) was flat on the holdout (2022-25, 1,677 listings:
+  −0.0001 ± 0.0015). So by the rule the idea stops. Other versions did better on the holdout (team, all seasons, K 100:
+  −0.0019 ± 0.0010), but picking one now would be choosing after the results. The best is under 1% of the baseline Brier
+  (0.222). 2026 to date, reported only: worse, +0.0012 ± 0.0029.
+- About 12 listings a team a season. Lowest over 2017-25: PHI, HOU, PIT, BUF, CIN; highest: TB, CAR, NYJ, SF, DET.
