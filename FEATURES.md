@@ -4089,3 +4089,31 @@ Recorded waiting on Ryan's choice, Dec 28, 2026: `REC_TD_POS_WEIGHT = False` in 
 [whats_live: nfl-rec-td-position-weight], with a shadow column logging it on. With the switch on,
 `players.walk_forward` reproduces version A to the last digit (checked on 2024-26, bet-time). It is read at
 the fall 2027 recheck on games from the merge through 2027 week 8; the row holds the rule.
+
+## NFL forecast-wind under as a single alternate total: a price check (Dec 28, 2026): Ryan's call, nothing kept
+
+From the Dec 4 weather-teaser write-up's untested lead. Plan before any alternate price in a wind game was read:
+Project doc `claude/plan-wind-alt-under-price-check-2026-12-28.md`; results
+`claude/wind-alt-under-price-check-results-2026-12-28.md`. Script `experiments/wind_alt_under_price_check.py`, output
+`experiments/out/wind_alt_under_price_check.json`. A price check, not a model test: every season with a 1-day wind
+forecast has been seen for this rule, so no record here is evidence.
+
+The under 6 points above each book's own closing total, DraftKings and FanDuel, from the stored per-game closes
+(`dclose`, 2024-25), in the 27 games whose 1-day forecast showed 15+ mph:
+
+| | Games | DraftKings | FanDuel | Better of the two |
+|---|---|---|---|---|
+| Wind games | 27 | −241 (70.7%) | −265 (72.6%) | −248 (71.3%) |
+| Other outdoor games | 339 | −239 (70.5%) | −260 (72.2%) | −241 (70.7%) |
+
+Median price and its break-even. Wind games cost 0.55 ± 0.24 points more. A teaser leg needs 73.9%, so the
+alternate under is 2.6 points cheaper, not the 5.5 the Dec 4 note implied: that note's "main line" (the ladder rung
+nearest even money) sits about 1 point below the books' real closing total, so its −216 was the price 5 above
+(−215 here). Gate set beforehand: closed at 73.9% or more, Ryan's call from 71.0% to 73.9%, a forward tag below
+71.0%; the result is 71.26%.
+
+Seen-season record, for the file only: alternate under 24-3, +24.4% ± 8.6%; the main-line under on the same games
+16-11, +13.0% ± 18.4%; the same alternate under in the other 339 games 221-117-1, −7.6% ± 3.7%. All 366 games
+matched a close with a rung at exactly 6 above. Limits: closing prices, not the day-before prices a bettor would
+take; 2026 has no stored alternate totals; no Kalshi history. The forward rule (a tag with no stake, read once at
+40 graded bets) is written in the plan and not started.
