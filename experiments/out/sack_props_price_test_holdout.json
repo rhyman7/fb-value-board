@@ -1,0 +1,252 @@
+{
+ "stage": "holdout",
+ "seasons": [
+  2025
+ ],
+ "accounting": [
+  {
+   "season": 2025,
+   "games_with_sack_props_flag": 65,
+   "games_with_sack_props_close": 281,
+   "posted_sides_flag": 720,
+   "posted_sides_close": 5204,
+   "flag_matched_to_player": 343,
+   "close_matched_to_player": 4702,
+   "flag_lines": {
+    "0.5": 426,
+    "0.25": 282,
+    "0.75": 12
+   },
+   "flag_sides": {
+    "over": 573,
+    "under": 147
+   },
+   "flag_by_book": {
+    "fanduel": 426,
+    "draftkings": 294
+   },
+   "close_by_book": {
+    "draftkings": 3136,
+    "fanduel": 2068
+   }
+  }
+ ],
+ "chosen": "0.05",
+ "holdout_chosen": {
+  "bets": 23,
+  "record": "9-13-1",
+  "return": {
+   "n": 23,
+   "mean": 0.02042,
+   "se": 0.28928
+  },
+  "move": {
+   "n": 23,
+   "mean": 0.01356,
+   "se": 0.01109
+  },
+  "avg_price_decimal": 3.055,
+  "by_book": {
+   "fanduel": 12,
+   "draftkings": 11
+  },
+  "by_side_line": {
+   "over 0.25": 6,
+   "over 0.5": 12,
+   "under 0.25": 5
+  },
+  "by_season": {
+   "2025": {
+    "bets": 23,
+    "return": {
+     "n": 23,
+     "mean": 0.02042,
+     "se": 0.28928
+    }
+   }
+  }
+ },
+ "verdict": "not kept",
+ "picked_with_S": {
+  "bets": 20,
+  "record": "7-12-1",
+  "return": {
+   "n": 20,
+   "mean": -0.23294,
+   "se": 0.24202
+  },
+  "move": {
+   "n": 20,
+   "mean": 0.00182,
+   "se": 0.00673
+  },
+  "avg_price_decimal": 2.751,
+  "by_book": {
+   "draftkings": 11,
+   "fanduel": 9
+  },
+  "by_side_line": {
+   "over 0.25": 3,
+   "over 0.5": 9,
+   "under 0.25": 8
+  },
+  "by_season": {
+   "2025": {
+    "bets": 20,
+    "return": {
+     "n": 20,
+     "mean": -0.23294,
+     "se": 0.24202
+    }
+   }
+  }
+ },
+ "reported_at_close_prices": {
+  "bets": 667,
+  "record": "374-288-5",
+  "return": {
+   "n": 667,
+   "mean": 0.08042,
+   "se": 0.04711
+  },
+  "move": {
+   "n": 667,
+   "mean": 0.0,
+   "se": 0.0
+  },
+  "avg_price_decimal": 2.286,
+  "by_book": {
+   "draftkings": 610,
+   "fanduel": 57
+  },
+  "by_side_line": {
+   "over 0.25": 203,
+   "over 0.5": 57,
+   "under 0.25": 407
+  },
+  "by_season": {
+   "2025": {
+    "bets": 667,
+    "return": {
+     "n": 667,
+     "mean": 0.08042,
+     "se": 0.04711
+    }
+   }
+  }
+ },
+ "books_vs_model_flag": {
+  "overs": 292,
+  "hit_rate": 0.3185,
+  "mean_implied": 0.3918,
+  "mean_B": 0.2923,
+  "mean_S": 0.2741,
+  "brier_book_implied": 0.20858,
+  "B_minus_book": {
+   "n": 292,
+   "mean": -0.00846,
+   "se": 0.00672
+  },
+  "S_minus_book": {
+   "n": 292,
+   "mean": -0.00352,
+   "se": 0.00747
+  },
+  "return_every_over": {
+   "n": 292,
+   "mean": -0.20699,
+   "se": 0.08635
+  },
+  "return_by_book": {
+   "draftkings": {
+    "n": 35,
+    "mean": 0.04565,
+    "se": 0.26999
+   },
+   "fanduel": {
+    "n": 257,
+    "mean": -0.24139,
+    "se": 0.08029
+   }
+  },
+  "return_by_price_band": {
+   "20-30%": {
+    "n": 64,
+    "mean": -0.05297,
+    "se": 0.28479
+   },
+   "30-40%": {
+    "n": 86,
+    "mean": -0.29919,
+    "se": 0.14777
+   },
+   "40%+": {
+    "n": 128,
+    "mean": -0.13532,
+    "se": 0.08827
+   },
+   "under 20%": {
+    "n": 14,
+    "mean": -1.0,
+    "se": 0.11664
+   }
+  }
+ },
+ "books_vs_model_close": {
+  "overs": 3098,
+  "hit_rate": 0.2828,
+  "mean_implied": 0.368,
+  "mean_B": 0.2894,
+  "mean_S": 0.2683,
+  "brier_book_implied": 0.20165,
+  "B_minus_book": {
+   "n": 3098,
+   "mean": -0.00991,
+   "se": 0.0023
+  },
+  "S_minus_book": {
+   "n": 3098,
+   "mean": -0.0083,
+   "se": 0.00273
+  },
+  "return_every_over": {
+   "n": 3098,
+   "mean": -0.23661,
+   "se": 0.03325
+  },
+  "return_by_book": {
+   "draftkings": {
+    "n": 1318,
+    "mean": -0.16713,
+    "se": 0.03906
+   },
+   "fanduel": {
+    "n": 1780,
+    "mean": -0.28805,
+    "se": 0.0324
+   }
+  },
+  "return_by_price_band": {
+   "20-30%": {
+    "n": 740,
+    "mean": -0.23392,
+    "se": 0.07898
+   },
+   "30-40%": {
+    "n": 1119,
+    "mean": -0.28872,
+    "se": 0.0491
+   },
+   "40%+": {
+    "n": 1100,
+    "mean": -0.17977,
+    "se": 0.04278
+   },
+   "under 20%": {
+    "n": 139,
+    "mean": -0.28122,
+    "se": 0.17414
+   }
+  }
+ }
+}

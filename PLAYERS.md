@@ -798,3 +798,26 @@ pressure in place of past sacks is no better than past sacks; pressure added to 
 (S is 0.1669). 2026 to date, reported only: −0.0004 ± 0.0006. Season to season (760 player pairs to 2022): sack rate
 to next year's sack rate 0.40, pressure rate to next year's pressure rate 0.69, pressure rate to next year's sack rate
 0.52. No sack prop prices are stored, so whether the books' lines are off is untested; a price pull needs Ryan's OK.
+
+### Sack props against real prices (Dec 29, 2026): not kept, the pricing snapshot is too thin
+
+Pre-set price test (`experiments/sack_props_price_test.py`; Project doc `claude/plan-sack-props-price-test-2026-12-29.md`,
+amended before scoring; results `claude/sack-props-price-test-results-2026-12-29.md`). Nothing on the boards changed.
+Past DraftKings and FanDuel `player_sacks` prices were pulled once on Ryan's OK (Prop price backfill, 7,340 credits):
+2024 and 2025 have them, 2023 has none. So tuning became 2024 and the holdout 2025. Model B from the no-price check,
+unchanged; bet any posted side at +5% expected value or more (chosen on tuning) at the pricing snapshot.
+
+| | Bets | Return | Price move toward the bet |
+|---|---|---|---|
+| Tuning 2024 | 226 | +1.0% ± 5.8% | +0.57 ± 0.18 points |
+| Holdout 2025 | 23 | +2.0% ± 28.9% | +1.36 ± 1.11 points |
+
+Not kept: the holdout has 23 bets against the 100 the rule needs. Sack props are rarely up at the pricing snapshot
+(119 games in 2024, 65 in 2025, many of them playoff games, which the model doesn't cover) and nearly always up at the
+close (277 and 281 games).
+
+Reported only, decides nothing: the same rule at closing prices returned +7.2% ± 3.6% on 878 bets (2024) and
++8.0% ± 4.7% on 667 (2025), mostly DraftKings unders 0.25. Every posted over lost 13-15% (2024) and 21-24% (2025);
+every DraftKings under 0.25 at the close was about break-even (−1.7% ± 1.8%, +2.6% ± 2.1%; computed after the results).
+The books' overs imply about 37% and hit 28-32%. Model B's Brier beat the books' raw over price at the close in 2025
+(−0.0099 ± 0.0023) and was level in 2024; a raw one-sided price carries the vig, so that flatters the model.
