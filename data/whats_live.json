@@ -623,7 +623,7 @@
         }
       ],
       "off": "Set DVP_PAIRS = [] in cfbmodel/players.py: no defense-against-position multiplier.",
-      "unseen": "College games kicked off from Nov 3, 2026 through the January recheck's run (the bowls played by then count): applied Nov 3, and no test or review has scored this piece on them.",
+      "unseen": "College games kicked off from Nov 3, 2026 through the January recheck's run, Playoff games only after the conference championships (college bowls are never scored: Ryan, Dec 20, 2026): applied Nov 3, and no test or review has scored this piece on them.",
       "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE, clustered by game), the same bar as a waiting row; anything less, or under about 100 scored units, moves it to waiting (switched off, shadow column) for 2027. Measures, on the pairs in DVP_PAIRS with players who played: projection RMSE at game-day (main) and at bet-time, and Brier at the DraftKings/FanDuel main lines where logged; the books' number reported beside it. Added to the January recheck Dec 17, 2026 (Ryan, after audit item U15 found it was applied before provisional changes were tracked on Nov 4 and so had never been on this list). Its window and measures were named before any window result was read.",
       "code": [
         "cfbmodel/players.py"
@@ -726,6 +726,7 @@
     },
     {
       "id": "nfl-win-chance-c",
+      "read": {"date": "2027-01-12", "task": "Moneyline +300 cap, longshot venue, version C"},
       "status": "waiting",
       "league": "NFL",
       "area": "Moneylines",
@@ -746,6 +747,7 @@
     },
     {
       "id": "nfl-passing-history",
+      "read": {"date": "2027-02-17", "task": "Three NFL playoff-window rechecks (after the Super Bowl)"},
       "status": "waiting",
       "flip": {"boards": ["nfl"], "note": "Waiting, so switched off: the flip turns it on.", "edits": [{"file": "nflmodel/players.py", "find": "OWN_HISTORY: dict = {}", "to": "OWN_HISTORY: dict = {\"pass_yds\": 6}"}]},
       "league": "NFL",
@@ -852,6 +854,7 @@
     },
     {
       "id": "cfb-carry-swing",
+      "read": {"date": "2027-11-03", "task": "Fall 2027 rechecks: college carry swing and rows carried over from January"},
       "status": "waiting",
       "league": "College",
       "area": "Player projections",
@@ -879,8 +882,8 @@
         }
       ],
       "off": "It is off: CARRY_SWING = False in cfbmodel/config.py. The flip turns it on.",
-      "unseen": "College games kicked off from Thu Dec 10, 2026 (bowls and playoff) and 2027 weeks 1-8; the Dec 2 test read 2017-25 and 2026 to week 14.",
-      "rule": "Goes on only if, on college RBs in games kicked off from Dec 10, 2026 through 2027 week 8 (shadow column against live, pre-kickoff rows), it is better on all 4 measures: squared miss of carries and of rushing yards for expected backs who played, each by at least 1 paired SE clustered by game; Brier at the DK/FD rush-yard main lines; Brier at the floor rungs (over-only alternate rush-yard rungs read 65-95%). Read after 2027 week 8 (bowls alone are too few). Worse on any: the row is removed. Never switched on without Ryan's OK.",
+      "unseen": "College games kicked off from Thu Dec 10, 2026 (Playoff games only: college bowls are never scored, Ryan, Dec 20, 2026) and 2027 weeks 1-8; the Dec 2 test read 2017-25 and 2026 to week 14.",
+      "rule": "Goes on only if, on college RBs in games kicked off from Dec 10, 2026 through 2027 week 8 (shadow column against live, pre-kickoff rows), it is better on all 4 measures: squared miss of carries and of rushing yards for expected backs who played, each by at least 1 paired SE clustered by game; Brier at the DK/FD rush-yard main lines; Brier at the floor rungs (over-only alternate rush-yard rungs read 65-95%). Read after 2027 week 8 (the Playoff games alone are too few). Worse on any: the row is removed. Never switched on without Ryan's OK.",
       "code": [
         "cfbmodel/config.py",
         "cfbmodel/players.py"
@@ -913,6 +916,7 @@
     },
     {
       "id": "cfb-pass-td-correction",
+      "read": {"date": "2027-01-10", "task": "T1 holdout read"},
       "status": "waiting",
       "league": "College",
       "area": "Props",
@@ -933,6 +937,7 @@
     },
     {
       "id": "nfl-rec-td-position-weight",
+      "read": {"date": "2027-11-03", "task": "Fall 2027 rechecks: college carry swing and rows carried over from January"},
       "status": "waiting",
       "league": "NFL",
       "area": "Player projections",
@@ -952,6 +957,7 @@
     },
     {
       "id": "nfl-rush-td-boosted-carries-down",
+      "read": {"date": "2027-11-03", "task": "Fall 2027 rechecks: college carry swing and rows carried over from January"},
       "status": "waiting",
       "league": "NFL",
       "area": "Player projections",

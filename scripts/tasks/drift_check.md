@@ -22,8 +22,10 @@ top of the results doc.
 2. **Skills.** Copy Ryan's own five skills to one folder, one file each: game-check, model-test,
    requested-question, weekly-matchup-report, weekly-review-writeup. Name any that can't be read.
 3. **Scheduled tasks.** List every enabled task (`list_triggers`, enabled = true, limit 100, and follow
-   `next_cursor` to the last page). Leave out tasks that aren't part of this Project's work (no Project
-   id, such as the morning brief). Write a CSV with `name,model,project,push`:
+   `next_cursor` to the last page). Leave out only the tasks that aren't part of this Project's work,
+   by name: the morning brief and Heartbeat. A task with no Project id is still checked (second review
+   F44, Dec 29, 2026: the first run skipped one for that reason); if a task you can't place turns up,
+   check it and name it in the report. Write a CSV with `name,model,project,push`:
    - `project` is `old` for the old Dashboards Project named in the Project doc claude/site-rules.md,
      otherwise `this`;
    - leave `model` and `push` blank for a reminder that wakes an existing chat.

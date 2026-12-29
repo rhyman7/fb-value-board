@@ -247,9 +247,11 @@ and re-runs the full backtest on Tuesdays.
    price, and a quarter-Kelly stake capped at 3% of bankroll and 5% a game, all
    sides together. The stake is sized from the model probability shrunk toward the
    market's by the share of claimed edge that has shown up in the last eight
-   seasons' graded bets (`backtest.edge_haircut`; 0.11 on the NFL board as of
-   Nov 11, 2026 and 0 on the college board, and 0 whenever
-   the factor has not been measured: it fails closed). **The EV the page leads
+   seasons' graded bets (`backtest.edge_haircut`). That share is capped at 0 on
+   both boards (`HAIRCUT_CAP = 0.0`: the college board since Nov 1, 2026, the NFL
+   board since Dec 9, 2026, when its measured share, about 0.1, was judged not
+   distinguishable from zero), so no stake is sized from the model's own edge; it is also 0
+   whenever the factor has not been measured: it fails closed. **The EV the page leads
    with is record-adjusted** (Nov 11, 2026): the EV at that same shrunk chance
    (`ev_rec` on every bet and book quote), with the model's own claim under it as
    "model +x%". Price-beats-Pinnacle figures need no model and are shown as they
@@ -273,6 +275,13 @@ whether to bet now or wait, the record of bets of that kind, and the stake. The 
 - **Model edges.** Everything else the market-adjusted projection makes +EV on a spread or
   total. Moneylines are not bets outside the price tier: they have lost at every claimed edge
   since the holdout seasons.
+
+**Not every tier carries a stake (as of Dec 29, 2026).** Two are held at no stake and shown as
+"Tracked, no stake" until their own record beats Pinnacle's close: the college price tier (since
+Dec 13, 2026, decision H-D3) and NFL opener bets (since Dec 19, 2026, decision I1). Model edges
+carry no stake on either board (the haircut cap above). What is staked: NFL price and wind bets,
+and college opener totals. The rules, and what releases each hold, are in CONVENTIONS.md, "Books,
+exchanges and staking holds".
 
 ## The Recommended list
 
