@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 13:35:23",
+ "updated": "2026-12-30 13:32:37",
  "all": {
   "bets": 0,
   "record": "0-0-0",
@@ -13,10 +13,10 @@
  },
  "weeks": [],
  "calibration_all_priced_sides": {
-  "n": 48990,
+  "n": 48991,
   "note": "every side priced at its first pricing, flagged or not; pushes left out",
   "brier": 0.17961,
-  "brier_market": 0.17286,
+  "brier_market": 0.17285,
   "table": [
    {
     "band": "0%-5%",
@@ -26,9 +26,9 @@
    },
    {
     "band": "5%-10%",
-    "n": 4538,
-    "pred": 0.07476879462318202,
-    "actual": 0.09167033935654473
+    "n": 4539,
+    "pred": 0.07477142322097377,
+    "actual": 0.09165014320334876
    },
    {
     "band": "10%-20%",
