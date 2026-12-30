@@ -317,3 +317,36 @@ def test_merge_prices_keeps_the_better_price():
     bk = {"dk": -120, "fd": 100}
     X.merge_prices(bk, {"dk": -110, "fd": -105})
     assert bk == {"dk": -110, "fd": 100}
+
+
+_STAKE_JS = r"""
+const fs = require("fs");
+const src = fs.readFileSync(process.argv[2], "utf8");
+const cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
+const consts = src.match(/^const [^\n]*KELLY[^\n]*$/m)[0];
+const code = consts + "\n" + ["BANKROLL_UNITS", "MAX_UNITS", "UNIT"].filter(n => !consts.includes(n)).map(n => src.match(new RegExp("^const [^\\n]*\\b" + n + "\\b[^\\n]*$", "m"))[0]).filter((x, i, a) => a.indexOf(x) === i).join("\n") +
+  "\n" + cut("function stakeUnits", "// ----") + "\nreturn { stakeUnits, stakeText };";
+const { stakeUnits, stakeText } = new Function(code)();
+const r = { ev: 0.3, P: 0.15, Pv: 0.15, Deff: 9 };
+console.log(JSON.stringify({ none: stakeUnits(r, 0, 0), boost: stakeUnits(r, 0.3, 25), neg: stakeUnits({ ...r, ev: -0.1 }, 0.3, 25),
+  tNone: stakeText(0, 0), tBoost: stakeText(1, 0.3), tZero: stakeText(0, 0.3) }));
+"""
+
+
+def test_no_stake_without_a_boost_f30(tmp_path):
+    """Ryan's decision, Dec 30, 2026 (second review F30): the finder and the Builder suggest a stake
+    only when a boost is entered."""
+    import json
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    import pytest
+    root = Path(__file__).resolve().parents[1]
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    js = tmp_path / "stake.js"
+    js.write_text(_STAKE_JS)
+    o = json.loads(subprocess.run(["node", str(js), str(root / "site" / "parlays.html")], capture_output=True, text=True, check=True).stdout)
+    assert o["none"] == 0 and o["boost"] > 0 and o["neg"] == 0
+    assert o["tNone"] == "none without a boost" and o["tBoost"].startswith("1 u ($") and o["tZero"] == "0 u"

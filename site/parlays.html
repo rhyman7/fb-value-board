@@ -243,7 +243,7 @@ th { font-size: 12px; text-transform: uppercase; color: var(--ink-2); letter-spa
 
   <section id="record" hidden>
     <div class="panel explain">
-      <p style="margin-top:0">What the tools would have suggested, logged before kickoff at the price they had then and graded afterwards, one unit on each (<code>nflmodel/parlaylog.py</code>). <b>Legs</b>: every leg with a DraftKings or FanDuel price worth at least break-even, 35-95% to win. <b>Best 2-leg</b> and <b>Best 3-leg</b>: the Leg finder's top value parlay from different games, at each book. A pushed leg or a player who did not play drops out, as the books settle it. <b>Claimed</b> is the average value the tool showed; a record that keeps up with it is the test.</p>
+      <p style="margin-top:0">What the tools would have suggested, logged before kickoff at the price they had then and graded afterwards, one unit on each (<code>nflmodel/parlaylog.py</code>). <b>Legs</b>: every leg with a DraftKings or FanDuel price worth at least break-even, 35-95% to win. <b>Best 2-leg</b> and <b>Best 3-leg</b>: the Leg finder's top value parlay from different games, at each book. A pushed leg or a player who did not play drops out, as the books settle it. <b>Claimed</b> is the average value the tool showed; a record that keeps up with it is the test. <b>±</b> is one standard error; suggestions that share a game are counted as moving together.</p>
     </div>
     <div id="record-body"></div>
   </section>
@@ -255,7 +255,7 @@ th { font-size: 12px; text-transform: uppercase; color: var(--ink-2); letter-spa
         <li><b>Chance</b> is the chance every leg wins (a pushed leg drops out of the parlay, as the books settle it). Legs in different games are independent, so their chances multiply. Legs in the same game move together; their joint chance comes from correlations fitted on past games (a quarterback's yards with his receivers', a side with the total, a player's yards with his team covering), and the card says so.</li>
         <li><b>Value</b> is the expected return per dollar at the book's price: +8% means $10 returns $10.80 on average over many bets. Negative value is the book's edge. A boost pays extra on the profit and is often the only thing that makes a parlay worth betting.</li>
         <li><b>Needs</b> is the price the parlay has to pay to break even. If the app quotes more than that, it is a good bet; less, it is not. <b>Fair</b> is the same price with no boost. On a whole-number spread or total a push only returns the stake on that leg, so both count it that way, not as a win.</li>
-        <li><b>Stake</b> is quarter Kelly on a 100-unit bankroll ($1,000 at $10 a unit), in half units, capped at 2 units and at the boost's maximum wager. Nothing is staked on a negative-value parlay.</li>
+        <li><b>Stake</b> is quarter Kelly on a 100-unit bankroll ($1,000 at $10 a unit), in half units, capped at 2 units and at the boost's maximum wager. Nothing is staked on a negative-value parlay, or on any parlay with no boost entered: the finder's own unboosted picks have lost so far (Record tab).</li>
       </ul>
       <h2>Where the chances come from</h2>
       <ul>
@@ -558,7 +558,7 @@ function evaluateAt(legs, prices, boost, exact) {
   return { P, Pwin, D, Deff, Dprod, ev, need, known, sameGame, est, fair };
 }
 function stakeUnits(r, boost, maxBet) {
-  if (r.ev <= 0) return 0;
+  if (r.ev <= 0 || !(boost > 0)) return 0;                      // no stake without a boost (second review F30)
   const p = r.Pv ?? r.P, b = (r.Deff - 1) * (1 + boost), f = (p * b - (1 - p)) / b;
   let u = Math.round(2 * KELLY * f * BANKROLL_UNITS) / 2;
   if (u < 0.5 && r.ev > 0.02) u = 0.5;
@@ -566,6 +566,9 @@ function stakeUnits(r, boost, maxBet) {
   if (maxBet) u = Math.min(u, Math.floor(2 * maxBet / UNIT) / 2);
   return u;
 }
+
+// "no stake without a boost" beside every place a stake shows, when none is entered
+const stakeText = (units, boost) => !(boost > 0) ? "none without a boost" : units ? units + " u ($" + (units * UNIT).toFixed(0) + ")" : "0 u";
 
 // ---------------------------------------------------------------- the search
 function readForm(mode) {
@@ -710,7 +713,7 @@ function card(x, o, n) {
     <div class="stats"><span>Chance <b>${pct(r.P)}</b></span><span>Price <b>${priceTxt}</b></span>
     ${o.boost ? `<span>Boosted <b>${fmtA(amer(1 + (r.D - 1) * (1 + o.boost)))}</b></span>` : ""}
     <span>Value <b class="${neg ? "bad" : "good"}">${sgn(r.ev)}</b></span><span>Needs <b>${fmtA(amer(r.need))}</b>${o.boost ? " before the boost" : ""}</span>
-    <span>Fair <b>${fmtA(amer(r.fair))}</b></span><span>Stake <b>${units ? units + " u ($" + (units * UNIT).toFixed(0) + ")" : "0 u"}</b></span></div>
+    <span>Fair <b>${fmtA(amer(r.fair))}</b></span><span>Stake <b>${stakeText(units, o.boost)}</b></span></div>
     <ul class="legs">${x.legs.map((l, i) => legRow(l, x.prices[i])).join("")}</ul>
     <p class="note"><button class="btn small ghost" data-load='${JSON.stringify(x.legs.map(l => l.lg + ":" + l.i))}'>Open in the builder</button></p></div>`;
 }
@@ -742,7 +745,7 @@ function egCardTop(r, o, units) {
 <div class="eg-trk" aria-label="The price against what it needs to break even"><span class="ln"></span><span class="sp" style="left:${X(a)};width:calc(${X(b)} - ${X(a)});background:${good ? "rgba(129,243,147,.6)" : "rgba(255,107,107,.6)"}"></span>
 <span class="mk" style="left:${X(r.need)}"></span><span class="lb" style="left:${X(r.need)}">Needs ${fmtA(need)}${o.boost ? " before the boost" : ""}</span>
 <span class="dot" style="left:${X(r.D)};background:${col}"></span><span class="lb hi" style="left:${X(r.D)};color:${col}">${fmtA(price)}</span></div>
-<small class="muted">Stake ${units ? units + " u ($" + (units * UNIT).toFixed(0) + ")" : "0 u"}</small></div>`;
+<small class="muted">Stake: ${stakeText(units, o.boost)}</small></div>`;
 }
 // the finder's main filters as chips; each one sets the same control the form already has
 const EG_Q = [
@@ -839,7 +842,7 @@ function drawSlip() {
      <span>Needs <b>${fmtA(amer(r.need))}</b>${boost ? " before the boost" : ""}</span>
      <span>Value at ${quoted != null ? "the quoted price" : "the product"} <b class="${ev > 0 ? "good" : "bad"}">${sgn(ev)}</b></span>
      <span>Expected profit on $${stake} <b class="${ev > 0 ? "good" : "bad"}">${ev < 0 ? "−" : ""}$${Math.abs(stake * ev).toFixed(2)}</b></span>
-     <span>Suggested stake <b>${u ? u + " u ($" + (u * UNIT) + ")" : "0 u"}</b></span></div>
+     <span>Suggested stake <b>${stakeText(u, boost)}</b></span></div>
      ${r.sameGame ? `<p class="note">Same-game legs: the chance includes how these legs move together${r.known ? "" : " (some pairs have no fitted correlation and count as independent)"}. The book prices same-game parlays itself: enter its price above.</p>` : ""}`;
 }
 
