@@ -6,11 +6,13 @@ to kick off, reports:
   left    a card bet (`bestbets.on_card`: tiered, with a stake) is not on the card any more;
   passed  a card bet still on the card, but DraftKings or FanDuel quoted a price that qualified and
           now quotes one past its "still a bet to" number (`kickoff.qualifies`, the stake's own rule);
+  back    a bet on the card again after leaving it (second review F26, Dec 30, 2026): it was off the
+          board just replaced, but the Best Bets log (`bestbets.csv`) had it on the card before that;
   ceiling the Kalshi ceiling (the resting-order price, `post_at`; the line also gives `take_at`,
           the price for an order that fills at once, F15) of a bet still on the card moved by
           CEILING_MOVE cents or more, or is quoted at another line, so a resting order may be wrong.
-A bet that joins the card, a changed stake and a changed book are not reported. The comparison keeps no
-state: a build that never published is never compared, and each change is reported once.
+A bet that joins the card for the first time, a changed stake and a changed book are not reported. The
+comparison keeps no state of its own (the log is the record's): a build that never published is never compared, and each change is reported once.
 
     python -m nflmodel.cardpush --league nfl --before OLD.json [--after docs/data.json] --push FILE
         writes the message (first line is its title); writes nothing when nothing changed
@@ -22,9 +24,13 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import pandas as pd
+
 from . import bestbets as BB, kickoff as K, ledger as L
 
 CEILING_MOVE = 2                         # cents; a one-cent move is noise
+_DATA = Path(__file__).resolve().parent.parent / "data"
+LOGS = {"nfl": _DATA / "bestbets.csv", "cfb": _DATA / "cfb" / "bestbets.csv"}   # the Best Bets log, card entries and exits
 RETAIL = ("draftkings", "fanduel")       # the books with a "still a bet to" price (sheet.BET_TO_BOOKS)
 
 
@@ -57,14 +63,46 @@ def _why(o: dict, n: dict | None) -> str:
     return {"wind": "It no longer meets the wind rule.", "opener": "It no longer meets the opener rule."}.get(o.get("tier"), "It no longer qualifies.")
 
 
-def changes(before: dict, after: dict, league: str, now: dt.datetime | None = None) -> dict[str, list[str]]:
-    """{"left": [...], "passed": [...], "ceiling": [...]}, one line per change."""
+def earlier(path: Path, before: dict) -> dict[str, str]:
+    """row_id (game|market|side) -> when it last left the card (UTC; "" when the log has no exit), for every
+    bet the Best Bets log had on the card by the time of the board just replaced. A game that dropped off the
+    board for a build has no exit row, so being on the card once is the test, not the exit."""
+    try:
+        at = dt.datetime.strptime(before["meta"]["generated"], "%Y-%m-%d %H:%M UTC") + dt.timedelta(minutes=1)
+    except (KeyError, TypeError, ValueError):
+        return {}
+    df = BB._read(path)
+    df = df[df["at"].astype(str) <= at.strftime("%Y-%m-%d %H:%M")]
+    on = df["on_card"].astype(float) == 1
+    last_on, last_off = df[on].groupby("row_id")["at"].max().to_dict(), df[~on].groupby("row_id")["at"].max().to_dict()
+    return {r: last_off[r] if last_off.get(r, "") > t else "" for r, t in last_on.items()}
+
+
+def _back(key: tuple, g: dict, n: dict, gone: str, now: dt.datetime) -> str:
+    """A returned bet: its line and price now, when it left, and the Kalshi ceiling for an order to place again."""
+    t = L._taken(n, g)
+    q = _q(n, "kalshi")
+    ceil = f" Kalshi: {_ceil(q)}." if q.get("post_at") is not None else ""
+    when = f" It left {dt.datetime.strptime(gone, '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone.utc).astimezone(K.ET).strftime('%a %b %-d, %-I:%M %p')}." if gone else ""
+    return f"{_name(g, n, t['line'], now)}: {K._price(t)} {K.BOOKS[t['book']]}.{when}{ceil}"
+
+
+def changes(before: dict, after: dict, league: str, now: dt.datetime | None = None, seen: dict[str, str] | None = None) -> dict[str, list[str]]:
+    """{"left": [...], "back": [...], "passed": [...], "ceiling": [...]}, one line per change. seen: `earlier`."""
     now = now or dt.datetime.now(dt.timezone.utc)
-    out = {"left": [], "passed": [], "ceiling": []}
+    out = {"left": [], "back": [], "passed": [], "ceiling": []}
     new = _bets(after)
     if not new:                                   # an empty board says nothing about any bet
         return out
-    for key, (g, o) in _bets(before).items():
+    old = _bets(before)
+    for key, (g, n) in new.items():
+        gone = (seen or {}).get("|".join(map(str, key)))
+        if not old or gone is None or not g.get("kickoff") or K._parse(g["kickoff"]) <= now or not BB.on_card(n, league):
+            continue
+        if key in old and BB.on_card(old[key][1], league) or L._taken(n, g)["book"] not in L.my_books():
+            continue
+        out["back"].append(_back(key, g, n, gone, now))
+    for key, (g, o) in old.items():
         if not g.get("kickoff") or K._parse(g["kickoff"]) <= now or not BB.on_card(o, league):
             continue
         t = L._taken(o, g)
@@ -116,7 +154,7 @@ def _was(q: dict) -> str:
     return f"{c}¢ and {t}¢" if t is not None and t != c else f"{c}¢"
 
 
-HEADS = {"left": "Left the card", "passed": "Past its number", "ceiling": "Kalshi ceiling moved"}
+HEADS = {"left": "Left the card", "back": "Back on the card", "passed": "Past its number", "ceiling": "Kalshi ceiling moved"}
 
 
 def message(ch: dict[str, list[str]], league: str) -> str:
@@ -124,7 +162,7 @@ def message(ch: dict[str, list[str]], league: str) -> str:
     n = {k: len(v) for k, v in ch.items() if v}
     if not n:
         return ""
-    words = {"left": "left", "passed": "past its number", "ceiling": "Kalshi ceiling"}
+    words = {"left": "left", "back": "back on", "passed": "past its number", "ceiling": "Kalshi ceiling"}
     lines = [f"{K.NAMES[league]} card changed: " + ", ".join(f"{c} {words[k]}" for k, c in n.items())]
     for k in HEADS:
         if ch[k]:
@@ -137,12 +175,15 @@ def main(argv=None) -> int:
     ap.add_argument("--league", choices=("nfl", "cfb"), required=True)
     ap.add_argument("--before", type=Path, required=True)
     ap.add_argument("--after", type=Path)
+    ap.add_argument("--log", type=Path, help="the Best Bets log (default: the league's own)")
     ap.add_argument("--push", type=Path, required=True)
     a = ap.parse_args(argv)
     if not a.before.exists():
         print("no earlier board to compare with")
         return 0
-    ch = changes(json.loads(a.before.read_text()), json.loads((a.after or K.PATHS[a.league]).read_text()), a.league)
+    before = json.loads(a.before.read_text())
+    ch = changes(before, json.loads((a.after or K.PATHS[a.league]).read_text()), a.league,
+                 seen=earlier(a.log or LOGS[a.league], before))
     text = message(ch, a.league)
     if text:
         a.push.write_text(text)
