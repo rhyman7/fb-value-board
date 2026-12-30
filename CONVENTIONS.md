@@ -82,6 +82,7 @@ boards in detail; this file is the rules.
   ledger, players and injuries, and so on) were moved, word for word, into the topic sections that
   follow, from "Site and pages" to "The ledger and the Best Bets record". As before, read every
   section about what you are changing.
+- **Page not found (`404.html`, second review F48, Dec 30, 2026; Ryan's OK).** A copy of the home repo's `404.html` (rhyman7/rhyman7.github.io), word for word. GitHub Pages serves a project site's own copy for a wrong address under this site, and GitHub's plain page without one. Every path in it starts at the site root. Change the home repo's file first, then copy it to nfl, cfb, nba, cbb, fb-value-board, bb-value-board and prop-ladder (`docs/404.html` there). The smoke test loads it.
 
 ## The records check (review item N9, Dec 23, 2026)
 
