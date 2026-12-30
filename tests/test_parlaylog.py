@@ -103,3 +103,34 @@ def test_regrade_script_rewrites_only_rows_that_change(tmp_path, monkeypatch):
     assert out.loc["a", "result"] == "W" and abs(out.loc["a", "units"] - 100 / 110) < 1e-3 and out.loc["a", "graded_at"] == "2026-12-08 01:00"
     assert out.loc["b", "result"] == "P"
     assert RG.main(write=True, root=tmp_path) == 0                                             # safe to run again
+
+
+def _rows(units, games, graded="2026-12-31 00:00"):
+    return pd.DataFrame([{"season": 2026, "week": 18, "kind": "p2", "graded_at": graded, "result": "W" if u > 0 else "L", "units": u,
+                          "legs": json.dumps([{"g": x} for x in g])} for u, g in zip(units, games)])
+
+
+def test_return_se_counts_rows_that_share_a_game_together_f30():
+    """Second review F30 (Dec 30, 2026): ten copies of four results are four results, not forty."""
+    import pytest
+    u = [0.9, -1.0, 0.9, -1.0]
+    one = _rows(u, [["A"], ["B"], ["C"], ["D"]])
+    plain = one["units"].std(ddof=1) / 2
+    assert PL.return_se(one) == pytest.approx(plain)                       # one row a game: the plain error
+    ten = _rows(u * 10, [["A"], ["B"], ["C"], ["D"]] * 10)
+    assert PL.return_se(ten) == pytest.approx(plain)
+    assert ten["units"].std(ddof=1) / 40 ** 0.5 < plain / 3                # what it used to say
+    # opposite sides of one game cancel; the wider, plain error is kept
+    both = _rows([0.9, -1.0] * 4, [[g] for g in "AABBCCDD"])
+    assert PL.return_se(both) == pytest.approx(both["units"].std(ddof=1) / 8 ** 0.5)
+    assert PL.return_se(_rows([0.9, -1.0], [["A"], ["A"]])) is None        # one game says nothing
+
+
+def test_stake_hold_condition_f30():
+    """No stake without a boost comes back to Ryan at 100+ graded and above zero by one error."""
+    win = [2.0, 2.0, -1.0]
+    g = _rows(win * 40, [[f"G{i}"] for i in range(120)])
+    assert PL.stake_hold(g)["met"] and PL.stake_hold(g)["n"] == 120
+    assert not PL.stake_hold(g.head(99))["met"]                            # too few
+    assert not PL.stake_hold(_rows([-1.0, 0.9] * 60, [[f"G{i}"] for i in range(120)]))["met"]
+    assert PL.stake_hold(_rows(win * 40, [[f"G{i}"] for i in range(120)], graded="2026-12-01 00:00"))["n"] == 0

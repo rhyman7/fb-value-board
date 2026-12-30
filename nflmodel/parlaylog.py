@@ -246,13 +246,54 @@ def grade(league: str, now: dt.datetime | None = None, root: Path = DIR) -> int:
     return len(out)
 
 
+def return_se(g: pd.DataFrame) -> float | None:
+    """One standard error of the return per bet, for graded rows (second review F30, Dec 30, 2026).
+
+    Suggestions that share a game win and lose together, so counting each as separate makes the
+    error too small. Here two rows count as linked when any game is in both, and the wider of that
+    error and the plain one is used. None under two games."""
+    bets = int((g["result"] != "P").sum())
+    if bets < 2:
+        return None
+    ids, rows, cols = {}, [], []
+    for i, (s, w, legs) in enumerate(zip(g["season"], g["week"], g["legs"])):
+        for k in {(s, w, l["g"]) for l in json.loads(legs)}:
+            rows.append(i)
+            cols.append(ids.setdefault(k, len(ids)))
+    n = len(ids)
+    if n < 2:
+        return None
+    m = np.zeros((len(g), n))
+    m[rows, cols] = 1
+    e = (g["units"] - np.where(g["result"] != "P", g["units"].sum() / bets, 0.0)).to_numpy(float)
+    linked = float(e @ ((m @ m.T) > 0) @ e) * n / (n - 1)
+    return max(float(np.sqrt(max(linked, 0.0))) / bets, float(g["units"].std(ddof=1) / np.sqrt(bets)))
+
+
+# The finder stakes nothing without a boost since Dec 30, 2026 (Ryan's decision, second review F30).
+# It comes back to him, and never switches itself on, if the best 2- and 3-leg parlays graded from
+# this moment return more than zero by at least one standard error over 100 or more graded.
+STAKE_HOLD_FROM, STAKE_HOLD_N = "2026-12-30 11:03", 100
+
+
+def stake_hold(m: pd.DataFrame) -> dict:
+    """How the unboosted parlays have done since the hold, against the condition that reopens it."""
+    g = m[m["kind"].isin(["p2", "p3"]) & (m["graded_at"].astype(str) >= STAKE_HOLD_FROM) & m["result"].notna()]
+    bets = int((g["result"] != "P").sum())
+    roi = float(g["units"].sum()) / bets if bets else None
+    se = return_se(g)
+    return {"from": STAKE_HOLD_FROM, "n": bets, "need": STAKE_HOLD_N, "roi": round(roi, 4) if bets else None,
+            "roi_se": round(se, 4) if se is not None else None,
+            "met": bool(bets >= STAKE_HOLD_N and se is not None and roi >= se)}
+
+
 def summary(league: str, root: Path = DIR) -> dict:
     path, rpath = root / f"{league}_log.csv", root / f"{league}_results.csv"
     if not path.exists():
         return {"league": league, "kinds": {}, "by_week": [], "pending": 0}
     log = pd.read_csv(path)
     res = pd.read_csv(rpath) if rpath.exists() else pd.DataFrame(columns=RCOLS)
-    m = log.merge(res[["key", "result", "units"]], on="key", how="left")
+    m = log.merge(res[["key", "result", "units", "graded_at"]], on="key", how="left")
     # an all-bowl parlay is left out of the record and the counts (Ryan, Dec 20, 2026; nflmodel/bowls.py)
     if league == "cfb" and len(m):
         m = m[~m["legs"].map(bowls.all_bowl_legs)]
@@ -262,7 +303,7 @@ def summary(league: str, root: Path = DIR) -> dict:
         n = len(g)
         units = float(g["units"].sum()) if n else 0.0
         bets = int((g["result"] != "P").sum())
-        se = float(g["units"].std(ddof=1) / np.sqrt(bets)) if bets > 1 else None
+        se = return_se(g)
         return {"logged": int(len(x)), "graded": n, "w": int((g["result"] == "W").sum()), "l": int((g["result"] == "L").sum()),
                 "p": int((g["result"] == "P").sum()), "units": round(units, 2), "roi": round(units / bets, 4) if bets else None,
                 "roi_se": round(se, 4) if se is not None else None, "claimed": round(float(g["value"].mean()), 4) if n else None,
@@ -272,7 +313,7 @@ def summary(league: str, root: Path = DIR) -> dict:
     weeks = [{"season": int(s), "week": int(w), **{k: block(x[x["kind"] == k]) for k in ("leg", "p2", "p3")}}
              for (s, w), x in m.groupby(["season", "week"])]
     return {"league": league, "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "kinds": kinds,
-            "by_week": weeks, "pending": int(m["result"].isna().sum())}
+            "by_week": weeks, "pending": int(m["result"].isna().sum()), "stake_hold": stake_hold(m)}
 
 
 def _regrade_voids_once(root: Path = DIR):
@@ -309,4 +350,6 @@ def update(data: dict, league: str) -> dict:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(s, separators=(",", ":")))
     print(f"  parlay record {league}: {n_new} logged, {n_graded} graded, {s['pending']} waiting")
+    if (s.get("stake_hold") or {}).get("met"):
+        print(f"  parlay stakes {league}: the condition to bring them back to Ryan is met (F30): {s['stake_hold']}")
     return s
