@@ -35,6 +35,24 @@ def test_college_model_tier_follows_the_card():
     assert bestbets.on_card(b, "cfb") and len(T.build("cfb", _data([b]), now=NOW)["bets"]) == 1
 
 
+def test_all_three_books_ride_with_a_card_bet():
+    """Second review F25: each of Ryan's books at its own line, whether its price still qualifies, and never another book."""
+    b = _bet("kalshi", bet_to={"line": 39.5, "books": {"draftkings": {"line": 42.5, "odds": -112}}})
+    k = b["books"][0]
+    k.update(odds=108, odds_net=100.7)                                    # 48c, under the 50c fills-now ceiling
+    b["books"] += [{**k, "book": "draftkings", "line": 42.5, "odds": -115}, {**k, "book": "betmgm"}]
+    held = _bet(tier="opener", stake=0, opener_hold=True)
+    f = T.build("nfl", _data([b, held]), now=NOW)["bets"]
+    dk, fd, ka = next(r for r in f if r["stake"] > 0)["books"]
+    assert (dk["book"], dk["line"], dk["odds"], dk["to"], dk["ok"]) == ("draftkings", 42.5, -115, -112, False)
+    assert fd == {"book": "fanduel", "odds": None}
+    assert (ka["cents"], ka["take_at"], ka["ok"]) == (48, 50, True)
+    assert all("books" not in r for r in f if r["hold"])
+    b["books"][1]["odds"], k["odds"] = -112, -110                         # at the limit still counts; 52c is past the ceiling
+    dk, _, ka = next(r for r in T.build("nfl", _data([b]), now=NOW)["bets"])["books"]
+    assert dk["ok"] and ka["cents"] == 52 and not ka["ok"] and ka["rest_ok"]
+
+
 def test_another_book_never_shows():
     assert T.build("nfl", _data([_bet("betmgm"), _bet("betmgm", tier="opener", stake=0, opener_hold=True)]), now=NOW)["bets"] == []
 

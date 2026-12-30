@@ -33,6 +33,12 @@ boards in detail; this file is the rules.
   that has kicked off keeps, for 24 hours, the card as it stood at kickoff (`bestbets.final`) and the tracked
   sides from the last file before kickoff. A new release rule needs its `<name>_hold` flag added to
   `todayfeed._hold`. Its keys are an interface: change them with the page. Display only.
+  **All three books on a card bet (second review F25, Dec 30, 2026; Ryan approved the mockup).** A bet on the
+  card that hasn't kicked off carries `books`: DraftKings, FanDuel and Kalshi (`ledger.my_books`), in that order,
+  each with its own `line` and `odds` (`odds` null when it has no price on file). DraftKings and FanDuel add `to`,
+  the `bet_to` price; Kalshi adds `cents`, `odds_net`, `post_at` and `take_at`. `ok` says the price on file still
+  qualifies (Kalshi: for an order that fills at once; `rest_ok` for a resting one). It only compares the price with those existing limits, and
+  is worked out in `todayfeed._books` so the page never judges a price. The bet's `book` and `stake` don't read it.
 
 ## How changes get made
 
