@@ -5,7 +5,9 @@ The Recommended list grades every teaser at -120 (`recommended.TEASER_ODDS`) bec
 carries teaser prices. Ryan reads the price off a DraftKings and a FanDuel slip and enters it in
 the "Log teaser price" Action; each reading is a row in data/teasers/nfl_prices.csv (append-only).
 A quoted price only: nothing here asks or records whether a bet was placed, this repo is public.
-No stake, rule, grade or page reads it. A mistype is fixed by entering the price again: the latest
+Since later that day a teaser is published only at a book whose price here is -120 or better
+(`recommended.teaser_books`), and the Picks record's teaser card shows the last prices. No stake or
+grade reads it. A mistype is fixed by entering the price again: the latest
 row for a teaser and book is the one read, and both stay in the file.
 
 Carried forward (Ryan, Dec 30, 2026): a book prices a teaser from its own chart, not from the teams, so
@@ -280,7 +282,7 @@ def reminder(before: Path, root: Path = DIR, now: dt.datetime | None = None) -> 
     was = ", ".join(f"{BOOKS[bk]} {int(r['price']):+d} (read {r['when'].tz_convert('America/New_York').strftime('%b %-d')})" for bk, r in due)
     return (f"Check the teaser price: {' and '.join(BOOKS[bk] for bk, _ in due)}\n"
             f"On file: {was}.\n\nPut any two NFL teams in a 6-point teaser on a slip and read the price. Then tap here, type CHECK in the team box and "
-            f"enter the price, even if it hasn't changed. After {CARRY_DAYS} days without a check it stops being carried forward. No bet needed.\n")
+            f"enter the price, even if it hasn't changed. After {CARRY_DAYS} days without a check it stops being carried forward. Teaser picks are published only at a book at {GRADED_AT} or better. No bet needed.\n")
 
 
 def main(argv=None) -> int:

@@ -372,6 +372,10 @@ function rec(ps) {
            units: sum, dollars: sum * 10, roi: mean, se, clv: cm, cse };
 }
 const wl = (r) => r.w + "-" + r.l + (r.p ? "-" + r.p : "");
+/* The teaser track's price (Dec 30, 2026): published only at a book checked at the limit or better. */
+const priceNote = (t) => { const n = t.price_note; if (!n) return "";
+  const last = n.books.map((b) => `${BOOK[b.book] || esc(b.book)} ${price(b.price)} (${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" }).format(new Date(b.at.replace(" ", "T") + "Z"))})`).join(", ");
+  return `<strong>${n.open.length ? "Price checked." : "No new picks for now."}</strong> ${last ? `Last two-team price: ${last}.` : "No price has been checked yet."} ${n.open.length ? `Picks are published only at a book at ${price(n.limit)} or better.` : `Picks start again when a book is checked at ${price(n.limit)} or better.`} This record assumes ${price(n.limit)} on every teaser.`; };
 const chip = (s) => `<span class="chip ${esc(s)}">${STATUS[s] || esc(s)}</span>`;
 const result = (p) => p.result ? `<span class="res ${p.result}">${{ W: "Won", L: "Lost", P: "Push", V: "Void" }[p.result]}</span>` : `<span class="res open">Open</span>`;
 const tile = (label, value, sub) => `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`;
@@ -429,7 +433,7 @@ function recordPage() {
 <p class="rule">${esc(minus(t.rule))}</p>
 <div class="rec"><b>${clvBig(t)}</b> <small>closing line value per $1, ${clvSub(t)}</small></div>
 <div class="rec sub"><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b> ${t.graded ? `<span class="usd${t.dollars > 0 ? " up" : ""}">${money(t.dollars)}</span> <small>at $10 a pick</small>` : `<small>no graded picks yet</small>`}</div>
-${t.flagged ? `<p class="prog">${t.flagged} outside the rule, left out of this record (footnote below).</p>` : ""}${t.status === "held" ? `<p class="prog">No new picks. ${t.graded} graded.</p>` : `<div class="bar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, t.graded))}%"></i></div><p class="prog">${t.graded >= 100 ? "100 graded picks reached; needs a full season" : t.graded + " of 100 graded picks"}</p>`}</section>`;
+${t.flagged ? `<p class="prog">${t.flagged} outside the rule, left out of this record (footnote below).</p>` : ""}${t.price_note ? `<p class="prog">${priceNote(t)}</p>` : ""}${t.status === "held" ? `<p class="prog">No new picks. ${t.graded} graded.</p>` : `<div class="bar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, t.graded))}%"></i></div><p class="prog">${t.graded >= 100 ? "100 graded picks reached; needs a full season" : t.graded + " of 100 graded picks"}</p>`}</section>`;
   let h = `<div class="wrap">
 <header class="top wgb-title">
 <div>
@@ -664,7 +668,7 @@ function egRecord(ps, tracks, weeks) {
 <div class="eg-trk-mid">${egRing(t.graded, held ? "#9ba3b8" : "#81f393")}<div><div class="eg-clv${{ good: " eg-pos", bad: " eg-neg" }[clvTone(t)] || ""}${t.clv == null ? " none" : ""}">${clvBig(t)}</div><small class="eg-clv-l">Closing line value per $1, ${clvSub(t)}</small></div></div>
 <div class="eg-money"><span><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b>${t.graded ? ` ${money(t.dollars)} at $10 a pick` : ""}</span>${egSpark(t)}</div>
 <p class="eg-rule">${esc(minus(t.rule))}</p>
-<div class="eg-tags">${t.status === "held" ? `<span class="eg-tag">No new picks</span>` : `<span class="eg-tag">${t.graded >= 100 ? "100 reached; needs a full season" : t.to_go + " to go"}</span>`}${t.open ? `<span class="eg-tag">${t.open} open</span>` : ""}${t.flagged ? `<span class="eg-tag rule" title="${esc(FLAG_TIP)}">${t.flagged} outside the rule</span>` : ""}</div>${t.flagged ? `<p class="eg-rule fnote">${flagNote(t)}</p>` : ""}</article>`;
+<div class="eg-tags">${t.status === "held" ? `<span class="eg-tag">No new picks</span>` : `<span class="eg-tag">${t.graded >= 100 ? "100 reached; needs a full season" : t.to_go + " to go"}</span>`}${t.price_note && !t.price_note.open.length ? `<span class="eg-tag rule">Waiting on price</span>` : ""}${t.open ? `<span class="eg-tag">${t.open} open</span>` : ""}${t.flagged ? `<span class="eg-tag rule" title="${esc(FLAG_TIP)}">${t.flagged} outside the rule</span>` : ""}</div>${t.flagged ? `<p class="eg-rule fnote">${flagNote(t)}</p>` : ""}${t.price_note ? `<p class="eg-rule fnote">${priceNote(t)}</p>` : ""}</article>`;
   }).join("");
   old.before(cards);
   old.classList.add("eg-print-only");
