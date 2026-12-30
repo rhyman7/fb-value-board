@@ -412,11 +412,13 @@ def _clv_stat(x) -> dict:
 def _with_fresh(x, stat: dict) -> dict:
     """Review item I5 (Dec 19, 2026), reported only: the same statistic on rows whose close was taken
     within ledger.CLOSE_FRESH_MIN minutes of kickoff, plus how many rows have a close time at all.
-    Never used to stake, hold or release anything."""
+    Never used to stake, hold or release anything. Second review F24 (Dec 29, 2026): kickoff is the
+    schedule's (ledger.real_kickoffs), and the close is timed by when it was last seen, not only when
+    its price last changed (ledger.fresh_age_min)."""
     from . import ledger as LG
     if "close_at" not in x.columns:
         return {**stat, "fresh": None}
-    age = [LG.close_age_min(k, c) for k, c in zip(x["kickoff"], x["close_at"])]
+    age = [LG.fresh_age_min(k, c) for k, c in zip(LG.real_kickoffs(x), x["close_at"])]
     timed = [a is not None for a in age]
     keep = [a is not None and 0 <= a <= LG.CLOSE_FRESH_MIN for a in age]
     f = _clv_stat(x[keep])

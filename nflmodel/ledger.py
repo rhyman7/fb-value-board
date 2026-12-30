@@ -61,6 +61,58 @@ LEDGER_RES_COLS = RES_COLS + ["close_at"]
 CLOSE_FRESH_MIN = 60       # a close taken within this many minutes of kickoff counts as fresh (I5)
 FLAG_TIERS = ("price", "opener", "wind")       # flagged even with no stake sized
 
+# Second review F24 (Dec 29, 2026; Ryan's OK). A row's `kickoff` is the time saved when the bet was first
+# logged: in college often a midnight placeholder, and in either league stale once a game is moved. The
+# records read the schedule's own kickoff instead, handed over once per build (set_clock); the saved
+# time is the fallback, and no ledger row is edited. The clock also holds the league's market snapshot
+# times, because the market files store a price only when it changes: a close's `close_at` says when it
+# last changed, and the last snapshot before kickoff says when it was last seen (fresh_age_min).
+_CLOCK: dict = {"kickoffs": {}, "snaps": None}
+
+
+def set_clock(kickoffs: dict | None = None, snapshots=None) -> None:
+    """kickoffs: game id or data id -> kickoff (UTC); snapshots: the league's market snapshot times.
+    Called by each pipeline before any record is read. With nothing set every record reads the saved
+    kickoff and `close_at` alone, as before F24."""
+    ko = {}
+    for k, v in (kickoffs or {}).items():
+        t = pd.Timestamp(v) if v is not None else pd.NaT
+        if pd.isna(t):
+            continue
+        ko[str(k)] = t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")
+    _CLOCK["kickoffs"] = ko
+    s = pd.to_datetime(pd.Series(list(snapshots)), utc=True, errors="coerce").dropna() if snapshots is not None and len(snapshots) else None
+    _CLOCK["snaps"] = pd.DatetimeIndex(sorted(set(s))) if s is not None and len(s) else None
+
+
+def real_kickoffs(x: pd.DataFrame) -> list:
+    """Each row's kickoff as text: the schedule's (set_clock) by data id, then game id, else the saved one."""
+    ko = _CLOCK["kickoffs"]
+    if not ko or not len(x):
+        return list(x["kickoff"])
+    ids = [x[c].astype(str) if c in x.columns else [""] * len(x) for c in ("data_id", "game_id")]
+    out = []
+    for d, g, k in zip(ids[0], ids[1], x["kickoff"]):
+        t = ko.get(d, ko.get(g))
+        out.append(t.strftime("%Y-%m-%dT%H:%MZ") if t is not None else k)
+    return out
+
+
+def last_seen(kickoff) -> pd.Timestamp | None:
+    """The last market snapshot before `kickoff` (set_clock), or None when no snapshot times are set."""
+    snaps = _CLOCK["snaps"]
+    if snaps is None:
+        return None
+    try:
+        k = pd.Timestamp(kickoff)
+    except (TypeError, ValueError):
+        return None
+    if pd.isna(k):
+        return None
+    k = k.tz_localize("UTC") if k.tzinfo is None else k.tz_convert("UTC")
+    i = snaps.searchsorted(k, side="left") - 1
+    return snaps[i] if i >= 0 else None
+
 
 def _read(path: Path, cols: list[str]) -> pd.DataFrame:
     if not path.exists():
@@ -629,6 +681,7 @@ def summary(path: Path, results_path: Path) -> dict:
     # Pinnacle" and its stake rule (sheet.clv_guard reads by_tier) hold only bets that did
     x.loc[(x["tier"] == "price") & (x["anchor"].astype(str).str.lower() == NO_BOOK), "tier"] = PRICE_NO_SHARP
     x = _claims(x)
+    x["kickoff"] = real_kickoffs(x)               # F24: the schedule's kickoff, not the one saved when the bet was logged
     # on the sheet at kickoff: the last status change before kickoff (none: it never left)
     sp = status_path(path)
     st = pd.read_csv(sp, dtype={"row_id": str, "at": str}) if sp.exists() else pd.DataFrame(columns=STATUS_COLS)
@@ -661,6 +714,20 @@ def close_age_min(kickoff, close_at) -> float | None:
     k = k.tz_localize("UTC") if k.tzinfo is None else k.tz_convert("UTC")
     c = c.tz_localize("UTC") if c.tzinfo is None else c.tz_convert("UTC")
     return (k - c).total_seconds() / 60
+
+
+def fresh_age_min(kickoff, close_at) -> float | None:
+    """Minutes before kickoff that the close was last seen (F24): the later of `close_at` (when the
+    closing price last changed) and the last market snapshot before kickoff (last_seen). None when the
+    row has no close time. Without snapshot times it is close_age_min."""
+    a = close_age_min(kickoff, close_at)
+    if a is None:
+        return None
+    seen = last_seen(kickoff)
+    if seen is None:
+        return a
+    b = close_age_min(kickoff, seen)
+    return a if b is None else min(a, b) if a >= 0 else a
 
 
 def fill_close_at_once(path: Path, results_path: Path, close: dict, mark: Path, now: dt.datetime | None = None) -> dict | None:

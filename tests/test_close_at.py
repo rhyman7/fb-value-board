@@ -52,3 +52,51 @@ def test_fresh_figure_is_reported_not_used(tmp_path):
 def test_close_age():
     assert L.close_age_min("2026-12-06T18:00Z", "2026-12-06 17:40:00+00:00") == 20
     assert L.close_age_min("2026-12-06T18:00Z", "") is None
+
+
+def test_records_read_the_schedules_kickoff_not_the_saved_one(tmp_path):
+    """Second review F24 (Dec 29, 2026): a bet logged with a midnight placeholder kickoff and withdrawn on game
+    day, before the real kickoff, is not "on the sheet at kickoff". No ledger row is edited."""
+    lp, rp = tmp_path / "ledger.csv", tmp_path / "ledger_results.csv"
+    lp.write_text(LED.replace("2026-12-06T18:00Z", "2026-12-06T05:00Z"))            # saved: midnight Eastern
+    rp.write_text(RES)
+    (tmp_path / "ledger_status.csv").write_text("row_id,at,on_sheet\na|Spread|home,2026-12-06 15:00,0\n")
+    before = lp.read_text()
+    try:
+        L.set_clock()
+        kept = {r["row_id"]: r["kept"] for r in L.summary(lp, rp)["rows"]}
+        assert kept == {"a|Spread|home": True, "b|Spread|home": True}                # the placeholder hides the withdrawal
+        L.set_clock({"a": pd.Timestamp("2026-12-06T18:00Z"), "b": "2026-12-06T18:00Z"})
+        s = L.summary(lp, rp)
+        kept = {r["row_id"]: r["kept"] for r in s["rows"]}
+        assert kept == {"a|Spread|home": False, "b|Spread|home": True}
+        assert (s["kept"]["w"], s["kept"]["l"], s["withdrawn"]["w"]) == (0, 1, 1)
+        assert all(r["kickoff"] == "2026-12-06T18:00Z" for r in s["rows"])
+        L.set_clock({"zzz": "2026-12-06T18:00Z"})                                    # a game the schedule lacks keeps its saved time
+        assert all(r["kickoff"] == "2026-12-06T05:00Z" for r in L.summary(lp, rp)["rows"])
+    finally:
+        L.set_clock()
+    assert lp.read_text() == before
+
+
+def test_a_close_is_fresh_by_when_it_was_last_seen(tmp_path):
+    """F24: the market files store a price only when it changes, so a close that last changed three hours
+    before kickoff but was in a snapshot 10 minutes before it is fresh. No close has a negative age."""
+    lp, rp = tmp_path / "ledger.csv", tmp_path / "res.csv"
+    lp.write_text(LED.replace("2026-12-06T18:00Z", "2026-12-06T05:00Z"))
+    rp.write_text(RES.replace("\n", ",\n").replace("close_novig,", "close_novig,close_at", 1)
+                  .replace("0.5,\n", "0.5,2026-12-06T15:00Z\n"))
+    try:
+        L.set_clock()
+        st = S.opener_release_stat(lp, rp, "Spread")
+        assert st["fresh"]["n"] == 0 and st["fresh"]["timed"] == 2                   # saved kickoff: the close is "after" it
+        L.set_clock({"a": "2026-12-06T18:00Z", "b": "2026-12-06T18:00Z"})
+        assert S.opener_release_stat(lp, rp, "Spread")["fresh"]["n"] == 0            # real kickoff: changed 3 hours before
+        L.set_clock({"a": "2026-12-06T18:00Z", "b": "2026-12-06T18:00Z"}, ["2026-12-06 14:00", "2026-12-06 17:50", "2026-12-06 18:30"])
+        st = S.opener_release_stat(lp, rp, "Spread")
+        assert st["fresh"]["n"] == 2 and st["n"] == 2
+        assert L.fresh_age_min("2026-12-06T18:00Z", "2026-12-06T15:00Z") == 10 and L.fresh_age_min("2026-12-06T18:00Z", "") is None
+        assert L.last_seen("2026-12-06T13:00Z") is None
+    finally:
+        L.set_clock()
+    assert L.fresh_age_min("2026-12-06T18:00Z", "2026-12-06T15:00Z") == 180
