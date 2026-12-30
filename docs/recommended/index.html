@@ -661,7 +661,7 @@ function egRecord(ps, tracks, weeks) {
   cards.innerHTML = tracks.map((t) => {
     const held = t.status === "held" || t.status === "paused";
     return `<article class="eg-card eg-trk${held ? " held" : ""}"><div class="eg-trk-h"><div><b>${esc(t.name)}</b><small>${NAME[t.league]}</small></div>${chip(t.status)}</div>
-<div class="eg-trk-mid">${egRing(t.graded, held ? "#9ba3b8" : "#81f393")}<div><div class="eg-clv${{ good: " eg-pos", bad: " eg-neg" }[clvTone(t)] || ""}${t.clv == null ? " none" : ""}">${clvBig(t)}</div><small class="eg-clv-l">Closing line value, ${clvSub(t)}</small></div></div>
+<div class="eg-trk-mid">${egRing(t.graded, held ? "#9ba3b8" : "#81f393")}<div><div class="eg-clv${{ good: " eg-pos", bad: " eg-neg" }[clvTone(t)] || ""}${t.clv == null ? " none" : ""}">${clvBig(t)}</div><small class="eg-clv-l">Closing line value per $1, ${clvSub(t)}</small></div></div>
 <div class="eg-money"><span><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b>${t.graded ? ` ${money(t.dollars)} at $10 a pick` : ""}</span>${egSpark(t)}</div>
 <p class="eg-rule">${esc(minus(t.rule))}</p>
 <div class="eg-tags">${t.status === "held" ? `<span class="eg-tag">No new picks</span>` : `<span class="eg-tag">${t.graded >= 100 ? "100 reached; needs a full season" : t.to_go + " to go"}</span>`}${t.open ? `<span class="eg-tag">${t.open} open</span>` : ""}${t.flagged ? `<span class="eg-tag rule" title="${esc(FLAG_TIP)}">${t.flagged} outside the rule</span>` : ""}</div>${t.flagged ? `<p class="eg-rule fnote">${flagNote(t)}</p>` : ""}</article>`;
