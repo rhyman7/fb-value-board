@@ -3,6 +3,7 @@ import datetime as dt
 import json
 
 import pandas as pd
+import pytest
 
 from nflmodel import recommended as R
 
@@ -23,6 +24,13 @@ def game(gid, margin, total, bets, week=12, mtotal=44.5, **kw):
     kw.setdefault("anchor", "pinnacle")                   # the sharp book priced it, unless a test says not
     return {"id": gid, "week": week, "home": home, "away": away, "market": {"spread": 3.0, "total": mtotal},
             "model": {"margin": margin, "total": total}, "opening_spread": 3.0, "opening_total": mtotal, "bets": bets, **kw}
+
+
+@pytest.fixture(autouse=True)
+def teaser_price_ok(monkeypatch, request):
+    """Both books' teaser price qualifies, except in the tests of the price itself."""
+    if "real_price" not in request.keywords:
+        monkeypatch.setattr(R, "teaser_books", lambda now=None: R.SPORTSBOOKS)
 
 
 def test_opener_pick_takes_the_better_book_and_needs_two_points_there():
@@ -346,3 +354,32 @@ def test_track_cards_lead_with_clv_and_color_it_only_past_one_se():
     assert json.loads(out) == [["good", "+3.9% ± 1.8%", "on 46 picks"], ["", "−1.3% ± 2.0%", "on 50 picks"],
                                ["bad", "−3.0% ± 1.0%", "80 of 90 picks had a close"],
                                ["", "None recorded", "0 of 36 picks had a close"], ["", "—", "no graded picks yet"]]
+
+
+@pytest.mark.real_price
+def test_a_teaser_needs_a_checked_price_of_minus_120_or_better(tmp_path, monkeypatch):
+    """From Dec 30, 2026 (Ryan). Published only at a book whose price on file qualifies."""
+    from nflmodel import teaserprices as TP
+    monkeypatch.setattr(TP, "DIR", tmp_path)
+    now = dt.datetime(2027, 1, 5, 21, tzinfo=dt.timezone.utc)
+    ko = pd.Timestamp("2027-01-10T18:00Z")
+
+    def publish(name, *rows):
+        pd.DataFrame([{"at": at, "row_id": "price_check", "book": b, "price": p, "matches_pick": 0} for at, b, p in rows], columns=TP.COLS).to_csv(tmp_path / "nfl_prices.csv", index=False)
+        root = tmp_path / name
+        root.mkdir()
+        gs = [game(g, 0.0, 44.0, [bet("Spread", "away", [quote("fanduel", 2.5, -110), quote("draftkings", 2.5, -110)])], week=18) for g in ("2026_18_AAA_BBB", "2026_18_CCC_DDD")]
+        n = R.record_games(gs, "nfl", 2026, {g["id"]: ko for g in gs}, "b1", now, root)
+        note = {t["key"]: t for t in R.summary("nfl", root, now)["tracks"]}["nfl_wong_teaser"]["price_note"]
+        return [(r.book, r.odds) for r in pd.read_csv(R.picks_path("nfl", root)).itertuples()] if n else [], note["open"], note["books"]
+    day = "2026-12-30 11:15"
+    assert publish("none") == ([], [], [])
+    got = publish("real", (day, "fanduel", -134), (day, "draftkings", -135))
+    assert got[:2] == ([], []) and [b["price"] for b in got[2]] == [-134, -135]
+    assert publish("one", (day, "fanduel", -134), (day, "draftkings", -120))[:2] == ([("draftkings", -120.0)], ["draftkings"])     # FanDuel is the tie-break, but doesn't qualify
+    assert publish("just", (day, "fanduel", -121))[0] == [] and publish("plus", (day, "fanduel", 100))[0] == [("fanduel", -120.0)]
+    assert publish("old", ("2026-11-01 11:15", "fanduel", -110))[:2] == ([], [])                                                  # over 45 days
+    assert publish("later", (day, "fanduel", -110), ("2027-01-04 11:15", "fanduel", -130))[0] == []                                # the last reading counts
+    (tmp_path / "nfl_prices.csv").write_text("broken")
+    assert R.teaser_books(now) == () and R.teaser_price_note(now) is None
+    assert "From Dec 30, 2026: only at a book" in {k: rule for k, _, _, rule, _ in R.TRACKS}["nfl_wong_teaser"]

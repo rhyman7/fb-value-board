@@ -471,7 +471,13 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   and the carrying is wrong). Teasers with no price are counted, never guessed; those that kicked off
   before Dec 30, 2026 are not counted. First read at 10 teasers with a price, read or carried; a verdict
   on closing line value not before 100 graded. **The Recommended list still
-  grades at -120**, and no stake, rule or page reads the prices. The Action is outside `board-commits` on
+  grades at -120**, and no stake reads the prices. **From Dec 30, 2026 a teaser is published only at a
+  book whose price on file is -120 or better** (Ryan's decision that day; `recommended.teaser_books`): the
+  rule had always said so, but nothing checked it, and the first real prices were -134 at FanDuel and -135
+  at DraftKings. No price on file, or one over 45 days old, means that book doesn't qualify. It turns
+  itself back on at the next board build after a price of -120 or better is entered, and `STATUS` stays
+  "trial". Picks already published are kept and graded. The Picks record's teaser card says it is waiting,
+  with the last prices (`price_note`). The leg log goes on as before. The Action is outside `board-commits` on
   purpose (a newer waiting run would replace a typed entry); each try starts from the newest `main`, and
   it writes only `nfl_prices.csv`, which no build writes.
 - **Offensive-line watch (NFL): `data/ol_watch/`** (`nflmodel/olwatch.py`, from Nov 13, 2026; Project

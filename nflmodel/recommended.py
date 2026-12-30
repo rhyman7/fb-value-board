@@ -101,6 +101,10 @@ OPEN_PRICE_MIN = -120.0           # an opener pick is never published at a price
                                   # The opener edge was measured at about -110; the rule took the book with the biggest
                                   # gap whatever its price, so a better number at a far worse price won (TEX +10.5 at -143)
 TEASER_SAME_WEEK = True           # both legs of a teaser are games of the same NFL week (3 of the first 6 were not)
+# From Dec 30, 2026 (Ryan: "to qualify a teaser needs to be at -120 or better"): the track's own price limit is
+# checked, not assumed. The first real prices were -134 at FanDuel and -135 at DraftKings. `teaser_books` reads
+# the price on file (nflmodel/teaserprices.py); with none, or one over 45 days old, the book doesn't qualify.
+TEASER_PRICE_FROM = "2026-12-30"
 PROP_STATS = {"receptions": None, "rec_yds": None, "rush_yds": "RB", "carries": "RB"}   # stat -> position it is limited to
 NEED = 100                        # graded picks before a track can be reviewed
 
@@ -119,7 +123,7 @@ TRACKS = [
      "DraftKings, FanDuel or Kalshi beats the sharp book's fair price by 1% or more, and the model is on the same side. From Dec 13, 2026: only on a game Pinnacle has priced.",
      "24-14 in 2024-25, closing line value +4.4% (plus or minus 1.8%). Missed its pre-set test on one cell."),
     ("nfl_wong_teaser", "nfl", "Wong underdog teasers",
-     "Underdogs of +1.5 to +2.5 teased 6 points, total 49.5 or less, two teams at -120 or better. Graded at -120. From Dec 3, 2026: both teams play in the same week.",
+     "Underdogs of +1.5 to +2.5 teased 6 points, total 49.5 or less, two teams at -120 or better. Graded at -120. From Dec 3, 2026: both teams play in the same week. From Dec 30, 2026: only at a book whose price was checked in the last 45 days and is -120 or better.",
      "Legs cleared 79.3% since 2019 at totals of 49.5 or less (318 legs). A two-team teaser at -120 needs 73.9% a leg."),
     ("nfl_prop_under", "nfl", "NFL prop unders, model agrees",
      "Main-line under where the model gives the over less than 35%. Receptions, receiving yards, and a running back's rushing yards and attempts.",
@@ -305,6 +309,33 @@ def price_picks(g: dict) -> list[tuple[str, dict, dict, float]]:
     return out
 
 
+def teaser_books(now: dt.datetime | None = None) -> tuple:
+    """The books a teaser can be published at now: a two-team price on file at TEASER_ODDS or better. If the
+    prices can't be read there are none: a teaser is never published at a price nobody checked."""
+    from . import teaserprices as TP
+    try:
+        p, when = TP._readings(TP.DIR), now or dt.datetime.now(dt.timezone.utc)
+        st = {bk: TP.standing(p, bk, when) for bk in SPORTSBOOKS}
+    except Exception as exc:  # noqa: BLE001 - the other tracks must still publish
+        print(f"::warning title=Teaser prices::not read, so no teaser is published: {type(exc).__name__}: {exc}")
+        return ()
+    return tuple(bk for bk, s in st.items() if s and _dec(s["price"]) >= _dec(TEASER_ODDS))
+
+
+def teaser_price_note(now: dt.datetime | None = None) -> dict | None:
+    """What the page's track card says about the price: the limit, whether any book meets it, and each book's last reading."""
+    from . import teaserprices as TP
+    try:
+        p = TP._readings(TP.DIR)
+        when = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
+        last = {bk: p[(p["book"] == bk) & (p["when"] <= when)] for bk in TP.BOOKS}
+        return {"limit": TEASER_ODDS, "open": list(teaser_books(now)),
+                "books": [{"book": bk, "price": int(x["price"].iloc[-1]), "at": str(x["at"].iloc[-1])} for bk, x in last.items() if len(x)]}
+    except Exception as exc:  # noqa: BLE001 - a note on the page never stops the record
+        print(f"  teaser price note skipped ({exc})")
+        return None
+
+
 def teaser_legs(g: dict) -> dict:
     """{book: leg} for the Wong underdog legs this game offers now (a leg: side, team, the
     book's own line and the teased line)."""
@@ -357,24 +388,29 @@ def record_games(slate_games: list[dict], league: str, season: int, kickoffs: di
             taken.add(key)
             have.add(row["row_id"])
     if league == "nfl":
-        rows += _teasers(live, old, season, stamp, built)
+        rows += _teasers(live, old, season, stamp, built, teaser_books(now))
     _append(path, rows, COLS)
     return len(rows)
 
 
-def _teasers(live: list, old: pd.DataFrame, season: int, stamp: str, built: str) -> list[dict]:
+def _teasers(live: list, old: pd.DataFrame, season: int, stamp: str, built: str, books: tuple = SPORTSBOOKS) -> list[dict]:
     """Pair this build's unused Wong legs, earliest kickoffs first, two from different games of
     the same week (TEASER_SAME_WEEK, from Dec 3, 2026) at the same book (the book with more
     pairs; FanDuel on a tie, which refunds a pushed leg). A leg with no partner in its week
-    waits for a later build; unpaired at kickoff, it is never published."""
+    waits for a later build; unpaired at kickoff, it is never published. `books`: the books
+    whose teaser price qualifies (teaser_books, from Dec 30, 2026); none means no teaser."""
+    if not books:
+        return []
     used = set()
     for s in old.loc[old["track"] == "nfl_wong_teaser", "legs"].dropna():
         used |= {leg["game_id"] for leg in json.loads(s)}
-    by_book: dict = {bk: [] for bk in SPORTSBOOKS}
+    by_book: dict = {bk: [] for bk in books}
     for ko, g in sorted(live, key=lambda x: (x[0], str(x[1]["id"]))):
         if str(g["id"]) in used:
             continue
         for bk, leg in teaser_legs(g).items():
+            if bk not in by_book:
+                continue
             by_book[bk].append({**leg, "kickoff": ko.strftime("%Y-%m-%dT%H:%MZ"), "week": g.get("week"), "label": _label(g)})
     def pairs(legs: list) -> list:
         if not TEASER_SAME_WEEK:
@@ -677,7 +713,7 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
         extra = {}
         if key == "nfl_wong_teaser":
             lg_ = legs[legs["row_id"].isin(set(x.loc[(x["track"] == key) & x["result"].isin(["W", "L", "P"]), "row_id"]))]
-            extra = {"legs_close": round(float(lg_["leg_close_prob"].astype(float).mean()), 4) if len(lg_) else None, "legs_close_n": int(len(lg_))}
+            extra = {"legs_close": round(float(lg_["leg_close_prob"].astype(float).mean()), 4) if len(lg_) else None, "legs_close_n": int(len(lg_)), "price_note": teaser_price_note(now)}
         tracks.append({"key": key, "name": name, "rule": rule_text(rule), "before": before, "status": STATUS[key], **rec, **extra, **flag_extra,
                        "to_go": max(0, NEED - rec["graded"])})
     weeks, run = [], 0.0
