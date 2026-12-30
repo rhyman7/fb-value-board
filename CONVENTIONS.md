@@ -455,13 +455,22 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   FanDuel and DraftKings prices with their signs, and the teased numbers only where a book's differ from
   the pick. The Action appends a row per book to `nfl_prices.csv` and answers with a push saying "Saved"
   or "Not saved" and why. It refuses a teaser that isn't published or has kicked off, and a price with no
-  sign or outside -200 to +120. A mistype is entered again: the latest row for a teaser and book is read,
-  both stay. **It never asks or records whether a bet was placed.** Each board build writes the read to
-  `nfl_record.json` as `prices`: `pick_book` (the main read: the pick's own book, latest row, the pick's
-  own numbers) and `books`, each with the average price, how many were -120 or better, and units, return
-  and closing line value at the real price beside -120. Teasers with no price are counted, never filled
-  in; those that kicked off before Dec 30, 2026 are not counted. Set before any price was seen: first
-  read at 10 teasers, a verdict on closing line value not before 100 graded. **The Recommended list still
+  sign or outside -200 to +120. Teased numbers keep a minus sign; one with no sign is a plus.
+  A mistype is entered again: the latest row for a teaser and book is read, both stay. **It never asks or records whether a bet was placed.** **Carried forward (Dec 30, 2026, Ryan;
+  set before any price was entered):** by their published house rules FanDuel and DraftKings pay teasers from a chart, whatever the teams,
+  so a teaser nobody read a price for takes that book's last reading from before it was published, up to
+  45 days old. It is worked out on each build, never written as a row. One read only at other numbers is
+  not filled in. The new-teaser push gives the prices on file and asks only for a missing one. A push asks
+  for a check 28 days after a book's last reading, and again at 42, on the next **Update board** run
+  (September to February); typing CHECK in the team box saves a price with no teaser (`row_id`
+  `price_check`). Each board build writes the read to `nfl_record.json` as `prices`: `pick_book` (the main
+  read: the pick's own book, the price read at the pick's own numbers, else the carried one, with how many
+  were `read` and `carried`) and `books`, each with the average price, how many were -120 or better, and
+  units, return and closing line value at the real price beside -120; `standing`, the price on file; and
+  `prices_read`, every different price seen (two close together would mean a book isn't using one chart,
+  and the carrying is wrong). Teasers with no price are counted, never guessed; those that kicked off
+  before Dec 30, 2026 are not counted. First read at 10 teasers with a price, read or carried; a verdict
+  on closing line value not before 100 graded. **The Recommended list still
   grades at -120**, and no stake, rule or page reads the prices. The Action is outside `board-commits` on
   purpose (a newer waiting run would replace a typed entry); each try starts from the newest `main`, and
   it writes only `nfl_prices.csv`, which no build writes.

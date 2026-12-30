@@ -8,11 +8,18 @@ A quoted price only: nothing here asks or records whether a bet was placed, this
 No stake, rule, grade or page reads it. A mistype is fixed by entering the price again: the latest
 row for a teaser and book is the one read, and both stay in the file.
 
+Carried forward (Ryan, Dec 30, 2026): a book prices a teaser from its own chart, not from the teams, so
+a teaser nobody read a price for takes that book's last reading from before it was published, for up to
+CARRY_DAYS. It is worked out here on each build, never written as a row, and counted apart from a real
+reading. A push asks for a fresh check REMIND_DAYS after the last one; typing CHECK in the team box
+saves a book's price without tying it to a teaser.
+
 Each board build adds the read to data/teasers/nfl_record.json under `prices` (`block`), and the
 Update board Action sends one phone push for a teaser it has just published (`message`).
 
     python -m nflmodel.teaserprices add      # the Action's step; the entry comes in the environment
     python -m nflmodel.teaserprices push --before OLD_picks.csv --out FILE
+    python -m nflmodel.teaserprices remind --before OLD_record.json --out FILE
 """
 from __future__ import annotations
 
@@ -36,7 +43,10 @@ BOOKS = {"fanduel": "FanDuel", "draftkings": "DraftKings"}
 LOW, HIGH = -200, 120                    # a two-team price outside this is a typing slip
 GRADED_AT = -120                         # what the Recommended list grades at, and the track's own limit
 START = "2026-12-30T00:00Z"              # teasers that kicked off before the log began can't be priced
-FIRST_READ = 10                          # teasers with a price before the first read (set before any price was seen)
+FIRST_READ = 10                          # teasers with a price, read or carried, before the first read (set before any price was seen)
+CARRY_DAYS = 45                          # how long a reading stands for later teasers
+REMIND_DAYS = (28, 42)                   # days after a book's last reading: ask for a check, and once more before it lapses
+CHECK = "price_check"                    # the row_id of a reading that isn't tied to a teaser
 COLS = ["at", "row_id", "book", "price", "leg1_teased", "leg2_teased", "matches_pick", "source"]
 
 
@@ -103,9 +113,12 @@ def parse_numbers(text: str, legs: list[dict]) -> list[float]:
     s = (text or "").strip()
     if not s:
         return own
-    got = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", s)]
-    if len(got) != 2 or any(abs(a - b) > 6 or (2 * a) % 1 for a, b in zip(got, own)):
-        raise Refused(f"Teased numbers {text!r}: type both, in this order: {' and '.join(str(x['team']) for x in legs)}, like {own[0]:g} {own[1]:g}.")
+    parts = [x for x in re.split(r"[\s,]+", s.replace("\u2212", "-").replace("\u2013", "-")) if x.lower() != "and" and x]
+    good = len(parts) == 2 and all(re.fullmatch(r"[+-]?\d+(\.\d+)?", x) for x in parts)
+    got = [float(x) for x in parts] if good else []                 # a number with no sign is a plus
+    if not good or any(abs(a - b) > 12 or (2 * a) % 1 for a, b in zip(got, own)):
+        raise Refused(f"Teased numbers {text!r}: type both, with a space between, in this order: {' and '.join(str(x['team']) for x in legs)}, "
+                      f"like {own[0]:g} {own[1]:g}. Put a minus on a team still giving points, like -1.5.")
     return got
 
 
@@ -114,7 +127,8 @@ def add(entry: dict, root: Path = DIR, picks: Path = PICKS, now: dt.datetime | N
 
     entry: teaser, and per book `<book>_price` and `<book>_numbers`, as typed."""
     now = _utc(now)
-    t = find(entry.get("teaser", ""), teasers(picks), now)
+    check = (entry.get("teaser") or "").strip().upper() == "CHECK"
+    t = {"row_id": CHECK, "pick": "Price check", "legs": []} if check else find(entry.get("teaser", ""), teasers(picks), now)
     rows = []
     for bk in BOOKS:
         price = parse_price(entry.get(f"{bk}_price", ""))
@@ -123,8 +137,10 @@ def add(entry: dict, root: Path = DIR, picks: Path = PICKS, now: dt.datetime | N
             if typed:
                 raise Refused(f"{BOOKS[bk]} has teased numbers but no price.")
             continue
-        nums = parse_numbers(typed, t["legs"])
-        same = nums == [float(x["teased"]) for x in t["legs"]]
+        if check and typed:
+            raise Refused("A price check needs no teased numbers. Leave those boxes blank.")
+        nums = [None, None] if check else parse_numbers(typed, t["legs"])
+        same = not check and nums == [float(x["teased"]) for x in t["legs"]]
         rows.append({"at": now.strftime("%Y-%m-%d %H:%M"), "row_id": t["row_id"], "book": bk, "price": price,
                      "leg1_teased": nums[0], "leg2_teased": nums[1], "matches_pick": int(same), "source": source})
     if not rows:
@@ -139,7 +155,7 @@ def said(rows: list[dict]) -> str:
     """The saved entry in a line."""
     out = []
     for r in rows:
-        nums = "" if r["matches_pick"] else " at " + " and ".join(f"{x['team']} {r[k]:+g}" for x, k in zip(r["legs"], ("leg1_teased", "leg2_teased")))
+        nums = "" if r["matches_pick"] or r["row_id"] == CHECK else " at " + " and ".join(f"{x['team']} {r[k]:+g}" for x, k in zip(r["legs"], ("leg1_teased", "leg2_teased")))
         out.append(f"{BOOKS[r['book']]} {r['price']:+d}{nums}")
     return f"{rows[0]['pick']}: {', '.join(out)}"
 
@@ -173,27 +189,55 @@ def _group(x: pd.DataFrame) -> dict:
             "at_-120": _return(x, pd.Series(_dec(GRADED_AT), index=x.index))}
 
 
-def block(root: Path = DIR, picks: Path = PICKS, results: Path = RESULTS) -> dict:
-    """The `prices` part of nfl_record.json. The main read is `pick_book`: the pick's own book, the
-    latest reading, at the pick's own teased numbers. A teaser with no reading is counted, never filled in."""
-    ts = [t for t in teasers(picks) if _kickoff(t) >= pd.Timestamp(START)]
+def _readings(root: Path) -> pd.DataFrame:
     path = root / "nfl_prices.csv"
     p = pd.read_csv(path, dtype={"row_id": str}) if path.exists() else pd.DataFrame(columns=COLS)
+    return p.assign(when=pd.to_datetime(p["at"], utc=True))
+
+
+def standing(readings: pd.DataFrame, book: str, when) -> dict | None:
+    """The book's last reading at or before `when`, or None when there is none or it is over CARRY_DAYS old."""
+    when = pd.Timestamp(when)
+    x = readings[(readings["book"] == book) & (readings["when"] <= when)]
+    if x.empty or when - x["when"].iloc[-1] > pd.Timedelta(days=CARRY_DAYS):
+        return None
+    return {"price": int(x["price"].iloc[-1]), "at": str(x["at"].iloc[-1])}
+
+
+def block(root: Path = DIR, picks: Path = PICKS, results: Path = RESULTS, now: dt.datetime | None = None) -> dict:
+    """The `prices` part of nfl_record.json. The main read is `pick_book`: each teaser at the pick's own book,
+    at the price read at the pick's own numbers (latest row), else the price carried forward. `read` and
+    `carried` say how many of each. A teaser read only at other numbers, or with neither, is counted in
+    `no_price` and never filled in. `prices_read` lists each book's different prices: more than one within
+    a short time means the book is not pricing from one chart, and the carrying is wrong."""
+    ts = [t for t in teasers(picks) if _kickoff(t) >= pd.Timestamp(START)]
+    p = _readings(root)
     last = p.drop_duplicates(["row_id", "book"], keep="last")
-    pub = pd.DataFrame([{"row_id": t["row_id"], "pick_at": t["book"]} for t in ts], columns=["row_id", "pick_at"])
+    seen = {(r.row_id, r.book): r for r in last.itertuples()}
     res = pd.read_csv(results, dtype={"row_id": str}).drop_duplicates("row_id") if results.exists() else pd.DataFrame(columns=["row_id", "result", "close_prob"])
-    x = last.merge(pub, on="row_id").merge(res[["row_id", "result", "close_prob"]], on="row_id", how="left")
-    same = x[x["matches_pick"] == 1]
-    own = same[same["pick_at"] == same["book"]].reset_index(drop=True)
-    return {"since": START[:10], "published": len(ts), "with_a_price": int(x["row_id"].nunique()),
-            "no_price": len(ts) - int(x["row_id"].nunique()), "readings": len(p), "other_numbers": int((x["matches_pick"] != 1).sum()),
-            "first_read_at": FIRST_READ, "pick_book": _group(own),
-            "books": {bk: _group(same[same["book"] == bk].reset_index(drop=True)) for bk in BOOKS}}
+    rows = []
+    for t in ts:
+        for bk in BOOKS:
+            r = seen.get((t["row_id"], bk))
+            s = None if r is not None else standing(p, bk, pd.Timestamp(t["at"], tz="UTC"))
+            if (r is not None and r.matches_pick == 1) or s:
+                rows.append({"row_id": t["row_id"], "book": bk, "own": bk == t["book"], "price": r.price if r is not None else s["price"], "how": "read" if r is not None else "carried"})
+    x = pd.DataFrame(rows, columns=["row_id", "book", "own", "price", "how"]).merge(res[["row_id", "result", "close_prob"]], on="row_id", how="left")
+
+    def group(g):
+        return {**_group(g.reset_index(drop=True)), "read": int((g["how"] == "read").sum()), "carried": int((g["how"] == "carried").sum())}
+    own = x[x["own"].astype(bool)]
+    ids = {t["row_id"] for t in ts}
+    return {"since": START[:10], "published": len(ts), "no_price": len(ts) - len(own), "readings": len(p),
+            "other_numbers": int(((last["matches_pick"] != 1) & last["row_id"].isin(ids)).sum()), "first_read_at": FIRST_READ,
+            "pick_book": group(own), "books": {bk: group(x[x["book"] == bk]) for bk in BOOKS},
+            "standing": {bk: standing(p, bk, _utc(now)) for bk in BOOKS},
+            "prices_read": {bk: sorted({int(v) for v in p.loc[p["book"] == bk, "price"]}) for bk in BOOKS}}
 
 
 # ---------------------------------------------------------------- the push
 
-def message(before: Path, after: Path = PICKS, now: dt.datetime | None = None) -> str:
+def message(before: Path, after: Path = PICKS, now: dt.datetime | None = None, root: Path = DIR) -> str:
     """The push for teasers in `after` and not in `before`, title first; "" when there are none.
     With no earlier file to compare with it says nothing, so an old teaser is never announced."""
     if not before.exists():
@@ -202,11 +246,41 @@ def message(before: Path, after: Path = PICKS, now: dt.datetime | None = None) -
     new = [t for t in teasers(after) if t["row_id"] not in old and _kickoff(t) > pd.Timestamp(_utc(now))]
     if not new:
         return ""
-    lines = [f"NFL teaser published: log its price ({len(new)})"]
+    lines = [f"NFL teaser published ({len(new)})"]
     for t in new:
         ko = _kickoff(t).tz_convert("America/New_York")
         lines += [f"- {t['pick']} ({BOOKS.get(t['book'], t['book'])}), first kickoff {ko.strftime('%a %b %-d, %-I:%M %p')} ET. Type: {' '.join(_teams(t))}"]
-    return "\n".join(lines + ["", "Build it on a FanDuel and a DraftKings slip, read each price, and tap here to enter them. No bet needed."]) + "\n"
+    p = _readings(root)
+    st = {bk: standing(p, bk, _utc(now)) for bk in BOOKS}
+    have = [f"{BOOKS[bk]} {s['price']:+d}" for bk, s in st.items() if s]
+    need = [BOOKS[bk] for bk, s in st.items() if not s]
+    lines += [""]
+    if have:
+        lines += [f"Price carried forward: {', '.join(have)}. Nothing to enter unless your slip shows another price."]
+    if need:
+        lines += [f"No price on file for {' or '.join(need)}: build it on a slip, read the price, and tap here to enter it. No bet needed."]
+    return "\n".join(lines) + "\n"
+
+
+def reminder(before: Path, root: Path = DIR, now: dt.datetime | None = None) -> str:
+    """The push asking for a fresh price check; "" when none is due. It is due on the first build after a book's
+    last reading passes a REMIND_DAYS mark: `before` is the record the last build left, whose `built` says when
+    that was, so nothing is stored, each mark is sent once, and a missed build only delays it."""
+    try:
+        prev = pd.Timestamp(json.loads(before.read_text())["built"].replace(" UTC", ""), tz="UTC")
+    except (OSError, ValueError, KeyError, AttributeError):
+        return ""
+    now_, p, due = pd.Timestamp(_utc(now)), _readings(root), []
+    for bk in BOOKS:
+        x = p[p["book"] == bk]
+        if len(x) and any(prev - x["when"].iloc[-1] < pd.Timedelta(days=d) <= now_ - x["when"].iloc[-1] for d in REMIND_DAYS):
+            due.append((bk, x.iloc[-1]))
+    if not due:
+        return ""
+    was = ", ".join(f"{BOOKS[bk]} {int(r['price']):+d} (read {r['when'].tz_convert('America/New_York').strftime('%b %-d')})" for bk, r in due)
+    return (f"Check the teaser price: {' and '.join(BOOKS[bk] for bk, _ in due)}\n"
+            f"On file: {was}.\n\nPut any two NFL teams in a 6-point teaser on a slip and read the price. Then tap here, type CHECK in the team box and "
+            f"enter the price, even if it hasn't changed. After {CARRY_DAYS} days without a check it stops being carried forward. No bet needed.\n")
 
 
 def main(argv=None) -> int:
@@ -216,12 +290,15 @@ def main(argv=None) -> int:
     q = sub.add_parser("push")
     q.add_argument("--before", type=Path, required=True)
     q.add_argument("--out", type=Path, required=True)
+    m = sub.add_parser("remind")
+    m.add_argument("--before", type=Path, required=True)
+    m.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
-    if a.cmd == "push":
-        text = message(a.before)
+    if a.cmd in ("push", "remind"):
+        text = message(a.before) if a.cmd == "push" else reminder(a.before)
         if text:
             a.out.write_text(text)
-        print(text or "no new teaser")
+        print(text or ("no new teaser" if a.cmd == "push" else "no price check due"))
         return 0
     keys = ["teaser"] + [f"{bk}_{k}" for bk in BOOKS for k in ("price", "numbers")]
     try:

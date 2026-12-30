@@ -72,6 +72,7 @@ jobs:
         run: |
           cp docs/data.json "$RUNNER_TEMP/before.json" || echo "no earlier board"   # for the card-change push below (review item N7)
           cp data/recommended/nfl_picks.csv "$RUNNER_TEMP/before_picks.csv" || echo "no earlier picks"   # for the new-teaser push below
+          cp data/teasers/nfl_record.json "$RUNNER_TEMP/before_teasers.json" || echo "no earlier teaser record"   # for the price-check reminder below
       - name: Build the board
         run: |
           # Full backtest on the scheduled Tuesday run (after Monday night) or when asked; otherwise
@@ -129,20 +130,24 @@ jobs:
           tail -n +2 /tmp/card_push.txt | head -c 3800 > /tmp/card_body.txt
           curl -sS --fail -H "Title: $title" -H "Tags: bell" -H "Click: https://rhyman7.github.io/fb-value-board/docs/#bestbets" \
             --data-binary @/tmp/card_body.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"
-      - name: Phone push when a teaser is published
-        # Dec 30, 2026 (nflmodel/teaserprices.py): asks for its real price, with a link to the "Log teaser
-        # price" form. Runs only once the picks are pushed, and never fails the build. Same ntfy topic.
+      - name: Phone push when a teaser is published or its price is due a check
+        # Dec 30, 2026 (nflmodel/teaserprices.py): a new teaser, with the price on file or a request for one, and
+        # a reminder 28 days after a book's price was last read. Both link to the "Log teaser price" form. Runs
+        # only once the picks are pushed, and never fails the build. Same ntfy topic.
         continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          python -m nflmodel.teaserprices push --before "$RUNNER_TEMP/before_picks.csv" --out /tmp/teaser_push.txt
-          [ -s /tmp/teaser_push.txt ] || exit 0
+          python -m nflmodel.teaserprices push --before "$RUNNER_TEMP/before_picks.csv" --out /tmp/teaser_push.txt || echo "new-teaser push skipped"
+          python -m nflmodel.teaserprices remind --before "$RUNNER_TEMP/before_teasers.json" --out /tmp/teaser_check.txt || echo "price-check reminder skipped"
           if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC not set: no push"; exit 0; fi
-          title=$(head -n 1 /tmp/teaser_push.txt)
-          tail -n +2 /tmp/teaser_push.txt | head -c 3800 > /tmp/teaser_body.txt
-          curl -sS --fail -H "Title: $title" -H "Tags: bell" -H "Click: https://github.com/rhyman7/fb-value-board/actions/workflows/teaser-price.yml" \
-            --data-binary @/tmp/teaser_body.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"
+          for f in /tmp/teaser_push.txt /tmp/teaser_check.txt; do
+            [ -s "$f" ] || continue
+            title=$(head -n 1 "$f")
+            tail -n +2 "$f" | head -c 3800 > /tmp/teaser_body.txt
+            curl -sS --fail -H "Title: $title" -H "Tags: bell" -H "Click: https://github.com/rhyman7/fb-value-board/actions/workflows/teaser-price.yml" \
+              --data-binary @/tmp/teaser_body.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"
+          done
       - name: Start the Watchdog if it has died
         # second review F17: it can't restart itself (scripts/watchdog_alive.py). Never fails this run.
         if: always()

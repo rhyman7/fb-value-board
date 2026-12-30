@@ -317,7 +317,8 @@ The same topic also gets a message when a board build changes a bet on the Best 
 kicked off: it left the card, a DraftKings or FanDuel price went past its "still a bet to" number, or the
 Kalshi ceiling moved (`nflmodel/cardpush.py`). Information only.
 It also gets one when the NFL board publishes a teaser, with a link to the **Log teaser price** Action, where
-its real FanDuel and DraftKings prices are typed in (`nflmodel/teaserprices.py`).
+its real FanDuel and DraftKings prices are typed in (`nflmodel/teaserprices.py`), and a reminder to check
+those prices 28 days after they were last read.
 
 The whole week fits on one document, **Best bets** (`#bestbets`): the card in tier order, the
 teaser legs that clear, and the week's prop flags. The Bet sheet links to it, the Update
