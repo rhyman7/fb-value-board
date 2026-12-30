@@ -383,3 +383,27 @@ def test_a_teaser_needs_a_checked_price_of_minus_120_or_better(tmp_path, monkeyp
     (tmp_path / "nfl_prices.csv").write_text("broken")
     assert R.teaser_books(now) == () and R.teaser_price_note(now) is None
     assert "From Dec 30, 2026: only at a book" in {k: rule for k, _, _, rule, _ in R.TRACKS}["nfl_wong_teaser"]
+
+
+def test_nfl_opener_track_says_when_the_board_holds_it(monkeypatch):
+    """F42 (Dec 30, 2026): the note follows the board's own opener rule, and only NFL spreads decide it."""
+    def rule(spread, total="tracked"):
+        return lambda games, data: {"since": "2026-12-19", "Spread": {"state": spread}, "Total": {"state": total}}
+    monkeypatch.setattr(R.SH, "apply_opener_rule", rule("tracked", "staked"))
+    assert R.opener_stake_hold() == {"since": "2026-12-19"}
+    monkeypatch.setattr(R.SH, "apply_opener_rule", rule("staked"))
+    assert R.opener_stake_hold() is None
+    def boom(games, data):
+        raise OSError("no ledger")
+    monkeypatch.setattr(R.SH, "apply_opener_rule", boom)
+    assert R.opener_stake_hold() is None                      # a note never stops the record
+    monkeypatch.setattr(R.SH, "apply_opener_rule", rule("tracked"))
+    monkeypatch.setattr(R.C, "OPENER_STAKE_RULE", None)
+    assert R.opener_stake_hold() is None
+
+
+def test_only_the_nfl_opener_track_carries_the_hold_note(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "opener_stake_hold", lambda: {"since": "2026-12-19"})
+    for lg in ("nfl", "cfb"):
+        have = {t["key"] for t in R.summary(lg, tmp_path)["tracks"] if t.get("stake_hold")}
+        assert have == ({"nfl_spread_open"} if lg == "nfl" else set())

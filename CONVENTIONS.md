@@ -3258,6 +3258,14 @@ unchanged.** The address, the folder and the code names stay "recommended".
   toward 100 graded picks. Return, closing line value, picks to 100
   and the backtest note are in the table behind "Return, closing line value and backtest for each
   track" (the old `m-tracks` table, unchanged).
+- **The NFL opener track says the board holds these bets at no stake (second review F42, Dec 30, 2026;
+  Ryan chose to keep publishing it and approved the mockup).** While the board's opener rule (I1) holds
+  NFL spreads, `recommended.opener_stake_hold` puts `stake_hold` on the track in `nfl.js`, and both cards
+  show "Held at no stake on the board since Dec 19" with a "No stake on the board" tag. It reads
+  `sheet.apply_opener_rule`, so the note goes at the first build after the gate opens. The date is the
+  rule's start: if the gate ever opens and shuts again, change the wording. The gate counts the board's
+  ledger, not this card's picks. Wording only: no pick, grade, total, status or stake reads it. The weekly
+  reports, their PDFs and the open-picks list don't carry it. College openers are staked and have no note.
 - **Open picks** show five rows with an All / College / NFL switch and a "Show all" button, on
   every screen size (`drawOpen()`). Columns are now Pick, Game, Book, Price, Track, Published; the
   phone card rules for `m-open` were rewritten for that order. The switch counts rows, so a bet on
