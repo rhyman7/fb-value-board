@@ -657,7 +657,7 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   Polymarket US only here; Kalshi depth runs and is stored in rhyman7/kalshi-data, D13**). Prices before
   fees. **Record only:** for the fill check and the Dec 28 Polymarket US comparison (Project doc
   `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing on the boards reads it. The step
-  can fail without stopping the price log (`continue-on-error`). Polymarket books are fetched five at a time (`PM_WORKERS`, under its public rate limit): one at a time, the first run (Dec 1) took 15 minutes for 2,700 NBA books and timed out before college basketball. Watch the folder's size.
+  can fail without stopping the price log (`continue-on-error`). **The comparison ran Dec 30, 2026 (`experiments/polymarket_compare.py`): Polymarket US did not pass** its pre-set mark on NFL or NBA props (best price in 7.5% and 8.6% of cells, 20% needed). Reading the log: on a spread row with a + line, Yes is the first team at +line although the title names the other team, and `football_team_points_full_game_total` is a team total. Polymarket books are fetched five at a time (`PM_WORKERS`, under its public rate limit): one at a time, the first run (Dec 1) took 15 minutes for 2,700 NBA books and timed out before college basketball. Watch the folder's size.
 - **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`; `circasports` added the
   same day, a second sharp book to compare with Pinnacle).** The main market snapshot asks for them
   with the five board books (up to ten named books are one region, so no extra credits) and stores
