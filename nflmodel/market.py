@@ -660,6 +660,15 @@ def anchor(df: pd.DataFrame, quotes: dict, book: str = SHARP) -> tuple[pd.DataFr
 CLOSE_FALLBACK = ("draftkings", "fanduel")   # when Pinnacle has no quote for the game (most college games)
 
 
+def snapshot_times(league: str, root: Path = DIR) -> list:
+    """Every snapshot time on file for a league, from all its monthly files (second review F24): the
+    times a close can have been last seen, since a price is stored only when it changes."""
+    out: set = set()
+    for f in sorted(root.glob(f"{league}_????-??.csv")):
+        out |= set(pd.read_csv(f, usecols=["snapshot"], dtype=str)["snapshot"].dropna())
+    return sorted(out)
+
+
 def closing_quotes(games: pd.DataFrame, league: str, kickoffs: dict, names: dict | None = None,
                    book: str = SHARP, root: Path = DIR, fallback=CLOSE_FALLBACK) -> dict:
     """{game_id: quote} from `book`'s last stored snapshot before each game's kickoff

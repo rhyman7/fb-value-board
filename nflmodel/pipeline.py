@@ -329,6 +329,11 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
                                               injuries=injuries.as_of(season))
     sheet.bucket_stakes(out["slate"]["games"], opening, (out.get("backtest") or {}).get("wind_unders"), C.KELLY_FRACTION, C.MAX_STAKE)
     out["slate"]["moves"] = sheet.line_moves(out["slate"]["games"], "nfl", opening)   # the Line movement section at build time
+    try:                                          # F24: the records read the schedule's kickoffs and the snapshot times
+        ledger.set_clock({g.game_id: archive.kickoff(g.gameday, g.gametime) for g in games[games.season == season].itertuples()},
+                         market.snapshot_times("nfl"))
+    except Exception as exc:
+        print(f"::warning title=Record clock::not set, records use the saved kickoffs ({exc})")
     try:                                          # kinds of bet the live ledger says lose to the close carry no stake (sheet.clv_guard)
         out["meta"]["muted_tiers"] = sheet.clv_guard(out["slate"]["games"], ledger.summary(C.DATA / "ledger.csv", C.DATA / "ledger_results.csv"))
     except Exception as exc:
