@@ -1283,6 +1283,7 @@ td .act { font-weight: 700; }
           <label class="field-label" for="tease-odds">Two-leg price<input class="money" id="tease-odds" type="number" step="1" value="-120" inputmode="numeric"></label>
           <div class="field-label"><span id="f-tbasis">Legs from</span><div class="seg" id="seg-tbasis" role="group" aria-labelledby="f-tbasis"></div></div>
         </div>
+        <p class="note" id="tease-px" hidden></p>
         <div class="scroll"><table id="tease-legs" aria-labelledby="tease-h"></table></div>
         <p class="note" id="tease-pairs"></p>
       </section>
@@ -2376,6 +2377,11 @@ function renderBoost() {
    how the sharp line has moved since it opened, when to bet, and how bets of that kind have
    done, so a pick is never taken on the EV alone. */
 const LG = "cfb";
+/* The two-team, 6-point teaser price every teaser mark on this board starts from: the better of FanDuel's and
+   DraftKings' checked prices (slate.teaser_price, nflmodel/teaserprices.py), or -120 when none is on file. */
+const TPX = (DATA.slate || {}).teaser_price || null, TQ = TPX ? TPX.price : -120, TBE = Math.sqrt(1 / (TQ > 0 ? 1 + TQ / 100 : 1 + 100 / -TQ));
+const tpxText = () => TPX ? "Two-team price: " + TPX.books.map(b => (BOOK[b.book] || b.book) + " " + odds(b.price) + " (checked " + etDay(b.at) + ")").join(", ") + "." : "";
+const etDay = s => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" }).format(new Date(s.replace(" ", "T") + "Z"));
 const DASH_DIR = "/cfb";   // the matchup dashboard and the Weekly Review, for the cross-links
 const REVIEW_DIR = "../../review";
 const TIER = {
@@ -2604,7 +2610,7 @@ function renderMoves() {
   const n = s => edge.filter(r => r.status === s).length;
   $("#moves-note").textContent = "Lines being tracked, not a list of bets: a side has a stake only where it says so, and those are on the bet sheet. The edge the backtests found is the line moving to the model. These are the sides the model is far enough off the opener to be in that bucket ("
     + (LG === "nfl" ? "2+ points on spreads" : "3+ on totals, 5+ on spreads") + "), and how far the market has come since. "
-    + "Live: the gap at today's line still clears the threshold. Partly gone: the line has come part of the way, and the gap left is smaller than the record says. Missed: the line has reached the model. The teaser leg is the same side moved 6 points, and whether it clears a two-team teaser at −120 (73.9%)."
+    + "Live: the gap at today's line still clears the threshold. Partly gone: the line has come part of the way, and the gap left is smaller than the record says. Missed: the line has reached the model. The teaser leg is the same side moved 6 points, and whether it clears a two-team teaser at " + odds(TQ) + " (" + pct(TBE) + ")."
     + ` This week: ${n("Live")} live, ${n("Partly gone")} partly gone, ${n("Missed")} missed; ${edge.filter(r => { const b = moveBet(gi[r.game], r); return b && ON_CARD(b); }).length || "none"} with a stake.`;
   $("#moves-asof").textContent = MOVES.fresh && MOVES.at ? "Pinnacle's line as of " + etStamp(MOVES.at) + ", refreshed with every line snapshot. A phone alert goes out when a side is new or changes status." : "Lines as of the board build" + (M.inputs && M.inputs.market ? " (book prices " + etStamp(M.inputs.market) + ")" : "") + ".";
   const tbl = rows => {
@@ -2618,7 +2624,7 @@ function renderMoves() {
           moveSv(r, r.model), moveSv(r, r.opener), moveSv(r, r.now) + " (" + mv + ")", snum(r.left, 1),
           { v: H("span", {}, document.createTextNode(r.status), H("br"), H("span", { class: "ko rec", text: moveStake(g, r) }), r.closed != null && r.closed > 0 ? H("span", { class: "closed", title: Math.round(r.closed * 100) + "% of the gap closed" }, H("i", { style: "width:" + Math.round(r.closed * 100) + "%" })) : null),
             cls: "st " + (r.status === "Partly gone" ? "partly" : r.status === "Missed" ? "missed" : "") },
-          tz ? H("span", {}, document.createTextNode((r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.clears ? ", clears" : ", short of 73.9%")), tz.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null) : "—",
+          tz ? H("span", {}, document.createTextNode((r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.prob >= TBE ? ", clears" : ", short of " + pct(TBE))), tz.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null) : "—",
           { v: r.bucket ? `${r.market === "Total" ? "Totals" : "Spreads"} ${r.bucket.threshold}+ off the opener: ${pct(r.bucket.win_pct)}, ${spct(r.bucket.roi)} on ${comma(r.bucket.n)}.` : "No backtested edge at this gap.", cls: "why" },
           { v: moreBtn(), cls: "more-cell" },
         ] };
@@ -2685,11 +2691,11 @@ function renderBestBets() {
   }
 
   /* 2. teasers */
-  const saved = { ...tstate }; tstate.pts = "6"; tstate.odds = -120; tstate.basis = "line";
-  const legs = teaserLegs(), dec = toDec(-120), be = Math.sqrt(1 / dec), good = legs.filter(l => l.p >= be);
+  const saved = { ...tstate }; tstate.pts = "6"; tstate.odds = TQ; tstate.basis = "line";
+  const legs = teaserLegs(), dec = toDec(TQ), be = Math.sqrt(1 / dec), good = legs.filter(l => l.p >= be);
   Object.assign(tstate, saved);
-  kids.push(el("h2", "Teasers: " + good.length + (good.length === 1 ? " leg clears" : " legs clear") + " at −120"));
-  kids.push(el("p", `Six points added, chances from the market's own curve (no model); a two-leg teaser at −120 needs every leg above ${pct(be)}.${LG === "nfl" ? " Wong legs cross both 3 and 7." : ""} Enter your book's price on the board's Teasers section if it differs.`));
+  kids.push(el("h2", "Teasers: " + good.length + (good.length === 1 ? " leg clears" : " legs clear") + " at " + odds(TQ)));
+  kids.push(el("p", `Six points added, chances from the market's own curve (no model); a two-leg teaser at ${odds(TQ)} needs every leg above ${pct(be)}.${LG === "nfl" ? " Wong legs cross both 3 and 7." : ""} ${TPX ? tpxText() : "Enter your book's price on the board's Teasers section if it differs."}`));
   if (good.length) {
     const t = H("table");
     table(t, [{ t: "Teased line", l: 1 }, { t: "Game", l: 1 }, { t: "From" }, { t: "Chance" }], good.slice(0, 12).map(l => [{ v: H("span", {}, document.createTextNode(l.teased), l.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null), cls: "n" }, l.g.away + " @ " + l.g.home, l.mk === "Spread" ? fav(l.g, l.g.market.spread) : String(l.g.market.total), pct(l.p)]));
@@ -2698,7 +2704,7 @@ function renderBestBets() {
     for (let i = 0; i < Math.min(good.length, 12); i++) for (let j = i + 1; j < Math.min(good.length, 12); j++) if (good[i].g !== good[j].g) pairs.push({ a: good[i], b: good[j], ev: good[i].p * good[j].p * dec - 1 });
     pairs.sort((x, y) => y.ev - x.ev);
     if (pairs.length) kids.push(el("p", "Best pairs (legs treated as independent): " + pairs.slice(0, 4).map(x => `${x.a.teased} + ${x.b.teased} (${spct(x.ev)})`).join("; ") + "."));
-  } else kids.push(el("p", "No leg clears the break-even at −120 this week.", "empty"));
+  } else kids.push(el("p", "No leg clears the break-even at " + odds(TQ) + " this week.", "empty"));
 
   /* 4. props (NFL) */
 
@@ -2761,7 +2767,8 @@ $("#leans-print").addEventListener("click", () => window.print());
    worth playing in a two-leg teaser at price q when its chance clears sqrt(1 / decimal(q)).
    Wong legs (NFL, 6 points): favorites of 7.5 to 8.5 and underdogs of +1.5 to +2.5, whose
    tease crosses both 3 and 7. */
-const tstate = { pts: "6", odds: -120, basis: "line" };
+const tstate = { pts: "6", odds: TQ, basis: "line" };
+$("#tease-odds").value = TQ;
 const wongLeg = (g, b) => { if (LG !== "nfl" || tstate.pts !== "6" || b.market !== "Spread") return false; const laid = b.side === "home" ? g.market.spread : -g.market.spread; return (laid >= 7.5 && laid <= 8.5) || (-laid >= 1.5 && -laid <= 2.5); };
 function teaserLegs() {
   const out = [];
@@ -2778,7 +2785,9 @@ function teaserLegs() {
 }
 function renderTeasers() {
   const legs = teaserLegs(), dec = toDec(tstate.odds), be = Math.sqrt(1 / dec);
-  $("#tease-note").textContent = `Each leg is the chance the side covers with ${tstate.pts} points added, from the ${tstate.basis === "proj" ? "market-adjusted projection" : "market's own curve (no model)"}; pushes are set aside. A two-leg teaser at ${odds(tstate.odds)} needs every leg above ${pct(be)}. ${LG === "nfl" ? "Wong legs cross both 3 and 7. " : ""}Books' teaser prices differ (DraftKings and FanDuel usually -120 to -135 for two legs of 6): enter yours. Alternate-line ladders with fair prices are on each game's page.`;
+  $("#tease-note").textContent = `Each leg is the chance the side covers with ${tstate.pts} points added, from the ${tstate.basis === "proj" ? "market-adjusted projection" : "market's own curve (no model)"}; pushes are set aside. A two-leg teaser at ${odds(tstate.odds)} needs every leg above ${pct(be)}. ${LG === "nfl" ? "Wong legs cross both 3 and 7. " : ""}${TPX ? "" : "Books' teaser prices differ (DraftKings and FanDuel usually -120 to -135 for two legs of 6): enter yours. "}Alternate-line ladders with fair prices are on each game's page.`;
+  $("#tease-px").hidden = !TPX;
+  $("#tease-px").textContent = TPX ? tpxText() + (tstate.pts === "7" ? " Those are 6-point prices: a 7-point teaser costs more, so enter its price." : " The box starts at the better one.") : "";
   if (!legs.length) { table($("#tease-legs"), [{ t: "Leg", l: 1 }], []); $("#tease-pairs").textContent = "No games with lines this week."; return; }
   table($("#tease-legs"), [{ t: "Teased line", l: 1 }, { t: "Game", l: 1 }, { t: "From" }, { t: "Chance" }, { t: "Clears " + pct(be, 0) + "?" }],
     legs.slice(0, 24).map(l => [{ v: H("span", {}, document.createTextNode(l.teased), l.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null), cls: l.p >= be ? "strong" : "dimp" },
@@ -2791,7 +2800,7 @@ function renderTeasers() {
   pairs.sort((x, y) => y.ev - x.ev);
   $("#tease-pairs").textContent = pairs.length
     ? "Best two-leg teasers at " + odds(tstate.odds) + ", legs treated as independent: " + pairs.slice(0, 5).map(x => `${x.a.teased} + ${x.b.teased} (${spct(x.ev)})`).join("; ") + "."
-    : "No leg clears the break-even at this price, so no two-leg teaser is +EV this week.";
+    : good.length ? "Only one game has a leg that clears at this price, and a pair needs two." : "No leg clears the break-even at this price, so no two-leg teaser is +EV this week.";
 }
 seg($("#seg-tbasis"), [{ v: "line", t: "Market curve" }, { v: "proj", t: "Market-adjusted" }], () => tstate.basis, v => { tstate.basis = v; renderTeasers(); });
 $("#tease-pts").addEventListener("input", e => { tstate.pts = e.target.value; renderTeasers(); });
@@ -3077,8 +3086,8 @@ function renderGame(g) {
       near(g.alts.total, g.market.total).map(x => ({ ...mkCls(x, g.market.total), cells: [String(x.line) + (Math.abs(x.line - g.market.total) < 0.01 ? " (market)" : ""), fairTxt(x.over), fairTxt(x.over_proj), fairTxt(x.under), fairTxt(x.under_proj)] })));
     const T = g.teasers || {}, legs = Object.keys(T).flatMap(k => [["home", g.home + " " + line(-g.market.spread + Number(k))], ["away", g.away + " " + line(g.market.spread + Number(k))], ["over", "Over " + (g.market.total - Number(k))], ["under", "Under " + (g.market.total + Number(k))]].map(([side, label]) => ({ k, side, label, p: T[k][side], pp: T[k][side + "_proj"], wong: k === "6" && (side === "home" || side === "away") && wongLeg(g, { market: "Spread", side }) })));
     const lt = H("table");
-    table(lt, [{ t: "Teaser leg", l: 1 }, { t: "Points" }, { t: "Market curve" }, { t: "Market-adjusted" }], legs.sort((a, b) => b.p - a.p).map(l => [{ v: H("span", {}, document.createTextNode(l.label), l.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null), cls: l.p >= 0.739 ? "strong" : "" }, l.k, pct(l.p), pct(l.pp)]));
-    alts = sec("Alternate lines and teasers", "Fair prices at each alternate line, from the market's own curve (anchored so the main line matches " + (g.anchor && g.anchor !== "consensus" ? bookName(g.anchor) + "'s" : "the market's") + " no-vig price) and from the market-adjusted projection. A book's alternate ladder is value where it beats the market column; a half point through 3 or 7 is worth the most. Teaser legs show the chance the side covers with the points added; a two-leg teaser at -120 needs 73.9% a leg.",
+    table(lt, [{ t: "Teaser leg", l: 1 }, { t: "Points" }, { t: "Market curve" }, { t: "Market-adjusted" }], legs.sort((a, b) => b.p - a.p).map(l => [{ v: H("span", {}, document.createTextNode(l.label), l.wong ? H("span", { class: "leg-wong", text: "Wong" }) : null), cls: l.p >= TBE ? "strong" : "" }, l.k, pct(l.p), pct(l.pp)]));
+    alts = sec("Alternate lines and teasers", "Fair prices at each alternate line, from the market's own curve (anchored so the main line matches " + (g.anchor && g.anchor !== "consensus" ? bookName(g.anchor) + "'s" : "the market's") + " no-vig price) and from the market-adjusted projection. A book's alternate ladder is value where it beats the market column; a half point through 3 or 7 is worth the most. Teaser legs show the chance the side covers with the points added; a two-leg teaser at " + odds(TQ) + " needs " + pct(TBE) + " a leg.",
       H("div", { class: "split alts" }, H("div", { class: "scroll" }, st), H("div", { class: "scroll" }, tt)), H("div", { class: "scroll alts" }, lt));
   }
 
@@ -4882,7 +4891,7 @@ function edgeMoves() {
     box.append(H("div", { class: "eg-mv" },
       H("div", { class: "eg-mv-top" }, H("span", {}, g ? H("a", { href: "#" + g.id, text: r.pick.replace("-", "−") }) : document.createTextNode(r.pick), H("span", { class: "g", text: r.away + " @ " + r.home + (g ? " · " + egWhen(g) : "") })), H("span", { class: "eg-tag " + st, text: r.status + " · " + moveStake(g, r) })),
       egTrack(r),
-      H("div", { class: "eg-mv-note", text: egMoveNote(r) + (tz ? " Teaser leg " + (r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.clears ? ", clears 73.9%." : ", short of 73.9%.") : "") }),
+      H("div", { class: "eg-mv-note", text: egMoveNote(r) + (tz ? " Teaser leg " + (r.market === "Total" ? (r.side === "over" ? "Over " : "Under ") + tz.line : r.pick.split(" ")[0] + " " + (tz.line === 0 ? "PK" : line(tz.line))) + ", " + pct(tz.prob) + (tz.prob >= TBE ? ", clears " : ", short of ") + pct(TBE) + "." : "") }),
       H("div", { class: "eg-mv-note", text: `${r.market === "Total" ? "Totals" : "Spreads"} ${r.bucket.threshold}+ off the opener: ${pct(r.bucket.win_pct)}, ${spct(r.bucket.roi)} on ${comma(r.bucket.n)}.` })));
   });
   host.prepend(box);

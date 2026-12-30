@@ -206,6 +206,18 @@ def standing(readings: pd.DataFrame, book: str, when) -> dict | None:
     return {"price": int(x["price"].iloc[-1]), "at": str(x["at"].iloc[-1])}
 
 
+def board_price(root: Path | None = None, now: dt.datetime | None = None) -> dict | None:
+    """What the NFL board's teaser marks start from (`slate.teaser_price`): the better of the books' prices on
+    file, with each one and when it was read. None when there is none, or all are over CARRY_DAYS old: the
+    page then starts from -120, as it did before Dec 30, 2026."""
+    p, when = _readings(root or DIR), _utc(now)
+    books = [{"book": bk, **s} for bk in BOOKS if (s := standing(p, bk, when))]
+    if not books:
+        return None
+    best = max(books, key=lambda b: _dec(b["price"]))
+    return {"price": best["price"], "book": best["book"], "books": books}
+
+
 def block(root: Path = DIR, picks: Path = PICKS, results: Path = RESULTS, now: dt.datetime | None = None) -> dict:
     """The `prices` part of nfl_record.json. The main read is `pick_book`: each teaser at the pick's own book,
     at the price read at the pick's own numbers (latest row), else the price carried forward. `read` and

@@ -184,3 +184,26 @@ def test_the_workflows():
     f = (ROOT / ".github/workflows/teaser-price.yml").read_text()
     script = f[f.index("run: |"):f.index("- name: Say what happened")]
     assert "${{" not in script and "records_check.py" in script and "\nconcurrency:" not in f and "timeout-minutes" in f
+
+
+def test_the_boards_price_is_the_better_one_on_file(files):
+    root, p = files
+    assert P.board_price(root, NOW) is None
+    P.add({"teaser": "CHECK", "fanduel_price": "-134", "draftkings_price": "-135"}, root, p, NOW)
+    b = P.board_price(root, NOW)
+    assert (b["price"], b["book"]) == (-134, "fanduel") and [(x["book"], x["price"], x["at"]) for x in b["books"]] == [("fanduel", -134, "2026-12-30 12:00"), ("draftkings", -135, "2026-12-30 12:00")]
+    P.add({"teaser": "CHECK", "draftkings_price": "+100"}, root, p, NOW + dt.timedelta(days=40))
+    assert P.board_price(root, NOW + dt.timedelta(days=41))["price"] == 100
+    late = P.board_price(root, NOW + dt.timedelta(days=50))
+    assert [x["book"] for x in late["books"]] == ["draftkings"]                                    # FanDuel's lapsed
+    assert P.board_price(root, NOW + dt.timedelta(days=90)) is None
+
+
+def test_alerts_and_the_page_use_the_boards_price():
+    import run_market as RM
+    t, e = {"line": 8.5, "prob": 0.745, "wong": True, "clears": True}, {"market": "Spread", "side": "home"}
+    assert RM._tease_txt(t, e) == "6-pt tease to +8.5 (74%, Wong, clears -120)"
+    assert RM._tease_txt(t, {**e, "tease_px": -134}) == "6-pt tease to +8.5 (74%, Wong)"
+    assert RM._tease_txt({**t, "prob": 0.76}, {**e, "tease_px": -134}).endswith("clears -134)")
+    page = (ROOT / "site/template.html").read_text()
+    assert "73.9" not in page and "0.739" not in page and "tz.clears" not in page and page.count("TBE") > 5

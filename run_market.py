@@ -165,10 +165,14 @@ def _sv(e: dict, x: float) -> str:
 
 
 def _tease_txt(t: dict | None, e: dict | None = None) -> str:
+    """The side as a 6-point teaser leg. `clears` is at the board's own two-team price (the event's
+    `tease_px`, from slate.teaser_price; NFL, Dec 30, 2026), or at -120 when the board has none."""
     if not t:
         return ""
+    px = (e or {}).get("tease_px")
+    clears = t["prob"] >= (1 + (100 / -px if px < 0 else px / 100)) ** -0.5 if px else t["clears"]
     to = f"{'Over' if e['side'] == 'over' else 'Under'} {t['line']:g}" if e and e["market"] == "Total" else f"{t['line']:+g}"
-    return f"6-pt tease to {to} ({t['prob']:.0%}{', Wong' if t['wong'] else ''}{', clears -120' if t['clears'] else ''})"
+    return f"6-pt tease to {to} ({t['prob']:.0%}{', Wong' if t['wong'] else ''}{f', clears {px or -120:+d}' if clears else ''})"
 
 
 def stake_word(games: list[dict], r: dict) -> str:
@@ -224,7 +228,8 @@ def cmd_alerts(args) -> int:
             was = state.get(key)
             if was == r["status"] or (was is None and r["status"] == "Missed"):
                 continue
-            events.append({"league": lg, "event": "new" if was is None else f"{was} -> {r['status']}", "stake": stake_word(games, r), **r})
+            events.append({"league": lg, "event": "new" if was is None else f"{was} -> {r['status']}", "stake": stake_word(games, r),
+                           "tease_px": ((d.get("slate") or {}).get("teaser_price") or {}).get("price"), **r})
             state[key] = r["status"]
         print(f"{lg}: {len(rows)} sides off the opener, {len(live[lg])} live with a backtested edge; lines as of {as_of}")
     GAPS_STATE.parent.mkdir(parents=True, exist_ok=True)
