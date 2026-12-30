@@ -90,7 +90,7 @@ th { font-size: 12px; text-transform: uppercase; color: var(--ink-2); letter-spa
 }
 /* The +EDGE look (Nov 30, 2026; "Picks" mockup approved by Ryan). Screen only: the tabs as chips, the
    finder's main filters as chips (they set the same controls), the rest behind "More filters", and
-   each parlay as a card with True prob, Fair odds, the price against what it needs, and EV per $1.
+   each parlay as a card with Chance of cashing, Fair odds, the price against what it needs, and EV per $1.
    The new pieces are .eg-only (never printed); print is as before. */
 .eg-only { display: none; }
 @media screen {
@@ -136,7 +136,7 @@ th { font-size: 12px; text-transform: uppercase; color: var(--ink-2); letter-spa
   html.edge-look #results .card > .note { padding: 10px 16px 14px; margin: 0; border-top: 1px solid #28324f; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .eg-pl { gap: 12px; padding: 0 16px 14px; }
   .eg-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .eg-nums div { background: #0a0f1e; border: 1px solid #28324f; border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .eg-nums div { background: #0a0f1e; border: 1px solid #28324f; border-radius: 12px; padding: 8px 10px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }   /* numbers line up when a label wraps ("Chance of cashing" on a phone, F20) */
   .eg-nums span { display: block; font-size: 12px; color: var(--ink-2); }
   .eg-nums b { display: block; font: 700 22px/1.15 "Archivo Narrow", "Arial Narrow", var(--sans); }
   .eg-nums small { font-size: 12px; color: var(--ink-2); }
@@ -716,7 +716,7 @@ function card(x, o, n) {
 }
 // ---------------------------------------------------------------- the +EDGE look (Nov 30, 2026)
 // Screen only (.eg-only is never printed). The cards' numbers are the ones in their stats line:
-// True prob is the chance, EV per $1 is the value, and the track sets the price against Needs.
+// Chance of cashing is the chance, EV per $1 is the value, and the track sets the price against Needs.
 const EG = document.documentElement.classList.contains("edge-look");
 // printing takes the look off, so the printed page is as before
 window.addEventListener("beforeprint", () => document.documentElement.classList.remove("edge-look"));
@@ -738,7 +738,7 @@ function egCardTop(r, o, units) {
   const good = r.D >= r.need, col = good ? "#81f393" : "#ff6b6b";
   const a = Math.min(r.D, r.need), b = Math.max(r.D, r.need);
   return `<div class="eg-pl eg-only">
-<div class="eg-nums"><div><span>True prob</span><b>${pct(r.P)}</b></div><div><span>Fair odds</span><b>${fmtA(fair)}</b></div><div><span>${bookName}</span><b style="color:${col}">${r.sameGame ? "~" : ""}${fmtA(price)}</b>${boosted != null ? `<small>Boosted ${fmtA(boosted)}</small>` : ""}</div></div>
+<div class="eg-nums"><div><span>Chance of cashing</span><b>${pct(r.P)}</b></div><div><span>Fair odds</span><b>${fmtA(fair)}</b></div><div><span>${bookName}</span><b style="color:${col}">${r.sameGame ? "~" : ""}${fmtA(price)}</b>${boosted != null ? `<small>Boosted ${fmtA(boosted)}</small>` : ""}</div></div>
 <div class="eg-trk" aria-label="The price against what it needs to break even"><span class="ln"></span><span class="sp" style="left:${X(a)};width:calc(${X(b)} - ${X(a)});background:${good ? "rgba(129,243,147,.6)" : "rgba(255,107,107,.6)"}"></span>
 <span class="mk" style="left:${X(r.need)}"></span><span class="lb" style="left:${X(r.need)}">Needs ${fmtA(need)}${o.boost ? " before the boost" : ""}</span>
 <span class="dot" style="left:${X(r.D)};background:${col}"></span><span class="lb hi" style="left:${X(r.D)};color:${col}">${fmtA(price)}</span></div>
@@ -749,7 +749,7 @@ const EG_Q = [
   ["League", "seg", "#f-league", [["both", "Both"], ["nfl", "NFL"], ["cfb", "College"]]],
   ["Legs", "legs", "#f-legs", [2, 3, 4, 5, 6, 7, 8].map(n => [String(n), String(n)])],
   ["Book", "seg", "#f-book", [["dk", "DraftKings"], ["fd", "FanDuel"], ["best", "Best of the two"]]],
-  ["Rank by", "seg", "#f-rank", [["value", "EV per $1"], ["hit", "True prob"]]],
+  ["Rank by", "seg", "#f-rank", [["value", "EV per $1"], ["hit", "Chance of cashing"]]],
 ];
 const EG_CHK = [["#m-spread", "Spreads"], ["#m-total", "Totals"], ["#m-ml", "Moneylines"], ["#m-prop", "Player props"], ["#f-untested", "College props the books don't post"], ["#f-fair", "Legs with no book price"]];
 function egSync() {
