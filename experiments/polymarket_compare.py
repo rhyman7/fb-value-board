@@ -198,6 +198,13 @@ def props(lg, d):
         "fee_0.095": score(c, "pm095"), "fee_0": score(c, "pm0"),
         "by_side": {k: score(g) for k, g in c.groupby("side")}, "by_books": {int(k): score(g) for k, g in c.groupby(bk)}, "by_stat": {k: score(g) for k, g in c.groupby("stat")},
         "by_cost": {k: score(c[(c.mine >= a) & (c.mine < b)]) for k, a, b in (("0.50-0.60", .5, .6), ("0.60-0.75", .6, .75), ("0.75-0.90", .75, .9001))}}
+    # Added after the first results were seen (reported only): Kalshi's prop price has no size check, so how much
+    # of the answer rests on it? The same cells with Kalshi 1c or 2c dearer, and with Kalshi left out.
+    for n, extra in (("kalshi_1c_worse", .01), ("kalshi_2c_worse", .02), ("kalshi_left_out", np.inf)):
+        x = c.assign(mine=c[["dk", "fd"]].assign(k=c.ka + extra).replace(np.inf, np.nan).min(axis=1))
+        out["reported"][n] = score(x[x.mine.notna()])
+    g = (c.mine - c.pm)[c.pm < c.mine - 1e-9]
+    out["reported"]["median_gain_cents_when_best"] = round(100 * float(g.median()), 2)
     a = c[["dk", "fd", "ka", "pm"]].fillna(np.inf)
     lo = a.min(axis=1)
     out["reported"]["share_strictly_or_tied_lowest_%"] = {x: round(100 * float((a[x] <= lo + 1e-9).mean()), 1) for x in a}
@@ -213,7 +220,7 @@ def props(lg, d):
 def pm_lines(lg):
     """One row per contract side: event, kind, team (the side that wins/covers) or over/under, line, $10 fill."""
     D = depth(lg)
-    D = D[D.type.str.contains("full_game_(?:winner|spread|total)$", regex=True)]
+    D = D[D.type.str.contains("full_game_(?:winner|spread|total)$", regex=True) & ~D.type.str.contains("points_full_game")]   # not team points
     name = {}
     for r in D[D.type.str.endswith("spread")].drop_duplicates(["event", "title"]).itertuples():
         name.setdefault(r.event, {})[0 if r.line < 0 else 1] = norm(r.title.split(" wins by")[0])
@@ -228,8 +235,9 @@ def pm_lines(lg):
         elif k == "winner":
             a, b = ("ml", t[0], 0.0), ("ml", t[1], 0.0)
         else:
-            f, o = (0, 1) if r.line < 0 else (1, 0)
-            a, b = ("spread", t[f], -abs(r.line)), ("spread", t[o], abs(r.line))
+            # Yes is always the first team at the signed line. On a + line the title names the other team
+            # ("B wins by over 9.5" = No): the Yes price rises with the line in every league.
+            a, b = ("spread", t[0], r.line), ("spread", t[1], -r.line)
         for (kind, side, ln), p in ((a, r.yes_cost_10), (b, r.no_cost_10)):
             out.append((r.s, r.event, kind, side, ln, p, t[0], t[1]))
     return pd.DataFrame(out, columns=["s", "event", "kind", "side", "line", "raw", "t0", "t1"])
