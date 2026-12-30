@@ -18,9 +18,10 @@ analyze: two questions, at the same moment and the same line.
      other three when it did.
   B. Every game and side at every snapshot: each book's expected value against Pinnacle's no-vig
      price, at Pinnacle's line; how often each book had the best price.
-Kalshi and Polymarket US prices carry no fee from the API; both are charged Kalshi's taker fee
-(odds.kalshi_fee). Polymarket US's sports schedule from Oct 19, 2026 is within a cent per 100
-contracts of Kalshi's (The Defiant's worked example). Read-only research: nothing feeds the boards.
+Kalshi and Polymarket US prices carry no fee from the API. Each is charged its own taker fee,
+coefficient x p x (1 - p) a contract: Kalshi 0.07 (odds.kalshi_fee), Polymarket US 0.11, the
+coefficient its own API reports (still 0.11 on Dec 30, 2026). Until Dec 30, 2026 this script charged
+Polymarket US Kalshi's 0.07. Read-only research: nothing feeds the boards.
 """
 from __future__ import annotations
 
@@ -40,7 +41,7 @@ from nflmodel import oddsapi  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out" / "polymarket_lookback"
 BOOKS = ["pinnacle", "draftkings", "fanduel", "kalshi", "polymarket_us"]
-EXCHANGES = {"kalshi", "polymarket_us"}
+POLYMARKET_US_FEE = 0.11
 MINE = ["draftkings", "fanduel", "kalshi", "polymarket_us"]
 MARKETS = ["h2h", "spreads", "totals"]
 LEDGER_MARKET = {"Spread": "spreads", "Total": "totals", "Moneyline": "h2h"}
@@ -111,8 +112,18 @@ def _rows() -> pd.DataFrame:
     r = pd.DataFrame(rows)
     if r.empty:
         return r
-    r["net"] = [float(O.kalshi_effective_odds(p)) if b in EXCHANGES else p for p, b in zip(r["price"], r["book"])]
+    r["net"] = [after_fee(p, b) for p, b in zip(r["price"], r["book"])]
     return r
+
+
+def after_fee(price: float, book: str) -> float:
+    """American odds net of the exchange's taker fee; a sportsbook's price is unchanged."""
+    if book == "kalshi":
+        return float(O.kalshi_effective_odds(price))
+    if book == "polymarket_us":
+        p = float(O.implied_prob(price))
+        return float(O.prob_to_american(min(p + POLYMARKET_US_FEE * p * (1 - p), 1 - 1e-6)))
+    return price
 
 
 def _dec(american):
