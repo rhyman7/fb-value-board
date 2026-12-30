@@ -82,7 +82,9 @@ Basketball and "Needs a decision" go on. The title is then "Week of <Mon D> (bas
      error on how many bets, and what it still needs. Say which one is closest, and say if one changed
      this week (the phone push says so when it happens). Team totals and first halves get no closing
      value yet (second review F23), so their gate can't open: say so in a few words while it shows no
-     graded bets. A held gate is not a problem to fix. The two NBA
+     graded bets. A line ending "NEEDS RYAN" goes in "Needs a decision" too: it is his
+     Dec 30, 2026 condition for looking at the gate rule again (F22). If a line says the staked bets couldn't
+     be counted, run `pip install pandas numpy` and try once more. A held gate is not a problem to fix. The two NBA
      groups are in step 5b.
    - One line on the week ahead: how many picks are open on the Recommended lists for the coming
      week(s) (`weeks` entries with `open` > 0).

@@ -85,3 +85,28 @@ def test_both_board_builds_run_it_after_the_board_is_pushed():
     for wf, lg in (("update.yml", "nfl"), ("update-cfb.yml", "cfb")):
         t = (ROOT / ".github/workflows" / wf).read_text()
         assert t.index("name: Commit the result") < t.index(f"nflmodel.gatepush --league {lg} --before")
+
+
+def _ledger(tmp_path, clv, n=50, stake="0.01", at="2027-09-10 12:00", tier="price", market="Moneyline", anchor="pinnacle"):
+    import pandas as pd
+    ids = [f"2027_02_A{i}_B{i}|{market}|home" for i in range(n)]
+    pd.DataFrame({"row_id": ids, "game_id": [i.split("|")[0] for i in ids], "season": "2027", "week": "2", "kickoff": "2027-09-11T17:00Z", "flagged_at": at,
+                  "market": market, "tier": tier, "book": "draftkings", "stake": stake, "anchor": anchor}).to_csv(tmp_path / "ledger.csv", index=False)
+    pd.DataFrame({"row_id": ids, "clv": [clv + (0.01 if i % 2 else -0.01) for i in range(n)]}).to_csv(tmp_path / "ledger_results.csv", index=False)
+    return tmp_path
+
+
+def test_the_reversal_condition_is_raised_below_zero_on_50_staked_bets(tmp_path):
+    assert "NEEDS RYAN" in G.review("cfb", _ledger(tmp_path, -0.005))[0]
+    assert "NEEDS RYAN" not in G.review("cfb", _ledger(tmp_path, 0.005))[0]
+    assert "NEEDS RYAN" not in G.review("cfb", _ledger(tmp_path, -0.005, n=48))[0]
+    assert "NEEDS RYAN" in G.review("nfl", _ledger(tmp_path, -0.005, tier="opener", market="Spread"))[0]
+
+
+def test_held_bets_and_bets_from_before_the_decision_are_not_counted(tmp_path):
+    assert G.review("cfb", _ledger(tmp_path, -0.005, stake="0.0")) == []
+    assert G.review("cfb", _ledger(tmp_path, -0.005, at="2026-12-01 12:00")) == []
+
+
+def test_a_record_that_cant_be_read_says_so(tmp_path):
+    assert "couldn't be counted" in G.review("cfb", tmp_path / "none")[0]
