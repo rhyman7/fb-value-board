@@ -2029,7 +2029,9 @@ function renderHero() {
     const top = bets[0], onSheet = all.flatMap(sheetBets).filter(b => ON_CARD(b)).length;
     // Review item B3 (Dec 18, 2026): the headline is the card's best staked bet by the edge it was staked on, never a
     // model-only claim (the NFL model's own sides carry no stake)
-    const cardTop = all.flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => {
+    // Second review F48 (Dec 29, 2026): only games still to play, so the tile never names a bet that has kicked off
+    const toPlay = g => { const h = hoursTo(g); return h == null || h > 0; };
+    const cardTop = all.filter(toPlay).flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => {
       const q = egQuote(b), se = stakeEdge(b, q), ev = se ? se.ev : (q && q.ev != null ? q.ev : evOf(b));
       return { pick: pickOf(b), book: q ? bookName(q.book) : "", odds: q ? odds(q.odds) : odds(b.odds), ev, word: se ? EDGE_WORD[se.basis] : "model",
                stake: "$" + comma(Math.round(sheetStake(b, q) * state.bankroll)) + " (" + unitsText(sheetStake(b, q)) + ")",
@@ -2041,9 +2043,9 @@ function renderHero() {
     stats.append(stat("On the bet sheet", onSheet, onSheet === 1 ? "bet this week" : "bets this week"),
       stat("Beat " + SHARP_NAME(), beatPin.length, "at your books · " + beatBar + " by 1%+"),
       cardTop ? stat("Top bet on the card", spct(cardTop.ev), cardTop.pick + (cardTop.book ? ", " + cardTop.book : "") + " · " + cardTop.stake + (cardTop.betTo ? " · " + cardTop.betTo : ""), cardTop.ev > 0 ? "good" : "")
-              : stat("Top bet on the card", "—", "nothing staked this week"));
+              : stat("Top bet on the card", "—", "nothing staked on games still to play"));
     short.textContent = cardTop ? "Top bet on the card: " + cardTop.pick + " at " + cardTop.odds + (cardTop.book ? " (" + cardTop.book + ")" : "") + ", " + cardTop.stake + ", " + spct(cardTop.ev) + " " + cardTop.word + (cardTop.betTo ? "; " + cardTop.betTo : "") + "."
-      : "Nothing is staked this week.";
+      : "Nothing is staked on games still to play.";
   }
   if (!all.length) lede.textContent = "No games have lines yet.";
   else {
@@ -3247,7 +3249,7 @@ function ledgerCounted(L) { return L.rows.filter(r => r.counted !== false); }
   $("#live-tiles").replaceChildren(
     tile("Record", a.graded ? `${a.w}-${a.l}${a.p ? "-" + a.p : ""}` : "—", a.graded ? pct(a.win_pct) + " on " + a.graded + " graded" : "No bet has been graded yet"),
     tile("Return, one unit a bet", a.graded ? spct(a.roi) : "—", a.graded ? snum(a.units, 1) + " units" : "Claimed EV " + spct(a.claimed_ev)),
-    tile("Closing line value", a.clv != null ? spct(a.clv) : "—", a.clv_n ? `Beat the close on ${a.beat_close} of ${a.clv_n}` : "Needs Pinnacle's closing quote"),
+    tile("Closing line value per $1", a.clv != null ? spct(a.clv) : "—", a.clv_n ? `Beat the close on ${a.beat_close} of ${a.clv_n}` : "Needs Pinnacle's closing quote"),
     tile("Still on the sheet at kickoff", L.kept && L.kept.graded ? `${L.kept.w}-${L.kept.l}${L.kept.p ? "-" + L.kept.p : ""}` : (L.kept ? L.kept.n + " bets" : "—"),
       L.withdrawn ? (L.withdrawn.n ? `${L.withdrawn.n} withdrawn before kickoff` + (L.withdrawn.graded ? `: ${L.withdrawn.w}-${L.withdrawn.l}${L.withdrawn.p ? "-" + L.withdrawn.p : ""}, ${spct(L.withdrawn.roi)}` : "") : "None withdrawn yet") : "Tracked from Oct 31, 2026"),
     tile("Staked", a.staked > 0 ? "$" + comma(Math.round(a.staked * state.bankroll)) : "—", a.staked > 0 ? "at the bankroll above; profit " + spct(a.return) + " of stakes" : "No stake was sized"));
@@ -3259,7 +3261,7 @@ function ledgerCounted(L) { return L.rows.filter(r => r.counted !== false); }
     : r.model_ev != null ? { v: "— (model " + spct(r.model_ev) + ")", cls: "dim" } : "—";
   const recRow = (label, r) => [label, r.n, r.graded ? `${r.w}-${r.l}${r.p ? "-" + r.p : ""}` : "—", r.graded ? pct(r.win_pct) : "—", r.graded ? spct(r.roi) : "—", r.clv_n ? spct(r.clv) + " (" + r.beat_close + " of " + r.clv_n + ")" : "—", claimCell(r),
     ...(a.disc_n ? [r.disc_n ? spct(r.disc) + (r.disc_se != null ? " \u00b1 " + pct(r.disc_se) : "") + " (" + r.disc_toward + " of " + r.disc_n + ")" : "—"] : [])];
-  table($("#live-tiers"), [{ t: "Kind", l: 1 }, { t: "Flagged" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "CLV (beat close)" }, { t: "Claimed EV" },
+  table($("#live-tiers"), [{ t: "Kind", l: 1 }, { t: "Flagged" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "CLV per $1 (beat close)" }, { t: "Claimed EV" },
     ...(a.disc_n ? [{ t: "Pinnacle moved our way" }] : [])],
     [...LEDGER_KINDS.filter(t => L.by_tier[t]).map(t => recRow(TIER[t].h, L.by_tier[t])), ...Object.keys(L.by_market).map(m => recRow(m + "s", L.by_market[m])),
      ...(L.by_books ? [recRow(MINE_ROW, L.by_books.mine), recRow(OTHER_ROW, L.by_books.other)] : []),
@@ -3269,7 +3271,7 @@ function ledgerCounted(L) { return L.rows.filter(r => r.counted !== false); }
   // home-favoured-positive (the away side's handicap), so a home-side spread reads the negative,
   // as recommended._close_own does. A moneyline has no closing line (older rows stored the total there).
   const closeOwn = r => r.close_line == null || r.market === "Moneyline" ? "" : String(r.market === "Spread" && r.side === "home" ? -r.close_line || 0 : r.close_line);
-  table($("#live-rows"), [{ t: "Flagged", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Claimed EV" }, { t: "Stake" }, { t: "Result" }, { t: "Close" }, { t: "CLV" }],
+  table($("#live-rows"), [{ t: "Flagged", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Claimed EV" }, { t: "Stake" }, { t: "Result" }, { t: "Close" }, { t: "CLV per $1" }],
     L.rows.map(r => [r.flagged_at.slice(5, 16), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick + (r.kept === false ? " (withdrawn)" : ""), cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, r.counted === false ? { v: "No book price, not counted", cls: "dim" } : bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds) + (r.odds_net != null && r.odds_net !== r.odds ? " (" + odds(Math.round(r.odds_net)) + ")" : ""), r.claim != null ? spct(r.claim) + " " + (CLAIM_SHORT[r.claim_basis] || "") : spct(r.ev), r.stake > 0 ? pct(r.stake) : "—",
       r.result ? { v: r.result === "W" ? "Won " + snum(r.units, 2) : r.result === "L" ? "Lost" : "Push", cls: r.result === "W" ? "w" : "dim" } : "", closeOwn(r), r.clv == null ? "" : spct(r.clv)]));
   foldTable($("#live-rows"), 20, "bets");
@@ -3313,7 +3315,7 @@ function clvStakeRule(t, st) {
     + Z + " standard errors carries no stake until it recovers.";
   $("#clvdash-tiles").replaceChildren(
     tile("Bets with a closing value", String(all.n), all.n ? "of " + counted.filter(r => r.result).length + " graded" : "Fills in as games are graded"),
-    tile("Average closing line value", all.n ? spct(all.m) : "—", all.se ? "± " + pct(all.se, 1) + " (one standard error)" : "—"),
+    tile("Average closing line value per $1", all.n ? spct(all.m) : "—", all.se ? "± " + pct(all.se, 1) + " (one standard error)" : "—"),
     tile("Beat the close", all.n ? pct(all.beat / all.n, 0) : "—", all.n ? all.beat + " of " + all.n : "—"));
   const kinds = LEDGER_KINDS.filter(t => counted.some(r => r.tier === t));
   const status = clvStakeRule;
@@ -3374,19 +3376,19 @@ function bbFirstLine(R) {
     tile(R.staked ? "Record, bets with a stake" : "Record", a.graded ? `${a.w}-${a.l}${a.p ? "-" + a.p : ""}` : "—", a.graded ? pct(a.win_pct) + " on " + a.graded + " graded" : "No Best Bet has been graded yet"),
     tile("Return, one unit a bet", a.graded ? spct(a.roi) : "—", a.graded ? snum(a.units, 1) + " units" : (a.claimed_ev != null ? "Claimed EV " + spct(a.claimed_ev) : "")),
     tile("Profit at the card's stakes", a.staked > 0 && a.graded ? spct(a.return) : "—", a.staked > 0 ? "$" + comma(Math.round(a.profit * state.bankroll)) + " on $" + comma(Math.round(a.staked * state.bankroll)) + " staked, at the bankroll above" : "No stake yet"),
-    tile("Closing line value", a.clv != null ? spct(a.clv) : "—", a.clv_n ? `Beat the close on ${a.beat_close} of ${a.clv_n}` : "Needs Pinnacle's closing quote"));
+    tile("Closing line value per $1", a.clv != null ? spct(a.clv) : "—", a.clv_n ? `Beat the close on ${a.beat_close} of ${a.clv_n}` : "Needs Pinnacle's closing quote"));
   // Review item I11 (Dec 19, 2026): the same bets graded where each first appeared on the card. Reported, not judged.
   const fl = bbFirstLine(R);
   $("#bbrec-first").hidden = !fl;
   if (fl) $("#bbrec-first").textContent = fl;
   const rec = r => [r.graded ? `${r.w}-${r.l}${r.p ? "-" + r.p : ""}` : "—", r.graded ? pct(r.win_pct) : "—", r.graded ? spct(r.roi) : "—", r.staked > 0 && r.graded ? spct(r.return) : "—", r.clv_n ? spct(r.clv) + " (" + r.beat_close + " of " + r.clv_n + ")" : "—"];
-  table($("#bbrec-weeks"), [{ t: "Week, then kind", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return per unit" }, { t: "Profit on stakes" }, { t: "CLV (beat close)" }],
+  table($("#bbrec-weeks"), [{ t: "Week, then kind", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return per unit" }, { t: "Profit on stakes" }, { t: "CLV per $1 (beat close)" }],
     [...R.by_week.slice().reverse().map(w => [wkName(w.week) + (w.season !== R.by_week[R.by_week.length - 1].season ? ", " + w.season : ""), w.n, ...rec(w)]),
      ...["price", "opener", "wind", "model"].filter(t => R.by_tier[t]).map(t => [TIER[t].h, R.by_tier[t].n, ...rec(R.by_tier[t])]),
      ...(R.by_books ? [[MINE_ROW, R.by_books.mine.n, ...rec(R.by_books.mine)], ["Other books", R.by_books.other.n, ...rec(R.by_books.other)]] : []),
      ...(R.staked ? [["Bets with a stake", R.staked.n, ...rec(R.staked)]] : []),
      ...(ns && ns.n ? [["No-stake bets (on cards before Dec 17)", ns.n, ...rec(ns)]] : [])]);
-  table($("#bbrec-rows"), [{ t: "Kickoff", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Claimed EV" }, { t: "Stake" }, { t: "Result" }, { t: "CLV" }],
+  table($("#bbrec-rows"), [{ t: "Kickoff", l: 1 }, { t: "Game", l: 1 }, { t: "Pick", l: 1 }, { t: "Kind", l: 1 }, { t: "Book", l: 1 }, { t: "Line" }, { t: "Price" }, { t: "Claimed EV" }, { t: "Stake" }, { t: "Result" }, { t: "CLV per $1" }],
     R.rows.map(r => [String(r.kickoff).slice(5, 16).replace("T", " "), r.game_id.replace(/^\d+_\d+_/, "").replace("_", " @ "), { v: r.pick, cls: "strong" }, TIER[r.tier] ? TIER[r.tier].h : r.tier, bookName(r.book), r.line == null ? "" : String(r.line), odds(r.odds), bbClaim(r), r.stake > 0 ? pct(r.stake) : { v: "no stake", cls: "dim" },
       r.result ? { v: r.result === "W" ? "Won " + snum(r.units, 2) : r.result === "L" ? "Lost" : "Push", cls: r.result === "W" ? "w" : "dim" } : "", r.clv == null ? "" : spct(r.clv)]));
   foldTable($("#bbrec-rows"), 20, "bets");
@@ -3487,14 +3489,14 @@ function bbFirstLine(R) {
     tile("Win rate when it disagrees by 2+ points", pct(r2.win_pct), `${r2.w}-${r2.l}-${r2.p} at the opener. The same sides at the close: ${pct(r2.close_win_pct)}`),
     tile("Return on those bets", spct(r2.roi), `Plus or minus ${pct(r2.roi_se)}, on ${comma(r2.n)} bets`),
     tile("Line moved toward the model", pct(r2.toward, 0), `Away from it ${pct(r2.away, 0)} of the time, unchanged the rest`),
-    tile("Closing line value", snum(r2.clv, 1) + " pts", "Average points gained by betting before the move"));
+    tile("Closing line value, points of line", snum(r2.clv, 1) + " pts", "Average points gained by betting before the move"));
   const xl = Math.ceil(Math.max(...OP.bins.map(b => Math.abs(b.d)))), yl = Math.ceil(Math.max(...OP.bins.map(b => Math.abs(b.move) + b.se)) * 2) / 2;
   diagChart($("#open-chart"), { label: "Line movement against model disagreement", xd: [-xl, xl], yd: [-yl, yl], zero: true, cross: true, fmt: t => snum(t, Math.abs(t) < 1 && t !== 0 ? 1 : 0),
     xlabel: "Model minus opening spread, points", ylabel: "Opening to closing move, points",
     points: OP.bins.map(b => ({ x: b.d, y: b.move, se: b.se, title: comma(b.n) + " games", aria: `Model disagreed by ${snum(b.d)}; line moved ${snum(b.move, 2)}`,
       rows: [{ k: "Model minus opener", v: snum(b.d) + " pts" }, { k: "Line moved", v: snum(b.move, 2) + " pts" }, { k: "Standard error", v: "\u00b1" + b.se.toFixed(2) }] })) });
   table($("#open-chart-table"), [{ t: "Games" }, { t: "Model minus opener" }, { t: "Line moved" }, { t: "Standard error" }], OP.bins.map(b => [comma(b.n), snum(b.d), snum(b.move, 2), "\u00b1" + b.se.toFixed(2)]));
-  table($("#open-table"), [{ t: "Bets placed", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "Since " + (BT ? BT.holdout_from : 2019) }, { t: "Toward / away" }, { t: "CLV" }],
+  table($("#open-table"), [{ t: "Bets placed", l: 1 }, { t: "Bets" }, { t: "Record" }, { t: "Win rate" }, { t: "Return" }, { t: "Since " + (BT ? BT.holdout_from : 2019) }, { t: "Toward / away" }, { t: "CLV, points of line" }],
     OP.rows.map(r => [r.rule, comma(r.n), `${r.w}-${r.l}-${r.p}`, { v: pct(r.win_pct), cls: "strong" }, spct(r.roi) + " \u00b1" + pct(r.roi_se), pct(r.holdout.win_pct) + " (" + comma(r.holdout.n) + ")", pct(r.toward, 0) + " / " + pct(r.away, 0), snum(r.clv, 2)]));
   const OT = OP.totals;
   if (!OT || !OT.rows.length) $("#open-totals").hidden = true;
@@ -5098,7 +5100,7 @@ function egModel() {
     '<div class="eg-rtiles">' +
       egRTile("Record", a.graded ? egRecTxt(a) : "—", a.graded ? pct(a.win_pct) + " of " + a.graded + " graded" : "Nothing graded yet", a.graded ? egWLBar(a.w, a.l, a.p) : "") +
       egRTile("Return, one unit a bet", a.graded ? spct(a.roi) : "—", a.graded ? snum(a.units, 1) + " units" : "", "", a.roi >= 0 ? "eg-pos" : "eg-neg") +
-      egRTile("Closing line value", a.clv != null ? spct(a.clv) : "—", a.clv_n ? "beat the close on " + a.beat_close + " of " + a.clv_n : "needs the closing quote") +
+      egRTile("Closing line value per $1", a.clv != null ? spct(a.clv) : "—", a.clv_n ? "beat the close on " + a.beat_close + " of " + a.clv_n : "needs the closing quote") +
       (kept ? egRTile("On the sheet at kickoff", kept.graded ? egRecTxt(kept) : kept.n + " bets", kept.graded ? spct(kept.roi) + " a unit; " + (wd ? wd.n : 0) + " withdrawn" : "", kept.graded ? egWLBar(kept.w, kept.l, kept.p) : "") : "") +
     "</div>" +
     '<div class="eg-rcols"><div>' +

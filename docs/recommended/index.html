@@ -148,14 +148,14 @@ body:not(.report) h1 { font-size: clamp(36px, 8vw, 64px); line-height: 0.95; }
   .m-tracks > tbody > tr > td:nth-child(4)::before { content: "Win rate"; }
   .m-tracks > tbody > tr > td:nth-child(5)::before { content: "$10 a pick"; }
   .m-tracks > tbody > tr > td:nth-child(6)::before { content: "Return"; }
-  .m-tracks > tbody > tr > td:nth-child(7)::before { content: "Closing line value"; }
+  .m-tracks > tbody > tr > td:nth-child(7)::before { content: "Closing line value per $1"; }
   .m-tracks > tbody > tr > td:nth-child(8)::before { content: "Picks to 100"; }
   .m-tracks > tbody > tr > td:nth-child(9)::before { content: "Before going live (not part of the record)"; }
   .m-weeks > tbody > tr > td:nth-child(2)::before { content: "Picks"; }
   .m-weeks > tbody > tr > td:nth-child(3)::before { content: "Record"; }
   .m-weeks > tbody > tr > td:nth-child(4)::before { content: "Week, $10 a pick"; }
   .m-weeks > tbody > tr > td:nth-child(5)::before { content: "Running total"; }
-  .m-weeks > tbody > tr > td:nth-child(6)::before { content: "Closing line value"; }
+  .m-weeks > tbody > tr > td:nth-child(6)::before { content: "Closing line value per $1"; }
   .m-graded > tbody > tr > td:nth-child(5) { order: -3; grid-column: 1 / -1; font-size: 17px; }
   .m-graded > tbody > tr > td:nth-child(4) { order: -2; grid-column: 1 / -1; font-weight: 400; }
   .m-graded > tbody > tr > td:nth-child(n+6) { order: -1; }
@@ -427,7 +427,7 @@ function recordPage() {
   const t3 = (label, value, note, good) => `<div class="wgb-tile"><div class="wgb-tile-label">${label}</div><div class="wgb-tile-value${good ? " wgb-good" : ""}">${value}</div><div class="wgb-tile-note">${note}</div></div>`;
   const card = (t) => `<section class="track"><div class="track-head"><h3>${esc(t.name)}</h3>${chip(t.status)}</div>
 <p class="rule">${esc(minus(t.rule))}</p>
-<div class="rec"><b>${clvBig(t)}</b> <small>closing line value, ${clvSub(t)}</small></div>
+<div class="rec"><b>${clvBig(t)}</b> <small>closing line value per $1, ${clvSub(t)}</small></div>
 <div class="rec sub"><b>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</b> ${t.graded ? `<span class="usd${t.dollars > 0 ? " up" : ""}">${money(t.dollars)}</span> <small>at $10 a pick</small>` : `<small>no graded picks yet</small>`}</div>
 ${t.flagged ? `<p class="prog">${t.flagged} outside the rule, left out of this record (footnote below).</p>` : ""}${t.status === "held" ? `<p class="prog">No new picks. ${t.graded} graded.</p>` : `<div class="bar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, t.graded))}%"></i></div><p class="prog">${t.graded >= 100 ? "100 graded picks reached; needs a full season" : t.graded + " of 100 graded picks"}</p>`}</section>`;
   let h = `<div class="wrap">
@@ -443,7 +443,7 @@ ${t.flagged ? `<p class="prog">${t.flagged} outside the rule, left out of this r
 <div class="wgb-tiles">
 ${t3("Record so far", all.graded ? wl(all) : "0-0", all.win == null ? "No graded picks yet." : pct(all.win) + " won. " + all.graded + " graded" + (nOpen ? ", " + nOpen + " still open." : "."))}
 ${t3("If you bet $10 on every pick", all.graded ? money(all.dollars) : "$0.00", all.roi == null ? "At the published price." : "Return " + pm(all.roi, all.se), all.dollars > 0)}
-${t3("Closing line value", all.clv == null ? "—" : spct(all.clv), all.clv == null ? "Against the sharp book’s final price." : (all.cse == null ? "" : "± " + (all.cse * 100).toFixed(1) + "%. ") + "The picks got " + (all.clv < 0 ? "worse" : "better") + " prices than the market’s final price.")}
+${t3("Closing line value per $1", all.clv == null ? "—" : spct(all.clv), all.clv == null ? "Against the sharp book’s final price." : (all.cse == null ? "" : "± " + (all.cse * 100).toFixed(1) + "%. ") + "The picks got " + (all.clv < 0 ? "worse" : "better") + " prices than the market’s final price.")}
 </div>
 ${means}
 </section>
@@ -454,7 +454,7 @@ ${tracks.map(card).join("\n")}
 </div>
 <details class="row"><summary><span><strong>Return, closing line value and backtest for each track</strong><small>The live record counts only picks published here before kickoff. Backtests are kept apart and never added in.</small></span></summary>
 <div class="in"><div class="scroll"><table class="m-cards m-tracks">
-<thead><tr><th class="l">Track</th><th class="l">Status</th><th>Live record</th><th>Win rate</th><th>$10 a pick</th><th>Return</th><th>Closing line value</th><th>Picks to 100</th><th class="l">Before going live (not part of the record)</th></tr></thead><tbody>
+<thead><tr><th class="l">Track</th><th class="l">Status</th><th>Live record</th><th>Win rate</th><th>$10 a pick</th><th>Return</th><th>Closing line value per $1</th><th>Picks to 100</th><th class="l">Before going live (not part of the record)</th></tr></thead><tbody>
 ${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong>${t.flagged ? "<sup>*</sup>" : ""}<br><span style="color:var(--ink-2);font-size:13px">${esc(t.rule)}</span></td><td class="l">${chip(t.status)}</td><td>${t.w}-${t.l}${t.p ? "-" + t.p : ""}</td><td>${t.win_pct == null ? "" : pct(t.win_pct)}</td><td>${t.graded ? money(t.dollars) : ""}</td><td>${t.graded ? pm(t.roi, t.roi_se) : ""}</td><td>${clvCell(t)}</td><td>${t.status === "held" ? "Stopped: no new picks" : t.to_go ? t.to_go : "0, needs a full season"}</td><td class="w">${esc(minus(t.before))}</td></tr>`).join("\n")}
 </tbody></table>${tracks.filter((t) => t.flagged).map((t) => `<p class="fnote"><sup>*</sup> ${esc(t.name)}: ${flagNote(t)}</p>`).join("")}</div></div></details>
 </section>
@@ -465,7 +465,7 @@ ${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong>${t.flag
 <section aria-labelledby="weeks-h">
 <div><h2 class="wgb-h2" id="weeks-h">Week by week</h2><p class="h-sub">Each week’s picks as they were published, then the results. Every past week stays available as a page and a PDF. The running total is $10 on every pick, by league.</p></div>`;
   h += weeks.length ? `<div class="scroll"><table class="narrow m-cards m-weeks">
-<thead><tr><th class="l">Week</th><th>Picks</th><th>Record</th><th>Week, $10 a pick</th><th>Running total</th><th>Closing line value</th><th class="l">PDF</th></tr></thead><tbody>
+<thead><tr><th class="l">Week</th><th>Picks</th><th>Record</th><th>Week, $10 a pick</th><th>Running total</th><th>Closing line value per $1</th><th class="l">PDF</th></tr></thead><tbody>
 ${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, w.week)}" style="font-weight:600">${NAME[w.league]}, week ${w.week} report</a></td><td>${w.n}</td><td>${w.w}-${w.l}${w.p ? "-" + w.p : ""}</td><td>${w.graded ? money(w.dollars) : ""}</td><td>${money(w.running)}</td><td>${w.clv == null ? "" : spct(w.clv)}</td><td class="l"><a href="${pdfName(w.league, w.season, w.week)}">PDF</a></td></tr>`).join("\n")}
 </tbody></table></div>` : `<p class="note">No weeks yet.</p>`;
   const every = ps.slice().sort((a, b) => a.kickoff < b.kickoff ? 1 : -1);
