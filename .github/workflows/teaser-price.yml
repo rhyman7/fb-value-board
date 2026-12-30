@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       teaser:
-        description: "The teaser's two teams, like NO TEN (blank if only one is still to play)"
+        description: "The teaser's two teams, like NO TEN (blank if only one is still to play), or CHECK for a price check"
         type: string
       fanduel_price:
         description: "FanDuel price, with its sign, like -120"
@@ -21,10 +21,10 @@ on:
         description: "DraftKings price, with its sign, like -120"
         type: string
       fanduel_numbers:
-        description: "Only if FanDuel's teased numbers differ from the pick: both, in the pick's order, like 7.5 8.5"
+        description: "Only if FanDuel's teased numbers differ from the pick: both, in the pick's order, like 8.5 -1.5"
         type: string
       draftkings_numbers:
-        description: "Only if DraftKings' teased numbers differ from the pick: both, in the pick's order"
+        description: "Only if DraftKings' teased numbers differ from the pick: both, in the pick's order, like 8.5 -1.5"
         type: string
 
 permissions:

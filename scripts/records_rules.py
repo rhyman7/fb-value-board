@@ -190,7 +190,7 @@ def teasers(t) -> list[str]:
 def teaser_prices(t) -> list[str]:
     """The real teaser prices (nflmodel/teaserprices.py): a published teaser, a book Ryan uses, a price in range."""
     f = "data/teasers/nfl_prices.csv"
-    have = {r["row_id"] for r in t.rows("data/recommended/nfl_picks.csv") if r["track"] == "nfl_wong_teaser"}
+    have = {"price_check"} | {r["row_id"] for r in t.rows("data/recommended/nfl_picks.csv") if r["track"] == "nfl_wong_teaser"}   # price_check: a book's price, no teaser
     return [f"{f}: bad row {r['at']} {r['row_id']} {r['book']} {r['price']}" for r in t.rows(f)
             if r["row_id"] not in have or r["book"] not in ("draftkings", "fanduel") or not -200 <= (_f(r["price"]) or -999) <= 120]
 
