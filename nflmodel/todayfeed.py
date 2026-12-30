@@ -20,6 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import bestbets, ledger, sheet
+from . import odds as O
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "feed"
 KEEP_H = 24     # hours a game stays in the file after it kicks off
@@ -47,6 +48,33 @@ def _row(gid, ko, away, home, market, side, pick, tier, stake, hold, t, q=None, 
     return r
 
 
+def _books(b: dict) -> list[dict]:
+    """F25: each of Ryan's books on a card bet, at its own line. `odds` is None where the book has no
+    price on file. `to` is the worst price that still qualifies (`bet_to`; Kalshi has its two ceilings
+    instead) and `ok` whether the price on file is at or better than it, worked out here so the page
+    never judges a price. Kalshi's `ok` is for an order that fills at once, `rest_ok` for a resting one."""
+    lim, out = (b.get("bet_to") or {}).get("books") or {}, []
+    for k in ("draftkings", "fanduel", "kalshi"):
+        if k not in ledger.my_books():
+            continue
+        q = next((x for x in b.get("books") or [] if x["book"] == k and x.get("odds") is not None), None)
+        if q is None:
+            out.append({"book": k, "odds": None})
+            continue
+        r = {"book": k, "line": _num(q.get("line")), "odds": _num(q["odds"])}
+        if k == "kalshi":
+            r.update(odds_net=_num(q.get("odds_net", q["odds"])), cents=int(round(float(O.implied_prob(q["odds"])) * 100)),
+                     post_at=q.get("post_at"), take_at=q.get("take_at"))
+            r["ok"] = r["take_at"] is not None and r["cents"] <= r["take_at"]
+            r["rest_ok"] = r["post_at"] is not None and r["cents"] <= r["post_at"]
+        else:
+            r["to"] = _num((lim.get(k) or {}).get("odds"))
+            r["ok"] = r["to"] is not None and O.american_to_decimal(q["odds"]) >= O.american_to_decimal(r["to"])
+            r["ok"] = bool(r["ok"])
+        out.append(r)
+    return out
+
+
 def _live(g: dict, league: str) -> list[dict]:
     """A game still to play: its card bets and its held sides, at Ryan's books only."""
     out = []
@@ -60,6 +88,8 @@ def _live(g: dict, league: str) -> list[dict]:
         q = next((x for x in b.get("books") or [] if x["book"] == t["book"]), None)
         out.append(_row(g["id"], g["kickoff"], g["away"], g["home"], b["market"], b["side"], b["pick"], b["tier"],
                         sheet.taken_stake(b) if on else 0.0, None if on else hold, t, q, b.get("bet_to") if on else None))
+        if on:
+            out[-1]["books"] = _books(b)
     return out
 
 
