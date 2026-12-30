@@ -2272,27 +2272,31 @@ function boostProps() {
     .then(() => { if (BOOST.type === "prop") renderBoost(); });
   return null;
 }
-/* the bets on offer for a game: { key, text, at(line) -> chance, pick(line), ref, quote, line, model(line) } */
+/* Second review F29 (Dec 29, 2026): the chance a bet pushes at a line, from the board's own quotes there (0 when none is
+   on file: half-point lines and lines the board doesn't quote). A push refunds the stake, so it scales the box's worth. */
+const boostPush = (qs, x) => { const q = (qs || []).find(k => k.p_push != null && (x == null || k.line == null || k.line === x)); return q ? q.p_push : 0; };
+/* the bets on offer for a game: { key, text, at(line) -> chance, pick(line), ref, quote, line, model(line), bet, push(line) } */
 function boostOptions(g) {
   const T = BOOST.type, out = [], ab = s => s === "home" ? g.home : g.away, L = g.dladder || {};
   const row = (rows, x) => rows.find(r => r[0] === x), flip = (p, yes) => p == null ? null : yes ? p : 1 - p;
   if (T === "game") g.bets.forEach(b => {
-    if (b.market === "Moneyline") return out.push({ key: b.market + b.side, text: b.pick, fixed: true, at: () => b.market_prob, model: () => b.prob, pick: () => b.pick, ref: "sharp", quote: boostBase(b.books, null) });
+    if (b.market === "Moneyline") return out.push({ key: b.market + b.side, text: b.pick, fixed: true, at: () => b.market_prob, model: () => b.prob, pick: () => b.pick, ref: "sharp", quote: boostBase(b.books, null), bet: b, push: () => boostPush(b.books, null) });
     const sp = b.market === "Spread", rows = (g.alts || {})[sp ? "spread" : "total"] || [], base = sp ? (b.side === "home" ? -g.market.spread : g.market.spread) : g.market.total;
     const find = x => rows.find(r => r.line === (sp && b.side === "home" ? -x : x)), nm = sp ? ab(b.side) : (b.side === "over" ? "Over" : "Under");
-    out.push({ key: b.market + b.side, text: sp ? nm + " spread" : nm, line: base, ref: "sharp", quote: boostBase(b.books, base), pick: x => nm + " " + (sp ? signed(x) : x),
+    out.push({ key: b.market + b.side, text: sp ? nm + " spread" : nm, line: base, ref: "sharp", quote: boostBase(b.books, base), bet: b, push: x => boostPush(b.books, x), pick: x => nm + " " + (sp ? signed(x) : x),
       at: x => x === base ? b.market_prob : (find(x) || {})[b.side], model: x => x === base ? b.prob : (find(x) || {})[b.side + "_proj"] });
   });
-  const dq = (m, s, d) => boostBase(((g.derivs || []).find(x => x.market === m && x.side === s) || {}).books, d);
+  const drow = (m, s) => (g.derivs || []).find(x => x.market === m && x.side === s) || {};
+  const dq = (m, s, d) => boostBase(drow(m, s).books, d), dx = (m, s) => ({ bet: drow(m, s), push: x => boostPush(drow(m, s).books, x) });
   const mid = rows => rows.reduce((a, r) => Math.abs(r[1] - .5) < Math.abs(a[1] - .5) ? r : a, rows[0])[0];
   if (T === "tt") ["away", "home"].forEach(t => ["over", "under"].forEach(s => { const d = L["tt_" + t]; if (!d || !d.l.length) return; const m = mid(d.l);
-    out.push({ key: t + s, text: ab(t) + " " + s, line: m, ref: d.q ? "sharp" : "implied", quote: dq("Team total", t + "_" + s, m), pick: x => ab(t) + " team total " + s + " " + x, at: x => flip((row(d.l, x) || [])[1], s === "over") }); }));
+    out.push({ key: t + s, text: ab(t) + " " + s, line: m, ref: d.q ? "sharp" : "implied", quote: dq("Team total", t + "_" + s, m), ...dx("Team total", t + "_" + s), pick: x => ab(t) + " team total " + s + " " + x, at: x => flip((row(d.l, x) || [])[1], s === "over") }); }));
   if (T === "h1") {
     const S = L.h1_spread, O = L.h1_total, M = L.h1_ml;
     if (S) ["away", "home"].forEach(t => { const m = mid(S.l), own = t === "home" ? -m : m;
-      out.push({ key: "s" + t, text: "1H " + ab(t) + " spread", line: own, ref: S.q ? "sharp" : "implied", quote: dq("1H Spread", t, own), pick: x => "1H " + ab(t) + " " + signed(x), at: x => flip((row(S.l, t === "home" ? -x : x) || [])[1], t === "home") }); });
-    if (O) ["over", "under"].forEach(s => { const m = mid(O.l); out.push({ key: "t" + s, text: "1H " + s, line: m, ref: O.q ? "sharp" : "implied", quote: dq("1H Total", s, m), pick: x => "1H " + s + " " + x, at: x => flip((row(O.l, x) || [])[1], s === "over") }); });
-    if (M) ["away", "home"].forEach(t => out.push({ key: "m" + t, text: "1H " + ab(t) + " to lead (tie refunds)", fixed: true, ref: M.q ? "sharp" : "implied", quote: dq("1H Moneyline", t, null), pick: () => "1H " + ab(t) + " ML", at: () => flip(M.p, t === "home") }));
+      out.push({ key: "s" + t, text: "1H " + ab(t) + " spread", line: own, ref: S.q ? "sharp" : "implied", quote: dq("1H Spread", t, own), ...dx("1H Spread", t), pick: x => "1H " + ab(t) + " " + signed(x), at: x => flip((row(S.l, t === "home" ? -x : x) || [])[1], t === "home") }); });
+    if (O) ["over", "under"].forEach(s => { const m = mid(O.l); out.push({ key: "t" + s, text: "1H " + s, line: m, ref: O.q ? "sharp" : "implied", quote: dq("1H Total", s, m), ...dx("1H Total", s), pick: x => "1H " + s + " " + x, at: x => flip((row(O.l, x) || [])[1], s === "over") }); });
+    if (M) ["away", "home"].forEach(t => out.push({ key: "m" + t, text: "1H " + ab(t) + " to lead (tie refunds)", fixed: true, ref: M.q ? "sharp" : "implied", quote: dq("1H Moneyline", t, null), ...dx("1H Moneyline", t), pick: () => "1H " + ab(t) + " ML", at: () => flip(M.p, t === "home") }));
   }
   return out;
 }
@@ -2338,7 +2342,15 @@ function renderBoost() {
   const dec = boostOdds(am, boost, bookKey === "draftkings" || bookKey === "fanduel" ? "" : bookKey), net = toAm(1 / dec);
   // Review item I12 (Ryan, Dec 19, 2026): the box is judged on the sharp no-vig chance only. The boards
   // stake the model at 0 (HAIRCUT_CAP), so the model's chance is shown as information and sizes nothing.
-  const evAt = q => q * (dec - 1) - (1 - q);               // pushes are already set aside in the chances
+  // Second review F29 (Dec 29, 2026): the chances set pushes aside, and a push refunds the stake, so the worth per dollar is
+  // scaled by the chance the bet doesn't push (about 9% off at a spread of 3). The sign, and so the verdict, never changes.
+  const push = !isProp && o.push ? o.push(x) || 0 : 0, evAt = q => (q * (dec - 1) - (1 - q)) * (1 - push);
+  // F29: with no boost entered the box never says "bet up to the cap". It gives the board's own stake at this book and line
+  // (the quote's stake, or the bucket's stake at the bucket's book), or says there is none. Green needs a boost or a stake (F5).
+  const bq = !isProp && o.bet ? (o.bet.books || []).find(k => k.book === boostBook()) : null, atBoard = !!bq && (o.fixed || x === o.quote.line);
+  const st = !atBoard ? 0 : bq.stake > 0 ? bq.stake : o.bet.bucket_stake > 0 && o.bet.bucket_book === boostBook() ? o.bet.bucket_stake : 0;
+  const plain = "No boost entered: " + (st > 0 ? "the card's stake applies ($" + comma(Math.round(st * state.bankroll)) + ", " + unitsText(st) + ")."
+    : !isProp && noStakeWord(o.bet) === "Tracked, no stake" ? "tracked, no stake." : "no stake on the board at this price.");
   const ev = evAt(p), sharp = ref === "sharp", mod = o.model ? o.model(x) : null, moved = sharp && !o.fixed && x !== o.line && T === "game";
   const against = { sharp: "the sharp no-vig chance", implied: "the chance the full-game line implies", books: "the books' no-vig chance" + (isProp && o.prop(x).sh ? ", with the props table's shading correction" : ""), rung: "the book's price less its usual margin" }[ref];
   const why = { implied: "Estimate only: " + SHARP_NAME() + " isn't quoting this market, so there is no sharp number to judge it on.",
@@ -2346,10 +2358,10 @@ function renderBoost() {
     rung: "Rough estimate: only one side is priced, so the margin is assumed." }[ref];
   out.replaceChildren(...[
     H("strong", { text: o.pick(x) + " at " + odds(Math.round(net)) + (boost || bookKey.startsWith("kalshi") ? " net" : "") + ". " }),
-    document.createTextNode("Against " + against + (moved ? " at this line" : "") + " (" + pct(p) + ") the bet is worth " + spct(ev) + " per dollar" + (sharp && ev > 0 ? " " : "")),
-    sharp && ev > 0 ? H("span", { class: "chip", text: "+EV against the sharp number" }) : null,
+    document.createTextNode("Against " + against + (moved ? " at this line" : "") + " (" + pct(p) + ") the bet is worth " + spct(ev) + " per dollar" + (sharp && ev > 0 && (boost || st > 0) ? " " : "")),
+    sharp && ev > 0 && (boost || st > 0) ? H("span", { class: "chip", text: "+EV against the sharp number" }) : null,
     document.createTextNode(". Fair price is " + odds(fairOf(p)) + (moved ? " (the board's line is " + o.pick(o.line) + ", " + pct(o.at(o.line)) + ")" : "") + ". "
-      + (!sharp ? "" : ev > 0 ? "+EV against the sharp number: bet up to the book's boost cap." : "Not +EV against the sharp number: no bet.")),
+      + (!sharp ? "" : ev <= 0 ? "Not +EV against the sharp number: no bet." : boost ? "+EV against the sharp number: bet up to the book's boost cap." : plain)),
     why ? H("strong", { text: why }) : null,
     mod != null ? H("span", { class: "muted", text: " Model's own chance: " + pct(mod) + " (not used for stakes; the board stakes the model at 0)." }) : null].filter(Boolean));
 }

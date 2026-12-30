@@ -31,8 +31,8 @@ def test_only_a_sharp_reference_gives_a_verdict():
     for name in ("template.html", "cfb-template.html"):
         body = _render_boost(name)
         assert 'sharp = ref === "sharp"' in body, name
-        assert "sharp && ev > 0 ? H(" in body, name                     # the chip
-        assert '(!sharp ? "" : ev > 0 ?' in body, name                  # the bet / no bet line
+        assert "sharp && ev > 0 && (boost || st > 0) ? H(" in body, name   # the chip
+        assert '(!sharp ? "" : ev <= 0 ?' in body, name                 # the bet / no bet line
         assert body.count("Estimate only") == 2 and "Rough estimate" in body, name
 
 
@@ -43,3 +43,15 @@ def test_the_books_own_line_is_priced():
             assert f'id="{el}"' in text, (name, el)
         body = _render_boost(name)
         assert "o.at(x)" in body and "b.market_prob" not in body, name   # the chance at the line entered, not the anchor's
+
+
+def test_no_boost_never_says_bet_up_to_the_cap():
+    """Second review F29 (Dec 29, 2026): "bet up to the book's boost cap" needs a boost entered. With none, the box
+    gives the board's own stake at that book or says there is none, and the worth allows for a refunded push."""
+    for name in ("template.html", "cfb-template.html"):
+        body = _render_boost(name)
+        assert 'boost ? "+EV against the sharp number: bet up to the book\'s boost cap." : plain' in body, name
+        assert body.count("boost cap") == 1, name
+        for words in ("No boost entered: ", "the card's stake applies", "tracked, no stake.", "no stake on the board at this price."):
+            assert words in body, (name, words)
+        assert "* (1 - push)" in body and "o.push(x)" in body, name
