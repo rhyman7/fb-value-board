@@ -254,7 +254,7 @@ def main_lines(lg):
     for e in ev.itertuples():
         day = pd.Timestamp(e.event[-10:], tz="America/New_York")
         k = g[((g.ko.dt.tz_convert("America/New_York").dt.normalize() - day).abs() <= pd.Timedelta(hours=1)) &
-              [(same(h, e.t0) and same(a, e.t1)) or (same(h, e.t1) and same(a, e.t0)) for h, a in zip(g.h, g.a)]]
+              np.array([(same(h, e.t0) and same(a, e.t1)) or (same(h, e.t1) and same(a, e.t0)) for h, a in zip(g.h, g.a)])]
         if len(k) != 1:
             un += 1
             continue
