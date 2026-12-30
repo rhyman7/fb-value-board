@@ -1,0 +1,79 @@
+name: Log teaser price
+
+# The real two-team price of a published Wong teaser, typed in by hand from the Actions tab (it works
+# in a phone browser). Ryan, Dec 30, 2026; nflmodel/teaserprices.py; CONVENTIONS "Wong teaser record".
+# Appends to data/teasers/nfl_prices.csv and touches nothing else. No Odds API call.
+#
+# It is NOT in the board-commits group: there, a newer run waiting its turn would replace a typed entry.
+# Every try starts again from the newest main and adds the row to that, so it can't conflict with a
+# board build (which never writes nfl_prices.csv) or with a second entry.
+
+on:
+  workflow_dispatch:
+    inputs:
+      teaser:
+        description: "The teaser's two teams, like NO TEN (blank if only one is still to play)"
+        type: string
+      fanduel_price:
+        description: "FanDuel price, with its sign, like -120"
+        type: string
+      draftkings_price:
+        description: "DraftKings price, with its sign, like -120"
+        type: string
+      fanduel_numbers:
+        description: "Only if FanDuel's teased numbers differ from the pick: both, in the pick's order, like 7.5 8.5"
+        type: string
+      draftkings_numbers:
+        description: "Only if DraftKings' teased numbers differ from the pick: both, in the pick's order"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Save the price
+        env:                      # through the environment, never pasted into the script
+          TEASER: ${{ inputs.teaser }}
+          FANDUEL_PRICE: ${{ inputs.fanduel_price }}
+          DRAFTKINGS_PRICE: ${{ inputs.draftkings_price }}
+          FANDUEL_NUMBERS: ${{ inputs.fanduel_numbers }}
+          DRAFTKINGS_NUMBERS: ${{ inputs.draftkings_numbers }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Not saved. The run failed; see its log." > /tmp/said.txt
+          for i in 1 2 3 4; do
+            git fetch origin main && git reset --hard origin/main
+            python -m nflmodel.teaserprices add > /tmp/try.txt || { cat /tmp/try.txt; if [ -s /tmp/try.txt ]; then cp /tmp/try.txt /tmp/said.txt; fi; exit 1; }
+            git add data/teasers/nfl_prices.csv
+            git commit -m "Teaser price"
+            python scripts/records_check.py || exit 1
+            if git push origin HEAD:main; then cp /tmp/try.txt /tmp/said.txt; cat /tmp/said.txt; exit 0; fi
+            echo "push failed (attempt $i); retrying in 15 s"; sleep 15
+          done
+          echo "could not push after 4 attempts"; exit 1
+      - name: Say what happened
+        # on the run's page and to the phone: an entry refused after the page is closed would otherwise go unseen
+        if: always()
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -s /tmp/said.txt ] || echo "Not saved. The run failed; see its log." > /tmp/said.txt
+          cat /tmp/said.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$NTFY_TOPIC" ]; then exit 0; fi
+          curl -sS --fail -H "Title: Teaser price" -H "Tags: bell" \
+            -H "Click: https://github.com/rhyman7/fb-value-board/actions/workflows/teaser-price.yml" \
+            --data-binary @/tmp/said.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"

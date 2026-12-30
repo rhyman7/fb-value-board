@@ -316,6 +316,8 @@ know (a long random string), and save that name as the repository secret `NTFY_T
 The same topic also gets a message when a board build changes a bet on the Best bets card that has not
 kicked off: it left the card, a DraftKings or FanDuel price went past its "still a bet to" number, or the
 Kalshi ceiling moved (`nflmodel/cardpush.py`). Information only.
+It also gets one when the NFL board publishes a teaser, with a link to the **Log teaser price** Action, where
+its real FanDuel and DraftKings prices are typed in (`nflmodel/teaserprices.py`).
 
 The whole week fits on one document, **Best bets** (`#bestbets`): the card in tier order, the
 teaser legs that clear, and the week's prop flags. The Bet sheet links to it, the Update
