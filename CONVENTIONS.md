@@ -1022,6 +1022,15 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   reads it, it can't see what Ryan has bet, and a failure never fails the build. Football only: the
   basketball boards have no staked card. Replayed over the builds of Dec 17-23, 2026: 27 NFL messages
   (2-9 a day) and 3 college.
+  **Release-gate push (both boards, second review F21, Dec 30, 2026).** After a board build pushes,
+  `nflmodel/gatepush.py` compares the state of every release rule in `meta` (`price_rule`, `opener_rule` per
+  market, `deriv_rule`) and `muted_tiers` with the board it replaced, and sends one ntfy message (same
+  `NTFY_TOPIC`) when a gate opens or shuts: the figure, the rule and what happens to the stakes. An opened
+  opener-totals gate says it still stakes nothing (no approved size). A gate held because its record can't be
+  read is called a fault. A rule only one of the two boards carries is not a change. Information only: it
+  decides nothing, keeps no state and never fails a build. `--status` prints one line per gate, which the
+  Weekly digest reads. A new release rule must be added to `gatepush.gates` (a test fails if a `<name>_rule`
+  in `meta` isn't). Football only: the two NBA groups change a label, not a stake, and the digest reports them.
   **Derivatives (both boards, Oct 30, 2026):** the same Action fetches the derivative markets
   (`team_totals`, `spreads_h1`, `totals_h1`, `h2h_h1`; `nflmodel/derivs.py`) into the same
   files on the first run at or after 14:00 UTC on those days, scheduled or started by the

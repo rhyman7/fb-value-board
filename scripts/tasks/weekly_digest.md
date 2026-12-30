@@ -76,6 +76,14 @@ Basketball and "Needs a decision" go on. The title is then "Week of <Mon D> (bas
    - The board's own records, `docs/data.json` (NFL) and `docs/cfb/data.json` (college): the
      finished week's entry in `ledger.by_week` (flagged bets: W-L-P, `units`, `clv`) and in
      `best_record.by_week` (Best Bets card: W-L-P, `roi`), in one line per board.
+   - **Release gates** (added Dec 30, 2026, second review F21): `python3 -m nflmodel.gatepush --status`
+     from the repo's root prints one line for each football gate that decides whether a kind of bet
+     carries a stake. Put them in one item per board, in plain words: held or open, the average and its
+     error on how many bets, and what it still needs. Say which one is closest, and say if one changed
+     this week (the phone push says so when it happens). Team totals and first halves get no closing
+     value yet (second review F23), so their gate can't open: say so in a few words while it shows no
+     graded bets. A held gate is not a problem to fix. The two NBA
+     groups are in step 5b.
    - One line on the week ahead: how many picks are open on the Recommended lists for the coming
      week(s) (`weeks` entries with `open` > 0).
    Report plainly, including a losing week. Don't explain a result the data doesn't explain.
