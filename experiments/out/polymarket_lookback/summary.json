@@ -9,17 +9,17 @@
   "polymarket_us": 112
  },
  "A_flagged": {
-  "rows": 251,
+  "rows": 438,
   "rows_with_polymarket_us_at_same_line": 29,
   "best_book_counts": {
-   "fanduel": 17,
+   "fanduel": 19,
    "draftkings": 7,
-   "polymarket_us": 3,
-   "kalshi": 2
+   "kalshi": 2,
+   "polymarket_us": 1
   },
-  "pm_beats_best_other": 3,
-  "pm_ties_best_other": 1,
-  "median_gain_cents_when_pm_best": 0.5620184329765743,
+  "pm_beats_best_other": 1,
+  "pm_ties_best_other": 0,
+  "median_gain_cents_when_pm_best": 0.535126646205164,
   "by_market": {
    "Spread": {
     "rows": 0,
@@ -31,34 +31,34 @@
    },
    "Moneyline": {
     "rows": 29,
-    "pm_best": 3
+    "pm_best": 1
    }
   }
  },
  "B_market_wide": {
   "cells_all_four_books": 1942,
   "best_price_share": {
-   "polymarket_us": 0.398,
-   "fanduel": 0.257,
-   "draftkings": 0.214,
-   "kalshi": 0.131
+   "kalshi": 0.323,
+   "fanduel": 0.323,
+   "draftkings": 0.29,
+   "polymarket_us": 0.064
   },
-  "pm_strictly_better_than_best_other": 0.398,
-  "pm_median_gain_pts_when_better": 0.69,
-  "pm_minus_best_other_mean_pts": -0.63,
+  "pm_strictly_better_than_best_other": 0.064,
+  "pm_median_gain_pts_when_better": 0.4,
+  "pm_minus_best_other_mean_pts": -2.46,
   "mean_ev_pct_by_book": {
    "draftkings": -3.86,
    "fanduel": -3.28,
    "kalshi": -3.56,
-   "polymarket_us": -2.55
+   "polymarket_us": -4.38
   },
   "positive_ev_share_by_book": {
    "draftkings": 0.088,
    "fanduel": 0.117,
    "kalshi": 0.083,
-   "polymarket_us": 0.111
+   "polymarket_us": 0.053
   },
   "positive_ev_share_best_of_dk_fd_kalshi": 0.167,
-  "positive_ev_share_best_of_four": 0.181
+  "positive_ev_share_best_of_four": 0.17
  }
 }
