@@ -1,5 +1,6 @@
 """Dec 15, 2026 (D13): Kalshi depth is run from the private repo rhyman7/kalshi-data (depth.yml) and stored
-there; this repo's Polymarket US log runs it with --exchanges polymarket_us only. Never commit Kalshi rows here.
+there. This repo's Polymarket US log ran the other half until Ryan retired it on Dec 30, 2026; keep this file and
+polymarketus.py, which kalshi-data's run imports. Never commit Kalshi rows here.
 Order-book depth on Kalshi and Polymarket US, record only (Ryan, Dec 1, 2026).
 
 Why. The boards' Kalshi prices (from The Odds API) and the Polymarket US log (`polymarketus.py`) record

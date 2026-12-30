@@ -633,31 +633,28 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   no Odds API credits) and commits only `experiments/out/exchange_depth_probe/`: whether each
   exchange gives the size behind its best price and an order book. Step 0 of the fill check
   (Project doc `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing feeds the boards.
-- The **Polymarket US log** Action (`polymarket-us-log.yml`, scheduled four a day plus hourly on
-  college Saturdays and NFL Sundays; Nov 30, 2026; `nflmodel/polymarketus.py`) records Polymarket
+- The **Polymarket US log** Action (**retired Dec 30, 2026**, Ryan, after the comparison below: workflow
+  file and the Watchdog's restart of it removed; code and saved data kept; `polymarket-us-log.yml`, Nov 30
+  to Dec 30, 2026; `nflmodel/polymarketus.py`) recorded Polymarket
   US prices for NFL, college football, NBA and college basketball from its own public API (no key,
   no Odds API credits): full-game moneylines, spreads, totals, team totals and player prop rungs.
   Each market is a Yes/No contract: `yes_ask` is the best ask, `no_ask` is 1 − best bid, before the
   fee (`fee_coef`, 0.11 on Nov 30, 2026; fee = coef × p × (1 − p) a contract). Only changed rows
-  are kept, in `data/polymarket_us/<league>/<UTC date>.csv.gz`; it commits only that folder, in
-  its own concurrency group (`polymarket-us-log`, not `board-commits`). GitHub skips most of its
-  scheduled runs (Dec 2-5, 2026: 1 of ~4 a day, 3 of ~14 on a Saturday), so the Watchdog starts one
-  from 40 minutes after any skipped run (Dec 10, 2026; `PM_DAILY` and `PM_HOURLY` in
-  `scripts/watchdog.py` must match the workflow's cron). **Record only:** nothing on
-  the boards, ledger, alerts or grades reads it. Football and basketball both live here for now;
-  the comparison against DraftKings, FanDuel and Kalshi comes after about two weeks. Watch the
-  folder's size; if it grows too fast, drop college basketball's far-off games or snapshot less.
-- **Exchange depth (Dec 1, 2026; `nflmodel/exchdepth.py`, a step in the Polymarket US log Action).**
+  were kept, in `data/polymarket_us/<league>/<UTC date>.csv.gz`. **Record only:** nothing on the boards,
+  ledger, alerts or grades read it. Keep `polymarketus.py`: `exchdepth.py` imports it, and the Kalshi depth
+  log in rhyman7/kalshi-data runs `exchdepth.py` from this repo. To restart the log, restore the workflow
+  file and the Watchdog's `pm_slots` from git history.
+- **Exchange depth (Dec 1, 2026; `nflmodel/exchdepth.py`; since Dec 30, 2026 it runs only in
+  rhyman7/kalshi-data, for Kalshi: the Polymarket US half stopped with the log above).**
   For games in the next 24 hours (12 for college basketball from Dec 10, 2026, `WINDOW_BY_LEAGUE`:
   the Dec 5 overnight run spent 17 of its 20 minutes, almost all on Saturday's college slate), the size at the best price and the average price paid for $10 and
   $20 (walking the book) on Kalshi (game series: moneyline, spread, total per league; the order book is
   fetched only when the best price doesn't hold $20) and Polymarket US (game lines, plus prop rungs
   whose Yes or No ask is 0.50-0.95: Ryan's "comparison set only", Dec 1). One row per market per run,
   not deduplicated, in `data/exchange_depth/<exchange>/<league>/<UTC date>.csv.gz` (**from Dec 15, 2026
-  Polymarket US only here; Kalshi depth runs and is stored in rhyman7/kalshi-data, D13**). Prices before
+  Polymarket US only here, to Dec 30; Kalshi depth runs and is stored in rhyman7/kalshi-data, D13**). Prices before
   fees. **Record only:** for the fill check and the Dec 28 Polymarket US comparison (Project doc
-  `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing on the boards reads it. The step
-  can fail without stopping the price log (`continue-on-error`). **The comparison ran Dec 30, 2026 (`experiments/polymarket_compare.py`): Polymarket US did not pass** its pre-set mark on NFL or NBA props (best price in 7.5% and 8.6% of cells, 20% needed). Reading the log: on a spread row with a + line, Yes is the first team at +line although the title names the other team, and `football_team_points_full_game_total` is a team total. Polymarket books are fetched five at a time (`PM_WORKERS`, under its public rate limit): one at a time, the first run (Dec 1) took 15 minutes for 2,700 NBA books and timed out before college basketball. Watch the folder's size.
+  `claude/plan-exchange-fillability-check-2026-12-01.md`); nothing on the boards reads it. **The comparison ran Dec 30, 2026 (`experiments/polymarket_compare.py`): Polymarket US did not pass** its pre-set mark on NFL or NBA props (best price in 7.5% and 8.6% of cells, 20% needed). Reading the log: on a spread row with a + line, Yes is the first team at +line although the title names the other team, and `football_team_points_full_game_total` is a team total. Polymarket books are fetched five at a time (`PM_WORKERS`, under its public rate limit): one at a time, the first run (Dec 1) took 15 minutes for 2,700 NBA books and timed out before college basketball.
 - **Record-only books (`market.LOG_ONLY`, Nov 30, 2026: `polymarket_us`; `circasports` added the
   same day, a second sharp book to compare with Pinnacle).** The main market snapshot asks for them
   with the five board books (up to ten named books are one region, so no extra credits) and stores
@@ -900,8 +897,7 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   "Market lines backup") checks from 40 minutes after each one and starts one plain snapshot (no
   derivatives, no alternates, about 6 credits) unless a Market lines run created since the slot
   succeeded or one is queued or running. A failed run is retried, at most twice per slot. It
-  starts nothing but this, the Polymarket US log (Dec 10, 2026: same rule for each of that log's
-  scheduled runs; no Odds API credits), the College availability check and, while the repository variable
+  starts nothing but this, the College availability check and, while the repository variable
   `PROPS_CLOSE_CLOCK` is `on`, the NFL closing prop snapshot (Player props with command `close`,
   from 30 to 8 minutes before each kickoff time on `docs/data.json`, waking 25 minutes before;
   `props.yml` then takes closes within 30 minutes of kickoff, not 4 hours; fix C1, Dec 4, 2026,
@@ -3258,11 +3254,10 @@ Ryan approved the list in the Project doc `claude/d5-workflow-inventory-2026-12-
   (`experiments/oddsapi_ladder_probe.py`), Polymarket history probe
   (`experiments/polymarket_history_probe.py`), Polymarket US discovery
   (`experiments/polymarket_us_discovery.py`), Probe availability pages
-  (`scripts/probe_availability_pages.py`).
+  (`scripts/probe_availability_pages.py`). Dec 30, 2026: Polymarket US log (`nflmodel/polymarketus.py`).
 - **Paused** (disabled in the Actions tab; enable there to restart): **nfelo weekly save**
   (`nfelo-log.yml`; nothing reads `data/nfelo_log/` since the Nov 2 test, and nfelo keeps its own
   archive, so a gap can be refilled) and the **Inactives price log (trial)** (schedule removed; see
   its entry above). The QB starter check still reads nfelo and stays on.
-- Kept because a scheduled check uses them: Polymarket US log (depth check Dec 5, comparison Dec 28),
-  Kalshi maker fill (forward test Dec 21 and Jan 11), Polymarket look-back.
+- Kept because a scheduled check uses them: Kalshi maker fill (forward test Dec 21 and Jan 11), Polymarket look-back.
 
