@@ -262,6 +262,11 @@ def update(slate_games: list[dict], season: int, kickoffs: dict, scores: dict, r
         print(f"  teaser tags skipped ({exc})")
     n_graded = grade(scores, root)
     s = summary(root)
+    try:
+        from . import teaserprices
+        s["prices"] = teaserprices.block(root)
+    except Exception as exc:  # noqa: BLE001 - the real prices are a side record too
+        print(f"  teaser prices skipped ({exc})")
     root.mkdir(parents=True, exist_ok=True)
     (root / "nfl_record.json").write_text(json.dumps(s, indent=1))
     print(f"  Wong teaser log: {n_new} rows, {n_graded} graded")

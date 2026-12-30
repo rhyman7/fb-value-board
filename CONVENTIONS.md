@@ -71,6 +71,8 @@ boards in detail; this file is the rules.
   the Market lines Action) starts it in the Game Day report hours (Tue-Fri 3:20-8 pm ET, Saturday
   9:20 am-10 pm ET) unless it ran in the last 40 minutes, because GitHub dropped most scheduled
   runs on Nov 10-11. Until Nov 25, 2026 two Claude scheduled tasks did this.
+  **Log teaser price** (`teaser-price.yml`, Dec 30, 2026) is outside the group too, for the same reason
+  (see "Wong teaser record").
 - **Push retries (Nov 24, 2026).** Every Action that commits to `main` pushes in a loop: pull
   `--rebase` and push, up to 4 tries 15 s apart, then fail the run (a QB starter check push
   failed on a passing GitHub "Internal Server Error"). College availability keeps its own
@@ -99,7 +101,7 @@ about 5 seconds.
   only their grades are held.
 - **Consistency** (`CHECKS`): no duplicate ids, every result has a pick, units match the price after the fee,
   and W/L/P matches the score saved with it. Covers the ledgers, both Best Bets readings, Recommended, Parlays,
-  teaser sides and the prop log. First-half bets are checked for units only (no half-time score is saved).
+  teaser sides, teaser prices (a published teaser, DraftKings or FanDuel, a price in range) and the prop log. First-half bets are checked for units only (no half-time score is saved).
 - **What stops a push:** a rewrite, or a consistency problem that commit adds. A problem already on `main`
   is only a warning in the run, so an old bad row can't freeze a board. A stopped run ends red, the page keeps
   its last build, and the Watchdog pushes to the phone after two failures in a row.
@@ -446,6 +448,23 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   records by tag for strategy legs and all dog legs. Tags never change which legs are logged, graded
   or paired, and a tag failure never stops the log. They are read with the strategy after the 2026 and
   2027 seasons under the rule in `claude/betting-strategies.md` §2.
+  **Real prices (Dec 30, 2026, Ryan: the push and form, both books; `nflmodel/teaserprices.py`;
+  edge-model-archive `claude/plan-teaser-price-log-2026-12-30.md`):** no feed carries teaser prices, so
+  Ryan types them. When an **Update board** run publishes a teaser on the Recommended list, it sends one
+  ntfy push with a link to the **Log teaser price** Action (`teaser-price.yml`): the two teams, the
+  FanDuel and DraftKings prices with their signs, and the teased numbers only where a book's differ from
+  the pick. The Action appends a row per book to `nfl_prices.csv` and answers with a push saying "Saved"
+  or "Not saved" and why. It refuses a teaser that isn't published or has kicked off, and a price with no
+  sign or outside -200 to +120. A mistype is entered again: the latest row for a teaser and book is read,
+  both stay. **It never asks or records whether a bet was placed.** Each board build writes the read to
+  `nfl_record.json` as `prices`: `pick_book` (the main read: the pick's own book, latest row, the pick's
+  own numbers) and `books`, each with the average price, how many were -120 or better, and units, return
+  and closing line value at the real price beside -120. Teasers with no price are counted, never filled
+  in; those that kicked off before Dec 30, 2026 are not counted. Set before any price was seen: first
+  read at 10 teasers, a verdict on closing line value not before 100 graded. **The Recommended list still
+  grades at -120**, and no stake, rule or page reads the prices. The Action is outside `board-commits` on
+  purpose (a newer waiting run would replace a typed entry); each try starts from the newest `main`, and
+  it writes only `nfl_prices.csv`, which no build writes.
 - **Offensive-line watch (NFL): `data/ol_watch/`** (`nflmodel/olwatch.py`, from Nov 13, 2026; Project
   doc `claude/plan-unit-tracker-this-week-2026-11-13.md`). A paper record of the one lead from the
   Nov 11 unit check: teams missing two or more of their usual five linemen. Every **Update board** run

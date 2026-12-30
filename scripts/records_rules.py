@@ -187,6 +187,14 @@ def teasers(t) -> list[str]:
     return out
 
 
+def teaser_prices(t) -> list[str]:
+    """The real teaser prices (nflmodel/teaserprices.py): a published teaser, a book Ryan uses, a price in range."""
+    f = "data/teasers/nfl_prices.csv"
+    have = {r["row_id"] for r in t.rows("data/recommended/nfl_picks.csv") if r["track"] == "nfl_wong_teaser"}
+    return [f"{f}: bad row {r['at']} {r['row_id']} {r['book']} {r['price']}" for r in t.rows(f)
+            if r["row_id"] not in have or r["book"] not in ("draftkings", "fanduel") or not -200 <= (_f(r["price"]) or -999) <= 120]
+
+
 def props(t) -> list[str]:
     res = "data/props/prop_results.csv"
     log = {}
@@ -230,5 +238,6 @@ CHECKS = [
     ("NFL same-game pairs", ids("data/parlays/nfl_sgp_log.csv", "data/parlays/nfl_sgp_results.csv", "key", "key")),
     ("College same-game pairs", ids("data/parlays/cfb_sgp_log.csv", "data/parlays/cfb_sgp_results.csv", "key", "key")),
     ("NFL teaser sides", teasers),
+    ("NFL teaser prices", teaser_prices),
     ("NFL prop log", props),
 ]
