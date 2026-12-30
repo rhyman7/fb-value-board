@@ -12,7 +12,7 @@ already writes into data.json and decides nothing. The rules themselves are in s
     python -m nflmodel.gatepush --status
         prints one line per gate, both boards, from the built data.json files
 
-Standard library only, so the digest task can run it without installing anything.
+Standard library only, except `staked_since` (pandas), which says so when it can't run.
 """
 from __future__ import annotations
 
@@ -26,6 +26,9 @@ NAMES = {"nfl": "NFL", "cfb": "College"}
 TIERS = {"price": "price bets", "price_cons": "price bets against the consensus", "opener": "opener bets", "wind": "wind bets", "model": "model bets"}
 # A released opener total has no stake size yet (CONVENTIONS.md, I1): opening its gate stakes nothing.
 NO_SIZE = "opener totals"
+# Ryan's reversal condition for the gates (F22, Dec 30, 2026): the bets staked after a gate opens average a
+# CLV below zero over REVIEW_N graded bets. Held bets are logged at stake 0, so a staked one means an open gate.
+REVIEW_FROM, REVIEW_N = "2026-12-31", 50
 
 
 def gates(data: dict) -> dict[str, dict]:
@@ -115,6 +118,34 @@ def status(data: dict, league: str) -> list[str]:
     return out
 
 
+def staked_since(league: str, data_dir: Path | None = None) -> dict[str, dict]:
+    """{gate: {n, clv, se}} for the graded bets each gate has let carry a stake since REVIEW_FROM."""
+    import pandas as pd
+    from . import bowls, ledger as LG, sheet as S
+    d = data_dir or (_ROOT / "data" if league == "nfl" else _ROOT / "data" / "cfb")
+    led, res = pd.read_csv(d / "ledger.csv", dtype=str), pd.read_csv(d / "ledger_results.csv", dtype=str)
+    x = bowls.drop_bowls(led.merge(res[["row_id", "clv"]], on="row_id"))
+    x = x[LG.mine_mask(x) & (x["flagged_at"] >= REVIEW_FROM) & (pd.to_numeric(x["stake"], errors="coerce") > 0)]
+    x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
+    price = (x["tier"] == "price") & (x["anchor"].astype(str).str.lower() == "pinnacle")
+    deriv, op = x["market"].isin(S.DERIV_MARKETS), x["tier"] == "opener"
+    masks = {"team totals and first halves": price & deriv}
+    masks.update({"opener spreads": op & (x["market"] == "Spread"), NO_SIZE: op & (x["market"] == "Total")} if league == "nfl"
+                 else {"price bets": price})       # the college price gate reads every market, as H-D3 does
+    return {k: s for k, m in masks.items() if (s := S._clv_stat(x[m]))["n"]}
+
+
+def review(league: str, data_dir: Path | None = None) -> list[str]:
+    """One line per gate that has staked bets since F22, saying when the rule goes back to Ryan."""
+    try:
+        got = staked_since(league, data_dir)
+    except Exception as exc:
+        return [f"{NAMES[league]}: the bets staked since a gate opened couldn't be counted ({type(exc).__name__}: {exc})"]
+    return [f"{NAMES[league]} {k}, staked since the gate opened: {_figure(s)}"
+            + (". NEEDS RYAN: below zero on 50 or more, his condition for looking at the rule again (F22)" if s["n"] >= REVIEW_N and s["clv"] < 0 else "")
+            for k, s in got.items()]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--status", action="store_true")
@@ -125,7 +156,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.status:
         for lg, p in PATHS.items():
-            print("\n".join(status(json.loads(p.read_text()), lg)))
+            print("\n".join(status(json.loads(p.read_text()), lg) + review(lg)))
         return 0
     if not (a.league and a.before and a.push):
         ap.error("--league, --before and --push are needed without --status")

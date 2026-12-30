@@ -703,6 +703,17 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   hand when the date is set: the Manual, Start here and the Today page (rhyman7.github.io), and the
   Prop Ladder. The condition that reverses it: Kalshi reopens to him, by a new dated decision;
   clear the date and note the gap here. Tests: `tests/test_kalshi_until.py`.
+- **Release gates: how they are read (second review F22, Dec 30, 2026; Ryan's call; staking rule).** It covers
+  the college price tier, the NFL opener spreads and totals, and derivatives, all below. Each gate is read at
+  every build, at 1 SE on 50+ graded bets. An open gate shuts at the first build where its CLV is no longer
+  above zero by 1 SE, not only at zero or below (H-D3's first wording); that is what the code has always
+  done. Not chosen: reading only at fixed counts (50, 100, 150), or 2 SE. In 20,000 simulated tracks with no
+  edge a gate opened by luck in 47% by 300 bets, but such bets are about break-even, and every stricter
+  version gave up more on a real +1% edge than it saved. **What reverses it:** a gate opens and the bets
+  staked from then on (flagged after Dec 30, 2026) average a CLV below zero over 50 or more graded bets; then
+  the rule comes back to Ryan. `gatepush.staked_since` counts them, `gatepush --status` prints them once
+  there are any, and the Weekly digest raises it. Numbers: edge-model-archive
+  `claude/f22-release-gates-options-results-2026-12-30.md`.
 - **College price tier: tracked at no stake until it beats the close (H-D3, Dec 13, 2026; Ryan's
   call; staking rule).** `cfbmodel/config.PRICE_STAKE_RULE = "clv_release"` (the NFL board has no
   such setting and is unchanged). At each college build, after `sheet.clv_guard`,
@@ -711,7 +722,7 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   error clustered by game, and `sheet.price_hold` keeps every `price` bet and derivative on the
   sheet, tiered, at no stake (model, book and bucket stakes 0), marked `tracked` and `price_hold`,
   until that CLV is above zero by 1 SE (`PRICE_RELEASE_Z`) on `CLV_GUARD_N` (50) or more bets;
-  then the stakes come back by themselves, and go away again if it falls back. A record that
+  then the stakes come back by themselves, and go away again once it isn't (F22, above). A record that
   can't be read holds (never releases blind). `meta.price_rule` carries the state, n, CLV and SE.
   The ledger writes held bets as `price` at stake 0 (`FLAG_TIERS`), so the record that releases
   them keeps growing; Best Bets logs the stake change as a new entry; the kickoff alert leaves
@@ -729,7 +740,7 @@ secret in all four repos: fb-value-board, bb-value-board, prop-ladder and nfl. A
   error clustered by game. `sheet.opener_hold` sets every `opener` bet in a held market to no stake
   (model, book and bucket stakes 0), marked `tracked` and `opener_hold`, until that market's CLV is
   above zero by 1 SE (`PRICE_RELEASE_Z`) on `CLV_GUARD_N` (50) or more bets; then its stakes come
-  back by themselves, and go away again if it falls back. Spreads and totals are judged apart. A
+  back by themselves, and go away again once it isn't (F22). Spreads and totals are judged apart. A
   record that can't be read holds. A released total still has no bucket rate (no holdout block),
   so it carries no stake until Ryan approves a sizing plan. `meta.opener_rule` carries each
   market's state, n, CLV and SE. The ledger writes held bets as `opener` at stake 0 (`FLAG_TIERS`);
@@ -1062,7 +1073,7 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   written to the ledger as `price` at stake 0 (`sheet.deriv_hold`, both boards, `meta.deriv_rule`).
   Stakes come back automatically when the derivative price rows at his books
   (`price_release_stat(..., markets=DERIV_MARKETS)`, Pinnacle-anchored, game-clustered) show CLV
-  above zero by 1 SE on 50+ graded bets, and go away again if it falls back.
+  above zero by 1 SE on 50+ graded bets, and go away again once it isn't (F22).
   Don't raise the budgets or add derivative days without checking
   `data/props/api_usage.csv` against the month's credits (5M plan since Nov 29, 2026, shared with Prop Ladder).
   **Counting credits (review item B7, Dec 18, 2026):** only this repo's calls write rows to
