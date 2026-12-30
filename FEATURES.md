@@ -4299,3 +4299,24 @@ Reported only: on 2026 through Week 16 E receiving was better on all four (anyti
 Prices matched 85% to 92% a season, under 95%: the unmatched are mostly team defenses and spelling differences,
 priced a little lower than the rest. Not scored together: this and the waiting position weight
 (`nfl-rec-td-position-weight`), which act on the same share. Run twice, identical output.
+
+## Blind replay of the Picks record tracks, 2020-25 (Dec 30, 2026): evidence only, nothing changed
+
+**Backtest: not live picks.** `experiments/blind_replay_{lib,build,pick,leaktests,grade,props,extra}.py`. The Picks record rules as they
+stood on Dec 29, 2026 (`nflmodel/recommended.py` makes the picks), at DraftKings' and FanDuel's real Monday 12:00 UTC prices, from data cut
+each week to games already finished. The picks were locked by SHA-256 before a separate program read a score or a close. Scrambling or
+deleting all later data changed no pick; a deliberate one-week leak did. Plan, locked picks and full results are in the private archive repo
+(`claude/plan-picks-record-blind-replay-2026-12-29.md`, `claude/picks-record-blind-replay-results-2026-12-30.md`).
+
+| Track | Picks | Record | Return | Closing line value vs Pinnacle | Reading, fixed before the run |
+|---|---|---|---|---|---|
+| NFL Wong teasers, at an assumed -120 | 126 | 72-54 | +4.8% ± 8.1% | +4.0% ± 0.8% | Supports (at -130: +0.3% ± 0.8%) |
+| NFL price, model agrees | 87 | 47-39-1 | +6.3% ± 13.7% | +3.2% ± 1.1% | Too small to tell (under 100) |
+| NFL spreads at the opener | 460 | 244-210-6 | +2.4% ± 4.7% | −2.1% ± 0.5% | Doesn't support |
+| College spreads at the opener | 1,289 | 686-593-10 | +2.2% ± 2.6% | −2.4% ± 0.2% | Doesn't support |
+| College totals at the opener | 1,014 | 567-442-5 | +7.2% ± 3.0% | −1.4% ± 0.4% | Doesn't support |
+| All five, a bet counted once | 2,967 | 1,612-1,333-22 | +4.2% ± 1.8% | −1.6% ± 0.2% | no label |
+
+Without PFF every reading is the same. These seasons shaped the model and the rules, so a good result is weaker evidence than the live record.
+The stopped prop-unders track, less strictly blind, 2023-25: 2,932 picks, +1.6% ± 2.0%, all of it from 2025. Run the scripts in the order
+build, pick, leaktests, (lock), grade; they write to `REPLAY_DIR` (default `/tmp/replay`), never to this repo.
