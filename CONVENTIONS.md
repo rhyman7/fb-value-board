@@ -1011,11 +1011,14 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   **Card-change push (both boards, review item N7, Dec 23, 2026).** After a board build pushes,
   `nflmodel/cardpush.py` compares it with the board it replaced (`$RUNNER_TEMP/before.json`) and sends one
   ntfy message per build (same `NTFY_TOPIC`) for card bets still to kick off: one that **left the card**
-  (`bestbets.on_card`), with the new board's reason; one still on the card whose DraftKings or FanDuel price
+  (`bestbets.on_card`), with the new board's reason; one **back on the card** (second review F26, Dec 30, 2026,
+  Ryan's OK), with its line and price now, when it left and the Kalshi ceiling; one still on the card whose DraftKings or FanDuel price
   went **past its "still a bet to" number** (it met `kickoff.qualifies` before and doesn't now); and one whose
   **Kalshi ceiling** (`post_at`) moved `CEILING_MOVE` (2) cents or more or is quoted at another line. Not
-  sent: a bet joining the card, a changed stake or book, a one-cent ceiling move. It keeps no state, so each
-  change is sent once. A bet that leaves and comes back is not announced again. Information only: nothing
+  sent: a bet joining the card for the first time, a changed stake or book, a one-cent ceiling move. It keeps no state, so each
+  change is sent once. A return is a bet off the board just replaced that the Best Bets log (`bestbets.csv`)
+  had on the card by then (`cardpush.earlier`); the exit row isn't the test, because a game that drops off the
+  board for a build leaves none. Information only: nothing
   reads it, it can't see what Ryan has bet, and a failure never fails the build. Football only: the
   basketball boards have no staked card. Replayed over the builds of Dec 17-23, 2026: 27 NFL messages
   (2-9 a day) and 3 college.

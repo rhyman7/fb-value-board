@@ -122,7 +122,7 @@ jobs:
             echo "push failed (attempt $i); retrying in 15 s"; git rebase --abort 2>/dev/null || true; sleep 15
           done
       - name: Phone push when a card bet changed
-        # review item N7 (Dec 23, 2026; nflmodel/cardpush.py): a bet that left the card, a DraftKings or
+        # review item N7 (Dec 23, 2026; nflmodel/cardpush.py): a bet that left the card or came back, a DraftKings or
         # FanDuel price past its "still a bet to" number, or a moved Kalshi ceiling. Runs only once the
         # board is pushed, and never fails the build. Same ntfy topic as the other alerts.
         continue-on-error: true

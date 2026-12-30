@@ -3,7 +3,9 @@ import copy
 import datetime as dt
 from pathlib import Path
 
-from nflmodel import cardpush as P
+import pandas as pd
+
+from nflmodel import bestbets as BB, cardpush as P
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = dt.datetime(2026, 12, 23, 18, tzinfo=dt.timezone.utc)
@@ -35,7 +37,7 @@ def _run(after, before=None):
 
 def test_no_change_sends_nothing():
     ch = _run(_board())
-    assert ch == {"left": [], "passed": [], "ceiling": []} and P.message(ch, "nfl") == ""
+    assert ch == {"left": [], "back": [], "passed": [], "ceiling": []} and P.message(ch, "nfl") == ""
 
 
 def test_a_bet_that_leaves_the_card():
@@ -86,9 +88,30 @@ def test_kalshi_ceiling_says_resting_and_fills_now():
     assert _run(now)["ceiling"][0].endswith("pay no more than 63¢ (was 66¢).")
 
 
+def test_a_bet_that_comes_back(tmp_path):
+    """Second review F26: a bet on the card before, off the last board and on this one is announced, once."""
+    row = {c: None for c in BB.COLS} | {"row_id": "2026_16_LAC_MIA|Moneyline|away", "game_id": "2026_16_LAC_MIA"}
+    def log(*rows):
+        p = tmp_path / "bestbets.csv"
+        pd.DataFrame([{**row, "at": at, "on_card": on} for at, on in rows], columns=BB.COLS).to_csv(p, index=False)
+        return p
+    off = {**_after(tier=None), "meta": {"generated": "2026-12-23 15:00 UTC"}}
+    run = lambda p, before=off, now=NOW: P.changes(before, _board(), "nfl", now, P.earlier(p, before))
+    left = log(("2026-12-23 12:00", 1), ("2026-12-23 15:00", 0), ("2026-12-23 18:00", 1))      # the last row is this build's own
+    ch = run(left)
+    assert ch["back"] == ["LAC@MIA LAC ML (Sun 1:00 PM): -199 DraftKings. It left Wed Dec 23, 10:00 AM. Kalshi: pay no more than 66¢."]
+    assert not ch["left"] and P.message(ch, "nfl").splitlines()[0] == "NFL card changed: 1 back on"
+    dropped = {"meta": off["meta"], "slate": {"games": [{**_board()["slate"]["games"][0], "id": "2026_17_X_Y"}]}}
+    assert "It left" not in run(log(("2026-12-23 12:00", 1)), dropped)["back"][0]              # the game was off the board: no exit row
+    assert not run(log(("2026-12-23 18:00", 1)))["back"]                                       # its first time on the card
+    assert not run(left, {**_board(), "meta": off["meta"]})["back"]                            # already on the last board
+    assert not run(left, now=dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc))["back"]        # kicked off
+    assert P.earlier(tmp_path / "none.csv", off) == {} == P.earlier(left, _board())
+
+
 def test_what_is_not_reported():
     assert not any(P.changes(_board("2026-12-23T17:00Z"), _after(tier=None), "nfl", NOW).values())      # kicked off
-    assert not any(P.changes(_after(tier=None), _board(), "nfl", NOW).values())                          # joined the card
+    assert not any(P.changes(_after(tier=None), _board(), "nfl", NOW).values())                          # joined the card (not on it before)
     assert not any(_run({"slate": {"games": []}}).values())                                             # an empty board
     assert not any(P.changes(_board(tier="model"), _after(tier=None), "nfl", NOW).values())              # never on the NFL card
 
