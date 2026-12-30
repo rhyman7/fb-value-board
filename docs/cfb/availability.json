@@ -1,6 +1,6 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2026-12-30T15:37Z",
+ "fetched": "2026-12-30T23:00Z",
  "today": "2026-12-30",
  "teams": {
   "BYU": {
@@ -151,6 +151,32 @@
     }
    ]
   },
+  "Miami": {
+   "conf": "CFP",
+   "abbr": "MIA",
+   "report": "Game Day",
+   "published": "2026-12-30",
+   "posted": "17:00:00",
+   "game_date": "2026-12-30",
+   "game_time": "18:30:00",
+   "opponent": "Utah",
+   "players": [
+    {
+     "name": "CharMar Brown",
+     "pos": "RB",
+     "number": "6",
+     "status": "Out",
+     "season_out": true
+    },
+    {
+     "name": "Romanas \"OJ\" Frederique Jr.",
+     "pos": "DB",
+     "number": "29",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Notre Dame": {
    "conf": "CFP",
    "abbr": "ND",
@@ -255,6 +281,25 @@
      "pos": "DL",
      "number": "93",
      "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Utah": {
+   "conf": "CFP",
+   "abbr": "UTAH",
+   "report": "Game Day",
+   "published": "2026-12-30",
+   "posted": "17:00:00",
+   "game_date": "2026-12-30",
+   "game_time": "18:30:00",
+   "opponent": "Miami",
+   "players": [
+    {
+     "name": "Sione Motuapuaka",
+     "pos": "TE",
+     "number": "44",
+     "status": "Game Time Decision",
      "season_out": false
     }
    ]
