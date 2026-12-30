@@ -861,3 +861,11 @@ DraftKings/FanDuel or at Pinnacle (−0.06 ± 0.12 on 96). A starter by snaps is
 line does not react to one. The four newly-Out starting quarterbacks did move it (+0.9 ± 0.6 points before to close), but
 four is not a sample. Limits: 53 of 90 reports had no snapshot within 3 hours (midweek evening reports); 75% of listed
 players matched a snap history; eight weeks of one season.
+
+## Blind replay of the college Picks record tracks, 2021-25 (Dec 30, 2026): evidence only, nothing changed
+
+Backtest, not live picks; method and table in FEATURES.md, "Blind replay of the Picks record tracks". At DraftKings' and FanDuel's real
+Monday prices, with weekly cut data and locked picks: spreads 2+ off the opener from week 5, 1,289 picks, +2.2% ± 2.6%, closing line value
+−2.4% ± 0.2%; totals 3+ off the opener, 1,014 picks, +7.2% ± 3.0%, closing line value −1.4% ± 0.4%. Neither is supported by the reading fixed
+before the run (closing line value first). The totals made money in all five seasons and won more than Pinnacle's close expected (564 against
+519), but these seasons shaped the model. Bowls are left out.
