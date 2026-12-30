@@ -329,6 +329,11 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True) 
                                               injuries=injuries.as_of(season))
     sheet.bucket_stakes(out["slate"]["games"], opening, (out.get("backtest") or {}).get("wind_unders"), C.KELLY_FRACTION, C.MAX_STAKE)
     out["slate"]["moves"] = sheet.line_moves(out["slate"]["games"], "nfl", opening)   # the Line movement section at build time
+    try:                                          # the two-team price the page's teaser marks start from (nflmodel/teaserprices.py); none on file: -120
+        from . import teaserprices
+        out["slate"]["teaser_price"] = teaserprices.board_price()
+    except Exception as exc:
+        print(f"  teaser price skipped ({exc})")
     try:                                          # F24: the records read the schedule's kickoffs and the snapshot times
         ledger.set_clock({g.game_id: archive.kickoff(g.gameday, g.gametime) for g in games[games.season == season].itertuples()},
                          market.snapshot_times("nfl"))
