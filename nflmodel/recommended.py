@@ -336,6 +336,20 @@ def teaser_price_note(now: dt.datetime | None = None) -> dict | None:
         return None
 
 
+def opener_stake_hold() -> dict | None:
+    """The NFL opener track's note while the board holds the same kind of bet at no stake (I1), else None
+    (F42, Dec 30, 2026, Ryan: keep publishing the track and say so). It reads the board's own rule, so the
+    note goes when the release gate opens. Wording only: no pick, grade or stake reads it."""
+    if getattr(C, "OPENER_STAKE_RULE", None) != "clv_release":
+        return None
+    try:
+        r = SH.apply_opener_rule([], C.DATA)
+        return {"since": r["since"]} if r["Spread"]["state"] == "tracked" else None
+    except Exception as exc:  # noqa: BLE001 - a note on the page never stops the record
+        print(f"  opener stake note skipped ({exc})")
+        return None
+
+
 def teaser_legs(g: dict) -> dict:
     """{book: leg} for the Wong underdog legs this game offers now (a leg: side, team, the
     book's own line and the teased line)."""
@@ -714,6 +728,8 @@ def summary(league: str, root: Path = DIR, now: dt.datetime | None = None) -> di
         if key == "nfl_wong_teaser":
             lg_ = legs[legs["row_id"].isin(set(x.loc[(x["track"] == key) & x["result"].isin(["W", "L", "P"]), "row_id"]))]
             extra = {"legs_close": round(float(lg_["leg_close_prob"].astype(float).mean()), 4) if len(lg_) else None, "legs_close_n": int(len(lg_)), "price_note": teaser_price_note(now)}
+        if key == "nfl_spread_open":
+            extra = {"stake_hold": opener_stake_hold()}
         tracks.append({"key": key, "name": name, "rule": rule_text(rule), "before": before, "status": STATUS[key], **rec, **extra, **flag_extra,
                        "to_go": max(0, NEED - rec["graded"])})
     weeks, run = [], 0.0
