@@ -1450,8 +1450,13 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   the game cap (`sheet.cap_games`, on `taken_stake`, so bucket stakes count); then `cap_week`; then
   the ledger. Before, `slate.cap_game` ran inside the slate build, before the bucket stakes existed
   and before stakes later set to 0 were removed. 0 games affected live or in the 2026 archive (143
-  NFL, 817 college). `tests/test_sheet.py`. Held, not changed: a model or book stake above 0 still
-  blocks a bucket stake (`claude/fix-decisions.md`, H8 follow-up; revisited at M25 on Jan 11, which since I1 concerns college only: NFL openers are held at no stake). With `config.EDGE_HAIRCUT` on, the stake is sized from the model
+  NFL, 817 college). `tests/test_sheet.py`. **A small stake no longer blocks the
+  bucket's (second review F43, Master M25; Ryan's option B, Dec 30, 2026, `claude/fix-decisions.md`):**
+  on a wind or opener bet `bucket_stakes` keeps the larger of the side's own stake (a book price a
+  little better than the sharp line) and the bucket stake, never the sum. When the bucket's is larger
+  the side's own stakes are set to 0, so every reader sees an ordinary bucket bet. NFL openers are
+  still held at no stake (I1) and follow the rule if their gate opens. It comes back to Ryan if that
+  kind's CLV averages below zero on 50+ graded bets. With `config.EDGE_HAIRCUT` on, the stake is sized from the model
   probability shrunk toward the market's by the share of claimed edge that has shown up in
   the last eight seasons' graded bets (`backtest.edge_haircut`, `meta.haircut`); the EV and
   probabilities shown are never shrunk. On the NFL board that share is 0 as of Oct 29, 2026,
@@ -1466,8 +1471,8 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   all rather than every stake at the full claimed edge. After merging anything that touches
   the graded bets, run **Update board** and **Update college board** with the backtest
   input ticked so the factor is measured again. A price bet (below) is sized against the
-  sharp line, so it carries a stake whatever the factor; opener and wind bets the model
-  sizes nothing for get a `bucket_stake` from their bucket's own record
+  sharp line, so it carries a stake whatever the factor; opener and wind bets
+  get a `bucket_stake` from their bucket's own record
   (`sheet.bucket_stakes`: quarter Kelly on Pinnacle's chance for the side at the book's own
   line and price, from `ev_line`, plus the bucket's edge over a fair line, its win rate
   shrunk halfway to break-even less 0.5; the book is the one with the best `ev_line`, written

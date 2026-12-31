@@ -878,3 +878,45 @@ def test_opener_rule_is_nfl_only():
     from cfbmodel import config as CC
     assert NC.OPENER_STAKE_RULE == "clv_release"
     assert getattr(CC, "OPENER_STAKE_RULE", None) is None
+
+
+def _blocked(tier, own, ev_line=0.0088, odds=-106, market="Total", side="under", **kw):
+    """One wind or opener bet whose best book already carries a small stake (second review F43)."""
+    return {"tier": tier, "stake": 0.0, "odds": -110, "market": market, "side": side, "best": "fanduel", "opener_gap": 3.5, "move": 0.0,
+            "books": [{"book": "fanduel", "stake": own, "ev": 0.0128, "ev_line": ev_line, "odds": odds, "odds_net": odds, "p_push": 0.0, "mine": True},
+                      {"book": "draftkings", "stake": 0.0, "ev": -0.04, "ev_line": -0.0452, "odds": -105, "odds_net": -105, "p_push": 0.0, "mine": True}], **kw}
+
+
+WIND_592 = {"eras": [{"win_pct": 0.592}]}
+
+
+def test_a_small_stake_no_longer_blocks_the_bucket_stake():
+    # Under 48.5, GB at CHI, Dec 23, 2026 12:04 UTC: 0.23% staked, the wind bucket's own stake is 1.61%
+    b = _blocked("wind", 0.0023)
+    assert SH.bucket_stakes([{"bets": [b]}], None, WIND_592, 0.25, 0.03) == 1
+    assert b["bucket_stake"] == pytest.approx(0.0161, abs=1e-4) and b["bucket_book"] == "fanduel"
+    assert b["stake"] == 0 and all(q["stake"] == 0 for q in b["books"])      # never the sum
+    assert SH.taken_stake(b) == b["bucket_stake"]
+    from nflmodel import ledger as L
+    t = L._claim(b, b["books"][0])
+    assert t["claim_basis"] == "bucket" and t["claim_ev"] > 0.05              # recorded on the bucket's claim, as any bucket bet
+
+
+def test_the_larger_stake_stands_when_it_is_the_sides_own():
+    b = _blocked("wind", 0.025)
+    assert SH.bucket_stakes([{"bets": [b]}], None, WIND_592, 0.25, 0.03) == 0
+    assert b["bucket_stake"] == 0 and b["bucket_book"] is None and b["books"][0]["stake"] == 0.025 and SH.taken_stake(b) == 0.025
+    # no measured rate: the side's own stake is left alone
+    b = _blocked("wind", 0.0023)
+    assert SH.bucket_stakes([{"bets": [b]}], None, None, 0.25, 0.03) == 0 and SH.taken_stake(b) == 0.0023
+
+
+def test_the_larger_stake_rule_covers_openers_and_the_nfl_hold_still_wins():
+    openers = {"rows": [{"threshold": 2, "win_pct": 0.56, "holdout": {"n": 300, "win_pct": 0.56, "close_win_pct": 0.54}}]}
+    b = _blocked("opener", 0.0016, market="Spread", side="home")
+    assert SH.bucket_stakes([{"bets": [b]}], openers, None, 0.25, 0.03) == 1 and SH.taken_stake(b) > 0.0016
+    SH.opener_hold([{"bets": [b]}], None)                                     # NFL openers: held at no stake whatever was sized
+    assert SH.taken_stake(b) == 0 and b["tracked"]
+    # price bets are not touched
+    b = _blocked("price", 0.0048); b["beats_sharp"] = "fanduel"
+    assert SH.bucket_stakes([{"bets": [b]}], openers, WIND_592, 0.25, 0.03) == 0 and SH.taken_stake(b) == 0.0048
