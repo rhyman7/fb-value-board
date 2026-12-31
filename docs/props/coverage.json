@@ -1,5 +1,5 @@
 {
- "written": "2026-12-31T01:54:30Z",
+ "written": "2026-12-31T09:20:49Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -175,37 +175,10 @@
  },
  "cfb": {
   "board_week": 20,
-  "board_built": "2026-12-31T01:34:00Z",
+  "board_built": "2026-12-31T09:17:00Z",
   "props_week": 20,
   "newest_price": "2026-12-30T12:55:58Z",
   "games": [
-   {
-    "id": "2026_20_LOU_AUB",
-    "week": 20,
-    "label": "LOU at AUB",
-    "kickoff": "2026-12-30T16:30:00Z",
-    "posted": true,
-    "pricing": "2026-12-29T12:55:58Z",
-    "close": "2026-12-30T12:55:58Z"
-   },
-   {
-    "id": "2026_20_PSU_UK",
-    "week": 20,
-    "label": "PSU at UK",
-    "kickoff": "2026-12-30T20:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-29T12:55:58Z",
-    "close": null
-   },
-   {
-    "id": "2026_20_MIA_UTAH",
-    "week": 20,
-    "label": "MIA at UTAH",
-    "kickoff": "2026-12-31T00:30:00Z",
-    "posted": true,
-    "pricing": "2026-12-29T12:55:58Z",
-    "close": null
-   },
    {
     "id": "2026_20_FLA_NEB",
     "week": 20,
