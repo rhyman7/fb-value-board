@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from nflmodel.archive import box_actuals, closing_value, fill_box, player_misses, shown_stake
+from nflmodel.archive import box_actuals, closing_value, fill_box, no_bowls, player_misses, shown_stake
 
 from . import config as C
 
@@ -205,6 +205,8 @@ def grade(games: pd.DataFrame, pg: pd.DataFrame | None, root=ARCH, close: dict |
 
 
 def summarize(d: dict) -> dict:
+    """A week's record. College bowls are left out (no_bowls; Ryan, Dec 20, 2026, applied here Dec 31)."""
+    d = no_bowls(d)
     rec = {"spread": [0, 0, 0], "total": [0, 0, 0], "bets": 0, "bet_wlp": [0, 0, 0], "units": 0.0, "staked": 0.0, "graded": 0,
            "clv_n": 0, "clv_sum": 0.0, "beat_close": 0,
            "winners": [0, 0], "line_winners": [0, 0], "miss": {"margin": 0.0, "line_margin": 0.0, "total": 0.0, "line_total": 0.0},
@@ -255,9 +257,11 @@ def summarize(d: dict) -> dict:
 def write_index(root=ARCH) -> list:
     rows = []
     for path in sorted(root.glob("*_w*.json")):
-        d = json.loads(path.read_text())
+        every = json.loads(path.read_text())
+        d = no_bowls(every)
+        bowls = [k for k in every["games"] if k not in d["games"]]      # Past weeks doesn't list these; the Matchups view does
         rows.append({"file": path.name, "season": d["season"], "week": d["week"], "games": len(d["games"]),
-                     "players": sum(len(v) for v in d["players"].values()), **summarize(d)})
+                     "players": sum(len(v) for v in d["players"].values()), **summarize(d), **({"bowls": bowls} if bowls else {})})
     if rows:
         _save(root / "index.json", {"weeks": rows})
     return rows
