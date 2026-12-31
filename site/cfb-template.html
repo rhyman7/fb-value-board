@@ -2246,7 +2246,7 @@ $("#bets-more").addEventListener("click", () => { state.all = !state.all; render
 $("#bankroll").addEventListener("input", e => {
   const v = parseFloat(e.target.value); state.bankroll = v >= 0 ? v : 0;
   try { localStorage.setItem("cfbvb.bankroll", String(state.bankroll)); } catch (err) {}
-  renderBets();
+  renderGames();   // every stake on the page, not only the Best prices table (Dec 30, 2026)
 });
 /* ---------------- boost calculator ----------------
    EV of a price against the anchor's no-vig chance (what the sharp market says); the model's
@@ -2546,6 +2546,14 @@ const moreBtn = () => H("button", { class: "btn sheet-more", type: "button", "ar
   e.currentTarget.setAttribute("aria-expanded", String(open));
   e.currentTarget.textContent = open ? "Hide" : "Details";
 } });
+/* What the sheet, the cards and the Best bets page say with no bet on the card. Only what is true in every case: a price
+   can beat the sharp line by less than a bet needs (the "Beat Pinnacle" tile counts those), and one that clears it, or an
+   opener far enough off, can be tracked at no stake. */
+function nothingText() {
+  const clears = games().flatMap(sheetBets).some(b => b.beats_sharp && b.sharp_ev >= 0.01);
+  return "Nothing to bet this week: " + (clears ? "nothing qualifies for a stake. Prices that beat the sharp line by 1% or more are tracked at no stake."
+    : "no price beats the sharp line by the 1% a bet needs, and nothing else qualifies for a stake.");
+}
 function renderSheet() {
   const host = $("#sheet"), gs = games();
   const inp = M.inputs || {};
@@ -2561,7 +2569,7 @@ function renderSheet() {
     + (hc ? " Where an EV comes from the model, the figure shown is record-adjusted: it counts " + REC_SHARE() + "; the model's own claim is the small figure under it." : "")
     + weekCapText() + (priceAgeH() != null && priceAgeH() > STALE_H ? ` Book prices are ${Math.round(priceAgeH())} hours old: price bets are greyed until the next snapshot.` : "");
   host.replaceChildren();
-  if (!rows.length) { host.append(H("p", { class: "note sheet-empty", text: "Nothing to bet this week: no price beats the sharp line and the model is not far enough off any opener." })); return; }
+  if (!rows.length) { host.append(H("p", { class: "note sheet-empty", text: nothingText() })); return; }
   const evTxt = b => tierOf(b) === "price" && b.sharp_ev != null ? spct(b.sharp_ev) + " vs sharp" + (evOf(b) > 0 ? ", " + spct(evOf(b)) + " vs model" : "") : spct(evOf(b));
   ["price", "opener", "wind", "model"].forEach(t => {
     const xs = (byTier[t] || []).sort((a, b) => evOf(b.b) - evOf(a.b));
@@ -2679,7 +2687,7 @@ function renderBestBets() {
   const hc = M.haircut_on && M.haircut_factor != null && M.haircut_factor < 1;
   kids.push(el("p", "In the order to take them: prices that beat Pinnacle's own number first (no model needed), then the model's edges against the opening line, " + (LG === "nfl" ? "wind unders, " : "") + (LG === "nfl" ? "and nothing on the model alone (no stake: those are in Model leans, a separate document). " : "then the model alone when it carries a stake. ") + "Only bets with a stake are listed; tracked bets and anything else at no stake stay on the board. " + "Moneylines appear only when a price beats the sharp line. Stakes are " + (M.kelly_fraction === 0.25 ? "quarter" : pct(M.kelly_fraction, 0)) + " Kelly, capped at " + pct(M.max_stake, 0) + " a bet" + (hc ? (M.haircut_factor > 0 ? `, sized as if ${pct(M.haircut_factor, 0)} of the model's claimed edge were real` : "; the model's own edges carry no stake, since " + (M.haircut_note || "none of their claimed edge has shown up in the graded bets of the last eight seasons")) + " — bets marked (bucket) are sized from their bucket's own record instead" : "") + "." + weekCapText() + mutedText()
     + (priceAgeH() != null && priceAgeH() > STALE_H ? ` Book prices are ${Math.round(priceAgeH())} hours old: check every price bet against the book.` : "")));
-  if (!rows.length) kids.push(el("p", "Nothing to bet this week: no price beats the sharp line and the model is not far enough off any opener.", "empty"));
+  if (!rows.length) kids.push(el("p", nothingText(), "empty"));
   else {
     const t = H("table", { class: "bb-card" });   // the class is for the phone's cards only
     let n = 0;
@@ -4872,7 +4880,7 @@ function egSheet() {
   raw.hidden = state.basis !== "raw";
   phoneOrder();
   const rows = games().flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => ({ g, b })));
-  if (!rows.length) { host.append(H("p", { class: "note", text: "Nothing to bet this week: no price beats the sharp line and the model is not far enough off any opener." })); return; }
+  if (!rows.length) { host.append(H("p", { class: "note", text: nothingText() })); return; }
   const tiers = ["price", "opener", "wind", "model"].filter(t => rows.some(x => tierOf(x.b) === t));
   tiers.forEach(t => {
     const xs = rows.filter(x => tierOf(x.b) === t).sort((a, b) => evOf(b.b) - evOf(a.b));
