@@ -3779,8 +3779,12 @@ const historyView = (function () {
     }).catch(() => { $("#hist-note").textContent = "Past weeks load from the published board; they are not available in a copy opened from disk."; });
   }
 
+  // college bowls count in no record and aren't listed here (Ryan, Dec 20, 2026); the Matchups view, which
+  // reads the same files, still has them
+  const listed = (o, w) => w && w.bowls ? Object.fromEntries(Object.entries(o || {}).filter(e => !w.bowls.includes(e[0]))) : o;
+  const metaOf = f => index.find(w => w.file === f);
   function show() {
-    const meta = index.find(w => w.file === cur);
+    const meta = metaOf(cur);
     get(cur).then(d => { if (cur === meta.file) { drawWeek(d, meta); drawPlayers(); } });
   }
 
@@ -3862,7 +3866,7 @@ const historyView = (function () {
       const avg = k => done.reduce((a, x) => a + (x.miss ? x.miss[k] * x.graded : 0), 0) / n;
       $("#hist-rec").append(H("p", { class: "note", style: "flex-basis:100%;margin:4px 0 0", text: `Season so far (${n} games): board's side ${pr(add("spread"))} on spreads and ${pr(add("total"))} on totals; winners ${pr(add("winners"))} against the line's ${pr(add("line_winners"))}; average miss ${avg("margin").toFixed(2)} on the margin (line ${avg("line_margin").toFixed(2)}) and ${avg("total").toFixed(2)} on the total (line ${avg("line_total").toFixed(2)}).` }));
     }
-    const rows = Object.values(d.games).sort((a, b) => (a.kickoff || "").localeCompare(b.kickoff || "") || a.id.localeCompare(b.id));
+    const rows = Object.values(listed(d.games, w)).sort((a, b) => (a.kickoff || "").localeCompare(b.kickoff || "") || a.id.localeCompare(b.id));
     table($("#hist-games"), [{ t: "Game", l: 1 }, { t: "Final", l: 1 }, { t: "Line", l: 1 }, { t: "Board projection", l: 1 }, { t: "Spread side", l: 1 }, { t: "Total side", l: 1 }, { t: "Flagged bets", l: 1 }],
       rows.map(g => {
         const r = d.results[g.id], res = {};
@@ -3900,7 +3904,7 @@ const historyView = (function () {
     const d = cache[cur];
     if (!d) return;
     const all = [];
-    Object.entries(d.players).forEach(([gid, ps]) => ps.forEach(p => all.push(adoptNew({ ...p, proj: { ...p.proj }, act: (d.actuals[gid] || {})[p.id], graded: !!d.results[gid] }))));
+    Object.entries(listed(d.players, metaOf(cur))).forEach(([gid, ps]) => ps.forEach(p => all.push(adoptNew({ ...p, proj: { ...p.proj }, act: (d.actuals[gid] || {})[p.id], graded: !!d.results[gid] }))));
     const teams = [...new Set(all.map(p => p.team))].sort();
     if (hs.team && !teams.includes(hs.team)) hs.team = "";
     $("#hp-team").replaceChildren(H("option", { value: "", text: "All teams" }), ...teams.map(t => H("option", { value: t, text: t, ...(t === hs.team ? { selected: "" } : {}) })));

@@ -1623,7 +1623,9 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
   counts as is, Ryan's choice) and every same-game pair in a bowl; the college Props page's week and
   season record and calibration (the bowl props themselves still show); the touchdown tracker (week 20
   ranks Playoff players only, one entry per round, each with `round`); the archive's weekly record
-  (`archive.no_bowls`: `docs/cfb/archive/index.json`); and the Weekly Review (bowl games are left off
+  (`archive.no_bowls`: `docs/cfb/archive/index.json`; missed on Dec 20 because the college build has its own
+  `cfbmodel/archive.py`, applied there Dec 31, 2026: each index row names its `bowls`, which Past weeks
+  doesn't list and the Matchups view still does); and the Weekly Review (bowl games are left off
   the week-20 pages, players included).
 - **Tests and backtests:** see "Model tests: the keep rule". `cfbmodel/backtest.py` drops bowls from the
   summary, the opener report and the wind report; its postseason bucket and cumulative label read

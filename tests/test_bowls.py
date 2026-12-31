@@ -54,3 +54,16 @@ def test_refresh_adds_only_new_or_changed(tmp_path, monkeypatch):
     assert dict(zip(t["game_id"], t["kind"])) == {"2": "bowl", "3": "cfp"}
     assert bowls.refresh(2026, fetch=lambda: sched) == 0
     assert bowls.refresh(2026, fetch=lambda: (_ for _ in ()).throw(OSError("down"))) == 0
+
+
+def test_past_weeks_leaves_bowls_out(tmp_path):
+    """The college weekly record (cfbmodel/archive.py) missed the Dec 20 rule until Dec 31, 2026."""
+    from cfbmodel import archive as A
+    game = lambda i, e: {"id": i, "game_id": e, "home": "H", "away": "A", "proj": {"margin": 3.0, "total": 44.0}, "bets": [],
+                         "market": {"spread": 2.5, "total": 44.5}, "frozen_at": "x", "backfilled": False}
+    d = {"season": 2026, "week": 20, "games": {"b": game("b", 401874403), "p": game("p", 401874295)}, "players": {"b": [], "p": []}, "teams": {},
+         "results": {k: {"home_score": 24, "away_score": 17, "bets": []} for k in "bp"}, "actuals": {}}
+    A._save(tmp_path / "2026_w20.json", d)
+    row = A.write_index(tmp_path)[0]
+    assert (row["games"], row["graded"], row["winners"], row["bowls"]) == (1, 1, [1, 0], ["b"])
+    assert set(json.loads((tmp_path / "2026_w20.json").read_text())["games"]) == {"b", "p"}   # the archive itself keeps them
