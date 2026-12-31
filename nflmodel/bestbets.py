@@ -70,6 +70,16 @@ def _last(df: pd.DataFrame, before: dict | None = None) -> pd.DataFrame:
     return d.sort_values("at", kind="stable").groupby("row_id", sort=False).tail(1)
 
 
+def _moved(df: pd.DataFrame) -> pd.Series:
+    """Entries under an id their game has since left: a game moved to another week gets a new id, and
+    the log has later entries for the same game (`data_id`) under another one. Those bets were on a card
+    that no longer exists (Outstanding tracker L4, Dec 31, 2026; Ryan's OK on the before-and-after)."""
+    t = df.groupby(["data_id", "game_id"])["at"].max().reset_index()
+    end = t.groupby("data_id")["at"].max()
+    old = {(d, g) for d, g, a in zip(t["data_id"], t["game_id"], t["at"]) if str(a) < str(end[d])}
+    return pd.Series([(d, g) in old for d, g in zip(df["data_id"], df["game_id"])], index=df.index, dtype=bool)
+
+
 def _na(x) -> bool:
     return x is None or (isinstance(x, float) and np.isnan(x))
 
@@ -121,7 +131,8 @@ def record(slate_games: list[dict], season: int, kickoffs: dict, path: Path, lea
             if prev is None or int(prev.get("on_card") or 0) == 0 or not _same(prev, row):
                 rows.append(row)
         for rid, prev in last.items():                  # on the card last time, gone now
-            if rid.startswith(gid + "|") and rid not in seen and int(prev.get("on_card") or 0) == 1:
+            here = rid.startswith(gid + "|") or str(prev.get("data_id")) == str(g.get("game_id", gid))   # or its old id, when the game moved weeks (L4)
+            if here and rid not in seen and int(prev.get("on_card") or 0) == 1:
                 rows.append({**{k: prev.get(k) for k in COLS}, "at": stamp, "on_card": 0})
     if rows:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -136,6 +147,8 @@ def final(path: Path, now: dt.datetime | None = None) -> pd.DataFrame:
     if df.empty:
         return df
     now = now or dt.datetime.now(dt.timezone.utc)
+    df = df[~_moved(df)]
+    df = df.assign(kickoff=L.real_kickoffs(df))   # the schedule's kickoff, as the ledger reads it (F24, L4)
     ko = dict(zip(df["row_id"], df["kickoff"].astype(str)))
     f = _last(df, ko)
     f = f[(f["on_card"].astype(float) == 1) & (pd.to_datetime(f["kickoff"], utc=True) <= pd.Timestamp(now))]
@@ -151,12 +164,14 @@ def first(path: Path, now: dt.datetime | None = None) -> pd.DataFrame:
     if f.empty:
         return f.assign(first_at=pd.Series(dtype=str))
     df = _read(path)
-    oc = df[df["on_card"].astype(float) == 1].sort_values("at", kind="stable").groupby("row_id", sort=False).head(1)
-    oc = oc.set_index("row_id")
+    key = lambda x: x["data_id"].astype(str) + "|" + x["market"].astype(str) + "|" + x["side"].astype(str)   # not row_id: a moved game's bet keeps its first listing (L4)
+    oc = df[df["on_card"].astype(float) == 1].sort_values("at", kind="stable")
+    oc = oc.assign(k=key(oc)).groupby("k", sort=False).head(1).set_index("k")
     f = f.copy()
+    ks = key(f)
     for c in ("book", "line", "odds", "odds_net"):
-        f[c] = [oc.at[r, c] if r in oc.index else v for r, v in zip(f["row_id"], f[c])]
-    f["first_at"] = [oc.at[r, "at"] if r in oc.index else a for r, a in zip(f["row_id"], f["at"])]
+        f[c] = [oc.at[r, c] if r in oc.index else v for r, v in zip(ks, f[c])]
+    f["first_at"] = [oc.at[r, "at"] if r in oc.index else a for r, a in zip(ks, f["at"])]
     return f
 
 
@@ -214,7 +229,8 @@ def summary(path: Path, results_path: Path, now: dt.datetime | None = None, firs
     pending = 0
     if not df.empty:
         now_ts = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
-        cur = bowls.drop_bowls(_last(df))
+        cur = bowls.drop_bowls(_last(df[~_moved(df)]))
+        cur = cur.assign(kickoff=L.real_kickoffs(cur))
         pending = int(((cur["on_card"].astype(float) == 1) & (pd.to_datetime(cur["kickoff"], utc=True) > now_ts)).sum())
     if f.empty:
         empty = L._rec(pd.DataFrame(columns=COLS + ["result", "units", "clv"]))

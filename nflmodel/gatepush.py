@@ -123,7 +123,7 @@ def staked_since(league: str, data_dir: Path | None = None) -> dict[str, dict]:
     import pandas as pd
     from . import bowls, ledger as LG, sheet as S
     d = data_dir or (_ROOT / "data" if league == "nfl" else _ROOT / "data" / "cfb")
-    led, res = pd.read_csv(d / "ledger.csv", dtype=str), pd.read_csv(d / "ledger_results.csv", dtype=str)
+    led, res = LG.one_bet(pd.read_csv(d / "ledger.csv", dtype=str)), pd.read_csv(d / "ledger_results.csv", dtype=str)
     x = bowls.drop_bowls(led.merge(res[["row_id", "clv"]], on="row_id"))
     x = x[LG.mine_mask(x) & (x["flagged_at"] >= REVIEW_FROM) & (pd.to_numeric(x["stake"], errors="coerce") > 0)]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])

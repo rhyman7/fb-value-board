@@ -454,7 +454,7 @@ def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
     lp, rp = Path(ledger_path), Path(results_path)
     if not lp.exists() or not rp.exists():
         return {"n": 0, "clv": None, "se": None}
-    led, res = pd.read_csv(lp, dtype=str), pd.read_csv(rp, dtype=str)
+    led, res = LG.one_bet(pd.read_csv(lp, dtype=str)), pd.read_csv(rp, dtype=str)   # a moved game's bet counts once (L4)
     x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
     x = bowls.drop_bowls(x)   # college bowls never count (Ryan, Dec 20, 2026)
     x = x[(x["tier"].fillna("") == "price") & (x["anchor"].astype(str).str.lower() == "pinnacle")
@@ -505,7 +505,7 @@ def opener_release_stat(ledger_path, results_path, market: str) -> dict:
     lp, rp = Path(ledger_path), Path(results_path)
     if not lp.exists() or not rp.exists():
         return {"n": 0, "clv": None, "se": None}
-    led, res = pd.read_csv(lp, dtype=str), pd.read_csv(rp, dtype=str)
+    led, res = LG.one_bet(pd.read_csv(lp, dtype=str)), pd.read_csv(rp, dtype=str)   # a moved game's bet counts once (L4)
     x = led.merge(res[["row_id", "clv"] + (["close_at"] if "close_at" in res.columns else [])], on="row_id", how="inner")
     x = bowls.drop_bowls(x)   # college bowls never count (Ryan, Dec 20, 2026)
     x = x[(x["tier"].fillna("") == "opener") & (x["market"] == market)

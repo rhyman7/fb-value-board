@@ -85,7 +85,7 @@ def _summary(tmp_path, led_rows, res_rows, disc_rows):
 
 def _row(rid, tier, ev, claim=None, basis=None):
     return {"row_id": rid, "flagged_at": "2026-12-01 10:00", "season": 2026, "week": 14, "game_id": rid.split("|")[0],
-            "data_id": "1", "kickoff": "2026-12-06T18:00Z", "market": "Spread", "side": "home", "pick": "Y -3", "tier": tier,
+            "data_id": rid.split("|")[0], "kickoff": "2026-12-06T18:00Z", "market": "Spread", "side": "home", "pick": "Y -3", "tier": tier,
             "book": "draftkings", "line": -3.0, "odds": -110.0, "odds_net": -110.0, "ev": ev, "stake": 0.01, "anchor": "pinnacle",
             "anchor_spread": 3.0, "anchor_total": 44.0, "model_margin": 3.5, "model_total": 44.0, "claim_ev": claim, "claim_basis": basis}
 
