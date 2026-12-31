@@ -3111,6 +3111,9 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
   wider screen and before printing. The summary's open state (`lede-open`) is set on both `#hero` and
   `#phone-after`. With "Raw model" on, `#raw-note` says so above the cards. A new piece in the title block
   that belongs below the bets is added to that function's list.
+- **The "Nothing to bet" note (Dec 30, 2026; Ryan's OK)** is written once, in `nothingText()`, for the sheet, the
+  cards and the Best bets page and PDF. It must stay true when prices beat Pinnacle by under 1% (the tile counts
+  them) and when bets are tracked at no stake. The Bankroll box redraws every stake on the Games page.
 - **Jump strip.** `#jump`, the first child of `#view-games`, holds one button per section of
   the Games page, built from each section's `<h2>`; a new section gets a button automatically.
   They are buttons that scroll, not links: the page's hash is its router. It sticks under the
