@@ -1,5 +1,5 @@
 {
- "written": "2026-12-31T12:23:22Z",
+ "written": "2026-12-31T12:55:55Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -177,7 +177,7 @@
   "board_week": 20,
   "board_built": "2026-12-31T12:18:00Z",
   "props_week": 20,
-  "newest_price": "2026-12-30T12:55:58Z",
+  "newest_price": "2026-12-31T12:55:54Z",
   "games": [
    {
     "id": "2026_20_FLA_NEB",
@@ -186,7 +186,7 @@
     "kickoff": "2026-12-31T17:00:00Z",
     "posted": true,
     "pricing": "2026-12-30T12:55:58Z",
-    "close": null
+    "close": "2026-12-31T12:55:54Z"
    },
    {
     "id": "2026_20_SMU_UCLA",
@@ -220,8 +220,8 @@
     "week": 20,
     "label": "IOWA at ND",
     "kickoff": "2027-01-01T17:00:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-31T12:55:54Z",
     "close": null
    },
    {
@@ -229,8 +229,8 @@
     "week": 20,
     "label": "BYU at UGA",
     "kickoff": "2027-01-01T21:00:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-31T12:55:54Z",
     "close": null
    },
    {
@@ -238,8 +238,8 @@
     "week": 20,
     "label": "TEX at WAKE",
     "kickoff": "2027-01-02T01:00:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2026-12-31T12:55:54Z",
     "close": null
    },
    {
