@@ -1,41 +1,22 @@
 {
- "checked_utc": "2026-12-30T17:43:04Z",
+ "checked_utc": "2026-12-31T17:44:43Z",
  "games": 16,
  "compared": 32,
  "not_in_nfelo": 0,
- "disagree": [
-  {
-   "game_id": "2026_17_NYG_DAL",
-   "team": "NYG",
-   "board": "J.J. McCarthy",
-   "nfelo": "Jameis Winston",
-   "kickoff": "2027-01-03T18:00Z"
-  }
- ],
+ "disagree": [],
  "changed": true,
- "key": [
-  "2026_17_NYG_DAL|NYG|J.J. McCarthy|Jameis Winston"
- ],
+ "key": [],
  "own": [
   {
    "game_id": "2026_17_MIN_NYJ",
    "team": "NYJ",
    "card": "Geno Smith",
    "passes_to": "Cade Klubnik"
-  },
-  {
-   "game_id": "2026_17_NO_ATL",
-   "team": "ATL",
-   "card": "Daniel Jones",
-   "passes_to": "Andy Dalton"
   }
  ],
  "books": [],
  "conflict_key": [
-  "own|2026_17_MIN_NYJ|NYJ|Geno Smith|Cade Klubnik",
-  "own|2026_17_NO_ATL|ATL|Daniel Jones|Andy Dalton"
+  "own|2026_17_MIN_NYJ|NYJ|Geno Smith|Cade Klubnik"
  ],
- "conflict_new": [
-  "own|2026_17_NO_ATL|ATL|Daniel Jones|Andy Dalton"
- ]
+ "conflict_new": []
 }
