@@ -3104,6 +3104,13 @@ is listed. Wider screens and print must stay pixel-identical; compare old agains
 - **Summary.** `#lede-stats` (three numbers: bets on the sheet, prices beating Pinnacle at his
   books, the top bet on the card; see the Games entry) and `#lede-short` (one line) show in place of the `#lede` paragraph, which opens from
   "Read the full summary". `renderHero()` fills all three from the same values.
+- **The bets first (review item I15, Dec 30, 2026; Ryan approved the mockup).** On the Games page the bet
+  cards come right after the title and the jump strip, with the "Data as of" line under them. The three
+  tiles, the summary, Week, Price bets from, Bankroll and the PDF buttons sit below the bet sheet, in
+  `#phone-after`. `phoneOrder()` **moves** the pieces, so there is one of each; it puts them back for a
+  wider screen and before printing. The summary's open state (`lede-open`) is set on both `#hero` and
+  `#phone-after`. With "Raw model" on, `#raw-note` says so above the cards. A new piece in the title block
+  that belongs below the bets is added to that function's list.
 - **Jump strip.** `#jump`, the first child of `#view-games`, holds one button per section of
   the Games page, built from each section's `<h2>`; a new section gets a button automatically.
   They are buttons that scroll, not links: the page's hash is its router. It sticks under the

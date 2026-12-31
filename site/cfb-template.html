@@ -92,7 +92,7 @@ header.top .words { display: grid; gap: 8px; padding-bottom: 6px; }
    line movement and best prices tables show a card per row, each number named from its column
    (td[data-label], set by table()); a bet's three long columns open from a button on its card.
    Nothing here changes what is shown, only how. Wider screens and print are not touched. */
-.lede-stats, .lede-short, .lede-toggle, .jump, .more-cell, .fold-more, .clamp-more, .m-hint { display: none; }
+.lede-stats, .lede-short, .lede-toggle, .jump, .more-cell, .fold-more, .clamp-more, .m-hint, .raw-note, .phone-after { display: none; }
 /* The shared page frame (step 4 of the one-page-frame plan, Nov 28, 2026; rules in rhyman7.github.io's
    DESIGN.md, styles in /site.css). On screen the page sits at the site's width; the Games page opens
    with the title block, one controls row and the summary as three numbers and one line at every
@@ -147,6 +147,17 @@ table.sheet td.end { padding-right: 0; }
   .lede-toggle button { min-height: 44px; font-weight: 700; text-decoration: none; }
   #hero:not(.lede-open) .lede { display: none; }
   #hero.lede-open .lede { font-size: 15px; }
+  /* the bets first (I15): see phoneOrder() */
+  html.edge-look #hero .wgb-lede { display: none; }
+  html.edge-look #sheet-sec { padding-top: 26px; }
+  html.edge-look #sheet-sec .section-head { gap: 14px; }
+  html.edge-look .raw-note:not([hidden]) { display: block; }
+  .phone-after { display: grid; gap: 24px; margin-top: 28px; }
+  .phone-after:not(.lede-open) .lede { display: none; }
+  .phone-after .lede { margin-top: 8px; font-size: 15px; }
+  .phone-after .lede-short { margin-top: 14px; }
+  .phone-after .stamp { margin-top: 8px; }
+  .phone-after .hero-links { margin: 0; }
   .jump { display: flex; gap: 6px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 0px)); z-index: 4; margin: 0 calc(-1 * var(--gutter)) -36px; padding: 8px var(--gutter); overflow-x: auto; background: var(--raised); border-block: 1px solid var(--rule); }
   .jump button { flex: none; height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: transparent; color: var(--ink); font: 700 13px/1 var(--sans); cursor: pointer; }
   .jump button:active { background: var(--flag); color: var(--flag-ink); }
@@ -1235,6 +1246,7 @@ td .act { font-weight: 700; }
         </div>
         <p class="note asof" id="sheet-asof"></p>
         <div id="sheet"></div>
+        <div class="phone-after" id="phone-after"></div>
       </section>
 
       <section aria-labelledby="moves-h" id="moves-sec">
@@ -2066,7 +2078,7 @@ function renderHero() {
   }
 }
 $("#lede-more").addEventListener("click", e => {
-  const open = $("#hero").classList.toggle("lede-open");
+  const open = $("#hero").classList.toggle("lede-open"); $("#phone-after").classList.toggle("lede-open", open);
   e.currentTarget.setAttribute("aria-expanded", String(open));
   e.currentTarget.textContent = open ? "Hide the full summary" : "Read the full summary";
 });
@@ -4829,12 +4841,36 @@ function egWhen(g) { return kickoff(g).replace(" ET", "").replace(/^(\w{3}) \w{3
 function egSideTeam(g, b) { return b.side === "home" ? g.home : b.side === "away" ? g.away : null; }
 function egStake(b, q) { const s = sheetStake(b, q); return s > 0 ? { t: "$" + comma(Math.round(s * state.bankroll)), p: pct(s), u: unitsText(s), bucket: (q ? q.stake : bestStake(b)) <= 0 } : null; }
 
+/* On a phone the bets come first (review item I15): the cards and the price time sit under the
+   section's heading, and the filters, tiles and summary move below them. The pieces themselves are
+   moved, so there is one of each; a wider screen and paper get them back where the page has them. */
+var phoneHome = phoneHome || new Map();   // piece -> the comment holding its own place (var: the first draw runs before this line)
+function phoneOrder(paper) {
+  phoneHome = phoneHome || new Map();
+  const cards = $("#eg-bets"); if (!cards) return;
+  const on = matchMedia("(max-width: 760px)").matches && egOn() && !paper;
+  if (on === (phoneHome.size > 0)) return;
+  if (on) {
+    const take = (el, put) => { const mark = document.createComment("phone"); el.before(mark); phoneHome.set(el, mark); put(el); };
+    let at = $("#sheet-h");
+    [$("#raw-note"), cards, $("#sheet-asof")].forEach(el => take(el, x => { at.after(x); at = x; }));
+    [$("#hero .words"), $("#hero .hero-controls")].forEach(el => take(el, x => $("#phone-after").append(x)));
+  } else { phoneHome.forEach((mark, el) => mark.replaceWith(el)); phoneHome.clear(); }
+}
+matchMedia("(max-width: 760px)").addEventListener("change", e => { if (!matchMedia("print").matches) phoneOrder(); });
+addEventListener("beforeprint", () => phoneOrder(true));
+addEventListener("afterprint", () => phoneOrder());
+
 /* the bet sheet: one card per bet, in the sheet's own groups and order */
 function egSheet() {
   const sec = $("#sheet-sec"); if (!sec) return;
   let host = $("#eg-bets");
   if (!host) { host = H("div", { id: "eg-bets", class: "eg-bets" }); $("#sheet").before(host); }
   host.replaceChildren();
+  let raw = $("#raw-note");
+  if (!raw) { raw = H("p", { class: "note raw-note", id: "raw-note" }, "Raw model is switched on. ", H("button", { class: "link", type: "button", text: "Back to market-adjusted", onclick: () => $("#seg-basis button").click() })); host.before(raw); }
+  raw.hidden = state.basis !== "raw";
+  phoneOrder();
   const rows = games().flatMap(g => sheetBets(g).filter(b => ON_CARD(b)).map(b => ({ g, b })));
   if (!rows.length) { host.append(H("p", { class: "note", text: "Nothing to bet this week: no price beats the sharp line and the model is not far enough off any opener." })); return; }
   const tiers = ["price", "opener", "wind", "model"].filter(t => rows.some(x => tierOf(x.b) === t));
