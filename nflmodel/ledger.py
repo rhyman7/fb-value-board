@@ -98,6 +98,17 @@ def real_kickoffs(x: pd.DataFrame) -> list:
     return out
 
 
+def one_bet(x: pd.DataFrame) -> pd.DataFrame:
+    """The ledger with each bet once: a game moved to another week gets a new game id, so its bets are
+    flagged again under it (Outstanding tracker L4, Dec 31, 2026; Ryan's OK on the before-and-after). The
+    first flag of a game (`data_id`), market and side is kept; no row in the file is changed."""
+    if not len(x) or "data_id" not in x.columns:
+        return x
+    y = x.sort_values("flagged_at", kind="stable")
+    again = y.duplicated(["data_id", "market", "side"]) & y["data_id"].notna()
+    return x[~again.reindex(x.index)]
+
+
 def last_seen(kickoff) -> pd.Timestamp | None:
     """The last market snapshot before `kickoff` (set_clock), or None when no snapshot times are set."""
     snaps = _CLOCK["snaps"]
@@ -254,7 +265,8 @@ def _last_status(path: Path) -> dict:
 
 def track(slate_games: list[dict], kickoffs: dict, path: Path, now: dt.datetime | None = None) -> int:
     """For every ledger row whose game is on the board and has not kicked off, note when it
-    leaves the sheet (no longer flagged) or comes back (ledger_status.csv). Returns the changes."""
+    leaves the sheet (no longer flagged) or comes back (ledger_status.csv). A game moved to another
+    week is followed under its new id by its data id (L4). Returns the changes."""
     if not path.exists():
         return 0
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -262,9 +274,10 @@ def track(slate_games: list[dict], kickoffs: dict, path: Path, now: dt.datetime 
     led = _read(path, COLS)
     last = _last_status(path)
     games = {str(g["id"]): g for g in slate_games}
+    by_data = {str(g["game_id"]): g for g in slate_games if g.get("game_id") is not None}
     changes = []
     for r in led.itertuples(index=False):
-        g = games.get(str(r.game_id))
+        g = games.get(str(r.game_id)) or by_data.get(str(r.data_id))
         if g is None:
             continue
         ko = kickoffs.get(g["id"], kickoffs.get(str(g["id"])))
@@ -664,7 +677,7 @@ def summary(path: Path, results_path: Path) -> dict:
     the sheet at kickoff, and `counted`: logged at a book's price) and records overall, for the
     rows kept and withdrawn, by tier, by market and by week. Every record is over the counted
     rows only (`counted`); `not_counted` is the record of the rest, for the page's note."""
-    led = _read(path, COLS)
+    led = one_bet(_read(path, COLS))
     if led.empty:
         empty = _rec(led.assign(result=np.nan, units=np.nan, clv=np.nan, claim=np.nan))
         return {"since": None, "rows": [], "all": empty, "kept": empty, "withdrawn": empty, "not_counted": empty, "by_tier": {}, "by_market": {}, "by_week": []}

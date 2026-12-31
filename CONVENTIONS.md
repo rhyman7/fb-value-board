@@ -1773,6 +1773,18 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
   `data.json` carries it as `best_record` (all, by week, by tier, by market, rows, `pending`);
   the Model record page shows it as **Best Bets record** under the Live record, and the Best
   bets card's header carries the record so far.
+  - **A game that moves to another week counts once (Dec 31, 2026, Outstanding tracker L4, Ryan's OK on the
+    before-and-after; the ledger too).** The college board's game id carries the week, so a moved game gets a
+    new id and its bets are logged again under it. The only case so far is Ole Miss at Oklahoma, filed under
+    Week 12 for six hours on Nov 14, 2026. Both records now follow a game by `data_id`. Best Bets:
+    `bestbets.record` writes a bet under the old id off the card at the next build, `bestbets._moved` leaves
+    out an id the game has since left (for logs with no such exit), and `bestbets.first` finds the first
+    listing across ids. Ledger: `ledger.one_bet` keeps the first flag of a game, market and side in
+    `ledger.summary`, the release stats (`sheet.price_release_stat`, `opener_release_stat`) and
+    `gatepush.staked_since`, and `ledger.track` follows the moved game. No saved row was changed. Any new
+    reader of the ledger goes through `ledger.one_bet`. College Best Bets with a stake went from 26-21 to
+    25-20; the NFL was unchanged. `bestbets.final` and `pending` also read the schedule's kickoff
+    (`ledger.real_kickoffs`, F24), which moved no bet. `tests/test_moved_game_l4.py`.
   - **Claimed EV (Dec 17, 2026, Master tracker M6, Ryan's OK).** Each entry also saves
     `claim_ev` and `claim_basis` from `ledger._taken` (the Live record's rule, fix H6: price edge,
     bucket edge or model EV, at the card's quote). Older entries were widened with empty fields

@@ -560,7 +560,7 @@ def test_price_bets_flagged_without_the_sharp_line_are_their_own_record():
     price record and its stake rule read only bets that beat the sharp book."""
     for name in ("data", "data/cfb"):
         s = LG.summary(ROOT / name / "ledger.csv", ROOT / name / "ledger_results.csv")
-        led = bowls.drop_bowls(pd.read_csv(ROOT / name / "ledger.csv"))   # college bowls never count (Dec 20, 2026)
+        led = LG.one_bet(bowls.drop_bowls(pd.read_csv(ROOT / name / "ledger.csv")))   # college bowls never count (Dec 20, 2026)
         price = led[(led["tier"] == "price") & (led["book"].str.lower() != "consensus")]
         assert s["by_tier"]["price"]["n"] == int((price["anchor"] == "pinnacle").sum())
         assert s["by_tier"][LG.PRICE_NO_SHARP]["n"] == int((price["anchor"] == "consensus").sum())
