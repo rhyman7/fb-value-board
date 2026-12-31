@@ -222,8 +222,8 @@ def _rate(openers: dict | None, wind: dict | None, b: dict) -> float | None:
 
 
 def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, kelly: float, max_stake: float) -> int:
-    """For opener and wind bets the model sizes no stake for, a stake from the bucket's own
-    record: quarter (kelly) Kelly on the sharp line's chance for the side at that book's line
+    """For opener and wind bets, a stake from the bucket's own record: quarter (kelly) Kelly on the
+    sharp line's chance for the side at that book's line
     plus the bucket's edge over a fair line (its win rate shrunk halfway to break-even, less
     0.5), at the
     net price of the book with the best price against the sharp line (ev_line; the bucket's
@@ -232,7 +232,14 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
     there is none) so the page and the ledger size it the same way. `bucket_lift` (fix H6, Dec 14,
     2026) is the bucket's edge over a fair line, written whenever the bucket has a measured rate
     (None otherwise), so the ledger can record the bucket's own claimed EV at the book it logs
-    (`bucket_ev`). Returns the bets given one."""
+    (`bucket_ev`).
+
+    A side whose book price is itself a little better than the sharp line already carries a small
+    stake at that book. The larger of the two is the stake, never the sum (second review F43 and
+    Master M25, Dec 30, 2026; Ryan's option B, wind and opener bets on both boards). When the
+    bucket's is larger, the side's own stakes are set to 0, so the page, the alerts and the ledger
+    read it as any other bucket bet. Until then a stake above 0, however small, blocked the
+    bucket's, so a better price could shrink the bet. Returns the bets given one."""
     from . import odds as O
     n = 0
     for g in games:
@@ -248,8 +255,6 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
             b["bucket_lift"] = None if lift is None else round(lift, 4)
             best = next((x for x in b.get("books") or [] if x["book"] == b.get("best")), None)
             sized = (best["stake"] if best else b.get("stake", 0.0)) or 0.0
-            if sized > 0:
-                continue
             priced = [x for x in b.get("books") or [] if x.get("ev_line") is not None and x.get("mine", True)]   # his books only (H-D1)
             q = max(priced, key=lambda x: x["ev_line"]) if priced else best
             if w is None or w <= BREAKEVEN:
@@ -262,7 +267,15 @@ def bucket_stakes(games: list[dict], openers: dict | None, wind: dict | None, ke
                 p = 0.5 + lift
             k = float(O.kelly(p, price, push))
             scale = WIND_STAKE_SCALE if b.get("tier") == "wind" else 1.0
-            b["bucket_stake"] = round(min(k * kelly * scale, max_stake), 4)
+            own = round(min(k * kelly * scale, max_stake), 4)
+            sized = max(sized, float((q or {}).get("stake") or 0.0))     # the stake at the book the bucket would use counts too
+            if sized > 0:
+                if own <= sized:
+                    continue                                  # the side's own stake is the larger: it stands
+                b["stake"] = 0.0
+                for x in b.get("books") or []:
+                    x["stake"] = 0.0
+            b["bucket_stake"] = own
             b["bucket_book"] = q["book"] if q and b["bucket_stake"] > 0 else None
             n += int(b["bucket_stake"] > 0)
             if b["bucket_stake"] > 0:
