@@ -1785,6 +1785,12 @@ a bowl to measure the model fairly. College only; the NFL and basketball are not
     reader of the ledger goes through `ledger.one_bet`. College Best Bets with a stake went from 26-21 to
     25-20; the NFL was unchanged. `bestbets.final` and `pending` also read the schedule's kickoff
     (`ledger.real_kickoffs`, F24), which moved no bet. `tests/test_moved_game_l4.py`.
+    **The other places it was held twice (same day, Ryan's OK).** College archive: `archive.snapshot` takes a
+    moved game out of its old week's file; a copy whose own kickoff time has passed stays, and `archive.grade`
+    never grades it (`moved_copies`: the copy saved last is the game). The Week 12 copy was removed and one row
+    was added to `data/cfb/ledger_status.csv` (its Over 48.5 left the sheet) by `scripts/drop_moved_copy_l4.py`,
+    marker `data/corrections/2026-12-31-l4-moved-game.json`. College Props page: `cfbpropboard.one_game` puts a
+    moved game's logged lines under one id when the page is built; the log is not changed.
   - **Claimed EV (Dec 17, 2026, Master tracker M6, Ryan's OK).** Each entry also saves
     `claim_ev` and `claim_basis` from `ledger._taken` (the Live record's rule, fix H6: price edge,
     bucket edge or model EV, at the card's quote). Older entries were widened with empty fields
