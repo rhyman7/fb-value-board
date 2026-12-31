@@ -50,6 +50,45 @@ def _save(path, d):
     path.write_text(json.dumps(d, separators=(",", ":")))
 
 
+PARTS = ("games", "players", "teams", "results", "actuals")
+
+
+def drop_game(d: dict, key: str) -> None:
+    """Take one game out of a week's file."""
+    for part in PARTS:
+        (d.get(part) or {}).pop(key, None)
+    if key in (d.get("full") or []):
+        d["full"] = [k for k in d["full"] if k != key]
+
+
+def moved_copies(root=ARCH) -> set:
+    """(file name, board id) of every copy of a game that a later copy replaced: a game moved to
+    another week gets a new board id, so it is saved in both weeks' files (Outstanding tracker L4,
+    Dec 31, 2026). The copy saved last is the game; the others are never graded."""
+    seen = {}
+    for path in sorted(root.glob("*_w*.json")):
+        for key, g in json.loads(path.read_text())["games"].items():
+            if not g.get("backfilled"):
+                seen.setdefault((str(g.get("id"))[:4], str(g.get("game_id"))), []).append((str(g.get("frozen_at")), path.name, key))
+    return {(name, key) for v in seen.values() if len(v) > 1 for _, name, key in sorted(v)[:-1]}
+
+
+def _drop_moved(saved: dict, now, root=ARCH) -> int:
+    """A game just saved under a new week leaves its old week's file (saved: data game id -> (file, board
+    id)). A copy whose own kickoff has passed is a record and stays; `grade` leaves it out."""
+    n = 0
+    for path in sorted(root.glob("*_w*.json")):
+        d = json.loads(path.read_text())
+        old = [k for k, g in d["games"].items() if saved.get(g.get("game_id")) not in (None, (path.name, k)) and k not in d["results"]
+               and not g.get("backfilled") and str(k)[:4] == saved[g["game_id"]][1][:4] and pd.Timestamp(g["kickoff"]) > now]
+        for k in old:
+            drop_game(d, k)
+        if old:
+            _save(path, d)
+            n += len(old)
+    return n
+
+
 def snapshot(out: dict, games: pd.DataFrame, now=None, root=ARCH, backfilled: bool = False, slate: list | None = None, players=None) -> int:
     now = now if now is not None else pd.Timestamp.now(tz="UTC")
     slate = slate if slate is not None else ((out.get("slate") or {}).get("games") or [])
@@ -59,7 +98,7 @@ def snapshot(out: dict, games: pd.DataFrame, now=None, root=ARCH, backfilled: bo
     pl, tm = players.get("players") or [], players.get("teams") or []
     ko = games.set_index("game_id")["kickoff"]
     when = out["meta"].get("generated")
-    files, n = {}, 0
+    files, saved, n = {}, {}, 0
     for g in slate:
         gid = g["game_id"]
         if gid not in ko.index:
@@ -74,6 +113,7 @@ def snapshot(out: dict, games: pd.DataFrame, now=None, root=ARCH, backfilled: bo
             continue                                   # never overwrite a live snapshot with the replay
         d["games"][g["id"]] = {**{x: g.get(x) for x in GAME_KEYS}, "kickoff": k.strftime("%Y-%m-%dT%H:%MZ"),
                                "frozen_at": "replay" if backfilled else when, "backfilled": backfilled}
+        saved[gid] = (path.name, g["id"])
         gp = [p for p in pl if p["game"] == g["id"]]
         if gp or g["id"] not in d["players"]:
             d["players"][g["id"]] = gp
@@ -81,6 +121,8 @@ def snapshot(out: dict, games: pd.DataFrame, now=None, root=ARCH, backfilled: bo
         n += 1
     for path, d in files.items():
         _save(path, d)
+    if saved and not backfilled:
+        _drop_moved(saved, now, root)
     return n
 
 
@@ -130,13 +172,13 @@ def grade(games: pd.DataFrame, pg: pd.DataFrame | None, root=ARCH, close: dict |
                             "team": side.get(int(row.team_id)) if hasattr(row, "team_id") and pd.notna(row.team_id) else None}
         return box_actuals(b, BOX, ids, pid, meta)
 
-    n = 0
+    n, moved = 0, moved_copies(root)
     for path in sorted(root.glob("*_w*.json")):
         d = json.loads(path.read_text())
         changed = False
         for key, g in d["games"].items():
             gid = g.get("game_id")
-            if key in d["results"] or gid not in sched.index:
+            if key in d["results"] or gid not in sched.index or (path.name, key) in moved:
                 continue
             r = sched.loc[gid]
             if pd.isna(r["home_score"]) or pd.isna(r["away_score"]):

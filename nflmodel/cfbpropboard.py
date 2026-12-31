@@ -61,6 +61,32 @@ def read_log() -> pd.DataFrame:
     return pd.read_csv(LOG, dtype={"player_id": str, "event_id": str}) if LOG.exists() else pd.DataFrame(columns=LOG_COLS)
 
 
+def one_game(log: pd.DataFrame) -> pd.DataFrame:
+    """The log with each game under one board id. A game moved to another week gets a new id and its
+    lines are logged again (Outstanding tracker L4, Dec 31, 2026). Every line of the event goes to the id
+    the archive holds, else the one logged last; `build` then keeps each line's first sighting. The file
+    is not changed."""
+    ids = log.groupby("event_id")["game_id"].nunique()
+    twice = log[log["event_id"].isin(ids[ids > 1].index)]
+    if twice.empty:
+        return log
+    log = log.copy()
+    for ev, x in twice.groupby("event_id"):
+        order = list(x.sort_values("logged", kind="stable").drop_duplicates("game_id", keep="last")["game_id"])
+        held = [g for g in order if g in _archived(str(g)[:4], _week(g))]
+        keep = (held or order)[-1]
+        at = log["event_id"] == ev
+        log.loc[at, "game_id"], log.loc[at, "week"] = keep, _week(keep)
+    return log
+
+
+def _archived(season: str, week: int) -> set:
+    try:
+        return set(json.loads((ARCHIVE / f"{season}_w{week:02d}.json").read_text())["games"])
+    except Exception:
+        return set()
+
+
 def snapshots(season: int) -> pd.DataFrame:
     """Every game file this season (kicked off or not): the latest snapshot of each game."""
     parts = []
@@ -327,7 +353,7 @@ def build(now: dt.datetime | None = None, out_dir=OUT, payload: dict | None = No
     out_dir.mkdir(parents=True, exist_ok=True)
     weeks, season_rows = [], []
     if len(log):
-        log = log.drop_duplicates(KEY, keep="first").copy()
+        log = one_game(log).drop_duplicates(KEY, keep="first").copy()
         log["alt"] = log["alt"].astype(str).str.lower().isin(["true", "1"])
         log["line"] = log["line"].astype(float)
         nn = log["player"].map(PM.norm_name)
