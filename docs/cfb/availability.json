@@ -1,8 +1,109 @@
 {
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "fetched": "2027-01-01T15:37Z",
+ "fetched": "2027-01-01T19:37Z",
  "today": "2027-01-01",
  "teams": {
+  "BYU": {
+   "conf": "CFP",
+   "abbr": "BYU",
+   "report": "Game Day",
+   "published": "2027-01-01",
+   "posted": "13:30:00",
+   "game_date": "2027-01-01",
+   "game_time": "15:00:00",
+   "opponent": "Georgia",
+   "players": [
+    {
+     "name": "Roger Saleapaga II",
+     "pos": "TE",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Reggie Frischknecht",
+     "pos": "WR",
+     "number": "18",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Sione Moa",
+     "pos": "RB",
+     "number": "30",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bodie Schoonover",
+     "pos": "DE",
+     "number": "48",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Vincent Tautua",
+     "pos": "DE",
+     "number": "52",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Bott Mulitalo",
+     "pos": "OL",
+     "number": "52",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Trevin Ostler",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Georgia": {
+   "conf": "CFP",
+   "abbr": "UGA",
+   "report": "Game Day",
+   "published": "2027-01-01",
+   "posted": "13:30:00",
+   "game_date": "2027-01-01",
+   "game_time": "15:00:00",
+   "opponent": "BYU",
+   "players": [
+    {
+     "name": "AJ Kruah",
+     "pos": "ILB",
+     "number": "13",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Amaris Williams",
+     "pos": "OLB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kyron Jones",
+     "pos": "DB",
+     "number": "31",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nick Abrams II",
+     "pos": "ILB",
+     "number": "42",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Iowa": {
    "conf": "CFP",
    "abbr": "IOWA",
