@@ -1,5 +1,5 @@
 {
- "written": "2027-01-01T12:06:59Z",
+ "written": "2027-01-01T12:56:00Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -168,7 +168,7 @@
   "board_week": 20,
   "board_built": "2027-01-01T00:14:00Z",
   "props_week": 20,
-  "newest_price": "2026-12-31T12:55:54Z",
+  "newest_price": "2027-01-01T12:55:59Z",
   "games": [
    {
     "id": "2026_20_FLA_NEB",
@@ -213,7 +213,7 @@
     "kickoff": "2027-01-01T17:00:00Z",
     "posted": true,
     "pricing": "2026-12-31T12:55:54Z",
-    "close": null
+    "close": "2027-01-01T12:55:59Z"
    },
    {
     "id": "2026_20_BYU_UGA",
@@ -238,8 +238,8 @@
     "week": 20,
     "label": "OU at WIS",
     "kickoff": "2027-01-02T17:00:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2027-01-01T12:55:59Z",
     "close": null
    },
    {
@@ -256,8 +256,8 @@
     "week": 20,
     "label": "OHIO at NDSU",
     "kickoff": "2027-01-02T21:30:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2027-01-01T12:55:59Z",
     "close": null
    },
    {
@@ -265,8 +265,8 @@
     "week": 20,
     "label": "ISU at LSU",
     "kickoff": "2027-01-03T00:30:00Z",
-    "posted": false,
-    "pricing": null,
+    "posted": true,
+    "pricing": "2027-01-01T12:55:59Z",
     "close": null
    }
   ]
