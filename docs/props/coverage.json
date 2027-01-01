@@ -1,5 +1,5 @@
 {
- "written": "2027-01-01T12:56:00Z",
+ "written": "2027-01-01T13:32:11Z",
  "rules": {
   "nfl": {
    "daily_utc": [
@@ -166,46 +166,10 @@
  },
  "cfb": {
   "board_week": 20,
-  "board_built": "2027-01-01T00:14:00Z",
+  "board_built": "2027-01-01T13:28:00Z",
   "props_week": 20,
   "newest_price": "2027-01-01T12:55:59Z",
   "games": [
-   {
-    "id": "2026_20_FLA_NEB",
-    "week": 20,
-    "label": "FLA at NEB",
-    "kickoff": "2026-12-31T17:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-30T12:55:58Z",
-    "close": "2026-12-31T12:55:54Z"
-   },
-   {
-    "id": "2026_20_SMU_UCLA",
-    "week": 20,
-    "label": "SMU at UCLA",
-    "kickoff": "2026-12-31T19:00:00Z",
-    "posted": true,
-    "pricing": "2026-12-30T12:55:58Z",
-    "close": null
-   },
-   {
-    "id": "2026_20_USC_MISS",
-    "week": 20,
-    "label": "USC at MISS",
-    "kickoff": "2026-12-31T20:45:00Z",
-    "posted": true,
-    "pricing": "2026-12-30T12:55:58Z",
-    "close": null
-   },
-   {
-    "id": "2026_20_BAY_MIZ",
-    "week": 20,
-    "label": "BAY at MIZ",
-    "kickoff": "2027-01-01T00:30:00Z",
-    "posted": true,
-    "pricing": "2026-12-30T12:55:58Z",
-    "close": null
-   },
    {
     "id": "2026_20_IOWA_ND",
     "week": 20,
