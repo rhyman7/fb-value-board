@@ -297,6 +297,7 @@ def run(refresh: bool = True, with_backtest: bool = True, verbose: bool = True, 
     out["meta"]["max_week_stake"] = C.MAX_WEEK_STAKE
     sheet.no_book_no_stake(slate["games"])         # a side no sportsbook quotes cannot be bet: no stake
     sheet.model_no_stake(slate["games"])        # no stake outside the price, opener and wind tiers; the model tier is still recorded
+    sheet.plain_post_at(slate["games"])          # a held bet shows the plain Kalshi ceiling, not its bucket's (L20)
     sheet.cap_games(slate["games"], C.MAX_GAME_STAKE)   # the game cap on the final stakes, bucket stakes included (H8b)
     out["meta"]["week_cap"] = sheet.cap_week(slate["games"], C.MAX_WEEK_STAKE)   # after the bucket stakes, before the ledger
     sheet.bet_to(slate["games"], "cfb")   # I3 (Dec 19, 2026): how far line and price can move; display only, after the caps

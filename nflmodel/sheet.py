@@ -312,6 +312,25 @@ def bucket_post_at(b: dict, lift: float) -> int:
     return done
 
 
+def plain_post_at(games: list[dict]) -> int:
+    """Outstanding tracker L20 (Jan 2, 2027): a bet whose bucket stake was taken away again (opener_hold,
+    clv_guard) goes back to the ceiling every other side has, against Pinnacle's own number
+    (bets.with_post_at). Until then a held opener kept `bucket_post_at`'s higher one: 53 cents on a bet at
+    no stake where 50 was right. Run after the stake filters. Display only. Returns the bets reset."""
+    from .bets import with_post_at
+    n = 0
+    for g in games:
+        for b in g.get("bets") or []:
+            qs = b.get("books") or []
+            if taken_stake(b) > 0 or not any("post_basis" in q for q in qs):
+                continue
+            for q in qs:
+                q.pop("post_basis", None)
+            with_post_at({0: qs})
+            n += 1
+    return n
+
+
 def bucket_ev(q: dict, lift: float | None) -> float | None:
     """The bucket's claimed EV at one book's quote (fix H6): the sharp line's chance for the side
     at that book's line and price (from its `ev_line`) plus the bucket's `lift`, priced at the
@@ -364,11 +383,13 @@ def model_no_stake(games: list[dict]) -> int:
     A model-tier side that had one is marked `tracked`, so the ledger keeps writing the same
     rows it always has, now at no stake (ledger.flagged): they are the whole "Model edges"
     line of the Live record, and that record is the evidence on whether the model's side
-    plus a better number is worth anything. Derivative sides are left alone (they are a
-    price bet or nothing). Returns the bets changed."""
+    plus a better number is worth anything. A derivative side (team total, first half) is a price
+    bet or nothing, so an untiered one carries no stake either (Outstanding tracker L20, Jan 2,
+    2027; before, the boost box said "the card's stake applies ($1)" on two of them). Returns the
+    bets changed."""
     n = 0
     for g in games:
-        for b in g.get("bets") or []:
+        for b in list(g.get("bets") or []) + list(g.get("derivs") or []):
             if b.get("tier") in STAKED_TIERS:
                 continue
             had = False

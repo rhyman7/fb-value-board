@@ -354,8 +354,8 @@ def test_cap_games_ignores_stakes_set_to_zero_and_week_cap_still_applies():
 def test_pipelines_cap_games_after_the_stake_steps():
     for f in ("nflmodel/pipeline.py", "cfbmodel/pipeline.py"):
         s = (ROOT / f).read_text()
-        i = {k: s.index(k) for k in ("sheet.bucket_stakes(", "sheet.model_no_stake(", "sheet.cap_games(", "sheet.cap_week(", "ledger.record(")}
-        assert i["sheet.bucket_stakes("] < i["sheet.model_no_stake("] < i["sheet.cap_games("] < i["sheet.cap_week("] < i["ledger.record("], f
+        i = {k: s.index(k) for k in ("sheet.bucket_stakes(", "sheet.model_no_stake(", "sheet.plain_post_at(", "sheet.cap_games(", "sheet.cap_week(", "ledger.record(")}
+        assert i["sheet.bucket_stakes("] < i["sheet.model_no_stake("] < i["sheet.plain_post_at("] < i["sheet.cap_games("] < i["sheet.cap_week("] < i["ledger.record("], f
     for f in ("nflmodel/slate.py", "cfbmodel/board.py"):
         assert "capped = cap_game(" not in (ROOT / f).read_text(), f
 
@@ -804,6 +804,41 @@ def test_bucket_bet_kalshi_ceiling_uses_the_bucket_chance_b3():
     b2["books"] = [{"book": "kalshi", "line": -3.5, "odds": 113, "odds_net": 105.4, "ev": 0.02, "ev_line": -0.027, "stake": 0.0, "post_at": old}]
     SH.bucket_stakes([g2], {"rows": [{"threshold": 2, "win_pct": 0.545, "roi": 0.04, "holdout": {"n": 615, "win_pct": 0.546, "roi": 0.041, "close_win_pct": 0.518}}]}, None, 0.25, 0.03)
     assert b2["bucket_stake"] == 0 and b2["books"][0]["post_at"] == old and "post_basis" not in b2["books"][0]
+
+
+def test_a_held_bucket_bet_goes_back_to_the_plain_kalshi_ceiling_l20():
+    """Outstanding tracker L20 (finding F01): a hold that takes the bucket stake away also takes the bucket's ceiling."""
+    from nflmodel import bets as B
+    openers = {"rows": [{"threshold": 2, "win_pct": 0.545, "roi": 0.04, "holdout": {"n": 615, "win_pct": 0.546, "roi": 0.041}}]}
+    def build():
+        g = _game(); SH.annotate(g, "nfl")
+        g["bets"][0]["books"] = [
+            {"book": "kalshi", "line": -3.5, "odds": 113, "odds_net": 105.4, "ev": 0.02, "ev_line": -0.027, "stake": 0.0, "prob": 0.475, "p_post": 0.474, "p_push": 0.0},
+            {"book": "fanduel", "line": -3.0, "odds": -112, "odds_net": -112, "ev": 0.08, "ev_line": -0.02, "stake": 0.0, "prob": 0.5, "p_post": 0.5, "p_push": 0.05}]
+        B.with_post_at({0: g["bets"][0]["books"]})
+        return g
+    kal = lambda g: next(q for q in g["bets"][0]["books"] if q["book"] == "kalshi")
+    keys = ("post_at", "take_at", "post_match")
+    plain = {k: kal(build()).get(k) for k in keys}
+    g = build()
+    SH.bucket_stakes([g], openers, None, 0.25, 0.03)
+    assert kal(g)["post_basis"] == "bucket" and kal(g)["post_at"] > plain["post_at"]
+    assert SH.plain_post_at([g]) == 0 and kal(g)["post_basis"] == "bucket"      # still staked: keeps the bucket's
+    SH.opener_hold([g], {"Spread": {"n": 45, "clv": -0.02, "se": 0.02}, "Total": {"n": 6, "clv": -0.1, "se": 0.1}})
+    assert SH.plain_post_at([g]) == 1
+    assert {k: kal(g).get(k) for k in keys} == plain and "post_basis" not in kal(g)
+    assert SH.plain_post_at([g]) == 0
+
+
+def test_untiered_derivatives_carry_no_stake_l20():
+    """Outstanding tracker L20 (finding F02)."""
+    from nflmodel import ledger
+    side = lambda tier: {"market": "1H Total", "side": "over", "tier": tier, "stake": 0.0177, "deriv": True, "books": [{"book": "draftkings", "stake": 0.0177}]}
+    none, price = side(None), side("price")
+    was = ledger.flagged(none)
+    assert SH.model_no_stake([{"bets": [], "derivs": [none, price]}]) == 1
+    assert none["stake"] == 0 and none["books"][0]["stake"] == 0 and not none.get("tracked") and ledger.flagged(none) == was
+    assert price["stake"] == 0.0177
 
 
 # I1 (Dec 19, 2026; Ryan's call, NFL only): opener bets tracked at no stake until their market's CLV

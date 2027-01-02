@@ -997,7 +997,7 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   the maker prices in cents (`odds.kalshi_post_at`), computed against the chance the stakes
   are sized from (`p_post` on each quote, `bets.stake_prob`: the model shrunk toward the sharp
   no-vig number by the haircut, so Pinnacle's own number on both boards while the haircut is
-  capped at 0: college since Nov 1, NFL since Dec 9, 2026; the tooltip and the Manual say so, Dec 16); derivative quotes, which carry no `p_post`, use the model's chance. **On a bucket-staked bet** (review item B3, Dec 18, 2026, Ryan's option A) `sheet.bucket_post_at` rewrites the Kalshi quote's `post_at` and `post_match` after the bucket stakes are set, from the chance that stake is sized from (the sharp line's chance at the quote plus `bucket_lift`), and marks it `post_basis: "bucket"`; before, the ceiling used Pinnacle's chance alone and could sit below the price the card staked. Display only. **Two ceilings (second review F15, Dec 29, 2026; Ryan's OK on the wording):** `odds.kalshi_post_at` also returns `take_at`, the highest cent still +EV for an order that fills at once (the 7% taker fee), on the same chance; it is never above `post_at` and is None when no cent is +EV that way. Paying the resting price as a taker loses (on Dec 29, 172 of 179 live ceilings were 1 or 2 cents lower as a taker). Every place that shows the ceiling says which order it means: the boards (`postText`: card, bet sheet, Every book, game panel, PDF sheet) read "Kalshi: resting order up to Xc, or Yc if it fills now", "Kalshi: pay no more than Xc, resting or filling now" when the two are equal, and "Kalshi: resting order only, up to Xc" when `take_at` is None; the card push (`cardpush._ceil`) and the Today page (`todayfeed` carries `take_at`; rhyman7.github.io `today/`) use the same words. `post_match` stays a resting-order figure. Data built before F15 has no `take_at` and keeps "pay no more than Xc". Display only: no stake, tier, record or alert trigger reads `take_at` (the push still fires on `post_at`). Until F15 the page showed them as "Kalshi: pay no
+  capped at 0: college since Nov 1, NFL since Dec 9, 2026; the tooltip and the Manual say so, Dec 16); derivative quotes, which carry no `p_post`, use the model's chance. **On a bucket-staked bet** (review item B3, Dec 18, 2026, Ryan's option A) `sheet.bucket_post_at` rewrites the Kalshi quote's `post_at` and `post_match` after the bucket stakes are set, from the chance that stake is sized from (the sharp line's chance at the quote plus `bucket_lift`), and marks it `post_basis: "bucket"`; before, the ceiling used Pinnacle's chance alone and could sit below the price the card staked. Display only. **A bet held after that goes back** (Outstanding tracker L20, Jan 2, 2027): `sheet.plain_post_at`, run on both boards after `model_no_stake` and before the caps, gives any bet whose bucket stake was taken away again (`opener_hold`, `clv_guard`) the plain ceiling every other side has and drops `post_basis`. Held openers had kept the bucket one since Dec 19 (JAX -6.5 said 53c resting, 52c filling now; 50 and 48 were right). **Two ceilings (second review F15, Dec 29, 2026; Ryan's OK on the wording):** `odds.kalshi_post_at` also returns `take_at`, the highest cent still +EV for an order that fills at once (the 7% taker fee), on the same chance; it is never above `post_at` and is None when no cent is +EV that way. Paying the resting price as a taker loses (on Dec 29, 172 of 179 live ceilings were 1 or 2 cents lower as a taker). Every place that shows the ceiling says which order it means: the boards (`postText`: card, bet sheet, Every book, game panel, PDF sheet) read "Kalshi: resting order up to Xc, or Yc if it fills now", "Kalshi: pay no more than Xc, resting or filling now" when the two are equal, and "Kalshi: resting order only, up to Xc" when `take_at` is None; the card push (`cardpush._ceil`) and the Today page (`todayfeed` carries `take_at`; rhyman7.github.io `today/`) use the same words. `post_match` stays a resting-order figure. Data built before F15 has no `take_at` and keeps "pay no more than Xc". Display only: no stake, tier, record or alert trigger reads `take_at` (the push still fires on `post_at`). Until F15 the page showed them as "Kalshi: pay no
   more than Xc" (Dec 1, 2026; before that "Post on Kalshi at Xc"), worded as a ceiling, with a tooltip
   giving the maker-fill measurement: of 6,085 resting orders at this kind of price (Oct 30 to Nov 30,
   2026), about half filled for certain and those stood at about -1% to -3% by kickoff (Project doc
@@ -1068,7 +1068,13 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   **Derivatives are tracked at no stake (Dec 17, 2026, Ryan; plan
   `claude/plan-derivatives-logging-restore-2026-12-17.md`):** `sheet.DERIV_STAKE_RULE =
   "clv_release"`. A derivative side that beats Pinnacle's own derivative quote keeps its `price`
-  tier but carries no stake (book, bucket or model). It is marked `price_hold`, `tracked` and
+  tier but carries no stake (book, bucket or model). **First-half moneylines (Outstanding tracker L20,
+  Jan 2, 2027):** when Pinnacle quotes one, `ev_line` and the chances come from its own no-vig
+  moneyline (`derivs.own_ml`), with only the chance of a tie at the half from the first-half curve.
+  Before, they came from the curve anchored to its first-half spread, so a price could be tagged as
+  beating Pinnacle that Pinnacle's own moneyline beat (WAS, Jan 1: +2.2% shown, -1.1% right). The
+  rows logged before that keep what they were written with.
+  It is marked `price_hold`, `tracked` and
   `deriv_hold`, so the card says Track only and the kickoff alert leaves it out, and it is still
   written to the ledger as `price` at stake 0 (`sheet.deriv_hold`, both boards, `meta.deriv_rule`).
   Stakes come back automatically when the derivative price rows at his books
@@ -1429,7 +1435,9 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   board with closing line value +1.5% ± 0.9% (85 graded) and 6-6 on the NFL board. Making that
   kind a staked bet would be a new bet type and goes through the pre-set test rule. The Closing
   line value table says "Recorded, never staked" for it. Rows already in the ledger keep the
-  stake they were written with.
+  stake they were written with. Derivative sides with no tier are cleared the same way since
+  Jan 2, 2027 (Outstanding tracker L20), without a `tracked` mark: the boost box had said "the
+  card's stake applies" on them.
 - **NFL win chance, version C (Dec 3, 2026; Ryan's call on a trade-off). Switched off Dec 4, 2026
   (decision 0.2, fix D4; `NFL_WIN_ADJ = False`, waiting in `data/whats_live.json`).** With
   `config.NFL_WIN_ADJ` on, `bets.curves(source="proj")` refits the board's home win chance (ties set
@@ -1450,7 +1458,7 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   (`config.MAX_WEEK_STAKE`, `sheet.cap_week` after the bucket stakes and before the ledger;
   `meta.week_cap` per week, `week_scale` per game; the sheet note says when it bit). **Stake order
   (fix H8b, Dec 14, 2026; review F-22's latent item):** the slate build sizes stakes; then
-  `bucket_stakes`, `clv_guard`, `opener_hold` (NFL, I1), `price_hold` (college), `no_book_no_stake`, `model_no_stake`; then
+  `bucket_stakes`, `clv_guard`, `opener_hold` (NFL, I1), `price_hold` (college), `no_book_no_stake`, `model_no_stake`, `plain_post_at` (ceilings only); then
   the game cap (`sheet.cap_games`, on `taken_stake`, so bucket stakes count); then `cap_week`; then
   the ledger. Before, `slate.cap_game` ran inside the slate build, before the bucket stakes existed
   and before stakes later set to 0 were removed. 0 games affected live or in the 2026 archive (143

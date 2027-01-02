@@ -114,6 +114,31 @@ def test_shop_prices_each_book_at_its_own_derivative_line():
         assert r.loc["g|Team total|home_over", "result"] == "W" and r.loc["g|1H Total|under", "result"] == "L" and pd.isna(r.loc["g|1H Total|under", "clv"])
 
 
+def test_first_half_moneyline_uses_pinnacles_own_quote_l20():
+    """Outstanding tracker L20 (finding F03): with a Pinnacle first-half moneyline on file, the market's chance is its
+    own no-vig number, not the one its first-half spread implies."""
+    g = _one_game(proj_margin=3.0, proj_total=44.5)
+    gid = g["game_id"].iloc[0]
+    q = _quotes(gid)
+    curve = DV.shop(g, DIST, HDIST, q, ["draftkings"], "proj", haircut=0.0)[(gid, "1H Moneyline", "away")][0]
+    q[gid]["pinnacle"].update(h1_home_moneyline=-217, h1_away_moneyline=187)
+    s = DV.shop(g, DIST, HDIST, q, ["draftkings", "pinnacle"], "proj", haircut=0.0)
+    home, away = (next(x for x in s[(gid, "1H Moneyline", k)] if x["book"] == "draftkings") for k in ("home", "away"))
+    fair = float(B.O.no_vig_power(-217, 187)[0])
+    net = lambda x: x["prob_line"]                                                # ties already set aside
+    assert home["p_push"] == away["p_push"] == curve["p_push"] > 0.02             # the tie still comes from the half curve
+    assert net(home) == pytest.approx(fair, abs=2e-3) and net(away) == pytest.approx(1 - fair, abs=2e-3)
+    dec = float(B.O.american_to_decimal(110))
+    assert away["ev_line"] == pytest.approx((1 - away["p_push"]) * ((1 - fair) * dec - 1), abs=2e-3)
+    assert home["prob"] + away["prob"] == pytest.approx(1, abs=2e-3)
+    # every sharp-book price is at or below its own no-vig number, both sides
+    assert all(x["ev_line"] < 0 for k in ("home", "away") for x in s[(gid, "1H Moneyline", k)] if x["book"] == "pinnacle")
+    # the other first-half markets don't move
+    base = DV.shop(g, DIST, HDIST, _quotes(gid), ["draftkings"], "proj", haircut=0.0)
+    for k in ((gid, "1H Spread", "home"), (gid, "1H Total", "under")):
+        assert next(x for x in s[k] if x["book"] == "draftkings")["ev_line"] == base[k][0]["ev_line"]
+
+
 def _deriv_event(eid, home, away, commence):
     return {"id": eid, "commence_time": commence, "home_team": home, "away_team": away, "bookmakers": [
         {"key": "pinnacle", "markets": [

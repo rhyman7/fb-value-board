@@ -280,10 +280,26 @@ def shop(df: pd.DataFrame, dist: dict, hdist: dict | None, quotes: dict, books: 
                 L = (snap(line) if snap else line) if line is not None else None
                 p, push = B._side_prob(hv, i, market, side, L)
                 p0, push0 = B._side_prob(hv0, i, market, side, L)
+                if market == "Moneyline" and lined[market]:      # Pinnacle's own first-half moneyline (L20), not the one its spread implies
+                    p, p0 = own_ml(sq, side, p, push, p0, push0)
                 shown = (-L if side == "home" else L) if market == "Spread" else L
                 out.setdefault((gid, "1H " + market, side), []).append(
                     _quote(book, shown, price, net_of(book, price), p, push, p0, push0, lined[market], haircut))
     return B.with_post_at(out)             # best EV first; Kalshi rows get post_at / post_match
+
+
+def own_ml(sq: dict, side: str, p: float, push: float, p0: float, push0: float) -> tuple[float, float]:
+    """A first-half moneyline side priced from the sharp book's own first-half moneyline (Outstanding
+    tracker L20, Jan 2, 2027): (ours, market) chance of winning, pushes (a tie at the half) still in.
+    The market's share is its no-vig chance, as the page's boost pricer already had it (_ladder); ours
+    keeps the same disagreement in log-odds. The half curve is anchored to the first-half spread, so
+    before this a price could "beat Pinnacle" that Pinnacle's own moneyline beat (WAS, Jan 1, 2027:
+    +2.2% shown, -1.1% against the quote)."""
+    home = float(O.no_vig_power(sq["h1_home_moneyline"], sq["h1_away_moneyline"])[0])
+    fair = home if side == "home" else 1 - home
+    lo = lambda x: float(np.log(np.clip(x, 1e-6, 1 - 1e-6) / (1 - np.clip(x, 1e-6, 1 - 1e-6))))
+    ours = 1 / (1 + np.exp(-(lo(fair) + lo(p / (1 - push)) - lo(p0 / (1 - push0)))))
+    return float(ours * (1 - push)), float(fair * (1 - push0))
 
 
 LADDER_REACH = {"tt": 6.0, "h1_spread": 6.0, "h1_total": 6.0}    # points either side of the centre, half-point steps
