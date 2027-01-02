@@ -725,6 +725,7 @@ def board(proj: pd.DataFrame, table: pd.DataFrame, info: pd.DataFrame, game_keys
             **({"play_chance": r2(r.play_chance), "proj_played": {k: r1(v) for k, v in played_proj[r.Index].items()}}
                if r.Index in played_proj else {}),
             **({"avail_plus": {k: r1(v) for k, v in gained[r.Index].items()}} if r.Index in gained else {}),
+            "td_px": {k: r3(getattr(r, k + "_proj")) for k in ("rec_td", "rush_td")},   # unrounded, for pricing (L19)
             "td_any": r3(1 - np.exp(-max(td, 0))),
             "why": {"rec_share": r3(r.rec_share), "car_share": r3(r.car_share), "att_share": r3(r.att_share),
                     "rec_share_hist": r3(r.rec_share_raw), "car_share_hist": r3(r.car_share_raw),

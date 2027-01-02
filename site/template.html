@@ -3618,7 +3618,7 @@ function bbFirstLine(R) {
   };
   COLS.TE = COLS.WR;
   const score = p => (p.proj.pass_yds || 0) / 2.5 + (p.proj.rush_yds || 0) + (p.proj.rec_yds || 0);
-  const val = (p, k) => k === "score" ? score(p) : k === "td" ? (p.pos === "QB" ? 1 - Math.exp(-(p.proj.rush_td || 0)) : p.td_any) : k === "name" ? p.name : p.proj[k];
+  const val = (p, k) => k === "score" ? score(p) : k === "td" ? (p.pos === "QB" ? 1 - Math.exp(-((p.td_px || p.proj).rush_td || 0)) : p.td_any) : k === "name" ? p.name : p.proj[k];
   const teams = [...new Set(P.map(p => p.team))].sort();
   $("#p-team").replaceChildren(H("option", { value: "", text: "All teams" }), ...teams.map(t => H("option", { value: t, text: t })));
   $("#p-team").addEventListener("change", e => {

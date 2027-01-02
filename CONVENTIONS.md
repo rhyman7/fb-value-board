@@ -1144,6 +1144,10 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
 
 ## Players, injuries and availability (moved from "How changes get made", I10, Dec 19, 2026)
 
+- **Price touchdowns from `td_px`, never from `proj` (Outstanding tracker L19, Jan 2027).** Both boards write each
+  player's `rec_td` and `rush_td` to three decimals in `td_px`; `propmarket.board_players` uses it, so Props, the
+  outlook, Parlays and the shadow columns do too, and so does the quarterback "Rush TD" column. `proj` is rounded to
+  one decimal for showing: 0.3 + 0.3 can be anything from 0.5 to 0.7 touchdowns. `td_any` was always unrounded.
 - **College player projections, defense against each position.** `cfbmodel.players.walk_forward`
   ends with `nflmodel.dvp` applied to `players.DVP_PAIRS`, fitted on the seasons it projected
   before each one (it projects `DVP_FIT_SEASONS` seasons before `first_test` for that and drops
