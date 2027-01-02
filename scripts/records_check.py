@@ -130,9 +130,11 @@ def by_path(rule):
     return rule
 
 
-def json_rewrites(old: dict, new: dict, frozen) -> list[str]:
-    """frozen(doc) -> {name: value}, the parts of a JSON record that may no longer change."""
-    a, b = frozen(old), frozen(new)
+def json_rewrites(old: dict, new: dict, frozen, moved=None) -> list[str]:
+    """frozen(doc) -> {name: value}, the parts of a JSON record that may no longer change. moved(old, new) ->
+    the names that are open again because their game was put back (Jan 2, 2027)."""
+    free = moved(old, new) if moved else set()
+    a, b = {k: v for k, v in frozen(old).items() if k not in free}, frozen(new)
     return [f"{'deleted' if k not in b else 'changed'}: {k}" for k, v in a.items() if k not in b or b[k] != v]
 
 
@@ -162,7 +164,8 @@ def rewrites(base: Tree, head: Tree, diff: dict, records: list, now: dt.datetime
         elif kind == "csv":
             found = csv_rewrites(base.text(path), head.text(path), frozen and (lambda r: frozen(r, now)))
         else:
-            found = json_rewrites(base.json(path), head.json(path), lambda d: frozen(d, now, path) if getattr(frozen, "by_path", False) else frozen(d, now))
+            found = json_rewrites(base.json(path), head.json(path), lambda d: frozen(d, now, path) if getattr(frozen, "by_path", False) else frozen(d, now),
+                                  (lambda o, n: frozen.moved(o, n, now)) if hasattr(frozen, "moved") else None)
         if found and path in ok:
             notes.append(f"{path}: {len(found)} approved change(s), {ok[path]}")
         elif found:

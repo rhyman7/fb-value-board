@@ -26,6 +26,18 @@ def _archive(d: dict, now: dt.datetime) -> dict:
     return out
 
 
+def _put_back(old: dict, new: dict, now: dt.datetime) -> set:
+    """Games postponed after their forecast was saved (the 2027 Rose Bowl, moved a day by a storm, stopped every
+    college build on Jan 2): the saved kickoff has passed, but the new one is later and has not. The forecast
+    stays the board's to refresh until the new kickoff. A graded game is never open again."""
+    return {f"games {g}" for g, v in (old.get("games") or {}).items()
+            if g not in (old.get("results") or {}) and (n := (new.get("games") or {}).get(g))
+            and (n.get("kickoff") or "") > (v.get("kickoff") or "") and not _started(n, now)}
+
+
+_archive.moved = _put_back
+
+
 def _day_after(row: dict, now: dt.datetime) -> bool:
     """A college game's price file is rewritten at each snapshot until kickoff; a day later its last one, the
     close, is final (a day, so a game put back by the weather is never held too soon)."""
