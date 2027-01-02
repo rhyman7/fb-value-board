@@ -151,3 +151,47 @@ def test_every_action_that_pushes_a_record_runs_it():
         t = (ROOT / ".github" / "workflows" / f"{f}.yml").read_text()
         assert "if git pull --rebase origin main; then python scripts/records_check.py || exit 1; git push && break; fi" in t
         assert "git pull --rebase origin main && git push" not in t
+
+
+# ---- flags and the college prop rules (Outstanding tracker F34, Jan 2, 2027) ----
+
+def _flag_repo(repo, rows):
+    return repo.commit({"data/p.csv": "row_id,market\na,Spread\nb,Team total\nc,1H Total\nd,Teaser\ne,Total\n",
+                        "data/r.csv": "row_id,graded_at,result,clv\n" + rows})
+
+
+def test_a_graded_bet_with_no_close_is_flagged_and_never_stops_a_push(repo):
+    a = _flag_repo(repo, "a,2026-12-20 08:00,W,1.5\n")
+    b = _flag_repo(repo, "a,2026-12-20 08:00,W,1.5\n" + "".join(f"{x},2026-12-27 08:00,{res},\n" for x, res in zip("bcde", "WWWL")))
+    rules = SimpleNamespace(RECORDS=[], CHECKS=[], FLAGS=[("NFL ledger", R.no_close("data/r.csv", "data/p.csv"))])
+    bad, notes = K.run(a, b, rules, repo.root, NOW)
+    assert bad == [] and notes == ["NFL ledger: 1 graded 2026-12-27 08:00 UTC with no closing price, e.g. e"]
+    assert K.run(b, b, rules, repo.root, NOW) == ([], [])
+    at, hour = dt.datetime(2026, 12, 27, 8, tzinfo=dt.timezone.utc), dt.timedelta(hours=1)
+    t = K.Tree(b, repo.root)
+    assert len(K.flags_between(rules, at - hour, at, t)) == 1 and K.flags_between(rules, at, at + hour, t) == []
+
+
+def test_a_flag_that_cannot_be_read_warns_only(repo):
+    a = repo.commit({"x": "1"})
+    b = repo.commit({"x": "2"})
+    rules = SimpleNamespace(RECORDS=[], CHECKS=[], FLAGS=[("F", lambda t: 1 / 0 if t.text("x") == "2" else [])])
+    bad, notes = K.run(a, b, rules, repo.root, NOW)
+    assert bad == [] and "could not be read" in notes[0]
+
+
+def test_an_nfl_game_graded_with_no_closing_snapshot_is_flagged(repo):
+    log = "row_id,game_id\n" + "".join(f"{g}{i},{g}\n" for g in "xy" for i in range(8))
+    res = "row_id,graded,result,close_price\n" + "".join(f"{g}{i},2026-12-28 05:00,win,{'' if g == 'x' or i == 0 else -110}\n" for g in "xy" for i in range(8))
+    t = K.Tree(repo.commit({"data/props/prop_log/2026_w16.csv": log, "data/props/prop_results.csv": res}), repo.root)
+    assert R.props_no_close(t) == [("2026-12-28 05:00", "x: 8 of 8 graded props have no closing price")]
+
+
+def test_college_props_log_box_score_and_closes_are_held(repo):
+    head = "game_id,player_id,market,line\n"
+    t = K.Tree(repo.commit({"data/props/cfb_prop_log.csv": head + "g,1,m,5.5\ng,1,m,6.5\ng,1,m,5.5\n"}), repo.root)
+    assert len(R.college_props(t)) == 1
+    now = dt.datetime(2026, 12, 23, 18, tzinfo=dt.timezone.utc)
+    assert R._day_after({"commence": "2026-12-22T17:00:00Z"}, now) and not R._day_after({"commence": "2026-12-23T00:00:00Z"}, now)
+    d = {"games": {}, "results": {}, "actuals": {"g": {"1": {"rec": 3}}, "h": {}}, "full": ["g"]}
+    assert R._archive(d, now) == {"box score g": {"1": {"rec": 3}}}
