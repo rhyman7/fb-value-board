@@ -110,6 +110,29 @@ def test_best_matchups_marks_only_listed_players_on_their_stat():
     assert P.best_matchups(rows, None, ids) is None
 
 
+def test_best_matchups_college_week_20_is_by_game_and_leaves_bowls_out_l22():
+    """Outstanding tracker L22 (outside review F17, F18): week 20 keeps a pick per team and game."""
+    import json
+    from pathlib import Path
+    from nflmodel import bowls, reviewplayers as P
+    row = lambda n, t, g, a: {"n": n, "t": t, "p": "WR", "g": g, "s": "rec_yds", "pj": 50, "a": a, "st": "played", "c": True}
+    rows = [row("A Wideout", "AAA", "one", 60), row("A Wideout", "AAA", "two", 10), row("B Wideout", "BBB", "one", 80)]
+    ids, gids = {0: "1", 1: "1", 2: "2"}, {0: "9001", 1: "9002", 2: "9001"}
+    pick = lambda rk, log, res, **k: {"rk": rk, "name": log, "pos": "WR", "log": log, "kind": "rec", "res": res, **k}
+    wk = {"picks": {"AAA|9001": pick(1, "AAA|1", "beat"), "AAA|9002": pick(4, "AAA|1", "miss"),       # one team, two Playoff games
+                    "BBB|9001": pick(2, "BBB|2", "beat", bowl=1),                                     # a bowl
+                    "CCC|9003": pick(3, "CCC|3", None)}}                                              # a game not in the review yet
+    b = P.best_matchups(rows, wk, ids, gids)
+    assert [(x["t"], x["rk"], x["found"]) for x in b["picks"]] == [("AAA", 1, True), ("AAA", 4, True)]
+    assert [r.get("bm") for r in rows] == [1, 4, None]
+    assert b["card"]["beat_avg"] == {"n": 2, "beat": 1} and b["card"]["all"]["n"] == 2
+    # the published week 20: no bowl team, every player found
+    d = json.loads((Path(__file__).resolve().parents[1] / "review/data/cfb/2026_w20.players.json").read_text())
+    assert d["best"]["picks"] and all(x["found"] and "|" not in x["t"] for x in d["best"]["picks"])
+    real = next(iter(bowls.bowl_ids()))
+    assert P.best_matchups([row("A Wideout", "AAA", "one", 60)], {"picks": {f"AAA|{real}": pick(1, "AAA|1", "beat")}}, {0: "1"}, {0: real}) is None
+
+
 def test_best_matchups_ladder_rungs():
     from nflmodel import reviewplayers as P
     row = lambda n, t, p, s, pj, a, st="played": {"n": n, "t": t, "p": p, "s": s, "pj": pj, "a": a, "st": st, "c": True}

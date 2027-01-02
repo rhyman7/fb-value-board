@@ -166,7 +166,7 @@ def build(src, A: dict, facts: dict, week: int, pbp_week: pd.DataFrame) -> dict:
         sn = src.snaps[src.snaps["season"] == src.season].copy()
         sn["gsis"] = sn["pfr_player_id"].map(src.pfr2gsis)
         gsis_snaps = {k: v for k, v in sn.dropna(subset=["gsis"]).groupby("gsis")}
-    rows, ids = [], {}
+    rows, ids, gids = [], {}, {}      # gids: each row's game, as the picks record writes it (ESPN id in college)
     snaps = pff_snaps(src.season, week) if lg == "cfb" else None
     field = {}          # row index -> 'zero' | 'limited' | 'sat', for no-stat college players (never written per player unless PUBLISH_PLAYER)
     for g in facts["games"]:
@@ -220,7 +220,7 @@ def build(src, A: dict, facts: dict, week: int, pbp_week: pd.DataFrame) -> dict:
                 if pj is None or pj < 1 or not on_page(pl["pos"], st, float(pj)):
                     continue
                 av = float((x or {}).get(st, 0.0) or 0.0)   # x == {} : played, nothing recorded
-                ids[len(rows)] = str(pl["id"])
+                ids[len(rows)], gids[len(rows)] = str(pl["id"]), str(key)
                 if status == "nostat" and snaps is not None:
                     field[len(rows)] = on_field(snaps, pl["name"])
                 rows.append({"n": pl["name"], "p": pl["pos"], "t": pl["team"], "o": g["home"] if pl["team"] == g["away"] else g["away"],
@@ -256,7 +256,7 @@ def build(src, A: dict, facts: dict, week: int, pbp_week: pd.DataFrame) -> dict:
     if shut:
         card["shutout"] = shut
     out = {"league": lg, "season": facts["season"], "week": week, "count_min": COUNT_MIN, "card": card, "rows": rows}
-    best = best_matchups(rows, (getattr(src, "best", None) or {}).get(str(week)), ids)
+    best = best_matchups(rows, (getattr(src, "best", None) or {}).get(str(week)), ids, gids)
     if best:
         out["best"] = best
     return out
@@ -289,22 +289,37 @@ def scorecard(rows: list[dict]) -> dict:
 BEST_STATS = {"pass": ("pass_yds",), "scrim": ("rush_yds", "rec_yds"), "rec": ("rec_yds",)}
 
 
-def best_matchups(rows: list[dict], wk: dict | None, ids: dict) -> dict | None:
+def best_matchups(rows: list[dict], wk: dict | None, ids: dict, gids: dict | None = None) -> dict | None:
     """Mark the rows of players on that week's Best Overall Matchups list (the dashboards'
     data/best_overall.json: each team's pick as the list stood at its kickoff) with `bm`, his
     rank on the list, on his list stat (QB passing; a back's rushing and receiving; WR/TE
     receiving). Returns the list with the record's own grade (against his average going in)
-    and the scorecard of the marked rows, or None when the week has no record."""
-    picks = (wk or {}).get("picks") or {}
+    and the scorecard of the marked rows, or None when the week has no record.
+
+    College week 20 keeps a pick per team and game ("TENN|401874296", `gid`), because a Playoff team
+    plays more than once in it. There a pick is matched on its own game, a bowl pick is left out like
+    every bowl (Ryan, Dec 20, 2026), and a pick in a game this review doesn't have yet waits for the run
+    that adds the game (Outstanding tracker L22, Jan 2, 2027; before, the key never matched a team, so no
+    player was found, and the bowls were listed and counted)."""
+    from . import bowls
+    gids = gids or {}
+    have = set(gids.values())
+    picks = {}
+    for key, k in ((wk or {}).get("picks") or {}).items():
+        team, _, gid = key.partition("|")
+        if gid and (k.get("bowl") or bowls.is_bowl(gid) or gid not in have):
+            continue
+        picks[(team, gid)] = k
     if not picks:
         return None
     by = {}
     for i, r in enumerate(rows):
-        by.setdefault((ids.get(i), r["t"]), []).append(r)
+        for g in ("", gids.get(i)):
+            by.setdefault((ids.get(i), r["t"], g), []).append(r)
     out, listed = [], []
-    for team, k in sorted(picks.items(), key=lambda kv: kv[1].get("rk") or 999):
+    for (team, gid), k in sorted(picks.items(), key=lambda kv: kv[1].get("rk") or 999):
         pid = str(k.get("log") or "").split("|")[-1]
-        mine = [r for r in by.get((pid, team), []) if r["s"] in BEST_STATS.get(k.get("kind"), ())]
+        mine = [r for r in by.get((pid, team, gid), []) if r["s"] in BEST_STATS.get(k.get("kind"), ())]
         for r in mine:
             r["bm"] = k.get("rk")
         listed += mine

@@ -4083,13 +4083,13 @@
    },
    "best": {
     "all": {
-     "n": 0,
-     "met": 0,
+     "n": 1,
+     "met": 1,
      "short": 0,
-     "typ_n": 0,
-     "typ_met": 0,
-     "avg_miss": null,
-     "avg_abs": null
+     "typ_n": 1,
+     "typ_met": 1,
+     "avg_miss": 30.3,
+     "avg_abs": 30.3
     },
     "by_stat": {
      "pass_yds": {
@@ -4111,13 +4111,13 @@
       "avg_abs": null
      },
      "rec_yds": {
-      "n": 0,
-      "met": 0,
+      "n": 1,
+      "met": 1,
       "short": 0,
-      "typ_n": 0,
-      "typ_met": 0,
-      "avg_miss": null,
-      "avg_abs": null
+      "typ_n": 1,
+      "typ_met": 1,
+      "avg_miss": 30.3,
+      "avg_abs": 30.3
      }
     },
     "by_pos": {
@@ -4140,13 +4140,13 @@
       "avg_abs": null
      },
      "WR": {
-      "n": 0,
-      "met": 0,
+      "n": 1,
+      "met": 1,
       "short": 0,
-      "typ_n": 0,
-      "typ_met": 0,
-      "avg_miss": null,
-      "avg_abs": null
+      "typ_n": 1,
+      "typ_met": 1,
+      "avg_miss": 30.3,
+      "avg_abs": 30.3
      },
      "TE": {
       "n": 0,
@@ -4173,22 +4173,22 @@
      "players": 0
     },
     "beat_avg": {
-     "n": 4,
-     "beat": 2
+     "n": 1,
+     "beat": 1
     },
     "rungs": {
      "ou": {
-      "n": 4,
+      "n": 1,
       "hit": 1
      },
-     "n": 3,
+     "n": 1,
      "hit": [
       1,
       1,
       1,
       1
      ],
-     "no_alts": 1,
+     "no_alts": 0,
      "left": 0
     }
    },
