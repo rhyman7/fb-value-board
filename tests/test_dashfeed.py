@@ -127,3 +127,13 @@ def test_main_lines_follow_the_latest_price_run(tmp_path, monkeypatch):
     (tmp_path / "props" / "pricing" / "2026_w14.json").write_text(json.dumps({"props": rows[1:2]}))
     got = dashfeed._lines(14, 2026)
     assert list(got.values()) == [{"L": 85.5, "fo": 0.473}]
+
+
+def test_feed_says_what_the_board_stakes_on_each_flagged_side_l21():
+    """Outstanding tracker L21: the dashboards call a side a bet only when the board puts a stake on it."""
+    bet = lambda **k: {"market": "Spread", "pick": "X -3", "odds": -110, "ev": 0.02, "stake": 0.0, "bucket_stake": 0.0, "books": [], **k}
+    g = {"id": "g", "away": "A", "home": "B", "proj": {"margin": 3.0, "total": 44.0},
+         "bets": [bet(tier="opener", bucket_stake=0.0171), bet(tier="opener", opener_hold=True), bet(tier="price", price_hold=True),
+                  bet(tier="model"), bet(tier=None, stake=0.01), bet(tier="opener", missed=True)]}
+    got = [(b["tier"], b["stake"], b["held"]) for b in dashfeed._game(g)["bets"]]
+    assert got == [("opener", 0.0171, False), ("opener", 0.0, True), ("price", 0.0, True), ("model", 0.0, False)]

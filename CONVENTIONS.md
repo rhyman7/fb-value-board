@@ -17,7 +17,8 @@ boards in detail; this file is the rules.
   week just left is kept as `<league>_prev.json`, which the dashboards' reports read for that week's
   late games, Nov 14, 2026; each player's `R` holds his yardage ladders from the live prop logs,
   per book the main line and the next three alternate overs below it, which the reports show and
-  track for Best Overall Matchups) and the Likeliest TD Scorers tracker
+  track for Best Overall Matchups; each flagged side's `stake`, `sheet.taken_stake` as a share of bankroll, and `held`,
+  a release rule holding it, since Jan 2, 2027, Outstanding tracker L21, so a $0 side is never shown as a bet) and the Likeliest TD Scorers tracker
   `td_tracker_<league>.json` (`nflmodel/tdtracker.py` for the NFL, also run by the props run;
   `cfbmodel/tdtracker.py` for college, from Nov 4, 2026). The two trackers write the same shape,
   which each report's `build_report.py` turns into its Touchdown tracker page: keep them in step,

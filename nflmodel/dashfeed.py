@@ -16,6 +16,8 @@ import json
 import re
 from pathlib import Path
 
+from .sheet import taken_stake
+
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SRC = {"nfl": DOCS / "data.json", "cfb": DOCS / "cfb" / "data.json"}
@@ -44,7 +46,8 @@ def _r(x, d=1):
 
 
 def _game(g: dict) -> dict:
-    flagged = [{"m": b["market"], "pick": b["pick"], "odds": b.get("odds"), "ev": _r(b.get("ev"), 3), "tier": b.get("tier")}
+    flagged = [{"m": b["market"], "pick": b["pick"], "odds": b.get("odds"), "ev": _r(b.get("ev"), 3), "tier": b.get("tier"),
+                "stake": _r(taken_stake(b), 4), "held": bool(b.get("opener_hold") or b.get("price_hold"))}   # L21: what the board puts on it, and whether a release rule holds it
                for b in g.get("bets") or [] if b.get("tier") and not b.get("missed")]   # the board's Bet sheet
     return {"id": g["id"], "away": g["away"], "home": g["home"],
             "margin": _r(g["proj"]["margin"]), "total": _r(g["proj"]["total"]),   # home minus away
