@@ -347,6 +347,14 @@ const LEAGUES = {
   nfl: { name: "NFL", tag: "NFL", when: "Tuesdays, once Monday night is in" },
   cfb: { name: "CFB", tag: "College Football", when: "Mondays, once Saturday's games are in" },
 };
+/* A week's name as the boards give it (wkName in site/template.html; L7, Jan 2, 2027): the NFL playoff
+   rounds and college's postseason by name, every other week "Week N". wkMid is for the middle of a
+   sentence: "the Wild Card round", "week 12". Never write "Week " + a number on this page. */
+const PLAYOFF_NAMES = { 19: "Wild Card", 20: "Divisional", 21: "Conference", 22: "Super Bowl" };
+const wkName = (lg, w) => lg === "nfl" ? (PLAYOFF_NAMES[w] || "Week " + w) : (Number(w) === 20 ? "Bowls & Playoff" : "Week " + w);
+const wkMid = (lg, w) => { const n = wkName(lg, w); return /^Week /.test(n) ? "week " + w : n === "Super Bowl" ? "the Super Bowl" : lg === "nfl" ? "the " + n + " round" : "the bowls and Playoff"; };
+/* "Weeks 1 to 15", or "Week 1 to Wild Card" once a named round is in the span. */
+const wkSpan = (lg, a, b) => /^Week /.test(wkName(lg, b)) ? "Weeks " + a + " to " + b : wkName(lg, a) + " to " + wkName(lg, b);
 const $ = s => document.querySelector(s);
 /* The +EDGE look is screen only: print the page as it was before it (Nov 30, 2026). */
 const EG = document.documentElement.classList.contains("edge-look");
@@ -431,10 +439,10 @@ function weekStrip(lg, i, sel, mode) {
   const top = lg === "nfl" ? 18 : 15;
   let ws = "";
   for (let w = 1; w <= top; w++) {
-    if (done.has(w)) ws += `<a class="wk${w === sel ? " sel" : ""}${mark(w)}" href="${wk(w)}"${w === sel ? ' aria-current="page"' : ""} title="Week ${w}: reviewed">${w}</a>`;
-    else if (w < last) ws += `<span class="wk next" title="Week ${w}: not on the board's archive">${w}</span>`;
-    else if (w === last + 1) ws += `<span class="wk grading" title="Week ${w}: reviewed ${LEAGUES[lg].when}">${w}</span>`;
-    else ws += `<span class="wk next" title="Week ${w}: not played yet">${w}</span>`;
+    if (done.has(w)) ws += `<a class="wk${w === sel ? " sel" : ""}${mark(w)}" href="${wk(w)}"${w === sel ? ' aria-current="page"' : ""} title="${wkName(lg, w)}: reviewed">${w}</a>`;
+    else if (w < last) ws += `<span class="wk next" title="${wkName(lg, w)}: not on the board's archive">${w}</span>`;
+    else if (w === last + 1) ws += `<span class="wk grading" title="${wkName(lg, w)}: reviewed ${LEAGUES[lg].when}">${w}</span>`;
+    else ws += `<span class="wk next" title="${wkName(lg, w)}: not played yet">${w}</span>`;
   }
   return `<header class="topbar"><h1><a href="#">Weekly Review</a></h1>
     <nav class="topnav" aria-label="Sections"><a href="#nfl"${lg === "nfl" && sel !== "patterns" && !mode ? ' class="on"' : ""}>NFL</a><a href="#cfb"${lg === "cfb" && sel !== "patterns" && !mode ? ' class="on"' : ""}>CFB</a>
@@ -513,7 +521,7 @@ function egWeek(lg, i, facts, reads, w) {
       <div class="chips">${chips(x, reads)}</div>${rd ? `<p class="hl">${esc(rd.headline)}</p>` : ""}<span class="go">Full review →</span></a>`;
   }).join("");
   const season = i.weeks.filter(e => e.summary && e.summary.lean_spread);
-  const bars = season.map(e => { const a = e.summary.lean_spread, p = a[0] / Math.max(1, a[0] + a[1]); return `<div class="bar" title="Week ${e.week}: ${rec(a)}"><div class="col ${p >= .5 ? "g" : "r"}" style="height:${Math.round(100 * p)}%"></div><small>${e.week}</small></div>`; }).join("");
+  const bars = season.map(e => { const a = e.summary.lean_spread, p = a[0] / Math.max(1, a[0] + a[1]); return `<div class="bar" title="${wkName(lg, e.week)}: ${rec(a)}"><div class="col ${p >= .5 ? "g" : "r"}" style="height:${Math.round(100 * p)}%"></div><small>${e.week}</small></div>`; }).join("");
   const tot = season.reduce((a, e) => a.map((q, j) => q + (e.summary.lean_spread[j] || 0)), [0, 0, 0]);
   let gn = 0, mm = 0, km = 0; season.forEach(e => { const q = e.summary; if (q.mae && q.mae.model_margin != null) { gn += q.games; mm += q.mae.model_margin * q.games; km += q.mae.market_margin * q.games; } });
   const pair = (lab, a, b) => { const mx = Math.max(a, b) * 1.15; return `<div class="eg-lab">${lab}</div><div class="eg-vs"><div><span>Model</span><em class="me" style="width:${100 * a / mx}%"></em><b>${f1(a)}</b></div><div><span>Market</span><em style="width:${100 * b / mx}%"></em><b>${f1(b)}</b></div></div>`; };
@@ -526,9 +534,9 @@ function egWeek(lg, i, facts, reads, w) {
       <div class="eg-games">${games}</div></section></div>
    <div class="eg-rail">
     <section class="card"><h3>Season so far</h3><div class="sm dim">Side leans won, by week</div><div class="eg-sb">${season.length ? '<div class="half"></div>' : ""}${bars}</div>
-      <p class="note">Weeks ${first} to ${last}: side leans ${rec(tot)}${tot[0] + tot[1] ? ", " + Math.round(100 * tot[0] / (tot[0] + tot[1])) + "%" : ""}. Leans are the model's opinions, not bets.</p></section>
+      <p class="note">${wkSpan(lg, first, last)}: side leans ${rec(tot)}${tot[0] + tot[1] ? ", " + Math.round(100 * tot[0] / (tot[0] + tot[1])) + "%" : ""}. Leans are the model's opinions, not bets.</p></section>
     <section class="card"><h3>Who was closer</h3><div class="sm dim">Average miss on the margin, points (shorter is better)</div>
-      ${s.mae ? pair("This week", s.mae.model_margin, s.mae.market_margin) : ""}${gn ? pair(`Weeks ${first} to ${last}`, mm / gn, km / gn) : ""}</section>
+      ${s.mae ? pair("This week", s.mae.model_margin, s.mae.market_margin) : ""}${gn ? pair(`${wkSpan(lg, first, last)}`, mm / gn, km / gn) : ""}</section>
    </div></div>`;
 }
 function egFilter(ev) {
@@ -549,7 +557,7 @@ async function landing() {
        <span class="league-name">${L.name} Review <span class="league-arrow" aria-hidden="true">&rarr;</span><span class="eg-badge" aria-hidden="true">${L.name}</span></span>
        <p class="league-desc">Every ${lg === "nfl" ? "NFL game" : "FBS game on the college board"}, looked back on with the result in hand. Reviewed ${L.when}.</p>${egSpark(i)}</a>
        <ul class="league-links">
-        ${w ? `<li><a href="${href(lg, w.week)}">Week ${w.week} <span class="stat">sides ${rec(w.summary.lean_spread)} · totals ${rec(w.summary.lean_total)}</span></a></li>` : ""}
+        ${w ? `<li><a href="${href(lg, w.week)}">${wkName(lg, w.week)} <span class="stat">sides ${rec(w.summary.lean_spread)} · totals ${rec(w.summary.lean_total)}</span></a></li>` : ""}
         <li><a href="${href(lg, "patterns")}">Season patterns</a></li>
         <li><a href="#${lg}">All weeks</a></li></ul></section></div>`;
   };
@@ -562,7 +570,7 @@ async function landing() {
 async function weekPage(lg, w) {
   document.body.className = "";
   const i = await idx(lg), W = await week(lg, w);
-  if (!W) return weekStrip(lg, i, w) + `<div class="page" role="main"><p class="lede">No review for week ${w} yet.</p></div>`;
+  if (!W) return weekStrip(lg, i, w) + `<div class="page" role="main"><p class="lede">No review for ${wkMid(lg, w)} yet.</p></div>`;
   const { facts, reads } = W, s = facts.summary, g = facts.games, n = g.length;
   const rows = g.map(x => {
     const [as, hs] = x.score, rd = reads.games[x.id];
@@ -576,7 +584,7 @@ async function weekPage(lg, w) {
   }).join("");
   const m = s.mae;
   return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a></div>
-  <h2 class="pg" role="heading" aria-level="1">Week ${w} review</h2>
+  <h2 class="pg" role="heading" aria-level="1">${wkName(lg, w)} review</h2>
   <p class="lede">${n} games${s.graded_of > n ? ` of ${s.graded_of} on the board` : ""}. The model's own number is compared with the market at kickoff and the result. A lean is whichever side of the line the model's number sat on, staked or not. "Chance" means the chance items alone flipped it.</p>
   ${weekStrip(lg, i, w)}
   ${egWeek(lg, i, facts, reads, w)}<div class="eg-print-only">
@@ -650,7 +658,7 @@ function contextCard(g) {
   const facts = [];
   if (c.division) facts.push("Division game");
   if (c.conference_game === true) facts.push("Conference game"); else if (c.conference_game === false) facts.push("Non-conference");
-  if (c.rematch) facts.push(`Rematch: ${esc(c.rematch.winner)} won ${esc(c.rematch.score)} in week ${c.rematch.week}`);
+  if (c.rematch) facts.push(`Rematch: ${esc(c.rematch.winner)} won ${esc(c.rematch.score)} in ${wkMid(lg, c.rematch.week)}`);
   if (c.neutral) facts.push("Neutral site");
   if (c.slot) facts.push(esc(c.slot) + " ET");
   if (c.roof && c.roof !== "outdoors") facts.push(esc(c.roof)); else if (c.temp != null || c.wind != null) facts.push(`${c.temp != null ? c.temp + "°" : ""}${c.wind != null ? " wind " + c.wind + " mph" : ""}`);
@@ -695,8 +703,8 @@ async function gamePage(lg, w, slug) {
   }).join("");
   const up = g.unprojected.map(u => `<tr><td>${esc(u.name)} <span class="dim">${esc(u.pos)} ${esc(u.team)}</span><span class="ex">not projected</span></td><td class="dim">yds</td><td>–</td><td>${Math.round(u.yds)}</td><td></td></tr>`).join("");
   const idxG = W.facts.games.indexOf(g), prev = W.facts.games[idxG - 1], next = W.facts.games[idxG + 1];
-  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
-  <h2 class="pg scr" role="heading" aria-level="1">${esc(g.away)} at ${esc(g.home)}, Week ${w}</h2>
+  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">${wkName(lg, w)}</a></div>
+  <h2 class="pg scr" role="heading" aria-level="1">${esc(g.away)} at ${esc(g.home)}, ${wkName(lg, w)}</h2>
   ${weekStrip(lg, i, w)}
   <div class="ghead">
     <div class="gside" style="${teamVars(g.away)}"><div><div class="ab">${esc(g.away)}</div><div class="fn">${esc(g.away_name)}${g.away_qb ? " · " + esc(g.away_qb) : ""}</div></div><div class="fs" style="margin-left:auto">${as}</div></div>
@@ -759,7 +767,7 @@ async function patterns(lg) {
   const n = tot.n || 1;
   const rows = ws.map(w => {
     const s = w.summary, m = s.mae;
-    return `<tr><td><a href="${href(lg, w.week)}">Week ${w.week}</a></td><td>${s.games}</td><td>${rec(s.lean_spread)}</td><td>${rec(s.lean_total)}</td>
+    return `<tr><td><a href="${href(lg, w.week)}">${wkName(lg, w.week)}</a></td><td>${s.games}</td><td>${rec(s.lean_spread)}</td><td>${rec(s.lean_total)}</td>
       <td>${s.model_closer_margin} / ${s.games}</td><td class="${m.model_margin < m.market_margin ? "pos" : ""}">${f1(m.model_margin)}</td><td>${f1(m.market_margin)}</td>
       <td class="${m.model_total < m.market_total ? "pos" : ""}">${f1(m.model_total)}</td><td>${f1(m.market_total)}</td><td>${s.chance_games}</td></tr>`;
   }).join("");
@@ -778,7 +786,7 @@ async function patterns(lg) {
   <section class="card"><h3>Week by week</h3><div class="scroll"><table><tr><th>Week</th><th>Games</th><th>Sides</th><th>Totals</th><th>Model closer</th><th>Model miss</th><th>Market miss</th><th>Model total miss</th><th>Market total miss</th><th>Chance games</th></tr>${rows}</table></div>
    <p class="note">Green: the model's average miss beat the market's that week.</p></section>
   <section class="card"><h3>Biggest misses that weren't chance</h3>
-   <table><tr><th>Game</th><th>Week</th><th>Model miss</th><th>Market miss</th></tr>${real.map(x => `<tr><td><a href="${href(lg, x.week, x.slug)}">${esc(x.away)} @ ${esc(x.home)}</a></td><td>${x.week}</td><td>${sgn(x.miss)}</td><td>${sgn(x.mkt)}</td></tr>`).join("")}</table>
+   <table><tr><th>Game</th><th>Week</th><th>Model miss</th><th>Market miss</th></tr>${real.map(x => `<tr><td><a href="${href(lg, x.week, x.slug)}">${esc(x.away)} @ ${esc(x.home)}</a></td><td>${wkName(lg, x.week).replace("Week ", "")}</td><td>${sgn(x.miss)}</td><td>${sgn(x.mkt)}</td></tr>`).join("")}</table>
    <p class="note">The three largest margin misses each week where chance didn't decide the side.</p></section></div>`;
 }
 
@@ -845,16 +853,16 @@ async function playersPage(lg, w, best) {
   if (!w) { const have = i.weeks.filter(x => pk(x)); w = have.length ? have[have.length - 1].week : null; }
   const e = i.weeks.find(x => x.week === w);
   const d = e && await get(`data/${lg}/${e.file.replace(".json", ".players.json")}`);
-  if (!d || (best && !d.best)) return weekStrip(lg, i, w, mode) + `<div class="page" role="main"><h2 class="pg" role="heading" aria-level="1">Week ${w ?? ""} ${best ? "best matchups" : "players"}</h2><p class="lede">${best ? `No Best Overall Matchups list is on record for week ${w ?? ""}. The record starts in week ${(i.weeks.find(x => x.best) || {}).week ?? "–"}.` : `No player results for week ${w ?? ""} yet.`}</p></div>`;
+  if (!d || (best && !d.best)) return weekStrip(lg, i, w, mode) + `<div class="page" role="main"><h2 class="pg" role="heading" aria-level="1">${w == null ? "" : wkName(lg, w)} ${best ? "best matchups" : "players"}</h2><p class="lede">${best ? `No Best Overall Matchups list is on record for ${w == null ? "this week" : wkMid(lg, w)}. The record starts in week ${(i.weeks.find(x => x.best) || {}).week ?? "–"}.` : `No player results for ${w == null ? "this week" : wkMid(lg, w)} yet.`}</p></div>`;
   if (PV.lg !== lg || PV.w !== w || PV.best !== !!best) Object.assign(PV, { lg, w, best: !!best, pos: "All", show: "counted", q: "", sort: best ? "rk" : "diff", dir: 1 });
   PV.data = d;
   const c = best ? d.best.card : d.card, a = c.all;
   const tile = (tag, t, sm) => best && !t.n ? "" : `<div class="tile"><div class="tag">${tag}</div><div class="big">${t.met} <span class="of">of ${t.n}</span></div><div class="bar" aria-hidden="true"><i style="width:${t.n ? 100 * t.met / t.n : 0}%"></i></div><div class="sm">${pctOf(t.met, t.n)} met or beat · ${t.short} short${sm ? " · " + sm : ""}</div>${t.typ_n ? `<div class="typ" title="Share who reached the model's 50/50 number for them. About 50% means the model's spread is right."><b>${pctOf(t.typ_met, t.typ_n)}</b> reached their typical game <span class="dim">(target 50%)</span></div>` : ""}</div>`;
   const season = i.weeks.filter(pk).reduce((s, x) => ({ met: s.met + pk(x).all.met, n: s.n + pk(x).all.n, tm: s.tm + pk(x).all.typ_met, tn: s.tn + pk(x).all.typ_n, b: s.b + ((pk(x).beat_avg || {}).beat || 0), bn: s.bn + ((pk(x).beat_avg || {}).n || 0) }), { met: 0, n: 0, tm: 0, tn: 0, b: 0, bn: 0 });
-  const byWeek = i.weeks.filter(pk).map(x => { const P = pk(x); return `<tr><td><a href="${href(lg, mode, x.week)}">Week ${x.week}</a></td><td>${P.all.met}</td><td>${P.all.short}</td><td>${pctOf(P.all.met, P.all.n)}</td><td>${P.all.typ_n ? pctOf(P.all.typ_met, P.all.typ_n) : "–"}</td>${best ? `<td>${P.beat_avg ? P.beat_avg.beat + " of " + P.beat_avg.n : "–"}</td><td>${P.rungs && P.rungs.ou.n ? P.rungs.ou.hit + " of " + P.rungs.ou.n : "–"}</td><td>${P.rungs && P.rungs.n ? P.rungs.hit[3] + " of " + P.rungs.n : "–"}</td>` : ["pass_yds", "rush_yds", "rec_yds"].map(s => `<td>${pctOf(P.by_stat[s].met, P.by_stat[s].n)}</td>`).join("")}<td>${sgn(P.all.avg_miss)}</td><td>${P.left.players}</td><td>${P.dnp.players}</td></tr>`; }).join("");
+  const byWeek = i.weeks.filter(pk).map(x => { const P = pk(x); return `<tr><td><a href="${href(lg, mode, x.week)}">${wkName(lg, x.week)}</a></td><td>${P.all.met}</td><td>${P.all.short}</td><td>${pctOf(P.all.met, P.all.n)}</td><td>${P.all.typ_n ? pctOf(P.all.typ_met, P.all.typ_n) : "–"}</td>${best ? `<td>${P.beat_avg ? P.beat_avg.beat + " of " + P.beat_avg.n : "–"}</td><td>${P.rungs && P.rungs.ou.n ? P.rungs.ou.hit + " of " + P.rungs.ou.n : "–"}</td><td>${P.rungs && P.rungs.n ? P.rungs.hit[3] + " of " + P.rungs.n : "–"}</td>` : ["pass_yds", "rush_yds", "rec_yds"].map(s => `<td>${pctOf(P.by_stat[s].met, P.by_stat[s].n)}</td>`).join("")}<td>${sgn(P.all.avg_miss)}</td><td>${P.left.players}</td><td>${P.dnp.players}</td></tr>`; }).join("");
   const ba = c.beat_avg;
-  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">Week ${w}</a></div>
-  <h2 class="pg" role="heading" aria-level="1">Week ${w} ${best ? "best matchups" : "players"}</h2>
+  return `<div class="page" role="main"><div class="crumb"><a href="#">Weekly Review</a> / <a href="#${lg}">${LEAGUES[lg].name}</a> / <a href="${href(lg, w)}">${wkName(lg, w)}</a></div>
+  <h2 class="pg" role="heading" aria-level="1">${wkName(lg, w)} ${best ? "best matchups" : "players"}</h2>
   <p class="lede">${best ? `Only the players on the matchup report's Best Overall Matchups list that week (each team's pick as the list stood at its kickoff, ${d.best.picks.length} in all), scored the same way as the Players page: a quarterback's passing yards, a back's rushing and receiving, a receiver's or tight end's receiving. Two players can share a list number, because the list is redrawn as games finish.` : "Every projection the board froze at kickoff against what the player did: quarterbacks' passing and rushing yards, backs' rushing and receiving, receivers' and tight ends' receiving."} Met means the actual was at or above the projection.</p>
   ${weekStrip(lg, i, w, mode)}
   <div class="tag" style="margin-bottom:8px">Scorecard: players who played their usual game</div>
