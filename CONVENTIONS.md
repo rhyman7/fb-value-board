@@ -1073,7 +1073,8 @@ adds "(backtest)" when that input is on: keep it. No football workflow starts on
   moneyline (`derivs.own_ml`), with only the chance of a tie at the half from the first-half curve.
   Before, they came from the curve anchored to its first-half spread, so a price could be tagged as
   beating Pinnacle that Pinnacle's own moneyline beat (WAS, Jan 1: +2.2% shown, -1.1% right). The
-  rows logged before that keep what they were written with.
+  rows logged before that (`sheet.H1_ML_OWN_FROM`; ten of them flagged against Pinnacle, all NFL) keep
+  what they were written with and never count toward the release below (Ryan, Jan 1, 2027).
   It is marked `price_hold`, `tracked` and
   `deriv_hold`, so the card says Track only and the kickoff alert leaves it out, and it is still
   written to the ledger as `price` at stake 0 (`sheet.deriv_hold`, both boards, `meta.deriv_rule`).
