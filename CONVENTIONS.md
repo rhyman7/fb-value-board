@@ -2324,6 +2324,12 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
   `"Week " + n` on a board; `wkIn(w)` is the same inside a sentence ("the Wild Card round"). If a
   dashboard renames a round, change the helper in the same task. The numbers 19-22 assume an 18-week
   season, as the dashboard does.
+- **The Weekly Review, Picks record and Parlays pages use the same names** (L7, Jan 2, 2027; Ryan's
+  OK). Each is a plain page, so it carries its own copy of the helper, `wkName(lg, w)`, in
+  `review/index.html`, `docs/recommended/index.html` and `site/parlays.html`; `wkMid(lg, w)` is the
+  one for the middle of a sentence. A renamed round changes there too. The weekly pick reports and
+  their PDFs take the names from the Picks page. The Picks chart's axis uses the dashboards' short
+  names (WC, DIV, CONF, SB). Web addresses and file names keep the week number.
 - **No board page shows UTC.** The data files keep UTC (`meta.generated`, `inputs.market`,
   `frozen_at` and the rest); `etStamp(s)` prints them in Eastern, "Dec 29, 1:55 PM ET", and a date
   with no time as "Dec 29". Every stored time a board prints goes through it. This is about what a

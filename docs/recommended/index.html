@@ -385,6 +385,16 @@ const tile = (label, value, sub) => `<div class="tile"><div class="label">${labe
 const boardHref = (p) => { const m = !p.result && /\|(\d{4}_\d+_[^|]+)\|/.exec(p.id || ""); return m ? (/^cfb/.test(p.id) ? "../cfb/#" : "../#") + encodeURIComponent(m[1]) : ""; };
 const game = (p) => (boardHref(p) ? `<a href="${boardHref(p)}" title="This game on the value board">${esc(p.label)}</a>` : esc(p.label)) + (p.game ? `<br><span style="color:var(--ink-2);font-size:12.5px">${esc(p.game)}</span>` : "");
 const reportHref = (lg, s, w) => `#${lg}/${s}/${w}`;
+/* A week's name as the boards give it (wkName in site/template.html; L7, Jan 2, 2027): the NFL playoff
+   rounds and college's postseason by name, every other week "Week N". wkMid is for the middle of a
+   sentence: "the Wild Card round", "week 12". Never write "Week " + a number on this page. */
+const PLAYOFF_NAMES = { 19: "Wild Card", 20: "Divisional", 21: "Conference", 22: "Super Bowl" };
+const wkName = (lg, w) => lg === "nfl" ? (PLAYOFF_NAMES[w] || "Week " + w) : (Number(w) === 20 ? "Bowls & Playoff" : "Week " + w);
+const wkMid = (lg, w) => { const n = wkName(lg, w); return /^Week /.test(n) ? "week " + w : n === "Super Bowl" ? "the Super Bowl" : lg === "nfl" ? "the " + n + " round" : "the bowls and Playoff"; };
+/* After "NFL," or "CFB,": "week 12", "Wild Card". */
+const wkTag = (lg, w) => wkName(lg, w).replace(/^Week /, "week ");
+/* On the running-total chart's axis, where there is little room (the dashboards' week-strip names). */
+const wkAxis = (lg, w) => lg === "nfl" ? ({ 19: "WC", 20: "DIV", 21: "CONF", 22: "SB" }[w] || "Wk " + w) : w === 20 ? "Bowls" : "Wk " + w;
 const pdfName = (lg, s, w) => `${lg}_${s}_w${String(w).padStart(2, "0")}.pdf`;
 
 /* The record page (rebuilt Nov 28, 2026 from the "Picks record page mockup" Ryan approved): the
@@ -472,7 +482,7 @@ ${tracks.map((t) => `<tr><td class="l t"><strong>${esc(t.name)}</strong>${t.flag
 <div><h2 class="wgb-h2" id="weeks-h">Week by week</h2><p class="h-sub">Each week’s picks as they were published, then the results. Every past week stays available as a page and a PDF. The running total is $10 on every pick, by league.</p></div>`;
   h += weeks.length ? `<div class="scroll"><table class="narrow m-cards m-weeks">
 <thead><tr><th class="l">Week</th><th>Picks</th><th>Record</th><th>Week, $10 a pick</th><th>Running total</th><th>Closing line value per $1</th><th class="l">PDF</th></tr></thead><tbody>
-${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, w.week)}" style="font-weight:600">${NAME[w.league]}, week ${w.week} report</a></td><td>${w.n}</td><td>${w.w}-${w.l}${w.p ? "-" + w.p : ""}</td><td>${w.graded ? money(w.dollars) : ""}</td><td>${money(w.running)}</td><td>${w.clv == null ? "" : spct(w.clv)}</td><td class="l"><a href="${pdfName(w.league, w.season, w.week)}">PDF</a></td></tr>`).join("\n")}
+${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, w.week)}" style="font-weight:600">${NAME[w.league]}, ${wkTag(w.league, w.week)} report</a></td><td>${w.n}</td><td>${w.w}-${w.l}${w.p ? "-" + w.p : ""}</td><td>${w.graded ? money(w.dollars) : ""}</td><td>${money(w.running)}</td><td>${w.clv == null ? "" : spct(w.clv)}</td><td class="l"><a href="${pdfName(w.league, w.season, w.week)}">PDF</a></td></tr>`).join("\n")}
 </tbody></table></div>` : `<p class="note">No weeks yet.</p>`;
   const every = ps.slice().sort((a, b) => a.kickoff < b.kickoff ? 1 : -1);
   let run = 0;
@@ -499,7 +509,7 @@ ${weeks.map((w) => `<tr><td class="l"><a href="${reportHref(w.league, w.season, 
 <details class="row"><summary><span><strong>Every pick ever published (${ps.length})</strong><small>The full list, and the pick files to download.</small></span></summary>
 <div class="in"><div class="scroll"><table class="m-cards m-graded">
 <thead><tr><th class="l">Published</th><th class="l">Week</th><th class="l">Track</th><th class="l">Game</th><th class="l">Pick</th><th class="l">Book</th><th>Price</th><th class="l">Result</th><th>$10</th><th>Rolling total</th></tr></thead><tbody>
-${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l">${NAME[p.league]} ${p.week}</td><td class="l">${esc(trackName(p.league, p.track))}</td><td class="l">${game(p)}</td><td class="l">${esc(minus(p.pick))}${flagTag(p)}</td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td>${price(p.odds)}</td><td class="l">${result(p)}</td><td>${p.dup ? "counted once" : money(p.dollars)}</td><td>${runBy[p.id] == null ? "" : money(runBy[p.id])}</td></tr>`).join("\n")}
+${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l">${NAME[p.league]} ${wkName(p.league, p.week).replace("Week ", "")}</td><td class="l">${esc(trackName(p.league, p.track))}</td><td class="l">${game(p)}</td><td class="l">${esc(minus(p.pick))}${flagTag(p)}</td><td class="l">${BOOK[p.book] || esc(p.book)}</td><td>${price(p.odds)}</td><td class="l">${result(p)}</td><td>${p.dup ? "counted once" : money(p.dollars)}</td><td>${runBy[p.id] == null ? "" : money(runBy[p.id])}</td></tr>`).join("\n")}
 </tbody></table></div>${every.length > 15 ? `<p class="m-more"><button type="button" class="btn" onclick="this.parentElement.previousElementSibling.querySelector('table').classList.add('all'); this.parentElement.remove()">Show all ${every.length} picks</button></p>` : ""}
 <div class="btns"><a class="btn" href="../../data/recommended/nfl_picks.csv">NFL pick file (CSV)</a><a class="btn" href="../../data/recommended/cfb_picks.csv">College pick file (CSV)</a></div></div></details>
 </section>
@@ -513,7 +523,7 @@ ${every.map((p) => `<tr><td class="l">${ETD.format(utc(p.at))}</td><td class="l"
 function reportPage(lg, season, week) {
   document.body.className = "report";
   document.documentElement.classList.remove("edge-look");   // a week's report is a print document: never in the +EDGE look
-  document.title = `Recommended: ${NAME[lg]} week ${week} · +EDGE`;
+  document.title = `Recommended: ${NAME[lg]} ${wkTag(lg, week)} · +EDGE`;
   const D = R[lg] || {}, ps = picksOf(lg).map((p) => ({ ...p, league: lg }));
   const mine = ps.filter((p) => p.season === season && p.week === week);
   const wk = (D.weeks || []).find((w) => w.season === season && w.week === week);
@@ -545,19 +555,19 @@ function reportPage(lg, season, week) {
 <div class="btns">
 ${LEAGUES.map(([k, n]) => { const ws = [...new Set(picksOf(k).map((p) => p.season * 100 + p.week))].sort((a, b) => a - b); const last = ws.length ? ws[ws.length - 1] : season * 100 + week; return `<a class="btn" ${k === lg ? 'aria-current="page"' : ""} href="${reportHref(k, Math.floor(last / 100), last % 100)}">${n}</a>`; }).join("")}
 <span class="s" style="font-size:12.5px;color:#333;margin-left:8px">Week</span>
-${weeksList.map((w) => `<a class="btn" ${w === week ? 'aria-current="page"' : ""} href="${reportHref(lg, season, w)}">${w}</a>`).join("")}
+${weeksList.map((w) => `<a class="btn" ${w === week ? 'aria-current="page"' : ""} href="${reportHref(lg, season, w)}">${wkName(lg, w).replace("Week ", "")}</a>`).join("")}
 </div>
 <div class="btns"><a class="btn" href="#">Full record</a><a class="btn" href="${pdfName(lg, season, week)}">Download PDF</a><button class="btn" type="button" onclick="window.print()">Print</button></div>
 </div>
 <header>
 <div class="kicker">+EDGE</div>
-<h1>RECOMMENDED: ${NAME[lg].toUpperCase()} WEEK ${week}</h1>
+<h1>RECOMMENDED: ${NAME[lg].toUpperCase()} ${wkName(lg, week).toUpperCase().replace("&", "&amp;")}</h1>
 <p class="s">${D.built ? "Updated " + ETD.format(utc(D.built)) + " ET. " : ""}${r.n} ${r.n === 1 ? "pick" : "picks"} published, ${r.graded} graded, ${openN} open. Each pick is added when it is published and is never changed afterward. The report is final after the week’s last game.</p>
 </header>
 <div class="tiles">
 ${tile("This week", r.graded ? wl(r) : "0-0", r.graded + " graded, " + openN + " open")}
 ${tile("This week, $10 a pick", r.graded ? money(r.dollars) : "$0.00", r.graded ? units(r.units) + " units" : "nothing graded yet")}
-${tile("Rolling total, " + NAME[lg], before ? money(before.running) : "$0.00", "$10 on every pick through week " + week)}
+${tile("Rolling total, " + NAME[lg], before ? money(before.running) : "$0.00", "$10 on every pick through " + wkMid(lg, week))}
 ${tile("Season record, " + NAME[lg], D.all && D.all.graded ? D.all.w + "-" + D.all.l + (D.all.p ? "-" + D.all.p : "") : "0-0", D.all && D.all.roi != null ? pm(D.all.roi, D.all.roi_se) + " return" : "no graded picks yet")}
 </div>
 <p class="box"><strong>${tracksOf(lg).every((t) => t.status === "trial" || t.status === "held") ? "All tracks are on trial." : "Each track’s status is shown beside it."}</strong> On-trial picks are published and graded in the open, but have not yet earned “Recommended”. Prices are the better of DraftKings and FanDuel at the time shown; check the price before betting.</p>`;
@@ -606,7 +616,7 @@ function egRunDraw() {
   let marks = "", last = "", lastX = -99;
   const dfmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
   ps.forEach((p, i) => {
-    const key = EG_RUN === "all" ? dfmt.format(utc(p.kickoff)) : "Wk " + p.week;
+    const key = EG_RUN === "all" ? dfmt.format(utc(p.kickoff)) : wkAxis(p.league, p.week);
     if (key !== last && x(i) - lastX > 70) {
       marks += `<line x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H - pb}" stroke="#28324f" stroke-dasharray="2 4"/><text x="${x(i) + 3}" y="${H - 8}"${x(i) > W - 50 ? ' text-anchor="end"' : ""}>${key}</text>`;
       lastX = x(i);
@@ -683,7 +693,7 @@ function egRecord(ps, tracks, weeks) {
     bars.className = "eg-card eg-wk eg-only";
     bars.innerHTML = weeks.map((w) => {
       const pos = (w.dollars || 0) >= 0, pc = 48 * Math.abs(w.dollars || 0) / mx;
-      return `<div class="eg-wk-row"><span class="nm"><a href="${reportHref(w.league, w.season, w.week)}">${NAME[w.league]}, week ${w.week}</a><small>${w.graded ? wl(w) + (w.open ? ", " + w.open + " open" : "") : w.open + " open"}</small></span>
+      return `<div class="eg-wk-row"><span class="nm"><a href="${reportHref(w.league, w.season, w.week)}">${NAME[w.league]}, ${wkTag(w.league, w.week)}</a><small>${w.graded ? wl(w) + (w.open ? ", " + w.open + " open" : "") : w.open + " open"}</small></span>
 <span class="eg-wk-bar" aria-hidden="true">${w.graded ? `<i style="${pos ? "left" : "right"}:50%;width:${pc.toFixed(1)}%;background:${pos ? "#81f393" : "#ff6b6b"}"></i>` : ""}</span>
 <span class="v ${w.graded ? (pos ? "eg-pos" : "eg-neg") : ""}">${w.graded ? money(w.dollars) : "—"}<small>${money(w.running).replace("+$", "$")} total</small></span><a class="pdf" href="${pdfName(w.league, w.season, w.week)}">PDF</a></div>`;
     }).join("");
