@@ -3024,7 +3024,12 @@ reads the archive and play-by-play and never feeds the model, the bets or the bo
   player's or team's earlier games by week and, inside week 20, by kickoff (never the game itself).
   Regular weeks come out byte for byte as before (week 15 checked). **From Dec 20, 2026 (Ryan) bowl
   games are left off the week-20 review** (`review.week_facts` skips them; College bowls section), so
-  it reviews the Playoff games only. No week-20 review file had been written at the change.
+  it reviews the Playoff games only. No week-20 review file had been written at the change. **The week's
+  Best Matchups follows the same rule since Jan 2, 2027 (Outstanding tracker L22):** the dashboards keep a
+  week-20 pick per team and game (`TENN|401874296`), so `reviewplayers.best_matchups` matches it on that game, leaves
+  bowl picks out, and holds a pick back until its game is in the review. Before, no player was found and 25 of the 31 picks
+  listed were bowls, counted in the season totals. Week 20 was rebuilt once: beat his average 94 of 189 became 93 of 186, over the
+  O/U 26 of 52 became 26 of 49, met the projection 93 of 256 became 94 of 257.
 - **Rest days (M7, Dec 17, 2026):** a team's `rest` is the days from its previous game's archive
   kickoff to this game's archive kickoff (`team_context`; the facts game carries only date and
   time, so it was blank for every college game before). On the NFL the nflverse schedule's rest
