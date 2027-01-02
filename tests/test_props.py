@@ -931,3 +931,21 @@ def test_no_data_file_near_githubs_size_limit():
     big = [(p, p.stat().st_size) for p in (C.DATA.parent / "data" / "props").rglob("*") if p.is_file()
            and p.stat().st_size > 80e6]
     assert not big, big
+
+
+def test_touchdowns_are_priced_unrounded():
+    """Outstanding tracker L19: `proj` holds one decimal; the anytime-TD chance reads `td_px` (three)."""
+    from nflmodel import propmarket as PM
+    p = {"id": "1", "name": "A B", "pos": "RB", "team": "X", "opp": "Y", "game": "g", "week": 18,
+         "proj": {"rec_td": 0.1, "rush_td": 0.3, "rush_yds": 60.0}, "td_px": {"rec_td": 0.149, "rush_td": 0.349}, "why": {"car_share": 0.6}}
+    d = PM.board_players({"players": {"players": [p]}})
+    assert abs(float(P.mean(d, "anytime_td")[0]) - 0.498) < 1e-9 and d.loc[0, "rush_yds_proj"] == 60.0
+    del p["td_px"]                                       # a board built before the change still prices
+    assert abs(float(P.mean(PM.board_players({"players": {"players": [p]}}), "anytime_td")[0]) - 0.4) < 1e-9
+
+
+def test_both_boards_store_the_unrounded_touchdowns():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    for f in ("nflmodel/players.py", "cfbmodel/players.py"):
+        assert '"td_px": {k: r3(' in (root / f).read_text()

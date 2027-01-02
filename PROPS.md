@@ -672,6 +672,9 @@ refreshes daily.
 - No look-ahead: probabilities depend only on pre-game projection columns, the
   recent-games baseline only on earlier games, and no game is priced after kickoff
   (`tests/test_props.py`).
+- Touchdown chances are priced from `td_px`, each player's receiving and rushing touchdown projections to
+  three decimals (Outstanding tracker L19, Jan 2027). `proj` holds one decimal for display, and pricing from it
+  put the anytime-TD chance 2 to 3 points off on average, up to 9. Every other stat is still priced from `proj`.
 - Pass and rush TDs are projected separately but the anytime-TD prop uses their sum;
   quarterback anytime TD is rushing only.
 - Not modelled: longest-play props, quarter props. Alternate ladders for receptions,

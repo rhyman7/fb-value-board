@@ -102,6 +102,9 @@ def board_players(payload: dict) -> pd.DataFrame:
              "active": 1, "played": False, "started": np.nan}
         for k, v in (p.get("proj") or {}).items():
             r[f"{k}_proj"] = v if v is not None else 0.0
+        for k, v in (p.get("td_px") or {}).items():       # touchdowns to three decimals: `proj` holds one, which put
+            if v is not None:                             # the anytime-TD chance 2 points off on average (L19, Jan 2027)
+                r[f"{k}_proj"] = v
         for k, v in (p.get("proj_new") or {}).items():
             if v is not None:
                 r[f"{k}_proj_new"] = v
