@@ -2,97 +2,85 @@
  "_about": "This week's starting QB for every FBS team playing, checked on every daily run (WEEKLY_PROMPT.md step 7e). scripts/build_data.py uses it for the game header (this week and later unplayed weeks) and the EPA page, only while 'week' matches the build's current week. status: confirmed / reported (a change from the last game's starter), uncertain (open question; the listed QB is the default and the note names the alternative), no change.",
  "season": 2026,
  "week": 20,
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "starters": {
-  "Iowa": {
-   "qb": "Hank Brown",
-   "status": "confirmed",
-   "source": "AP via Fox Sports, Dec 24, 2026",
-   "note": "Brown starter heading into Cotton Bowl vs Notre Dame; no injury news"
-  },
-  "Texas": {
-   "qb": "Arch Manning",
-   "status": "reported",
-   "source": "AP via Fox Sports, Dec 28, 2026",
-   "note": "Minor clavicle issue (precautionary sling), no designation; expected to start, no later health update found"
-  },
-  "Memphis": {
-   "qb": "Air Noland",
-   "status": "reported",
-   "source": "WAFB, Dec 30, 2026",
-   "note": "Noland to make first collegiate start; Marcus Stokes in transfer portal (out)"
-  },
-  "Iowa State": {
-   "qb": "Jaylen Raynor",
-   "status": "no change",
-   "source": "TheGameHaus Liberty Bowl preview, Dec 18, 2026",
-   "note": "Raynor listed starter; no QB injury, opt-out or portal news"
-  },
-  "Notre Dame": {
-   "qb": "CJ Carr",
-   "status": "no change",
-   "source": "AP via Fox Sports, Dec 22 2026",
-   "note": "Healthy starter; no injury or absence reported"
-  },
-  "Wake Forest": {
-   "qb": "Gio Lopez",
-   "status": "reported",
-   "source": "AP via WSLS, Dec 28-29 2026",
-   "note": "Missed 2 pre-Christmas practices (family death); left-leg fracture from NC State finale reported healed; no explicit return quote; alt Steele Pizzella; interim HC Justin Kramer"
-  },
-  "Louisiana Tech": {
-   "qb": "Jackson Bradley",
-   "status": "reported",
-   "source": "The GameHaus, Dec 18 2026",
-   "note": "Expected starter; Blake Baker (portal) not expected to play; Kukuk out (portal)"
-  },
-  "LSU": {
-   "qb": "Sam Leavitt",
-   "status": "reported",
-   "source": "ClutchPoints (citing On3), Dec 30 2026",
-   "note": "Kiffin named him bowl QB; expected to suit up, has not opted out; portal watch afterward; Landen Clark out (portal); alt Husan Longstreet"
-  },
-  "BYU": {
-   "qb": "Bear Bachmeier",
-   "status": "reported",
-   "source": "Deseret News, Dec 29 2026",
-   "note": "No QB on Peach Bowl injury report; Bachmeier previewed as starter vs Georgia"
-  },
   "Oklahoma": {
    "qb": "John Mateer",
    "status": "reported",
-   "source": "Sports Illustrated (OU), Dec 20 2026",
-   "note": "Expected to start Citrus Bowl; has not publicly confirmed he will play; no opt-out reported"
-  },
-  "Ohio": {
-   "qb": "Levi Davis",
-   "status": "reported",
-   "source": "The Game Haus, Dec 18 2026 (updated Dec 23)",
-   "note": "Nick Poulos (regular starter) injured vs Toledo, questionable; Davis expected to start if Poulos can't go"
-  },
-  "Utah": {
-   "qb": "Devon Dampier",
-   "status": "no change",
-   "source": "Fox Sports box score, Dec 30 2026",
-   "note": "Played through 35-18 Fiesta Bowl win over Miami (17-26, 171 yds); no injury reported"
-  },
-  "Georgia": {
-   "qb": "Gunner Stockton",
-   "status": "reported",
-   "source": "Saturday Down South, 2026-12-29; KUTV Peach Bowl preview",
-   "note": "Previewed as Peach Bowl starter vs Bachmeier; no QB on availability report"
+   "source": "VSiN, Dec 31 2026; SI, Dec 20 2026",
+   "note": "Expected to start Citrus Bowl; no opt-out or injury reported; he has not publicly confirmed"
   },
   "Wisconsin": {
    "qb": "Colton Joseph",
    "status": "reported",
-   "source": "Newsweek/ClutchPoints, Dec 2026",
-   "note": "Returning for 2027, not in portal; no injury news; Ryan Hopkins alt"
+   "source": "VSiN, Dec 31 2026",
+   "note": "Expected to start; no QB injury or opt-out; Ryan Hopkins alt"
+  },
+  "Memphis": {
+   "qb": "Air Noland",
+   "status": "confirmed",
+   "source": "WAFB, Dec 30 2026; News Tribune/AP, Jan 2 2027",
+   "note": "First collegiate start; Marcus Stokes in transfer portal"
+  },
+  "Louisiana Tech": {
+   "qb": "Brady Vodicka",
+   "status": "reported",
+   "source": "On3 Bleed Tech Blue, Dec 31 2026; News Tribune, Jan 2 2027",
+   "note": "True freshman, top of depth chart, first career start (not on roster list); Baker/Kukuk in portal; Jackson Bradley not mentioned"
+  },
+  "Ohio": {
+   "qb": "Levi Davis",
+   "status": "uncertain",
+   "source": "SportsbookReview opt-out tracker, Dec 29 2026; TheRX preview, Dec 31 2026",
+   "note": "Nick Poulos (regular starter) questionable, lower body (left Toledo game); starter TBD, alt Nick Poulos if he is cleared; Davis played the rest of the Toledo game; Matt Vezza in portal but active"
   },
   "North Dakota State": {
    "qb": "Nathan Hayes",
    "status": "no change",
-   "source": "Heavy, 2026-12-30; Valley News Live, 2026-11-24",
-   "note": "Season starter; no injury/opt-out/portal news"
+   "source": "TheRX preview, Dec 31 2026",
+   "note": "Season starter; played through a lower-body injury in the MW title game, no bowl status issue reported"
+  },
+  "Iowa State": {
+   "qb": "Jaylen Raynor",
+   "status": "no change",
+   "source": "SportsbookReview opt-out tracker, Dec 29 2026",
+   "note": "No Raynor news; backup Connor Moberly questionable (missed last 4 games)"
+  },
+  "LSU": {
+   "qb": "Sam Leavitt",
+   "status": "reported",
+   "source": "Audacy/WWL Liberty Bowl depth chart, Dec 30 2026",
+   "note": "Listed as starter on bowl depth chart; expected to enter portal after the game; Landen Clark out (portal)"
+  },
+  "Notre Dame": {
+   "qb": "CJ Carr",
+   "status": "no change",
+   "source": "ESPN, Jan 1 2027",
+   "note": "29-37, 3 TD in 34-21 Cotton Bowl win over Iowa; no injury reported; Sugar Bowl semi vs Utah Jan 15"
+  },
+  "Utah": {
+   "qb": "Devon Dampier",
+   "status": "no change",
+   "source": "ESPN, Jan 1 2027 (ND recap previewing semi)",
+   "note": "No new Utah QB news since Fiesta Bowl win; no injury reported"
+  },
+  "Georgia": {
+   "qb": "Gunner Stockton",
+   "status": "no change",
+   "source": "AP via WRAL, Jan 2 2027",
+   "note": "18-27, 167 yds, 2 TD in 31-15 Peach win over BYU; no QB injury; Orange Bowl semi Jan 14 vs Texas/Wake Forest winner"
+  },
+  "Texas": {
+   "qb": "Arch Manning",
+   "status": "reported",
+   "source": "Fox Sports game page, Jan 2, 2027",
+   "note": "Rose Bowl postponed to Jan 2 (weather); listed starter, no QB injury note; clavicle issue from Dec 28 no designation"
+  },
+  "Wake Forest": {
+   "qb": "Gio Lopez",
+   "status": "reported",
+   "source": "Fox Sports game page, Jan 2, 2027",
+   "note": "Rose Bowl postponed to Jan 2 (weather); listed starter; alt Steele Pizzella"
   }
  }
 }
