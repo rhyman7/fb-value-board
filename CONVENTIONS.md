@@ -2253,6 +2253,11 @@ on games nobody had seen when it was decided (decisions 0.2 and 0.3 in `claude/f
 - **Reading it:** `scripts/shadow_read.py` (`git worktree add ../shadow-log shadow-log`): live vs one
   column per game, player, prop or leg, with snapshot rules `last` (last build before kickoff),
   `friday` (bet-time) and `hours:N`. It does not join results; the recheck does.
+- **College receivers are priced with their reception share (Outstanding tracker L18, Jan 1, 2027).** `extract` passes the college
+  board through `cfbpropboard.with_target_share`, as the Props page and the Parlays legs do; without it every receiver's share was 0 and
+  his chances were squeezed toward 0 or 1. Runs from Dec 4, 2026 until that fix logged receiving-yards and WR/TE anytime-TD chances
+  (`p_over`) wrong in every college column. A build listed in the branch's `corrections.json` has been priced again from its own logged
+  projections (`experiments/l18_reprice_college_shadow.py`, once, with Ryan's OK). `mu`, the `player` rows and the NFL log were right.
 - A new provisional row gets a column automatically once its flip works (`whats_live_reach.py
   --static`). A row in the `waiting` list (`"status": "waiting"`, fix D3) gets an "on" column; moving
   a live row there (fix D4, Dec 4, 2026: NFL win chance C, NFL passing history, role-change spread)

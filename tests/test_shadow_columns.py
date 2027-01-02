@@ -203,3 +203,24 @@ def test_merge_leaves_out_a_game_that_kicked_off_before_the_run_ended(tmp_path):
     assert "G1" in pd.read_csv(log / "runs.csv")["notes"].iloc[-1]
     assert SR.age_line(got.reset_index()) == ("build age at kickoff: median 3.8 h over 2 games; 0 under 1.5 h, "
                                               "2 under 6 h, 0 12 h or more")
+
+
+def test_extract_prices_college_receivers_with_their_reception_share(tmp_path, monkeypatch):
+    """Outstanding tracker L18: the log must price a college receiver as the college Props page does."""
+    import numpy as np
+    from nflmodel import cfbpropboard as CB, parlays, propmarket as PM, props as P
+    pl = {"id": "1", "name": "A B", "pos": "WR", "team": "X", "opp": "Y", "game": "2026_20_X_Y", "week": 20, "status": None,
+          "proj": {"receptions": 5.0, "rec_yds": 65.0, "rec_td": 0.4, "rush_td": 0.0}, "td_any": 0.3,
+          "why": {"rec_share": 0.28, "car_share": 0.0, "att_share": 0.0, "games": 8.0}}
+    pay = {"meta": {"season": 2026, "week": 20}, "players": {"players": [pl]},
+           "slate": {"weeks": [20], "games": [{"id": "2026_20_X_Y", "kickoff": "2027-01-09T20:00:00Z"}]}}
+    d = tmp_path / "docs" / "cfb" / "props"
+    d.mkdir(parents=True)
+    (tmp_path / "docs" / "cfb" / "data.json").write_text(json.dumps(pay))
+    (d / "2026_w20.json").write_text(json.dumps({"props": [{"g": "2026_20_X_Y", "id": "1", "s": "rec_yds", "L": 75.5, "alt": False}]}))
+    monkeypatch.setattr(S, "ROOT", tmp_path)
+    got = S.extract("cfb", now=0.0)["prop|2026_20_X_Y|1|rec_yds|75.5|main|p_over"]
+    model = P.PropModel.load(parlays.prop_params_path("cfb"))
+    page = model.probs(PM.board_players(CB.with_target_share(pay)), "rec_yds", "WR", np.array([75.5]))[0][0]
+    bare = model.probs(PM.board_players(pay), "rec_yds", "WR", np.array([75.5]))[0][0]
+    assert abs(got - page) < 1e-4 and abs(got - bare) > 0.05
