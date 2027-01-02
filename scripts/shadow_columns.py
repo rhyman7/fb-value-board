@@ -163,7 +163,11 @@ def extract(league: str, now: float | None = None) -> dict[str, float]:
         if f.is_file():
             lines += [r for r in json.loads(f.read_text()).get("props", []) if r.get("g") in upcoming]
     if model is not None and lines:
-        players = PM.board_players(payload)
+        priced = payload
+        if league == "cfb":       # as the college Props page and Parlays price: reception share stands in for
+            from nflmodel.cfbpropboard import with_target_share      # target share (Outstanding tracker L18)
+            priced = with_target_share(payload)
+        players = PM.board_players(priced)
         from nflmodel import config as NC
         if league == "nfl" and NC.POSTED_OFFSET:   # waiting row nfl-posted-offset: as propmarket.price does live
             from nflmodel import postedoffset
