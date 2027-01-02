@@ -1,69 +1,168 @@
 {
  "source": "Covers.com",
  "url": "https://www.covers.com/sport/football/ncaaf/injuries",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "players": [
   {
-   "team": "BYU",
-   "name": "A. Gentry",
-   "pos": "OG",
+   "team": "OU",
+   "name": "Elijah Thomas",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "Lower Body",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "OU",
+   "name": "T. Harris",
+   "pos": "WR",
+   "d": "O",
+   "injury": "Back",
+   "updated": "2026-09-15",
+   "season": false
+  },
+  {
+   "team": "WIS",
+   "name": "D. O'Neil",
+   "pos": "QB",
+   "d": "O",
+   "injury": "Lower Body",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "WIS",
+   "name": "M. Lane",
+   "pos": "RB",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-18",
    "season": false
   },
   {
-   "team": "BYU",
-   "name": "B. Laga",
-   "pos": "K",
+   "team": "WIS",
+   "name": "N. Palmer",
+   "pos": "RB",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-18",
    "season": false
   },
   {
-   "team": "BYU",
-   "name": "J. Nye",
-   "pos": "TE",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "BYU",
-   "name": "LJ Martin",
+   "team": "LT",
+   "name": "Dylone Brooks",
    "pos": "RB",
    "d": "O",
-   "injury": "Ankle",
-   "updated": "2026-10-07",
+   "injury": "",
+   "updated": "2026-10-19",
    "season": false
   },
   {
-   "team": "IOWA",
-   "name": "L.J. Phillips Jr.",
-   "pos": "RB",
+   "team": "LT",
+   "name": "D. Benedix",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-08",
+   "season": true
+  },
+  {
+   "team": "OHIO",
+   "name": "Riley Neer",
+   "pos": "WR",
    "d": "Q",
-   "injury": "Ankle",
+   "injury": "",
    "updated": "2026-10-20",
    "season": false
   },
   {
-   "team": "ISU",
-   "name": "C. Crawford",
-   "pos": "DL",
+   "team": "OHIO",
+   "name": "H. Grand",
+   "pos": "QB",
    "d": "Q",
    "injury": "",
-   "updated": "2026-10-10",
+   "updated": "2026-10-18",
    "season": false
   },
   {
-   "team": "ISU",
-   "name": "C. Pabst",
+   "team": "OHIO",
+   "name": "R. Perry",
    "pos": "WR",
    "d": "O",
-   "injury": "Knee",
-   "updated": "2026-10-03",
+   "injury": "",
+   "updated": "2026-10-10",
+   "season": true
+  },
+  {
+   "team": "NDSU",
+   "name": "DJ Scott",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "NDSU",
+   "name": "Nyeoti Punni",
+   "pos": "RB",
+   "d": "O",
+   "injury": "Shoulder",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "NDSU",
+   "name": "C. LeGrant",
+   "pos": "RB",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "NDSU",
+   "name": "B. Walton",
+   "pos": "WR",
+   "d": "Q",
+   "injury": "",
+   "updated": "2026-10-18",
+   "season": false
+  },
+  {
+   "team": "NDSU",
+   "name": "B. Toliver",
+   "pos": "RB",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-09",
+   "season": true
+  },
+  {
+   "team": "NDSU",
+   "name": "D. Schlosser",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-09",
+   "season": true
+  },
+  {
+   "team": "NDSU",
+   "name": "K. Schlichting",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-09",
+   "season": true
+  },
+  {
+   "team": "NDSU",
+   "name": "C. Danner",
+   "pos": "TE",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-10-09",
    "season": true
   },
   {
@@ -86,11 +185,11 @@
   },
   {
    "team": "ISU",
-   "name": "J. Bailey",
-   "pos": "WR",
-   "d": "O",
+   "name": "L. Galer",
+   "pos": "TE",
+   "d": "Q",
    "injury": "",
-   "updated": "2026-09-01",
+   "updated": "2026-10-10",
    "season": false
   },
   {
@@ -104,8 +203,8 @@
   },
   {
    "team": "ISU",
-   "name": "L. Galer",
-   "pos": "TE",
+   "name": "C. Crawford",
+   "pos": "DL",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-10",
@@ -121,13 +220,22 @@
    "season": false
   },
   {
-   "team": "LSU",
-   "name": "D. Spears",
-   "pos": "S",
+   "team": "ISU",
+   "name": "C. Pabst",
+   "pos": "WR",
    "d": "O",
-   "injury": "Knee (torn ACL)",
-   "updated": "2026-09-21",
+   "injury": "Knee",
+   "updated": "2026-10-03",
    "season": true
+  },
+  {
+   "team": "ISU",
+   "name": "J. Bailey",
+   "pos": "WR",
+   "d": "O",
+   "injury": "",
+   "updated": "2026-09-01",
+   "season": false
   },
   {
    "team": "LSU",
@@ -135,6 +243,15 @@
    "pos": "WR",
    "d": "O",
    "injury": "",
+   "updated": "2026-09-21",
+   "season": true
+  },
+  {
+   "team": "LSU",
+   "name": "D. Spears",
+   "pos": "S",
+   "d": "O",
+   "injury": "Knee",
    "updated": "2026-09-21",
    "season": true
   },
@@ -166,159 +283,6 @@
    "season": false
   },
   {
-   "team": "LT",
-   "name": "D. Benedix",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-08",
-   "season": true
-  },
-  {
-   "team": "LT",
-   "name": "Dylone Brooks",
-   "pos": "RB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-19",
-   "season": false
-  },
-  {
-   "team": "ND",
-   "name": "B. Hebert",
-   "pos": "QB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "ND",
-   "name": "Q. Porter",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Knee",
-   "updated": "2026-09-28",
-   "season": true
-  },
-  {
-   "team": "NDSU",
-   "name": "B. Toliver",
-   "pos": "RB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-09",
-   "season": false
-  },
-  {
-   "team": "NDSU",
-   "name": "B. Walton",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "NDSU",
-   "name": "C. Danner",
-   "pos": "TE",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-09",
-   "season": false
-  },
-  {
-   "team": "NDSU",
-   "name": "C. LeGrant",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "NDSU",
-   "name": "D. Schlosser",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-09",
-   "season": false
-  },
-  {
-   "team": "NDSU",
-   "name": "DJ Scott",
-   "pos": "RB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "NDSU",
-   "name": "K. Schlichting",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-09",
-   "season": false
-  },
-  {
-   "team": "NDSU",
-   "name": "Nyeoti Punni",
-   "pos": "RB",
-   "d": "O",
-   "injury": "Shoulder",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "OHIO",
-   "name": "H. Grand",
-   "pos": "QB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "OHIO",
-   "name": "R. Perry",
-   "pos": "WR",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-10-10",
-   "season": true
-  },
-  {
-   "team": "OHIO",
-   "name": "Riley Neer",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-20",
-   "season": false
-  },
-  {
-   "team": "OU",
-   "name": "Elijah Thomas",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "Lower Body",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "OU",
-   "name": "T. Harris",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Back",
-   "updated": "2026-09-15",
-   "season": false
-  },
-  {
    "team": "TEX",
    "name": "C. Simmons",
    "pos": "DL",
@@ -333,15 +297,6 @@
    "pos": "WR",
    "d": "Q",
    "injury": "Illness",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "TEX",
-   "name": "K. Lockett",
-   "pos": "WR",
-   "d": "Q",
-   "injury": "",
    "updated": "2026-10-17",
    "season": false
   },
@@ -364,29 +319,11 @@
    "season": false
   },
   {
-   "team": "UGA",
-   "name": "D. Dowdell",
-   "pos": "RB",
-   "d": "O",
-   "injury": "",
-   "updated": "2026-09-05",
-   "season": false
-  },
-  {
-   "team": "UGA",
-   "name": "Isiah Canion",
-   "pos": "WR",
-   "d": "O",
-   "injury": "Leg",
-   "updated": "2026-10-17",
-   "season": false
-  },
-  {
-   "team": "UGA",
-   "name": "T. Blackshear",
+   "team": "TEX",
+   "name": "K. Lockett",
    "pos": "WR",
    "d": "Q",
-   "injury": "Upper Body",
+   "injury": "",
    "updated": "2026-10-17",
    "season": false
   },
@@ -403,33 +340,6 @@
    "team": "WAKE",
    "name": "N. Carr",
    "pos": "WR",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "WIS",
-   "name": "D. O'Neil",
-   "pos": "QB",
-   "d": "O",
-   "injury": "Lower Body",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "WIS",
-   "name": "M. Lane",
-   "pos": "RB",
-   "d": "Q",
-   "injury": "",
-   "updated": "2026-10-18",
-   "season": false
-  },
-  {
-   "team": "WIS",
-   "name": "N. Palmer",
-   "pos": "RB",
    "d": "Q",
    "injury": "",
    "updated": "2026-10-18",
