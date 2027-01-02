@@ -462,6 +462,16 @@ def _with_fresh(x, stat: dict) -> dict:
 PRICE_RELEASE_Z = 1.0      # H-D3: a held price tier is staked again once its CLV is above zero by this many SEs
 
 
+H1_ML_OWN_FROM = "2027-01-02 03:12"      # UTC: first-half moneylines are judged on Pinnacle's own moneyline from here (L20, PR 835)
+
+
+def _old_h1_ml(x):
+    """Rows logged as price bets on a first-half moneyline before H1_ML_OWN_FROM: tagged from Pinnacle's
+    first-half spread, not its moneyline, so they don't count toward a release (Ryan, Jan 1, 2027,
+    Outstanding tracker L20). They stay in the ledger."""
+    return (x["market"] == "1H Moneyline") & (x["flagged_at"].astype(str) < H1_ML_OWN_FROM)
+
+
 def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
     """The price tier's closing line value at Ryan's books, for the H-D3 stake rule: graded
     Pinnacle-anchored `price` rows (not price_cons, not price_other, not BetMGM) at
@@ -482,6 +492,8 @@ def price_release_stat(ledger_path, results_path, markets=None) -> dict | None:
           & LG.mine_mask(x)]
     if markets is not None:
         x = x[x["market"].isin(list(markets))]
+    if "flagged_at" in x.columns:
+        x = x[~_old_h1_ml(x)]
     x = x.assign(clv=pd.to_numeric(x["clv"], errors="coerce")).dropna(subset=["clv"])
     return _with_fresh(x, _clv_stat(x))
 

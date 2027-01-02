@@ -44,3 +44,16 @@ def test_release_stat_reads_derivative_rows_only(tmp_path):
     assert all_["n"] == 8 and der["n"] == 4 and der["clv"] == -0.02
     g = games()
     assert S.apply_deriv_rule(g, tmp_path)["state"] == "tracked" and g[0]["derivs"][0]["deriv_hold"]
+
+
+def test_release_stat_skips_first_half_moneylines_tagged_before_l20(tmp_path):
+    """Ryan, Jan 1, 2027 (Outstanding tracker L20): first-half moneylines tagged before they were judged on
+    Pinnacle's own moneyline don't count toward the release. Later ones, and the other markets, do."""
+    rows = [("a", "1H Moneyline", "2026-12-17 18:57"), ("b", "1H Moneyline", "2026-12-31 18:53"),
+            ("c", "1H Moneyline", "2027-01-02 04:00"), ("d", "Team total", "2026-12-17 18:57"), ("e", "1H Spread", "2026-12-17 18:57")]
+    led = pd.DataFrame([{"row_id": f"{g}|{m}|s", "game_id": g, "market": m, "tier": "price", "anchor": "pinnacle", "book": "fanduel", "flagged_at": t}
+                        for g, m, t in rows])
+    led.to_csv(tmp_path / "ledger.csv", index=False)
+    pd.DataFrame({"row_id": led["row_id"], "clv": [0.5, 0.5, 0.01, 0.01, 0.01]}).to_csv(tmp_path / "ledger_results.csv", index=False)
+    st = S.price_release_stat(tmp_path / "ledger.csv", tmp_path / "ledger_results.csv", markets=S.DERIV_MARKETS)
+    assert st["n"] == 3 and abs(st["clv"] - 0.01) < 1e-9
