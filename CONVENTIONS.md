@@ -106,7 +106,9 @@ about 5 seconds.
   game's kickoff, and so are the weekly archives' forecasts; an archived grade is final once given, and a game's
   box score once it is whole. A college game's price file is final a day after kickoff (F34). College
   games marked `backfilled` (weeks 1-7 and one week 14 game, the replay) are rebuilt by each full backtest, so
-  only their grades are held.
+  only their grades are held. **A postponed game (Jan 2, 2027):** when a build saves a later kickoff that hasn't
+  passed, the game's forecast is open again until then (`_put_back`), unless it is graded. Before this, the Rose
+  Bowl's move from Jan 1 to Jan 2 read as a deleted record and stopped every college build that morning.
 - **Consistency** (`CHECKS`): no duplicate ids, every result has a pick, units match the price after the fee,
   and W/L/P matches the score saved with it. Covers the ledgers, both Best Bets readings, Recommended, Parlays,
   teaser sides, teaser prices (a published teaser, DraftKings or FanDuel, a price in range) and the prop log. First-half bets are checked for units only (no half-time score is saved).

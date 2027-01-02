@@ -101,6 +101,22 @@ def test_an_archived_forecast_and_grade_are_final(repo):
     assert "2 problem(s)" in _run(repo, b, c)[0][0]
 
 
+def test_a_postponed_game_is_open_until_its_new_kickoff(repo):
+    """The Rose Bowl, Jan 2, 2027: put back a day by a storm, its refreshed forecast read as a deleted record."""
+    def save(ko, v, results=None, drop=False):
+        g = {} if drop else {"g1": {"kickoff": ko, "v": v}}
+        return repo.commit({"docs/archive/2026_w20.json": json.dumps({"games": g, "results": results or {}})})
+    old, ahead, past = "2026-12-22T18:00Z", "2026-12-23T21:00Z", "2026-12-23T01:00Z"
+    a = save(old, 1)
+    assert _run(repo, a, save(ahead, 2)) == ([], [])                        # put back, not yet played: may be refreshed
+    assert "changed: games g1" in _run(repo, a, save(old, 2))[0][0]         # same kickoff: final
+    assert "changed: games g1" in _run(repo, a, save(past, 2))[0][0]        # the new kickoff has passed too: final
+    assert "deleted: games g1" in _run(repo, a, save(ahead, 2, drop=True))[0][0]
+    res = {"g1": {"home": 3}}
+    b = save(old, 1, res)
+    assert "deleted: games g1" in _run(repo, b, save(ahead, 2, res))[0][0]  # graded: final
+
+
 def test_a_replayed_game_may_be_rebuilt(repo):
     g = {"games": {"g1": {"kickoff": "2026-09-05T18:00Z", "v": 1, "backfilled": True}}, "results": {"g1": {"home": 3}}}
     a = repo.commit({"docs/archive/2026_w01.json": json.dumps(g)})
