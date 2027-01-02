@@ -16,12 +16,21 @@ def _started(row: dict, now: dt.datetime) -> bool:
 
 
 def _archive(d: dict, now: dt.datetime) -> dict:
-    """A week's archive: a game's frozen forecast once it has kicked off, and every grade once given. College
+    """A week's archive: a game's frozen forecast once it has kicked off, every grade once given, and its box
+    score once whole (`full`; the college prop results are read from it, F34, Jan 2, 2027). College
     games marked `backfilled` (the replay of weeks before the board went live) were never shown before
     kickoff and are rebuilt by each full backtest, so only their grades are held."""
     out = {f"games {g}": v for g, v in (d.get("games") or {}).items() if _started(v, now) and not v.get("backfilled")}
     out.update({f"results {g}": v for g, v in (d.get("results") or {}).items()})
+    out.update({f"box score {g}": (d.get("actuals") or {}).get(g) for g in d.get("full") or []})
     return out
+
+
+def _day_after(row: dict, now: dt.datetime) -> bool:
+    """A college game's price file is rewritten at each snapshot until kickoff; a day later its last one, the
+    close, is final (a day, so a game put back by the weather is never held too soon)."""
+    k = row.get("commence") or ""
+    return bool(k) and dt.datetime.fromisoformat(k.replace("Z", "+00:00")) + dt.timedelta(days=1) < now
 
 
 # (glob, kind, rule). rule None: no row may ever change. Otherwise it says which rows are final.
@@ -36,6 +45,7 @@ RECORDS = [
     ("data/ol_watch/*.csv", "csv", None),
     ("data/props/prop_log/*.csv", "csv", None), ("data/props/prop_log_*.csv", "csv", None),
     ("data/props/prop_results.csv", "csv", None), ("data/props/cfb_prop_log.csv", "csv", None),
+    ("data/props/history_cfb_live/*.csv", "csv", _day_after),
     ("data/props/wind_tag_log.csv", "csv", None),
     ("data/forecast_log/*.csv", "csv", None),
     ("data/market/tt_close/*.csv", "csv", None), ("data/market/gaps.csv", "csv", None),
@@ -223,6 +233,13 @@ def props(t) -> list[str]:
     return out
 
 
+def college_props(t) -> list[str]:
+    """One logged row per game, player, market and line. College prop grades are not stored: the page works
+    them out from this log, the game's box score and its closing prices, and all three are held in RECORDS."""
+    f = "data/props/cfb_prop_log.csv"
+    return _dups([{"line": "|".join((r["game_id"], r["player_id"], r["market"], r["line"]))} for r in t.rows(f)], "line", f)
+
+
 CHECKS = [
     ("NFL ledger", graded("data/ledger.csv", "data/ledger_results.csv", "odds_net")),
     ("College ledger", graded("data/cfb/ledger.csv", "data/cfb/ledger_results.csv", "odds_net")),
@@ -240,4 +257,51 @@ CHECKS = [
     ("NFL teaser sides", teasers),
     ("NFL teaser prices", teaser_prices),
     ("NFL prop log", props),
+    ("College prop log", college_props),
+]
+
+
+# ---- flags: right, but incomplete (Outstanding tracker F34, Jan 2, 2027) ----------------------------
+# A blank closing price passed every check, and 43 graded derivative bets sat with none before anyone saw it.
+# A flag is (time graded, text): a warning in the run that adds it, and one phone alert from the Watchdog.
+# It never stops a push.
+
+NO_CLOSE = ("Teaser", "Team total")   # no closing price by design: team totals and first halves (F23), and teasers
+
+
+def no_close(results: str, picks: str):
+    """Graded bets with no closing line value, one flag per file and grading run."""
+    def flag(t) -> list[tuple[str, str]]:
+        market = {r["row_id"]: r["market"] for r in t.rows(picks)}
+        by: dict = {}
+        for r in t.rows(results):
+            m = market.get(r["row_id"], "")
+            if not r["clv"] and r["result"] != "V" and m not in NO_CLOSE and not m.startswith("1H "):
+                by.setdefault(r["graded_at"], []).append(r["row_id"])
+        return [(at, f"{len(x)} graded {at} UTC with no closing price, e.g. {x[0]}") for at, x in sorted(by.items())]
+    return flag
+
+
+PROP_GAP = 0.25   # a normal NFL game leaves under 6% of its graded props without a close (Weeks 14-17, 2026); a missed snapshot, all
+
+
+def props_no_close(t) -> list[tuple[str, str]]:
+    """NFL games whose props were graded with no closing snapshot."""
+    game = {r["row_id"]: r["game_id"] for f in t.match("data/props/prop_log/*.csv") for r in t.rows(f)}
+    by: dict = {}
+    for r in t.rows("data/props/prop_results.csv"):
+        if r["result"] != "void" and r["row_id"] in game:
+            x = by.setdefault(game[r["row_id"]], ["", 0, 0])
+            x[0], x[1], x[2] = max(x[0], r["graded"]), x[1] + 1, x[2] + (not r["close_price"])
+    return [(at, f"{g}: {miss} of {n} graded props have no closing price") for g, (at, n, miss) in sorted(by.items()) if miss > PROP_GAP * n]
+
+
+FLAGS = [
+    ("NFL ledger", no_close("data/ledger_results.csv", "data/ledger.csv")),
+    ("College ledger", no_close("data/cfb/ledger_results.csv", "data/cfb/ledger.csv")),
+    ("NFL Best Bets", no_close("data/bestbets_results.csv", "data/bestbets.csv")),
+    ("College Best Bets", no_close("data/cfb/bestbets_results.csv", "data/cfb/bestbets.csv")),
+    ("NFL Recommended picks", no_close("data/recommended/nfl_results.csv", "data/recommended/nfl_picks.csv")),
+    ("College Recommended picks", no_close("data/recommended/cfb_results.csv", "data/recommended/cfb_picks.csv")),
+    ("NFL props", props_no_close),
 ]

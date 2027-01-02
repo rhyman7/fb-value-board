@@ -103,12 +103,21 @@ about 5 seconds.
 
 - **Rewrites.** A row on `main` in a file listed in `scripts/records_rules.py` `RECORDS` must still be there
   with the same values. Adding rows or a column is fine. The shadow test files are held to this from each
-  game's kickoff, and so are the weekly archives' forecasts; an archived grade is final once given. College
+  game's kickoff, and so are the weekly archives' forecasts; an archived grade is final once given, and a game's
+  box score once it is whole. A college game's price file is final a day after kickoff (F34). College
   games marked `backfilled` (weeks 1-7 and one week 14 game, the replay) are rebuilt by each full backtest, so
   only their grades are held.
 - **Consistency** (`CHECKS`): no duplicate ids, every result has a pick, units match the price after the fee,
   and W/L/P matches the score saved with it. Covers the ledgers, both Best Bets readings, Recommended, Parlays,
   teaser sides, teaser prices (a published teaser, DraftKings or FanDuel, a price in range) and the prop log. First-half bets are checked for units only (no half-time score is saved).
+  **College prop grades are not stored (F34, Jan 2, 2027):** the page works them out from the college prop log, the
+  game's box score and its price file, and all three are held against rewrites, so a stored copy would add nothing.
+- **Flags (`FLAGS`; Outstanding tracker F34, Jan 2, 2027).** A record that is right but incomplete: a graded bet with
+  no closing price (43 derivative rows once sat that way unseen). Covers the ledgers, Best Bets and Recommended, and
+  any NFL game with over 25% of its graded props missing a close (normal is under 6%; a missed snapshot is all of
+  them). Team totals, first halves and teasers have no close by design and are left out. **A flag never stops a
+  push:** it is a warning in the run that adds it and one phone alert from the Watchdog (`watchdog.no_close_alerts`),
+  3 hours after the grading.
 - **What stops a push:** a rewrite, or a consistency problem that commit adds. A problem already on `main`
   is only a warning in the run, so an old bad row can't freeze a board. A stopped run ends red, the page keeps
   its last build, and the Watchdog pushes to the phone after two failures in a row.
@@ -117,7 +126,8 @@ about 5 seconds.
   covers only those files, only in that commit. Markers from before Dec 23, 2026 stay where they are.
 - **A new append-only log or results file** gets a line in `RECORDS`, and in `CHECKS` if it is graded, in the
   same pull request.
-- `records_check.py` is the same file in rhyman7/bb-value-board: change both. `records_rules.py` is each repo's own.
+- `records_check.py` is the same file in rhyman7/bb-value-board, prop-ladder, nfl and cfb (the last three from F34):
+  change all five. `records_rules.py` is each repo's own.
 - Checked before it went in: replayed over every commit since the records began, it stops the approved
   corrections (none had a marker of this kind) and no routine build.
 
